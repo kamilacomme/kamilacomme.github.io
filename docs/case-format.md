@@ -100,7 +100,7 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `image-row-3` | 4 + 4 + 4 (an authored row keeps one height: the frames are cropped to the first authored one) |
 | `text-image` | text 6 + image 6 |
 | `chapter-intro` | text 8 (`span: 6` for the introduction of a chapter, as in Jane) |
-| `text-6` | text 6 (or 8) |
+| `text-6` | text 6 (or 8); wider on smaller screens, see [Text widths by screen](#text-widths-by-screen) |
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
@@ -159,6 +159,20 @@ Little inside a group, much between groups (task 10, 2026-11-29). The steps are 
 
 Not on the ladder, unchanged: the hero's own rows, the palette (12px under a chip, 24px between swatches), text under a row of frames (24), paragraphs (16), the principles of a list (48). A chapter with `ai-episode` blocks (Jane's chapter 07) keeps 64 between its title and blocks until it is redrawn; only the space above its title follows the chapter step. The sticky chapter menu stands in the page flow after the first chapter and adds its 44px to that one boundary.
 
+## Text widths by screen
+
+An intro of 6 columns or less and a body text of the default width widen on smaller screens so their lines stay readable (task 12, 2026-11-30). The widths follow the block's container, not the window; the screen widths are approximate (on a desktop the page margin scales with the window).
+
+| Container | Screen, about | Chapter intro (`span` ≤ 6) | Body text (`text-6`, text under a row of frames) |
+| --- | --- | --- | --- |
+| under 30rem | phone, under 544px | all 4 columns | all 4 columns |
+| 30–40rem | 544–703px | 12 | 8 |
+| 40–50rem | 704–863px | 12 | 8 |
+| 50–76rem | 864px to about 1272px (touch 1279px) | 8 | 8 |
+| 76rem and up | from about 1275px (touch 1280px) | 6 | 6 |
+
+An authored width other than the default (a `text-6` of 8, the palette caption of 12) stays. Unchanged: captions, `text-image`, `principles-list`, an intro without `span`.
+
 ## Chapter menu
 
 - Markup: `scripts/content/case-render.mjs`; styles: `styles/case-content.css`; behavior: `scripts/case/chapter-menu.js` (sole owner). Loaded only by case pages that have a `chapter-menu` block.
@@ -179,8 +193,8 @@ All 14 content blocks are built in a neutral classic layout, without polish (`sc
 - **Frames.** Cells crop their image (`object-fit: cover`) at the frame's `focus` (`focusMobile` in a narrow container), default `50% 35%`; faces must be kept in view by setting the focus. Images load lazily except the hero; `srcset`/`sizes` follow the layout.
 - **Placeholders in a draft** render as quiet grey skeletons so the final layout is visible; the publication gate refuses them. A French text missing in a draft falls back to the English one, marked `lang="en"`.
 - **Image quality rules.** A frame is never drawn wider than 1.15× its largest file: the frame narrows and stays pinned to the left line of its column instead (`--cap`, shared by the cells of a row, own cap per cell when the widths differ; centred only in ai-episode). The widths of drawings and supporting frames are not enforced by the page: `case:layout-check` reports them (a sketch in an `image-full` defaults to 12 columns). `image-full` goes full width only for photographs of 1600px or more (`data-fit`, checked by `blocks-check`). A row never has more than four frames: five and six make two rows of three, seven and eight two rows of four (one scheme for ai-episode rows, sequence, detail-grid and outcome-montage). `hero-reveal` is exempt from the stretch cap until Kamila decides on the 1200px frame.
-- **text-6.** A stand-alone text, same type as the body text of the case blocks (`.kc-case-text`), no caption or frame: `span` 6 (default) or 8 columns from the left grid line, so the lines end on the right edge of the sixth (or eighth) column (676px / 900px at 1440). Container 40rem and up (desktop, tablet): that width; 30rem to 40rem: the full 12 columns; under 30rem (phone): all 4 columns. Blank lines make paragraphs. Short articles and prepositions are tied to the next word with a no-break space when the page is built (words unchanged). Only 6 and 8 are valid (the validator refuses others); `case:layout-check` allows up to 8.
-- **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`; from 40rem 8 columns (or `span`) from the left grid line, the full width below; blank lines make paragraphs, one under another. With `span` 6 or less short articles and prepositions are tied to the next word with a no-break space, as in `text-6`. The introductions of Jane's chapters outside chapter 07 are 6 columns (task 10). On a tablet portrait (a container from 40rem to under 50rem, about 704–863px screens) an intro with `span` 6 or less takes all 12 columns (task 11); an intro without `span` keeps 8.
+- **text-6.** A stand-alone text, same type as the body text of the case blocks (`.kc-case-text`), no caption or frame: `span` 6 (default) or 8 columns from the left grid line, so the lines end on the right edge of the sixth (or eighth) column (676px / 900px at 1440). On smaller screens the default 6 widens (see [Text widths by screen](#text-widths-by-screen)); an authored 8 stays 8 from 30rem; under 30rem (phone): all 4 columns. Blank lines make paragraphs. Short articles and prepositions are tied to the next word with a no-break space when the page is built (words unchanged). Only 6 and 8 are valid (the validator refuses others); `case:layout-check` allows up to 8.
+- **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`; from 40rem 8 columns (or `span`) from the left grid line, the full width below; blank lines make paragraphs, one under another. With `span` 6 or less short articles and prepositions are tied to the next word with a no-break space, as in `text-6`. The introductions of Jane's chapters outside chapter 07 are 6 columns (task 10). An intro with `span` 6 or less follows [Text widths by screen](#text-widths-by-screen); an intro without `span` keeps 8.
 - **image-full.** 12 columns in the image's own proportions (`span` or `"bleed"`); a supporting frame (role `sketch`, `scheme`, `error`, `detail`, `macro`) takes 6 columns at the left line of the grid from 40rem, whatever its orientation (Kamila 2026-11-28); otherwise a vertical frame alone takes columns 4–9 (6 columns, centred on the grid), which `case:layout-check` reports.
 - **image-row-3.** 4 + 4 + 4 from a 40rem container, one per row below.
 - **text-image.** Text 6 + image 6 columns from 40rem (`span` sets the text column, the image's `span` its width), image on the `side` given; stacked (text, then image) below.

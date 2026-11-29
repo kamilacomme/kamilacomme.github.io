@@ -389,6 +389,7 @@ test('text-6: renders a 6-column text (span variable only for 8) and ties short 
   const html6 = render['text-6']({ type: 'text-6', text: { en: 'The map of the sea.', fr: 'La carte de la mer à voir.' } });
   assert.match(html6, /^<div class="kc-case-text6 kc-case-cols"><div class="kc-case-text6-body"><p class="kc-case-text"/);
   assert.ok(!html6.includes('--tsp'));
+  assert.ok(!render['text-6']({ type: 'text-6', span: 6, text: { en: 'Text.', fr: 'Texte.' } }).includes('--tsp'), 'an authored 6 is the default and follows the screen');
   assert.ok(html6.includes('La\u00A0carte de\u00A0la\u00A0mer à\u00A0voir.'));
   const html8 = render['text-6']({ type: 'text-6', span: 8, text: { en: 'Text.', fr: 'Texte.' } });
   assert.ok(html8.includes('style="--tsp:8;"'));

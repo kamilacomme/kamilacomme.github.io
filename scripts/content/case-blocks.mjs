@@ -267,8 +267,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'text-6'(block) {
-      // A stand-alone text: 6 columns (or 8) from the left grid line from 40rem, the full width below (styles/case-blocks.css).
-      return `<div class="kc-case-text6 kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-text6-body">${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div></div>`;
+      // A stand-alone text from the left grid line; its width by screen is in styles/case-blocks.css ("text-6"). Only an
+      // authored 8 is fixed: 6 is the default and follows the screen.
+      return `<div class="kc-case-text6 kc-case-cols"${block.span === 8 ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-text6-body">${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div></div>`;
     },
 
     'chapter-intro'(block) {

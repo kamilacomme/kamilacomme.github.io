@@ -38,14 +38,6 @@
         1200
       ]
     },
-    "jane-beyond-the-product-photo-stacked-boxes-vertical": {
-      "width": 896,
-      "height": 1200,
-      "widths": [
-        640,
-        896
-      ]
-    },
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
       "width": 1200,
       "height": 896,
@@ -53,22 +45,6 @@
         640,
         1024,
         1200
-      ]
-    },
-    "jane-beyond-the-product-photo-tag-on-bag-vertical": {
-      "width": 896,
-      "height": 1200,
-      "widths": [
-        640,
-        896
-      ]
-    },
-    "jane-campaign-photo-bag-in-roots": {
-      "width": 888,
-      "height": 1134,
-      "widths": [
-        640,
-        888
       ]
     },
     "jane-campaign-photo-basalt-movement": {
@@ -89,14 +65,6 @@
         1024
       ]
     },
-    "jane-campaign-photo-proportions-basalt": {
-      "width": 1122,
-      "height": 1402,
-      "widths": [
-        640,
-        1024
-      ]
-    },
     "jane-campaign-photo-tree-roots": {
       "width": 1792,
       "height": 2400,
@@ -105,6 +73,16 @@
         1024,
         1600,
         1792
+      ]
+    },
+    "jane-campaign-photo-tree-roots-horizontal": {
+      "width": 2771,
+      "height": 1849,
+      "widths": [
+        640,
+        1024,
+        1600,
+        2400
       ]
     },
     "jane-designing-with-ai-error-bag-changed": {
@@ -380,14 +358,13 @@
         1024
       ]
     },
-    "jane-outcome-photo-basalt-movement-vertical": {
-      "width": 1858,
-      "height": 2350,
+    "jane-outcome-photo-ethereal-burgundy-bag": {
+      "width": 1452,
+      "height": 1083,
       "widths": [
         640,
         1024,
-        1600,
-        1858
+        1452
       ]
     },
     "jane-outcome-photo-forest-standing": {
@@ -399,28 +376,14 @@
         1178
       ]
     },
-    "jane-outcome-photo-tag-on-bag-crop": {
-      "width": 624,
-      "height": 466,
-      "widths": [
-        624
-      ]
-    },
-    "jane-reveal-photo-close-face-horizontal": {
-      "width": 1200,
-      "height": 896,
+    "jane-reveal-photo-close-face": {
+      "width": 2400,
+      "height": 1792,
       "widths": [
         640,
         1024,
-        1200
-      ]
-    },
-    "jane-reveal-photo-close-face-vertical": {
-      "width": 1122,
-      "height": 1402,
-      "widths": [
-        640,
-        1024
+        1600,
+        2400
       ]
     }
   }

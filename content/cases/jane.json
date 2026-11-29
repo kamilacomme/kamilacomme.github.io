@@ -61,12 +61,12 @@
           ],
           "image": {
             "alt": {
-              "en": "Close portrait of Jane lying down, the burgundy bag resting above her face.",
-              "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."
+              "en": "Jane looking out from behind the burgundy bag, her hands holding it across her face.",
+              "fr": "Jane regarde derrière le sac bordeaux, qu'elle tient des deux mains devant son visage."
             },
-            "src": "jane-reveal-photo-close-face",
+            "src": "jane-reveal-photo-model-behind-bag",
             "focusMobile": {
-              "x": 0.58,
+              "x": 0.42,
               "y": 0.5
             }
           }
@@ -100,21 +100,10 @@
         {
           "type": "image-full",
           "image": {
-            "src": "jane-campaign-photo-basalt-movement",
+            "src": "jane-campaign-photo-cream-dress-horizontal",
             "alt": {
-              "en": "Jane in motion on black basalt, the bag swinging with her stride.",
-              "fr": "Jane en mouvement sur du basalte noir, le sac suivant son pas."
-            },
-            "span": "bleed"
-          }
-        },
-        {
-          "type": "image-full",
-          "image": {
-            "src": "jane-campaign-photo-tree-roots-horizontal",
-            "alt": {
-              "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
-              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
+              "en": "Jane in a cream dress walking across dark cracked basalt, the bag swinging at her side.",
+              "fr": "Jane en robe crème marchant sur du basalte noir fissuré, le sac qui se balance à son côté."
             },
             "span": 12
           }
@@ -123,20 +112,31 @@
           "type": "image-pair",
           "images": [
             {
-              "src": "jane-campaign-photo-tree-roots",
+              "src": "jane-campaign-photo-proportions-basalt",
               "alt": {
-                "en": "Jane lying on moss-covered tree roots, seen from above, the bag beside her.",
-                "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, le sac à côté d'elle."
+                "en": "Jane with the bag on black basalt, showing its proportions.",
+                "fr": "Jane avec le sac sur du basalte noir, qui montre ses proportions."
               }
             },
             {
-              "src": "jane-campaign-photo-mossbound-silk",
+              "src": "jane-campaign-photo-bag-in-roots",
               "alt": {
-                "en": "Jane in a long cream dress leaning on a mossy branch among moss-covered roots.",
-                "fr": "Jane en longue robe crème, appuyée contre une branche couverte de mousse parmi des racines moussues."
+                "en": "The bag resting on pale twisted branches with patches of moss.",
+                "fr": "Le sac posé sur des branches pâles et tordues, avec des plaques de mousse."
               }
             }
           ]
+        },
+        {
+          "type": "image-full",
+          "image": {
+            "src": "jane-campaign-photo-tree-roots-improved",
+            "alt": {
+              "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
+              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
+            },
+            "span": 12
+          }
         }
       ]
     },
@@ -709,10 +709,10 @@
           },
           "before": [
             {
-              "src": "jane-designing-with-ai-error-face-and-rings",
+              "src": "jane-designing-with-ai-error-face-vertical",
               "alt": {
-                "en": "Cropped frame with the wrong face, the wrong earring and two rings.",
-                "fr": "Image recadrée avec le mauvais visage, la mauvaise boucle d'oreille et deux bagues."
+                "en": "Frame with the wrong face, the wrong earring and two rings.",
+                "fr": "Image avec le mauvais visage, la mauvaise boucle d'oreille et deux bagues."
               }
             }
           ],
@@ -742,10 +742,10 @@
           ],
           "after": [
             {
-              "src": "jane-designing-with-ai-result-face-and-ring",
+              "src": "jane-designing-with-ai-result-face-vertical",
               "alt": {
-                "en": "Cropped corrected frame with the right face, earring and a single ring.",
-                "fr": "Image recadrée corrigée avec le bon visage, la bonne boucle d'oreille et une seule bague."
+                "en": "Corrected frame with the right face, earring and a single ring.",
+                "fr": "Image corrigée avec le bon visage, la bonne boucle d'oreille et une seule bague."
               }
             }
           ]
@@ -863,10 +863,10 @@
         {
           "type": "image-full",
           "image": {
-            "src": "jane-outcome-photo-ethereal-burgundy-bag",
+            "src": "jane-outcome-photo-close-face",
             "alt": {
-              "en": "Close portrait of Jane lying down, one hand holding the twisted handles of the burgundy bag above her head.",
-              "fr": "Portrait serré de Jane allongée, une main tenant les anses torsadées du sac bordeaux au-dessus de sa tête."
+              "en": "Close portrait of Jane lying down, the burgundy bag resting above her face.",
+              "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."
             },
             "span": 12
           }

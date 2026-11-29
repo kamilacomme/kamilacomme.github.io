@@ -2,10 +2,7 @@
   "schemaVersion": 1,
   "note": "Source frame for each generated image, relative to the Jane source folder (default ~/Downloads/Jane). Sources are read only. An entry is a path, or {\"file\", \"crop\": {x, y, w, h}} (fractions) for a cropped copy. Only frames assigned to chapters are listed.",
   "images": {
-    "jane-campaign-photo-basalt-movement": "final images/bag and Jane/jane basalt movement horizontal.jpg",
-    "jane-campaign-photo-tree-roots": "Extra generations idk if to use/Model_posing_among_tree_roots_9332d14a_2K.jpg",
-    "jane-campaign-photo-mossbound-silk": "Extra generations idk if to use/Mossbound Elegance in Ivory Silk.png",
-    "jane-beyond-the-product-photo-stacked-boxes-horizontal": "final images/bag & packaging/bag, box and papers/stacked boxes studio horizontal.jpg",
+    "jane-beyond-the-product-photo-stacked-boxes-horizontal": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
     "jane-beyond-the-product-photo-bag-in-box": "final images/bag & packaging/bag, box and papers/bag in a box studio.png",
     "jane-beyond-the-product-photo-dust-bag-and-box": "final images/bag & packaging/bag, box and papers/dust bag and box studio.png",
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": "final images/bag & packaging/bag details/tag on a bag studio horiz.jpg",
@@ -46,32 +43,19 @@
     "jane-designing-with-ai-result-moss-texture": "Ошибки/текстуры/мох хорошая текстура juxtaposition повторка.png",
     "jane-designing-with-ai-error-basalt-texture": "Ошибки/текстуры/базальт и платье плохая текстура (juxtaposition).jpg",
     "jane-designing-with-ai-result-basalt-texture": "Ошибки/текстуры/базальт и платье хорошая текстура (juxtaposition).jpg",
-    "jane-designing-with-ai-error-face-and-rings": {
-      "file": "Ошибки/урашения и лицо/неправильно лицо два кольца и сережка juxtaposition.jpg",
-      "crop": {
-        "x": 0.38,
-        "y": 0,
-        "w": 0.62,
-        "h": 1
-      }
-    },
-    "jane-designing-with-ai-result-face-and-ring": {
-      "file": "Ошибки/урашения и лицо/правильно лицо кольцо и сережка juxtaposition.jpg",
-      "crop": {
-        "x": 0.38,
-        "y": 0,
-        "w": 0.62,
-        "h": 1
-      }
-    },
     "jane-designing-with-ai-ref-model-front-face": "Model/model front face.png",
     "jane-designing-with-ai-ref-hand-with-ring": "Model/jane hand with ring.png",
     "jane-designing-with-ai-error-bag-in-box": "Ошибки/положение сумки в коробке/плохое положение сумки - наклонена и парит(juxtaposition) + доп лямка.jpg",
     "jane-designing-with-ai-result-bag-in-box": "Ошибки/положение сумки в коробке/хорошее положение сумки (juxtaposition).jpg",
     "jane-outcome-photo-forest-standing": "final images/bag and Jane/jane forest standing.png",
     "jane-outcome-photo-bag-on-heel": "final images/bag & packaging/bag details/bag studio on the heel.png",
-    "jane-reveal-photo-close-face": "final images/bag and Jane/jane_studio_close_face_vertical.png_1a5022e2_2K.jpg",
-    "jane-campaign-photo-tree-roots-horizontal": "Extra generations idk if to use/Model_posing_among_tree_roots_9332d14a_2K.jpg_b64a81a3_2K horiz.jpg",
-    "jane-outcome-photo-ethereal-burgundy-bag": "Extra generations idk if to use/Эфирный портрет с бордовой сумкой copy.png"
+    "jane-reveal-photo-model-behind-bag": "Extra generations idk if to use/Модель за бордовой сумкой.png",
+    "jane-campaign-photo-cream-dress-horizontal": "final images/bag and Jane/wind final/Модель_в_кремовом_платье_среди_9f065c99_гориз.jpg",
+    "jane-campaign-photo-proportions-basalt": "final images/bag and Jane/jane with bag cool proportions basalt.png",
+    "jane-campaign-photo-bag-in-roots": "final images/bag & packaging/bag details/bag studio in the roots.png",
+    "jane-campaign-photo-tree-roots-improved": "final images/bag and Jane/Improve_image_quality_c3bc9dca_2K.jpg",
+    "jane-outcome-photo-close-face": "final images/bag and Jane/jane_studio_close_face_vertical.png_1a5022e2_2K.jpg",
+    "jane-designing-with-ai-error-face-vertical": "Ошибки/урашения и лицо/неправильно лицо верт.jpg",
+    "jane-designing-with-ai-result-face-vertical": "Ошибки/урашения и лицо/правильно лицо верт.jpg"
   }
 }

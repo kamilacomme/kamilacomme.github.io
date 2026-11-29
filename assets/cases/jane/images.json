@@ -30,12 +30,13 @@
       ]
     },
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": {
-      "width": 1200,
-      "height": 896,
+      "width": 2400,
+      "height": 1792,
       "widths": [
         640,
         1024,
-        1200
+        1600,
+        2400
       ]
     },
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
@@ -47,37 +48,34 @@
         1200
       ]
     },
-    "jane-campaign-photo-basalt-movement": {
-      "width": 2400,
-      "height": 1792,
+    "jane-campaign-photo-bag-in-roots": {
+      "width": 888,
+      "height": 1134,
+      "widths": [
+        640,
+        888
+      ]
+    },
+    "jane-campaign-photo-cream-dress-horizontal": {
+      "width": 1667,
+      "height": 1244,
       "widths": [
         640,
         1024,
-        1600,
-        2400
+        1600
       ]
     },
-    "jane-campaign-photo-mossbound-silk": {
-      "width": 1024,
-      "height": 1536,
+    "jane-campaign-photo-proportions-basalt": {
+      "width": 1122,
+      "height": 1402,
       "widths": [
         640,
         1024
       ]
     },
-    "jane-campaign-photo-tree-roots": {
-      "width": 1792,
-      "height": 2400,
-      "widths": [
-        640,
-        1024,
-        1600,
-        1792
-      ]
-    },
-    "jane-campaign-photo-tree-roots-horizontal": {
-      "width": 2771,
-      "height": 1849,
+    "jane-campaign-photo-tree-roots-improved": {
+      "width": 2400,
+      "height": 1792,
       "widths": [
         640,
         1024,
@@ -111,13 +109,11 @@
         1919
       ]
     },
-    "jane-designing-with-ai-error-face-and-rings": {
-      "width": 1379,
-      "height": 1100,
+    "jane-designing-with-ai-error-face-vertical": {
+      "width": 574,
+      "height": 768,
       "widths": [
-        640,
-        1024,
-        1379
+        574
       ]
     },
     "jane-designing-with-ai-error-moss-texture": {
@@ -192,12 +188,11 @@
         1919
       ]
     },
-    "jane-designing-with-ai-result-face-and-ring": {
-      "width": 903,
-      "height": 720,
+    "jane-designing-with-ai-result-face-vertical": {
+      "width": 574,
+      "height": 768,
       "widths": [
-        640,
-        903
+        574
       ]
     },
     "jane-designing-with-ai-result-moss-texture": {
@@ -358,13 +353,14 @@
         1024
       ]
     },
-    "jane-outcome-photo-ethereal-burgundy-bag": {
-      "width": 1452,
-      "height": 1083,
+    "jane-outcome-photo-close-face": {
+      "width": 2400,
+      "height": 1792,
       "widths": [
         640,
         1024,
-        1452
+        1600,
+        2400
       ]
     },
     "jane-outcome-photo-forest-standing": {
@@ -376,14 +372,13 @@
         1178
       ]
     },
-    "jane-reveal-photo-close-face": {
-      "width": 2400,
-      "height": 1792,
+    "jane-reveal-photo-model-behind-bag": {
+      "width": 1678,
+      "height": 937,
       "widths": [
         640,
         1024,
-        1600,
-        2400
+        1600
       ]
     }
   }

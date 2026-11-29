@@ -272,9 +272,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'chapter-intro'(block) {
-      // An intro of 6 columns or less ties short words to the next one, like text-6.
-      const tie = block.span !== undefined && block.span <= 6 ? noHang : undefined;
-      return `<div class="kc-case-cols kc-case-intro-wrap"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-intro', 'kc-case-intro', tie)}</div>`;
+      // A narrow intro (6 columns or less) ties short words to the next one, like text-6, and is marked for the
+      // tablet portrait rule of styles/case-blocks.css.
+      const narrow = block.span !== undefined && block.span <= 6;
+      return `<div class="kc-case-cols kc-case-intro-wrap"${narrow ? ' data-narrow' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-intro', 'kc-case-intro', narrow ? noHang : undefined)}</div>`;
     },
 
     'image-full'(block) {

@@ -405,6 +405,14 @@ test('layout rule row-captions: all frames of a row have a caption with the same
   assert.deepEqual(trio, ['row-captions']);
 });
 
+test('chapter-intro: only a span of 6 or less is marked narrow (all 12 columns on a tablet portrait) and tied', () => {
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
+  const intro = span => render['chapter-intro']({ type: 'chapter-intro', text: { en: 'The map.', fr: 'La carte.' }, ...(span === undefined ? {} : { span }) });
+  assert.match(intro(6), /^<div class="kc-case-cols kc-case-intro-wrap" data-narrow style="--tsp:6;">/);
+  assert.ok(intro(6).includes('La\u00A0carte.'));
+  for (const span of [undefined, 8]) { assert.ok(!intro(span).includes('data-narrow')); assert.ok(intro(span).includes('La carte.')); }
+});
+
 test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the renderer sets --k on the logo cell', () => {
   const logo = extra => ({ src: 'example-outcome-logo-x', format: 'svg', alt: { en: 'a', fr: 'a' }, ...extra });
   const check = (image, type = 'logo-showcase') => { const d = clone(example); d.chapters.at(-1).blocks.push(type === 'logo-showcase' ? { type, images: [image] } : { type: 'image-full', image }); return validateCaseFormat(d); };

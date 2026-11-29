@@ -216,6 +216,10 @@
                 "en": "The bag half out of its cream dust bag, the intertwined handles trailing across the surface.",
                 "fr": "Le sac à moitié sorti de sa housse crème, les anses entrelacées étalées sur la surface."
               },
+              "caption": {
+                "en": "Bag and dust bag.",
+                "fr": "Le sac et sa housse."
+              },
               "span": 8
             }
           ]
@@ -268,7 +272,7 @@
             {
               "src": "jane-identity-logo-symbol",
               "format": "svg",
-              "scale": 0.7,
+              "scale": 0.35,
               "alt": {
                 "en": "The sign: a heart and a tropical leaf in one.",
                 "fr": "Le signe : un cœur et une feuille tropicale en un seul trait."
@@ -411,10 +415,6 @@
                 "en": "Twisting wild vines.",
                 "fr": "Lianes sauvages enroulées."
               },
-              "caption": {
-                "en": "Rough wood vs. smooth burgundy leather.",
-                "fr": "Bois brut contre cuir bordeaux lisse."
-              },
               "span": 3
             },
             {
@@ -470,6 +470,10 @@
               "alt": {
                 "en": "Construction sketches of the bag in three configurations: basic, folded and backpack.",
                 "fr": "Croquis de construction du sac en trois configurations : de base, rangée et sac à dos."
+              },
+              "caption": {
+                "en": "Three configurations",
+                "fr": "Trois configurations"
               }
             },
             {

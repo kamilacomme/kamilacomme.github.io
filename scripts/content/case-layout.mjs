@@ -167,7 +167,8 @@ export function layoutIssues(data, manifest = {}) {
         case 'detail-grid': checkRows((block.items ?? []).map(item => item?.image ?? {}), 'detail grid'); break;
         case 'outcome-montage': checkRows(block.images ?? [], 'montage'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
         case 'logo-showcase': checkRows(block.images ?? [], 'logos'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
-        case 'palette-swatches': if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
+        // The caption of a palette is one line under the strips, up to the full 12 columns (Kamila, 2026-11-29).
+        case 'palette-swatches': if (block.text) checkText(block.span ?? TEXT_MAX, 12, 'text'); break;
         case 'annotated-image': add('annotated-image', mainName(block.image) ?? null, 'deprecated block: replace with a frame and plain text (no call-outs)'); break;
         default: break; // hero-reveal, ai-episode, chapter-menu, principles-list: own layout, not checked.
       }

@@ -129,7 +129,7 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `mobile-pair-caption` | a frame caption longer than 40 characters (either language) in an `image-pair` with `mobile: "pair"`: use one caption for the whole pair (warning) |
 | `mobile-pair` | `mobile: "pair"` on an `image-pair` that does not have exactly two vertical frames (warning; an art-directed frame counts as vertical) |
 | `vertical-alone` | a vertical frame alone in the centre (an `image-full`); a vertical stays 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair |
-| `text-too-wide` | body text wider than 6 columns, a chapter intro wider than 8 |
+| `text-too-wide` | body text wider than 6 columns, a chapter intro wider than 8 (the caption of a palette may be 12) |
 | `annotated-image` | the deprecated block is used |
 
 Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches and `principles-list` (own layout). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.

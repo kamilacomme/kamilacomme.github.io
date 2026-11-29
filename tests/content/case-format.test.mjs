@@ -246,7 +246,8 @@ test('layout rule text-too-wide: body text up to 6, chapter intro up to 8', () =
   assert.deepEqual(rulesOf([{ type: 'chapter-intro', text: { en: '', fr: '' } }]), []);
   assert.deepEqual(rulesOf([{ type: 'chapter-intro', span: 12, text: { en: '', fr: '' } }]), ['text-too-wide']);
   assert.ok(rulesOf([{ type: 'text-image', side: 'left', text: { en: '', fr: '' }, span: 8, image: frame('photo', 'wide', { span: 4 }) }]).includes('text-too-wide'));
-  assert.deepEqual(rulesOf([{ type: 'palette-swatches', swatches: [], text: { en: '', fr: '' }, span: 8 }]), ['text-too-wide']);
+  assert.deepEqual(rulesOf([{ type: 'logo-showcase', images: [], text: { en: '', fr: '' }, span: 8 }]).filter(r => r === 'text-too-wide'), ['text-too-wide']);
+  assert.deepEqual(rulesOf([{ type: 'palette-swatches', swatches: [], text: { en: '', fr: '' }, span: 12 }]), [], 'a palette caption may run the full 12 columns');
 });
 
 test('layout rule annotated-image: the block is deprecated', () => {

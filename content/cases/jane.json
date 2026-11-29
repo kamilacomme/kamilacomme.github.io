@@ -64,10 +64,9 @@
               "en": "Jane looking out from behind the burgundy bag, her hands holding it across her face.",
               "fr": "Jane regarde derrière le sac bordeaux, qu'elle tient des deux mains devant son visage."
             },
-            "src": "jane-reveal-photo-model-behind-bag",
-            "focusMobile": {
-              "x": 0.42,
-              "y": 0.5
+            "art": {
+              "horizontal": "jane-reveal-photo-model-behind-bag-horizontal",
+              "vertical": "jane-reveal-photo-model-behind-bag-vertical"
             }
           }
         },
@@ -100,10 +99,10 @@
         {
           "type": "image-full",
           "image": {
-            "src": "jane-campaign-photo-cream-dress-horizontal",
+            "src": "jane-campaign-photo-back-blur",
             "alt": {
-              "en": "Jane in a cream dress walking across dark cracked basalt, the bag swinging at her side.",
-              "fr": "Jane en robe crème marchant sur du basalte noir fissuré, le sac qui se balance à son côté."
+              "en": "Jane in a cream dress striding between black basalt rocks, the bag at her side, a soft blur of light trailing behind her.",
+              "fr": "Jane en robe crème marchant entre des rochers de basalte noir, le sac à son côté, un léger flou de lumière dans son sillage."
             },
             "span": 12
           }
@@ -635,7 +634,7 @@
           },
           "before": [
             {
-              "src": "jane-designing-with-ai-error-moss-texture",
+              "src": "jane-designing-with-ai-error-moss-vertical",
               "alt": {
                 "en": "The frame where the moss looks like plastic clumps.",
                 "fr": "L'image où la mousse ressemble à des touffes de plastique."
@@ -652,7 +651,7 @@
           },
           "after": [
             {
-              "src": "jane-designing-with-ai-result-moss-texture",
+              "src": "jane-designing-with-ai-result-moss-vertical",
               "alt": {
                 "en": "The corrected frame with dense, velvety moss.",
                 "fr": "L'image corrigée avec une mousse dense et veloutée."

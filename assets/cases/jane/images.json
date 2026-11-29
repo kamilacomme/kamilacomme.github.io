@@ -48,21 +48,22 @@
         1200
       ]
     },
+    "jane-campaign-photo-back-blur": {
+      "width": 2400,
+      "height": 1792,
+      "widths": [
+        640,
+        1024,
+        1600,
+        2400
+      ]
+    },
     "jane-campaign-photo-bag-in-roots": {
       "width": 888,
       "height": 1134,
       "widths": [
         640,
         888
-      ]
-    },
-    "jane-campaign-photo-cream-dress-horizontal": {
-      "width": 1667,
-      "height": 1244,
-      "widths": [
-        640,
-        1024,
-        1600
       ]
     },
     "jane-campaign-photo-proportions-basalt": {
@@ -116,13 +117,12 @@
         574
       ]
     },
-    "jane-designing-with-ai-error-moss-texture": {
-      "width": 1535,
-      "height": 1024,
+    "jane-designing-with-ai-error-moss-vertical": {
+      "width": 1083,
+      "height": 1452,
       "widths": [
         640,
-        1024,
-        1535
+        1024
       ]
     },
     "jane-designing-with-ai-ref-hand-with-ring": {
@@ -195,13 +195,14 @@
         574
       ]
     },
-    "jane-designing-with-ai-result-moss-texture": {
-      "width": 1535,
-      "height": 1024,
+    "jane-designing-with-ai-result-moss-vertical": {
+      "width": 1792,
+      "height": 2400,
       "widths": [
         640,
         1024,
-        1535
+        1600,
+        1792
       ]
     },
     "jane-identity-detail-charm": {
@@ -372,13 +373,21 @@
         1178
       ]
     },
-    "jane-reveal-photo-model-behind-bag": {
+    "jane-reveal-photo-model-behind-bag-horizontal": {
       "width": 1678,
       "height": 937,
       "widths": [
         640,
         1024,
         1600
+      ]
+    },
+    "jane-reveal-photo-model-behind-bag-vertical": {
+      "width": 896,
+      "height": 1200,
+      "widths": [
+        640,
+        896
       ]
     }
   }

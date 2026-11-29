@@ -39,8 +39,6 @@
     "jane-designing-with-ai-ref-sketch-folded-three-quarter": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/folded config for prompts/sketch folded 3:4.jpg",
     "jane-designing-with-ai-ref-sketch-folded-front-back": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/folded config for prompts/sketch folded front:back.jpg",
     "jane-designing-with-ai-ref-sketch-folded-side": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/folded config for prompts/sketch folded side.jpg",
-    "jane-designing-with-ai-error-moss-texture": "Ошибки/текстуры/мох плохая текстура juxtaposition.png",
-    "jane-designing-with-ai-result-moss-texture": "Ошибки/текстуры/мох хорошая текстура juxtaposition повторка.png",
     "jane-designing-with-ai-error-basalt-texture": "Ошибки/текстуры/базальт и платье плохая текстура (juxtaposition).jpg",
     "jane-designing-with-ai-result-basalt-texture": "Ошибки/текстуры/базальт и платье хорошая текстура (juxtaposition).jpg",
     "jane-designing-with-ai-ref-model-front-face": "Model/model front face.png",
@@ -49,13 +47,16 @@
     "jane-designing-with-ai-result-bag-in-box": "Ошибки/положение сумки в коробке/хорошее положение сумки (juxtaposition).jpg",
     "jane-outcome-photo-forest-standing": "final images/bag and Jane/jane forest standing.png",
     "jane-outcome-photo-bag-on-heel": "final images/bag & packaging/bag details/bag studio on the heel.png",
-    "jane-reveal-photo-model-behind-bag": "Extra generations idk if to use/Модель за бордовой сумкой.png",
-    "jane-campaign-photo-cream-dress-horizontal": "final images/bag and Jane/wind final/Модель_в_кремовом_платье_среди_9f065c99_гориз.jpg",
+    "jane-reveal-photo-model-behind-bag-horizontal": "Extra generations idk if to use/Модель за бордовой сумкой.png",
     "jane-campaign-photo-proportions-basalt": "final images/bag and Jane/jane with bag cool proportions basalt.png",
     "jane-campaign-photo-bag-in-roots": "final images/bag & packaging/bag details/bag studio in the roots.png",
     "jane-campaign-photo-tree-roots-improved": "final images/bag and Jane/Improve_image_quality_c3bc9dca_2K.jpg",
     "jane-outcome-photo-close-face": "final images/bag and Jane/jane_studio_close_face_vertical.png_1a5022e2_2K.jpg",
     "jane-designing-with-ai-error-face-vertical": "Ошибки/урашения и лицо/неправильно лицо верт.jpg",
-    "jane-designing-with-ai-result-face-vertical": "Ошибки/урашения и лицо/правильно лицо верт.jpg"
+    "jane-designing-with-ai-result-face-vertical": "Ошибки/урашения и лицо/правильно лицо верт.jpg",
+    "jane-reveal-photo-model-behind-bag-vertical": "Extra generations idk if to use/Модель_за_бордовой_сумкой_млбил.jpg",
+    "jane-campaign-photo-back-blur": "Ошибки/текстуры/only back blur.jpg",
+    "jane-designing-with-ai-error-moss-vertical": "Ошибки/текстуры/мох плохой.png",
+    "jane-designing-with-ai-result-moss-vertical": "Ошибки/текстуры/мох хороший.jpg"
   }
 }

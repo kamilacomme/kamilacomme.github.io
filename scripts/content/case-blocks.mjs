@@ -137,10 +137,13 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       + `<img src="/assets/cases/${caseId}/${image.src}-${entry.widths.at(-1)}.webp" style="${pos}" width="${entry.width}" height="${entry.height}" alt="" loading="lazy" decoding="async"></div>${label}</div>`;
   }
 
+  /** Palette captions: a short article or preposition is tied to the next word with a no-break space (words unchanged). */
+  const HANGING = /(?<=^|[\s(«])(le|la|les|un|une|des|de|du|à|au|aux|en|et|ou|ni|y|a|an|the|of|to|in|on|at|and|or|is|as|by) +/gi;
+  const noHang = str => str.replace(HANGING, '$1\u00A0');
   /** Body text: one paragraph per blank line; a skeleton while it is a placeholder. */
-  function paragraphs(value, className, skeletonClass) {
+  function paragraphs(value, className, skeletonClass, transform = x => x) {
     const t = pick(value, locale);
-    if (t) return t.text.split(/\n{2,}/).map(part => `<p class="${className}"${langAttr(t)}>${esc(part)}</p>`).join('');
+    if (t) return t.text.split(/\n{2,}/).map(part => `<p class="${className}"${langAttr(t)}>${esc(transform(part))}</p>`).join('');
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   /** A row of figures whose cells share one size (see styles/case-blocks.css, .kc-case-row). */
@@ -195,8 +198,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   }
   /** Same hint for every frame of a row of n frames without authored spans (see styles/case-blocks.css). */
   const rowSizes = n => `(min-width: 800px) ${pct(1, perRowFor(n))}, (min-width: 500px) ${n === 1 ? '100vw' : '50vw'}, 100vw`;
-  const withText = (body, value, span) => {
-    const copy = paragraphs(value, 'kc-case-text', 'kc-case-text');
+  const withText = (body, value, span, transform) => {
+    const copy = paragraphs(value, 'kc-case-text', 'kc-case-text', transform);
     return copy ? `<div class="kc-case-stack kc-case-cols"${span !== undefined ? ` style="${spanVars(span, 'tsp')}"` : ''}>${body}${copy}</div>` : body;
   };
   /** Rows of sequence, detail-grid and outcome-montage: one grid, frames side by side from their spans. */
@@ -303,7 +306,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         const chip = sw.hex ? `<span class="kc-case-swatch-chip" style="background:${attr(sw.hex)}"></span>` : `<span class="kc-case-swatch-chip kc-case-ph" aria-hidden="true" data-placeholder></span>`;
         return `<li class="kc-case-swatch">${chip}${text(sw.name, 'p', 'kc-case-caption kc-case-swatch-name', 'kc-case-caption')}${sw.hex ? `<span class="kc-case-label">${esc(sw.hex)}</span>` : ''}</li>`;
       });
-      return withText(`<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`, block.text, block.span);
+      return withText(`<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`, block.text, block.span, noHang);
     },
 
     'annotated-image'(block) {

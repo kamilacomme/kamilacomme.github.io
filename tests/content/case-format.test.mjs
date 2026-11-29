@@ -332,13 +332,16 @@ const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
   assert.deepEqual(layoutIssues(jane, janeManifest), []);
-  const outcome = jane.chapters.find(c => c.id === 'outcome').blocks.find(b => b.type === 'outcome-montage');
-  assert.equal(outcome.images.length, 8);
-  assert.ok(outcome.images.every(image => image.span === 6), 'pairs of 6 + 6');
+  // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
+  const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
+  assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
+  assert.deepEqual(outcomeBlocks.slice(0, 2).map(b => b.type), ['image-pair', 'image-full']);
+  assert.equal(outcomeBlocks[1].image.span, 12);
   const campaign = jane.chapters.find(c => c.id === 'campaign').blocks.map(b => b.type);
-  assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
-  const beyond = jane.chapters.find(c => c.id === 'beyond-the-product').blocks.find(b => b.type === 'image-pair' && b.images[0].span === 4);
-  assert.deepEqual(beyond.images.map(i => i.span), [4, 8]);
+  assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
+  const beyondBlocks = jane.chapters.find(c => c.id === 'beyond-the-product').blocks;
+  assert.deepEqual(beyondBlocks.map(b => b.type), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
+  assert.equal(beyondBlocks[1].image.span, 12);
   const nature = jane.chapters.find(c => c.id === 'nature-to-form').blocks.find(b => b.type === 'image-row-3');
   assert.deepEqual(nature.images.map(i => i.span), [3, 3, 6]);
   assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'sequence' && c.id === 'beyond-the-product')), 'the sequence of beyond-the-product is gone');

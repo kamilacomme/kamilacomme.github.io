@@ -371,7 +371,8 @@
 .kc-case-swatch { display: grid; row-gap: var(--space-half); align-content: start; }
 .kc-case-swatch-chip {
   display: block;
-  aspect-ratio: 1 / 1;
+  /* Low strips: 128px (--space-16), the nearest spacing token to half of the former square chip. */
+  height: var(--space-16);
   margin-bottom: var(--space-1);
   border-radius: var(--radius);
   background: var(--surface-muted);

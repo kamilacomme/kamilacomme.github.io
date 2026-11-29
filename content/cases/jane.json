@@ -99,10 +99,10 @@
         {
           "type": "image-full",
           "image": {
-            "src": "jane-campaign-photo-back-blur",
+            "src": "jane-campaign-photo-tree-roots-improved",
             "alt": {
-              "en": "Jane in a cream dress striding between black basalt rocks, the bag at her side, a soft blur of light trailing behind her.",
-              "fr": "Jane en robe crème marchant entre des rochers de basalte noir, le sac à son côté, un léger flou de lumière dans son sillage."
+              "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
+              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
             },
             "span": 12
           }
@@ -129,10 +129,10 @@
         {
           "type": "image-full",
           "image": {
-            "src": "jane-campaign-photo-tree-roots-improved",
+            "src": "jane-campaign-photo-back-blur",
             "alt": {
-              "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
-              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
+              "en": "Jane in a cream dress striding between black basalt rocks, the bag at her side, a soft blur of light trailing behind her.",
+              "fr": "Jane en robe crème marchant entre des rochers de basalte noir, le sac à son côté, un léger flou de lumière dans son sillage."
             },
             "span": 12
           }

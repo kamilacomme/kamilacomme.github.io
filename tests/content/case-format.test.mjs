@@ -14,10 +14,10 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 
-test('the example case uses all 15 block types and passes both levels', () => {
+test('the example case uses all 16 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 15);
+  assert.equal(used.size, 16);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -332,7 +332,9 @@ test('the example page shows both pair captions: one for the pair, and two short
 const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
-  assert.deepEqual(layoutIssues(jane, janeManifest), []);
+  // Task 07 added the row-captions rule; Jane is not changed by it. These four rows are reported to Kamila, nothing else may appear.
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), [
+    'beyond-the-product/3:row-captions', 'identity/4:row-captions', 'multiple-forms/1:row-captions', 'nature-to-form/1:row-captions']);
   // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
   const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
@@ -367,4 +369,50 @@ test('outcome-montage with spans of 6: rows are packed in pairs, each row keeps 
   // A single row keeps the block-level scheme (no per-cell sizes).
   const single = render['outcome-montage']({ type: 'outcome-montage', images: images.slice(0, 2).concat(images[2]).map((i, k) => ({ ...i, span: 4 })) });
   assert.ok(!/<figure class="kc-case-cell"[^>]*--shared/.test(single));
+});
+
+// Task 07: text-6, row captions, logo scale.
+test('text-6: width 6 (default) or 8, nothing else; the layout check allows 8 and flags 12', () => {
+  const block = span => ({ type: 'text-6', text: { en: 'Text.', fr: 'Texte.' }, ...(span === undefined ? {} : { span }) });
+  const check = span => { const d = clone(example); d.chapters.at(-1).blocks.push(block(span)); return validateCaseFormat(d); };
+  assert.deepEqual(check(undefined), []);
+  assert.deepEqual(check(6), []);
+  assert.deepEqual(check(8), []);
+  assert.ok(check(12).some(e => /text-6 width must be 6/.test(e)));
+  assert.ok(check(4).some(e => /text-6 width must be 6/.test(e)));
+  assert.deepEqual(rulesOf([block()]), []);
+  assert.deepEqual(rulesOf([block(8)]), []);
+});
+
+test('text-6: renders a 6-column text (span variable only for 8) and ties short words with no-break spaces', () => {
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
+  const html6 = render['text-6']({ type: 'text-6', text: { en: 'The map of the sea.', fr: 'La carte de la mer à voir.' } });
+  assert.match(html6, /^<div class="kc-case-text6 kc-case-cols"><p class="kc-case-text"/);
+  assert.ok(!html6.includes('--tsp'));
+  assert.ok(html6.includes('La\u00A0carte de\u00A0la\u00A0mer à\u00A0voir.'));
+  const html8 = render['text-6']({ type: 'text-6', span: 8, text: { en: 'Text.', fr: 'Texte.' } });
+  assert.ok(html8.includes('style="--tsp:8;"'));
+});
+
+test('layout rule row-captions: all frames of a row have a caption with the same number of lines, or none does', () => {
+  const cap = (en, fr = en) => ({ caption: { en, fr } });
+  const pair = (a, b) => rulesOf([{ type: 'image-pair', images: [frame('photo', 'wide', a), frame('photo', 'wide', b)] }]);
+  assert.deepEqual(pair({}, {}), [], 'no captions');
+  assert.deepEqual(pair(cap('Box.'), cap('Dust bag.')), [], 'both short');
+  assert.deepEqual(pair(cap('Box.'), {}), ['row-captions'], 'one of two');
+  assert.deepEqual(pair(cap('Box.'), cap('A caption that runs on for a long time, long enough to need several lines on a desktop in a column of six, and then some more words so that it must wrap again and again.')), ['row-captions'], 'one line against several');
+  const trio = rulesOf([{ type: 'image-row-3', images: [cap('A'), {}, cap('C')].map(c => frame('photo', 'wide', c)) }]);
+  assert.deepEqual(trio, ['row-captions']);
+});
+
+test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the renderer sets --k on the logo cell', () => {
+  const logo = extra => ({ src: 'example-outcome-logo-x', format: 'svg', alt: { en: 'a', fr: 'a' }, ...extra });
+  const check = (image, type = 'logo-showcase') => { const d = clone(example); d.chapters.at(-1).blocks.push(type === 'logo-showcase' ? { type, images: [image] } : { type: 'image-full', image }); return validateCaseFormat(d); };
+  assert.deepEqual(check(logo({ scale: 0.7 })), []);
+  assert.ok(check(logo({ scale: 2 })).some(e => /scale/.test(e)));
+  assert.ok(check(logo({ scale: 'big' })).some(e => /scale/.test(e)));
+  assert.ok(check(logo({ scale: 0.7 }), 'image-full').some(e => /scale/.test(e)));
+  const render = createBlockRenderer({ caseId: 'example', chapterIds: ['outcome'], locale: 'en', manifest: { 'example-outcome-logo-x': { format: 'svg', width: 100, height: 40, widths: [100] } }, escapeText: t => t, escapeAttribute: t => t });
+  assert.match(render['logo-showcase']({ type: 'logo-showcase', images: [logo({ scale: 0.7 })] }), /<figure class="kc-case-cell kc-case-logo" style="--k:0.7;"/);
+  assert.match(render['logo-showcase']({ type: 'logo-showcase', images: [logo({})] }), /<figure class="kc-case-cell kc-case-logo">/);
 });

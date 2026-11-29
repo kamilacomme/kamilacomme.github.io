@@ -12,6 +12,24 @@ export const MAX_PER_ROW = 4;
 export const TEXT_MAX = 6;
 export const INTRO_MAX = 8;
 export const MOBILE_PAIR_CAPTION_MAX = 40;
+// Frame captions: Inter 14px (--kc-type-body); the estimate of lines on a 1440px desktop (12 columns of 92.67px, 24px gutters)
+// uses an average glyph width of 0.52em and greedy word wrapping. It is an estimate, not a measurement.
+const CAPTION_SIZE = 14;
+const CAPTION_EM = 0.52;
+const DESKTOP_COLUMN = 92.67;
+const DESKTOP_GUTTER = 24;
+export const columnsWidth = cols => cols * DESKTOP_COLUMN + (cols - 1) * DESKTOP_GUTTER;
+export function captionLines(text, widthPx) {
+  const perLine = Math.floor(widthPx / (CAPTION_SIZE * CAPTION_EM));
+  let lines = 1, used = 0;
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const len = [...word].length;
+    if (used === 0) used = len;
+    else if (used + 1 + len <= perLine) used += 1 + len;
+    else { lines += 1; used = len; }
+  }
+  return lines;
+}
 
 /** Widths used when the data gives no span (the layout of each block today). */
 export const DEFAULT_SPANS = {
@@ -20,6 +38,7 @@ export const DEFAULT_SPANS = {
   'image-row-3': '4 + 4 + 4',
   'text-image': 'text 6 + image 6',
   'chapter-intro': 'text 8',
+  'text-6': 'text 6 (or 8)',
   'rows': 'sequence, detail-grid, outcome-montage, logo-showcase: up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row',
   'text': 'text of logo-showcase, palette-swatches, sequence, outcome-montage: 6',
 };
@@ -37,6 +56,7 @@ export const RULES = {
   'row-four-not-aux': 'Four frames in a row only for supporting frames',
   'mobile-pair': 'mobile: "pair" is for exactly two frames that are both vertical (an art-directed frame counts as vertical: a phone shows its vertical file)',
   'mobile-pair-caption': 'Under a mobile: "pair" a frame caption is only 2 of 4 columns wide on a phone: keep it to 40 characters (either language), or use one caption for the whole pair',
+  'row-captions': 'In one row either every frame has a caption and the captions run to the same number of lines on a desktop, or none has one',
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
   'text-too-wide': `Body text is at most ${TEXT_MAX} columns, a chapter intro at most ${INTRO_MAX}`,
   'annotated-image': 'annotated-image is deprecated: no call-outs over images',
@@ -76,7 +96,7 @@ export function layoutIssues(data, manifest = {}) {
   const frameOf = (image, span) => {
     const d = dims(image);
     const role = roleOf(mainName(image), data.id, chapterIds);
-    return { name: mainName(image) ?? '(placeholder)', span: image?.span ?? span, role, aux: AUX_ROLES.includes(role), portrait: !!d && d[1] > d[0], width: sourceWidth(image) };
+    return { name: mainName(image) ?? '(placeholder)', caption: image?.caption, span: image?.span ?? span, role, aux: AUX_ROLES.includes(role), portrait: !!d && d[1] > d[0], width: sourceWidth(image) };
   };
   let bleeds = 0;
 
@@ -93,6 +113,16 @@ export function layoutIssues(data, manifest = {}) {
       const checkRow = (row, label = 'row') => {
         if (row.length > MAX_PER_ROW) add('row-too-many', null, `${label} has ${row.length} frames (at most ${MAX_PER_ROW})`);
         if (row.length === 4 && row.some(f => !f.aux)) add('row-four-not-aux', row.filter(f => !f.aux).map(f => f.name).join(', '), `${label} of four frames includes frames that are not supporting (${[...new Set(row.filter(f => !f.aux).map(f => f.role ?? '?'))].join(', ')})`);
+        if (row.length > 1) {
+          const have = row.filter(f => f.caption && ['en', 'fr'].some(l => typeof f.caption[l] === 'string' && f.caption[l].trim()));
+          if (have.length && have.length < row.length) {
+            add('row-captions', row.filter(f => !have.includes(f)).map(f => f.name).join(', '), `${label}: ${have.length} of ${row.length} frames have a caption (all or none)`);
+          } else if (have.length) {
+            const perLocale = ['en', 'fr'].map(l => row.map(f => captionLines(f.caption[l] ?? '', columnsWidth(typeof f.span === 'number' ? f.span : 12))));
+            const bad = perLocale.map((lines, i) => (new Set(lines).size > 1 ? `${['EN', 'FR'][i]} ${lines.join(' / ')} lines` : null)).filter(Boolean);
+            if (bad.length) add('row-captions', row.map(f => f.name).join(', '), `${label}: captions run to different numbers of lines on a desktop (${bad.join('; ')}, estimated)`);
+          }
+        }
         const sum = row.reduce((s, f) => s + (typeof f.span === 'number' ? f.span : 12), 0);
         if (sum !== 12) add('row-sum', row.map(f => f.name).join(', '), `${label} widths ${row.map(f => f.span).join(' + ')} = ${sum}, not 12`);
       };
@@ -162,9 +192,10 @@ export function layoutIssues(data, manifest = {}) {
           if (sum !== 12) add('row-sum', f.name, `text ${text} + image ${f.span} = ${sum}, not 12`);
           break;
         }
+        case 'text-6': checkText(block.span ?? TEXT_MAX, INTRO_MAX, 'text'); break;
         case 'chapter-intro': checkText(block.span ?? INTRO_MAX, INTRO_MAX, 'chapter intro'); break;
         case 'sequence': checkRows(block.images ?? [], 'sequence'); if (block.caption) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'caption'); break;
-        case 'detail-grid': checkRows((block.items ?? []).map(item => item?.image ?? {}), 'detail grid'); break;
+        case 'detail-grid': checkRows((block.items ?? []).map(item => ({ ...(item?.image ?? {}), caption: item?.text })), 'detail grid'); break;
         case 'outcome-montage': checkRows(block.images ?? [], 'montage'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
         case 'logo-showcase': checkRows(block.images ?? [], 'logos'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
         // The caption of a palette is one line under the strips, up to the full 12 columns (Kamila, 2026-11-29).

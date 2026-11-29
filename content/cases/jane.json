@@ -242,6 +242,7 @@
             {
               "src": "jane-identity-logo-vertical",
               "format": "svg",
+              "scale": 0.65,
               "alt": {
                 "en": "Trouve ta Jane logo, vertical version.",
                 "fr": "Logo Trouve ta Jane, version verticale."
@@ -254,6 +255,7 @@
             {
               "src": "jane-identity-logo-horizontal",
               "format": "svg",
+              "scale": 1.1,
               "alt": {
                 "en": "Trouve ta Jane logo, horizontal version.",
                 "fr": "Logo Trouve ta Jane, version horizontale."
@@ -266,6 +268,7 @@
             {
               "src": "jane-identity-logo-symbol",
               "format": "svg",
+              "scale": 0.7,
               "alt": {
                 "en": "The sign: a heart and a tropical leaf in one.",
                 "fr": "Le signe : un cœur et une feuille tropicale en un seul trait."

@@ -448,6 +448,21 @@
             "en": "Result.",
             "fr": "Résultat."
           }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "en": "A text of six columns.",
+            "fr": "Un texte de six colonnes."
+          }
+        },
+        {
+          "type": "text-6",
+          "span": 8,
+          "text": {
+            "en": "A text of eight columns.",
+            "fr": "Un texte de huit colonnes."
+          }
         }
       ]
     }

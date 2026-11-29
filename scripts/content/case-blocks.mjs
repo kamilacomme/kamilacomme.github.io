@@ -259,6 +259,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         + `</article>`;
     },
 
+    'text-6'(block) {
+      // A stand-alone text: 6 columns (or 8) from the left grid line from 40rem, the full width below (styles/case-blocks.css).
+      return `<div class="kc-case-text6 kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div>`;
+    },
+
     'chapter-intro'(block) {
       return `<div class="kc-case-cols kc-case-intro-wrap"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-intro', 'kc-case-intro')}</div>`;
     },
@@ -295,7 +300,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         const inner = !info(image.src) || image.placeholder
           ? `<div class="kc-case-ph kc-case-logo-mark" style="--r:${cssRatio(dims)};--ar:${ar}" aria-hidden="true" data-placeholder></div>`
           : frame(image, image.src).html.replace('kc-case-frame ', 'kc-case-frame kc-case-logo-art ');
-        return `<figure class="kc-case-cell kc-case-logo"${image.span !== undefined ? ` data-authored style="${spanVars(image.span)}"` : ''}><div class="kc-case-logo-frame">${inner}</div>${caption(image.caption)}</figure>`;
+        const k = typeof image.scale === 'number' ? `--k:${image.scale};` : '';
+        const spanStyle = image.span !== undefined ? spanVars(image.span) : '';
+        return `<figure class="kc-case-cell kc-case-logo"${image.span !== undefined ? ' data-authored' : ''}${k || spanStyle ? ` style="${k}${spanStyle}"` : ''}><div class="kc-case-logo-frame">${inner}</div>${caption(image.caption)}</figure>`;
       });
       const authored = block.images.some(image => image.span !== undefined);
       return withText(`<div class="kc-case-logos kc-case-cols" data-n="${block.images.length}"${authored ? ' data-authored' : ''}>${cells.join('')}</div>`, block.text, block.span);

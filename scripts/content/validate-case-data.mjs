@@ -24,6 +24,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 export const BLOCK_TYPES = {
   'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', facts: 'facts?' },
   'chapter-intro': { text: 'L', span: 'span?' },
+  'text-6': { text: 'L', span: 'span?' },
   'image-full': { image: 'I' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?' },
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 } },
@@ -39,7 +40,7 @@ export const BLOCK_TYPES = {
   'chapter-menu': {},
 };
 
-const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span']);
+const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale']);
 // Widths in columns of the 12-column grid; "bleed" (full-bleed) only for the frame of an image-full.
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
 export const SPANS = [...TEXT_SPANS, 'bleed'];
@@ -86,6 +87,10 @@ function checkImage(image, where, report, ctx) {
     else if (!SPANS.includes(image.span)) report.add(`${where}.span`, `must be one of ${TEXT_SPANS.join(', ')} (columns of 12) or "bleed"`);
     else if (image.span === 'bleed' && ctx.blockType !== 'image-full') report.add(`${where}.span`, '"bleed" (full-bleed) is only for the frame of an image-full');
   }
+  if (image.scale !== undefined) {
+    if (ctx.blockType !== 'logo-showcase') report.add(`${where}.scale`, '"scale" (optical size coefficient, default 1) is only for the logos of a logo-showcase');
+    else if (typeof image.scale !== 'number' || !(image.scale >= 0.3 && image.scale <= 1.5)) report.add(`${where}.scale`, 'must be a number from 0.3 to 1.5');
+  }
   if (image.format !== undefined && !IMAGE_FORMATS.includes(image.format)) report.add(`${where}.format`, `must be one of ${IMAGE_FORMATS.join(', ')} (default webp)`);
   if (image.format === 'svg' && image.art) report.add(where, 'an SVG has no art-direction pair');
   // Real proportions for a frame not delivered yet, so the layout is final before the file exists.
@@ -126,7 +131,8 @@ function checkField(kind, value, where, report, ctx) {
       if (spec.max !== undefined && value.length > spec.max) report.add(where, `allows at most ${spec.max} image(s)`);
       return value.forEach((image, i) => checkImage(image, `${where}[${i}]`, report, ctx));
     }
-    case 'span': if (!TEXT_SPANS.includes(value)) report.add(where, `text column width must be one of ${TEXT_SPANS.join(', ')} (columns of 12)`); return;
+    case 'span': if (ctx.blockType === 'text-6') { if (![6, 8].includes(value)) report.add(where, 'text-6 width must be 6 (default) or 8 columns of 12'); return; }
+      if (!TEXT_SPANS.includes(value)) report.add(where, `text column width must be one of ${TEXT_SPANS.join(', ')} (columns of 12)`); return;
     case 'mobile': if (value !== 'pair') report.add(where, 'must be "pair" (two frames stay side by side on a phone) or be left out'); return;
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
     case 'facts': case 'principles': case 'notes': case 'swatches': case 'details': {

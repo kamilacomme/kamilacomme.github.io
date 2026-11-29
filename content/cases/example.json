@@ -97,6 +97,21 @@
           }
         },
         {
+          "type": "text-6",
+          "text": {
+            "en": "Placeholder text. A stand-alone text block, 6 columns wide by default: the left edge sits on the grid line and the lines end on the right edge of the sixth column. Short words such as a, of or to stay with the word that follows them.",
+            "fr": "Texte provisoire. Un bloc de texte autonome, de 6 colonnes par défaut : le bord gauche suit la ligne de la grille et les lignes se terminent au bord droit de la sixième colonne. Les mots courts comme le, de ou à restent avec le mot qui suit."
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "en": "Placeholder text. The same block with span 8, for the introduction of a chapter that needs more room: eight columns on a desktop, the full width on a phone. Short words such as a, of or to stay with the word that follows them.",
+            "fr": "Texte provisoire. Le même bloc avec span 8, pour l'introduction d'un chapitre qui demande plus de place : huit colonnes sur un ordinateur, toute la largeur sur un téléphone. Les mots courts comme le, de ou à restent avec le mot qui suit."
+          },
+          "span": 8
+        },
+        {
           "type": "logo-showcase",
           "images": [
             {
@@ -379,6 +394,10 @@
               "alt": {
                 "en": "Example frame: sketch, second of three",
                 "fr": "Cadre d’exemple : croquis, deuxième de trois"
+              },
+              "caption": {
+                "en": "Placeholder caption: sketch two.",
+                "fr": "Légende provisoire : croquis deux."
               }
             },
             {
@@ -386,6 +405,10 @@
               "alt": {
                 "en": "Example frame: sketch, third of three",
                 "fr": "Cadre d’exemple : croquis, troisième de trois"
+              },
+              "caption": {
+                "en": "Placeholder caption: sketch three.",
+                "fr": "Légende provisoire : croquis trois."
               }
             }
           ]
@@ -409,6 +432,10 @@
               "alt": {
                 "en": "Example frame: vertical photo, second of three",
                 "fr": "Cadre d’exemple : photo verticale, deuxième de trois"
+              },
+              "caption": {
+                "en": "Placeholder caption: vertical two.",
+                "fr": "Légende provisoire : verticale deux."
               }
             },
             {
@@ -416,6 +443,10 @@
               "alt": {
                 "en": "Example frame: vertical photo, third of three",
                 "fr": "Cadre d’exemple : photo verticale, troisième de trois"
+              },
+              "caption": {
+                "en": "Placeholder caption: vertical three.",
+                "fr": "Légende provisoire : verticale trois."
               }
             }
           ]
@@ -541,8 +572,8 @@
                 }
               },
               "text": {
-                "en": "Placeholder caption: four supporting frames, 3 each.",
-                "fr": "Légende provisoire : quatre cadres d’appui, 3 chacun."
+                "en": "Placeholder caption: detail one.",
+                "fr": "Légende provisoire : détail un."
               }
             },
             {

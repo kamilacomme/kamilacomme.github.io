@@ -1,6 +1,6 @@
 # Case-study format
 
-How to fill a case page with materials without changing code. Source of truth for the rules: `scripts/content/validate-case-data.mjs`; full example with all 15 blocks (including an annotation over an SVG logo; `annotated-image` is deprecated): [`tests/content/fixtures/case-example.json`](../tests/content/fixtures/case-example.json).
+How to fill a case page with materials without changing code. Source of truth for the rules: `scripts/content/validate-case-data.mjs`; full example with all 16 blocks (including an annotation over an SVG logo; `annotated-image` is deprecated): [`tests/content/fixtures/case-example.json`](../tests/content/fixtures/case-example.json).
 
 ## Files
 
@@ -66,6 +66,7 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | --- | --- |
 | `hero-reveal` | `title` L, `subtitle` L?, `subtitleLong` L?, `subtitleShort` L?, `image` I, `facts` [{`label` L, `value` L}]? |
 | `chapter-intro` | `text` L, `span`? |
+| `text-6` | `text` L, `span`? (`6` default or `8`) |
 | `image-full` | `image` I |
 | `image-pair` | `images` exactly 2 I, `caption` L? (one caption for the whole pair), `mobile` `"pair"`? (two vertical frames stay side by side on a phone, see [Widths in columns](#widths-in-columns)) |
 | `image-row-3` | `images` exactly 3 I |
@@ -98,6 +99,7 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `image-row-3` | 4 + 4 + 4 (an authored row keeps one height: the frames are cropped to the first authored one) |
 | `text-image` | text 6 + image 6 |
 | `chapter-intro` | text 8 |
+| `text-6` | text 6 (`span: 8` for the introduction of a chapter) |
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
@@ -129,6 +131,7 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `mobile-pair-caption` | a frame caption longer than 40 characters (either language) in an `image-pair` with `mobile: "pair"`: use one caption for the whole pair (warning) |
 | `mobile-pair` | `mobile: "pair"` on an `image-pair` that does not have exactly two vertical frames (warning; an art-directed frame counts as vertical) |
 | `vertical-alone` | a vertical frame alone in the centre (an `image-full`); a vertical stays 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair |
+| `row-captions` | in one row (pair, row of three, a row of `sequence`, `detail-grid`, `outcome-montage` or `logos`) some frames have a caption and others do not, or the captions run to different numbers of lines on a desktop (estimated: Inter 14px, glyph 0.52em, columns of 1440px); the fix is in the content, not by stretching the caption |
 | `text-too-wide` | body text wider than 6 columns, a chapter intro wider than 8 (the caption of a palette may be 12) |
 | `annotated-image` | the deprecated block is used |
 
@@ -154,11 +157,12 @@ All 14 content blocks are built in a neutral classic layout, without polish (`sc
 - **Frames.** Cells crop their image (`object-fit: cover`) at the frame's `focus` (`focusMobile` in a narrow container), default `50% 35%`; faces must be kept in view by setting the focus. Images load lazily except the hero; `srcset`/`sizes` follow the layout.
 - **Placeholders in a draft** render as quiet grey skeletons so the final layout is visible; the publication gate refuses them. A French text missing in a draft falls back to the English one, marked `lang="en"`.
 - **Image quality rules.** A frame is never drawn wider than 1.15× its largest file: the frame narrows and stays pinned to the left line of its column instead (`--cap`, shared by the cells of a row, own cap per cell when the widths differ; centred only in ai-episode). The widths of drawings and supporting frames are not enforced by the page: `case:layout-check` reports them (a sketch in an `image-full` defaults to 12 columns). `image-full` goes full width only for photographs of 1600px or more (`data-fit`, checked by `blocks-check`). A row never has more than four frames: five and six make two rows of three, seven and eight two rows of four (one scheme for ai-episode rows, sequence, detail-grid and outcome-montage). `hero-reveal` is exempt from the stretch cap until Kamila decides on the 1200px frame.
+- **text-6.** A stand-alone text, same type as the body text of the case blocks (`.kc-case-text`), no caption or frame: `span` 6 (default) or 8 columns from the left grid line, so the lines end on the right edge of the sixth (or eighth) column (676px / 900px at 1440). Container 40rem and up (desktop, tablet): that width; 30rem to 40rem: the full 12 columns; under 30rem (phone): all 4 columns. Blank lines make paragraphs. Short articles and prepositions are tied to the next word with a no-break space when the page is built (words unchanged). Only 6 and 8 are valid (the validator refuses others); `case:layout-check` allows up to 8.
 - **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`, 8 columns wide from 40rem (full width below, `span` sets it); blank lines in the text make paragraphs.
 - **image-full.** 12 columns in the image's own proportions (`span` or `"bleed"`); a supporting frame (role `sketch`, `scheme`, `error`, `detail`, `macro`) takes 6 columns at the left line of the grid from 40rem, whatever its orientation (Kamila 2026-11-28); otherwise a vertical frame alone takes columns 4–9 (6 columns, centred on the grid), which `case:layout-check` reports.
 - **image-row-3.** 4 + 4 + 4 from a 40rem container, one per row below.
 - **text-image.** Text 6 + image 6 columns from 40rem (`span` sets the text column, the image's `span` its width), image on the `side` given; stacked (text, then image) below.
-- **logo-showcase.** Logos shown whole, centred on same-size quiet cells (4:3; one row scheme: 12 / frames per row columns each from 50rem, two per row from 30rem, one column on a phone); a logo not delivered yet is a skeleton in its real `ratio`. Optional text below.
+- **logo-showcase.** Logos shown whole, centred on same-size quiet cells (4:3; one row scheme: 12 / frames per row columns each from 50rem, two per row from 30rem, one column on a phone); a logo not delivered yet is a skeleton in its real `ratio`. Optional text below. Each logo sits in the cell minus a 48px margin, centred on both axes; the optional `scale` on a logo (0.3 to 1.5, default 1, only in a `logo-showcase`) sets it relative to that box so different artwork reads at one optical size, without cropping or redrawing it. Jane: vertical 0.65, horizontal 1.1, sign 0.7.
 - **palette-swatches.** Square swatches of the given hex (content, so the only coloured interface element), name and hex under each; 3 columns each (four in a row) from 40rem, 4 columns from 30rem, one column on a phone.
 - **annotated-image.** Markers at the given fractions of the image. From a 40rem container the labels sit over the image (at `textAt`, or the nearer side edge) with leader lines; below it the markers carry letters and the labels are a lettered list under the image. Works for a raster image and for an SVG.
 - **sequence.** Frames in order as a row of same-size cells on the row scheme (the first may be art-directed), optional caption below (6 columns).

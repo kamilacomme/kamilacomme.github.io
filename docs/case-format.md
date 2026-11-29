@@ -99,8 +99,8 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `image-pair` | 6 + 6 |
 | `image-row-3` | 4 + 4 + 4 (an authored row keeps one height: the frames are cropped to the first authored one) |
 | `text-image` | text 6 + image 6 |
-| `chapter-intro` | text 8 |
-| `text-6` | text 6 (`span: 8` for the introduction of a chapter) |
+| `chapter-intro` | text 8 (`span: 6` for the introduction of a chapter, as in Jane) |
+| `text-6` | text 6 (or 8) |
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
@@ -143,6 +143,22 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 
 Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches and `principles-list` (own layout). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
 
+## Spacing ladder
+
+Little inside a group, much between groups (task 10, 2026-11-29). The steps are named in `styles/case-tokens.css` (each an existing spacing token) and applied by `styles/case-content.css` (between blocks and chapters) and `styles/case-blocks.css` (inside blocks).
+
+| Step | Token | Desktop and tablet | Phone |
+| --- | --- | --- | --- |
+| Frame to its caption | `--kc-case-gap-caption` | 8 | 8 |
+| Chapter title to its intro; intro to body text that continues it | `--kc-case-gap-title` | 24 | 16 |
+| Frame to frame, row to row | `--kc-case-gap-frame` (columns: the grid gutter) | 24 | 16 |
+| Intro (or its body text) to the first frame or row; title to a first block without an intro; hero to the text under it | `--kc-case-gap-intro` | 64 | 40 |
+| Block to block (an intro in the middle of a chapter included) | `--kc-case-gap-block` | 96 | 64 |
+| Chapter to chapter | `--kc-case-gap-chapter` | 128 | 96 |
+| Last block to the Footer | `--space-10` | 80 | 80 |
+
+Not on the ladder, unchanged: the hero's own rows, the palette (12px under a chip, 24px between swatches), text under a row of frames (24), paragraphs (16), the principles of a list (48). A chapter with `ai-episode` blocks (Jane's chapter 07) keeps 64 between its title and blocks until it is redrawn; only the space above its title follows the chapter step. The sticky chapter menu stands in the page flow after the first chapter and adds its 44px to that one boundary.
+
 ## Chapter menu
 
 - Markup: `scripts/content/case-render.mjs`; styles: `styles/case-content.css`; behavior: `scripts/case/chapter-menu.js` (sole owner). Loaded only by case pages that have a `chapter-menu` block.
@@ -164,7 +180,7 @@ All 14 content blocks are built in a neutral classic layout, without polish (`sc
 - **Placeholders in a draft** render as quiet grey skeletons so the final layout is visible; the publication gate refuses them. A French text missing in a draft falls back to the English one, marked `lang="en"`.
 - **Image quality rules.** A frame is never drawn wider than 1.15× its largest file: the frame narrows and stays pinned to the left line of its column instead (`--cap`, shared by the cells of a row, own cap per cell when the widths differ; centred only in ai-episode). The widths of drawings and supporting frames are not enforced by the page: `case:layout-check` reports them (a sketch in an `image-full` defaults to 12 columns). `image-full` goes full width only for photographs of 1600px or more (`data-fit`, checked by `blocks-check`). A row never has more than four frames: five and six make two rows of three, seven and eight two rows of four (one scheme for ai-episode rows, sequence, detail-grid and outcome-montage). `hero-reveal` is exempt from the stretch cap until Kamila decides on the 1200px frame.
 - **text-6.** A stand-alone text, same type as the body text of the case blocks (`.kc-case-text`), no caption or frame: `span` 6 (default) or 8 columns from the left grid line, so the lines end on the right edge of the sixth (or eighth) column (676px / 900px at 1440). Container 40rem and up (desktop, tablet): that width; 30rem to 40rem: the full 12 columns; under 30rem (phone): all 4 columns. Blank lines make paragraphs. Short articles and prepositions are tied to the next word with a no-break space when the page is built (words unchanged). Only 6 and 8 are valid (the validator refuses others); `case:layout-check` allows up to 8.
-- **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`, 8 columns wide from 40rem (full width below, `span` sets it); blank lines in the text make paragraphs.
+- **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`; from 40rem 8 columns (or `span`) from the left grid line, the full width below; blank lines make paragraphs, one under another. With `span` 6 or less short articles and prepositions are tied to the next word with a no-break space, as in `text-6`. The introductions of Jane's chapters outside chapter 07 are 6 columns (task 10).
 - **image-full.** 12 columns in the image's own proportions (`span` or `"bleed"`); a supporting frame (role `sketch`, `scheme`, `error`, `detail`, `macro`) takes 6 columns at the left line of the grid from 40rem, whatever its orientation (Kamila 2026-11-28); otherwise a vertical frame alone takes columns 4–9 (6 columns, centred on the grid), which `case:layout-check` reports.
 - **image-row-3.** 4 + 4 + 4 from a 40rem container, one per row below.
 - **text-image.** Text 6 + image 6 columns from 40rem (`span` sets the text column, the image's `span` its width), image on the `side` given; stacked (text, then image) below.
@@ -200,10 +216,10 @@ One block for the whole site (task 06, decisions of Kamila 2026-11-29): a row of
 
 | Level | Token |
 | --- | --- |
-| Chapter title | Figtree 700, `--kc-type-heading-*` 56/48/32 |
+| Chapter title | Figtree 700, `--kc-type-heading-*` 56/48/32, line `--display-line` 1.1 |
 | Chapter intro | Inter 400, `--kc-case-type-intro` 24/24/20, line `--kc-case-intro-line` 1.4 (`styles/case-tokens.css`) |
-| Body | Inter 400, 16px, line 1.6, `--text-muted` |
-| Caption | `--kc-type-body` 14, line 1.5, `--text-muted` |
+| Body | Inter 400, 16px, line `--body-line` 1.6, `--text-muted` |
+| Caption | `--kc-type-body` 14, line `--kc-case-caption-line` 1.5 (`styles/case-tokens.css`), `--text-muted` |
 | Label | `--kc-type-label` 12, uppercase, 0.04em, weight 400 |
 | Prompt | `--kc-type-body` 14 on `--surface-muted`, line breaks kept; no monospace font |
 | AI episode title | Figtree 700, `--kc-type-project-*` 40/32/24 |

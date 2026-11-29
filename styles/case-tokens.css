@@ -8,6 +8,22 @@
   /* Chapter intro: Inter 400, 24px desktop and tablet, 20px mobile. */
   --kc-case-type-intro: 24px;
   --kc-case-intro-line: 1.4;
+  /* Line height of captions, the prompt box and notes (DESIGN.md "Caption": 1.5).
+     Running text uses --body-line, headings --display-line, the menu --heading-line. */
+  --kc-case-caption-line: 1.5;
+  /* A single letter centred in an annotated-image marker. */
+  --kc-case-marker-line: 1;
+}
+:root {
+  /* Spacing ladder of the case pages (task 10, Kamila 2026-11-29): little inside a
+     group, much between groups. Every step is an existing spacing token; the last
+     block ends --space-10 above the Footer (styles/case-content.css). */
+  --kc-case-gap-caption: var(--space-1);  /* frame to its caption */
+  --kc-case-gap-title: var(--space-3);    /* chapter title to its intro */
+  --kc-case-gap-frame: var(--space-3);    /* frame to frame, row to row */
+  --kc-case-gap-intro: var(--space-8);    /* intro to the first frame or row */
+  --kc-case-gap-block: var(--space-12);   /* block to block */
+  --kc-case-gap-chapter: var(--space-16); /* chapter to chapter */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one
@@ -19,4 +35,10 @@
 }
 :root[data-kc-profile="mobile"] {
   --kc-case-type-intro: 20px;
+  /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */
+  --kc-case-gap-title: var(--space-2);
+  --kc-case-gap-frame: var(--space-2);
+  --kc-case-gap-intro: var(--space-5);
+  --kc-case-gap-block: var(--space-8);
+  --kc-case-gap-chapter: var(--space-12);
 }

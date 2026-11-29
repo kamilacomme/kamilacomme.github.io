@@ -29,7 +29,7 @@
 
   /* ---------- Body ---------- */
   --body-size: 1rem;           /* 16px */
-  --body-line: 1.5;            /* @kind font */ /* 24px */
+  --body-line: 1.6;            /* @kind font */ /* 25.6px */
   --body-track: -0.01em;
 
   /* ---------- Emphasis (= body, weight changes only) ---------- */

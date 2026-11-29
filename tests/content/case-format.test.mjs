@@ -334,16 +334,16 @@ const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
   // Task 07 added the row-captions rule. One row is left on purpose (identity detail grid, decided by Kamila 2026-11-29:
   // the four details will be split 2 + 2 later); nothing else may appear.
-  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['identity/4:row-captions']);
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['identity/5:row-captions']);
   // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
   const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
   assert.deepEqual(outcomeBlocks.slice(0, 2).map(b => b.type), ['image-pair', 'image-full']);
   assert.equal(outcomeBlocks[1].image.span, 12);
   const campaign = jane.chapters.find(c => c.id === 'campaign').blocks.map(b => b.type);
-  assert.deepEqual(campaign, ['text-6', 'image-full', 'image-pair', 'image-full']);
+  assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
   const beyondBlocks = jane.chapters.find(c => c.id === 'beyond-the-product').blocks;
-  assert.deepEqual(beyondBlocks.map(b => b.type), ['text-6', 'image-full', 'image-pair', 'image-pair']);
+  assert.deepEqual(beyondBlocks.map(b => b.type), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
   assert.equal(beyondBlocks[1].image.span, 12);
   const nature = jane.chapters.find(c => c.id === 'nature-to-form').blocks.find(b => b.type === 'image-row-3');
   assert.deepEqual(nature.images.map(i => i.span), [3, 3, 6]);

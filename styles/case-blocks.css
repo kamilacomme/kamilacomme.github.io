@@ -21,17 +21,17 @@
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   font-size: var(--body-size);
-  line-height: 1.6;
+  line-height: var(--body-line);
   letter-spacing: var(--body-track);
   color: var(--text-muted);
   text-wrap: pretty;
 }
 .kc-case-caption {
-  margin: var(--space-1) 0 0;
+  margin: var(--kc-case-gap-caption) 0 0;
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   font-size: var(--kc-type-body);
-  line-height: 1.5;
+  line-height: var(--kc-case-caption-line);
   letter-spacing: var(--body-track);
   color: var(--text-muted);
 }
@@ -143,7 +143,7 @@
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   column-gap: var(--g);
-  row-gap: var(--space-3);
+  row-gap: var(--kc-case-gap-frame);
   align-items: start;
 }
 .kc-case-cols > * { grid-column: 1 / -1; min-width: 0; }
@@ -204,7 +204,7 @@
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   font-size: var(--kc-type-body);
-  line-height: 1.5;
+  line-height: var(--kc-case-caption-line);
   letter-spacing: var(--body-track);
   color: var(--text-default);
   white-space: pre-wrap;
@@ -266,11 +266,11 @@
   color: var(--text-default);
   text-wrap: pretty;
 }
-/* The text column of an intro: 8 columns from 40rem, full width below, 4 of 4 in a narrow container. */
+/* The text column of an intro: from 40rem 8 columns (or the authored width) from the left grid line, the full width
+   below. Every paragraph starts on that line, so two paragraphs never sit side by side. */
 .kc-case-intro-wrap { row-gap: var(--space-2); }
-.kc-case-cols > .kc-case-intro { grid-column: span var(--tsp, 12); }
-@container (min-width: 40rem) { .kc-case-cols > .kc-case-intro { grid-column: span var(--tsp, 8); } }
-@container (max-width: 29.99rem) { .kc-case-cols > .kc-case-intro { grid-column: 1 / -1; } }
+.kc-case-cols > .kc-case-intro { grid-column: 1 / -1; }
+@container (min-width: 40rem) { .kc-case-cols > .kc-case-intro { grid-column: 1 / span var(--tsp, 8); } }
 .kc-case-ph.kc-case-intro { height: 7rem; }
 
 /* text-6: a stand-alone text. Container 40rem and up (desktop, tablet): 6 columns (8 with span: 8) from the left
@@ -380,6 +380,7 @@
 
 /* palette-swatches: 3 columns each (four in a row) from 40rem, 4 columns (three in a row) from 30rem, one column below. */
 .kc-case-swatches {
+  row-gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -413,7 +414,7 @@
   border: 2px solid var(--text-default);
   border-radius: 50%;
   background: var(--surface-page);
-  font: 400 var(--kc-type-label)/1 var(--font-body);
+  font: 400 var(--kc-type-label)/var(--kc-case-marker-line) var(--font-body);
   color: var(--text-default);
 }
 .kc-case-notes { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: grid; row-gap: var(--space-1); }
@@ -422,7 +423,7 @@
   gap: var(--space-1);
   font-family: var(--font-body);
   font-size: var(--kc-type-body);
-  line-height: 1.5;
+  line-height: var(--kc-case-caption-line);
   letter-spacing: var(--body-track);
   color: var(--text-default);
 }
@@ -431,7 +432,7 @@
   /* Narrow: lettered markers, lettered list. */
   .kc-case-marker { width: 20px; height: 20px; margin: -10px 0 0 -10px; display: grid; place-items: center; }
   .kc-case-marker::after { content: attr(data-l); }
-  .kc-case-note::before { content: attr(data-l); flex: none; inline-size: 1.25rem; font-size: var(--kc-type-label); line-height: 1.5; letter-spacing: var(--label-track); color: var(--text-muted); }
+  .kc-case-note::before { content: attr(data-l); flex: none; inline-size: 1.25rem; font-size: var(--kc-type-label); line-height: var(--kc-case-caption-line); letter-spacing: var(--label-track); color: var(--text-muted); }
 }
 @container (min-width: 40rem) {
   .kc-case-annot-lines { display: block; }

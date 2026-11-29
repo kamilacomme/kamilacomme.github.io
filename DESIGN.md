@@ -166,7 +166,7 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 
 ## Layout
 
-A 12-column grid with a 24px gutter on desktop and tablet, 4 columns and a 16px gutter on mobile, inside a 32px page margin (16px on mobile; on the homepage desktop the margin scales slightly with the scene, 23–35px). Content stops growing at 1584px. Spacing steps are 8, 16, 24, 32, 40, 48, 64, 80, 96 and 128px; chapters are separated by 64–96px.
+A 12-column grid with a 24px gutter on desktop and tablet, 4 columns and a 16px gutter on mobile, inside a 32px page margin (16px on mobile; on the homepage desktop the margin scales slightly with the scene, 23–35px). Content stops growing at 1584px. Spacing steps are 8, 16, 24, 32, 40, 48, 64, 80, 96 and 128px; case pages follow a spacing ladder (little inside a group, much between groups; chapters 128px apart, 96px on a phone), defined in `docs/case-format.md`, "Spacing ladder".
 
 Responsive behaviour follows the active profile (mobile under 500px; tablet up to 1080px or touch devices up to 1366px; otherwise desktop), not width alone. A composition that cannot fit grows and scrolls; it does not shrink its text. Case-study blocks are laid out from the width of their own container (one column, two, then one per frame), so they behave the same in any column; only the full-screen hero follows the screen.
 

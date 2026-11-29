@@ -6,14 +6,14 @@
 
 /* ---------- Chapters ----------
    The chapter section is the page wrapper of the blocks: it gives them the page
-   gutters and the vertical rhythm. Blocks size themselves from their own width. */
+   gutters and the vertical rhythm (the spacing ladder of styles/case-tokens.css).
+   Blocks size themselves from their own width. */
 .kc-case-chapter {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-8);
   align-content: start;
-  padding: var(--space-12) var(--kc-page-gutter-x) 0;
+  padding: var(--kc-case-gap-chapter) var(--kc-page-gutter-x) 0;
   /* Anchors land below the Navbar and the sticky menu (published by chapter-menu.js). */
   scroll-margin-top: var(--kc-case-menu-offset, var(--space-16));
 }
@@ -22,13 +22,32 @@
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--kc-type-heading-desktop);
-  line-height: 1.1;
+  line-height: var(--display-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
 }
 :root[data-kc-profile="tablet"] .kc-case-chapter-title { font-size: var(--kc-type-heading-tablet); }
 :root[data-kc-profile="mobile"] .kc-case-chapter-title { font-size: var(--kc-type-heading-mobile); }
+
+/* ---------- Rhythm inside a chapter ---------- */
+/* Block to block. */
+.kc-case-chapter > .kc-case-block + .kc-case-block { margin-top: var(--kc-case-gap-block); }
+/* Under the title: a first block without an intro takes the intro step; the intro sits close to its title,
+   and the first frame or row follows it at the intro step. */
+.kc-case-chapter-title + .kc-case-block { margin-top: var(--kc-case-gap-intro); }
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-title); }
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block { margin-top: var(--kc-case-gap-intro); }
+/* Body text that continues the intro belongs to the same group; the first frame or row follows that text. */
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-title); }
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 + .kc-case-block { margin-top: var(--kc-case-gap-intro); }
+/* A chapter with AI episodes keeps its own rhythm (64 between its title and blocks) until it is redrawn. */
+.kc-case-chapter:has(> .kc-case-block--ai-episode) {
+  --kc-case-gap-title: var(--space-8);
+  --kc-case-gap-intro: var(--space-8);
+  --kc-case-gap-block: var(--space-8);
+  --kc-case-gap-frame: var(--space-3);
+}
 
 /* ---------- Chapter menu ---------- */
 .kc-case-menu {
@@ -41,7 +60,7 @@
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   font-size: var(--kc-type-label);
-  line-height: 1.2;
+  line-height: var(--heading-line);
   letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--text-default);

@@ -19,6 +19,15 @@ const CAPTION_EM = 0.52;
 const DESKTOP_COLUMN = 92.67;
 const DESKTOP_GUTTER = 24;
 export const columnsWidth = cols => cols * DESKTOP_COLUMN + (cols - 1) * DESKTOP_GUTTER;
+
+// Carousel (docs/case-format.md, "Carousel"). A frame is --frame columns of 12 on a desktop; the widest it is drawn
+// is on a 1920px screen (column 132.2px, gutter 24px, measured on the case page). The carousel keeps one height for
+// all frames, so a frame is never narrowed to its 1.15x limit: the rule only reports it.
+export const CAROUSEL_WIDE_COLUMN = 132.2;
+export const CAROUSEL_MAX_STRETCH = 1.15;
+export const CAROUSEL_CROP_MAX = 0.2;
+export const CAROUSEL_CAPTION_MAX = 60;
+const CAROUSEL_FRAME_DEFAULT = 5;
 export function captionLines(text, widthPx) {
   const perLine = Math.floor(widthPx / (CAPTION_SIZE * CAPTION_EM));
   let lines = 1, used = 0;
@@ -60,6 +69,11 @@ export const RULES = {
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
   'text-too-wide': `Body text is at most ${TEXT_MAX} columns, a chapter intro at most ${INTRO_MAX}`,
   'annotated-image': 'annotated-image is deprecated: no call-outs over images',
+  'carousel-fits': 'A carousel scrolls: its frames do not all fit in 12 columns (otherwise use a row)',
+  'carousel-no-cut': 'A carousel frame of 3, 4 or 6 columns fills the 12 columns exactly, so on a desktop no frame is cut at the right (5 shows the cut)',
+  'carousel-crop': `A carousel frame cropped by more than ${CAROUSEL_CROP_MAX * 100}% to the shared cell needs a focus point (faces and the main object are never cut)`,
+  'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on a 1920px screen)`,
+  'carousel-caption-long': `A carousel frame caption is at most ${CAROUSEL_CAPTION_MAX} characters (either language): two lines under a phone frame`,
 };
 
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -200,6 +214,31 @@ export function layoutIssues(data, manifest = {}) {
         case 'logo-showcase': checkRows(block.images ?? [], 'logos'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
         // The caption of a palette is one line under the strips, up to the full 12 columns (Kamila, 2026-11-29).
         case 'palette-swatches': if (block.text) checkText(block.span ?? TEXT_MAX, 12, 'text'); break;
+        case 'carousel': {
+          const list = block.images ?? [];
+          const cols = block.frame ?? CAROUSEL_FRAME_DEFAULT;
+          if (list.length * cols <= 12) add('carousel-fits', null, `${list.length} frames of ${cols} columns fit in 12 columns; use a row instead of a carousel`);
+          if (12 % cols === 0) add('carousel-no-cut', null, `frames of ${cols} columns fill the 12 columns exactly: no cut frame on a desktop (use 5)`);
+          const ratioOf = d => (d ? d[0] / d[1] : null);
+          const firstDims = list.map(dims).find(Boolean);
+          const cell = typeof block.ratio === 'string' ? ratioOf(block.ratio.split(':').map(Number)) : ratioOf(firstDims);
+          const drawn = cols * CAROUSEL_WIDE_COLUMN + (cols - 1) * DESKTOP_GUTTER;
+          list.forEach(image => {
+            const name = mainName(image) ?? '(placeholder)';
+            const own = ratioOf(dims(image));
+            if (cell && own) {
+              const cropped = 1 - Math.min(own / cell, cell / own);
+              if (cropped > CAROUSEL_CROP_MAX && !image.focus) add('carousel-crop', name, `${Math.round(cropped * 100)}% of the frame is cropped to the shared cell and it has no focus point`);
+            }
+            const entry = manifest[mainName(image)];
+            const largest = entry?.widths?.at(-1) ?? entry?.width;
+            if (largest && drawn > largest * CAROUSEL_MAX_STRETCH) add('carousel-stretch', name, `drawn ${Math.round(drawn)}px wide on a 1920px screen, ${(drawn / largest).toFixed(2)}x its largest file (${largest}px)`);
+            const longest = Math.max(0, ...['en', 'fr'].map(l => (typeof image?.caption?.[l] === 'string' ? [...image.caption[l]].length : 0)));
+            if (longest > CAROUSEL_CAPTION_MAX) add('carousel-caption-long', name, `frame caption of ${longest} characters (at most ${CAROUSEL_CAPTION_MAX})`);
+          });
+          if (block.caption) checkText(TEXT_MAX, TEXT_MAX, 'caption');
+          break;
+        }
         case 'annotated-image': add('annotated-image', mainName(block.image) ?? null, 'deprecated block: replace with a frame and plain text (no call-outs)'); break;
         default: break; // hero-reveal, ai-episode, chapter-menu, principles-list: own layout, not checked.
       }

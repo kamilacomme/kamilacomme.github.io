@@ -618,6 +618,80 @@
           ]
         },
         {
+          "type": "carousel",
+          "label": {
+            "en": "Example carousel",
+            "fr": "Carrousel d’exemple"
+          },
+          "frame": 5,
+          "ratio": "3:4",
+          "images": [
+            {
+              "src": "example-campaign-detail-tag",
+              "alt": {
+                "en": "Example frame: carousel one",
+                "fr": "Cadre d’exemple : carrousel un"
+              },
+              "caption": {
+                "en": "Placeholder caption: frame one.",
+                "fr": "Légende provisoire : cadre un."
+              }
+            },
+            {
+              "src": "example-campaign-detail-patch",
+              "alt": {
+                "en": "Example frame: carousel two",
+                "fr": "Cadre d’exemple : carrousel deux"
+              },
+              "caption": {
+                "en": "Placeholder caption: frame two.",
+                "fr": "Légende provisoire : cadre deux."
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            },
+            {
+              "src": "example-campaign-detail-charm",
+              "alt": {
+                "en": "Example frame: carousel three",
+                "fr": "Cadre d’exemple : carrousel trois"
+              },
+              "caption": {
+                "en": "Placeholder caption: frame three.",
+                "fr": "Légende provisoire : cadre trois."
+              }
+            },
+            {
+              "src": "example-campaign-detail-seal",
+              "alt": {
+                "en": "Example frame: carousel four",
+                "fr": "Cadre d’exemple : carrousel quatre"
+              },
+              "caption": {
+                "en": "Placeholder caption: frame four.",
+                "fr": "Légende provisoire : cadre quatre."
+              }
+            },
+            {
+              "src": "example-campaign-photo-roots",
+              "alt": {
+                "en": "Example frame: carousel five",
+                "fr": "Cadre d’exemple : carrousel cinq"
+              },
+              "caption": {
+                "en": "Placeholder caption: frame five.",
+                "fr": "Légende provisoire : cadre cinq."
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.4
+              }
+            }
+          ]
+        },
+        {
           "type": "image-full",
           "image": {
             "src": "example-campaign-photo-roots",

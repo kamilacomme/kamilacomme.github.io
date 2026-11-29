@@ -376,7 +376,10 @@ async function buildCasePage({ record, data }, locale) {
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">' : '');
   const hasMenu = data?.chapters.some(c => c.blocks.some(block => block.type === 'chapter-menu'));
-  html = html.replace('{{caseScripts}}', () => hasMenu ? '\n<script src="/scripts/case/chapter-menu.js"></script>' : '');
+  const hasCarousel = data?.chapters.some(c => c.blocks.some(block => block.type === 'carousel'));
+  // Behavior scripts only where their block is on the page.
+  html = html.replace('{{caseScripts}}', () => (hasMenu ? '\n<script src="/scripts/case/chapter-menu.js"></script>' : '')
+    + (hasCarousel ? '\n<script src="/scripts/case/carousel.js"></script>' : ''));
   // The grid container for case content. The foundation route shows its column tracks.
   const grid = record.preview
     ? `<div class="kc-case-grid kc-case-grid--preview" data-kc-case-grid>${'<span aria-hidden="true"></span>'.repeat(12)}</div>`

@@ -14,10 +14,10 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 
-test('the example case uses all 16 block types and passes both levels', () => {
+test('the example case uses all 17 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 16);
+  assert.equal(used.size, 17);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -149,7 +149,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 15 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 17 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -341,9 +341,9 @@ test('Jane: the five rebuilt chapters and the whole page have no layout issue; e
   assert.deepEqual(outcomeBlocks.slice(0, 2).map(b => b.type), ['image-pair', 'image-full']);
   assert.equal(outcomeBlocks[1].image.span, 12);
   const campaign = jane.chapters.find(c => c.id === 'campaign').blocks.map(b => b.type);
-  assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
+  assert.deepEqual(campaign, ['text-6', 'image-full', 'image-pair', 'image-full']);
   const beyondBlocks = jane.chapters.find(c => c.id === 'beyond-the-product').blocks;
-  assert.deepEqual(beyondBlocks.map(b => b.type), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
+  assert.deepEqual(beyondBlocks.map(b => b.type), ['text-6', 'image-full', 'image-pair', 'image-pair']);
   assert.equal(beyondBlocks[1].image.span, 12);
   const nature = jane.chapters.find(c => c.id === 'nature-to-form').blocks.find(b => b.type === 'image-row-3');
   assert.deepEqual(nature.images.map(i => i.span), [3, 3, 6]);
@@ -387,7 +387,7 @@ test('text-6: width 6 (default) or 8, nothing else; the layout check allows 8 an
 test('text-6: renders a 6-column text (span variable only for 8) and ties short words with no-break spaces', () => {
   const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
   const html6 = render['text-6']({ type: 'text-6', text: { en: 'The map of the sea.', fr: 'La carte de la mer à voir.' } });
-  assert.match(html6, /^<div class="kc-case-text6 kc-case-cols"><p class="kc-case-text"/);
+  assert.match(html6, /^<div class="kc-case-text6 kc-case-cols"><div class="kc-case-text6-body"><p class="kc-case-text"/);
   assert.ok(!html6.includes('--tsp'));
   assert.ok(html6.includes('La\u00A0carte de\u00A0la\u00A0mer à\u00A0voir.'));
   const html8 = render['text-6']({ type: 'text-6', span: 8, text: { en: 'Text.', fr: 'Texte.' } });
@@ -415,4 +415,73 @@ test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the 
   const render = createBlockRenderer({ caseId: 'example', chapterIds: ['outcome'], locale: 'en', manifest: { 'example-outcome-logo-x': { format: 'svg', width: 100, height: 40, widths: [100] } }, escapeText: t => t, escapeAttribute: t => t });
   assert.match(render['logo-showcase']({ type: 'logo-showcase', images: [logo({ scale: 0.7 })] }), /<figure class="kc-case-cell kc-case-logo" style="--k:0.7;"/);
   assert.match(render['logo-showcase']({ type: 'logo-showcase', images: [logo({})] }), /<figure class="kc-case-cell kc-case-logo">/);
+});
+
+// ---------- carousel (task 06) ----------
+const carouselCase = (block) => { const d = clone(example); d.chapters.find(c => c.id === 'campaign').blocks.push({ type: 'carousel', ...block }); return validateCaseFormat(d); };
+const carImg = (n, extra = {}) => ({ src: `example-campaign-detail-c${n}`, alt: { en: `a${n}`, fr: `a${n}` }, ...extra });
+
+test('carousel: 3 to 12 frames, frame width 3, 4, 5 or 6 columns, optional ratio, label and caption', () => {
+  assert.deepEqual(carouselCase({ images: [1, 2, 3].map(n => carImg(n)) }), []);
+  for (const frame of [3, 4, 5, 6]) assert.deepEqual(carouselCase({ frame, images: [1, 2, 3].map(n => carImg(n)) }), [], `frame ${frame}`);
+  assert.deepEqual(carouselCase({ frame: 5, ratio: '3:4', label: { en: 'Details', fr: 'Détails' }, caption: { en: 'C', fr: 'C' }, images: [1, 2, 3].map(n => carImg(n, { caption: { en: 'x', fr: 'x' }, focus: { x: 0.5, y: 0.3 } })) }), []);
+  assert.ok(carouselCase({ images: [1, 2].map(n => carImg(n)) }).some(e => e.includes('needs at least 3 image(s)')));
+  assert.ok(carouselCase({ images: Array.from({ length: 13 }, (_, n) => carImg(n)) }).some(e => e.includes('allows at most 12 image(s)')));
+  for (const frame of [2, 7, 8, 12, '5']) assert.ok(carouselCase({ frame, images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('carousel frame width must be one of 3, 4, 5, 6')), `frame ${frame}`);
+  assert.ok(carouselCase({ ratio: '3/4', images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('.ratio: must be "width:height"')));
+  assert.ok(carouselCase({ images: [carImg(1), carImg(2), { src: 'example-campaign-detail-c3' }] }).some(e => e.includes('"alt" is required')));
+  assert.ok(carouselCase({ autoplay: true, images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('unknown field "autoplay" for carousel')));
+});
+
+test('carousel: a frame takes no span, art pair or zoomed crop (one width and one cell for the whole row)', () => {
+  const errs = carouselCase({ images: [
+    carImg(1, { span: 4 }),
+    { art: { horizontal: 'example-campaign-detail-h', vertical: 'example-campaign-detail-v' }, alt: { en: 'a', fr: 'a' } },
+    carImg(3, { crop: { x: 0, y: 0, w: 0.5, h: 0.5, label: { en: 'z', fr: 'z' } } }),
+  ] });
+  for (const key of ['span', 'art', 'crop']) assert.ok(errs.some(e => e.includes(`.${key}: a carousel frame takes no "${key}"`)), `${key}\n${errs.join('\n')}`);
+});
+
+test('carousel layout rules: fits, no-cut, crop without focus, stretch over 1.15x, long caption', () => {
+  const names = n => `x-c-detail-f${n}`;
+  const manifest = { [names(1)]: { width: 900, height: 1200, widths: [640, 900] }, [names(2)]: { width: 900, height: 1200, widths: [640, 900] }, [names(3)]: { width: 1500, height: 1000, widths: [640, 1024, 1500] }, [names(4)]: { width: 600, height: 800, widths: [600] } };
+  const img = (n, extra = {}) => ({ src: names(n), alt: { en: '', fr: '' }, ...extra });
+  const rules = (block) => layoutIssues(layoutCase([{ type: 'carousel', ...block }]), manifest).map(i => i.rule).sort();
+  assert.deepEqual(rules({ frame: 5, images: [img(1), img(2), img(1)] }), [], 'three verticals of 5 columns: no issue');
+  assert.deepEqual(rules({ frame: 3, images: [img(1), img(2), img(1)] }), ['carousel-fits', 'carousel-no-cut']);
+  assert.deepEqual(rules({ frame: 4, images: [img(1), img(2), img(1), img(2)] }), ['carousel-no-cut']);
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3)] }), ['carousel-crop'], 'default width 5; a horizontal frame in vertical cells without a focus point');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3, { focus: { x: 0.5, y: 0.5 } })] }), [], 'with a focus point');
+  assert.deepEqual(rules({ ratio: '3:2', images: [img(3), img(3, { focus: { x: 0.5, y: 0.5 } }), img(3)] }), [], 'the cell follows ratio');
+  assert.deepEqual(rules({ frame: 5, images: [img(1), img(2), img(4)] }), ['carousel-stretch'], '757px on a 1920 screen against a 600px file');
+  const long = 'A caption that is far too long for a frame of a carousel on a phone.';
+  assert.deepEqual(rules({ images: [img(1, { caption: { en: 'Short', fr: long } }), img(2), img(1)] }), ['carousel-caption-long']);
+});
+
+test('carousel markup: region with FR/EN button names, frames "N sur M", hidden controls and live position', () => {
+  const manifest = { 'x-a-detail-one': { width: 900, height: 1200, widths: [640, 900] }, 'x-a-detail-two': { width: 1500, height: 1000, widths: [640, 1500] } };
+  const block = { type: 'carousel', images: ['one', 'two', 'one'].map(n => ({ src: `x-a-detail-${n}`, alt: { en: `Alt ${n}`, fr: `Alt ${n} FR` }, caption: { en: n, fr: n } })) };
+  const html = locale => createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale, manifest, escapeText: t => t, escapeAttribute: t => t }).carousel(block);
+  const fr = html('fr'), en = html('en');
+  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--fr:5;--car-r:900 \/ 1200;" data-kc-carousel>/);
+  assert.match(en, /aria-roledescription="carousel" aria-label="Image gallery"/);
+  assert.ok(fr.includes('aria-label="Image précédente"') && fr.includes('aria-label="Image suivante"'));
+  assert.ok(en.includes('aria-label="Previous image"') && en.includes('aria-label="Next image"'));
+  assert.ok(fr.includes('data-kc-carousel-controls hidden'), 'buttons hidden until the script runs');
+  assert.ok(fr.includes('aria-controls="kc-case-carousel-1"') && fr.includes('id="kc-case-carousel-1" role="group" aria-label="Images" tabindex="0"'));
+  assert.deepEqual([...fr.matchAll(/aria-label="(\d+ sur 3)"/g)].map(m => m[1]), ['1 sur 3', '2 sur 3', '3 sur 3']);
+  assert.deepEqual([...en.matchAll(/aria-label="(\d+ of 3)"/g)].map(m => m[1]), ['1 of 3', '2 of 3', '3 of 3']);
+  assert.ok(fr.includes('aria-live="polite"') && fr.includes('data-template="Image {n} sur {m}"'));
+  assert.ok(en.includes('data-template="Image {n} of {m}"'));
+  assert.equal((fr.match(/<figcaption class="kc-case-caption">/g) ?? []).length, 3, 'small caption under every frame');
+  const labelled = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest, escapeText: t => t, escapeAttribute: t => t }).carousel({ ...block, frame: 4, ratio: '3:4', label: { en: 'Details', fr: 'Détails' } });
+  assert.match(labelled, /aria-label="Détails" style="--fr:4;--car-r:3 \/ 4;"/);
+});
+
+test('carousel behavior script is loaded only by pages with a carousel', async () => {
+  const page = async p => readFile(new URL(`../../${p}`, import.meta.url), 'utf8');
+  assert.ok((await page('cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
+  assert.ok((await page('en/cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
+  assert.ok(!(await page('cases/jane/index.html')).includes('carousel'));
+  assert.ok(!(await page('en/cases/jane/index.html')).includes('carousel'));
 });

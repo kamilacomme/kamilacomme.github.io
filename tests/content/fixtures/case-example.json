@@ -409,6 +409,54 @@
               }
             }
           ]
+        },
+        {
+          "type": "carousel",
+          "label": {
+            "en": "Details",
+            "fr": "Détails"
+          },
+          "frame": 5,
+          "ratio": "3:4",
+          "images": [
+            {
+              "src": "example-campaign-detail-buckle",
+              "alt": {
+                "en": "Alt carousel buckle",
+                "fr": "Alt carousel buckle FR"
+              },
+              "caption": {
+                "en": "Buckle",
+                "fr": "Boucle"
+              }
+            },
+            {
+              "src": "example-campaign-detail-strap",
+              "alt": {
+                "en": "Alt carousel strap",
+                "fr": "Alt carousel strap FR"
+              },
+              "caption": {
+                "en": "Strap",
+                "fr": "Lanière"
+              }
+            },
+            {
+              "src": "example-campaign-detail-lining",
+              "alt": {
+                "en": "Alt carousel lining",
+                "fr": "Alt carousel lining FR"
+              },
+              "caption": {
+                "en": "Lining",
+                "fr": "Doublure"
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.4
+              }
+            }
+          ]
         }
       ]
     },

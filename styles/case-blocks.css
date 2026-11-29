@@ -276,8 +276,8 @@
 /* text-6: a stand-alone text. Container 40rem and up (desktop, tablet): 6 columns (8 with span: 8) from the left
    grid line, the right edge of the lines is the right edge of the sixth column; 30rem to 40rem: the full 12
    columns; under 30rem (phone): all 4 columns, as every text of the case blocks. */
-.kc-case-text6 { row-gap: var(--space-2); }
-@container (min-width: 40rem) { .kc-case-text6 > .kc-case-text { grid-column: span var(--tsp, 6); } }
+.kc-case-text6-body { display: grid; row-gap: var(--space-2); }
+@container (min-width: 40rem) { .kc-case-text6 > .kc-case-text6-body { grid-column: span var(--tsp, 6); } }
 
 /* image-full: the full 12 columns ("bleed" is the same width today), in the image's own proportions; a vertical
    frame alone takes columns 4-9 from 40rem (6 columns, centred on the grid); a supporting frame (role sketch,
@@ -474,3 +474,98 @@
 
 /* Vector frames (logos shown inside frames, e.g. an annotated SVG): whole, on a quiet surface. */
 .kc-case-frame--svg img { object-fit: contain; padding: var(--space-4); box-sizing: border-box; }
+
+/* ---------- carousel ----------
+   One row of same-size frames that scrolls sideways (native scroll with snap; scripts/case/carousel.js only adds
+   the buttons, the arrow / Home / End keys and the position for assistive technology). Widths in columns of the
+   block's own container (100cqi = the grid width):
+   - from 50rem (desktop, tablet landscape): --fr columns of 12 (3, 4, 5 or 6; 5 shows two whole frames and two
+     columns of the third, so the cut says "more to the right");
+   - 30-50rem (tablet portrait): 8 columns of 12, one whole frame and half of the next;
+   - under 30rem (phone): 3 of the 4 columns, one whole frame and about a third of the next.
+   The first frame starts on the left grid line; the row runs past the right page margin to the edge of the
+   screen, and at the end of the row the last frame stops on the right grid line. Every frame has the same cell
+   (--car-r) and is cropped at its focus point. Buttons: 44 x 44, existing colour tokens; the only motion is the
+   state change (--kc-case-motion-*), none with prefers-reduced-motion. */
+.kc-case-carousel {
+  --car-g: var(--gutter-wide);
+  --car-w: calc((100cqi + var(--car-g)) * var(--fr, 5) / 12 - var(--car-g));
+  --car-bleed: var(--kc-page-gutter-x, var(--space-4));
+  display: grid;
+  min-width: 0;
+}
+@container (min-width: 30rem) and (max-width: 49.99rem) {
+  .kc-case-carousel { --car-w: calc((100cqi + var(--car-g)) * 8 / 12 - var(--car-g)); }
+}
+@container (max-width: 29.99rem) {
+  .kc-case-carousel { --car-g: var(--space-2); --car-w: calc((100cqi + var(--car-g)) * 3 / 4 - var(--car-g)); }
+}
+.kc-case-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-block-end: var(--space-2);
+}
+.kc-case-carousel-controls[hidden] { display: none; }
+.kc-case-carousel-button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  color: var(--text-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--kc-case-motion-duration) var(--kc-case-motion-ease),
+    color var(--kc-case-motion-duration) var(--kc-case-motion-ease);
+}
+.kc-case-carousel-button svg { display: block; inline-size: 20px; block-size: 20px; }
+@media (hover: hover) {
+  .kc-case-carousel-button:hover { background: var(--text-muted); color: var(--white); }
+}
+.kc-case-carousel-button:active { background: var(--text-default); color: var(--white); }
+.kc-case-carousel-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+/* At an edge of the row: stays focusable (aria-disabled), a pale line on the quiet fill, no hover or press. */
+.kc-case-carousel-button[aria-disabled="true"],
+.kc-case-carousel-button[aria-disabled="true"]:hover,
+.kc-case-carousel-button[aria-disabled="true"]:active {
+  background: var(--surface-muted);
+  color: var(--neutral-600);
+  cursor: default;
+}
+.kc-case-carousel-track {
+  display: flex;
+  gap: var(--car-g);
+  margin-inline-end: calc(-1 * var(--car-bleed));
+  padding-inline-end: var(--car-bleed);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0 var(--car-bleed);
+  scrollbar-width: none;
+  position: relative; /* offsets of the frames are measured from the row */
+}
+.kc-case-carousel-track::-webkit-scrollbar { display: none; }
+.kc-case-carousel-track:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-case-carousel-item {
+  flex: none;
+  inline-size: var(--car-w);
+  scroll-snap-align: start;
+}
+.kc-case-carousel-item:last-child { scroll-snap-align: end; }
+.kc-case-carousel-item .kc-case-cell { inline-size: 100%; }
+.kc-case-carousel .kc-case-carousel-item .kc-case-frame { aspect-ratio: var(--car-r, 4 / 5); }
+.kc-case-carousel-caption { max-inline-size: none; }
+@container (min-width: 40rem) {
+  .kc-case-carousel-caption { inline-size: calc((100cqi + var(--car-g)) * 6 / 12 - var(--car-g)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-case-carousel-button { transition: none; }
+}

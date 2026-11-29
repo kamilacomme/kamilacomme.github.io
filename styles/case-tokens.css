@@ -9,6 +9,14 @@
   --kc-case-type-intro: 24px;
   --kc-case-intro-line: 1.4;
 }
+:root {
+  /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one
+     curve, used only for the state change of the carousel buttons and the
+     smooth scroll after a button or key press. Nothing else moves. With
+     prefers-reduced-motion everything is instant. Recorded in DESIGN.md. */
+  --kc-case-motion-duration: 240ms;
+  --kc-case-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
 :root[data-kc-profile="mobile"] {
   --kc-case-type-intro: 20px;
 }

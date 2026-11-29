@@ -71,7 +71,7 @@
           }
         },
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "“The jungle doesn't follow rules. Neither does Jane.”\n\nTrouve ta Jane is an experimental fashion identity exploring femininity beyond fixed definitions. The first chapter centres on THE VINE, a sculptural handbag concept built with creative direction, generative AI and manual image editing. A concept project: no physical prototype. The page starts with the result, then goes back to the logo and the process behind it.",
             "fr": "« La jungle ne suit pas les règles. Jane non plus. »\n\nTrouve ta Jane est une identité de mode expérimentale qui explore la féminité au-delà des définitions figées. Le premier chapitre se concentre sur THE VINE, un concept de sac à main sculptural, conçu avec direction créative, IA générative et retouche d'image manuelle. Un projet conceptuel : aucun prototype physique. La page commence par le résultat, puis remonte au logo et au processus qui se cachent derrière."
@@ -90,7 +90,7 @@
       },
       "blocks": [
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "Jane does not pose in nature, she owns it. One location, a few micro-zones: mossy roots, black basalt, a grey studio. One rule: every frame has one dominant device, and its neighbours never repeat it.",
             "fr": "Jane ne pose pas dans la nature, elle s'en empare. Un seul lieu, quelques micro-zones : racines couvertes de mousse, basalte noir, studio gris. Une seule règle : chaque image a un seul parti pris dominant, et ses voisines ne le répètent jamais."
@@ -147,7 +147,7 @@
       },
       "blocks": [
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "One bag, one box. A deep matte olive rigid box with a sliding tray, burgundy inside, cream tissue, a soft dust bag, a wax seal. Burgundy is the hero colour, olive the structure, cream the soft neutral.",
             "fr": "Un sac, une boîte. Une boîte rigide vert olive mat, avec un tiroir coulissant, intérieur bordeaux, papier de soie crème, une housse en tissu doux, un sceau de cire. Le bordeaux est la couleur phare, l'olive la structure, la crème le neutre doux."
@@ -234,7 +234,7 @@
       },
       "blocks": [
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "Everything on this page grows from one small mark. The brand began as a logo, and every part of it carries an idea.\n\nThe name is not about a woman to be found, but a woman who finds herself. The serif is elegant, with a jungle atmosphere and a touch of romance. The handwritten “ta” is organic and adventurous, and it recalls vines. The letters sit very close together, like people drawing closer. The hand-drawn sign is a heart and a tropical leaf at once.\n\nThe handwritten letters, close to vines, became the first hint for the intertwined handles. The sign became a mark of its own, on hardware and packaging.\n\nThe full name lives inside and on the packaging, small and tone on tone: a large logo on the bag would compete with the folds and the straps.",
             "fr": "Tout ce qui se trouve sur cette page naît d'un petit signe. La marque a commencé par un logo, et chacune de ses parties porte une idée.\n\nLe nom ne parle pas d'une femme à trouver, mais d'une femme qui se trouve. La serif est élégante, avec une atmosphère de jungle et une pointe de romantisme. Le « ta » manuscrit est organique et aventureux, et il fait penser à des lianes. Les lettres sont très rapprochées, comme des gens qui se rapprochent. Le signe dessiné à la main est à la fois un cœur et une feuille tropicale.\n\nLes lettres manuscrites, proches de lianes, ont donné le premier indice des anses entrelacées. Le signe est devenu une marque à part entière, sur la quincaillerie et le packaging.\n\nLe nom complet vit à l'intérieur et sur le packaging, en petit et ton sur ton : un grand logo sur le sac entrerait en concurrence avec les plis et les lanières."
@@ -400,7 +400,7 @@
       },
       "blocks": [
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "Vines don't follow a plan. They twist, overlap and find their own way. That became the design language: two tubular leather handles that can be worn parallel or intertwined.",
             "fr": "Les lianes ne suivent aucun plan. Elles se tordent, se croisent et trouvent leur propre chemin. C'est devenu le langage du design : deux anses tubulaires en cuir, qui se portent parallèles ou entrelacées."
@@ -456,7 +456,7 @@
       },
       "blocks": [
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "I wanted one stylish bag that is also comfortable. Backpacks are comfortable, but good-looking ones are hard to find, and stylish one-shoulder bags tire the shoulder under load. THE VINE is my visual answer: four straps, three ways to carry.",
             "fr": "Je voulais un sac élégant, et confortable. Les sacs à dos sont confortables, mais les beaux sont rares, et les beaux sacs portés à l'épaule fatiguent l'épaule dès qu'ils sont chargés. THE VINE est ma réponse visuelle : quatre lanières, trois façons de le porter."
@@ -879,7 +879,7 @@
           }
         },
         {
-          "type": "chapter-intro",
+          "type": "text-6",
           "text": {
             "en": "The project brings together a recognisable conceptual product, several carrying configurations, a campaign, product photography and a packaging identity. The goal was not to remove the unpredictability of generative AI but to turn experimentation into a more intentional process.",
             "fr": "Le projet réunit un produit conceptuel reconnaissable, plusieurs façons de le porter, une campagne, de la photographie produit et une identité de packaging. L'objectif n'était pas de supprimer l'imprévisibilité de l'IA générative, mais de transformer l'expérimentation en un processus plus intentionnel."

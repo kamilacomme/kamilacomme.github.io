@@ -1,6 +1,6 @@
 // Markup of the case blocks: hero-reveal, image-pair, ai-episode, chapter-intro, image-full, image-row-3,
 // text-image, logo-showcase, palette-swatches, annotated-image, sequence, detail-grid, principles-list,
-// outcome-montage (chapter-menu: case-render.mjs).
+// outcome-montage, carousel (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
 // all blocks except hero-reveal, ai-episode and annotated-image place their frames and text on the 12-column
 // grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen.
@@ -9,10 +9,16 @@
 // shows its final layout; the publication gate keeps them off a published page.
 
 import { AUX_ROLES, perRowFor, roleOf } from './case-layout.mjs';
+import { CAROUSEL_DEFAULT_FRAME } from './validate-case-data.mjs';
 
 const LABELS = {
   fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après' },
   en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After' },
+};
+// Fixed words of the carousel (buttons, region and position for assistive technology; nothing is shown on screen).
+const CAROUSEL = {
+  fr: { role: 'carrousel', name: 'Galerie d’images', track: 'Images', item: 'image', prev: 'Image précédente', next: 'Image suivante', position: n => `${n} sur {m}`, status: 'Image {n} sur {m}' },
+  en: { role: 'carousel', name: 'Image gallery', track: 'Images', item: 'image', prev: 'Previous image', next: 'Next image', position: n => `${n} of {m}`, status: 'Image {n} of {m}' },
 };
 const DEFAULT_RATIO = [4, 5];
 const SIZES_FULL = '100vw';
@@ -40,6 +46,7 @@ export function pick(value, locale) {
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {
   const esc = escapeText, attr = escapeAttribute;
   const ui = LABELS[locale];
+  let carousels = 0;
   const info = name => (name ? manifest[name] : undefined);
   const dimsOf = (image, name) => {
     const entry = info(name);
@@ -261,7 +268,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
 
     'text-6'(block) {
       // A stand-alone text: 6 columns (or 8) from the left grid line from 40rem, the full width below (styles/case-blocks.css).
-      return `<div class="kc-case-text6 kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div>`;
+      return `<div class="kc-case-text6 kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-text6-body">${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div></div>`;
     },
 
     'chapter-intro'(block) {
@@ -359,6 +366,35 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     'principles-list'(block) {
       const items = block.items.map(item => `<li class="kc-case-principle kc-case-cols">${text(item.title, 'h3', 'kc-case-principle-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
       return `<ul class="kc-case-principles kc-case-cols">${items.join('')}</ul>`;
+    },
+
+    'carousel'(block) {
+      // One row of same-size frames that scrolls sideways (native scroll and snap). Geometry: styles/case-blocks.css
+      // ("Carousel"); buttons, keys and the position: scripts/case/carousel.js. Without the script the row still
+      // scrolls and the buttons stay hidden.
+      const words = CAROUSEL[locale];
+      const id = `kc-case-carousel-${++carousels}`;
+      const cols = block.frame ?? CAROUSEL_DEFAULT_FRAME;
+      const first = block.images.map(image => dimsOf(image, image.src)).find(Boolean);
+      const ratio = block.ratio ? block.ratio.replace(':', ' / ') : cssRatio(first);
+      const sizes = `(min-width: 864px) ${pct(cols, 12)}, (min-width: 500px) 67vw, 75vw`;
+      const total = block.images.length;
+      const items = block.images.map((image, i) => {
+        const f = frame(image, image.src, { sizes });
+        const position = words.position(i + 1).replace('{m}', total);
+        return `<div class="kc-case-carousel-item" role="group" aria-roledescription="${words.item}" aria-label="${attr(position)}" data-kc-carousel-item>`
+          + `<figure class="kc-case-cell">${f.html}${caption(image.caption)}</figure></div>`;
+      }).join('');
+      const name = pick(block.label, locale);
+      const arrow = d => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+      const button = (key, d) => `<button type="button" class="kc-case-carousel-button" aria-controls="${id}" aria-label="${attr(words[key])}" data-kc-carousel-${key}>${arrow(d)}</button>`;
+      const shared = text(block.caption, 'p', 'kc-case-caption kc-case-carousel-caption', 'kc-case-caption');
+      return `<section class="kc-case-carousel" aria-roledescription="${words.role}" aria-label="${attr(name ? name.text : words.name)}"`
+        + ` style="--fr:${cols};--car-r:${ratio};" data-kc-carousel>`
+        + `<div class="kc-case-carousel-controls" data-kc-carousel-controls hidden>${button('prev', 'M16 10H4M9 5l-5 5 5 5')}${button('next', 'M4 10h12M11 5l5 5-5 5')}</div>`
+        + `<div class="kc-case-carousel-track" id="${id}" role="group" aria-label="${attr(words.track)}" tabindex="0" data-kc-carousel-track>${items}</div>`
+        + `<p class="kc-case-visually-hidden" aria-live="polite" aria-atomic="true" data-kc-carousel-status data-template="${attr(words.status)}"></p>`
+        + `${shared}</section>`;
     },
 
     'outcome-montage'(block) {

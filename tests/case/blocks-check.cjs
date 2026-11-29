@@ -11,6 +11,10 @@
 // 500px: the same lines as the overlay of scripts/dev/grid-overlay.js), ±1px; SVG logos are not measured against
 // a file width (they have none). Container test: the same page in a 340px-wide column on a 1440px screen must
 // lay out like a phone, which proves the blocks follow their container and not the window.
+// Carousel: the first frame on the left grid line of its block, frames of 5 (or the authored width) of 12 columns from a
+// 50rem container, 8 of 12 at 30-50rem, 3 of 4 under 30rem, one height, the row running to the right edge of the screen,
+// buttons of 44px with the next one on the right grid line; its frames to the right load when the row is scrolled
+// (behavior: tests/case/carousel-check.cjs).
 const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
@@ -92,6 +96,14 @@ const probe = () => {
     return { container: blockOf(el), overlay: getComputedStyle(el.querySelector('.kc-case-notes')).position === 'absolute', notesInside: notes.every(n => inside(n.getBoundingClientRect())), markersInside: markers.every(m => inside(m.getBoundingClientRect())),
       listBelow: el.querySelector('.kc-case-notes').getBoundingClientRect().top >= stage.bottom - 1, lines: getComputedStyle(el.querySelector('.kc-case-annot-lines')).display !== 'none', letters: getComputedStyle(markers[0], '::after').content !== 'none' && getComputedStyle(markers[0], '::after').content !== 'normal' };
   });
+  out.carousels = [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
+    const block = rect(root);
+    const frames = [...root.querySelectorAll('[data-kc-carousel-item] .kc-case-frame')].map(rect);
+    const next = root.querySelector('[data-kc-carousel-next]'), prev = root.querySelector('[data-kc-carousel-prev]');
+    return { block, frames, fr: parseFloat(root.style.getPropertyValue('--fr')) || 5, track: rect(root.querySelector('[data-kc-carousel-track]')),
+      scrollLeft: root.querySelector('[data-kc-carousel-track]').scrollLeft, controls: !root.querySelector('[data-kc-carousel-controls]').hidden,
+      buttons: [prev, next].map(rect) };
+  });
   const intro = document.querySelector('.kc-case-intro');
   out.introPx = intro ? parseFloat(getComputedStyle(intro).fontSize) : null;
   return out;
@@ -110,9 +122,35 @@ const probe = () => {
     // Lazy images load when scrolled to: walk the page once, then wait for them.
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < h; y += 500) { await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(40); }
+    // A carousel's frames to the right load when the row is scrolled: scroll each row to its end and back.
+    await page.evaluate(async () => {
+      for (const t of document.querySelectorAll('[data-kc-carousel-track]')) {
+        t.scrollIntoView({ block: 'center' });
+        for (const item of t.querySelectorAll('[data-kc-carousel-item]')) { t.scrollLeft = item.offsetLeft; await new Promise(r => setTimeout(r, 60)); }
+      }
+      await new Promise(r => setTimeout(r, 200));
+      for (const t of document.querySelectorAll('[data-kc-carousel-track]')) t.scrollLeft = 0;
+    });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForFunction(() => [...document.querySelectorAll('img')].filter(i => i.getClientRects().length).every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
     await settle(page);
+  };
+  // In the container test the column is narrower than the screen: the row runs into that column's own margin.
+  const checkCarousels = (where, m, { screenEdge = true } = {}) => {
+    for (const c of m.carousels) {
+      const narrow = c.block.w < 480, n = narrow ? 4 : 12, g = narrow ? 16 : 24;
+      const col = (c.block.w - (n - 1) * g) / n;
+      const cols = narrow ? 3 : c.block.w >= 800 ? c.fr : 8;
+      const want = cols * col + (cols - 1) * g;
+      if (Math.abs(c.frames[0].x - c.block.x) > 1) fail(where, `carousel: first frame at ${c.frames[0].x.toFixed(1)}px, grid line ${c.block.x.toFixed(1)}px`);
+      c.frames.forEach((f, i) => { if (Math.abs(f.w - want) > 1) fail(where, `carousel in ${c.block.w.toFixed(0)}px: frame ${i + 1} is ${f.w.toFixed(1)}px, expected ${cols} of ${n} columns (${want.toFixed(1)}px)`); });
+      if (c.frames.some(f => Math.abs(f.h - c.frames[0].h) > 1)) fail(where, 'carousel: frames of different heights');
+      if (screenEdge && Math.abs(c.track.right - m.clientWidth) > 1) fail(where, `carousel: the row ends at ${c.track.right.toFixed(1)}px, not at the screen edge (${m.clientWidth}px)`);
+      if (!c.frames.some(f => f.x < c.block.right - 1 && f.right > c.block.right + 1)) fail(where, 'carousel: no frame is cut at the right grid line');
+      if (!c.controls) fail(where, 'carousel: buttons hidden');
+      if (c.buttons.some(bt => bt.w < 44 || bt.h < 44)) fail(where, 'carousel: a button is under 44px');
+      if (Math.abs(c.buttons[1].right - c.block.right) > 1) fail(where, `carousel: next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
+    }
   };
   for (const lang of ['fr', 'en']) {
     const url = `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`;
@@ -223,6 +261,7 @@ const probe = () => {
         if (wide && !(a.notesInside && a.markersInside)) fail(where, 'annotation labels or markers fall outside the image');
         if (!wide && (!a.listBelow || !a.letters)) fail(where, 'narrow annotation needs a lettered list below the image');
       }
+      checkCarousels(where, m);
       if (m.introPx !== null && m.introPx !== (m.profile === 'mobile' ? 20 : 24)) fail(where, `chapter intro is ${m.introPx}px`);
       for (const i of m.broken) {
         if (!i.ok) fail(where, `image not loaded ${i.src}`);
@@ -252,6 +291,8 @@ const probe = () => {
       if (g.container >= 480) continue;
       if (g.perLine > 1) fail(where, `${g.kind} (${g.n}) in the 340px column has ${g.perLine} per line, a phone is one column`);
     }
+    checkCarousels(where, narrow, { screenEdge: false });
+    if (narrow.carousels.some(c => Math.abs(c.frames[0].w - ((c.block.w + 16) * 3 / 4 - 16)) > 1)) fail(where, 'carousel in the 340px column is not 3 of 4 columns');
     rows.push({ lang, container: '340px column on 1440', pairs: narrow.pairs.map(x => x.perLine), rows: narrow.rows.map(x => x.cols), grids: narrow.grids.map(g => `${g.kind}:${g.perLine}`) });
     await ctx.close();
   }

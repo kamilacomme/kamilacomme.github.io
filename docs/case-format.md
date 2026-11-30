@@ -241,7 +241,7 @@ A label and two text columns (task 17, 2026-11-30); widths below (task 18). Text
 
 ## text-image at the bottom
 
-Kamila's decision of 2026-11-30 (task 19): a short text beside a frame (horizontal or vertical) stands at the bottom of the frame. In the data: `"align": "end"` on the `text-image`; without it the text stands at the top, as before. The validator refuses any other value, the field on any other block, and a frame caption together with it (the bottom of the text meets the bottom of the frame, a caption under the frame would move it).
+Kamila's decision of 2026-11-30 (task 19): a short text beside a frame (horizontal or vertical) stands at the bottom of the frame. In the data: `"align": "end"` on the `text-image`; without it the text stands at the top, as before. The validator refuses any other value, the field on any other block, and a frame caption together with it (the bottom of the text meets the bottom of the frame, a caption under the frame would move it; Kamila confirmed this ban on 2026-11-30).
 
 - **Where.** Only where text and frame stand side by side, in a block from 40rem (6 + 6, 4 + 8 and other authored widths). Under 40rem nothing changes: stacked, text then image, no new alignment.
 - **Bottom line.** The baseline of the last line stands on the bottom edge of the frame: the end of the last paragraph is trimmed to the alphabetic baseline (`text-box: trim-end cap alphabetic`, under `@supports`). A browser without `text-box` gets a negative bottom margin of 0.475em instead (Inter at the body line height; measured in Chrome with `text-box` switched off: on the same line, 0.0px off).

@@ -3,7 +3,7 @@
 //
 // Every frame and text column gets a width: its `span` from the data, else the default of its block
 // (DEFAULT_SPANS, which describes what the block does today). The rules below are checked on those widths.
-// hero-reveal, ai-episode, chapter-menu, palette swatches and principles-list keep their own layout and are not checked.
+// hero-reveal, ai-episode, chapter-menu, palette swatches, principles-list and label-columns keep their own layout and are not checked.
 
 export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro'];
 export const BLEED_MIN_WIDTH = 1600;
@@ -52,6 +52,7 @@ export const DEFAULT_SPANS = {
   'chapter-intro': 'text 8',
   'text-6': 'text 6 (or 8)',
   'rows': 'sequence, detail-grid, outcome-montage, logo-showcase: up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row',
+  'label-columns': 'label 4 + text 4 + text 4 (fixed, no span)',
   'text': 'text of logo-showcase, palette-swatches, sequence, outcome-montage: 6',
 };
 
@@ -243,7 +244,8 @@ export function layoutIssues(data, manifest = {}) {
           break;
         }
         case 'annotated-image': add('annotated-image', mainName(block.image) ?? null, 'deprecated block: replace with a frame and plain text (no call-outs)'); break;
-        default: break; // hero-reveal, ai-episode, chapter-menu, principles-list: own layout, not checked.
+        // label-columns: a fixed 4 + 4 + 4 (= 12, text columns of 4 are within the body text limit): nothing to report.
+        default: break; // hero-reveal, ai-episode, chapter-menu, principles-list, label-columns: own layout, not checked.
       }
     });
   });

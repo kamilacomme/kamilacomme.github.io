@@ -40,6 +40,8 @@ export const BLOCK_TYPES = {
   'chapter-menu': {},
   // Carousel: one row of same-size frames that scrolls sideways (docs/case-format.md, "Carousel").
   'carousel': { images: { kind: 'I[]', min: 3, max: 12 }, frame: 'frame?', ratio: 'ratio?', label: 'L?', caption: 'L?' },
+  // Label and two text columns (docs/case-format.md, "label-columns"): fixed layout, no span; read as label, left, right.
+  'label-columns': { label: 'L', columns: 'columns' },
 };
 
 // Width of a carousel frame on a desktop, in columns of 12 (Kamila, 2026-11-29: 3, 4, 5, 6; 5 shows a cut frame).
@@ -146,6 +148,11 @@ function checkField(kind, value, where, report, ctx) {
     case 'frame': if (!CAROUSEL_FRAMES.includes(value)) report.add(where, `carousel frame width must be one of ${CAROUSEL_FRAMES.join(', ')} (columns of 12 on a desktop)`); return;
     case 'ratio': if (!(typeof value === 'string' && RATIO.test(value))) report.add(where, 'must be "width:height", e.g. "3:4"'); return;
     case 'mobile': if (value !== 'pair') report.add(where, 'must be "pair" (two frames stay side by side on a phone) or be left out'); return;
+    case 'columns': {
+      // Exactly two texts, left then right; text never flows from one column into the other.
+      if (!Array.isArray(value) || value.length !== 2) return report.add(where, `must be a list of exactly two texts [left, right], each {"en": "...", "fr": "..."}${Array.isArray(value) ? ` (got ${value.length})` : ''}`);
+      return value.forEach((column, i) => checkLocalized(column, `${where}[${i}]`, report));
+    }
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
     case 'facts': case 'principles': case 'notes': case 'swatches': case 'details': {
       if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list');

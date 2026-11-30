@@ -1,6 +1,6 @@
 // Markup of the case blocks: hero-reveal, image-pair, ai-episode, chapter-intro, image-full, image-row-3,
 // text-image, logo-showcase, palette-swatches, annotated-image, sequence, detail-grid, principles-list,
-// outcome-montage, carousel (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
+// outcome-montage, carousel, label-columns (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
 // all blocks except hero-reveal, ai-episode and annotated-image place their frames and text on the 12-column
 // grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen.
@@ -364,6 +364,15 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         return { dims: f.dims, html: `<figure class="kc-case-cell"${item.image.span !== undefined ? ' data-authored' : ''}${style ? ` style="${style}"` : ''}>${f.html}${text(item.text, 'figcaption', 'kc-case-caption', 'kc-case-caption')}</figure>` };
       });
       return gridRow(images, cells.map(c => c.html).join(''), cells.map(c => c.dims));
+    },
+
+    'label-columns'(block) {
+      // A label and two text columns. The label is a subheading of its chapter (h2), so h3, like the titles of
+      // principles-list and ai-episode (WCAG 2.2, 1.3.1). Source order is the reading order: label, left column,
+      // right column (1.3.2); each column holds its own paragraphs and text never flows from one into the other.
+      // Until the block is styled every part takes the full width of the grid, one under another.
+      const columns = block.columns.map((column, i) => `<div class="kc-case-copy kc-case-labelcols-col" data-col="${i === 0 ? 'left' : 'right'}">${paragraphs(column, 'kc-case-text', 'kc-case-text')}</div>`);
+      return `<div class="kc-case-labelcols kc-case-cols">${text(block.label, 'h3', 'kc-case-label kc-case-labelcols-label')}${columns.join('')}</div>`;
     },
 
     'principles-list'(block) {

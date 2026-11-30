@@ -1,6 +1,6 @@
 # Case-study format
 
-How to fill a case page with materials without changing code. Source of truth for the rules: `scripts/content/validate-case-data.mjs`; full example with all 17 blocks (including an annotation over an SVG logo; `annotated-image` is deprecated): [`tests/content/fixtures/case-example.json`](../tests/content/fixtures/case-example.json).
+How to fill a case page with materials without changing code. Source of truth for the rules: `scripts/content/validate-case-data.mjs`; full example with all 18 blocks (including an annotation over an SVG logo; `annotated-image` is deprecated): [`tests/content/fixtures/case-example.json`](../tests/content/fixtures/case-example.json).
 
 ## Files
 
@@ -81,6 +81,7 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | `principles-list` | `items` [{`title` L, `text` L}] |
 | `outcome-montage` | `images` 3+ I, `text` L?, `span`? |
 | `carousel` | `images` 3–12 I (no `span`, `art` or `crop`; `caption` and `focus` as everywhere), `frame` `3`/`4`/`5`/`6`? (desktop width in columns, default 5), `ratio` `"w:h"`? (one cell for every frame, default the first frame's proportions), `label` L? (name for assistive technology, nothing on screen), `caption` L? (one caption under the row, 6 columns); see [Carousel](#carousel) |
+| `label-columns` | `label` L, `columns` exactly 2 L (left, then right); no `span` or other settings; see [label-columns](#label-columns) |
 | `chapter-menu` | no fields; at most once per case, the last block of its chapter: the sticky chapter menu starts there and lists the chapters after it |
 
 ## Widths in columns
@@ -102,6 +103,7 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `text-image` | text 6 + image 6 |
 | `chapter-intro` | text 8 (`span: 6` for the introduction of a chapter, as in Jane) |
 | `text-6` | text 6 (or 8) |
+| `label-columns` | label 4 + text 4 + text 4 (fixed, no `span`) |
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
@@ -142,7 +144,7 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `carousel-stretch` | a carousel frame is drawn over 1.15× its largest file on a 1920px screen (the carousel keeps one height, so the frame is not narrowed: report only) |
 | `carousel-caption-long` | a carousel frame caption over 60 characters (either language): two lines under a phone frame |
 
-Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches and `principles-list` (own layout). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
+Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches, `principles-list` and `label-columns` (own layout; `label-columns` is a fixed 4 + 4 + 4, so it has nothing to report). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
 
 ## Spacing ladder
 
@@ -170,7 +172,7 @@ Not on the ladder, unchanged: the hero's own rows, the palette (12px under a chi
 
 ## Block layouts
 
-All 14 content blocks are built in a neutral classic layout, without polish (`scripts/content/case-blocks.mjs`, `styles/case-blocks.css`); the design pass comes after the content is in place. Page wrapper (replaceable without touching blocks): chapter sections and rhythm in `styles/case-content.css`, the chapter menu above, the case header in `styles/case.css`.
+All 15 content blocks are built in a neutral classic layout, without polish (`scripts/content/case-blocks.mjs`, `styles/case-blocks.css`); the design pass comes after the content is in place. Page wrapper (replaceable without touching blocks): chapter sections and rhythm in `styles/case-content.css`, the chapter menu above, the case header in `styles/case.css`.
 
 - **Container-based.** Each block is a CSS container (`container-type: inline-size`) and lays itself out from its own width, not the window's. Tiers of the container: under 30rem a 4-column grid with a 16px gutter (the mobile grid) and everything in one column, from 30rem the 12-column grid with the 24px gutter; text and rows are kept readable in the 30–40rem and 40–50rem steps (text full width below 40rem, rows of two below 50rem), and the full defaults apply from 40rem (text, trio, text-image, principles) or 50rem (rows). Proof: the same page in a 340px column on a 1440px screen lays out like a phone (`tests/case/blocks-check.cjs`). Exception: hero-reveal fills the first screen; ai-episode and annotated-image keep their own layouts.
 - **Column grid.** Every block except hero-reveal, ai-episode and annotated-image is a grid (`.kc-case-cols`, 12 columns, or 4 in a narrow container): frames and text columns take `grid-column: span N` from their `span` or the default, so their edges are page grid lines (`tests/case/blocks-check.cjs` checks them against the lines of the grid overlay, ±1px, at 393, 768 and 1440; above 1440px the page margin grows with the scene scale while the overlay stays at 32px). Frames of unequal widths in one row share one height; same-width frames share one size. Known: between 500 and 543px the tablet profile shows the 12-column overlay while blocks use 4 columns (container under 480px).
@@ -193,6 +195,7 @@ All 14 content blocks are built in a neutral classic layout, without polish (`sc
 - **principles-list.** Title 4 columns and text 6 columns (columns 5–10) from 40rem, stacked below.
 - **outcome-montage.** Same-size cells on the row scheme (rows of up to four; five and six make rows of three, seven and more rows of four), two per row from 30rem, one column on a phone; optional text below (6 columns).
 - **carousel.** See [Carousel](#carousel).
+- **label-columns.** See [label-columns](#label-columns).
 - QA: `[CASE_ID=example] node tests/case/blocks-check.cjs [report.json]` (default `jane`) (320–1920, FR and EN, columns and cell sizes of every grid, annotation layout, chapter intro size, container test) and `node tests/case/blocks-screenshots.cjs <dir>` (blocks and five whole chapters).
 
 ## Carousel
@@ -212,6 +215,22 @@ One block for the whole site (task 06, decisions of Kamila 2026-11-29): a row of
 - **Keyboard.** Tab: previous button, next button, the row (one stop; frames are not focusable). On the row: Arrow Left / Right one frame, Home / End the ends. Buttons keep the focus.
 - **Assistive technology.** The block is a region (`aria-roledescription` "carrousel" / "carousel", name from `label`, else "Galerie d’images" / "Image gallery"); the row is a group "Images"; each frame a group "N sur M" / "N of M"; a polite live region says "Image N sur M" / "Image N of M" (N = first whole frame) when the row settles. No numbers on screen. Every frame stays readable (not hidden or inert).
 - **Checks.** `content:check` (fields above), `case:layout-check` (rules `carousel-*`), `npm run test:case-format`; with `npm run test:serve` running: `node tests/case/carousel-check.cjs [report.json]` (buttons, keys, edges, wheel, reduced motion, no JavaScript; 1920, 1440, iPad 1180 and 820, 768, iPhone 393, 360; FR and EN) and `CASE_ID=example node tests/case/blocks-check.cjs` (geometry at 320–1920 and in a 340px column).
+
+## label-columns
+
+A label and two text columns (task 17, 2026-11-30): label 4 + text 4 + text 4 on the 12-column grid. Text 4 + photo 8 is not this block: it is a `text-image` with `span: 4` and an image `span: 8`.
+
+```json
+{ "type": "label-columns", "label": { "en": "Label", "fr": "Rubrique" },
+  "columns": [ { "en": "Left column.\n\nSecond paragraph.", "fr": "…" }, { "en": "Right column.", "fr": "…" } ] }
+```
+
+- **Fields.** `label` L, required; `columns` exactly two L, required (left, then right). No `span` or other settings. A blank line (`\n\n`) inside a column makes a paragraph, as in the other text blocks. Text never flows from one column into the other: the author decides what goes left and right.
+- **Reading order** is fixed and is the source order: label, left column, right column (WCAG 2.2, 1.3.2 Meaningful Sequence: the order in the markup is the reading order, whatever the layout).
+- **Label level.** The label is a subheading of its chapter: the chapter title is an `h2`, so the label is an `h3`, like the titles of `principles-list` and `ai-episode` (WCAG 2.2, 1.3.1 Info and Relationships: the structure is in the markup, not only in the look). It uses the label text level (12px, uppercase).
+- **Markup** (`scripts/content/case-blocks.mjs`): `.kc-case-labelcols.kc-case-cols` > `h3.kc-case-label.kc-case-labelcols-label`, then two `.kc-case-copy.kc-case-labelcols-col` (`data-col="left"` / `"right"`) with `.kc-case-text` paragraphs.
+- **Styles: not yet.** Until task 18 the block has no styles of its own: every part takes the full width of the grid, one under another, in the reading order.
+- **Checks.** `content:check` refuses a missing label, a missing `columns` and anything other than exactly two columns; `case:publish-check` lists an empty EN or FR label or column; `case:layout-check` reports nothing for the block. Example: the end of the `columns` chapter of the example page, with the texts of Jane's identity chapter.
 
 ## Text levels (step 0, approved by Kamila 2026-11-26)
 

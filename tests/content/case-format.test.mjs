@@ -14,10 +14,10 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 
-test('the example case uses all 17 block types and passes both levels', () => {
+test('the example case uses all 18 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 17);
+  assert.equal(used.size, 18);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -149,7 +149,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 17 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 18 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -492,4 +492,70 @@ test('carousel behavior script is loaded only by pages with a carousel', async (
   assert.ok((await page('en/cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
   assert.ok(!(await page('cases/jane/index.html')).includes('carousel'));
   assert.ok(!(await page('en/cases/jane/index.html')).includes('carousel'));
+});
+
+// Task 17: label-columns, a label and two text columns.
+const labelColumns = (extra = {}) => ({ type: 'label-columns', label: { en: 'Label', fr: 'Rubrique' }, columns: [{ en: 'Left one.\n\nLeft two.', fr: 'Gauche un.\n\nGauche deux.' }, { en: 'Right.', fr: 'Droite.' }], ...extra });
+const withBlock = block => { const d = clone(example); d.chapters.at(-1).blocks.push(block); return d; };
+
+test('label-columns: a label and exactly two columns, no span', () => {
+  assert.deepEqual(validateCaseFormat(withBlock(labelColumns())), []);
+  const noLabel = labelColumns(); delete noLabel.label;
+  assert.ok(validateCaseFormat(withBlock(noLabel)).some(e => e.endsWith('"label" is required for label-columns')));
+  const noColumns = labelColumns(); delete noColumns.columns;
+  assert.ok(validateCaseFormat(withBlock(noColumns)).some(e => e.endsWith('"columns" is required for label-columns')));
+  for (const count of [1, 3]) {
+    const block = labelColumns({ columns: labelColumns().columns.concat({ en: 'Third.', fr: 'Troisième.' }).slice(0, count) });
+    const errors = validateCaseFormat(withBlock(block));
+    assert.ok(errors.some(e => e.includes(`.columns: must be a list of exactly two texts [left, right]`) && e.includes(`(got ${count})`)), errors.join('\n'));
+  }
+  assert.ok(validateCaseFormat(withBlock(labelColumns({ columns: 'Left and right' }))).some(e => e.includes('.columns: must be a list of exactly two texts')));
+  assert.ok(validateCaseFormat(withBlock(labelColumns({ columns: [{ en: 'Left.', fr: 'Gauche.' }, 'Right.'] }))).some(e => e.includes('.columns[1]: must be an object {"en"')));
+  assert.ok(validateCaseFormat(withBlock(labelColumns({ span: 4 }))).some(e => e.includes('unknown field "span" for label-columns')));
+});
+
+test('label-columns: an empty French label or column passes a draft and blocks publication', () => {
+  const draft = withBlock(labelColumns({ label: { en: 'Label', fr: '' }, columns: [{ en: 'Left.', fr: 'Gauche.' }, { en: 'Right.', fr: '' }] }));
+  assert.deepEqual(validateCaseFormat(draft), []);
+  const errors = validateCasePublication(draft, allFiles);
+  const at = `blocks[${draft.chapters.at(-1).blocks.length - 1}]`;
+  assert.ok(errors.some(e => e.includes(`${at}.label: FR text is missing`)), errors.join('\n'));
+  assert.ok(errors.some(e => e.includes(`${at}.columns[1]: FR text is missing`)), errors.join('\n'));
+  assert.ok(!errors.some(e => e.includes(`${at}.columns[0]`)), errors.join('\n'));
+});
+
+test('label-columns markup: an h3 label, then the left and the right column, paragraphs from blank lines', () => {
+  const render = locale => createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale, manifest: {}, escapeText: t => t, escapeAttribute: t => t })['label-columns'](labelColumns());
+  const fr = render('fr'), en = render('en');
+  assert.match(fr, /^<div class="kc-case-labelcols kc-case-cols"><h3 class="kc-case-label kc-case-labelcols-label">Rubrique<\/h3><div class="kc-case-copy kc-case-labelcols-col" data-col="left">/);
+  assert.ok(en.includes('>Label</h3>'));
+  // Reading order is source order: label, left column (two paragraphs), right column.
+  const order = ['Rubrique', 'Gauche un.', 'Gauche deux.', 'Droite.'].map(t => fr.indexOf(t));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.ok(order.every(i => i > 0));
+  assert.equal((fr.match(/<p class="kc-case-text">/g) ?? []).length, 3);
+  assert.ok(fr.indexOf('data-col="left"') < fr.indexOf('Gauche deux.') && fr.indexOf('Gauche deux.') < fr.indexOf('data-col="right"'), 'text does not flow from one column into the other');
+  assert.equal((fr.match(/<h[1-6]/g) ?? []).length, 1);
+});
+
+test('label-columns: the layout check reports nothing for it', () => {
+  assert.deepEqual(rulesOf([labelColumns()]), []);
+});
+
+test('the example page shows label-columns with Jane identity texts and a second text 4 + image 8 on the other side', () => {
+  const blocks = examplePage.chapters.find(c => c.id === 'columns').blocks;
+  const [labelBlock, split] = blocks.slice(-2);
+  assert.equal(labelBlock.type, 'label-columns');
+  assert.deepEqual(labelBlock.label, { en: 'Label', fr: 'Rubrique' });
+  const identity = jane.chapters.find(c => c.id === 'identity').blocks;
+  const janeText = locale => identity.map(b => b.text?.[locale] ?? '').join('\n\n');
+  for (const locale of ['en', 'fr']) for (const column of labelBlock.columns) {
+    for (const paragraph of column[locale].split('\n\n')) assert.ok(janeText(locale).includes(paragraph), `${locale}: ${paragraph.slice(0, 40)}`);
+  }
+  assert.equal(split.type, 'text-image');
+  assert.equal(split.span, 4);
+  assert.equal(split.image.span, 8);
+  const first = blocks.find(b => b.type === 'text-image' && b.span === 4);
+  assert.notEqual(first, split);
+  assert.notEqual(split.side, first.side);
 });

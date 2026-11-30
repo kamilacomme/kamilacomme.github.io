@@ -511,6 +511,23 @@
             "en": "A text of eight columns.",
             "fr": "Un texte de huit colonnes."
           }
+        },
+        {
+          "type": "label-columns",
+          "label": {
+            "en": "Label",
+            "fr": "Rubrique"
+          },
+          "columns": [
+            {
+              "en": "Left column.\n\nA second paragraph.",
+              "fr": "Colonne de gauche.\n\nUn second paragraphe."
+            },
+            {
+              "en": "Right column.",
+              "fr": "Colonne de droite."
+            }
+          ]
         }
       ]
     }

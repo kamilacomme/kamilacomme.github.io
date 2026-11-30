@@ -3,10 +3,13 @@
 //
 // From a 30rem container (12-column grid): every frame has the same height H (1px); its width is H x the proportions
 // of its file (or of image.ratio for a frame not delivered yet), 1px; nothing is cropped (the frame has the file's
-// shape, 1px); a vertical or square frame is at most 5 columns wide, a horizontal one at most 8 (1px); the whole block
-// (buttons, frames, frame captions, the carousel caption and the gaps between them) is at most 80% of the window
-// height (1px); a frame caption is not wider than its frame.
-// Under 30rem (phone, unchanged): 3 of the 4 columns, one cell for every frame.
+// shape, 1px); a vertical or square frame is at most 5 columns wide, a horizontal one at most 8 (7 and 11 in a
+// portrait window, task 20.1), 1px; the whole block (buttons, frames, frame captions, the carousel caption and the
+// gaps between them) is at most 80% of the window height (1px); a frame caption is not wider than its frame.
+// Under 30rem (phone, task 20.1): one size for every frame; the width is at least 3 of the 4 columns and at most the
+// container minus 20px; above the floor the block is at most 80% of the window (1px), and when the width is under the
+// container minus 20px it is the 80% width (the block within one caption line of 80%: captions are counted with an
+// estimate that may keep a line more than they need). Where the 3-column floor wins over 80% it is a note, not a failure.
 // Everywhere: the first frame on the left grid line, the row to the screen edge (unless `screenEdge: false`), buttons of
 // 44px with the next one on the right grid line. "More to the right": when the row scrolls, the buttons are shown and
 // "next" is enabled at the start. How much of the next frame shows is reported (notes), never adjusted: a frame that
@@ -34,7 +37,7 @@ function probeCarousels() {
       controls: controls.hidden ? null : rect(controls), buttons: [prev, next].map(rect),
       nextDisabled: next.getAttribute('aria-disabled') === 'true', scrollLeft: track.scrollLeft,
       scrolls: track.scrollWidth - track.clientWidth > 1, clientWidth: track.clientWidth,
-      innerWidth, innerHeight, screenRight: document.documentElement.clientWidth,
+      innerWidth, innerHeight, screenRight: document.documentElement.clientWidth, portrait: matchMedia('(orientation: portrait)').matches,
     };
   });
 }
@@ -55,27 +58,34 @@ function checkCarousel(c, fail, { screenEdge = true, atStart = true, buttons = t
   if (buttons && c.buttons.some(b => b.w < 44 || b.h < 44)) fail('a button is under 44px');
   if (buttons && Math.abs(c.buttons[1].right - c.block.right) > tol) fail(`next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
   let share = null;
+  // The whole block: from the top of the buttons (or where they stand when hidden: the top of the block) to the
+  // bottom of the last caption, against 80% of the window height.
+  const top = c.controls ? c.controls.y : c.block.y;
+  const bottom = Math.max(c.track.bottom, ...c.frames.filter(f => f.caption).map(f => f.caption.bottom), c.shared ? c.shared.bottom : -Infinity);
+  share = (bottom - top) / c.innerHeight;
+  const tall = `the carousel is ${(bottom - top).toFixed(1)}px high, ${(share * 100).toFixed(1)}% of the ${c.innerHeight}px window (at most 80% = ${(0.8 * c.innerHeight).toFixed(1)}px)`;
   if (phone) {
-    // Unchanged phone geometry: 3 of the 4 columns, one cell for every frame.
-    c.frames.forEach((f, i) => { if (Math.abs(f.w - span(3)) > tol) fail(`phone: frame ${i + 1} is ${f.w.toFixed(1)}px, expected 3 of 4 columns (${span(3).toFixed(1)}px)`); });
+    // One size; at least 3 of 4 columns, at most the container minus 20px; 80% above the floor.
+    const W = c.frames[0].w, min = span(3), want = c.block.w - 20, line = 21;
+    if (c.frames.some(f => Math.abs(f.w - W) > tol)) fail(`phone: frames of different widths: ${c.frames.map(f => f.w.toFixed(1)).join(', ')}`);
+    if (W < min - tol) fail(`phone: frame ${W.toFixed(1)}px, narrower than 3 of 4 columns (${min.toFixed(1)}px)`);
+    if (W > want + tol) fail(`phone: frame ${W.toFixed(1)}px, wider than the container minus 20px (${want.toFixed(1)}px)`);
+    const atFloor = Math.abs(W - min) <= tol;
+    if (bottom - top > 0.8 * c.innerHeight + tol) { if (atFloor) notes.push(`phone floor (3 of 4 columns) wins over 80%: ${tall}`); else fail(tall); }
+    if (c.controls && !atFloor && W < want - tol && bottom - top < 0.8 * c.innerHeight - line - tol) fail(`phone: frame ${W.toFixed(1)}px is narrower than it may be: the block is ${(share * 100).toFixed(1)}% of the window, under 80% by more than one caption line`);
   } else {
+    if (bottom - top > 0.8 * c.innerHeight + tol) fail(tall);
     c.frames.forEach((f, i) => {
       const r = f.file ?? f.own;
       if (!r) return fail(`frame ${i + 1}: no proportions`);
       if (Math.abs(f.w - H * r) > tol) fail(`frame ${i + 1} is ${f.w.toFixed(1)}px wide, expected H ${H.toFixed(1)} x ${r.toFixed(4)} = ${(H * r).toFixed(1)}px`);
       // Nothing cropped: the frame has the shape of its file (object-fit cover then crops nothing).
       if (f.file && Math.abs(f.w - f.h * f.file) > tol) fail(`frame ${i + 1} is cropped: ${f.w.toFixed(1)} x ${f.h.toFixed(1)} for a ${f.file.toFixed(4)} file`);
-      const max = r <= 1 ? 5 : 8;
+      const max = r <= 1 ? (c.portrait ? 7 : 5) : (c.portrait ? 11 : 8);
       if (f.w > span(max) + tol) fail(`frame ${i + 1} (${r <= 1 ? 'vertical or square' : 'horizontal'}) is ${f.w.toFixed(1)}px, over ${max} columns (${span(max).toFixed(1)}px)`);
       if (f.caption && f.caption.w > f.w + tol) fail(`frame ${i + 1}: caption ${f.caption.w.toFixed(1)}px is wider than its frame ${f.w.toFixed(1)}px`);
       if (f.w > c.clientWidth + tol) notes.push(`frame ${i + 1} (${f.w.toFixed(0)}px) is wider than the visible row (${c.clientWidth}px)`);
     });
-    // The whole block: from the top of the buttons (or where they stand when hidden: the top of the block) to the
-    // bottom of the last caption, against 80% of the window height.
-    const top = c.controls ? c.controls.y : c.block.y;
-    const bottom = Math.max(c.track.bottom, ...c.frames.filter(f => f.caption).map(f => f.caption.bottom), c.shared ? c.shared.bottom : -Infinity);
-    share = (bottom - top) / c.innerHeight;
-    if (bottom - top > 0.8 * c.innerHeight + tol) fail(`the carousel is ${(bottom - top).toFixed(1)}px high, ${(share * 100).toFixed(1)}% of the ${c.innerHeight}px window (at most 80% = ${(0.8 * c.innerHeight).toFixed(1)}px)`);
   }
   // "More to the right" at the start: the buttons are shown and next is enabled whenever the row scrolls.
   let edge = null;

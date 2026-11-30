@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { BLOCK_TYPES, caseWarnings, validateCaseFormat, validateCaseIndexRecord, validateCasePublication } from '../../scripts/content/validate-case-data.mjs';
 import { checkCases } from '../../scripts/content/case-data.mjs';
 import { CAROUSEL_REFERENCE, layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
-import { carouselHeight, carouselNumbers } from '../../scripts/content/case-carousel.mjs';
+import { carouselHeight, carouselNumbers, carouselPhoneWidth } from '../../scripts/content/case-carousel.mjs';
 import { createBlockRenderer } from '../../scripts/content/case-blocks.mjs';
 
 const read = async file => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
@@ -477,6 +477,32 @@ test('carousel height (task 20): the formula of case-carousel.mjs gives the appr
   assert.equal(withShared.shared, 29); assert.equal(withShared.H, 551 - 29);
 });
 
+test('carousel sizes (task 20.1): larger column limits in a portrait window, a larger phone frame within 80%', () => {
+  const frames = [[895, 1200], [1536, 1024], [1145, 1374], [895, 1200], [1792, 2400]].map(([w, h]) => ({ w, h, caption: 'Placeholder caption: frame one.' }));
+  const n = carouselNumbers(frames, null);
+  // iPad upright 820 x 1100 (grid 756px, column 41px): 11 columns for the horizontal frame set H = 691 / 1.5 = 460.7.
+  const portrait = carouselHeight(n, { width: 756, height: 1100, portrait: true });
+  assert.ok(Math.abs(portrait.H - 460.67) < 0.01, `H ${portrait.H}`);
+  assert.deepEqual([frames[0], frames[1]].map(f => Math.round(portrait.H * f.w / f.h)), [344, 691]);
+  // The same window in landscape limits (5 / 8) keeps the task 20 size: 496 / 1.5 = 330.7.
+  assert.ok(Math.abs(carouselHeight(n, { width: 756, height: 1100 }).H - 330.67) < 0.01);
+  // The reference windows of layout-check are landscape: unchanged.
+  assert.equal(carouselHeight(n, CAROUSEL_REFERENCE).H, 551);
+  // Phone, shared cell 3:4. 393 x 660 (container 361): 80% = 528 - 60 - 29 = 439 high, so 329.25 wide (under 341).
+  const cell = 3 / 4;
+  const p660 = carouselPhoneWidth(n, { width: 361, height: 660, cell });
+  assert.equal(p660.W, 329.25); assert.equal(p660.floor, false);
+  // 393 x 750: the container minus 20px (341) wins; 360 x 640 (container 328): 308.
+  assert.equal(carouselPhoneWidth(n, { width: 361, height: 750, cell }).W, 341);
+  assert.equal(carouselPhoneWidth(n, { width: 328, height: 640, cell }).W, 308);
+  // A very low window: the floor of 3 of the 4 columns (242px in 328) wins over 80%.
+  const low = carouselPhoneWidth(n, { width: 328, height: 450, cell });
+  assert.equal(low.W, 242); assert.equal(low.floor, true);
+  // A long caption on the narrower phone frame reserves a second line: the frame is one line (21px) lower.
+  const long = carouselNumbers(frames.map(f => ({ ...f, caption: 'A placeholder caption that runs past one line.' })), null);
+  assert.equal(carouselPhoneWidth(long, { width: 361, height: 660, cell }).W, (439 - 21) * cell);
+});
+
 test('carousel layout rules (task 20): fits at the 1440 x 800 height, wide frame, phone crop, stretch on 1920 x 1080, long caption', () => {
   const names = n => `x-c-detail-f${n}`;
   const manifest = {
@@ -506,7 +532,7 @@ test('carousel markup: region with FR/EN button names, frames "N sur M", own pro
   const html = locale => createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale, manifest, escapeText: t => t, escapeAttribute: t => t }).carousel(block);
   const fr = html('fr'), en = html('en');
   // Phone cell from the first frame; from 30rem the widest vertical (0.75) and horizontal (1.5) proportions and the caption numbers.
-  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--car-r:900 \/ 1200;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;--car-t2:[\d.]+;--car-t3:[\d.]+;" data-kc-carousel>/);
+  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--car-r:900 \/ 1200;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;--car-t2:[\d.]+;--car-t3:[\d.]+;--car-pw2:[\d.]+;--car-pw3:[\d.]+;" data-kc-carousel>/);
   assert.ok(!fr.includes('--fr:'), 'no width in columns');
   assert.deepEqual([...fr.matchAll(/style="(--r:[^"]+)" data-kc-carousel-item/g)].map(m => m[1]), ['--r:900 / 1200;', '--r:1500 / 1000;', '--r:900 / 1200;'], 'each frame its own proportions');
   assert.match(en, /aria-roledescription="carousel" aria-label="Image gallery"/);

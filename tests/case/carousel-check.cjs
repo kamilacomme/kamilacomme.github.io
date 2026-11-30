@@ -1,12 +1,13 @@
 // Carousel QA on the example page, /cases/example/ and /en/cases/example/ (docs/case-format.md, "Carousel").
 // Usage: start `npm run test:serve`, then `node tests/case/carousel-check.cjs [report.json]`; `--prove` shows that the 80%
-// rule catches a carousel made too high in the browser (the site files are not touched).
+// rule catches a carousel made too high in the browser, on a desktop and on a phone (the site files are not touched).
 // Uses CHROME_PATH (default: macOS Google Chrome) and BASE_URL (default http://127.0.0.1:8000).
 //
 // Per screen (desktop, tablet landscape and portrait, phone; FR and EN):
 // - geometry at rest (tests/case/carousel-geometry.cjs, task 20): from 30rem one height, each frame H x its own
-//   proportions, nothing cropped, verticals at most 5 columns and horizontals 8, the whole block at most 80% of the window
-//   height; on a phone 3 of 4 columns as before; the first frame on the left grid line, the row running to the right edge
+//   proportions, nothing cropped, verticals at most 5 columns and horizontals 8 (7 and 11 in a portrait window, task
+//   20.1), the whole block at most 80% of the window height; on a phone one size between 3 of 4 columns and the
+//   container minus 20px, within 80% above that floor; the first frame on the left grid line, the row running to the right edge
 //   of the screen, no page overflow; small captions under the frames; when the row scrolls the buttons are shown and
 //   "next" is enabled (how much of the next frame shows is reported, not failed);
 // - resize: a step, then a lower window (Chrome) and an iPad turned: sizes follow, the row stays on its frame, buttons work;
@@ -34,10 +35,13 @@ const CONTEXTS = [
   { name: 'zoom 200% 720x450', viewport: { width: 720, height: 450 } },
   { name: 'iPad landscape 1180', viewport: { width: 1180, height: 820 }, touch: true, ua: IPAD_UA },
   { name: 'iPad portrait 820', viewport: { width: 820, height: 1180 }, touch: true, ua: IPAD_UA },
+  { name: 'iPad portrait 820x1100', viewport: { width: 820, height: 1100 }, touch: true, ua: IPAD_UA },
   { name: 'tablet 768', viewport: { width: 768, height: 1024 }, touch: true, ua: IPAD_UA },
   { name: 'phone landscape 844x390', viewport: { width: 844, height: 390 }, touch: true, mobile: true, ua: IPHONE_UA },
   { name: 'iPhone 393', viewport: { width: 393, height: 852 }, touch: true, mobile: true, ua: IPHONE_UA },
   { name: 'phone 360', viewport: { width: 360, height: 740 }, touch: true, mobile: true, ua: IPHONE_UA },
+  { name: 'iPhone 393x660', viewport: { width: 393, height: 660 }, touch: true, mobile: true, ua: IPHONE_UA },
+  { name: 'phone 360x560', viewport: { width: 360, height: 560 }, touch: true, mobile: true, ua: IPHONE_UA },
 ];
 const STATUS = { fr: n => `Image ${n} sur 5`, en: n => `Image ${n} of 5` };
 const NAMES = { fr: ['Image précédente', 'Image suivante'], en: ['Previous image', 'Next image'] };
@@ -69,16 +73,23 @@ const probe = () => {
   const failures = [], rows = [], notes = [];
   // --prove: the 80% rule must catch a carousel made too high (100svh instead of 80svh, put in the browser only).
   if (process.argv.includes('--prove')) {
-    const ctx = await b.newContext({ viewport: { width: 1440, height: 800 } }); const p = await ctx.newPage();
-    await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
-    await p.addStyleTag({ content: '.kc-case-carousel.kc-case-carousel { --car-vh: 100svh; }' });
-    await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
-    const caught = [];
-    checkCarousel((await p.evaluate(probeCarousels))[0], msg => caught.push(msg));
-    await ctx.close(); await b.close();
-    const high = caught.filter(msg => msg.includes('(at most 80%'));
-    console.log(high.length ? `prove: caught\n${high.join('\n')}` : `prove: NOT caught${caught.length ? `\n${caught.join('\n')}` : ''}`);
-    process.exit(high.length ? 0 : 1);
+    const high = [];
+    for (const [name, opts] of [['desktop 1440x800', { viewport: { width: 1440, height: 800 } }],
+      ['phone 393x660', { viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true, userAgent: IPHONE_UA }]]) {
+      const ctx = await b.newContext(opts); const p = await ctx.newPage();
+      await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+      await p.addStyleTag({ content: '.kc-case-carousel.kc-case-carousel { --car-vh: 100svh; }' });
+      await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
+      const caught = [];
+      checkCarousel((await p.evaluate(probeCarousels))[0], msg => caught.push(msg));
+      await ctx.close();
+      const hit = caught.filter(msg => msg.includes('(at most 80%'));
+      console.log(`${name}: ${hit.length ? `caught\n  ${hit.join('\n  ')}` : `NOT caught${caught.length ? `\n  ${caught.join('\n  ')}` : ''}`}`);
+      high.push(hit.length > 0);
+    }
+    await b.close();
+    console.log(high.every(Boolean) ? 'prove: caught on both' : 'prove: NOT caught');
+    process.exit(high.every(Boolean) ? 0 : 1);
   }
   const near = (a, e, tol = 1) => Math.abs(a - e) <= tol;
   for (const c of CONTEXTS) {
@@ -202,9 +213,10 @@ const probe = () => {
   // Resize: a lower window in Chrome and an iPad turned. The sizes follow the window, the row stays on the frame it showed
   // (no jump), the geometry holds and the buttons still step.
   for (const [name, from, to, touch] of [['Chrome 1440x900 -> 1440x700', [1440, 900], [1440, 700], false], ['Chrome 1280x720 -> 1280x1000', [1280, 720], [1280, 1000], false],
-    ['iPad 1180x820 -> 820x1180', [1180, 820], [820, 1180], true], ['iPad 820x1180 -> 1180x820', [820, 1180], [1180, 820], true]]) {
+    ['iPad 1180x820 -> 820x1180', [1180, 820], [820, 1180], true], ['iPad 820x1180 -> 1180x820', [820, 1180], [1180, 820], true],
+    ['iPad 820x1100 -> 1100x820', [820, 1100], [1100, 820], true], ['phone 393x852 -> 393x660', [393, 852], [393, 660], 'phone']]) {
     const where = `resize ${name}`, fail = msg => failures.push(`${where}: ${msg}`);
-    const ctx = await b.newContext({ viewport: { width: from[0], height: from[1] }, hasTouch: touch, userAgent: touch ? IPAD_UA : undefined, reducedMotion: 'reduce' });
+    const ctx = await b.newContext({ viewport: { width: from[0], height: from[1] }, hasTouch: !!touch, isMobile: touch === 'phone', userAgent: touch === 'phone' ? IPHONE_UA : touch ? IPAD_UA : undefined, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
@@ -239,7 +251,7 @@ const probe = () => {
   await b.close();
   const out = process.argv.slice(2).find(a => !a.startsWith('--'));
   if (out) fs.writeFileSync(out, JSON.stringify({ failures, notes, rows }, null, 2) + '\n');
-  console.log(`carousel: ${CONTEXTS.length * 4} runs (${CONTEXTS.length} screens, FR+EN, with and without reduced motion) + 4 resizes + no-JS, ${failures.length} failure(s), ${notes.length} edge note(s)`);
+  console.log(`carousel: ${CONTEXTS.length * 4} runs (${CONTEXTS.length} screens, FR+EN, with and without reduced motion) + 6 resizes + no-JS, ${failures.length} failure(s), ${notes.length} edge note(s)`);
   rows.filter(r => r.widths && !r.where.includes('reduced'))
     .forEach(r => console.log(`  ${r.where}: column ${r.col}px, H ${r.height}px, widths ${r.widths.join(' / ')}${r.share === null ? '' : `, ${r.share}% of the window`}`));
   rows.filter(r => r.where.startsWith('resize')).forEach(r => console.log(`  ${r.where}: H ${r.heightBefore} -> ${r.heightAfter}px, row at ${r.scrollLeft} (frame 2 at ${r.frame2})`));

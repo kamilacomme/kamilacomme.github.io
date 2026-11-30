@@ -14,9 +14,10 @@
 // A text-image whose text and frame stand side by side: the text is not taller than the frame (1px; `--prove` shows the
 // check catches a long text put in the page in the browser).
 // The 4 + 8 text-image and label-columns have a pass of their own around their container steps (640px and 1080px).
-// Carousel (tests/case/carousel-geometry.cjs, task 20): from 30rem one height, each frame H x its own proportions, nothing
-// cropped, verticals at most 5 columns and horizontals 8, the whole block at most 80% of the window height (also on low
-// windows: CAROUSEL_LOW); under 30rem 3 of 4 columns as before; the first frame on the left grid line, the row to the
+// Carousel (tests/case/carousel-geometry.cjs, tasks 20 and 20.1): from 30rem one height, each frame H x its own
+// proportions, nothing cropped, verticals at most 5 columns and horizontals 8 (7 and 11 in a portrait window), the whole
+// block at most 80% of the window height (also on low windows: CAROUSEL_LOW); under 30rem one size between 3 of 4
+// columns and the container minus 20px, within 80% above that floor; the first frame on the left grid line, the row to the
 // right edge of the screen, buttons of 44px with the next one on the right grid line, buttons shown and "next" enabled
 // when the row scrolls. Its frames to the right load when the row is scrolled (behavior: tests/case/carousel-check.cjs).
 const { chromium } = require('playwright');
@@ -26,8 +27,8 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const CASE_ID = process.env.CASE_ID || 'jane';
 const settle = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 const SIZES = [[320, 640], [360, 740], [393, 852], [500, 900], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
-// Low windows for the carousel's 80% rule (only the carousel is checked there).
-const CAROUSEL_LOW = [[1440, 800], [1280, 720], [1228, 695], [1440, 500], [720, 450], [844, 390]];
+// Low (and portrait) windows for the carousel's 80% rule and column limits (only the carousel is checked there).
+const CAROUSEL_LOW = [[1440, 800], [1280, 720], [1228, 695], [1440, 500], [720, 450], [844, 390], [820, 1100], [1024, 1300], [393, 660], [360, 640], [360, 560]];
 
 const probe = () => {
   const vis = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
@@ -349,7 +350,9 @@ const probe = () => {
       if (g.perLine > 1) fail(where, `${g.kind} (${g.n}) in the 340px column has ${g.perLine} per line, a phone is one column`);
     }
     checkCarousels(where, narrow, { screenEdge: false });
-    if (narrow.carousels.some(c => Math.abs(c.frames[0].w - ((c.block.w + 16) * 3 / 4 - 16)) > 1)) fail(where, 'carousel in the 340px column is not 3 of 4 columns');
+    // Phone carousel (task 20.1) in the 340px column of a 900px-high window: the 80% limit does not bind, so the frame is
+    // the column minus 20px.
+    if (narrow.carousels.some(c => Math.abs(c.frames[0].w - (c.block.w - 20)) > 1)) fail(where, 'carousel in the 340px column is not the column minus 20px');
     rows.push({ lang, container: '340px column on 1440', pairs: narrow.pairs.map(x => x.perLine), rows: narrow.rows.map(x => x.cols), grids: narrow.grids.map(g => `${g.kind}:${g.perLine}`) });
     await ctx.close();
   }

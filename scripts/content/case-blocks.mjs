@@ -379,9 +379,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         pick(block.caption, locale)?.text ?? null);
       const total = block.images.length;
       const items = block.images.map((image, i) => {
-        // From 500px the frame is at most 80% of the window high, so at most 80vh x its proportions wide.
+        // A phone (under 500px): the frame is at most the screen minus the margins and the 20px of the next frame.
+        // From 500px it is at most 80% of the window high (80vh x its proportions) and never wider than the screen.
         const k = all[i] ? all[i][0] / all[i][1] : 0.8;
-        const f = frame(image, image.src, { sizes: `(min-width: 500px) ${Math.ceil(80 * k)}vh, 75vw` });
+        const f = frame(image, image.src, { sizes: `(max-width: 499px) calc(100vw - 52px), min(${Math.ceil(80 * k)}vh, 100vw)` });
         const position = words.position(i + 1).replace('{m}', total);
         return `<div class="kc-case-carousel-item" role="group" aria-roledescription="${words.item}" aria-label="${attr(position)}" style="--r:${cssRatio(all[i])};" data-kc-carousel-item>`
           + `<figure class="kc-case-cell">${f.html}${caption(image.caption)}</figure></div>`;

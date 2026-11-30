@@ -11,6 +11,8 @@
 // 500px: the same lines as the overlay of scripts/dev/grid-overlay.js), ±1px; SVG logos are not measured against
 // a file width (they have none). Container test: the same page in a 340px-wide column on a 1440px screen must
 // lay out like a phone, which proves the blocks follow their container and not the window.
+// A text-image whose text and frame stand side by side: the text is not taller than the frame (1px; `--prove` shows the
+// check catches a long text put in the page in the browser).
 // The 4 + 8 text-image and label-columns have a pass of their own around their container steps (640px and 1080px).
 // Carousel: the first frame on the left grid line of its block, frames of 5 (or the authored width) of 12 columns from a
 // 50rem container, 8 of 12 at 30-50rem, 3 of 4 under 30rem, one height, the row running to the right edge of the screen,
@@ -87,7 +89,12 @@ const probe = () => {
   });
   out.splits = [...document.querySelectorAll('.kc-case-split')].map(el => {
     const copy = el.querySelector('.kc-case-copy').getBoundingClientRect(), fig = el.querySelector('.kc-case-cell').getBoundingClientRect();
-    return { side: el.dataset.side, container: blockOf(el), imageLeftOfText: fig.x < copy.x - 1, stacked: Math.abs(fig.x - copy.x) < 2 };
+    // Height of the text: from the top of the copy to the lowest line (a trimmed last line may end under the copy box).
+    const frame = [...el.querySelectorAll('.kc-case-frame')].find(vis);
+    const lines = [...el.querySelectorAll('.kc-case-copy p')].flatMap(par => { const rg = document.createRange(); rg.selectNodeContents(par); return [...rg.getClientRects()]; });
+    const textBottom = Math.max(copy.bottom, ...lines.map(q => q.bottom));
+    return { block: el.closest('.kc-case-block').dataset.kcBlock, side: el.dataset.side, container: blockOf(el), imageLeftOfText: fig.x < copy.x - 1, stacked: Math.abs(fig.x - copy.x) < 2,
+      textH: textBottom - copy.top, frameH: frame ? frame.getBoundingClientRect().height : null };
   });
   out.full = [...document.querySelectorAll('.kc-case-full')].map(el => ({ orient: el.dataset.orient, w: el.querySelector('.kc-case-frame').getBoundingClientRect().width, container: blockOf(el), centered: Math.abs((el.querySelector('.kc-case-frame').getBoundingClientRect().left - el.getBoundingClientRect().left) - (el.getBoundingClientRect().right - el.querySelector('.kc-case-frame').getBoundingClientRect().right)) < 2 }));
   out.annot = [...document.querySelectorAll('.kc-case-annot')].map(el => {
@@ -136,6 +143,11 @@ const probe = () => {
     await page.waitForFunction(() => [...document.querySelectorAll('img')].filter(i => i.getClientRects().length).every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
     await settle(page);
   };
+  // Task 19 (Kamila, 2026-11-30): a text beside its frame is never taller than the frame (1px tolerance). Measured in
+  // the browser, not estimated from the number of characters. Nothing is cut or shortened: the fix is in the content.
+  const tallText = (where, m) => {
+    for (const sp of m.splits) if (!sp.stacked && sp.frameH !== null && sp.textH > sp.frameH + 1) fail(where, `${CASE_ID} ${sp.block}: text-image text ${sp.textH.toFixed(1)}px is taller than its frame ${sp.frameH.toFixed(1)}px`);
+  };
   // In the container test the column is narrower than the screen: the row runs into that column's own margin.
   const checkCarousels = (where, m, { screenEdge = true } = {}) => {
     for (const c of m.carousels) {
@@ -156,6 +168,20 @@ const probe = () => {
   // The 4 + 8 text-image and label-columns (task 18) change by container at 640px and 1080px. Their own pass at the
   // widths around those steps, in addition to the checks above (which stay as they are): the columns each part takes,
   // the side of the image, the reading order, one row or its own line for the label, and nothing overlapping.
+  // --prove: show that tallText catches a violation. A long text is put into a copy of the page in the browser (never in
+  // the site content); the check must report it, or this run fails.
+  if (process.argv.includes('--prove')) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
+    await load(p, `${BASE}/cases/${CASE_ID}/`);
+    const had = await p.evaluate(() => { const copy = document.querySelector('.kc-case-split .kc-case-copy'); if (!copy) return false; copy.innerHTML = Array.from({ length: 12 }, () => '<p class="kc-case-text">Texte de contrôle très long pour vérifier que la hauteur du texte dépasse celle du cadre voisin.</p>').join(''); return true; });
+    await settle(p);
+    const before = failures.length;
+    if (had) tallText('prove fr 1440x900 (long text put in the browser)', await p.evaluate(probe));
+    const caught = failures.splice(before);
+    await ctx.close(); await b.close();
+    console.log(had ? (caught.length ? `prove: caught\n${caught.join('\n')}` : 'prove: NOT caught') : 'prove: no text-image on this page');
+    process.exit(had && caught.length ? 0 : 1);
+  }
   const COLUMN_SIZES = [320, 393, 500, 600, 703, 704, 768, 863, 864, 1024, 1129, 1130, 1143, 1144, 1180, 1280, 1440, 1920];
   let columnBlocks = 0;
   for (const lang of ['fr', 'en']) {
@@ -167,7 +193,7 @@ const probe = () => {
         const box = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, right: r.right, bottom: r.bottom, w: r.width }; };
         const grid = el => { const s = getComputedStyle(el); return { ...box(el), n: s.gridTemplateColumns.split(' ').length, g: parseFloat(s.columnGap) }; };
         return [
-          ...[...document.querySelectorAll('.kc-case-split[data-cols="4-8"]')].map(el => ({ kind: '4-8', side: el.dataset.side, grid: grid(el),
+          ...[...document.querySelectorAll('.kc-case-split[data-cols="4-8"]')].map(el => ({ kind: '4-8', side: el.dataset.side, align: el.dataset.align || null, grid: grid(el),
             parts: [el.querySelector('.kc-case-copy'), el.querySelector('.kc-case-cell')].map(box) })),
           ...[...document.querySelectorAll('.kc-case-labelcols')].map(el => ({ kind: 'labelcols', grid: grid(el), tags: [...el.children].map(c => c.dataset.col || c.tagName),
             parts: [...el.children].map(box) })),
@@ -189,7 +215,11 @@ const probe = () => {
         if (f.kind === '4-8') {
           const [text, image] = f.parts;
           if (c < 640) { if (!(image.y >= text.bottom - .5)) fail(where, 'stacked: the image must come under the text'); }
-          else { if (!sameRow(text, image)) fail(where, 'text and image are not side by side'); if ((f.side === 'left') !== (image.x < text.x)) fail(where, `image on the wrong side (data-side ${f.side})`); }
+          else {
+            // Side by side: tops on one line; with "align": "end" (task 19) the text stands lower, so it must lie within the
+            // height of the frame instead (its top not above the frame top, its bottom not below the frame bottom).
+            const within = text.y >= image.y - .5 && text.bottom <= image.bottom + 1;
+            if (f.align === 'end' ? !within : !sameRow(text, image)) fail(where, f.align === 'end' ? `align end: the text (${text.y.toFixed(1)}–${text.bottom.toFixed(1)}) is not within the height of the frame (${image.y.toFixed(1)}–${image.bottom.toFixed(1)})` : 'text and image are not side by side'); if ((f.side === 'left') !== (image.x < text.x)) fail(where, `image on the wrong side (data-side ${f.side})`); }
         } else {
           if (f.tags.join() !== 'H3,left,right') fail(where, `source order ${f.tags.join()}`);
           const [label, left, right] = f.parts;
@@ -271,6 +301,7 @@ const probe = () => {
         if (['logos', 'swatches'].includes(g.kind)) sameSize(where, `${g.kind} ${c}px`, g.cells);
       }
       for (const o of m.frameOverflow) fail(where, `${o.block}: a frame is ${o.frame}px wide in a ${o.cell}px cell`);
+      tallText(where, m);
       for (const sp of m.splits) {
         if (sp.container >= 640 ? sp.stacked : !sp.stacked) fail(where, `split in ${sp.container}px is ${sp.stacked ? 'stacked' : 'side by side'}`);
         if (!sp.stacked && (sp.side === 'left') !== sp.imageLeftOfText) fail(where, `split image is on the wrong side (data-side ${sp.side})`);

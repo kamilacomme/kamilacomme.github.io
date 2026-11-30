@@ -299,8 +299,12 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'text-image'(block) {
-      const f = figure(block.image, sizesOf(block.image, '(min-width: 704px) 50vw, 100vw'));
-      return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
+      // The authored 4 + 8 pair has widths of its own by container (styles/case-blocks.css), so it is marked and its
+      // `sizes` follows them: 8 columns from a 1080px container (a window of 1130px with a mouse, 1144px on a tablet),
+      // 6 from 640px (704px windows), the full width below.
+      const quarter = block.span === 4 && block.image.span === 8;
+      const f = figure(block.image, quarter ? '(min-width: 1130px) 67vw, (min-width: 704px) 50vw, 100vw' : sizesOf(block.image, '(min-width: 704px) 50vw, 100vw'));
+      return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${quarter ? ' data-cols="4-8"' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
     },
 
     'logo-showcase'(block) {
@@ -370,7 +374,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // A label and two text columns. The label is a subheading of its chapter (h2), so h3, like the titles of
       // principles-list and ai-episode (WCAG 2.2, 1.3.1). Source order is the reading order: label, left column,
       // right column (1.3.2); each column holds its own paragraphs and text never flows from one into the other.
-      // Until the block is styled every part takes the full width of the grid, one under another.
+      // Widths by container: styles/case-blocks.css ("label-columns").
       const columns = block.columns.map((column, i) => `<div class="kc-case-copy kc-case-labelcols-col" data-col="${i === 0 ? 'left' : 'right'}">${paragraphs(column, 'kc-case-text', 'kc-case-text')}</div>`);
       return `<div class="kc-case-labelcols kc-case-cols">${text(block.label, 'h3', 'kc-case-label kc-case-labelcols-label')}${columns.join('')}</div>`;
     },

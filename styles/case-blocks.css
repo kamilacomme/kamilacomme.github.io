@@ -325,6 +325,30 @@
 @container (max-width: 29.99rem) {
   .kc-case-split > .kc-case-copy, .kc-case-split > .kc-case-cell { grid-column: 1 / -1; }
 }
+/* The authored pair text 4 + image 8 (data-cols, task 18): four columns of text are too narrow below a wide screen.
+   Container under 40rem: stacked, text then image; from 40rem: 6 + 6; from 67.5rem (a window of about 1130px with a mouse, 1144px on a tablet): 4 + 8.
+   The side comes from the data at every width where the two stand side by side. */
+@container (max-width: 39.99rem) {
+  .kc-case-split[data-cols="4-8"] > :is(.kc-case-copy, .kc-case-cell) { grid-column: 1 / -1; }
+}
+@container (min-width: 40rem) {
+  .kc-case-split[data-cols="4-8"] > :is(.kc-case-copy, .kc-case-cell) { grid-column: span 6; }
+}
+@container (min-width: 67.5rem) {
+  .kc-case-split[data-cols="4-8"] > .kc-case-copy { grid-column: span 4; }
+  .kc-case-split[data-cols="4-8"] > .kc-case-cell { grid-column: span 8; }
+}
+
+/* label-columns (task 18): under 40rem the label, the left and the right column stack in the source order (the default
+   of the column grid); from 40rem the label keeps its own line over two columns of 6; from 67.5rem the label and both
+   columns stand in one row, 4 + 4 + 4. No `order` and no CSS columns: the layout never changes the reading order and
+   text never flows from one column into the other. Spacing: the row gap of the grid (the ladder). */
+@container (min-width: 40rem) {
+  .kc-case-labelcols > .kc-case-labelcols-col { grid-column: span 6; }
+}
+@container (min-width: 67.5rem) {
+  .kc-case-labelcols > :is(.kc-case-labelcols-label, .kc-case-labelcols-col) { grid-column: span 4; }
+}
 
 /* Text under a row of frames (sequence, outcome-montage, logo-showcase, palette-swatches) and the one caption of an
    image-pair: 6 columns from 40rem, the full width below. The pair's caption sits as close as a frame's own caption:

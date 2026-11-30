@@ -100,10 +100,10 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `image-full` | `6` at the left line for a supporting frame (role `sketch`, `scheme`, `error`, `detail`, `macro`; Kamila 2026-11-28); otherwise `6`, centred, for a vertical frame; `12` for a frame whose source is under 1600px; `"bleed"` for a photograph of 1600px or more |
 | `image-pair` | 6 + 6 |
 | `image-row-3` | 4 + 4 + 4 (an authored row keeps one height: the frames are cropped to the first authored one) |
-| `text-image` | text 6 + image 6 |
+| `text-image` | text 6 + image 6 (an authored 4 + 8 changes with the width, see [Block layouts](#block-layouts)) |
 | `chapter-intro` | text 8 (`span: 6` for the introduction of a chapter, as in Jane) |
 | `text-6` | text 6 (or 8) |
-| `label-columns` | label 4 + text 4 + text 4 (fixed, no `span`) |
+| `label-columns` | label 4 + text 4 + text 4 on a wide screen (fixed, no `span`; narrower: see [label-columns](#label-columns)) |
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
@@ -144,7 +144,7 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `carousel-stretch` | a carousel frame is drawn over 1.15× its largest file on a 1920px screen (the carousel keeps one height, so the frame is not narrowed: report only) |
 | `carousel-caption-long` | a carousel frame caption over 60 characters (either language): two lines under a phone frame |
 
-Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches, `principles-list` and `label-columns` (own layout; `label-columns` is a fixed 4 + 4 + 4, so it has nothing to report). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
+Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches, `principles-list` and `label-columns` (own layout; `label-columns` has fixed widths per screen, so it has nothing to report). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
 
 ## Spacing ladder
 
@@ -186,7 +186,7 @@ All 15 content blocks are built in a neutral classic layout, without polish (`sc
 - **chapter-intro.** Inter 400, 24px (20px on mobile), line 1.4, `--text-default`; from 40rem 8 columns (or `span`) from the left grid line, the full width below; blank lines make paragraphs, one under another. With `span` 6 or less short articles and prepositions are tied to the next word with a no-break space, as in `text-6`. The introductions of Jane's chapters outside chapter 07 are 6 columns (task 10). On a tablet portrait (a container from 40rem to under 50rem, about 704–863px screens) an intro with `span` 6 or less takes all 12 columns (task 11); an intro without `span` keeps 8.
 - **image-full.** 12 columns in the image's own proportions (`span` or `"bleed"`); a supporting frame (role `sketch`, `scheme`, `error`, `detail`, `macro`) takes 6 columns at the left line of the grid from 40rem, whatever its orientation (Kamila 2026-11-28); otherwise a vertical frame alone takes columns 4–9 (6 columns, centred on the grid), which `case:layout-check` reports.
 - **image-row-3.** 4 + 4 + 4 from a 40rem container, one per row below.
-- **text-image.** Text 6 + image 6 columns from 40rem (`span` sets the text column, the image's `span` its width), image on the `side` given; stacked (text, then image) below.
+- **text-image.** Text 6 + image 6 columns from 40rem (`span` sets the text column, the image's `span` its width), image on the `side` given; stacked (text, then image) below. The authored pair **text `span: 4` + image `span: 8`** (marked `data-cols="4-8"` in the page) follows the width of the block (task 18): from 67.5rem (a window of about 1130px with a mouse, 1144px on a tablet) 4 + 8; from 40rem to under 67.5rem 6 + 6; under 40rem stacked, text then image; a phone one column. Other `span` combinations are unchanged.
 - **logo-showcase.** Logos shown whole, centred on same-size quiet cells (4:3; one row scheme: 12 / frames per row columns each from 50rem, two per row from 30rem, one column on a phone; three logos stay in one column up to 40rem and make one row of 4 + 4 + 4 from there, so none is left alone); a logo not delivered yet is a skeleton in its real `ratio`. Optional text below. Each logo sits in the cell minus a 48px margin, centred on both axes; in a block from 40rem the margin follows the cell instead, 24px up to a 250px cell and 48px from a 400px cell, growing in between, so a logo never gets smaller as the row widens; the optional `scale` on a logo (0.3 to 1.5, default 1, only in a `logo-showcase`) sets it relative to that box so different artwork reads at one optical size, without cropping or redrawing it. Jane: vertical 0.65, horizontal 1.1, sign 0.7.
 - **palette-swatches.** Square swatches of the given hex (content, so the only coloured interface element), name and hex under each; 3 columns each (four in a row) from 40rem, 4 columns from 30rem, one column on a phone.
 - **annotated-image.** Markers at the given fractions of the image. From a 40rem container the labels sit over the image (at `textAt`, or the nearer side edge) with leader lines; below it the markers carry letters and the labels are a lettered list under the image. Works for a raster image and for an SVG.
@@ -218,7 +218,7 @@ One block for the whole site (task 06, decisions of Kamila 2026-11-29): a row of
 
 ## label-columns
 
-A label and two text columns (task 17, 2026-11-30): label 4 + text 4 + text 4 on the 12-column grid. Text 4 + photo 8 is not this block: it is a `text-image` with `span: 4` and an image `span: 8`.
+A label and two text columns (task 17, 2026-11-30); widths below (task 18). Text 4 + photo 8 is not this block: it is a `text-image` with `span: 4` and an image `span: 8`.
 
 ```json
 { "type": "label-columns", "label": { "en": "Label", "fr": "Rubrique" },
@@ -229,7 +229,16 @@ A label and two text columns (task 17, 2026-11-30): label 4 + text 4 + text 4 on
 - **Reading order** is fixed and is the source order: label, left column, right column (WCAG 2.2, 1.3.2 Meaningful Sequence: the order in the markup is the reading order, whatever the layout).
 - **Label level.** The label is a subheading of its chapter: the chapter title is an `h2`, so the label is an `h3`, like the titles of `principles-list` and `ai-episode` (WCAG 2.2, 1.3.1 Info and Relationships: the structure is in the markup, not only in the look). It uses the label text level (12px, uppercase).
 - **Markup** (`scripts/content/case-blocks.mjs`): `.kc-case-labelcols.kc-case-cols` > `h3.kc-case-label.kc-case-labelcols-label`, then two `.kc-case-copy.kc-case-labelcols-col` (`data-col="left"` / `"right"`) with `.kc-case-text` paragraphs.
-- **Styles: not yet.** Until task 18 the block has no styles of its own: every part takes the full width of the grid, one under another, in the reading order.
+- **Widths** (the width of the block's container, not the window; `styles/case-blocks.css`, "label-columns"). The source order is the reading order at every width (no CSS `order`, no CSS text columns).
+
+| Container | About these windows | Layout |
+| --- | --- | --- |
+| 67.5rem and up | from 1130px (mouse), 1144px (tablet) | label 4 + left 4 + right 4 in one row |
+| 40rem to under 67.5rem | 704px to there | label on its own line, under it left 6 + right 6 |
+| 30rem to under 40rem | about 544–703px | label, left, right, one under another, full width |
+| under 30rem | phone | the same, on all 4 columns |
+
+- **Spacing.** Between the parts the frame step of the [spacing ladder](#spacing-ladder) (24, phone 16); between blocks 96 (phone 64).
 - **Checks.** `content:check` refuses a missing label, a missing `columns` and anything other than exactly two columns; `case:publish-check` lists an empty EN or FR label or column; `case:layout-check` reports nothing for the block. Example: the end of the `columns` chapter of the example page, with the texts of Jane's identity chapter.
 
 ## Text levels (step 0, approved by Kamila 2026-11-26)

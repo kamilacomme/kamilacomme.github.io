@@ -11,6 +11,7 @@
 // 500px: the same lines as the overlay of scripts/dev/grid-overlay.js), ±1px; SVG logos are not measured against
 // a file width (they have none). Container test: the same page in a 340px-wide column on a 1440px screen must
 // lay out like a phone, which proves the blocks follow their container and not the window.
+// The 4 + 8 text-image and label-columns have a pass of their own around their container steps (640px and 1080px).
 // Carousel: the first frame on the left grid line of its block, frames of 5 (or the authored width) of 12 columns from a
 // 50rem container, 8 of 12 at 30-50rem, 3 of 4 under 30rem, one height, the row running to the right edge of the screen,
 // buttons of 44px with the next one on the right grid line; its frames to the right load when the row is scrolled
@@ -152,6 +153,56 @@ const probe = () => {
       if (Math.abs(c.buttons[1].right - c.block.right) > 1) fail(where, `carousel: next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
     }
   };
+  // The 4 + 8 text-image and label-columns (task 18) change by container at 640px and 1080px. Their own pass at the
+  // widths around those steps, in addition to the checks above (which stay as they are): the columns each part takes,
+  // the side of the image, the reading order, one row or its own line for the label, and nothing overlapping.
+  const COLUMN_SIZES = [320, 393, 500, 600, 703, 704, 768, 863, 864, 1024, 1129, 1130, 1143, 1144, 1180, 1280, 1440, 1920];
+  let columnBlocks = 0;
+  for (const lang of ['fr', 'en']) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
+    await p.goto(`${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    for (const w of COLUMN_SIZES) {
+      await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(150); await settle(p);
+      const found = await p.evaluate(() => {
+        const box = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, right: r.right, bottom: r.bottom, w: r.width }; };
+        const grid = el => { const s = getComputedStyle(el); return { ...box(el), n: s.gridTemplateColumns.split(' ').length, g: parseFloat(s.columnGap) }; };
+        return [
+          ...[...document.querySelectorAll('.kc-case-split[data-cols="4-8"]')].map(el => ({ kind: '4-8', side: el.dataset.side, grid: grid(el),
+            parts: [el.querySelector('.kc-case-copy'), el.querySelector('.kc-case-cell')].map(box) })),
+          ...[...document.querySelectorAll('.kc-case-labelcols')].map(el => ({ kind: 'labelcols', grid: grid(el), tags: [...el.children].map(c => c.dataset.col || c.tagName),
+            parts: [...el.children].map(box) })),
+        ];
+      });
+      for (const f of found) {
+        columnBlocks++;
+        const c = f.grid.w, where = `${lang} ${w}px ${f.kind} in ${c.toFixed(0)}px`;
+        const col = (c - (f.grid.n - 1) * f.grid.g) / f.grid.n;
+        const span = k => k * col + (k - 1) * f.grid.g;
+        const full = f.grid.n;
+        const want = f.kind === '4-8' ? (c >= 1080 ? [4, 8] : c >= 640 ? [6, 6] : [full, full])
+          : (c >= 1080 ? [4, 4, 4] : c >= 640 ? [12, 6, 6] : [full, full, full]);
+        if (c < 480 && full !== 4) fail(where, `a phone has 4 columns, found ${full}`);
+        f.parts.forEach((q, i) => { if (Math.abs(q.w - span(want[i])) > 1) fail(where, `part ${i + 1} is ${q.w.toFixed(1)}px, expected ${want[i]} columns (${span(want[i]).toFixed(1)}px)`); });
+        f.parts.forEach((q, i) => { if (q.x < f.grid.x - 1 || q.right > f.grid.right + 1) fail(where, `part ${i + 1} leaves the block`); });
+        f.parts.forEach((q, i) => f.parts.slice(i + 1).forEach((r, j) => { if (q.x < r.right - .5 && r.x < q.right - .5 && q.y < r.bottom - .5 && r.y < q.bottom - .5) fail(where, `parts ${i + 1} and ${i + j + 2} overlap`); }));
+        const sameRow = (q, r) => Math.abs(q.y - r.y) < 2;
+        if (f.kind === '4-8') {
+          const [text, image] = f.parts;
+          if (c < 640) { if (!(image.y >= text.bottom - .5)) fail(where, 'stacked: the image must come under the text'); }
+          else { if (!sameRow(text, image)) fail(where, 'text and image are not side by side'); if ((f.side === 'left') !== (image.x < text.x)) fail(where, `image on the wrong side (data-side ${f.side})`); }
+        } else {
+          if (f.tags.join() !== 'H3,left,right') fail(where, `source order ${f.tags.join()}`);
+          const [label, left, right] = f.parts;
+          if (c >= 1080) { if (!(sameRow(label, left) && sameRow(left, right) && label.x < left.x && left.x < right.x)) fail(where, 'label, left and right are not one row in this order'); }
+          else if (c >= 640) { if (!(left.y >= label.bottom - .5 && sameRow(left, right) && left.x < right.x)) fail(where, 'the label needs its own line over the two columns'); }
+          else if (!(left.y >= label.bottom - .5 && right.y >= left.bottom - .5)) fail(where, 'label, left and right do not stack in this order');
+        }
+      }
+      const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) fail(`${lang} ${w}px`, `overflow ${overflow}px`);
+    }
+    await ctx.close();
+  }
   for (const lang of ['fr', 'en']) {
     const url = `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`;
     for (const [w, h] of SIZES) {
@@ -308,9 +359,9 @@ const probe = () => {
     const k = i.src.split('/').pop(); soft[k] = Math.max(soft[k] ?? 0, +(i.rendered / i.fileW).toFixed(2));
   }));
   const maxUp = Math.max(1, ...Object.values(soft));
-  const summary = { viewports: SIZES.length * 2, containerTests: 2, failures, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
+  const summary = { viewports: SIZES.length * 2, containerTests: 2, columnBlockMeasures: columnBlocks, failures, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
   if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ summary, rows }, null, 2) + '\n');
-  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN), ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
+  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN) + ${columnBlocks} column-block measures, ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
   failures.forEach(f => console.log('FAIL', f));
   process.exit(failures.length ? 1 : 0);
 })();

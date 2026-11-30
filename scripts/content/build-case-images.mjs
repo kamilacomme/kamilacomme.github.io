@@ -95,7 +95,10 @@ if (checkOnly) {
   process.exit(0);
 }
 await writeFile(path.join(outDir, 'images.json'), `${JSON.stringify({ schemaVersion: 1, quality: QUALITY, images: manifest }, null, 2)}\n`);
-// Remove generated files of frames that are no longer assigned (only generated files in this folder).
-for (const entry of await readdir(outDir)) if (/\.(webp|svg)$/.test(entry) && !written.has(entry)) await rm(path.join(outDir, entry));
+// Remove generated files of frames that are no longer assigned (only generated files in this folder). A frame listed
+// under "unused" in the sources file is off the page but kept in the repository.
+const kept = Object.keys(sourcesFile.unused ?? {});
+const isKept = entry => kept.includes(entry.replace(/(-\d+)?\.(webp|svg)$/, ''));
+for (const entry of await readdir(outDir)) if (/\.(webp|svg)$/.test(entry) && !written.has(entry) && !isKept(entry)) await rm(path.join(outDir, entry));
 total += (await stat(path.join(outDir, 'images.json'))).size;
 console.log(`${used.length} frames → ${written.size - 1} files in assets/cases/${id}/, ${(total / 1024 / 1024).toFixed(2)} MB.`);

@@ -22,7 +22,7 @@ Stretch = rendered size at 1440 (CSS px) divided by the original frame (the larg
 | 14 | main logo (no construction lines).svg | SVG | да | L'identité / logo-showcase | 1 | 347×236 | — |
 | 15 | horizontal logo.svg | SVG | да | L'identité / logo-showcase | 1 | 347×236 | — |
 | 16 | sign logo.svg | SVG | да | L'identité / logo-showcase | 1 | 347×236 | — |
-| 17 | main logo (construction lines).svg | SVG | да | L'identité / annotated-image | 1 | 1024×1280 | — |
+| 17 | main logo (construction lines).svg | SVG | не используется (снят со страницы, задание 16; файл в репозитории) | — | 0 |  | — |
 | 18 | macro red tag.jpg | 895×1200 | да | L'identité / detail-grid | 1 | 326×326 | 0.36 |
 | 19 | macro red бирка нашивка внутри.jpg | 1536×1024 | да | L'identité / detail-grid | 1 | 326×326 | 0.32 |
 | 20 | macro red подвеска.png | 1145×1374 | да | L'identité / detail-grid | 1 | 326×326 | 0.28 |

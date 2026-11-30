@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
-  "note": "Source frame for each generated image, relative to the Jane source folder (default ~/Downloads/Jane). Sources are read only. An entry is a path, or {\"file\", \"crop\": {x, y, w, h}} (fractions) for a cropped copy. Only frames assigned to chapters are listed.",
+  "note": "Source frame for each generated image, relative to the Jane source folder (default ~/Downloads/Jane). Sources are read only. An entry is a path, or {\"file\", \"crop\": {x, y, w, h}} (fractions) for a cropped copy. Only frames assigned to chapters are listed in \"images\"; \"unused\" lists frames taken off the page whose files stay in the repository.",
+  "unused": {
+    "jane-identity-logo-construction": "logo/logo jane svg/main logo (construction lines).svg"
+  },
   "images": {
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
     "jane-beyond-the-product-photo-bag-in-box": "final images/bag & packaging/bag, box and papers/bag in a box studio.png",
@@ -10,7 +13,6 @@
     "jane-identity-logo-vertical": "logo/logo jane svg/main logo (no construction lines).svg",
     "jane-identity-logo-horizontal": "logo/logo jane svg/horizontal logo.svg",
     "jane-identity-logo-symbol": "logo/logo jane svg/icon/sign logo.svg",
-    "jane-identity-logo-construction": "logo/logo jane svg/main logo (construction lines).svg",
     "jane-identity-detail-tag": "final images/bag & packaging/macro red bg/macro red tag.jpg",
     "jane-identity-detail-inner-patch": "final images/bag & packaging/macro red bg/macro red бирка нашивка внутри.jpg",
     "jane-identity-detail-charm": "final images/bag & packaging/macro red bg/macro red подвеска.png",

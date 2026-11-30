@@ -296,17 +296,6 @@
           ]
         },
         {
-          "type": "image-full",
-          "image": {
-            "src": "jane-identity-logo-construction",
-            "format": "svg",
-            "alt": {
-              "en": "The vertical logo with its construction lines.",
-              "fr": "Le logo vertical avec ses lignes de construction."
-            }
-          }
-        },
-        {
           "type": "palette-swatches",
           "text": {
             "en": "Four colours for the whole project. Burgundy is the hero, olive gives structure, cream is the soft neutral, basalt is the rock of the campaign.",

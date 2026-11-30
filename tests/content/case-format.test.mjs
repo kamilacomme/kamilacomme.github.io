@@ -334,7 +334,7 @@ const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
   // Task 07 added the row-captions rule. One row is left on purpose (identity detail grid, decided by Kamila 2026-11-29:
   // the four details will be split 2 + 2 later); nothing else may appear.
-  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['identity/5:row-captions']);
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['identity/4:row-captions']);
   // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
   const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');

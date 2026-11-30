@@ -337,6 +337,11 @@
 @container (min-width: 67.5rem) {
   .kc-case-split[data-cols="4-8"] > .kc-case-copy { grid-column: span 4; }
   .kc-case-split[data-cols="4-8"] > .kc-case-cell { grid-column: span 8; }
+  /* Line length (task 19, agreed exception to "the text ends at the column edge"): in the 4 + 8 text column and in both
+     label-columns columns a line is at most 35rem; the text starts on the column edge. Only this tier, and only where
+     the column is wider than 35rem (a block from 108rem, a window of about 1790px). */
+  .kc-case-split[data-cols="4-8"] > .kc-case-copy > .kc-case-text,
+  .kc-case-labelcols > .kc-case-labelcols-col > .kc-case-text { max-inline-size: 35rem; }
 }
 /* text-image with "align": "end" (task 19): where text and frame stand side by side (a container from 40rem), the text
    stands at the bottom of the frame: the baseline of its last line on the frame's bottom edge (the end of the last

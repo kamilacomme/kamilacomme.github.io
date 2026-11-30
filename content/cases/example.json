@@ -334,6 +334,7 @@
         {
           "type": "text-image",
           "side": "left",
+          "align": "end",
           "text": {
             "en": "Placeholder text. Text 6 + image 6 by default, horizontal frame under 1600px.",
             "fr": "Texte provisoire. Texte 6 + image 6 par défaut, cadre horizontal de moins de 1600 px."
@@ -754,6 +755,7 @@
         {
           "type": "text-image",
           "side": "right",
+          "align": "end",
           "span": 4,
           "text": {
             "en": "Placeholder text. Text column span 4 beside an image span 8.",
@@ -770,7 +772,8 @@
         },
         {
           "type": "text-image",
-          "side": "left",
+          "side": "right",
+          "align": "end",
           "text": {
             "en": "Placeholder text. A vertical frame at 6 beside a 6-column text.",
             "fr": "Texte provisoire. Un cadre vertical sur 6 à côté d’un texte sur 6."
@@ -859,6 +862,7 @@
         {
           "type": "text-image",
           "side": "left",
+          "align": "end",
           "span": 4,
           "text": {
             "en": "Everything on this page grows from one small mark. The brand began as a logo, and every part of it carries an idea.",

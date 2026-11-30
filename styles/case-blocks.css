@@ -338,6 +338,21 @@
   .kc-case-split[data-cols="4-8"] > .kc-case-copy { grid-column: span 4; }
   .kc-case-split[data-cols="4-8"] > .kc-case-cell { grid-column: span 8; }
 }
+/* text-image with "align": "end" (task 19): where text and frame stand side by side (a container from 40rem), the text
+   stands at the bottom of the frame: the baseline of its last line on the frame's bottom edge (the end of the last
+   paragraph is trimmed to the alphabetic baseline; without text-box support a negative bottom margin in em does the
+   same for Inter at the body line height). A text in the LEFT column (the frame on the right, data-side="right") also
+   sticks to the bottom of the window, 32px up like the language switch, while the bottom of the frame is below the
+   window; it never rises above the top of the frame (sticky stays inside its grid area). A text in the right column
+   only stands at the bottom: the fixed language switch is there. Under 40rem nothing changes (stacked, top). */
+@container (min-width: 40rem) {
+  .kc-case-split[data-align="end"] > .kc-case-copy { align-self: end; }
+  .kc-case-split[data-align="end"][data-side="right"] > .kc-case-copy { position: sticky; bottom: var(--space-4); }
+  .kc-case-split[data-align="end"] > .kc-case-copy > .kc-case-text:last-child { margin-block-end: -0.475em; }
+  @supports (text-box: trim-end cap alphabetic) {
+    .kc-case-split[data-align="end"] > .kc-case-copy > .kc-case-text:last-child { margin-block-end: 0; text-box: trim-end cap alphabetic; }
+  }
+}
 
 /* label-columns (task 18): under 40rem the label, the left and the right column stack in the source order (the default
    of the column grid); from 40rem the label keeps its own line over two columns of 6; from 67.5rem the label and both

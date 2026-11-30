@@ -28,7 +28,8 @@ export const BLOCK_TYPES = {
   'image-full': { image: 'I' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?' },
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 } },
-  'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?' },
+  // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
+  'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },
   'palette-swatches': { swatches: 'swatches', text: 'L?', span: 'span?' },
   'annotated-image': { image: 'I', notes: 'notes' },
@@ -153,6 +154,7 @@ function checkField(kind, value, where, report, ctx) {
       if (!Array.isArray(value) || value.length !== 2) return report.add(where, `must be a list of exactly two texts [left, right], each {"en": "...", "fr": "..."}${Array.isArray(value) ? ` (got ${value.length})` : ''}`);
       return value.forEach((column, i) => checkLocalized(column, `${where}[${i}]`, report));
     }
+    case 'align': if (value !== 'end') report.add(where, 'must be "end" (the text stands at the bottom of the frame) or be left out (top)'); return;
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
     case 'facts': case 'principles': case 'notes': case 'swatches': case 'details': {
       if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list');
@@ -234,6 +236,8 @@ export function validateCaseFormat(data, { id } = {}) {
         if (block[field] === undefined) { if (!optional) report.add(where, `"${field}" is required for ${block.type}`); continue; }
         checkField(kind, block[field], `${where}.${field}`, report, { caseId: data.id, chapterId: chapter.id, anyChapter: block.type === 'outcome-montage', blockType: block.type });
       }
+      // The bottom of the text meets the bottom of the frame: a caption under the frame would move it.
+      if (block.type === 'text-image' && block.align === 'end' && isObject(block.image) && block.image.caption !== undefined) report.add(`${where}.image.caption`, 'a text-image with "align": "end" takes no frame caption (the text stands on the bottom of the frame)');
     });
   });
   if (menus > 1) report.add('chapters', 'chapter-menu may appear only once');

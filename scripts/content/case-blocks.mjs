@@ -304,7 +304,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // 6 from 640px (704px windows), the full width below.
       const quarter = block.span === 4 && block.image.span === 8;
       const f = figure(block.image, quarter ? '(min-width: 1130px) 67vw, (min-width: 704px) 50vw, 100vw' : sizesOf(block.image, '(min-width: 704px) 50vw, 100vw'));
-      return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${quarter ? ' data-cols="4-8"' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
+      return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${quarter ? ' data-cols="4-8"' : ''}${block.align === 'end' ? ' data-align="end"' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
     },
 
     'logo-showcase'(block) {

@@ -559,3 +559,35 @@ test('the example page shows label-columns with Jane identity texts and a second
   assert.notEqual(first, split);
   assert.notEqual(split.side, first.side);
 });
+
+// Task 19: text-image "align": "end", the text at the bottom of the frame.
+const textImage = (extra = {}) => ({ type: 'text-image', side: 'right', text: { en: 'Short.', fr: 'Court.' }, image: { src: 'example-outcome-photo-one', alt: { en: 'A', fr: 'A' } }, ...extra });
+
+test('text-image align: optional, only "end", only on a text-image, no frame caption with it', () => {
+  assert.deepEqual(validateCaseFormat(withBlock(textImage())), [], 'without the field: top, as before');
+  assert.deepEqual(validateCaseFormat(withBlock(textImage({ align: 'end' }))), []);
+  for (const bad of ['start', 'bottom', 'center', true, 1]) assert.ok(validateCaseFormat(withBlock(textImage({ align: bad }))).some(e => e.includes('.align: must be "end"')), String(bad));
+  assert.ok(validateCaseFormat(withBlock({ type: 'text-6', text: { en: 'A', fr: 'A' }, align: 'end' })).some(e => e.includes('unknown field "align" for text-6')));
+  assert.ok(validateCaseFormat(withBlock(labelColumns({ align: 'end' }))).some(e => e.includes('unknown field "align" for label-columns')));
+  const captioned = textImage({ align: 'end' }); captioned.image.caption = { en: 'Caption', fr: 'Légende' };
+  assert.ok(validateCaseFormat(withBlock(captioned)).some(e => e.includes('takes no frame caption')));
+  captioned.align = undefined; delete captioned.align;
+  assert.deepEqual(validateCaseFormat(withBlock(captioned)), [], 'a caption stays allowed without align');
+  assert.ok(!example.chapters.flatMap(c => c.blocks).some(b => b.align !== undefined), 'the fixture keeps the top variant');
+});
+
+test('text-image align markup: data-align="end" only when set; side and source order unchanged', () => {
+  const render = block => createBlockRenderer({ caseId: 'example', chapterIds: ['outcome'], locale: 'en', manifest: {}, escapeText: t => t, escapeAttribute: t => t })['text-image'](block);
+  const top = render(textImage()), end = render(textImage({ align: 'end' }));
+  assert.ok(!top.includes('data-align'));
+  assert.match(end, /class="kc-case-split kc-case-cols" data-side="right" data-align="end"/);
+  assert.ok(end.indexOf('kc-case-copy') < end.indexOf('kc-case-cell'), 'text first in the source');
+});
+
+test('the example page: every text-image stands at the bottom; vertical frames have the text on the left; a horizontal frame keeps a text on the right', () => {
+  const splits = examplePage.chapters.flatMap(c => c.blocks).filter(b => b.type === 'text-image');
+  assert.equal(splits.length, 4);
+  assert.ok(splits.every(b => b.align === 'end'));
+  assert.equal(splits.find(b => b.image.src === 'example-columns-photo-on-heel').side, 'right', 'vertical frame on the right, text on the left');
+  assert.ok(splits.some(b => b.side === 'left'), 'a horizontal frame with the text on the right stays for the non-sticky variant');
+});

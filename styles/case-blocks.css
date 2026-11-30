@@ -374,9 +374,8 @@
   border-radius: var(--radius);
   background: var(--surface-muted);
 }
-/* The logo is drawn whole inside the cell minus a 48px margin (--logo-inset; 24px on a tablet portrait, where the
-   cells are small), centred on both axes (object-position: centre, not
-   the photo focus point), and scaled by the optional per-logo coefficient --k (data field `scale`, default 1) so
+/* The logo is drawn whole inside the cell minus a margin (--logo-inset, 48px by default), centred on both axes
+   (object-position: centre, not the photo focus point), and scaled by the optional per-logo coefficient --k (data field `scale`, default 1) so
    that different artwork reads at one optical size. No padding of its own: the margin is the inset. */
 .kc-case-logo-art { position: absolute; inset: 0; background: none; aspect-ratio: auto; }
 .kc-case-frame.kc-case-logo-art img {
@@ -390,8 +389,12 @@
   object-fit: contain;
   object-position: center;
 }
-@container (min-width: 40rem) and (max-width: 49.99rem) {
-  .kc-case-logos > .kc-case-logo { --logo-inset: var(--space-3); }
+/* In a row (a block from 40rem) the margin follows the cell (task 15): 24px up to a 250px cell, 48px from a 400px
+   cell, growing in between slowly enough that a logo never gets smaller as the row widens (a step from 24 to 48
+   would shrink it). cqi here is the width of the logo frame, the container of the image. Below 40rem (phone, one
+   column) the margin stays 48px. */
+@container (min-width: 40rem) {
+  .kc-case-logos > .kc-case-logo { --logo-inset: clamp(var(--space-3), calc(16cqi - var(--space-2)), var(--space-6)); }
 }
 /* A logo not delivered yet: a skeleton in its real proportions. */
 .kc-case-logo-mark {

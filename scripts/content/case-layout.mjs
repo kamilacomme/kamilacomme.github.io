@@ -40,9 +40,9 @@ export function captionLines(text, widthPx) {
   return lines;
 }
 
-// Text widths follow the screen: a chapter intro of 6 columns or less is 12 / 8 / 6 columns and a body text of the
-// default width 8 / 6, switching at containers of 50rem and 76rem; the rules here check the authored (wide-screen) width
-// (docs/case-format.md, "Text widths by screen").
+// A chapter intro of 6 columns or less takes all 12 on a tablet portrait (container 40-50rem); the rules here check the
+// authored width, which is the desktop one (docs/case-format.md, "chapter-intro"). In the same 40-50rem tier a body
+// text runs in two columns of 6 and three logos make one row of 4 + 4 + 4.
 /** Widths used when the data gives no span (the layout of each block today). */
 export const DEFAULT_SPANS = {
   'image-full': '6 at the left line for a supporting frame (sketch, scheme, error, detail, macro); otherwise 6 centred for a vertical frame, 12 for a frame whose source is under 1600px, bleed for a photograph of 1600px or more',

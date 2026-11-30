@@ -267,22 +267,26 @@
   text-wrap: pretty;
 }
 /* The text column of an intro: from 40rem 8 columns (or the authored width) from the left grid line, the full width
-   below. Every paragraph starts on that line, so two paragraphs never sit side by side. A narrow intro (6 columns or
-   less) widens on smaller screens to keep its line length: 12 columns at 40-50rem, 8 at 50-76rem, its authored width
-   from 76rem (task 12). */
+   below. Every paragraph starts on that line, so two paragraphs never sit side by side. */
 .kc-case-intro-wrap { row-gap: var(--space-2); }
 .kc-case-cols > .kc-case-intro { grid-column: 1 / -1; }
 @container (min-width: 40rem) { .kc-case-cols > .kc-case-intro { grid-column: 1 / span var(--tsp, 8); } }
-@container (min-width: 40rem) { .kc-case-cols[data-narrow] > .kc-case-intro { grid-column: 1 / -1; } }
-@container (min-width: 50rem) { .kc-case-cols[data-narrow] > .kc-case-intro { grid-column: 1 / span 8; } }
-@container (min-width: 76rem) { .kc-case-cols[data-narrow] > .kc-case-intro { grid-column: 1 / span var(--tsp, 8); } }
+/* Tablet portrait (a container under 50rem, as for the carousel): a narrow intro takes all 12 columns. */
+@container (min-width: 40rem) and (max-width: 49.99rem) { .kc-case-cols[data-narrow] > .kc-case-intro { grid-column: 1 / -1; } }
 .kc-case-ph.kc-case-intro { height: 7rem; }
 
-/* text-6: a stand-alone text from the left grid line. Container 76rem and up: 6 columns (8 with span: 8); 30rem to
-   76rem: 8 columns (task 12); under 30rem (phone): all 4 columns, as every text of the case blocks. */
+/* text-6: a stand-alone text. Container 40rem and up (desktop, tablet): 6 columns (8 with span: 8) from the left
+   grid line, the right edge of the lines is the right edge of the sixth column; 30rem to 40rem: the full 12
+   columns; under 30rem (phone): all 4 columns, as every text of the case blocks. */
 .kc-case-text6-body { display: grid; row-gap: var(--space-2); }
-@container (min-width: 30rem) { .kc-case-text6 > .kc-case-text6-body { grid-column: span var(--tsp, 8); } }
-@container (min-width: 76rem) { .kc-case-text6 > .kc-case-text6-body { grid-column: span var(--tsp, 6); } }
+@container (min-width: 40rem) { .kc-case-text6 > .kc-case-text6-body { grid-column: span var(--tsp, 6); } }
+/* Tablet portrait (a container from 40rem to under 50rem, task 13): the body text takes the full width in two equal
+   columns of 6 with the 24px gutter, read down the left one, then down the right. */
+@container (min-width: 40rem) and (max-width: 49.99rem) {
+  .kc-case-text6 > .kc-case-text6-body { display: block; grid-column: 1 / -1; columns: 2; column-gap: var(--gutter-wide); }
+  .kc-case-text6-body > .kc-case-text { margin-bottom: var(--space-2); }
+  .kc-case-text6-body > .kc-case-text:last-child { margin-bottom: 0; }
+}
 
 /* image-full: the full 12 columns ("bleed" is the same width today), in the image's own proportions; a vertical
    frame alone takes columns 4-9 from 40rem (6 columns, centred on the grid); a supporting frame (role sketch,
@@ -323,14 +327,16 @@
 }
 
 /* Text under a row of frames (sequence, outcome-montage, logo-showcase, palette-swatches) and the one caption of an
-   image-pair. A caption: 6 columns from 40rem, the full width below. The body text under a row follows text-6
-   (task 12): 8 columns at 30-76rem, 6 from 76rem, unless authored. The pair's caption sits as close as a frame's own
-   caption: no row gap, its own top margin (.kc-case-caption). */
+   image-pair: 6 columns from 40rem, the full width below. The pair's caption sits as close as a frame's own caption:
+   no row gap, its own top margin (.kc-case-caption). */
 .kc-case-stack > :is(.kc-case-text, .kc-case-caption) { grid-column: span var(--tsp, 12); }
 @container (min-width: 40rem) { .kc-case-stack > :is(.kc-case-text, .kc-case-caption) { grid-column: span var(--tsp, 6); } }
-@container (min-width: 30rem) { .kc-case-stack > .kc-case-text { grid-column: span var(--tsp, 8); } }
-@container (min-width: 76rem) { .kc-case-stack > .kc-case-text { grid-column: span var(--tsp, 6); } }
 @container (max-width: 29.99rem) { .kc-case-stack > :is(.kc-case-text, .kc-case-caption) { grid-column: 1 / -1; } }
+/* Tablet portrait: the body text under a row of frames runs in two columns too, unless its width is authored
+   (the stack then carries a style, like the one-line palette caption on 12 columns). */
+@container (min-width: 40rem) and (max-width: 49.99rem) {
+  .kc-case-stack:not([style]) > .kc-case-text { grid-column: 1 / -1; columns: 2; column-gap: var(--gutter-wide); }
+}
 .kc-case-stack--caption { row-gap: 0; }
 
 /* sequence, detail-grid, outcome-montage (.kc-case-rowgrid) and the logos of logo-showcase: one scheme, data-n =
@@ -346,6 +352,10 @@
 }
 @container (max-width: 29.99rem) {
   :is(.kc-case-rowgrid, .kc-case-logos) > .kc-case-cell { grid-column: 1 / -1; }
+}
+/* Tablet portrait (task 13): three logos stay in one row, 4 columns each, none left alone. */
+@container (min-width: 40rem) and (max-width: 49.99rem) {
+  .kc-case-logos[data-n="3"] > .kc-case-cell { grid-column: span var(--sp, 4); }
 }
 /* Side by side the frames are the same size; stacked (under 30rem) each keeps its own proportions. */
 @container (min-width: 30rem) {

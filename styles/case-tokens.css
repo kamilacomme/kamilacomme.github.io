@@ -8,11 +8,9 @@
   /* Chapter intro: Inter 400, 24px desktop and tablet, 20px mobile. */
   --kc-case-type-intro: 24px;
   --kc-case-intro-line: 1.4;
-  /* Line height of captions, the prompt box and notes (DESIGN.md "Caption": 1.5).
+  /* Line height of captions and the prompt box (DESIGN.md "Caption": 1.5).
      Running text uses --body-line, headings --display-line, the menu --heading-line. */
   --kc-case-caption-line: 1.5;
-  /* A single letter centred in an annotated-image marker. */
-  --kc-case-marker-line: 1;
 }
 :root {
   /* Spacing ladder of the case pages (task 10, Kamila 2026-11-29): little inside a

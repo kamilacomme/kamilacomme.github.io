@@ -153,9 +153,6 @@
         1535
       ]
     },
-    "example-identity-logo-construction": {
-      "format": "svg"
-    },
     "example-identity-logo-horizontal": {
       "format": "svg"
     },
@@ -277,15 +274,6 @@
       "widths": [
         640,
         888
-      ]
-    },
-    "example-nature-to-form-sketch-configs": {
-      "width": 1591,
-      "height": 989,
-      "widths": [
-        640,
-        1024,
-        1591
       ]
     },
     "example-nature-to-form-sketch-vines": {

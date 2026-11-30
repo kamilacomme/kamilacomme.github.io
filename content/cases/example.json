@@ -92,8 +92,8 @@
         {
           "type": "chapter-intro",
           "text": {
-            "en": "Placeholder text. Logos, an annotated logo, a palette and principles.",
-            "fr": "Texte provisoire. Logos, un logo annoté, une palette et des principes."
+            "en": "Placeholder text. Logos, a palette and principles.",
+            "fr": "Texte provisoire. Logos, une palette et des principes."
           }
         },
         {
@@ -155,43 +155,6 @@
             "en": "Placeholder text. Text under the logos, 6 columns by default.",
             "fr": "Texte provisoire. Texte sous les logos, 6 colonnes par défaut."
           }
-        },
-        {
-          "type": "annotated-image",
-          "image": {
-            "src": "example-identity-logo-construction",
-            "alt": {
-              "en": "Example frame: logo with construction lines",
-              "fr": "Cadre d’exemple : logo avec lignes de construction"
-            },
-            "format": "svg"
-          },
-          "notes": [
-            {
-              "x": 0.32,
-              "y": 0.4,
-              "textAt": {
-                "x": 0.05,
-                "y": 0.1
-              },
-              "text": {
-                "en": "Placeholder note A (deprecated block).",
-                "fr": "Note provisoire A (bloc obsolète)."
-              }
-            },
-            {
-              "x": 0.7,
-              "y": 0.62,
-              "textAt": {
-                "x": 0.95,
-                "y": 0.9
-              },
-              "text": {
-                "en": "Placeholder note B.",
-                "fr": "Note provisoire B."
-              }
-            }
-          ]
         },
         {
           "type": "palette-swatches",
@@ -346,26 +309,6 @@
               "fr": "Cadre d’exemple : cadre horizontal à côté du texte"
             }
           }
-        },
-        {
-          "type": "annotated-image",
-          "image": {
-            "src": "example-nature-to-form-sketch-configs",
-            "alt": {
-              "en": "Example frame: raster sketch with one note",
-              "fr": "Cadre d’exemple : croquis matriciel avec une note"
-            }
-          },
-          "notes": [
-            {
-              "x": 0.2,
-              "y": 0.3,
-              "text": {
-                "en": "Placeholder note over a raster image (deprecated block).",
-                "fr": "Note provisoire sur une image matricielle (bloc obsolète)."
-              }
-            }
-          ]
         }
       ]
     },

@@ -72,7 +72,6 @@ export const RULES = {
   'row-captions': 'In one row either every frame has a caption and the captions run to the same number of lines on a desktop, or none has one',
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
   'text-too-wide': `Body text is at most ${TEXT_MAX} columns, a chapter intro at most ${INTRO_MAX}`,
-  'annotated-image': 'annotated-image is deprecated: no call-outs over images',
   'carousel-fits': 'A carousel scrolls: its frames do not all fit in 12 columns (otherwise use a row)',
   'carousel-no-cut': 'A carousel frame of 3, 4 or 6 columns fills the 12 columns exactly, so on a desktop no frame is cut at the right (5 shows the cut)',
   'carousel-crop': `A carousel frame cropped by more than ${CAROUSEL_CROP_MAX * 100}% to the shared cell needs a focus point (faces and the main object are never cut)`,
@@ -243,7 +242,6 @@ export function layoutIssues(data, manifest = {}) {
           if (block.caption) checkText(TEXT_MAX, TEXT_MAX, 'caption');
           break;
         }
-        case 'annotated-image': add('annotated-image', mainName(block.image) ?? null, 'deprecated block: replace with a frame and plain text (no call-outs)'); break;
         // label-columns: a fixed 4 + 4 + 4 (= 12, text columns of 4 are within the body text limit): nothing to report.
         default: break; // hero-reveal, ai-episode, chapter-menu, principles-list, label-columns: own layout, not checked.
       }

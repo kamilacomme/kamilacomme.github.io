@@ -14,10 +14,10 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 
-test('the example case uses all 18 block types and passes both levels', () => {
+test('the example case uses all 17 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 18);
+  assert.equal(used.size, 17);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -115,11 +115,9 @@ test('focus points, pending crops and montage repeats', () => {
   assert.ok(errors.some(e => e.includes('must be example-nature-to-form-<role>-<description>')), errors.join('\n'));
 });
 
-test('SVG logos, annotation over an SVG, and real proportions for pending frames', () => {
+test('SVG logos and real proportions for pending frames', () => {
   const c = clone(example);
   const identity = c.chapters.find(chapter => chapter.id === 'identity');
-  assert.equal(identity.blocks[2].type, 'annotated-image');
-  assert.equal(identity.blocks[2].image.format, 'svg');
   const seen = [];
   assert.deepEqual(validateCasePublication(c, { assetExists: (_, name, format) => { seen.push([name, format]); return true; } }), []);
   assert.ok(seen.some(([name, format]) => name === 'example-identity-logo-horizontal' && format === 'svg'));
@@ -127,11 +125,9 @@ test('SVG logos, annotation over an SVG, and real proportions for pending frames
   assert.deepEqual(validateCaseFormat(c), []);
   identity.blocks[1].images[1].ratio = '16/9';
   identity.blocks[1].images[1].format = 'png';
-  identity.blocks[2].notes[0].textAt = { x: 1.2, y: 0 };
   const errors = validateCaseFormat(c);
   assert.ok(errors.some(e => e.includes('.ratio: must be "width:height"')), errors.join('\n'));
   assert.ok(errors.some(e => e.includes('.format: must be one of webp, svg')), errors.join('\n'));
-  assert.ok(errors.some(e => e.includes('.textAt: must be {x, y}')), errors.join('\n'));
 });
 
 test('chapter-menu closes its chapter and has chapters after it', () => {
@@ -149,7 +145,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 18 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 17 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -250,13 +246,17 @@ test('layout rule text-too-wide: body text up to 6, chapter intro up to 8', () =
   assert.deepEqual(rulesOf([{ type: 'palette-swatches', swatches: [], text: { en: '', fr: '' }, span: 12 }]), [], 'a palette caption may run the full 12 columns');
 });
 
-test('layout rule annotated-image: the block is deprecated', () => {
-  assert.deepEqual(rulesOf([{ type: 'annotated-image', image: frame('photo'), notes: [] }]), ['annotated-image']);
+test('annotated-image is removed (task 19): the type is refused', () => {
+  const c = clone(example);
+  c.chapters.find(ch => ch.id === 'identity').blocks.splice(2, 0, { type: 'annotated-image', image: { src: 'example-identity-logo-vertical', format: 'svg', alt: { en: 'Logo', fr: 'Logo' } }, notes: [{ x: 0.3, y: 0.4, text: { en: 'Note', fr: 'Note' } }] });
+  const errors = validateCaseFormat(c);
+  assert.ok(errors.some(e => e.includes('unknown block type "annotated-image"')), errors.join('\n'));
+  assert.ok(!('annotated-image' in BLOCK_TYPES));
 });
 
 test('layout report on the example page: only the issues kept on purpose', () => {
   const rules = layoutIssues(examplePage, exampleManifest).map(i => `${i.chapter}:${i.rule}`).sort();
-  assert.deepEqual(rules, ['campaign:vertical-alone', 'identity:annotated-image', 'nature-to-form:annotated-image', 'nature-to-form:aux-too-wide']);
+  assert.deepEqual(rules, ['campaign:vertical-alone', 'nature-to-form:aux-too-wide']);
 });
 
 // Phone = one column (decision of Kamila, 2026-11-28); the one exception is mobile: "pair" on an image-pair.

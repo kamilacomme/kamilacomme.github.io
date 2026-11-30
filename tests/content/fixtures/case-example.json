@@ -109,43 +109,6 @@
           }
         },
         {
-          "type": "annotated-image",
-          "image": {
-            "src": "example-identity-logo-vertical-annotated",
-            "format": "svg",
-            "alt": {
-              "en": "Main logo",
-              "fr": "Logo principal"
-            }
-          },
-          "notes": [
-            {
-              "x": 0.32,
-              "y": 0.4,
-              "textAt": {
-                "x": 0.05,
-                "y": 0.1
-              },
-              "text": {
-                "en": "The J grows like a vine",
-                "fr": "Le J pousse comme une liane"
-              }
-            },
-            {
-              "x": 0.7,
-              "y": 0.62,
-              "textAt": {
-                "x": 0.95,
-                "y": 0.9
-              },
-              "text": {
-                "en": "Rounded terminals",
-                "fr": "Terminaisons arrondies"
-              }
-            }
-          ]
-        },
-        {
           "type": "palette-swatches",
           "swatches": [
             {
@@ -235,26 +198,6 @@
             }
           },
           "side": "left"
-        },
-        {
-          "type": "annotated-image",
-          "image": {
-            "src": "example-nature-to-form-sketch-configs",
-            "alt": {
-              "en": "Alt sketch configs",
-              "fr": "Alt sketch configs FR"
-            }
-          },
-          "notes": [
-            {
-              "x": 0.2,
-              "y": 0.3,
-              "text": {
-                "en": "Strap",
-                "fr": "Bretelle"
-              }
-            }
-          ]
         }
       ]
     },

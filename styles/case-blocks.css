@@ -3,7 +3,7 @@
    it works the same in a full-width column, a narrower column or a mobile page; the
    page wrapper (styles/case-content.css) only supplies gutters and rhythm. The one
    exception is hero-reveal, which fills the first screen.
-   Every block except hero-reveal, ai-episode and annotated-image places its frames and
+   Every block except hero-reveal and ai-episode places its frames and
    text on one column grid, ".kc-case-cols" (see "Column grid" below): 12 columns, 4 in a
    container under 30rem. Widths come from the data (`span`, docs/case-format.md) or from
    the defaults written here, never from a fixed rem width.
@@ -472,59 +472,6 @@
 }
 .kc-case-swatch-name { margin: 0; color: var(--text-default); }
 
-/* annotated-image: markers at fractions of the image; labels over it from 40rem (with leader lines),
-   a lettered list below it when narrow. */
-.kc-case-annot { position: relative; margin: 0; inline-size: min(100%, var(--cap, 100%), var(--kc-case-column)); margin-inline: auto; }
-.kc-case-annot-stage { position: relative; }
-.kc-case-annot-lines { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.kc-case-annot-lines line { stroke: var(--text-default); stroke-width: 1; }
-.kc-case-marker {
-  position: absolute;
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 2px solid var(--text-default);
-  border-radius: 50%;
-  background: var(--surface-page);
-  font: 400 var(--kc-type-label)/var(--kc-case-marker-line) var(--font-body);
-  color: var(--text-default);
-}
-.kc-case-notes { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: grid; row-gap: var(--space-1); }
-.kc-case-note {
-  display: flex;
-  gap: var(--space-1);
-  font-family: var(--font-body);
-  font-size: var(--kc-type-body);
-  line-height: var(--kc-case-caption-line);
-  letter-spacing: var(--body-track);
-  color: var(--text-default);
-}
-.kc-case-note-ph { display: block; inline-size: 12rem; height: 1.25rem; }
-@container (max-width: 39.99rem) {
-  /* Narrow: lettered markers, lettered list. */
-  .kc-case-marker { width: 20px; height: 20px; margin: -10px 0 0 -10px; display: grid; place-items: center; }
-  .kc-case-marker::after { content: attr(data-l); }
-  .kc-case-note::before { content: attr(data-l); flex: none; inline-size: 1.25rem; font-size: var(--kc-type-label); line-height: var(--kc-case-caption-line); letter-spacing: var(--label-track); color: var(--text-muted); }
-}
-@container (min-width: 40rem) {
-  .kc-case-annot-lines { display: block; }
-  .kc-case-notes { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
-  .kc-case-note {
-    position: absolute;
-    left: var(--tx);
-    top: var(--ty);
-    max-inline-size: 14rem;
-    padding: var(--space-1);
-    border-radius: var(--radius);
-    background: var(--surface-page);
-    transform: translate(0, -50%);
-  }
-}
-@container (min-width: 40rem) {
-  .kc-case-note[data-side="right"] { transform: translate(-100%, -50%); }
-}
-
 /* detail-grid and outcome-montage use .kc-case-rowgrid above. */
 
 /* principles-list: title 4 columns, text 6 (columns 5-10: body text is at most 6 columns) from 40rem; stacked below. */
@@ -546,7 +493,7 @@
 }
 .kc-case-ph.kc-case-principle-title { height: 2rem; max-inline-size: 14rem; }
 
-/* Vector frames (logos shown inside frames, e.g. an annotated SVG): whole, on a quiet surface. */
+/* Vector frames (logos shown inside frames): whole, on a quiet surface. */
 .kc-case-frame--svg img { object-fit: contain; padding: var(--space-4); box-sizing: border-box; }
 
 /* ---------- carousel ----------

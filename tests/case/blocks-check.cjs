@@ -64,7 +64,7 @@ const probe = () => {
     const largestW = +((candidates.at(-1) || '').match(/-(\d+)\.webp$/) || [])[1] || fileW;
     out.broken.push({ src, ok: img.complete && img.naturalWidth > 0, fileW, largestW, sketch: /-sketch-/.test(src), largest: !candidates.length || src.endsWith(candidates.at(-1).split('/').pop()), rendered: img.getBoundingClientRect().width });
   });
-  // Remaining blocks: grid columns, cell sizes and the annotation layout, measured on the page.
+  // Remaining blocks: grid columns and cell sizes, measured on the page.
   const blockOf = el => el.closest('.kc-case-block').clientWidth;
   const sizes = el => [...el.querySelectorAll(':scope > .kc-case-cell, :scope > .kc-case-swatch, :scope > .kc-case-logo')].map(c => {
     // An art-directed cell holds a wide and a narrow frame; only the visible one is measured.
@@ -97,13 +97,6 @@ const probe = () => {
       textH: textBottom - copy.top, frameH: frame ? frame.getBoundingClientRect().height : null };
   });
   out.full = [...document.querySelectorAll('.kc-case-full')].map(el => ({ orient: el.dataset.orient, w: el.querySelector('.kc-case-frame').getBoundingClientRect().width, container: blockOf(el), centered: Math.abs((el.querySelector('.kc-case-frame').getBoundingClientRect().left - el.getBoundingClientRect().left) - (el.getBoundingClientRect().right - el.querySelector('.kc-case-frame').getBoundingClientRect().right)) < 2 }));
-  out.annot = [...document.querySelectorAll('.kc-case-annot')].map(el => {
-    const stage = el.querySelector('.kc-case-annot-stage').getBoundingClientRect();
-    const notes = [...el.querySelectorAll('.kc-case-note')], markers = [...el.querySelectorAll('.kc-case-marker')];
-    const inside = r => r.left >= stage.left - 1 && r.right <= stage.right + 1 && r.top >= stage.top - 1 && r.bottom <= stage.bottom + 1;
-    return { container: blockOf(el), overlay: getComputedStyle(el.querySelector('.kc-case-notes')).position === 'absolute', notesInside: notes.every(n => inside(n.getBoundingClientRect())), markersInside: markers.every(m => inside(m.getBoundingClientRect())),
-      listBelow: el.querySelector('.kc-case-notes').getBoundingClientRect().top >= stage.bottom - 1, lines: getComputedStyle(el.querySelector('.kc-case-annot-lines')).display !== 'none', letters: getComputedStyle(markers[0], '::after').content !== 'none' && getComputedStyle(markers[0], '::after').content !== 'normal' };
-  });
   out.carousels = [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
     const block = rect(root);
     const frames = [...root.querySelectorAll('[data-kc-carousel-item] .kc-case-frame')].map(rect);
@@ -339,12 +332,6 @@ const probe = () => {
           }
         }
       }
-      for (const a of m.annot) {
-        const wide = a.container >= 640;
-        if (a.overlay !== wide || a.lines !== wide) fail(where, `annotation in ${a.container}px: overlay ${a.overlay}, lines ${a.lines}`);
-        if (wide && !(a.notesInside && a.markersInside)) fail(where, 'annotation labels or markers fall outside the image');
-        if (!wide && (!a.listBelow || !a.letters)) fail(where, 'narrow annotation needs a lettered list below the image');
-      }
       checkCarousels(where, m);
       if (m.introPx !== null && m.introPx !== (m.profile === 'mobile' ? 20 : 24)) fail(where, `chapter intro is ${m.introPx}px`);
       for (const i of m.broken) {
@@ -362,15 +349,14 @@ const probe = () => {
     const narrow = await p.evaluate(probe);
     const where = `${lang} 1440 screen, 340px column`;
     // The wide page must show the wide layouts of every block kind it has; in the 340px column the same blocks must
-    // lay out as in a phone (4 columns): pairs and splits stacked, annotations lettered. Block kinds a page does not
-    // have are not required (Jane has no text-image and no annotated-image; the example page has every block).
+    // lay out as in a phone (4 columns): pairs and splits stacked. Block kinds a page does not
+    // have are not required (Jane has no text-image; the example page has every block).
     if (wide.pairs.some(x => !x.authored && x.perLine !== 2)) fail(where, 'the full-width page does not show two-column pairs');
     if (wide.grids.some(g => g.kind === 'trio' && !g.authored) && !wide.grids.some(g => g.kind === 'trio' && g.perLine === 3)) fail(where, 'the full-width page does not show a three-column row');
     if (wide.splits.length && !wide.splits.some(x => !x.stacked)) fail(where, 'the full-width page does not show a side-by-side split');
-    if (wide.annot.length && !wide.annot.some(a => a.overlay)) fail(where, 'the full-width page does not show the annotation overlay');
     if (!narrow.pairs.every(x => x.perLine === (x.mobilePair ? 2 : 1))) fail(where, 'pairs in a 340px column are not one column (two only for mobile: pair)');
     if (!narrow.rows.every(x => x.cols === 1)) fail(where, 'ai-episode rows in a 340px column did not stack');
-    if (!narrow.splits.every(x => x.stacked) || !narrow.annot.every(a => !a.overlay)) fail(where, 'split or annotation did not follow the 340px column');
+    if (!narrow.splits.every(x => x.stacked)) fail(where, 'split did not follow the 340px column');
     for (const g of narrow.grids) {
       if (g.container >= 480) continue;
       if (g.perLine > 1) fail(where, `${g.kind} (${g.n}) in the 340px column has ${g.perLine} per line, a phone is one column`);

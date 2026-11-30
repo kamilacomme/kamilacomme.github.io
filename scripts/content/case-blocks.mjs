@@ -1,8 +1,8 @@
 // Markup of the case blocks: hero-reveal, image-pair, ai-episode, chapter-intro, image-full, image-row-3,
-// text-image, logo-showcase, palette-swatches, annotated-image, sequence, detail-grid, principles-list,
+// text-image, logo-showcase, palette-swatches, sequence, detail-grid, principles-list,
 // outcome-montage, carousel, label-columns (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
-// all blocks except hero-reveal, ai-episode and annotated-image place their frames and text on the 12-column
+// all blocks except hero-reveal and ai-episode place their frames and text on the 12-column
 // grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen.
 // Text never comes from here except the small fixed labels of ai-episode (LABELS).
 // Missing text or images marked as placeholders render as quiet skeletons, so a draft
@@ -328,26 +328,6 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         return `<li class="kc-case-swatch">${chip}${text(sw.name, 'p', 'kc-case-caption kc-case-swatch-name', 'kc-case-caption')}${sw.hex ? `<span class="kc-case-label">${esc(sw.hex)}</span>` : ''}</li>`;
       });
       return withText(`<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`, block.text, block.span, noHang);
-    },
-
-    'annotated-image'(block) {
-      const stage = frame(block.image, block.image.src, { sizes: '100vw' }).html;
-      const notes = block.notes.map((n, i) => {
-        // Label anchor: the given position, else the nearer side edge at the marker's height.
-        const at = n.textAt ?? { x: n.x < 0.5 ? 0.97 : 0.03, y: n.y };
-        return { n, at, letter: String.fromCharCode(65 + i) };
-      });
-      const pct = v => `${(v * 100).toFixed(2)}%`;
-      const lines = notes.map(({ n, at }) => `<line x1="${(n.x * 100).toFixed(2)}" y1="${(n.y * 100).toFixed(2)}" x2="${(at.x * 100).toFixed(2)}" y2="${(at.y * 100).toFixed(2)}" vector-effect="non-scaling-stroke"/>`).join('');
-      const markers = notes.map(({ n, letter }) => `<span class="kc-case-marker" style="left:${pct(n.x)};top:${pct(n.y)}" data-l="${letter}" aria-hidden="true"></span>`).join('');
-      const items = notes.map(({ n, at, letter }) => {
-        const t = pick(n.text, locale);
-        const body = t ? `<span${langAttr(t)}>${esc(t.text)}</span>` : (n.text?.placeholder || n.placeholder ? `<span class="kc-case-ph kc-case-note-ph" aria-hidden="true" data-placeholder></span>` : '');
-        return `<li class="kc-case-note" style="--tx:${pct(at.x)};--ty:${pct(at.y)}" data-side="${at.x > 0.5 ? 'right' : 'left'}" data-l="${letter}">${body}</li>`;
-      }).join('');
-      return `<figure class="kc-case-annot" style="${capStyle(capOf([block.image]))}"><div class="kc-case-annot-stage">${stage}`
-        + `<svg class="kc-case-annot-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${markers}</div>`
-        + `<ol class="kc-case-notes">${items}</ol></figure>`;
     },
 
     'sequence'(block) {

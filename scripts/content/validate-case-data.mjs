@@ -32,7 +32,6 @@ export const BLOCK_TYPES = {
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },
   'palette-swatches': { swatches: 'swatches', text: 'L?', span: 'span?' },
-  'annotated-image': { image: 'I', notes: 'notes' },
   'ai-episode': { title: 'L', problem: 'L', before: { kind: 'I[]', min: 1 }, method: 'L', prompt: 'L?', refs: 'I[]?', after: { kind: 'I[]', min: 1 } },
   'sequence': { images: { kind: 'I[]', min: 2 }, caption: 'L?', span: 'span?' },
   'detail-grid': { items: 'details' },
@@ -156,19 +155,13 @@ function checkField(kind, value, where, report, ctx) {
     }
     case 'align': if (value !== 'end') report.add(where, 'must be "end" (the text stands at the bottom of the frame) or be left out (top)'); return;
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
-    case 'facts': case 'principles': case 'notes': case 'swatches': case 'details': {
+    case 'facts': case 'principles': case 'swatches': case 'details': {
       if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list');
       return value.forEach((item, i) => {
         const at = `${where}[${i}]`;
         if (!isObject(item)) return report.add(at, 'must be an object');
         if (spec.kind === 'facts') { checkLocalized(item.label, `${at}.label`, report); checkLocalized(item.value, `${at}.value`, report); }
         if (spec.kind === 'principles') { checkLocalized(item.title, `${at}.title`, report); checkLocalized(item.text, `${at}.text`, report); }
-        if (spec.kind === 'notes') {
-          for (const key of ['x', 'y']) if (typeof item[key] !== 'number' || item[key] < 0 || item[key] > 1) report.add(`${at}.${key}`, 'must be a fraction from 0 to 1');
-          // Optional label position; the marker line runs from the label to (x, y). Fractions of the block.
-          if (item.textAt !== undefined && (!isObject(item.textAt) || [item.textAt.x, item.textAt.y].some(v => typeof v !== 'number' || v < 0 || v > 1))) report.add(`${at}.textAt`, 'must be {x, y} with fractions from 0 to 1');
-          checkLocalized(item.text, `${at}.text`, report);
-        }
         if (spec.kind === 'swatches') {
           if (!(typeof item.hex === 'string' && HEX.test(item.hex)) && item.placeholder !== true) report.add(`${at}.hex`, 'must be #rrggbb');
           checkLocalized(item.name, `${at}.name`, report);

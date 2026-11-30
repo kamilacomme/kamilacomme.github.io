@@ -5,6 +5,8 @@
 // (DEFAULT_SPANS, which describes what the block does today). The rules below are checked on those widths.
 // hero-reveal, ai-episode, chapter-menu, palette swatches, principles-list and label-columns keep their own layout and are not checked.
 
+import { carouselNumbers, carouselHeight } from './case-carousel.mjs';
+
 export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro'];
 export const BLEED_MIN_WIDTH = 1600;
 export const MAX_BLEEDS = 4;
@@ -20,14 +22,18 @@ const DESKTOP_COLUMN = 92.67;
 const DESKTOP_GUTTER = 24;
 export const columnsWidth = cols => cols * DESKTOP_COLUMN + (cols - 1) * DESKTOP_GUTTER;
 
-// Carousel (docs/case-format.md, "Carousel"). A frame is --frame columns of 12 on a desktop; the widest it is drawn
-// is on a 1920px screen (column 132.2px, gutter 24px, measured on the case page). The carousel keeps one height for
-// all frames, so a frame is never narrowed to its 1.15x limit: the rule only reports it.
-export const CAROUSEL_WIDE_COLUMN = 132.2;
+// Carousel (docs/case-format.md, "Carousel"; task 20). From a 30rem container every frame has one height H and its own
+// proportions; H is the formula of scripts/content/case-carousel.mjs (the same as styles/case-blocks.css), computed
+// here on two reference windows of the case page with a mouse (grid = 12 columns, 24px gutters):
+// - 1440 x 800: the grid is 1376px (column 92.67px); it is the window Kamila approved the layout on (H 551px);
+// - 1920 x 1080: the grid is 1850.4px (column 132.2px, the page margin grows with the scene scale); the widest the frames
+//   are drawn, so the 1.15x stretch limit is checked there. A frame is never narrowed to that limit (one height): report.
+export const CAROUSEL_REFERENCE = { width: 1376, height: 800 };
+export const CAROUSEL_WIDE_REFERENCE = { width: 1850.4, height: 1080 };
 export const CAROUSEL_MAX_STRETCH = 1.15;
 export const CAROUSEL_CROP_MAX = 0.2;
 export const CAROUSEL_CAPTION_MAX = 60;
-const CAROUSEL_FRAME_DEFAULT = 5;
+const CAROUSEL_REFERENCE_COLS = k => k * (CAROUSEL_REFERENCE.width - 11 * DESKTOP_GUTTER) / 12 + (k - 1) * DESKTOP_GUTTER;
 export function captionLines(text, widthPx) {
   const perLine = Math.floor(widthPx / (CAPTION_SIZE * CAPTION_EM));
   let lines = 1, used = 0;
@@ -72,10 +78,10 @@ export const RULES = {
   'row-captions': 'In one row either every frame has a caption and the captions run to the same number of lines on a desktop, or none has one',
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
   'text-too-wide': `Body text is at most ${TEXT_MAX} columns, a chapter intro at most ${INTRO_MAX}`,
-  'carousel-fits': 'A carousel scrolls: its frames do not all fit in 12 columns (otherwise use a row)',
-  'carousel-no-cut': 'A carousel frame of 3, 4 or 6 columns fills the 12 columns exactly, so on a desktop no frame is cut at the right (5 shows the cut)',
-  'carousel-crop': `A carousel frame cropped by more than ${CAROUSEL_CROP_MAX * 100}% to the shared cell needs a focus point (faces and the main object are never cut)`,
-  'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on a 1920px screen)`,
+  'carousel-fits': 'A carousel scrolls: its frames do not all fit in 12 columns at the height of the 1440 x 800 window (otherwise use a row)',
+  'carousel-wide-frame': 'A carousel frame so wide that its column limit (8 columns for a horizontal frame, 5 for a vertical or square one) makes the whole carousel lower than its 80% height on the 1440 x 800 window',
+  'carousel-crop': `On a phone a carousel frame cropped by more than ${CAROUSEL_CROP_MAX * 100}% to the shared cell needs a focus point (faces and the main object are never cut); from 30rem nothing is cropped`,
+  'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on the 1920 x 1080 window)`,
   'carousel-caption-long': `A carousel frame caption is at most ${CAROUSEL_CAPTION_MAX} characters (either language): two lines under a phone frame`,
 };
 
@@ -219,23 +225,35 @@ export function layoutIssues(data, manifest = {}) {
         case 'palette-swatches': if (block.text) checkText(block.span ?? TEXT_MAX, 12, 'text'); break;
         case 'carousel': {
           const list = block.images ?? [];
-          const cols = block.frame ?? CAROUSEL_FRAME_DEFAULT;
-          if (list.length * cols <= 12) add('carousel-fits', null, `${list.length} frames of ${cols} columns fit in 12 columns; use a row instead of a carousel`);
-          if (12 % cols === 0) add('carousel-no-cut', null, `frames of ${cols} columns fill the 12 columns exactly: no cut frame on a desktop (use 5)`);
           const ratioOf = d => (d ? d[0] / d[1] : null);
-          const firstDims = list.map(dims).find(Boolean);
+          const all = list.map(image => dims(image));
+          // The lower of the two languages (captions can wrap differently).
+          const numbers = ['en', 'fr'].map(l => carouselNumbers(list.map((image, i) => ({ w: all[i]?.[0], h: all[i]?.[1], caption: image?.caption?.[l] ?? null })), block.caption?.[l] ?? null));
+          const at = ref => numbers.map(n => carouselHeight(n, ref)).reduce((x, y) => (y.H < x.H ? y : x));
+          const ref = at(CAROUSEL_REFERENCE), wide = at(CAROUSEL_WIDE_REFERENCE);
+          const own = all.map(ratioOf);
+          if (own.every(Boolean)) {
+            const total = own.reduce((sum, r) => sum + ref.H * r, 0) + (own.length - 1) * DESKTOP_GUTTER;
+            if (total <= CAROUSEL_REFERENCE.width) add('carousel-fits', null, `${list.length} frames are ${Math.round(total)}px wide at ${Math.round(ref.H)}px high on the 1440 x 800 window: they fit in 12 columns (${CAROUSEL_REFERENCE.width}px); use a row instead of a carousel`);
+          }
+          const firstDims = all.find(Boolean);
           const cell = typeof block.ratio === 'string' ? ratioOf(block.ratio.split(':').map(Number)) : ratioOf(firstDims);
-          const drawn = cols * CAROUSEL_WIDE_COLUMN + (cols - 1) * DESKTOP_GUTTER;
-          list.forEach(image => {
+          list.forEach((image, i) => {
             const name = mainName(image) ?? '(placeholder)';
-            const own = ratioOf(dims(image));
-            if (cell && own) {
-              const cropped = 1 - Math.min(own / cell, cell / own);
-              if (cropped > CAROUSEL_CROP_MAX && !image.focus) add('carousel-crop', name, `${Math.round(cropped * 100)}% of the frame is cropped to the shared cell and it has no focus point`);
+            const r = own[i];
+            if (cell && r) {
+              const cropped = 1 - Math.min(r / cell, cell / r);
+              if (cropped > CAROUSEL_CROP_MAX && !image.focus && !image.focusMobile) add('carousel-crop', name, `on a phone ${Math.round(cropped * 100)}% of the frame is cropped to the shared cell and it has no focus point`);
+            }
+            if (r) {
+              // Its own column limit, if it is the one that sets H below the 80% height.
+              const limit = r > 1 ? CAROUSEL_REFERENCE_COLS(8) / r : CAROUSEL_REFERENCE_COLS(5) / r;
+              if (limit < ref.a - 0.5) add('carousel-wide-frame', name, `${r > 1 ? 'horizontal' : 'vertical'} frame ${r.toFixed(2)}:1 limits every frame to ${Math.round(limit)}px high on the 1440 x 800 window instead of ${Math.round(ref.a)}px (${Math.round((1 - limit / ref.a) * 100)}% lower)`);
             }
             const entry = manifest[mainName(image)];
             const largest = entry?.widths?.at(-1) ?? entry?.width;
-            if (largest && drawn > largest * CAROUSEL_MAX_STRETCH) add('carousel-stretch', name, `drawn ${Math.round(drawn)}px wide on a 1920px screen, ${(drawn / largest).toFixed(2)}x its largest file (${largest}px)`);
+            const drawn = r ? wide.H * r : 0;
+            if (largest && drawn > largest * CAROUSEL_MAX_STRETCH) add('carousel-stretch', name, `drawn ${Math.round(drawn)}px wide on the 1920 x 1080 window, ${(drawn / largest).toFixed(2)}x its largest file (${largest}px)`);
             const longest = Math.max(0, ...['en', 'fr'].map(l => (typeof image?.caption?.[l] === 'string' ? [...image.caption[l]].length : 0)));
             if (longest > CAROUSEL_CAPTION_MAX) add('carousel-caption-long', name, `frame caption of ${longest} characters (at most ${CAROUSEL_CAPTION_MAX})`);
           });

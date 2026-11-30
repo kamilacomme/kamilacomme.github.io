@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { BLOCK_TYPES, caseWarnings, validateCaseFormat, validateCaseIndexRecord, validateCasePublication } from '../../scripts/content/validate-case-data.mjs';
 import { checkCases } from '../../scripts/content/case-data.mjs';
-import { layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
+import { CAROUSEL_REFERENCE, layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
+import { carouselHeight, carouselNumbers } from '../../scripts/content/case-carousel.mjs';
 import { createBlockRenderer } from '../../scripts/content/case-blocks.mjs';
 
 const read = async file => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
@@ -429,19 +430,23 @@ test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the 
 const carouselCase = (block) => { const d = clone(example); d.chapters.find(c => c.id === 'campaign').blocks.push({ type: 'carousel', ...block }); return validateCaseFormat(d); };
 const carImg = (n, extra = {}) => ({ src: `example-campaign-detail-c${n}`, alt: { en: `a${n}`, fr: `a${n}` }, ...extra });
 
-test('carousel: 3 to 12 frames, frame width 3, 4, 5 or 6 columns, optional ratio, label and caption', () => {
+test('carousel: 3 to 12 frames, optional ratio (phone cell), label and caption; "frame" is refused (task 20)', () => {
   assert.deepEqual(carouselCase({ images: [1, 2, 3].map(n => carImg(n)) }), []);
-  for (const frame of [3, 4, 5, 6]) assert.deepEqual(carouselCase({ frame, images: [1, 2, 3].map(n => carImg(n)) }), [], `frame ${frame}`);
-  assert.deepEqual(carouselCase({ frame: 5, ratio: '3:4', label: { en: 'Details', fr: 'Détails' }, caption: { en: 'C', fr: 'C' }, images: [1, 2, 3].map(n => carImg(n, { caption: { en: 'x', fr: 'x' }, focus: { x: 0.5, y: 0.3 } })) }), []);
+  assert.deepEqual(carouselCase({ ratio: '3:4', label: { en: 'Details', fr: 'Détails' }, caption: { en: 'C', fr: 'C' }, images: [1, 2, 3].map(n => carImg(n, { caption: { en: 'x', fr: 'x' }, focus: { x: 0.5, y: 0.3 } })) }), []);
   assert.ok(carouselCase({ images: [1, 2].map(n => carImg(n)) }).some(e => e.includes('needs at least 3 image(s)')));
   assert.ok(carouselCase({ images: Array.from({ length: 13 }, (_, n) => carImg(n)) }).some(e => e.includes('allows at most 12 image(s)')));
-  for (const frame of [2, 7, 8, 12, '5']) assert.ok(carouselCase({ frame, images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('carousel frame width must be one of 3, 4, 5, 6')), `frame ${frame}`);
+  // The width in columns is gone: every value, the old ones included, is refused with the reason.
+  for (const frame of [3, 4, 5, 6, 8, '5']) {
+    const errors = carouselCase({ frame, images: [1, 2, 3].map(n => carImg(n)) });
+    assert.ok(errors.some(e => e.includes('.frame: "frame" was removed (task 20): carousel frames share one height and keep their own proportions')), `frame ${frame}\n${errors.join('\n')}`);
+    assert.ok(!errors.some(e => e.includes('unknown field "frame"')), 'one clear message, not "unknown field"');
+  }
   assert.ok(carouselCase({ ratio: '3/4', images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('.ratio: must be "width:height"')));
   assert.ok(carouselCase({ images: [carImg(1), carImg(2), { src: 'example-campaign-detail-c3' }] }).some(e => e.includes('"alt" is required')));
   assert.ok(carouselCase({ autoplay: true, images: [1, 2, 3].map(n => carImg(n)) }).some(e => e.includes('unknown field "autoplay" for carousel')));
 });
 
-test('carousel: a frame takes no span, art pair or zoomed crop (one width and one cell for the whole row)', () => {
+test('carousel: a frame takes no span, art pair or zoomed crop (one frame height and one phone cell for the whole row)', () => {
   const errs = carouselCase({ images: [
     carImg(1, { span: 4 }),
     { art: { horizontal: 'example-campaign-detail-h', vertical: 'example-campaign-detail-v' }, alt: { en: 'a', fr: 'a' } },
@@ -450,28 +455,60 @@ test('carousel: a frame takes no span, art pair or zoomed crop (one width and on
   for (const key of ['span', 'art', 'crop']) assert.ok(errs.some(e => e.includes(`.${key}: a carousel frame takes no "${key}"`)), `${key}\n${errs.join('\n')}`);
 });
 
-test('carousel layout rules: fits, no-cut, crop without focus, stretch over 1.15x, long caption', () => {
-  const names = n => `x-c-detail-f${n}`;
-  const manifest = { [names(1)]: { width: 900, height: 1200, widths: [640, 900] }, [names(2)]: { width: 900, height: 1200, widths: [640, 900] }, [names(3)]: { width: 1500, height: 1000, widths: [640, 1024, 1500] }, [names(4)]: { width: 600, height: 800, widths: [600] } };
-  const img = (n, extra = {}) => ({ src: names(n), alt: { en: '', fr: '' }, ...extra });
-  const rules = (block) => layoutIssues(layoutCase([{ type: 'carousel', ...block }]), manifest).map(i => i.rule).sort();
-  assert.deepEqual(rules({ frame: 5, images: [img(1), img(2), img(1)] }), [], 'three verticals of 5 columns: no issue');
-  assert.deepEqual(rules({ frame: 3, images: [img(1), img(2), img(1)] }), ['carousel-fits', 'carousel-no-cut']);
-  assert.deepEqual(rules({ frame: 4, images: [img(1), img(2), img(1), img(2)] }), ['carousel-no-cut']);
-  assert.deepEqual(rules({ images: [img(1), img(2), img(3)] }), ['carousel-crop'], 'default width 5; a horizontal frame in vertical cells without a focus point');
-  assert.deepEqual(rules({ images: [img(1), img(2), img(3, { focus: { x: 0.5, y: 0.5 } })] }), [], 'with a focus point');
-  assert.deepEqual(rules({ ratio: '3:2', images: [img(3), img(3, { focus: { x: 0.5, y: 0.5 } }), img(3)] }), [], 'the cell follows ratio');
-  assert.deepEqual(rules({ frame: 5, images: [img(1), img(2), img(4)] }), ['carousel-stretch'], '757px on a 1920 screen against a 600px file');
-  const long = 'A caption that is far too long for a frame of a carousel on a phone.';
-  assert.deepEqual(rules({ images: [img(1, { caption: { en: 'Short', fr: long } }), img(2), img(1)] }), ['carousel-caption-long']);
+test('carousel height (task 20): the formula of case-carousel.mjs gives the approved 551px on 1440 x 800', () => {
+  // The example carousel: four verticals and one horizontal, one-line captions (Kamila approved H 551, widths 411 / 827 / 459 / 411).
+  const frames = [[895, 1200], [1536, 1024], [1145, 1374], [895, 1200], [1792, 2400]].map(([w, h]) => ({ w, h, caption: 'Placeholder caption: frame one.' }));
+  const n = carouselNumbers(frames, null);
+  assert.equal(n.rv, 0.8333); assert.equal(n.rh, 1.5); assert.equal(n.cap, 1);
+  const at = carouselHeight(n, CAROUSEL_REFERENCE);
+  // 80% of 800 = 640, minus buttons 44 + 16, minus caption gap 8 + one line 21.
+  assert.equal(at.a, 551); assert.equal(at.H, 551);
+  assert.deepEqual(frames.slice(0, 4).map(f => Math.round(at.H * f.w / f.h)), [411, 827, 459, 411]);
+  assert.ok(at.b > at.H && at.c > at.H, 'neither column limit binds');
+  // A low window: the same caption no longer fits the narrowest frame, a second line is kept and H drops by 21px.
+  const low = carouselHeight(n, { width: 1376, height: 500 });
+  assert.equal(low.captions, 8 + 21 + 21);
+  assert.equal(low.H, 400 - 60 - 50);
+  // A panorama (3:1) is limited to 8 columns: the whole carousel gets lower, nothing is cropped.
+  const pano = carouselHeight(carouselNumbers([...frames, { w: 2400, h: 800, caption: 'x' }], null), CAROUSEL_REFERENCE);
+  assert.ok(Math.abs(pano.H - (8 * (1376 - 264) / 12 + 7 * 24) / 3) < 0.01, `H ${pano.H}`);
+  // The carousel caption: gap and its lines (6 columns wide from 40rem).
+  const withShared = carouselHeight(carouselNumbers(frames, 'A caption.'), CAROUSEL_REFERENCE);
+  assert.equal(withShared.shared, 29); assert.equal(withShared.H, 551 - 29);
 });
 
-test('carousel markup: region with FR/EN button names, frames "N sur M", hidden controls and live position', () => {
+test('carousel layout rules (task 20): fits at the 1440 x 800 height, wide frame, phone crop, stretch on 1920 x 1080, long caption', () => {
+  const names = n => `x-c-detail-f${n}`;
+  const manifest = {
+    [names(1)]: { width: 900, height: 1200, widths: [640, 900] }, [names(2)]: { width: 900, height: 1200, widths: [640, 900] },
+    [names(3)]: { width: 1500, height: 1000, widths: [640, 1024, 1500] }, [names(4)]: { width: 400, height: 533, widths: [400] },
+    [names(5)]: { width: 2400, height: 800, widths: [640, 1024, 2400] },
+  };
+  const img = (n, extra = {}) => ({ src: names(n), alt: { en: '', fr: '' }, ...extra });
+  const rules = (block) => layoutIssues(layoutCase([{ type: 'carousel', ...block }]), manifest).map(i => i.rule).sort();
+  // H = 640 - 60 = 580 without captions: three verticals are 3 x 435 + 2 x 24 = 1353px, inside 1376.
+  assert.deepEqual(rules({ images: [img(1), img(2), img(1)] }), ['carousel-fits']);
+  assert.deepEqual(rules({ images: [img(1), img(2), img(1), img(2)] }), [], 'four verticals scroll: no issue (no "no-cut" rule any more)');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3)] }), ['carousel-crop'], 'a horizontal frame in the vertical phone cell without a focus point');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3, { focus: { x: 0.5, y: 0.5 } })] }), [], 'with a focus point');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3, { focusMobile: { x: 0.5, y: 0.5 } })] }), [], 'the phone uses focusMobile');
+  assert.deepEqual(rules({ ratio: '3:2', images: [img(3), img(3, { focus: { x: 0.5, y: 0.5 } }), img(3)] }), [], 'the phone cell follows ratio');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(4), img(1)] }), ['carousel-stretch'], '603px on 1920 x 1080 against a 400px file');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(5, { focus: { x: 0.5, y: 0.5 } }), img(1)] }), ['carousel-wide-frame'], 'a 3:1 frame makes every frame 303px high instead of 580');
+  assert.deepEqual(rules({ images: [img(1), img(2), img(3, { focus: { x: 0.5, y: 0.5 } }), img(1)] }), [], 'a 3:2 frame stays under its 8 columns');
+  const long = 'A caption that is far too long for a frame of a carousel on a phone.';
+  assert.deepEqual(rules({ images: [img(1, { caption: { en: 'Short', fr: long } }), img(2), img(1), img(2)] }), ['carousel-caption-long']);
+});
+
+test('carousel markup: region with FR/EN button names, frames "N sur M", own proportions, hidden controls and live position', () => {
   const manifest = { 'x-a-detail-one': { width: 900, height: 1200, widths: [640, 900] }, 'x-a-detail-two': { width: 1500, height: 1000, widths: [640, 1500] } };
   const block = { type: 'carousel', images: ['one', 'two', 'one'].map(n => ({ src: `x-a-detail-${n}`, alt: { en: `Alt ${n}`, fr: `Alt ${n} FR` }, caption: { en: n, fr: n } })) };
   const html = locale => createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale, manifest, escapeText: t => t, escapeAttribute: t => t }).carousel(block);
   const fr = html('fr'), en = html('en');
-  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--fr:5;--car-r:900 \/ 1200;" data-kc-carousel>/);
+  // Phone cell from the first frame; from 30rem the widest vertical (0.75) and horizontal (1.5) proportions and the caption numbers.
+  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--car-r:900 \/ 1200;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;--car-t2:[\d.]+;--car-t3:[\d.]+;" data-kc-carousel>/);
+  assert.ok(!fr.includes('--fr:'), 'no width in columns');
+  assert.deepEqual([...fr.matchAll(/style="(--r:[^"]+)" data-kc-carousel-item/g)].map(m => m[1]), ['--r:900 / 1200;', '--r:1500 / 1000;', '--r:900 / 1200;'], 'each frame its own proportions');
   assert.match(en, /aria-roledescription="carousel" aria-label="Image gallery"/);
   assert.ok(fr.includes('aria-label="Image précédente"') && fr.includes('aria-label="Image suivante"'));
   assert.ok(en.includes('aria-label="Previous image"') && en.includes('aria-label="Next image"'));
@@ -482,8 +519,8 @@ test('carousel markup: region with FR/EN button names, frames "N sur M", hidden 
   assert.ok(fr.includes('aria-live="polite"') && fr.includes('data-template="Image {n} sur {m}"'));
   assert.ok(en.includes('data-template="Image {n} of {m}"'));
   assert.equal((fr.match(/<figcaption class="kc-case-caption">/g) ?? []).length, 3, 'small caption under every frame');
-  const labelled = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest, escapeText: t => t, escapeAttribute: t => t }).carousel({ ...block, frame: 4, ratio: '3:4', label: { en: 'Details', fr: 'Détails' } });
-  assert.match(labelled, /aria-label="Détails" style="--fr:4;--car-r:3 \/ 4;"/);
+  const labelled = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest, escapeText: t => t, escapeAttribute: t => t }).carousel({ ...block, ratio: '3:4', label: { en: 'Details', fr: 'Détails' }, caption: { en: 'All', fr: 'Tout' } });
+  assert.match(labelled, /aria-label="Détails" style="--car-r:3 \/ 4;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;[^"]*--car-s-on:1;--car-s:2\.24;--car-sw:2\.24;"/);
 });
 
 test('carousel behavior script is loaded only by pages with a carousel', async () => {

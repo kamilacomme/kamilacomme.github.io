@@ -39,15 +39,13 @@ export const BLOCK_TYPES = {
   'outcome-montage': { images: { kind: 'I[]', min: 3 }, text: 'L?', span: 'span?' },
   'chapter-menu': {},
   // Carousel: one row of same-size frames that scrolls sideways (docs/case-format.md, "Carousel").
-  'carousel': { images: { kind: 'I[]', min: 3, max: 12 }, frame: 'frame?', ratio: 'ratio?', label: 'L?', caption: 'L?' },
+  // `ratio` is the shared cell of a phone only; from a 30rem container every frame keeps its own proportions (task 20).
+  'carousel': { images: { kind: 'I[]', min: 3, max: 12 }, ratio: 'ratio?', label: 'L?', caption: 'L?' },
   // Label and two text columns (docs/case-format.md, "label-columns"): fixed layout, no span; read as label, left, right.
   'label-columns': { label: 'L', columns: 'columns' },
 };
 
-// Width of a carousel frame on a desktop, in columns of 12 (Kamila, 2026-11-29: 3, 4, 5, 6; 5 shows a cut frame).
-export const CAROUSEL_FRAMES = [3, 4, 5, 6];
-export const CAROUSEL_DEFAULT_FRAME = 5;
-// One carousel has one width and one cell shape for every frame: its images take no span, art pair or zoomed crop.
+// One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
 
 const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale']);
@@ -93,7 +91,7 @@ function checkImage(image, where, report, ctx) {
     else if (!name.startsWith(prefix) || name.slice(prefix.length).split('-').length < (ctx.anyChapter ? 3 : 2)) report.add(where, `image name "${name}" must be ${ctx.anyChapter ? `${prefix}<chapter>-` : prefix}<role>-<description>`);
   }
   if (ctx.blockType === 'carousel') {
-    for (const key of CAROUSEL_IMAGE_EXCLUDED) if (image[key] !== undefined) report.add(`${where}.${key}`, `a carousel frame takes no "${key}" (one width and one cell shape for the whole carousel)`);
+    for (const key of CAROUSEL_IMAGE_EXCLUDED) if (image[key] !== undefined) report.add(`${where}.${key}`, `a carousel frame takes no "${key}" (one frame height and one phone cell for the whole carousel)`);
   } else if (image.span !== undefined) {
     if (NO_SPAN_BLOCKS.has(ctx.blockType)) report.add(`${where}.span`, `${ctx.blockType} keeps its own layout: its images take no span`);
     else if (!SPANS.includes(image.span)) report.add(`${where}.span`, `must be one of ${TEXT_SPANS.join(', ')} (columns of 12) or "bleed"`);
@@ -145,7 +143,6 @@ function checkField(kind, value, where, report, ctx) {
     }
     case 'span': if (ctx.blockType === 'text-6') { if (![6, 8].includes(value)) report.add(where, 'text-6 width must be 6 (default) or 8 columns of 12'); return; }
       if (!TEXT_SPANS.includes(value)) report.add(where, `text column width must be one of ${TEXT_SPANS.join(', ')} (columns of 12)`); return;
-    case 'frame': if (!CAROUSEL_FRAMES.includes(value)) report.add(where, `carousel frame width must be one of ${CAROUSEL_FRAMES.join(', ')} (columns of 12 on a desktop)`); return;
     case 'ratio': if (!(typeof value === 'string' && RATIO.test(value))) report.add(where, 'must be "width:height", e.g. "3:4"'); return;
     case 'mobile': if (value !== 'pair') report.add(where, 'must be "pair" (two frames stay side by side on a phone) or be left out'); return;
     case 'columns': {
@@ -221,7 +218,9 @@ export function validateCaseFormat(data, { id } = {}) {
       if (!fields) return report.add(where, `unknown block type "${block.type}"`);
       if (block.type === 'chapter-menu') menus += 1;
       for (const key of Object.keys(block)) {
-        if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
+        // `frame` (a carousel width in columns) was removed in task 20: say why instead of "unknown field".
+        if (block.type === 'carousel' && key === 'frame') report.add(`${where}.frame`, '"frame" was removed (task 20): carousel frames share one height and keep their own proportions, so there is no width in columns to set; delete the field');
+        else if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
       }
       for (const [field, rawKind] of Object.entries(fields)) {
         const optional = typeof rawKind === 'string' && rawKind.endsWith('?');

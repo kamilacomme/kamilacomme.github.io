@@ -9,7 +9,7 @@
 // shows its final layout; the publication gate keeps them off a published page.
 
 import { AUX_ROLES, perRowFor, roleOf } from './case-layout.mjs';
-import { CAROUSEL_DEFAULT_FRAME } from './validate-case-data.mjs';
+import { carouselNumbers, carouselStyle } from './case-carousel.mjs';
 
 const LABELS = {
   fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après' },
@@ -365,20 +365,25 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'carousel'(block) {
-      // One row of same-size frames that scrolls sideways (native scroll and snap). Geometry: styles/case-blocks.css
-      // ("Carousel"); buttons, keys and the position: scripts/case/carousel.js. Without the script the row still
-      // scrolls and the buttons stay hidden.
+      // One row of frames that scrolls sideways (native scroll and snap). Geometry: styles/case-blocks.css
+      // ("carousel"), with the numbers of scripts/content/case-carousel.mjs: from a 30rem container every frame has one
+      // height and its own proportions (--r on each item); on a phone one shared cell (`ratio`, else the first frame's
+      // proportions, --car-r) cropped at the focus. Buttons, keys and the position: scripts/case/carousel.js. Without
+      // the script the row still scrolls, the buttons stay hidden and the sizes are the same.
       const words = CAROUSEL[locale];
       const id = `kc-case-carousel-${++carousels}`;
-      const cols = block.frame ?? CAROUSEL_DEFAULT_FRAME;
-      const first = block.images.map(image => dimsOf(image, image.src)).find(Boolean);
+      const all = block.images.map(image => dimsOf(image, image.src));
+      const first = all.find(Boolean);
       const ratio = block.ratio ? block.ratio.replace(':', ' / ') : cssRatio(first);
-      const sizes = `(min-width: 864px) ${pct(cols, 12)}, (min-width: 500px) 67vw, 75vw`;
+      const numbers = carouselNumbers(block.images.map((image, i) => ({ w: all[i]?.[0], h: all[i]?.[1], caption: pick(image.caption, locale)?.text ?? null })),
+        pick(block.caption, locale)?.text ?? null);
       const total = block.images.length;
       const items = block.images.map((image, i) => {
-        const f = frame(image, image.src, { sizes });
+        // From 500px the frame is at most 80% of the window high, so at most 80vh x its proportions wide.
+        const k = all[i] ? all[i][0] / all[i][1] : 0.8;
+        const f = frame(image, image.src, { sizes: `(min-width: 500px) ${Math.ceil(80 * k)}vh, 75vw` });
         const position = words.position(i + 1).replace('{m}', total);
-        return `<div class="kc-case-carousel-item" role="group" aria-roledescription="${words.item}" aria-label="${attr(position)}" data-kc-carousel-item>`
+        return `<div class="kc-case-carousel-item" role="group" aria-roledescription="${words.item}" aria-label="${attr(position)}" style="--r:${cssRatio(all[i])};" data-kc-carousel-item>`
           + `<figure class="kc-case-cell">${f.html}${caption(image.caption)}</figure></div>`;
       }).join('');
       const name = pick(block.label, locale);
@@ -386,7 +391,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const button = (key, d) => `<button type="button" class="kc-case-carousel-button" aria-controls="${id}" aria-label="${attr(words[key])}" data-kc-carousel-${key}>${arrow(d)}</button>`;
       const shared = text(block.caption, 'p', 'kc-case-caption kc-case-carousel-caption', 'kc-case-caption');
       return `<section class="kc-case-carousel" aria-roledescription="${words.role}" aria-label="${attr(name ? name.text : words.name)}"`
-        + ` style="--fr:${cols};--car-r:${ratio};" data-kc-carousel>`
+        + ` style="--car-r:${ratio};${carouselStyle(numbers)}" data-kc-carousel>`
         + `<div class="kc-case-carousel-controls" data-kc-carousel-controls hidden>${button('prev', 'M16 10H4M9 5l-5 5 5 5')}${button('next', 'M4 10h12M11 5l5 5-5 5')}</div>`
         + `<div class="kc-case-carousel-track" id="${id}" role="group" aria-label="${attr(words.track)}" tabindex="0" data-kc-carousel-track>${items}</div>`
         + `<p class="kc-case-visually-hidden" aria-live="polite" aria-atomic="true" data-kc-carousel-status data-template="${attr(words.status)}"></p>`

@@ -1,21 +1,25 @@
 // Carousel QA on the example page, /cases/example/ and /en/cases/example/ (docs/case-format.md, "Carousel").
-// Usage: start `npm run test:serve`, then `node tests/case/carousel-check.cjs [report.json]`.
+// Usage: start `npm run test:serve`, then `node tests/case/carousel-check.cjs [report.json]`; `--prove` shows that the 80%
+// rule catches a carousel made too high in the browser (the site files are not touched).
 // Uses CHROME_PATH (default: macOS Google Chrome) and BASE_URL (default http://127.0.0.1:8000).
 //
 // Per screen (desktop, tablet landscape and portrait, phone; FR and EN):
-// - geometry at rest: the first frame on the left grid line, frame width in columns (5 of 12 from a 50rem container,
-//   8 of 12 at 30-50rem, 3 of 4 on a phone), one height for every frame, the next frame cut at the right grid line
-//   with at least one column showing, the row running to the right edge of the screen, no page overflow;
-//   small captions under the frames;
+// - geometry at rest (tests/case/carousel-geometry.cjs, task 20): from 30rem one height, each frame H x its own
+//   proportions, nothing cropped, verticals at most 5 columns and horizontals 8, the whole block at most 80% of the window
+//   height; on a phone 3 of 4 columns as before; the first frame on the left grid line, the row running to the right edge
+//   of the screen, no page overflow; small captions under the frames; when the row scrolls the buttons are shown and
+//   "next" is enabled (how much of the next frame shows is reported, not failed);
+// - resize: a step, then a lower window (Chrome) and an iPad turned: sizes follow, the row stays on its frame, buttons work;
 // - buttons: 44 x 44, the next button on the right grid line, aria-disabled at the edges, focus kept on the button,
 //   one frame per press, the last frame stops on the right grid line;
 // - keys on the row: Arrow Right / Left one frame, Home / End the ends; Tab order prev, next, row;
-// - position for assistive technology: "Image N sur M" / "Image N of M";
+// - position for assistive technology: "Image N sur M" / "Image N of M" (N = the first whole frame, also at the end);
 // - motion: with prefers-reduced-motion a press is instant and the button has no transition; without it the step is
 //   smooth (in motion after one frame, at its target after the token duration) and the buttons fade with the token;
 // - desktop: the vertical wheel over the row scrolls the page, a sideways wheel scrolls the row, hover and focus
 //   styles; touch screens: a tap on the buttons; without JavaScript the row still scrolls and the buttons are hidden.
 const { chromium } = require('playwright');
+const { probeCarousels, checkCarousel } = require('./carousel-geometry.cjs');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -24,9 +28,14 @@ const settle = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() =
 const CONTEXTS = [
   { name: 'desktop 1920', viewport: { width: 1920, height: 1080 } },
   { name: 'desktop 1440', viewport: { width: 1440, height: 900 } },
+  { name: 'desktop 1440x800', viewport: { width: 1440, height: 800 } },
+  { name: 'desktop 1280x720', viewport: { width: 1280, height: 720 } },
+  { name: 'low 1440x500', viewport: { width: 1440, height: 500 } },
+  { name: 'zoom 200% 720x450', viewport: { width: 720, height: 450 } },
   { name: 'iPad landscape 1180', viewport: { width: 1180, height: 820 }, touch: true, ua: IPAD_UA },
   { name: 'iPad portrait 820', viewport: { width: 820, height: 1180 }, touch: true, ua: IPAD_UA },
   { name: 'tablet 768', viewport: { width: 768, height: 1024 }, touch: true, ua: IPAD_UA },
+  { name: 'phone landscape 844x390', viewport: { width: 844, height: 390 }, touch: true, mobile: true, ua: IPHONE_UA },
   { name: 'iPhone 393', viewport: { width: 393, height: 852 }, touch: true, mobile: true, ua: IPHONE_UA },
   { name: 'phone 360', viewport: { width: 360, height: 740 }, touch: true, mobile: true, ua: IPHONE_UA },
 ];
@@ -57,7 +66,20 @@ const probe = () => {
 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
-  const failures = [], rows = [];
+  const failures = [], rows = [], notes = [];
+  // --prove: the 80% rule must catch a carousel made too high (100svh instead of 80svh, put in the browser only).
+  if (process.argv.includes('--prove')) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 800 } }); const p = await ctx.newPage();
+    await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    await p.addStyleTag({ content: '.kc-case-carousel.kc-case-carousel { --car-vh: 100svh; }' });
+    await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
+    const caught = [];
+    checkCarousel((await p.evaluate(probeCarousels))[0], msg => caught.push(msg));
+    await ctx.close(); await b.close();
+    const high = caught.filter(msg => msg.includes('(at most 80%'));
+    console.log(high.length ? `prove: caught\n${high.join('\n')}` : `prove: NOT caught${caught.length ? `\n${caught.join('\n')}` : ''}`);
+    process.exit(high.length ? 0 : 1);
+  }
   const near = (a, e, tol = 1) => Math.abs(a - e) <= tol;
   for (const c of CONTEXTS) {
     for (const lang of ['fr', 'en']) {
@@ -72,18 +94,10 @@ const probe = () => {
         await settle(p);
         const statusAt = async () => { await p.waitForTimeout(400); return (await p.evaluate(probe)).status; };
         let m = await p.evaluate(probe);
-        rows.push({ where, n: m.n, col: +m.col.toFixed(1), frame: +m.frames[0].width.toFixed(1), height: +m.frames[0].height.toFixed(1) });
-
-        // Geometry at rest.
-        const cols = m.n === 4 ? 3 : m.block.width >= 800 ? 5 : 8;
-        const expected = cols * m.col + (cols - 1) * m.g;
-        if (!near(m.frames[0].left, m.block.left)) fail(`first frame at ${m.frames[0].left.toFixed(1)}, grid line ${m.block.left.toFixed(1)}`);
-        m.frames.forEach((f, i) => { if (!near(f.width, expected)) fail(`frame ${i + 1} is ${f.width.toFixed(1)}px, expected ${cols} columns = ${expected.toFixed(1)}px`); });
-        if (new Set(m.frames.map(f => Math.round(f.height))).size > 1) fail(`frames of different heights: ${m.frames.map(f => f.height.toFixed(1)).join(', ')}`);
-        const cut = m.frames.find(f => f.right > m.block.right + 1);
-        if (!cut || cut.left >= m.block.right) fail('no frame is cut at the right grid line');
-        else if (m.block.right - cut.left < m.col - 1) fail(`the cut frame shows ${(m.block.right - cut.left).toFixed(1)}px inside the grid, less than one column (${m.col.toFixed(1)}px)`);
-        if (!near(m.track.right, m.innerWidth)) fail(`the row ends at ${m.track.right.toFixed(1)}, not at the screen edge ${m.innerWidth}`);
+        // Geometry at rest (shared with blocks-check).
+        const geo = checkCarousel((await p.evaluate(probeCarousels))[0], fail);
+        geo.notes.forEach(note => notes.push(`${where}: ${note}`));
+        rows.push({ where, n: m.n, col: +m.col.toFixed(1), height: +geo.H.toFixed(1), widths: geo.widths.map(w => +w.toFixed(1)), share: geo.share === null ? null : +(geo.share * 100).toFixed(1), edge: geo.edge });
         if (m.docOverflow > 0) fail(`page overflows sideways by ${m.docOverflow}px`);
         m.captions.forEach((cap, i) => { if (!cap || cap.top < m.frames[i].bottom || cap.size !== 14) fail(`caption ${i + 1} not a 14px caption under its frame`); });
 
@@ -96,24 +110,30 @@ const probe = () => {
         if (!m.prev.disabled || m.next.disabled) fail('at the start: prev must be aria-disabled, next enabled');
 
         const press = async sel => (c.touch ? p.tap(sel) : p.click(sel));
+        // One step goes to the start of frame 2, or to the end of a row that is only a little wider than the grid.
+        const second = Math.min(m.offsets[1], m.max);
         await press('[data-kc-carousel-next]');
         if (reduced) {
           const now = await p.evaluate(probe);
-          if (!near(now.scrollLeft, m.offsets[1])) fail(`reduced motion: the step is not instant (scrollLeft ${now.scrollLeft} right after the press, target ${m.offsets[1]})`);
+          if (!near(now.scrollLeft, second)) fail(`reduced motion: the step is not instant (scrollLeft ${now.scrollLeft} right after the press, target ${second})`);
         } else {
           await p.waitForTimeout(60);
           const mid = await p.evaluate(probe);
-          if (!(mid.scrollLeft > 1 && mid.scrollLeft < m.offsets[1] - 1)) fail(`the step is not smooth (scrollLeft ${mid.scrollLeft} after 60ms, target ${m.offsets[1]})`);
+          if (!(mid.scrollLeft > 1 && mid.scrollLeft < second - 1)) fail(`the step is not smooth (scrollLeft ${mid.scrollLeft} after 60ms, target ${second})`);
         }
         if ((await statusAt()) !== STATUS[lang](2)) fail(`position after one step: "${(await p.evaluate(probe)).status}"`);
         m = await p.evaluate(probe);
-        if (!near(m.scrollLeft, m.offsets[1])) fail(`one press moved to ${m.scrollLeft}, not to frame 2 at ${m.offsets[1]}`);
+        if (!near(m.scrollLeft, second)) fail(`one press moved to ${m.scrollLeft}, not to frame 2 at ${second}`);
         if (!c.touch && m.active !== 'next') fail(`focus moved to ${m.active} after a press`);
         if (m.prev.disabled) fail('prev still aria-disabled after a step');
         for (let i = 0; i < 8 && !m.next.disabled; i++) { await press('[data-kc-carousel-next]'); await p.waitForTimeout(reduced ? 200 : 450); m = await p.evaluate(probe); }
         if (!m.next.disabled) fail('next never becomes aria-disabled');
         if (!near(m.scrollLeft, m.max)) fail(`end: scrollLeft ${m.scrollLeft}, max ${m.max}`);
         if (!near(m.frames.at(-1).right, m.block.right)) fail(`end: last frame ends at ${m.frames.at(-1).right.toFixed(1)}, grid line ${m.block.right.toFixed(1)}`);
+        // At the end the position names the first whole frame (its left edge inside the row).
+        const firstWhole = m.frames.findIndex(f => f.left >= m.block.left - 1) + 1;
+        if ((await statusAt()) !== STATUS[lang](firstWhole)) fail(`end: position "${(await p.evaluate(probe)).status}", the first whole frame is ${firstWhole}`);
+        // Every frame was reached: the steps went through each frame start that the row can show at its left edge.
         if (!c.touch && m.active !== 'next') fail(`focus left the aria-disabled next button (${m.active})`);
         // A real press on the aria-disabled button (Playwright's locator click refuses aria-disabled elements).
         const before = m.scrollLeft, cx = (m.next.left + m.next.right) / 2, cy = (m.next.top + m.next.bottom) / 2;
@@ -130,7 +150,7 @@ const probe = () => {
           await p.keyboard.press('Home'); await wait(); m = await p.evaluate(probe);
           if (m.scrollLeft > 1 || !m.prev.disabled) fail(`Home: scrollLeft ${m.scrollLeft}`);
           await p.keyboard.press('ArrowRight'); await wait(); m = await p.evaluate(probe);
-          if (!near(m.scrollLeft, m.offsets[1])) fail(`ArrowRight: scrollLeft ${m.scrollLeft}, frame 2 at ${m.offsets[1]}`);
+          if (!near(m.scrollLeft, second)) fail(`ArrowRight: scrollLeft ${m.scrollLeft}, frame 2 at ${second}`);
           await p.keyboard.press('End'); await wait(); m = await p.evaluate(probe);
           if (!near(m.scrollLeft, m.max) || !m.next.disabled) fail(`End: scrollLeft ${m.scrollLeft}, max ${m.max}`);
           await p.keyboard.press('ArrowLeft'); await wait(); m = await p.evaluate(probe);
@@ -179,20 +199,51 @@ const probe = () => {
       }
     }
   }
+  // Resize: a lower window in Chrome and an iPad turned. The sizes follow the window, the row stays on the frame it showed
+  // (no jump), the geometry holds and the buttons still step.
+  for (const [name, from, to, touch] of [['Chrome 1440x900 -> 1440x700', [1440, 900], [1440, 700], false], ['Chrome 1280x720 -> 1280x1000', [1280, 720], [1280, 1000], false],
+    ['iPad 1180x820 -> 820x1180', [1180, 820], [820, 1180], true], ['iPad 820x1180 -> 1180x820', [820, 1180], [1180, 820], true]]) {
+    const where = `resize ${name}`, fail = msg => failures.push(`${where}: ${msg}`);
+    const ctx = await b.newContext({ viewport: { width: from[0], height: from[1] }, hasTouch: touch, userAgent: touch ? IPAD_UA : undefined, reducedMotion: 'reduce' });
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
+    await (touch ? p.tap('[data-kc-carousel-next]') : p.click('[data-kc-carousel-next]')); await p.waitForTimeout(300);
+    const H0 = (await p.evaluate(probeCarousels))[0].frames[0].h;
+    await p.setViewportSize({ width: to[0], height: to[1] }); await p.waitForTimeout(600); await settle(p);
+    const c = (await p.evaluate(probeCarousels))[0];
+    const m = await p.evaluate(probe);
+    checkCarousel(c, fail, { atStart: false });
+    if (Math.abs(c.frames[0].h - H0) < 1 && from[1] !== to[1]) fail(`the frame height did not follow the window (${H0.toFixed(1)}px before and after)`);
+    if (!near(m.scrollLeft, Math.min(m.offsets[1], m.max))) fail(`the row moved off frame 2: scrollLeft ${m.scrollLeft}, frame 2 starts at ${m.offsets[1]}`);
+    await (touch ? p.tap('[data-kc-carousel-next]') : p.click('[data-kc-carousel-next]')); await p.waitForTimeout(300);
+    const after = await p.evaluate(probe);
+    if (!near(after.scrollLeft, Math.min(after.offsets[2], after.max))) fail(`next after the resize went to ${after.scrollLeft}, frame 3 at ${after.offsets[2]}`);
+    rows.push({ where, heightBefore: +H0.toFixed(1), heightAfter: +c.frames[0].h.toFixed(1), scrollLeft: m.scrollLeft, frame2: m.offsets[1] });
+    await ctx.close();
+  }
   // Without JavaScript: the row scrolls and the buttons stay hidden.
   {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const p = await ctx.newPage();
     await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' });
-    const nojs = await p.evaluate(() => { const t = document.querySelector('[data-kc-carousel-track]'); return { hidden: document.querySelector('[data-kc-carousel-controls]').hidden, scrolls: t.scrollWidth > t.clientWidth, tab: t.tabIndex }; });
+    const nojs = await p.evaluate(() => { const t = document.querySelector('[data-kc-carousel-track]'); return { hidden: document.querySelector('[data-kc-carousel-controls]').hidden, scrolls: t.scrollWidth > t.clientWidth, tab: t.tabIndex,
+      sizes: [...t.querySelectorAll('.kc-case-frame')].map(f => { const r = f.getBoundingClientRect(); return [+r.width.toFixed(2), +r.height.toFixed(2)]; }) }; });
     if (!nojs.hidden || !nojs.scrolls || nojs.tab !== 0) failures.push(`no JavaScript: ${JSON.stringify(nojs)}`);
+    // The sizes are CSS only: the same rules hold without the script. (The page itself is laid out differently without
+    // JavaScript: the shared responsive profile sets the page gutters, so the grid is wider; that is not the carousel's.)
+    checkCarousel((await p.evaluate(probeCarousels))[0], msg => failures.push(`no JavaScript: ${msg}`), { screenEdge: false, buttons: false });
+    rows.push({ where: 'no JavaScript 1440x900', sizes: nojs.sizes });
     await ctx.close();
   }
   await b.close();
-  if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ failures, rows }, null, 2) + '\n');
-  console.log(`carousel: ${rows.length} runs (${CONTEXTS.length} screens, FR+EN, with and without reduced motion) + no-JS, ${failures.length} failure(s)`);
-  rows.filter(r => !r.where.includes('reduced')).filter((r, i, a) => a.findIndex(x => x.where.split(' ').slice(1).join(' ') === r.where.split(' ').slice(1).join(' ')) === i)
-    .forEach(r => console.log(`  ${r.where.replace(/^\w+ /, '')}: ${r.n} columns of ${r.col}px, frame ${r.frame} x ${r.height}px`));
+  const out = process.argv.slice(2).find(a => !a.startsWith('--'));
+  if (out) fs.writeFileSync(out, JSON.stringify({ failures, notes, rows }, null, 2) + '\n');
+  console.log(`carousel: ${CONTEXTS.length * 4} runs (${CONTEXTS.length} screens, FR+EN, with and without reduced motion) + 4 resizes + no-JS, ${failures.length} failure(s), ${notes.length} edge note(s)`);
+  rows.filter(r => r.widths && !r.where.includes('reduced'))
+    .forEach(r => console.log(`  ${r.where}: column ${r.col}px, H ${r.height}px, widths ${r.widths.join(' / ')}${r.share === null ? '' : `, ${r.share}% of the window`}`));
+  rows.filter(r => r.where.startsWith('resize')).forEach(r => console.log(`  ${r.where}: H ${r.heightBefore} -> ${r.heightAfter}px, row at ${r.scrollLeft} (frame 2 at ${r.frame2})`));
+  notes.forEach(n => console.log('NOTE edge', n));
   failures.forEach(f => console.log('FAIL', f));
   process.exit(failures.length ? 1 : 0);
 })();

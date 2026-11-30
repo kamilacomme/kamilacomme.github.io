@@ -213,7 +213,7 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Style:** a sticky row under the navigation, on the page surface, label type; inactive chapters at 64% opacity, hover, focus and current at full. Compact on narrow screens: one row with the current chapter that opens a list. No lines, no numbers.
 
 ### Case carousel
-- **Row:** same-size frames on the grid (3, 4, 5 or 6 of 12 columns on a desktop, default 5; 8 of 12 on a tablet portrait, 3 of 4 on a phone), the next frame cut at the right grid line, the row running to the screen edge; small captions under the frames.
+- **Row:** on a tablet and desktop frames of one height in their own proportions, never cropped (verticals up to about 5 of 12 columns, horizontals up to 8; the whole carousel at most 80% of the window height, Kamila 2026-11-30); on a phone same-size frames of 3 of 4 columns. The row runs to the screen edge; small captions under the frames.
 - **Buttons:** 44px squares, 4px radius, above the row on the right. Mist with an Ink arrow; Slate on hover, Ink when pressed (white arrow); pink focus ring; a `--neutral-600` arrow at an edge. No border, no shadow.
 - **Motion (the only motion tokens of the case pages, Kamila 2026-11-29):** `--kc-case-motion-duration` 240ms and `--kc-case-motion-ease` `cubic-bezier(0.2, 0, 0, 1)` in `styles/case-tokens.css`, used only for the button state change and the scroll after a button or key press. Instant with reduced motion. No autoplay, no loop.
 

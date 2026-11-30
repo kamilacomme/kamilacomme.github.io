@@ -497,26 +497,58 @@
 .kc-case-frame--svg img { object-fit: contain; padding: var(--space-4); box-sizing: border-box; }
 
 /* ---------- carousel ----------
-   One row of same-size frames that scrolls sideways (native scroll with snap; scripts/case/carousel.js only adds
-   the buttons, the arrow / Home / End keys and the position for assistive technology). Widths in columns of the
-   block's own container (100cqi = the grid width):
-   - from 50rem (desktop, tablet landscape): --fr columns of 12 (3, 4, 5 or 6; 5 shows two whole frames and two
-     columns of the third, so the cut says "more to the right");
-   - 30-50rem (tablet portrait): 8 columns of 12, one whole frame and half of the next;
-   - under 30rem (phone): 3 of the 4 columns, one whole frame and about a third of the next.
-   The first frame starts on the left grid line; the row runs past the right page margin to the edge of the
-   screen, and at the end of the row the last frame stops on the right grid line. Every frame has the same cell
-   (--car-r) and is cropped at its focus point. Buttons: 44 x 44, existing colour tokens; the only motion is the
-   state change (--kc-case-motion-*), none with prefers-reduced-motion. */
+   One row of frames that scrolls sideways (native scroll with snap; scripts/case/carousel.js only adds the buttons,
+   the arrow / Home / End keys and the position for assistive technology). Sizes from the block's own container
+   (100cqi = the grid width); no JavaScript is involved, so they are the same without it.
+   - From 30rem (tablet and desktop; task 20, Kamila 2026-11-30): every frame has the same height --car-h and its own
+     proportions (--r on the item, from the file or image.ratio): width = --car-h x --r, nothing is cropped and the
+     focus point does not apply. --car-h is the smallest of
+       a) the height that keeps the whole block within 80% of the window: --car-room minus the extra caption lines;
+       b) the height at which the widest vertical or square frame (--car-rv, w/h) is 5 columns wide;
+       c) the height at which the widest horizontal frame (--car-rh) is 8 columns wide.
+     A frame's right edge need not be on a grid line (the one carousel exception). No lower limit: on a low window the
+     frames get small, the 80% limit comes first.
+   - Under 30rem (phone, unchanged): 3 of the 4 columns, one shared cell (--car-r) cropped at the focus point.
+   The first frame starts on the left grid line; the row runs past the right page margin to the edge of the screen,
+   and at the end of the row the last frame stops on the right grid line. Buttons: 44 x 44, existing colour tokens;
+   the only motion is the state change (--kc-case-motion-*), none with prefers-reduced-motion.
+   Numbers written by the renderer (scripts/content/case-carousel.mjs): --car-rv, --car-rh; --car-cap (1 when the
+   frames have captions); --car-t2 / --car-t3 (the frame height, in em of the caption size, under which a caption is
+   estimated to need a 2nd / 3rd line); --car-s-on, --car-s, --car-sw (the carousel caption and its longest word, em).
+   A line step is clamp(0px, (needed - available) x 1000, one line): 0 when the text fits, one line when it does not. */
 .kc-case-carousel {
   --car-g: var(--gutter-wide);
-  --car-w: calc((100cqi + var(--car-g)) * var(--fr, 5) / 12 - var(--car-g));
   --car-bleed: var(--kc-page-gutter-x, var(--space-4));
+  /* 80% of the window height: svh (the small viewport, browser bars shown) where supported, vh before that. */
+  --car-vh: 80vh;
+  --car-em: var(--kc-type-body);
+  --car-line: calc(var(--kc-type-body) * var(--kc-case-caption-line));
+  --car-cols5: calc((100cqi + var(--car-g)) * 5 / 12 - var(--car-g));
+  --car-cols8: calc((100cqi + var(--car-g)) * 8 / 12 - var(--car-g));
+  --car-shared-w: 100cqi;
+  /* Everything in the block that is not the frames: */
+  --car-controls: calc(44px + var(--space-2));                                       /* buttons and their gap */
+  --car-captions: calc(var(--car-cap, 0) * (var(--kc-case-gap-caption) + var(--car-line))); /* gap + first line */
+  --car-shared: calc(var(--car-s-on, 0) * (var(--kc-case-gap-caption) + var(--car-line))     /* carousel caption */
+    + clamp(0px, (var(--car-s, 0) * var(--car-em) - var(--car-shared-w)) * 1000, var(--car-line))
+    + clamp(0px, ((var(--car-s, 0) + var(--car-sw, 0)) * var(--car-em) - 2 * var(--car-shared-w)) * 1000, var(--car-line))
+    + clamp(0px, ((var(--car-s, 0) + 2 * var(--car-sw, 0)) * var(--car-em) - 3 * var(--car-shared-w)) * 1000, var(--car-line)));
+  --car-room: calc(var(--car-vh) - var(--car-controls) - var(--car-captions) - var(--car-shared));
+  --car-limit-v: calc(var(--car-cols5) / var(--car-rv, 0.01));                          /* b) */
+  --car-limit-h: calc(var(--car-cols8) / var(--car-rh, 0.01));                          /* c) */
+  /* The frame height with two caption lines kept, to know how wide the frames are before counting lines. */
+  --car-h2: min(calc(var(--car-room) - var(--car-cap, 0) * var(--car-line)), var(--car-limit-v), var(--car-limit-h));
+  --car-more: calc(clamp(0px, (var(--car-t2, 0) * var(--car-em) - var(--car-h2)) * 1000, var(--car-line))
+    + clamp(0px, (var(--car-t3, 0) * var(--car-em) - var(--car-h2)) * 1000, var(--car-line)));
+  --car-h: min(calc(var(--car-room) - var(--car-more)), var(--car-limit-v), var(--car-limit-h));
   display: grid;
   min-width: 0;
 }
-@container (min-width: 30rem) and (max-width: 49.99rem) {
-  .kc-case-carousel { --car-w: calc((100cqi + var(--car-g)) * 8 / 12 - var(--car-g)); }
+@supports (height: 1svh) {
+  .kc-case-carousel { --car-vh: 80svh; }
+}
+@container (min-width: 40rem) {
+  .kc-case-carousel { --car-shared-w: calc((100cqi + var(--car-g)) * 6 / 12 - var(--car-g)); }
 }
 @container (max-width: 29.99rem) {
   .kc-case-carousel { --car-g: var(--space-2); --car-w: calc((100cqi + var(--car-g)) * 3 / 4 - var(--car-g)); }
@@ -577,15 +609,23 @@
 .kc-case-carousel-track:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .kc-case-carousel-item {
   flex: none;
-  inline-size: var(--car-w);
+  inline-size: calc(var(--car-h) * var(--r)); /* --r is the item's own w / h */
   scroll-snap-align: start;
 }
 .kc-case-carousel-item:last-child { scroll-snap-align: end; }
 .kc-case-carousel-item .kc-case-cell { inline-size: 100%; }
-.kc-case-carousel .kc-case-carousel-item .kc-case-frame { aspect-ratio: var(--car-r, 4 / 5); }
+/* From 30rem: one height, the frame's own proportions, nothing cropped (the cell is the file's shape). */
+.kc-case-carousel .kc-case-carousel-item .kc-case-frame { aspect-ratio: auto; block-size: var(--car-h); }
+.kc-case-carousel .kc-case-carousel-item .kc-case-frame img { object-position: 50% 50%; }
+/* Phone: one shared cell, cropped at the focus point (unchanged). */
+@container (max-width: 29.99rem) {
+  .kc-case-carousel-item { inline-size: var(--car-w); }
+  .kc-case-carousel .kc-case-carousel-item .kc-case-frame { aspect-ratio: var(--car-r, 4 / 5); block-size: auto; }
+  .kc-case-carousel .kc-case-carousel-item .kc-case-frame img { object-position: var(--focus-m, var(--focus, 50% 35%)); }
+}
 .kc-case-carousel-caption { max-inline-size: none; }
 @container (min-width: 40rem) {
-  .kc-case-carousel-caption { inline-size: calc((100cqi + var(--car-g)) * 6 / 12 - var(--car-g)); }
+  .kc-case-carousel-caption { inline-size: var(--car-shared-w); }
 }
 @media (prefers-reduced-motion: reduce) {
   .kc-case-carousel-button { transition: none; }

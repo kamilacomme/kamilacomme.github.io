@@ -14,16 +14,20 @@
 // A text-image whose text and frame stand side by side: the text is not taller than the frame (1px; `--prove` shows the
 // check catches a long text put in the page in the browser).
 // The 4 + 8 text-image and label-columns have a pass of their own around their container steps (640px and 1080px).
-// Carousel: the first frame on the left grid line of its block, frames of 5 (or the authored width) of 12 columns from a
-// 50rem container, 8 of 12 at 30-50rem, 3 of 4 under 30rem, one height, the row running to the right edge of the screen,
-// buttons of 44px with the next one on the right grid line; its frames to the right load when the row is scrolled
-// (behavior: tests/case/carousel-check.cjs).
+// Carousel (tests/case/carousel-geometry.cjs, task 20): from 30rem one height, each frame H x its own proportions, nothing
+// cropped, verticals at most 5 columns and horizontals 8, the whole block at most 80% of the window height (also on low
+// windows: CAROUSEL_LOW); under 30rem 3 of 4 columns as before; the first frame on the left grid line, the row to the
+// right edge of the screen, buttons of 44px with the next one on the right grid line, buttons shown and "next" enabled
+// when the row scrolls. Its frames to the right load when the row is scrolled (behavior: tests/case/carousel-check.cjs).
 const { chromium } = require('playwright');
+const { probeCarousels, checkCarousel } = require('./carousel-geometry.cjs');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const CASE_ID = process.env.CASE_ID || 'jane';
 const settle = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 const SIZES = [[320, 640], [360, 740], [393, 852], [500, 900], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
+// Low windows for the carousel's 80% rule (only the carousel is checked there).
+const CAROUSEL_LOW = [[1440, 800], [1280, 720], [1228, 695], [1440, 500], [720, 450], [844, 390]];
 
 const probe = () => {
   const vis = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
@@ -97,14 +101,6 @@ const probe = () => {
       textH: textBottom - copy.top, frameH: frame ? frame.getBoundingClientRect().height : null };
   });
   out.full = [...document.querySelectorAll('.kc-case-full')].map(el => ({ orient: el.dataset.orient, w: el.querySelector('.kc-case-frame').getBoundingClientRect().width, container: blockOf(el), centered: Math.abs((el.querySelector('.kc-case-frame').getBoundingClientRect().left - el.getBoundingClientRect().left) - (el.getBoundingClientRect().right - el.querySelector('.kc-case-frame').getBoundingClientRect().right)) < 2 }));
-  out.carousels = [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
-    const block = rect(root);
-    const frames = [...root.querySelectorAll('[data-kc-carousel-item] .kc-case-frame')].map(rect);
-    const next = root.querySelector('[data-kc-carousel-next]'), prev = root.querySelector('[data-kc-carousel-prev]');
-    return { block, frames, fr: parseFloat(root.style.getPropertyValue('--fr')) || 5, track: rect(root.querySelector('[data-kc-carousel-track]')),
-      scrollLeft: root.querySelector('[data-kc-carousel-track]').scrollLeft, controls: !root.querySelector('[data-kc-carousel-controls]').hidden,
-      buttons: [prev, next].map(rect) };
-  });
   const intro = document.querySelector('.kc-case-intro');
   out.introPx = intro ? parseFloat(getComputedStyle(intro).fontSize) : null;
   return out;
@@ -142,20 +138,11 @@ const probe = () => {
     for (const sp of m.splits) if (!sp.stacked && sp.frameH !== null && sp.textH > sp.frameH + 1) fail(where, `${CASE_ID} ${sp.block}: text-image text ${sp.textH.toFixed(1)}px is taller than its frame ${sp.frameH.toFixed(1)}px`);
   };
   // In the container test the column is narrower than the screen: the row runs into that column's own margin.
-  const checkCarousels = (where, m, { screenEdge = true } = {}) => {
+  const carouselNotes = [];
+  const checkCarousels = (where, m, opts = {}) => {
     for (const c of m.carousels) {
-      const narrow = c.block.w < 480, n = narrow ? 4 : 12, g = narrow ? 16 : 24;
-      const col = (c.block.w - (n - 1) * g) / n;
-      const cols = narrow ? 3 : c.block.w >= 800 ? c.fr : 8;
-      const want = cols * col + (cols - 1) * g;
-      if (Math.abs(c.frames[0].x - c.block.x) > 1) fail(where, `carousel: first frame at ${c.frames[0].x.toFixed(1)}px, grid line ${c.block.x.toFixed(1)}px`);
-      c.frames.forEach((f, i) => { if (Math.abs(f.w - want) > 1) fail(where, `carousel in ${c.block.w.toFixed(0)}px: frame ${i + 1} is ${f.w.toFixed(1)}px, expected ${cols} of ${n} columns (${want.toFixed(1)}px)`); });
-      if (c.frames.some(f => Math.abs(f.h - c.frames[0].h) > 1)) fail(where, 'carousel: frames of different heights');
-      if (screenEdge && Math.abs(c.track.right - m.clientWidth) > 1) fail(where, `carousel: the row ends at ${c.track.right.toFixed(1)}px, not at the screen edge (${m.clientWidth}px)`);
-      if (!c.frames.some(f => f.x < c.block.right - 1 && f.right > c.block.right + 1)) fail(where, 'carousel: no frame is cut at the right grid line');
-      if (!c.controls) fail(where, 'carousel: buttons hidden');
-      if (c.buttons.some(bt => bt.w < 44 || bt.h < 44)) fail(where, 'carousel: a button is under 44px');
-      if (Math.abs(c.buttons[1].right - c.block.right) > 1) fail(where, `carousel: next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
+      const r = checkCarousel(c, msg => fail(where, `carousel: ${msg}`), opts);
+      r.notes.forEach(n => carouselNotes.push(`${where}: ${n}`));
     }
   };
   // The 4 + 8 text-image and label-columns (task 18) change by container at 640px and 1080px. Their own pass at the
@@ -232,7 +219,7 @@ const probe = () => {
       const where = `${lang} ${w}x${h}`;
       const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
       await load(p, url);
-      const m = await p.evaluate(probe); rows.push({ lang, w, h, ...m });
+      const m = await p.evaluate(probe); m.carousels = await p.evaluate(probeCarousels); rows.push({ lang, w, h, ...m });
       if (m.overflow > 0) fail(where, `overflow ${m.overflow}px`);
       if (!m.hero) fail(where, 'no hero'); else {
         if (m.hero.y < m.navBottom - 0.5) fail(where, `hero top ${m.hero.y} under the Navbar (${m.navBottom})`);
@@ -344,9 +331,9 @@ const probe = () => {
     // Container test: a 340px column on a 1440px screen behaves like a phone.
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
     await load(p, url);
-    const wide = await p.evaluate(probe);
+    const wide = await p.evaluate(probe); wide.carousels = await p.evaluate(probeCarousels);
     await p.addStyleTag({ content: '.kc-case-chapter{max-width:340px}' }); await settle(p);
-    const narrow = await p.evaluate(probe);
+    const narrow = await p.evaluate(probe); narrow.carousels = await p.evaluate(probeCarousels);
     const where = `${lang} 1440 screen, 340px column`;
     // The wide page must show the wide layouts of every block kind it has; in the 340px column the same blocks must
     // lay out as in a phone (4 columns): pairs and splits stacked. Block kinds a page does not
@@ -366,6 +353,13 @@ const probe = () => {
     rows.push({ lang, container: '340px column on 1440', pairs: narrow.pairs.map(x => x.perLine), rows: narrow.rows.map(x => x.cols), grids: narrow.grids.map(g => `${g.kind}:${g.perLine}`) });
     await ctx.close();
   }
+  // Low windows: the carousel only (its 80% rule and geometry).
+  for (const lang of ['fr', 'en']) for (const [w, h] of CAROUSEL_LOW) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
+    await load(p, `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`);
+    checkCarousels(`${lang} ${w}x${h}`, { carousels: await p.evaluate(probeCarousels) });
+    await ctx.close();
+  }
   await b.close();
   // Source-limited frames: drawn wider than the largest file we have (never upscaled on disk), at 1x density.
   const soft = {};
@@ -376,9 +370,10 @@ const probe = () => {
     const k = i.src.split('/').pop(); soft[k] = Math.max(soft[k] ?? 0, +(i.rendered / i.fileW).toFixed(2));
   }));
   const maxUp = Math.max(1, ...Object.values(soft));
-  const summary = { viewports: SIZES.length * 2, containerTests: 2, columnBlockMeasures: columnBlocks, failures, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
+  const summary = { viewports: SIZES.length * 2, lowCarouselWindows: CAROUSEL_LOW.length * 2, containerTests: 2, columnBlockMeasures: columnBlocks, failures, carouselNotes, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
   if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ summary, rows }, null, 2) + '\n');
-  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN) + ${columnBlocks} column-block measures, ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
+  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN) + ${summary.lowCarouselWindows} low carousel windows + ${columnBlocks} column-block measures, ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
+  carouselNotes.forEach(n => console.log('NOTE carousel edge', n));
   failures.forEach(f => console.log('FAIL', f));
   process.exit(failures.length ? 1 : 0);
 })();

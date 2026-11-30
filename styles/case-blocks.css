@@ -353,7 +353,11 @@
 @container (max-width: 29.99rem) {
   :is(.kc-case-rowgrid, .kc-case-logos) > .kc-case-cell { grid-column: 1 / -1; }
 }
-/* Tablet portrait (task 13): three logos stay in one row, 4 columns each, none left alone. */
+/* Three logos never leave one alone. From 30rem to under 40rem they stack in one column, as on a phone (task 14).
+   Tablet portrait, 40rem to under 50rem: one row, 4 columns each (task 13). */
+@container (min-width: 30rem) and (max-width: 39.99rem) {
+  .kc-case-logos[data-n="3"] > .kc-case-cell { grid-column: span var(--sp, 12); }
+}
 @container (min-width: 40rem) and (max-width: 49.99rem) {
   .kc-case-logos[data-n="3"] > .kc-case-cell { grid-column: span var(--sp, 4); }
 }
@@ -370,7 +374,8 @@
   border-radius: var(--radius);
   background: var(--surface-muted);
 }
-/* The logo is drawn whole inside the cell minus a 48px margin, centred on both axes (object-position: centre, not
+/* The logo is drawn whole inside the cell minus a 48px margin (--logo-inset; 24px on a tablet portrait, where the
+   cells are small), centred on both axes (object-position: centre, not
    the photo focus point), and scaled by the optional per-logo coefficient --k (data field `scale`, default 1) so
    that different artwork reads at one optical size. No padding of its own: the margin is the inset. */
 .kc-case-logo-art { position: absolute; inset: 0; background: none; aspect-ratio: auto; }
@@ -378,12 +383,15 @@
   inset: auto;
   left: 50%;
   top: 50%;
-  width: calc((100% - 2 * var(--space-6)) * var(--k, 1));
-  height: calc((100% - 2 * var(--space-6)) * var(--k, 1));
+  width: calc((100% - 2 * var(--logo-inset, var(--space-6))) * var(--k, 1));
+  height: calc((100% - 2 * var(--logo-inset, var(--space-6))) * var(--k, 1));
   translate: -50% -50%;
   padding: 0;
   object-fit: contain;
   object-position: center;
+}
+@container (min-width: 40rem) and (max-width: 49.99rem) {
+  .kc-case-logos > .kc-case-logo { --logo-inset: var(--space-3); }
 }
 /* A logo not delivered yet: a skeleton in its real proportions. */
 .kc-case-logo-mark {

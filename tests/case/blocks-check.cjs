@@ -203,8 +203,8 @@ const probe = () => {
         if (g.perLine > 4) fail(where, `${g.kind} has more than four frames in a line`);
         if (c < 480 && g.perLine > 1) fail(where, `${g.kind} (${g.n}) in ${c}px has ${g.perLine} per line, a phone is one column`);
         if (!g.authored || c < 480) {
-          // Three logos are already one row from 640px (tablet portrait, task 13).
-          const logoLine = g.n === 3 && c >= 640 ? 3 : rowLine(g.n, c);
+          // Three logos never leave one alone: one column under 640px, one row from there (tasks 13 and 14).
+          const logoLine = g.n === 3 ? (c >= 640 ? 3 : 1) : rowLine(g.n, c);
           const want = { trio: c >= 640 ? 3 : 1, rowgrid: rowLine(g.n, c), logos: logoLine, swatches: c >= 640 ? 4 : c >= 480 ? 3 : 1 }[g.kind];
           if (want && g.perLine !== want) fail(where, `${g.kind} (${g.n}) in ${c}px has ${g.perLine} per line, expected ${want}`);
         }

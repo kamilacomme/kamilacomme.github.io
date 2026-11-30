@@ -42,7 +42,7 @@ export function captionLines(text, widthPx) {
 
 // A chapter intro of 6 columns or less takes all 12 on a tablet portrait (container 40-50rem); the rules here check the
 // authored width, which is the desktop one (docs/case-format.md, "chapter-intro"). In the same 40-50rem tier a body
-// text runs in two columns of 6 and three logos make one row of 4 + 4 + 4.
+// text runs in two columns of 6 and three logos make one row of 4 + 4 + 4 (below it they stack in one column).
 /** Widths used when the data gives no span (the layout of each block today). */
 export const DEFAULT_SPANS = {
   'image-full': '6 at the left line for a supporting frame (sketch, scheme, error, detail, macro); otherwise 6 centred for a vertical frame, 12 for a frame whose source is under 1600px, bleed for a photograph of 1600px or more',

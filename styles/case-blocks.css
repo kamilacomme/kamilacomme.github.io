@@ -505,12 +505,30 @@
 
 /* detail-grid and outcome-montage use .kc-case-rowgrid above. */
 
-/* principles-list: title 4 columns, text 6 (columns 5-10: body text is at most 6 columns) from 40rem; stacked below. */
+/* principles-list (task of 2026-12-02): the title and the text follow the chapter text rule (styles/case-content.css,
+   "Where the text of a chapter stands"). The block is as wide as its chapter, so its container is the chapter's:
+   phone (under 30rem) all 4 columns, stacked; 30-56rem columns 1-8, one under the other; from 56rem (a window of about
+   960px) the title in columns 1-6 and the text in 7-12; from 73.5rem (about 1240px) the text in 7-11. The tops of the
+   letters of the title and of the text meet (text-box trim; without support a negative margin in em, Figtree 1.2 and
+   Inter 1.6). Row gaps and text sizes are unchanged. */
 .kc-case-principles { row-gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
 .kc-case-principle { row-gap: var(--space-2); }
-@container (min-width: 40rem) {
-  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 4; }
-  .kc-case-principle > .kc-case-text { grid-column: 5 / span 6; }
+@container (min-width: 30rem) {
+  .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / span 8; }
+}
+@container (min-width: 56rem) {
+  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 6; margin-top: -0.25em; }
+  .kc-case-principle > .kc-case-text { grid-column: 7 / span 6; }
+  .kc-case-principle > .kc-case-text:first-of-type { margin-top: -0.437em; }
+  /* Grid rows: the title and the first paragraph share a row; later paragraphs run down the right column. */
+  .kc-case-principle > .kc-case-text ~ .kc-case-text { margin-top: 0; }
+  @supports (text-box: trim-start cap alphabetic) {
+    .kc-case-principle > .kc-case-principle-title { margin-top: 0; text-box: trim-start cap alphabetic; }
+    .kc-case-principle > .kc-case-text:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
+  }
+}
+@container (min-width: 73.5rem) {
+  .kc-case-principle > .kc-case-text { grid-column: 7 / span 5; }
 }
 .kc-case-principle-title {
   margin: 0;

@@ -382,8 +382,9 @@ test('Jane: the five rebuilt chapters and the whole page have no layout issue; e
   // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
   const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
-  assert.deepEqual(outcomeBlocks.slice(0, 2).map(b => b.type), ['image-pair', 'image-full']);
-  assert.equal(outcomeBlocks[1].image.span, 12);
+  // Task of 2026-12-02: the chapter intro comes first, next to the title, then the pair and the 12-column frame.
+  assert.deepEqual(outcomeBlocks.slice(0, 3).map(b => b.type), ['chapter-intro', 'image-pair', 'image-full']);
+  assert.equal(outcomeBlocks[2].image.span, 12);
   const campaign = jane.chapters.find(c => c.id === 'campaign').blocks.map(b => b.type);
   assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
   const beyondBlocks = jane.chapters.find(c => c.id === 'beyond-the-product').blocks;
@@ -466,6 +467,15 @@ test('lead: one paragraph of real words in spans with ordinary spaces; the palet
   const pal = render['palette-swatches']({ type: 'palette-swatches', swatches: [{ name: { en: 'Burgundy', fr: 'Bordeaux' }, role: { en: 'Hero colour', fr: 'Couleur phare' }, hex: '#6C2F2B' }] });
   assert.ok(pal.indexOf('kc-case-swatch-role') < pal.indexOf('kc-case-swatch-name'));
   assert.ok(pal.includes('Burgundy\u00A0·\u00A0<span class="kc-case-swatch-code">#6C2F2B</span>'));
+});
+
+test('layout rule intro-after-media: a chapter-intro after a media block is reported, first or after text it is not', () => {
+  const intro = { type: 'chapter-intro', text: { en: 'Text.', fr: 'Texte.' } };
+  const photo = { type: 'image-full', image: frame('photo', 'wide', {}) };
+  assert.deepEqual(rulesOf([intro, photo]), []);
+  assert.deepEqual(rulesOf([{ type: 'lead', text: { en: 'A.', fr: 'A.' } }, intro, photo]), []);
+  assert.ok(rulesOf([photo, intro]).includes('intro-after-media'));
+  assert.ok(rulesOf([photo, photo, intro]).includes('intro-after-media'));
 });
 
 test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the renderer sets --k on the logo cell', () => {

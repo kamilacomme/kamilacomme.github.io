@@ -821,6 +821,14 @@
       },
       "blocks": [
         {
+          "type": "chapter-intro",
+          "span": 6,
+          "text": {
+            "en": "The project brings together a recognisable conceptual product, several carrying configurations, a campaign, product photography and a packaging identity. The goal was not to remove the unpredictability of generative AI but to turn experimentation into a more intentional process.",
+            "fr": "Le projet réunit un produit conceptuel reconnaissable, plusieurs façons de le porter, une campagne, de la photographie produit et une identité de packaging. L'objectif n'était pas de supprimer l'imprévisibilité de l'IA générative, mais de transformer l'expérimentation en un processus plus intentionnel."
+          }
+        },
+        {
           "type": "image-pair",
           "images": [
             {
@@ -848,14 +856,6 @@
               "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."
             },
             "span": 12
-          }
-        },
-        {
-          "type": "chapter-intro",
-          "span": 6,
-          "text": {
-            "en": "The project brings together a recognisable conceptual product, several carrying configurations, a campaign, product photography and a packaging identity. The goal was not to remove the unpredictability of generative AI but to turn experimentation into a more intentional process.",
-            "fr": "Le projet réunit un produit conceptuel reconnaissable, plusieurs façons de le porter, une campagne, de la photographie produit et une identité de packaging. L'objectif n'était pas de supprimer l'imprévisibilité de l'IA générative, mais de transformer l'expérimentation en un processus plus intentionnel."
           }
         },
         {

@@ -7,6 +7,8 @@
 
 import { carouselNumbers, carouselHeight } from './case-carousel.mjs';
 
+/** Blocks without media: a chapter-intro may follow them and still stand beside its title. */
+const TEXT_ONLY = ['hero-reveal', 'lead', 'chapter-menu', 'chapter-intro', 'text-6'];
 export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro'];
 export const BLEED_MIN_WIDTH = 1600;
 export const MAX_BLEEDS = 4;
@@ -77,6 +79,7 @@ export const RULES = {
   'mobile-pair-caption': 'Under a mobile: "pair" a frame caption is only 2 of 4 columns wide on a phone: keep it to 40 characters (either language), or use one caption for the whole pair',
   'row-captions': 'In one row either every frame has a caption and the captions run to the same number of lines on a desktop, or none has one',
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
+  'intro-after-media': 'A chapter-intro that comes after a media block has no title at its left: put it first in its chapter, next to the title (the support rule, DESIGN.md)',
   'text-too-wide': `Body text is at most ${TEXT_MAX} columns, a chapter intro at most ${INTRO_MAX}`,
   'carousel-fits': 'A carousel scrolls: its frames do not all fit in 12 columns at the height of the 1440 x 800 window (otherwise use a row)',
   'carousel-wide-frame': 'A carousel frame so wide that its column limit (8 columns for a horizontal frame, 5 for a vertical or square one) makes the whole carousel lower than its 80% height on the 1440 x 800 window',
@@ -229,7 +232,12 @@ export function layoutIssues(data, manifest = {}) {
           break;
         }
         case 'text-6': checkText(block.span ?? TEXT_MAX, INTRO_MAX, 'text'); break;
-        case 'chapter-intro': checkText(block.span ?? INTRO_MAX, INTRO_MAX, 'chapter intro'); break;
+        case 'chapter-intro': {
+          checkText(block.span ?? INTRO_MAX, INTRO_MAX, 'chapter intro');
+          const before = (chapter.blocks ?? []).slice(0, b).filter(x => !TEXT_ONLY.includes(x?.type));
+          if (before.length) add('intro-after-media', null, `the chapter intro comes after ${before.map(x => x.type).join(', ')}; the title is far above it and nothing stands at its left`);
+          break;
+        }
         case 'sequence': checkRows(block.images ?? [], 'sequence'); if (block.caption) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'caption'); break;
         case 'detail-grid': checkRows((block.items ?? []).map(item => ({ ...(item?.image ?? {}), caption: item?.text })), 'detail grid'); break;
         case 'outcome-montage': checkRows(block.images ?? [], 'montage'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;

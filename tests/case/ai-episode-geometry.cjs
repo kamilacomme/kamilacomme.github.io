@@ -96,8 +96,9 @@ function checkEpisodes(chapters, fail) {
       if (e.fonts.title.size !== sizes.episode) fail(`${at}: title ${e.fonts.title.size}px, expected ${sizes.episode}`);
       const folds = layout === 'C';
       if (e.items.some(item => item.folds !== folds)) fail(`${layout} ${at}: Problem and Method must ${folds ? 'fold' : 'stand open as text'}`);
-      if (e.fonts.head.size !== (folds ? 16 : 12) || (folds && e.fonts.head.weight !== '500') || e.fonts.head.family !== 'Inter') fail(`${layout} ${at}: row or label type ${JSON.stringify(e.fonts.head)}`);
-      if (e.row && (e.fonts.row.size !== 16 || e.fonts.row.weight !== '500' || e.row.h < 44)) fail(`${layout} ${at}: prompt row ${e.fonts.row.size}px/${e.fonts.row.weight}, ${e.row.h.toFixed(1)}px high`);
+      // Rows are Inter 400 16px Ink since 2026-12-02 (task 24.2; they were 500).
+      if (e.fonts.head.size !== (folds ? 16 : 12) || (folds && e.fonts.head.weight !== '400') || e.fonts.head.family !== 'Inter') fail(`${layout} ${at}: row or label type ${JSON.stringify(e.fonts.head)}`);
+      if (e.row && (e.fonts.row.size !== 16 || e.fonts.row.weight !== '400' || e.row.h < 44)) fail(`${layout} ${at}: prompt row ${e.fonts.row.size}px/${e.fonts.row.weight}, ${e.row.h.toFixed(1)}px high`);
       if (e.items.some(item => item.folds && item.head.h < 44)) fail(`${layout} ${at}: a folding row is under 44px`);
       const panel = e.items.find(item => item.panel);
       if (panel && e.fonts.text.size !== 16) fail(`${at}: body text ${e.fonts.text.size}px`);

@@ -41,7 +41,8 @@ const probeEpisodes = () => [...document.querySelectorAll('.kc-case-chapter:has(
   };
 });
 
-const SIZE = { desktop: { title: 56, intro: 24, episode: 40 }, tablet: { title: 48, intro: 24, episode: 32 }, mobile: { title: 32, intro: 20, episode: 24 } };
+// Chapter titles are the Title level (40 / 32 / 24) and chapter text is 16px everywhere (task of 2026-12-01).
+const SIZE = { desktop: { title: 40, intro: 16, episode: 40 }, tablet: { title: 32, intro: 16, episode: 32 }, mobile: { title: 24, intro: 16, episode: 24 } };
 
 /** The layout of episode i of a group measured by probeEpisodes(). */
 const layoutOf = (m, i) => {
@@ -72,12 +73,18 @@ function checkEpisodes(chapters, fail) {
     // The title and the introduction stand on top and scroll with the page.
     if (m.headPosition.some(p => p === 'sticky' || p === 'fixed')) fail(`the chapter title or intro is ${m.headPosition.join('/')}`);
     if (!near(m.title.x, start(1))) fail(`chapter title: left edge ${m.title.x.toFixed(1)}px is not the left page margin`);
+    // Where the chapter text stands (styles/case-content.css): a phone all 4 columns; a chapter container under 896px
+    // columns 1-8 under the title; from 896px the title in columns 1-6 and the text in 7-12, from 1176px in 7-11.
+    const cw = m.clientWidth - 2 * m.margin, two = !phone && cw >= 896;
     if (m.intro) {
-      edges('chapter intro', m.intro, 1, m.introSpan6 && m.wrap >= 800 ? 6 : last);
-      if (!near(m.intro.y - m.title.bottom, step.title)) fail(`title to intro ${(m.intro.y - m.title.bottom).toFixed(1)}px, expected ${step.title}`);
+      if (phone) edges('chapter intro', m.intro, 1, last);
+      else if (!two) edges('chapter intro', m.intro, 1, 8);
+      else edges('chapter intro', m.intro, 7, cw >= 1176 ? 11 : 12);
+      if (two) { if (Math.abs(m.intro.y - m.title.y) > 8) fail(`the chapter text starts ${(m.intro.y - m.title.y).toFixed(1)}px from the title top, expected the same line`); }
+      else if (!near(m.intro.y - m.title.bottom, step.title)) fail(`title to intro ${(m.intro.y - m.title.bottom).toFixed(1)}px, expected ${step.title}`);
     }
     if (m.opens) {
-      const above = (m.intro ?? m.title).bottom;
+      const above = Math.max(m.title.bottom, (m.intro ?? m.title).bottom);
       if (!near(first.y - above, step.intro)) fail(`title and intro to the first episode ${(first.y - above).toFixed(1)}px, expected ${step.intro}`);
     }
     m.episodes.forEach((e, i) => {

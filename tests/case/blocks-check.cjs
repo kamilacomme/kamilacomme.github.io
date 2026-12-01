@@ -358,7 +358,7 @@ const probe = () => {
         }
       }
       checkCarousels(where, m);
-      if (m.introPx !== null && m.introPx !== (m.profile === 'mobile' ? 20 : 24)) fail(where, `chapter intro is ${m.introPx}px`);
+      if (m.introPx !== null && m.introPx !== 16) fail(where, `chapter text is ${m.introPx}px, expected 16`);
       for (const i of m.broken) {
         if (!i.ok) fail(where, `image not loaded ${i.src}`);
         // The browser picked a file too small for its cell although a larger one exists: the sizes hint is wrong.

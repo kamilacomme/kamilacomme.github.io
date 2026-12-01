@@ -16,10 +16,10 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 
-test('the example case uses all 17 block types and passes both levels', () => {
+test('the example case uses all 18 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 17);
+  assert.equal(used.size, 18);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -184,7 +184,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 17 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 18 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -428,14 +428,14 @@ test('text-6: width 6 (default) or 8, nothing else; the layout check allows 8 an
   assert.deepEqual(rulesOf([block(8)]), []);
 });
 
-test('text-6: renders a 6-column text (span variable only for 8) and ties short words with no-break spaces', () => {
+test('text-6: renders ordinary chapter text, no span written (the chapter places it), short words tied', () => {
   const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
   const html6 = render['text-6']({ type: 'text-6', text: { en: 'The map of the sea.', fr: 'La carte de la mer à voir.' } });
   assert.match(html6, /^<div class="kc-case-text6 kc-case-cols"><div class="kc-case-text6-body"><p class="kc-case-text"/);
   assert.ok(!html6.includes('--tsp'));
   assert.ok(html6.includes('La\u00A0carte de\u00A0la\u00A0mer à\u00A0voir.'));
   const html8 = render['text-6']({ type: 'text-6', span: 8, text: { en: 'Text.', fr: 'Texte.' } });
-  assert.ok(html8.includes('style="--tsp:8;"'));
+  assert.ok(!html8.includes('--tsp'), 'the authored span does not apply to chapter text (task of 2026-12-01)');
 });
 
 test('layout rule row-captions: all frames of a row have a caption with the same number of lines, or none does', () => {
@@ -449,12 +449,23 @@ test('layout rule row-captions: all frames of a row have a caption with the same
   assert.deepEqual(trio, ['row-captions']);
 });
 
-test('chapter-intro: only a span of 6 or less is marked narrow (all 12 columns on a tablet portrait) and tied', () => {
+test('chapter-intro: no span or narrow flag in the markup; short words are always tied', () => {
   const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
-  const intro = span => render['chapter-intro']({ type: 'chapter-intro', text: { en: 'The map.', fr: 'La carte.' }, ...(span === undefined ? {} : { span }) });
-  assert.match(intro(6), /^<div class="kc-case-cols kc-case-intro-wrap" data-narrow style="--tsp:6;">/);
-  assert.ok(intro(6).includes('La\u00A0carte.'));
-  for (const span of [undefined, 8]) { assert.ok(!intro(span).includes('data-narrow')); assert.ok(intro(span).includes('La carte.')); }
+  const intro = span => render['chapter-intro']({ type: 'chapter-intro', text: { en: 'The map.', fr: 'La carte où.' }, ...(span === undefined ? {} : { span }) });
+  for (const span of [undefined, 6, 8]) {
+    assert.ok(!intro(span).includes('data-narrow') && !intro(span).includes('--tsp'));
+    assert.ok(intro(span).includes('La\u00A0carte où.') || intro(span).includes('La\u00A0carte\u00A0où.'));
+  }
+});
+
+test('lead: one paragraph of real words in spans with ordinary spaces; the palette has no long caption and shows role, then "name · code"', () => {
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'en', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
+  const lead = render.lead({ type: 'lead', text: { en: 'The jungle does not follow rules.', fr: 'La jungle.' } });
+  assert.match(lead, /^<p class="kc-case-lead" data-kc-lead>(<span class="kc-case-lead-word">[^<]+<\/span> ?)+<\/p>$/);
+  assert.equal(lead.replace(/<[^>]+>/g, '').replace(/\u00A0/g, ' '), 'The jungle does not follow rules.');
+  const pal = render['palette-swatches']({ type: 'palette-swatches', swatches: [{ name: { en: 'Burgundy', fr: 'Bordeaux' }, role: { en: 'Hero colour', fr: 'Couleur phare' }, hex: '#6C2F2B' }] });
+  assert.ok(pal.indexOf('kc-case-swatch-role') < pal.indexOf('kc-case-swatch-name'));
+  assert.ok(pal.includes('Burgundy\u00A0·\u00A0<span class="kc-case-swatch-code">#6C2F2B</span>'));
 });
 
 test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the renderer sets --k on the logo cell', () => {

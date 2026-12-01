@@ -270,38 +270,29 @@
 .kc-case-stack { display: grid; row-gap: var(--space-3); }
 .kc-case-copy { display: grid; row-gap: var(--space-2); align-content: start; }
 
-/* chapter-intro: Inter 400, 24px (20px on mobile), line 1.4 (styles/case-tokens.css). */
+/* chapter-intro and text-6: ordinary chapter text, Inter 400 16px (the body level, Slate). Where they stand on the page
+   grid (beside the title, columns 7-12 or 7-11, or in columns 1-8 / the phone's 4 columns) is decided by the chapter
+   (styles/case-content.css, "Where the text of a chapter stands"); inside their block they always take its whole
+   width, so the authored `span` does not apply. Short words stay tied to the next one (scripts/content/case-blocks.mjs),
+   no syllable hyphenation. One paragraph under another, never two side by side. */
 .kc-case-intro {
   margin: 0;
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--kc-case-type-intro);
-  line-height: var(--kc-case-intro-line);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   letter-spacing: var(--body-track);
-  color: var(--text-default);
+  color: var(--text-muted);
   text-wrap: pretty;
+  hyphens: manual;
 }
-/* The text column of an intro: from 40rem 8 columns (or the authored width) from the left grid line, the full width
-   below. Every paragraph starts on that line, so two paragraphs never sit side by side. */
 .kc-case-intro-wrap { row-gap: var(--space-2); }
 .kc-case-cols > .kc-case-intro { grid-column: 1 / -1; }
-@container (min-width: 40rem) { .kc-case-cols > .kc-case-intro { grid-column: 1 / span var(--tsp, 8); } }
-/* Tablet portrait (a container under 50rem, as for the carousel): a narrow intro takes all 12 columns. */
-@container (min-width: 40rem) and (max-width: 49.99rem) { .kc-case-cols[data-narrow] > .kc-case-intro { grid-column: 1 / -1; } }
 .kc-case-ph.kc-case-intro { height: 7rem; }
 
-/* text-6: a stand-alone text. Container 40rem and up (desktop, tablet): 6 columns (8 with span: 8) from the left
-   grid line, the right edge of the lines is the right edge of the sixth column; 30rem to 40rem: the full 12
-   columns; under 30rem (phone): all 4 columns, as every text of the case blocks. */
 .kc-case-text6-body { display: grid; row-gap: var(--space-2); }
-@container (min-width: 40rem) { .kc-case-text6 > .kc-case-text6-body { grid-column: span var(--tsp, 6); } }
-/* Tablet portrait (a container from 40rem to under 50rem, task 13): the body text takes the full width in two equal
-   columns of 6 with the 24px gutter, read down the left one, then down the right. */
-@container (min-width: 40rem) and (max-width: 49.99rem) {
-  .kc-case-text6 > .kc-case-text6-body { display: block; grid-column: 1 / -1; columns: 2; column-gap: var(--gutter-wide); }
-  .kc-case-text6-body > .kc-case-text { margin-bottom: var(--space-2); }
-  .kc-case-text6-body > .kc-case-text:last-child { margin-bottom: 0; }
-}
+.kc-case-text6 > .kc-case-text6-body { grid-column: 1 / -1; }
+.kc-case-text6 .kc-case-text { hyphens: manual; }
 
 /* image-full: the full 12 columns ("bleed" is the same width today), in the image's own proportions; a vertical
    frame alone takes columns 4-9 from 40rem (6 columns, centred on the grid); a supporting frame (role sketch,
@@ -476,27 +467,41 @@
   background: var(--neutral-400);
 }
 
-/* palette-swatches: 3 columns each (four in a row) from 40rem, 4 columns (three in a row) from 30rem, below that two
-   per line (2 of the 4 columns; Kamila, 2026-12-01, an exception to "a phone is one column"). */
+/* palette-swatches (Kamila, 2026-12-01): four colours in a row on a desktop and a tablet (3 of 12 columns each, from a 30rem
+   container), two per line on a phone (2 of 4 columns). Under each strip: its role (Inter 400 16px Ink, 16px below the strip;
+   it may take two lines), then one line "name · code" (Inter 400 14px Slate; the no-break spaces keep the dot, the code
+   never breaks). Aim for a name up to about 14 characters and a role up to about 20. No long caption under the palette. */
 .kc-case-swatches {
   row-gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.kc-case-swatches > .kc-case-swatch { grid-column: span 4; }
-@container (min-width: 40rem) { .kc-case-swatches > .kc-case-swatch { grid-column: span 3; } }
+.kc-case-swatches > .kc-case-swatch { grid-column: span 3; }
 @container (max-width: 29.99rem) { .kc-case-swatches > .kc-case-swatch { grid-column: span 2; } }
-.kc-case-swatch { display: grid; row-gap: var(--space-half); align-content: start; }
+.kc-case-swatch { display: grid; row-gap: 0; align-content: start; min-width: 0; }
 .kc-case-swatch-chip {
   display: block;
   /* Low strips: 128px (--space-16), the nearest spacing token to half of the former square chip. */
   height: var(--space-16);
-  margin-bottom: var(--space-1);
   border-radius: var(--radius);
   background: var(--surface-muted);
 }
-.kc-case-swatch-name { margin: 0; color: var(--text-default); }
+.kc-case-swatch-role {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  letter-spacing: var(--body-track);
+  color: var(--text-default);
+  text-wrap: balance;
+  hyphens: manual;
+}
+.kc-case-swatch-name { margin: 0; color: var(--text-muted); }
+.kc-case-swatch-role + .kc-case-swatch-name { margin-top: 0; }
+.kc-case-swatch-chip + .kc-case-swatch-name { margin-top: var(--space-1); }
+.kc-case-swatch-code { white-space: nowrap; }
 
 /* detail-grid and outcome-montage use .kc-case-rowgrid above. */
 

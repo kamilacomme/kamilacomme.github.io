@@ -71,6 +71,13 @@
           }
         },
         {
+          "type": "lead",
+          "text": {
+            "fr": "La jungle ne suit pas les règles. Jane non plus. Trouve ta Jane explore la féminité au-delà des définitions figées. Le premier chapitre, THE VINE, est un concept de sac à main sculptural, conçu avec direction créative, IA générative et retouche d'image manuelle.",
+            "en": "The jungle doesn't follow rules. Neither does Jane. Trouve ta Jane explores femininity beyond fixed definitions. The first chapter, THE VINE, is a sculptural handbag concept built with creative direction, generative AI and manual image editing."
+          }
+        },
+        {
           "type": "chapter-intro",
           "span": 6,
           "text": {
@@ -297,15 +304,15 @@
         },
         {
           "type": "palette-swatches",
-          "text": {
-            "en": "Four colours for the whole project. Burgundy is the hero, olive gives structure, cream is the soft neutral, basalt is the rock of the campaign.",
-            "fr": "Quatre couleurs pour tout le projet. Le bordeaux est la couleur phare, l'olive donne la structure, la crème est le neutre doux, le basalte est la roche de la campagne."
-          },
           "swatches": [
             {
               "name": {
                 "en": "Olive",
                 "fr": "Olive"
+              },
+              "role": {
+                "en": "Structure",
+                "fr": "Structure"
               },
               "hex": "#385531"
             },
@@ -314,6 +321,10 @@
                 "en": "Burgundy",
                 "fr": "Bordeaux"
               },
+              "role": {
+                "en": "Hero colour",
+                "fr": "Couleur phare"
+              },
               "hex": "#6C2F2B"
             },
             {
@@ -321,12 +332,20 @@
                 "en": "Cream",
                 "fr": "Crème"
               },
+              "role": {
+                "en": "Soft neutral",
+                "fr": "Neutre doux"
+              },
               "hex": "#F8F3E6"
             },
             {
               "name": {
                 "en": "Basalt",
                 "fr": "Basalte"
+              },
+              "role": {
+                "en": "The rock",
+                "fr": "La roche"
               },
               "hex": "#201E19"
             }

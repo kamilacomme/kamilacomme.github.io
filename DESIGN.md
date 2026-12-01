@@ -152,8 +152,8 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 
 ### Hierarchy
 - **Display** (Figtree 700, 88px, 1.1, −0.03em): the largest statements. Rare.
-- **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): section and chapter headings.
-- **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, −0.03em): project and episode titles.
+- **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): only the case title on the cover and in the Footer. The 48px token stays as the tablet step of that title.
+- **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, 1.2, −0.03em): the titles of all case chapters (changed from Headline on 2026-12-01), project and episode titles, and the opening statement ("lead") of a case page.
 - **Body** (Inter 400, 16px, 1.6 in running text, −0.01em, Slate): descriptions and About text; keep lines to about 40rem.
 - **Caption** (Inter 400, 14px, 1.5, Slate): captions, card descriptions, the prompt box.
 - **Label** (Inter 400, 12px, +0.04em, uppercase, Slate): navigation links, tags, section labels.
@@ -162,6 +162,8 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 ### Named Rules
 **The Two Voices Rule.** Figtree for structure, Inter for everything else. No third family, and no Figtree in running text.
 **The Unused Font Note.** Epilogue was removed from the page head on 2026-11-28 by Kamila's decision; the system has no third family.
+**The Chapter Text Rule (2026-12-01, variant C).** All ordinary chapter text is Body, Inter 400 16px, 1.6, Slate; 24px is not used for running text (`--kc-case-type-intro` is the only 24px text token and is not for chapter text). On the 12-column grid: a chapter container from 896px (window about 960px) puts the title in columns 1–6 and the text in 7–12, from 1176px (window about 1240px) in 7–11 (the 12th column stays empty and limits the line); a tablet portrait stands in columns 1–8, one under the other; a phone takes all 4 columns. Photos, tiles and rows keep all 12 columns. Short words are tied to the next one with a no-break space, no syllable hyphenation, `text-wrap: pretty`. The tops of the title and the text align on the cap height (`text-box: trim-start cap alphabetic`).
+**The Support Rule.** A short small text never stands alone between blocks or at the right with nothing at its left. Every text has a support at its left (the chapter title or subtitle) or is the caption under its own block. A lone text joins the paragraphs of its chapter or becomes a caption. Do not set 24px and 16px text side by side.
 **The No-Scaling Rule.** Text keeps its approved size per profile (desktop, tablet, mobile); layouts reflow around it instead of shrinking it.
 
 ## Layout
@@ -230,6 +232,9 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 
 ### AI episodes (case pages)
 - Under the chapter title and intro. On a wide screen (from about 1400px) two episodes per row, each a photo of 3 columns and its text of 3; narrower, one per row (photo 6 + text 6), and one column on a phone. Never centred between wide empty fields. In the paired rows every gap is 24px.
+
+### Palette (case pages)
+- Four colours in a row on a desktop and a tablet, two per line on a phone. Under each strip, 16px down: the role (Inter 400 16px Ink, may take two lines), then one line "name · code" (Inter 400 14px Slate; no-break spaces around the dot, the code never breaks). No long caption. Guide for new cases: a name up to about 14 characters, a role up to about 20.
 
 ### Case frames and prompt box
 - **Frames:** 4px radius, Mist placeholder while loading, image cropped with its focus point.

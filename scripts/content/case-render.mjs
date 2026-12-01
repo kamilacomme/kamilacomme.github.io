@@ -4,7 +4,7 @@
 // The chapter menu's behavior is owned by scripts/case/chapter-menu.js; its
 // styles by styles/case-content.css.
 
-import { createBlockRenderer, pick } from './case-blocks.mjs';
+import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
   fr: { menu: 'Chapitres', open: 'Ouvrir', close: 'Fermer' },
@@ -24,7 +24,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const textNode = (value, tag, attrs = '') => {
     const t = pick(value, locale);
     if (!t) return '';
-    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(t.text)}</${tag}>`;
+    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tag === 'h2' ? tieShortWords(t.text) : t.text)}</${tag}>`;
   };
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];

@@ -377,11 +377,12 @@ async function buildCasePage({ record, data }, locale) {
   // Styles and behaviour of the reusable blocks (slider, accordion, side window) only where a block that uses them is
   // on the page.
   const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
+  const lead = has('lead') ? ['lead'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + modules.map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...lead].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('chapter-menu') ? ['chapter-menu'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules];
+  const scripts = [...(has('chapter-menu') ? ['chapter-menu'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules, ...lead];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
   const grid = record.preview

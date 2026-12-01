@@ -71,6 +71,13 @@
           ]
         },
         {
+          "type": "lead",
+          "text": {
+            "en": "Placeholder text. The opening statement of a case, one paragraph.",
+            "fr": "Texte provisoire. L’énoncé d’ouverture d’un cas, un seul paragraphe."
+          }
+        },
+        {
           "type": "chapter-intro",
           "text": {
             "en": "Placeholder text. A chapter intro, 8 columns by default.",
@@ -187,11 +194,7 @@
               },
               "hex": "#8c2a22"
             }
-          ],
-          "text": {
-            "en": "Placeholder text. Example swatches, not the case palette.",
-            "fr": "Texte provisoire. Nuancier d’exemple, pas la palette du cas."
-          }
+          ]
         },
         {
           "type": "principles-list",

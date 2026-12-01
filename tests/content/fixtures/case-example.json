@@ -57,6 +57,13 @@
           ]
         },
         {
+          "type": "lead",
+          "text": {
+            "en": "Placeholder text. The opening statement of a case, one paragraph.",
+            "fr": "Texte provisoire. L’énoncé d’ouverture d’un cas, un seul paragraphe."
+          }
+        },
+        {
           "type": "chapter-menu"
         }
       ]

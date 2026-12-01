@@ -47,6 +47,11 @@ export function pick(value, locale) {
 }
 
 /** Block renderers for one case page. `manifest` is assets/cases/<id>/images.json → images. */
+/** A short article, preposition or conjunction is tied to the next word with a no-break space (words unchanged), so a
+ *  line never ends on "de", "à", "the". Used for chapter titles and every chapter text. */
+const HANGING = /(?<=^|[\s(«])(le|la|les|un|une|des|de|du|à|au|aux|en|et|ou|ni|y|a|an|the|of|to|in|on|at|and|or|is|as|by|\p{L}{1,2}) +/giu;
+export const tieShortWords = str => str.replace(HANGING, '$1\u00A0');
+
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {
   const esc = escapeText, attr = escapeAttribute;
   const ui = LABELS[locale];
@@ -139,9 +144,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return { html: `${open}${f.html}${caption(image.caption)}${extra}</figure>`, dims: f.dims };
   }
 
-  /** Palette captions: a short article or preposition is tied to the next word with a no-break space (words unchanged). */
-  const HANGING = /(?<=^|[\s(«])(le|la|les|un|une|des|de|du|à|au|aux|en|et|ou|ni|y|a|an|the|of|to|in|on|at|and|or|is|as|by) +/gi;
-  const noHang = str => str.replace(HANGING, '$1\u00A0');
+  const noHang = tieShortWords;
   /** Body text: one paragraph per blank line; a skeleton while it is a placeholder. */
   function paragraphs(value, className, skeletonClass, transform = x => x) {
     const t = pick(value, locale);
@@ -294,15 +297,24 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'text-6'(block) {
-      // A stand-alone text: 6 columns (or 8) from the left grid line from 40rem, the full width below (styles/case-blocks.css).
-      return `<div class="kc-case-text6 kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-text6-body">${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div></div>`;
+      // A stand-alone text, placed on the grid by its chapter (styles/case-content.css).
+      return `<div class="kc-case-text6 kc-case-cols"><div class="kc-case-text6-body">${paragraphs(block.text, 'kc-case-text', 'kc-case-text', noHang)}</div></div>`;
     },
 
     'chapter-intro'(block) {
-      // A narrow intro (6 columns or less) ties short words to the next one, like text-6, and is marked for the
-      // tablet portrait rule of styles/case-blocks.css.
-      const narrow = block.span !== undefined && block.span <= 6;
-      return `<div class="kc-case-cols kc-case-intro-wrap"${narrow ? ' data-narrow' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${paragraphs(block.text, 'kc-case-intro', 'kc-case-intro', narrow ? noHang : undefined)}</div>`;
+      // Ordinary chapter text (16px): short words tied to the next one; its place on the grid is the chapter's
+      // (styles/case-content.css), so the authored span is not written to the markup.
+      return `<div class="kc-case-cols kc-case-intro-wrap">${paragraphs(block.text, 'kc-case-intro', 'kc-case-intro', noHang)}</div>`;
+    },
+
+    'lead'(block) {
+      // The opening statement after the cover: one paragraph of real text with ordinary spaces; each word is a span so
+      // that a script can bring the words up one by one with the scroll (scripts/case/lead.js). Without the script, with
+      // prefers-reduced-motion and in print every word is at full strength (styles/case-lead.css).
+      const t = pick(block.text, locale);
+      if (!t) return block.text?.placeholder ? skeleton('kc-case-lead') : '';
+      const words = tieShortWords(t.text.replace(/\s+/g, ' ').trim()).split(' ').map(word => `<span class="kc-case-lead-word">${esc(word)}</span>`).join(' ');
+      return `<p class="kc-case-lead" data-kc-lead${langAttr(t)}>${words}</p>`;
     },
 
     'image-full'(block) {
@@ -358,11 +370,16 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'palette-swatches'(block) {
+      // Under each colour: the strip, its role (Inter 400 16px Ink), then one line "name · code" (14px Slate). The
+      // no-break spaces keep the dot with the name and the code; the code never breaks. No long caption text.
       const items = block.swatches.map(sw => {
         const chip = sw.hex ? `<span class="kc-case-swatch-chip" style="background:${attr(sw.hex)}"></span>` : `<span class="kc-case-swatch-chip kc-case-ph" aria-hidden="true" data-placeholder></span>`;
-        return `<li class="kc-case-swatch">${chip}${text(sw.name, 'p', 'kc-case-caption kc-case-swatch-name', 'kc-case-caption')}${sw.hex ? `<span class="kc-case-label">${esc(sw.hex)}</span>` : ''}</li>`;
+        const role = sw.role ? text(sw.role, 'p', 'kc-case-swatch-role', 'kc-case-caption') : '';
+        const name = pick(sw.name, locale);
+        const meta = name ? `<p class="kc-case-caption kc-case-swatch-name"${langAttr(name)}>${esc(name.text)}${sw.hex ? `\u00A0·\u00A0<span class="kc-case-swatch-code">${esc(sw.hex)}</span>` : ''}</p>` : (sw.hex ? `<p class="kc-case-caption kc-case-swatch-name"><span class="kc-case-swatch-code">${esc(sw.hex)}</span></p>` : skeleton('kc-case-caption'));
+        return `<li class="kc-case-swatch">${chip}${role}${meta}</li>`;
       });
-      return withText(`<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`, block.text, block.span, noHang);
+      return `<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`;
     },
 
     'sequence'(block) {

@@ -10,25 +10,61 @@
    Blocks size themselves from their own width. */
 .kc-case-chapter {
   box-sizing: border-box;
+  container: kc-chapter / inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  /* The page grid itself (styles/case.css): 12 columns, 24px gap; 4 columns, 16px on a phone. */
+  grid-template-columns: repeat(var(--kc-case-columns), minmax(0, 1fr));
+  column-gap: var(--kc-case-column-gap);
   align-content: start;
   padding: var(--kc-case-gap-chapter) var(--kc-page-gutter-x) 0;
   /* Anchors land below the Navbar and the sticky menu (published by chapter-menu.js). */
   scroll-margin-top: var(--kc-case-menu-offset, var(--space-16));
 }
+.kc-case-chapter > * { grid-column: 1 / -1; min-width: 0; }
+/* Chapter title: Title level, Figtree 700 40px (tablet 32, phone 24), line 1.2, -0.03em (DESIGN.md "Title").
+   Only the case title (hero, Footer) is Headline 56/48/32. No syllable hyphenation; short words stay with the next one
+   (scripts/content/case-render.mjs). */
 .kc-case-chapter-title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-heading-desktop);
-  line-height: var(--display-line);
+  font-size: var(--kc-type-project-desktop);
+  line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
+  hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-chapter-title { font-size: var(--kc-type-heading-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-chapter-title { font-size: var(--kc-type-heading-mobile); }
+:root[data-kc-profile="tablet"] .kc-case-chapter-title { font-size: var(--kc-type-project-tablet); }
+:root[data-kc-profile="mobile"] .kc-case-chapter-title { font-size: var(--kc-type-project-mobile); }
+
+/* ---------- Where the text of a chapter stands (task of 2026-12-01, variant C) ----------
+   The chapter is a container; the two standalone texts of a chapter (chapter-intro, text-6) sit on the page grid:
+   - phone (profile): all 4 columns, under the title;
+   - chapter container under 56rem (896px; a tablet portrait): title and text in columns 1-8, one under the other;
+   - from 56rem (a window of about 960px): the title in columns 1-6 and the text on its right, columns 7-12;
+   - from 73.5rem (1176px, a window of about 1240px): columns 7-11, the 12th stays empty (it limits the line length).
+   Photos, tiles and rows of frames keep all 12 columns. The authored `span` of these two blocks does not apply.
+   RULE: a short small text never stands alone between blocks or at the right with nothing at its left. Every text
+   has a support at its left (the chapter title or subtitle) or is the caption under its own block (DESIGN.md,
+   "The Support Rule"). A lone short text joins the paragraphs of its chapter or becomes a caption. */
+:root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
+:root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 8; }
+@container kc-chapter (min-width: 56rem) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title { grid-column: 1 / span 6; }
+  /* Only the text of the title group (right after the title, or after its intro) stands beside the title. A text that
+     comes later, between other blocks, has no title at its left: it goes to the left line (support rule). */
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 6; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6),
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6,
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > :is(.kc-case-block--chapter-intro) { grid-column: 7 / span 6; }
+}
+@container kc-chapter (min-width: 73.5rem) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 5; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6),
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6,
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > :is(.kc-case-block--chapter-intro) { grid-column: 7 / span 5; }
+}
 
 /* ---------- Rhythm inside a chapter ---------- */
 /* Block to block. */
@@ -47,6 +83,18 @@
 .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-episodes { margin-top: var(--kc-case-gap-intro); }
 .kc-case-chapter > .kc-case-block + .kc-case-episodes,
 .kc-case-chapter > .kc-case-episodes + .kc-case-block { margin-top: var(--kc-case-gap-block); }
+
+/* Two columns (chapter container from 56rem): the text stands beside its title, and the tops of the letters meet on one
+   line (text-box trim; without support a negative margin of the same size in em for Figtree 1.2 and Inter 1.6). */
+@container kc-chapter (min-width: 56rem) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { margin-top: 0; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: -0.25em; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: -0.437em; }
+  @supports (text-box: trim-start cap alphabetic) {
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; text-box: trim-start cap alphabetic; }
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; text-box: trim-start cap alphabetic; }
+  }
+}
 
 /* ---------- Chapter menu ---------- */
 .kc-case-menu {

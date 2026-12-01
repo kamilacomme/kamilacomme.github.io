@@ -23,6 +23,8 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // `span` on an image is the width of that frame (SPANS). Defaults and rules: scripts/content/case-layout.mjs.
 export const BLOCK_TYPES = {
   'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', facts: 'facts?' },
+  // The opening statement after the cover (Figtree 700 at the Title size, all 12 columns, words appear with the scroll).
+  'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
   'image-full': { image: 'I', ratioMobile: 'ratio?' },
@@ -31,7 +33,7 @@ export const BLOCK_TYPES = {
   // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },
-  'palette-swatches': { swatches: 'swatches', text: 'L?', span: 'span?' },
+  'palette-swatches': { swatches: 'swatches', span: 'span?' },
   // One "before" and one "after" frame in a 3:4 slider; the prompt in steps, each with its own reference frames
   // (task 22; docs/case-format.md, "ai-episode").
   'ai-episode': { title: 'L', problem: 'L', before: 'I', method: 'L', steps: 'steps?', after: 'I' },
@@ -183,6 +185,7 @@ function checkField(kind, value, where, report, ctx) {
         if (spec.kind === 'swatches') {
           if (!(typeof item.hex === 'string' && HEX.test(item.hex)) && item.placeholder !== true) report.add(`${at}.hex`, 'must be #rrggbb');
           checkLocalized(item.name, `${at}.name`, report);
+          if (item.role !== undefined) checkLocalized(item.role, `${at}.role`, report); // optional: what the colour does (about 20 characters)
         }
         if (spec.kind === 'details') { checkImage(item.image, `${at}.image`, report, ctx); if (item.text !== undefined) checkLocalized(item.text, `${at}.text`, report); }
       });

@@ -298,6 +298,8 @@
 }
 @container (max-width: 29.99rem) {
   .kc-case-full > .kc-case-cell, .kc-case-full[data-aux] > .kc-case-cell:not([data-authored]) { grid-column: 1 / -1; }
+  /* ratioMobile (Kamila, 2026-12-01): a phone frame of other proportions, cropped at the focus point. */
+  .kc-case-full[data-ratio-m] .kc-case-frame { aspect-ratio: var(--r-m); }
 }
 
 /* image-row-3: 4 + 4 + 4 from a 40rem container, stacked below (one column under 30rem). */
@@ -311,6 +313,8 @@
 }
 @container (max-width: 29.99rem) {
   .kc-case-trio > .kc-case-cell { grid-column: 1 / -1; }
+  /* mobile: "pair" (Kamila, 2026-12-01): the first two frames stay side by side, the third takes the full width. */
+  .kc-case-trio[data-mobile="pair"] > .kc-case-cell:nth-child(-n + 2) { grid-column: span 2; }
 }
 
 /* text-image: text 6 + image 6 from 40rem (the side comes from the data), stacked below. */
@@ -427,7 +431,7 @@
   left: 50%;
   top: 50%;
   width: calc((100% - 2 * var(--logo-inset, var(--space-6))) * var(--k, 1));
-  height: calc((100% - 2 * var(--logo-inset, var(--space-6))) * var(--k, 1));
+  height: calc((100% - 2 * var(--logo-inset-block, var(--logo-inset, var(--space-6)))) * var(--k, 1));
   translate: -50% -50%;
   padding: 0;
   object-fit: contain;
@@ -440,6 +444,12 @@
 @container (min-width: 40rem) {
   .kc-case-logos > .kc-case-logo { --logo-inset: clamp(var(--space-3), calc(16cqi - var(--space-2)), var(--space-6)); }
 }
+/* Phone (Kamila, 2026-12-01): lower cells, 16:9 instead of 4:3. The margin above and below a logo is 32px, so the
+   height-limited logos shrink with the cell; the side margin stays 48px (a width-limited logo keeps its size). */
+@container (max-width: 29.99rem) {
+  .kc-case-logo-frame { aspect-ratio: 16 / 9; }
+  .kc-case-logos > .kc-case-logo { --logo-inset-block: var(--space-4); }
+}
 /* A logo not delivered yet: a skeleton in its real proportions. */
 .kc-case-logo-mark {
   position: absolute;
@@ -451,7 +461,8 @@
   background: var(--neutral-400);
 }
 
-/* palette-swatches: 3 columns each (four in a row) from 40rem, 4 columns (three in a row) from 30rem, one column below. */
+/* palette-swatches: 3 columns each (four in a row) from 40rem, 4 columns (three in a row) from 30rem, below that two
+   per line (2 of the 4 columns; Kamila, 2026-12-01, an exception to "a phone is one column"). */
 .kc-case-swatches {
   row-gap: var(--space-3);
   margin: 0;
@@ -460,7 +471,7 @@
 }
 .kc-case-swatches > .kc-case-swatch { grid-column: span 4; }
 @container (min-width: 40rem) { .kc-case-swatches > .kc-case-swatch { grid-column: span 3; } }
-@container (max-width: 29.99rem) { .kc-case-swatches > .kc-case-swatch { grid-column: 1 / -1; } }
+@container (max-width: 29.99rem) { .kc-case-swatches > .kc-case-swatch { grid-column: span 2; } }
 .kc-case-swatch { display: grid; row-gap: var(--space-half); align-content: start; }
 .kc-case-swatch-chip {
   display: block;

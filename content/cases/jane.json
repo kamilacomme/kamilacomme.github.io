@@ -402,6 +402,7 @@
         },
         {
           "type": "image-row-3",
+          "mobile": "pair",
           "images": [
             {
               "src": "jane-nature-to-form-image-vines",
@@ -431,13 +432,18 @@
         },
         {
           "type": "image-full",
+          "ratioMobile": "3:4",
           "image": {
             "src": "jane-nature-to-form-image-final-vines",
             "alt": {
               "en": "The finished bag with its intertwined burgundy handles, resting on a gnarled branch.",
               "fr": "Le sac abouti, aux anses bordeaux entrelacées, posé sur une branche noueuse."
             },
-            "span": 12
+            "span": 12,
+            "focusMobile": {
+              "x": 0.5,
+              "y": 0.5
+            }
           }
         }
       ]

@@ -260,8 +260,9 @@ test('layout report on the example page: only the issues kept on purpose', () =>
   assert.deepEqual(rules, ['campaign:vertical-alone', 'nature-to-form:aux-too-wide']);
 });
 
-// Phone = one column (decision of Kamila, 2026-11-28); the one exception is mobile: "pair" on an image-pair.
-test('mobile: "pair" is allowed only on an image-pair and only as "pair"', () => {
+// Phone = one column (decision of Kamila, 2026-11-28); mobile: "pair" on an image-pair, and since 2026-12-01 on an
+// image-row-3, keeps two frames side by side.
+test('mobile: "pair" is allowed only on an image-pair or an image-row-3 and only as "pair"', () => {
   const c = clone(example);
   const nature = c.chapters.find(ch => ch.id === 'nature-to-form');
   nature.blocks[1].mobile = 'pair';
@@ -659,4 +660,24 @@ test('the example page: every text-image stands at the bottom; vertical frames h
   assert.ok(splits.every(b => b.align === 'end'));
   assert.equal(splits.find(b => b.image.src === 'example-columns-photo-on-heel').side, 'right', 'vertical frame on the right, text on the left');
   assert.ok(splits.some(b => b.side === 'left'), 'a horizontal frame with the text on the right stays for the non-sticky variant');
+});
+
+test('image-row-3 mobile: "pair" and image-full ratioMobile (Kamila, 2026-12-01): format, rules and markup', () => {
+  const manifest = {};
+  const img = (name, width, height) => { manifest[`x-a-photo-${name}`] = { width, height, widths: [640, width] }; return { src: `x-a-photo-${name}`, alt: { en: 'a', fr: 'a' } }; };
+  const row = { type: 'image-row-3', mobile: 'pair', images: [img('one', 800, 1200), img('two', 800, 1200), img('three', 1400, 1000)] };
+  const full = { type: 'image-full', ratioMobile: '3:4', image: img('final', 1210, 864) };
+  assert.deepEqual(validateCaseFormat(withBlock(row)).filter(e => e.includes('.mobile')), []);
+  assert.ok(validateCaseFormat(withBlock({ ...row, mobile: 'row' })).some(e => e.includes('.mobile: must be "pair"')));
+  assert.ok(validateCaseFormat(withBlock({ ...full, ratioMobile: '3/4' })).some(e => e.includes('.ratioMobile: must be "width:height"')));
+  assert.deepEqual(layoutIssues(layoutCase([row]), manifest).filter(i => i.rule.startsWith('mobile')), []);
+  const flat = { ...row, images: [row.images[2], row.images[1], row.images[0]] };
+  assert.ok(layoutIssues(layoutCase([flat]), manifest).some(i => i.rule === 'mobile-pair'), 'a horizontal frame among the first two');
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest, escapeText: t => t, escapeAttribute: t => t });
+  const rowHtml = render['image-row-3'](row), fullHtml = render['image-full'](full);
+  assert.ok(rowHtml.includes('class="kc-case-trio kc-case-cols" data-mobile="pair"'));
+  assert.equal((rowHtml.match(/sizes="\(max-width: 543px\) 50vw, /g) ?? []).length, 2, 'only the first two frames are half the phone wide');
+  assert.ok(fullHtml.includes('data-ratio-m style="--r-m:3 / 4;"'));
+  assert.ok(fullHtml.includes('sizes="(max-width: 543px) 187vw, 100vw"'), 'a covered frame asks for the width it is drawn at');
+  assert.ok(!render['image-full']({ type: 'image-full', image: full.image }).includes('data-ratio-m'));
 });

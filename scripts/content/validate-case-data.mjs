@@ -25,9 +25,9 @@ export const BLOCK_TYPES = {
   'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', facts: 'facts?' },
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
-  'image-full': { image: 'I' },
+  'image-full': { image: 'I', ratioMobile: 'ratio?' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?' },
-  'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 } },
+  'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?' },
   // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },

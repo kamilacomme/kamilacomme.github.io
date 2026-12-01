@@ -73,7 +73,7 @@ export const RULES = {
   'row-sum': 'The widths of a row add up to 12',
   'row-too-many': `At most ${MAX_PER_ROW} frames in a row`,
   'row-four-not-aux': 'Four frames in a row only for supporting frames',
-  'mobile-pair': 'mobile: "pair" is for exactly two frames that are both vertical (an art-directed frame counts as vertical: a phone shows its vertical file)',
+  'mobile-pair': 'mobile: "pair" is for two frames that are both vertical (an art-directed frame counts as vertical: a phone shows its vertical file): the pair of an image-pair, the first two of an image-row-3',
   'mobile-pair-caption': 'Under a mobile: "pair" a frame caption is only 2 of 4 columns wide on a phone: keep it to 40 characters (either language), or use one caption for the whole pair',
   'row-captions': 'In one row either every frame has a caption and the captions run to the same number of lines on a desktop, or none has one',
   'vertical-alone': 'A vertical frame is never alone in the centre: 3–4 columns in a row, 6 beside a 6-column text, or a 6 + 6 pair',
@@ -205,7 +205,20 @@ export function layoutIssues(data, manifest = {}) {
           }
           break;
         }
-        case 'image-row-3': { const row = (block.images ?? []).map(image => frameOf(image, 4)); row.forEach(checkFrame); checkRow(row, 'row of three'); break; }
+        case 'image-row-3': {
+          const row = (block.images ?? []).map(image => frameOf(image, 4));
+          row.forEach(checkFrame); checkRow(row, 'row of three');
+          // mobile: "pair" puts the first two side by side on a phone; the third takes the full width.
+          if (block.mobile === 'pair') {
+            const flat = row.slice(0, 2).filter((f, i) => !block.images[i]?.art && !f.portrait);
+            if (flat.length) add('mobile-pair', flat.map(f => f.name).join(', '), 'mobile: "pair" on a row of three whose first two frames are not both vertical');
+            (block.images ?? []).slice(0, 2).forEach(image => {
+              const longest = Math.max(0, ...['en', 'fr'].map(x => (typeof image?.caption?.[x] === 'string' ? image.caption[x].length : 0)));
+              if (longest > MOBILE_PAIR_CAPTION_MAX) add('mobile-pair-caption', mainName(image) ?? null, `frame caption of ${longest} characters under a mobile: "pair" (at most ${MOBILE_PAIR_CAPTION_MAX})`);
+            });
+          }
+          break;
+        }
         case 'text-image': {
           const text = block.span ?? 6;
           const f = frameOf(block.image ?? {}, 6);

@@ -287,15 +287,23 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const fit = isSketch(block.image) || largest < 1600 ? 'column' : 'full';
       // A supporting frame (role sketch, scheme, error, detail, macro) defaults to 6 columns at the left line.
       const aux = AUX_ROLES.includes(roleOf(mainName(block.image), caseId, chapterIds));
-      const f = figure(block.image, sizesOf(block.image, portrait || aux ? '(min-width: 704px) 50vw, 100vw' : '100vw'));
-      return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}>${f.html}</div>`;
+      const wide = sizesOf(block.image, portrait || aux ? '(min-width: 704px) 50vw, 100vw' : '100vw');
+      // `ratioMobile`: a phone shows the frame in these proportions. A frame wider than that is covered by its height, so
+      // the file is drawn wider than the screen and `sizes` asks for it.
+      const [mw, mh] = block.ratioMobile ? block.ratioMobile.split(':').map(Number) : [];
+      const over = mw && dims ? Math.max(1, dims[0] / dims[1] / (mw / mh)) : 1;
+      const f = figure(block.image, mw ? `(max-width: 543px) ${Math.ceil(over * 100)}vw, ${wide}` : wide);
+      return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}${mw ? ` data-ratio-m style="--r-m:${mw} / ${mh};"` : ''}>${f.html}</div>`;
     },
 
     'image-row-3'(block) {
       const probe = block.images.map(image => dimsOf(image, mainName(image)));
       const flags = rowFlags(block.images, probe);
-      const cells = block.images.map(image => figure(image, sizesOf(image, '(min-width: 704px) 33vw, 100vw'), '', { cap: flags.uneq }));
-      return `<div class="kc-case-trio kc-case-cols"${flags.attrs} style="--shared:${sharedRatio(cells.map(c => c.dims))};${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
+      const cells = block.images.map((image, i) => {
+        const sizes = sizesOf(image, '(min-width: 704px) 33vw, 100vw');
+        return figure(image, block.mobile === 'pair' && i < 2 ? `(max-width: 543px) 50vw, ${sizes}` : sizes, '', { cap: flags.uneq });
+      });
+      return `<div class="kc-case-trio kc-case-cols"${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${sharedRatio(cells.map(c => c.dims))};${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
     },
 
     'text-image'(block) {

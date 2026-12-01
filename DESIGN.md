@@ -224,7 +224,7 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Behaviour:** click, drag, sideways swipe or tap; up and down swipes scroll the page; arrows on a hidden range input; pink focus ring on the frame. No motion.
 
 ### Accordion (case pages)
-- Rows at least 44px, Inter 500 16px Ink, "+" or "−" at the right (an arrow "→" on a row that opens a window), Hairline Grey lines between rows. No shadow, no fill. All closed at first.
+- Rows at least 44px, Inter 400 16px Ink (was 500 until 2026-12-02), "+" or "−" at the right (an arrow "→" on a row that opens a window), Hairline Grey lines between rows. No shadow, no fill. All closed at first.
 
 ### Side window (case pages)
 - A modal panel at the right edge, 560px or the whole screen if narrower, white, the page shaded as behind the legal windows. A fixed head with the title (Figtree 700, 24px) and the ✕ of the legal windows (32px Mist square in a 44px target); only the content scrolls. No slide-in motion.

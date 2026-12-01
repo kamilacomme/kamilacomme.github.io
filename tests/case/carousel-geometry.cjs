@@ -10,16 +10,21 @@
 // container minus 20px; above the floor the block is at most 80% of the window (1px), and when the width is under the
 // container minus 20px it is the 80% width (the block within one caption line of 80%: captions are counted with an
 // estimate that may keep a line more than they need). Where the 3-column floor wins over 80% it is a note, not a failure.
-// Everywhere: the first frame on the left grid line, the row to the screen edge (unless `screenEdge: false`), buttons of
-// 44px with the next one on the right grid line. "More to the right": when the row scrolls, the buttons are shown and
-// "next" is enabled at the start. How much of the next frame shows is reported (notes), never adjusted: a frame that
-// crosses the right grid line (or leaves the screen) by less than one column is listed, not failed.
+// Everywhere: the first frame on the left grid line and the row to the screen edge (unless `screenEdge: false`). When the
+// row scrolls: buttons of 44px with the next one on the right grid line. When every frame fits (nothing to scroll; task
+// 21.2): the buttons are hidden, their sizes are not measured, and every frame is inside the grid.
+// A file's proportions come from its real pixels (task 21.2). A file whose height is within half a pixel of the declared
+// proportions (--r) at its width is the source resized to whole pixels, not a crop: its frame is compared with --r. Any
+// other file is compared as it is. The 1px tolerance is the same in both cases.
+// "More to the right": when the row scrolls, the buttons are shown and "next" is enabled at the start. How much of the
+// next frame shows is reported (notes), never adjusted: a frame that crosses the right grid line (or leaves the screen)
+// by less than one column is listed, not failed.
 
 /** Runs in the page: one record per visible carousel. */
-function probeCarousels() {
+async function probeCarousels() {
   const rect = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; };
   const vis = el => el.getClientRects().length > 0;
-  return [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
+  const records = [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
     const track = root.querySelector('[data-kc-carousel-track]');
     const controls = root.querySelector('[data-kc-carousel-controls]');
     const items = [...track.querySelectorAll('[data-kc-carousel-item]')];
@@ -27,7 +32,8 @@ function probeCarousels() {
       const f = item.querySelector('.kc-case-frame'), img = f.querySelector('img');
       const own = getComputedStyle(item).getPropertyValue('--r').split('/').map(Number);
       const cap = item.querySelector('figcaption');
-      return { ...rect(f), file: img && img.naturalWidth ? img.naturalWidth / img.naturalHeight : null, own: own.length === 2 && own[1] ? own[0] / own[1] : null,
+      return { ...rect(f), file: img && img.naturalWidth ? img.naturalWidth / img.naturalHeight : null, src: img && img.naturalWidth ? img.currentSrc : null, px: null,
+        own: own.length === 2 && own[1] ? own[0] / own[1] : null,
         loaded: !img || (img.complete && img.naturalWidth > 0), fit: img ? getComputedStyle(img).objectFit : 'none', caption: cap ? rect(cap) : null };
     });
     const shared = root.querySelector('.kc-case-carousel-caption');
@@ -40,6 +46,17 @@ function probeCarousels() {
       innerWidth, innerHeight, screenRight: document.documentElement.clientWidth, portrait: matchMedia('(orientation: portrait)').matches,
     };
   });
+  // The real pixels of every loaded file: naturalWidth / naturalHeight of an image picked from a srcset are divided by its
+  // density and rounded by the browser. A file that cannot be decoded here (SVG) keeps the natural size.
+  for (const f of records.flatMap(r => r.frames).filter(f => f.src)) {
+    try {
+      const bitmap = await createImageBitmap(await (await fetch(f.src)).blob());
+      f.px = { w: bitmap.width, h: bitmap.height };
+      f.file = bitmap.width / bitmap.height;
+      bitmap.close();
+    } catch { /* keep the natural size */ }
+  }
+  return records;
 }
 
 /**
@@ -55,8 +72,14 @@ function checkCarousel(c, fail, { screenEdge = true, atStart = true, buttons = t
   if (atStart && Math.abs(c.frames[0].x - c.block.x) > tol) fail(`first frame at ${c.frames[0].x.toFixed(1)}px, grid line ${c.block.x.toFixed(1)}px`);
   if (c.frames.some(f => Math.abs(f.h - H) > tol)) fail(`frames of different heights: ${c.frames.map(f => f.h.toFixed(1)).join(', ')}`);
   if (screenEdge && Math.abs(c.track.right - c.screenRight) > tol) fail(`the row ends at ${c.track.right.toFixed(1)}px, not at the screen edge (${c.screenRight}px)`);
-  if (buttons && c.buttons.some(b => b.w < 44 || b.h < 44)) fail('a button is under 44px');
-  if (buttons && Math.abs(c.buttons[1].right - c.block.right) > tol) fail(`next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
+  if (!c.scrolls) {
+    // Nothing to scroll: no buttons on screen (so nothing of theirs to measure), and the frames really are all there.
+    if (c.controls || c.buttons.some(b => b.w > 0 || b.h > 0)) fail('the row does not scroll but the buttons are shown');
+    c.frames.forEach((f, i) => { if (f.x < c.block.x - tol || f.right > c.block.right + tol) fail(`the row does not scroll but frame ${i + 1} (${f.x.toFixed(1)}–${f.right.toFixed(1)}px) leaves the grid (${c.block.x.toFixed(1)}–${c.block.right.toFixed(1)}px)`); });
+  } else if (buttons) {
+    if (c.buttons.some(b => b.w < 44 || b.h < 44)) fail('a button is under 44px');
+    if (Math.abs(c.buttons[1].right - c.block.right) > tol) fail(`next button ends at ${c.buttons[1].right.toFixed(1)}px, grid line ${c.block.right.toFixed(1)}px`);
+  }
   let share = null;
   // The whole block: from the top of the buttons (or where they stand when hidden: the top of the block) to the
   // bottom of the last caption, against 80% of the window height.
@@ -76,11 +99,15 @@ function checkCarousel(c, fail, { screenEdge = true, atStart = true, buttons = t
   } else {
     if (bottom - top > 0.8 * c.innerHeight + tol) fail(tall);
     c.frames.forEach((f, i) => {
-      const r = f.file ?? f.own;
+      // The proportions the frame must have: the declared ones for a file that is those resized to whole pixels (its
+      // height within half a pixel), else the file's own.
+      const resized = f.px && f.own && Math.abs(f.px.h - f.px.w / f.own) <= 0.5;
+      const shape = resized ? f.own : f.file;
+      const r = shape ?? f.own;
       if (!r) return fail(`frame ${i + 1}: no proportions`);
       if (Math.abs(f.w - H * r) > tol) fail(`frame ${i + 1} is ${f.w.toFixed(1)}px wide, expected H ${H.toFixed(1)} x ${r.toFixed(4)} = ${(H * r).toFixed(1)}px`);
       // Nothing cropped: the frame has the shape of its file (object-fit cover then crops nothing).
-      if (f.file && Math.abs(f.w - f.h * f.file) > tol) fail(`frame ${i + 1} is cropped: ${f.w.toFixed(1)} x ${f.h.toFixed(1)} for a ${f.file.toFixed(4)} file`);
+      if (shape && Math.abs(f.w - f.h * shape) > tol) fail(`frame ${i + 1} is cropped: ${f.w.toFixed(1)} x ${f.h.toFixed(1)} for a ${shape.toFixed(4)} file`);
       const max = r <= 1 ? (c.portrait ? 7 : 5) : (c.portrait ? 11 : 8);
       if (f.w > span(max) + tol) fail(`frame ${i + 1} (${r <= 1 ? 'vertical or square' : 'horizontal'}) is ${f.w.toFixed(1)}px, over ${max} columns (${span(max).toFixed(1)}px)`);
       if (f.caption && f.caption.w > f.w + tol) fail(`frame ${i + 1}: caption ${f.caption.w.toFixed(1)}px is wider than its frame ${f.w.toFixed(1)}px`);

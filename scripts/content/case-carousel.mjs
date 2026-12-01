@@ -4,7 +4,8 @@
 //
 // From 30rem: one frame height H for the whole carousel, every frame in its own proportions (width = H x w/h, nothing
 // cropped):
-//   H = min( a) 80% of the window height - buttons - frame captions - the carousel caption,
+//   H = the larger of d) (the row exactly as wide as the grid) and
+//       min( a) 80% of the window height - buttons - frame captions - the carousel caption,
 //            b) the widest vertical or square frame (w <= h) at most 5 columns (7 in a portrait window, task 20.1),
 //            c) the widest horizontal frame at most 8 columns (11 in a portrait window) ).
 // Under 30rem (phone, task 20.1): one shared cell (`ratio`), every frame the same width
@@ -65,14 +66,16 @@ export function carouselNumbers(frames, shared) {
     t3 = Math.max(t3, (t.em + t.word) / (2 * r));
   }
   const s = shared ? textEm(shared) : { em: 0, word: 0 };
-  return { rv: vert.length ? round(Math.max(...vert), 4) : null, rh: horiz.length ? round(Math.max(...horiz), 4) : null,
+  // Every frame counts for the row width, with the renderer's 4 / 5 for one not delivered and without a `ratio`.
+  const sum = frames.reduce((total, f) => total + (f.w && f.h ? f.w / f.h : 0.8), 0);
+  return { n: frames.length, sum: round(sum, 4), rv: vert.length ? round(Math.max(...vert), 4) : null, rh: horiz.length ? round(Math.max(...horiz), 4) : null,
     cap, t2: round(t2, 2), t3: round(t3, 2), pw2: round(pw2, 2), pw3: round(pw3, 2), s: round(s.em, 2), sw: round(s.word, 2), hasShared: shared ? 1 : 0 };
 }
 
 /** CSS custom properties of a carousel for its style attribute (read by styles/case-blocks.css). */
 export function carouselStyle(n) {
   return (n.rv ? `--car-rv:${n.rv};` : '') + (n.rh ? `--car-rh:${n.rh};` : '')
-    + `--car-cap:${n.cap};--car-t2:${n.t2};--car-t3:${n.t3};--car-pw2:${n.pw2};--car-pw3:${n.pw3};`
+    + `--car-cap:${n.cap};--car-t2:${n.t2};--car-t3:${n.t3};--car-pw2:${n.pw2};--car-pw3:${n.pw3};--car-n:${n.n};--car-sum:${n.sum};`
     + (n.hasShared ? `--car-s-on:1;--car-s:${n.s};--car-sw:${n.sw};` : '');
 }
 
@@ -90,7 +93,8 @@ function sharedSpace(n, width, col) {
 /**
  * The same formula as the stylesheet, for a container `width` (the grid width, 30rem or more) and a window `height`;
  * `portrait` (a window taller than wide) takes the larger column limits.
- * Returns {H, a, b, c, captions, shared} in px (a, b, c: the three limits; captions: the space of the frame captions).
+ * Returns {H, H80, fill, a, b, c, captions, shared} in px (a, b, c: the three limits; H80: the smallest of them; fill: the
+ * height at which the row is as wide as the grid; H: the larger of H80 and fill; captions: the space of the frame captions).
  */
 export function carouselHeight(n, { width, height, portrait = false }) {
   const col = (width - 11 * GUTTER) / 12;
@@ -104,7 +108,9 @@ export function carouselHeight(n, { width, height, portrait = false }) {
   const h0 = Math.min(room - n.cap * line, b, c);
   const extra = step(n.t2 * em - h0, line) + step(n.t3 * em - h0, line);
   const a = room - extra;
-  return { H: Math.min(a, b, c), a, b, c, col, captions: n.cap * (CAROUSEL_CAPTION_GAP + line) + extra, shared };
+  const H80 = Math.min(a, b, c);
+  const fill = (width - (n.n - 1) * GUTTER) / n.sum; // the row is never narrower than the grid (task 21.3)
+  return { H: Math.max(H80, fill), H80, fill, a, b, c, col, captions: n.cap * (CAROUSEL_CAPTION_GAP + line) + extra, shared };
 }
 
 /**

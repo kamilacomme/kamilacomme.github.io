@@ -12,7 +12,9 @@
 // estimate that may keep a line more than they need). Where the 3-column floor wins over 80% it is a note, not a failure.
 // Everywhere: the first frame on the left grid line and the row to the screen edge (unless `screenEdge: false`). When the
 // row scrolls: buttons of 44px with the next one on the right grid line. When every frame fits (nothing to scroll; task
-// 21.2): the buttons are hidden, their sizes are not measured, and every frame is inside the grid.
+// 21.2): the buttons are hidden, their sizes are not measured, and every frame is inside the grid. From a 30rem
+// container such a row fills the grid exactly (task 21.3: a row is never narrower than the grid), and only such a row
+// may pass 80% of the window height.
 // A file's proportions come from its real pixels (task 21.2). A file whose height is within half a pixel of the declared
 // proportions (--r) at its width is the source resized to whole pixels, not a crop: its frame is compared with --r. Any
 // other file is compared as it is. The 1px tolerance is the same in both cases.
@@ -97,7 +99,12 @@ function checkCarousel(c, fail, { screenEdge = true, atStart = true, buttons = t
     if (bottom - top > 0.8 * c.innerHeight + tol) { if (atFloor) notes.push(`phone floor (3 of 4 columns) wins over 80%: ${tall}`); else fail(tall); }
     if (c.controls && !atFloor && W < want - tol && bottom - top < 0.8 * c.innerHeight - line - tol) fail(`phone: frame ${W.toFixed(1)}px is narrower than it may be: the block is ${(share * 100).toFixed(1)}% of the window, under 80% by more than one caption line`);
   } else {
-    if (bottom - top > 0.8 * c.innerHeight + tol) fail(tall);
+    // A row that does not scroll is exactly as wide as the grid; its height then follows from the width, not from the
+    // 80% rule. A scrolling row, or one that falls short of the grid line, gets no such allowance.
+    const end = c.frames.at(-1).right;
+    const filled = !c.scrolls && Math.abs(end - c.block.right) <= tol;
+    if (!c.scrolls && end < c.block.right - tol) fail(`the row does not scroll and ends at ${end.toFixed(1)}px, short of the right grid line (${c.block.right.toFixed(1)}px)`);
+    if (!filled && bottom - top > 0.8 * c.innerHeight + tol) fail(tall);
     c.frames.forEach((f, i) => {
       // The proportions the frame must have: the declared ones for a file that is those resized to whole pixels (its
       // height within half a pixel), else the file's own.

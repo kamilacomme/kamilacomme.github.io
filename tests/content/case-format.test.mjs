@@ -537,7 +537,7 @@ test('carousel markup: region with FR/EN button names, frames "N sur M", own pro
   const html = locale => createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale, manifest, escapeText: t => t, escapeAttribute: t => t }).carousel(block);
   const fr = html('fr'), en = html('en');
   // Phone cell from the first frame; from 30rem the widest vertical (0.75) and horizontal (1.5) proportions and the caption numbers.
-  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--car-r:900 \/ 1200;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;--car-t2:[\d.]+;--car-t3:[\d.]+;--car-pw2:[\d.]+;--car-pw3:[\d.]+;" data-kc-carousel>/);
+  assert.match(fr, /^<section class="kc-case-carousel" aria-roledescription="carrousel" aria-label="Galerie d’images" style="--car-r:900 \/ 1200;--car-rv:0\.75;--car-rh:1\.5;--car-cap:1;--car-t2:[\d.]+;--car-t3:[\d.]+;--car-pw2:[\d.]+;--car-pw3:[\d.]+;--car-n:3;--car-sum:3;" data-kc-carousel>/);
   assert.ok(!fr.includes('--fr:'), 'no width in columns');
   assert.deepEqual([...fr.matchAll(/style="(--r:[^"]+)" data-kc-carousel-item/g)].map(m => m[1]), ['--r:900 / 1200;', '--r:1500 / 1000;', '--r:900 / 1200;'], 'each frame its own proportions');
   assert.match(en, /aria-roledescription="carousel" aria-label="Image gallery"/);
@@ -680,4 +680,18 @@ test('image-row-3 mobile: "pair" and image-full ratioMobile (Kamila, 2026-12-01)
   assert.ok(fullHtml.includes('data-ratio-m style="--r-m:3 / 4;"'));
   assert.ok(fullHtml.includes('sizes="(max-width: 543px) 187vw, 100vw"'), 'a covered frame asks for the width it is drawn at');
   assert.ok(!render['image-full']({ type: 'image-full', image: full.image }).includes('data-ratio-m'));
+});
+
+test('carousel row (task 21.3): never narrower than the grid; a few frames on a low window fill it and pass 80%', () => {
+  // Jane's four details (seal, patch, pendant, tag) on Kamila's 1443 x 358 window: at the 80% height all four took half
+  // the width. Now the row is exactly the grid (1377px): H = (1377 - 3 x 24) / (sum of w/h).
+  const frames = [[895, 1200], [1536, 1024], [1145, 1374], [895, 1200]].map(([w, h]) => ({ w, h, caption: 'Short' }));
+  const n = carouselNumbers(frames, null);
+  assert.equal(n.n, 4); assert.equal(n.sum, 3.825);
+  const low = carouselHeight(n, { width: 1377, height: 358 });
+  assert.ok(low.H80 < 200 && Math.abs(low.H - (1377 - 72) / 3.825) < 0.01, `H80 ${low.H80}, H ${low.H}`);
+  assert.ok(Math.abs(low.H * n.sum + 72 - 1377) < 0.01, 'the row is exactly the grid');
+  // A window where the row scrolls keeps the 80% height.
+  const high = carouselHeight(n, CAROUSEL_REFERENCE);
+  assert.equal(high.H, high.H80); assert.ok(high.H > high.fill);
 });

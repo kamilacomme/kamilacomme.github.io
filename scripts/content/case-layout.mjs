@@ -246,8 +246,8 @@ export function layoutIssues(data, manifest = {}) {
           const ref = at(CAROUSEL_REFERENCE), wide = at(CAROUSEL_WIDE_REFERENCE);
           const own = all.map(ratioOf);
           if (own.every(Boolean)) {
-            const total = own.reduce((sum, r) => sum + ref.H * r, 0) + (own.length - 1) * DESKTOP_GUTTER;
-            if (total <= CAROUSEL_REFERENCE.width) add('carousel-fits', null, `${list.length} frames are ${Math.round(total)}px wide at ${Math.round(ref.H)}px high on the 1440 x 800 window: they fit in 12 columns (${CAROUSEL_REFERENCE.width}px); use a row instead of a carousel`);
+            const total = own.reduce((sum, r) => sum + ref.H80 * r, 0) + (own.length - 1) * DESKTOP_GUTTER;
+            if (total <= CAROUSEL_REFERENCE.width) add('carousel-fits', null, `${list.length} frames are ${Math.round(total)}px wide at ${Math.round(ref.H80)}px high on the 1440 x 800 window: they fit in 12 columns (${CAROUSEL_REFERENCE.width}px); use a row instead of a carousel`);
           }
           const firstDims = all.find(Boolean);
           const cell = typeof block.ratio === 'string' ? ratioOf(block.ratio.split(':').map(Number)) : ratioOf(firstDims);

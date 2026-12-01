@@ -19,7 +19,7 @@
 // block at most 80% of the window height (also on low windows: CAROUSEL_LOW); under 30rem one size between 3 of 4
 // columns and the container minus 20px, within 80% above that floor; the first frame on the left grid line, the row to the
 // right edge of the screen; when the row scrolls, buttons of 44px with the next one on the right grid line, shown with
-// "next" enabled; when every frame fits, no buttons. Its frames to the right load when the row is scrolled (behavior: tests/case/carousel-check.cjs).
+// "next" enabled; when every frame fits, no buttons and the row exactly as wide as the grid (it may then pass 80%). Its frames to the right load when the row is scrolled (behavior: tests/case/carousel-check.cjs).
 const { chromium } = require('playwright');
 const { probeCarousels, checkCarousel } = require('./carousel-geometry.cjs');
 const fs = require('fs');

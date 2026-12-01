@@ -334,58 +334,51 @@
           "span": 12
         },
         {
-          "type": "detail-grid",
-          "items": [
+          "type": "carousel",
+          "ratio": "3:4",
+          "images": [
             {
-              "image": {
-                "src": "jane-identity-detail-tag",
-                "alt": {
-                  "en": "Close-up of the hang tag on a burgundy background.",
-                  "fr": "Gros plan sur l'étiquette suspendue, sur fond bordeaux."
-                }
+              "src": "jane-identity-detail-paper-wax-seal",
+              "alt": {
+                "en": "Close-up of the wax seal on cream tissue.",
+                "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
               },
-              "text": {
-                "en": "Hang tag",
-                "fr": "Étiquette suspendue"
+              "caption": {
+                "en": "Wax seal on tissue",
+                "fr": "Sceau de cire sur le papier de soie"
               }
             },
             {
-              "image": {
-                "src": "jane-identity-detail-inner-patch",
-                "alt": {
-                  "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
-                  "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
-                }
+              "src": "jane-identity-detail-inner-patch",
+              "alt": {
+                "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
+                "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
               },
-              "text": {
+              "caption": {
                 "en": "Inner leather patch with tone-on-tone emboss",
                 "fr": "Patch en cuir à l'intérieur, avec gaufrage ton sur ton"
               }
             },
             {
-              "image": {
-                "src": "jane-identity-detail-charm",
-                "alt": {
-                  "en": "Close-up of the heart-shaped pendant on the strap hardware.",
-                  "fr": "Gros plan sur le pendentif en forme de cœur, sur la quincaillerie de la lanière."
-                }
+              "src": "jane-identity-detail-charm",
+              "alt": {
+                "en": "Close-up of the heart-shaped pendant on the strap hardware.",
+                "fr": "Gros plan sur le pendentif en forme de cœur, sur la quincaillerie de la lanière."
               },
-              "text": {
+              "caption": {
                 "en": "Heart-shaped pendant on the strap hardware",
                 "fr": "Pendentif en forme de cœur sur la quincaillerie de la lanière"
               }
             },
             {
-              "image": {
-                "src": "jane-identity-detail-paper-wax-seal",
-                "alt": {
-                  "en": "Close-up of the wax seal on cream tissue.",
-                  "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
-                }
+              "src": "jane-identity-detail-tag",
+              "alt": {
+                "en": "Close-up of the hang tag on a burgundy background.",
+                "fr": "Gros plan sur l'étiquette suspendue, sur fond bordeaux."
               },
-              "text": {
-                "en": "Wax seal on tissue",
-                "fr": "Sceau de cire sur le papier de soie"
+              "caption": {
+                "en": "Hang tag",
+                "fr": "Étiquette suspendue"
               }
             }
           ]
@@ -465,7 +458,8 @@
           }
         },
         {
-          "type": "image-pair",
+          "type": "carousel",
+          "ratio": "1591:989",
           "images": [
             {
               "src": "jane-multiple-forms-sketch-three-configurations",
@@ -478,22 +472,6 @@
                 "fr": "Trois configurations"
               }
             },
-            {
-              "src": "jane-multiple-forms-sketch-ways-of-wearing",
-              "alt": {
-                "en": "Sketch of the ways of wearing the bag.",
-                "fr": "Croquis des façons de porter le sac."
-              },
-              "caption": {
-                "en": "Ways of wearing",
-                "fr": "Façons de le porter"
-              }
-            }
-          ]
-        },
-        {
-          "type": "image-row-3",
-          "images": [
             {
               "src": "jane-multiple-forms-sketch-basic-config",
               "alt": {
@@ -525,6 +503,21 @@
               "caption": {
                 "en": "Backpack",
                 "fr": "Sac à dos"
+              }
+            },
+            {
+              "src": "jane-multiple-forms-sketch-ways-of-wearing",
+              "alt": {
+                "en": "Sketch of the ways of wearing the bag.",
+                "fr": "Croquis des façons de porter le sac."
+              },
+              "caption": {
+                "en": "Ways of wearing",
+                "fr": "Façons de le porter"
+              },
+              "focusMobile": {
+                "x": 0.3,
+                "y": 0.5
               }
             }
           ]

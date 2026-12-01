@@ -333,9 +333,13 @@ test('the example page shows both pair captions: one for the pair, and two short
 const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
-  // Task 07 added the row-captions rule. One row is left on purpose (identity detail grid, decided by Kamila 2026-11-29:
-  // the four details will be split 2 + 2 later); nothing else may appear.
-  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['identity/4:row-captions']);
+  // Task 21 (Kamila, 2026-12-01): the identity detail grid and the five sketches of multiple-forms are carousels. Three
+  // notes of the carousel rules are left on purpose (texts and sizes are not changed to silence them): the FR pendant
+  // caption of 61 characters, the inner patch in the 3:4 phone cell (Kamila chose 3:4 knowing the sides of the patch are
+  // cut; a focus point cannot keep it whole), and the 16:9 sketch that sets the frame height on 1440 x 800. Nothing else
+  // may appear.
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(),
+    ['identity/4:carousel-caption-long', 'identity/4:carousel-crop', 'multiple-forms/1:carousel-wide-frame']);
   // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
   const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
@@ -553,8 +557,10 @@ test('carousel behavior script is loaded only by pages with a carousel', async (
   const page = async p => readFile(new URL(`../../${p}`, import.meta.url), 'utf8');
   assert.ok((await page('cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
   assert.ok((await page('en/cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
-  assert.ok(!(await page('cases/jane/index.html')).includes('carousel'));
-  assert.ok(!(await page('en/cases/jane/index.html')).includes('carousel'));
+  assert.ok((await page('cases/jane/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
+  assert.ok((await page('en/cases/jane/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
+  assert.ok(!(await page('cases/_foundation/index.html')).includes('carousel'));
+  assert.ok(!(await page('en/cases/_foundation/index.html')).includes('carousel'));
 });
 
 // Task 17: label-columns, a label and two text columns.

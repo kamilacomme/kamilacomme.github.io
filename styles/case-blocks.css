@@ -47,8 +47,8 @@
 }
 
 /* ---------- Images ---------- */
-/* A cell is never wider than 1.15x its largest file (--cap, set by the block); it narrows instead:
-   centred in ai-episode, pinned to the left line of its column in the column blocks (.kc-case-cols). */
+/* A cell is never wider than 1.15x its largest file (--cap, set by the block); it narrows instead and stays pinned to
+   the left line of its column in the column blocks (.kc-case-cols) and in the prompt window of ai-episode. */
 .kc-case-cell {
   margin: 0;
   min-width: 0;
@@ -89,7 +89,6 @@
 .kc-case-ph.kc-case-caption { height: 1.25rem; max-inline-size: 16rem; }
 .kc-case-ph.kc-case-text { height: 4.5rem; }
 .kc-case-ph.kc-ai-title { height: 3rem; max-inline-size: 28rem; }
-.kc-case-ph.kc-ai-prompt { height: 6rem; max-inline-size: 40rem; }
 
 /* ---------- hero-reveal (full-screen exception: sized from the screen) ---------- */
 .kc-case-hero { display: grid; row-gap: var(--space-4); }
@@ -177,8 +176,21 @@
   .kc-case-pair[data-mobile="pair"] .kc-case-frame { aspect-ratio: var(--shared); }
 }
 
-/* ---------- ai-episode ---------- */
-.kc-ai { display: grid; row-gap: var(--space-8); }
+/* ---------- ai-episode ----------
+   One episode: the before/after slider (styles/case-compare.css), the title, Problem and Method
+   (styles/case-accordion.css) and the row that opens the prompt window (styles/case-drawer.css). Consecutive episodes
+   are one group (.kc-case-episodes, a container). Three layouts:
+   C, a block under 40rem: one column; Problem and Method fold, the prompt row has an arrow.
+   B, a block from 40rem: frame 6 columns + text 6; the text stands open, the prompt row on the bottom line of the frame.
+   A, a group from 83.5rem (1336px): two episodes per row, each frame 3 columns + text 3 (1-3, 4-6, 7-9, 10-12), rows
+      one frame step apart; the text stands open as in B. A last episode without a neighbour takes the whole row, as
+      in B. 83.5rem is measured on the Jane page: from 1334.8px every text, FR and EN, is at least 4px lower than its
+      frame (claude/review-22-1/threshold.cjs). */
+.kc-case-episodes { min-width: 0; container: kc-episodes / inline-size; }
+.kc-case-episodes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-case-gap-block) var(--gutter-wide); }
+.kc-ai { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter-wide); row-gap: var(--kc-case-gap-frame); }
+.kc-ai-media { min-width: 0; }
+.kc-ai-copy { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .kc-ai-title {
   margin: 0;
   max-inline-size: 28ch;
@@ -192,7 +204,37 @@
 }
 :root[data-kc-profile="tablet"] .kc-ai-title { font-size: var(--kc-type-project-tablet); }
 :root[data-kc-profile="mobile"] .kc-ai-title { font-size: var(--kc-type-project-mobile); }
-.kc-ai-section { display: grid; row-gap: var(--space-2); align-content: start; }
+.kc-ai-notes { display: flex; flex-direction: column; gap: var(--space-3); }
+.kc-ai-notes:has(> [data-kc-acc-folds]) { gap: 0; }
+/* Folding rows (C): the prompt row closes the list and shows that it opens a window. */
+.kc-ai-notes > .kc-acc-item[data-kc-acc-folds]:has(> .kc-acc-panel[hidden]) + .kc-drawer-row { border-block-start: 0; }
+.kc-ai .kc-drawer-row .kc-acc-sign::before { content: "→"; }
+@container (min-width: 40rem) {
+  .kc-ai { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .kc-ai-media { grid-column: 1 / span 6; }
+  .kc-ai-copy { grid-column: 7 / span 6; gap: var(--space-3); }
+  .kc-ai-notes { --kc-accordion: text; flex: 1 0 auto; gap: var(--space-2); }
+  .kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); } /* 24 between Problem and Method */
+  .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }                          /* at least 16 under Method */
+  .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
+}
+@container kc-episodes (min-width: 83.5rem) {
+  .kc-case-episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--kc-case-gap-frame); }
+  .kc-case-episodes-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .kc-case-episodes-grid > :last-child:nth-child(odd):not(:first-child) { margin-top: calc(var(--kc-case-gap-block) - var(--kc-case-gap-frame)); }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-media { grid-column: 1; }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-copy { grid-column: 2; gap: var(--space-3); }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-notes { --kc-accordion: text; flex: 1 0 auto; gap: var(--space-2); }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }
+  .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
+}
+.kc-compare-ph { position: absolute; inset: 0; }
+
+/* The prompt window: for each step the prompt, under it its reference frames, three in a row (one alone takes two
+   thirds). */
+.kc-ai-step + .kc-ai-step { margin-block-start: var(--space-4); }
 .kc-ai-prompt {
   /* Inter 14 on a muted surface; line breaks of the prompt are kept. */
   margin: 0;
@@ -210,42 +252,15 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.kc-ai-prompt.kc-case-ph { padding: 0; }
-.kc-ai-section--method { row-gap: var(--space-3); }
-.kc-ai-section--method > .kc-case-label { margin-bottom: calc(var(--space-2) * -1); }
-
-/* Rows of frames of ai-episode (Before, After; they keep this layout): one column, two from 30rem, then from
-   50rem one column per frame up to four; five and six frames make two rows of three, seven and eight two rows
-   of four. Never more than four in a row. (sequence, detail-grid, outcome-montage: .kc-case-rowgrid below.) */
-.kc-case-multi {
+.kc-ai-refs {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3) var(--kc-case-column-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
   align-items: start;
+  margin-block-start: var(--space-2);
 }
-@container (min-width: 30rem) {
-  .kc-case-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kc-case-multi .kc-case-frame { aspect-ratio: var(--shared); }
-}
-@container (min-width: 50rem) {
-  .kc-case-multi[data-n="3"], .kc-case-multi[data-n="5"], .kc-case-multi[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .kc-case-multi[data-n="4"], .kc-case-multi[data-n="7"], .kc-case-multi[data-n="8"], .kc-case-multi[data-n="9"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* Enlarged detail of a defect, under its frame, with its label. */
-.kc-case-crop { display: grid; row-gap: var(--space-half); margin-top: var(--space-2); }
-@container (min-width: 30rem) {
-  .kc-case-crop { max-inline-size: 60%; }
-}
-.kc-case-crop-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface-muted);
-  aspect-ratio: var(--r);
-}
-.kc-case-crop-frame img { position: absolute; display: block; max-width: none; }
-.kc-case-crop-label { margin: 0; }
+.kc-ai-refs > .kc-case-cell { margin-inline: 0; }
+.kc-ai-refs[data-n="1"] > .kc-case-cell { grid-column: span 2; }
 
 /* ======================================================================
    Remaining blocks. Neutral and unpolished on purpose: the full content in

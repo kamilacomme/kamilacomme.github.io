@@ -373,13 +373,16 @@ async function buildCasePage({ record, data }, locale) {
   };
   for (const [key, value] of Object.entries(fields)) html = html.replaceAll(`{{${key}}}`, escapeAttribute(value));
   // Pages built from a case file add the case tokens; the foundation route stays byte-identical.
+  const has = type => !!data?.chapters.some(c => c.blocks.some(block => block.type === type));
+  // Styles and behaviour of the reusable blocks (slider, accordion, side window) only where a block that uses them is
+  // on the page.
+  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
   html = html.replace('{{caseStyles}}', () => data
-    ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">' : '');
-  const hasMenu = data?.chapters.some(c => c.blocks.some(block => block.type === 'chapter-menu'));
-  const hasCarousel = data?.chapters.some(c => c.blocks.some(block => block.type === 'carousel'));
+    ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
+      + modules.map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  html = html.replace('{{caseScripts}}', () => (hasMenu ? '\n<script src="/scripts/case/chapter-menu.js"></script>' : '')
-    + (hasCarousel ? '\n<script src="/scripts/case/carousel.js"></script>' : ''));
+  const scripts = [...(has('chapter-menu') ? ['chapter-menu'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules];
+  html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
   const grid = record.preview
     ? `<div class="kc-case-grid kc-case-grid--preview" data-kc-case-grid>${'<span aria-hidden="true"></span>'.repeat(12)}</div>`

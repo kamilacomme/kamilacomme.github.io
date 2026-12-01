@@ -41,13 +41,12 @@
 /* Body text that continues the intro belongs to the same group; the first frame or row follows that text. */
 .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-title); }
 .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 + .kc-case-block { margin-top: var(--kc-case-gap-intro); }
-/* A chapter with AI episodes keeps its own rhythm (64 between its title and blocks) until it is redrawn. */
-.kc-case-chapter:has(> .kc-case-block--ai-episode) {
-  --kc-case-gap-title: var(--space-8);
-  --kc-case-gap-intro: var(--space-8);
-  --kc-case-gap-block: var(--space-8);
-  --kc-case-gap-frame: var(--space-3);
-}
+/* AI episodes stand in one group (styles/case-blocks.css, "ai-episode"): the intro step before it, the block step
+   after it. */
+.kc-case-chapter-title + .kc-case-episodes,
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-episodes { margin-top: var(--kc-case-gap-intro); }
+.kc-case-chapter > .kc-case-block + .kc-case-episodes,
+.kc-case-chapter > .kc-case-episodes + .kc-case-block { margin-top: var(--kc-case-gap-block); }
 
 /* ---------- Chapter menu ---------- */
 .kc-case-menu {

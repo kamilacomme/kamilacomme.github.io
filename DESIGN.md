@@ -217,6 +217,20 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Buttons:** 44px squares, 4px radius, above the row on the right. Mist with an Ink arrow; Slate on hover, Ink when pressed (white arrow); pink focus ring; a `--neutral-600` arrow at an edge. No border, no shadow.
 - **Motion (the only motion tokens of the case pages, Kamila 2026-11-29):** `--kc-case-motion-duration` 240ms and `--kc-case-motion-ease` `cubic-bezier(0.2, 0, 0, 1)` in `styles/case-tokens.css`, used only for the button state change and the scroll after a button or key press. Instant with reduced motion. No autoplay, no loop.
 
+### Before/after slider (case pages)
+- **Frame:** 3:4, 4px radius, two photos cropped at their focus; "before" left of a 2px white line, "after" right; a 44px round white handle with an Ink ↔ arrow.
+- **Labels:** Avant / Après (Before / After), 12px label, Ink on a white plate with a 4px radius, in the top corners.
+- **Behaviour:** click, drag, sideways swipe or tap; up and down swipes scroll the page; arrows on a hidden range input; pink focus ring on the frame. No motion.
+
+### Accordion (case pages)
+- Rows at least 44px, Inter 500 16px Ink, "+" or "−" at the right (an arrow "→" on a row that opens a window), Hairline Grey lines between rows. No shadow, no fill. All closed at first.
+
+### Side window (case pages)
+- A modal panel at the right edge, 560px or the whole screen if narrower, white, the page shaded as behind the legal windows. A fixed head with the title (Figtree 700, 24px) and the ✕ of the legal windows (32px Mist square in a 44px target); only the content scrolls. No slide-in motion.
+
+### AI episodes (case pages)
+- Under the chapter title and intro. On a wide screen (from about 1400px) two episodes per row, each a photo of 3 columns and its text of 3; narrower, one per row (photo 6 + text 6), and one column on a phone. Never centred between wide empty fields. In the paired rows every gap is 24px.
+
 ### Case frames and prompt box
 - **Frames:** 4px radius, Mist placeholder while loading, image cropped with its focus point.
 - **Prompt box:** 14px Inter on Mist, 16px padding, line breaks kept.

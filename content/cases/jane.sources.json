@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "note": "Source frame for each generated image, relative to the Jane source folder (default ~/Downloads/Jane). Sources are read only. An entry is a path, or {\"file\", \"crop\": {x, y, w, h}} (fractions) for a cropped copy. Only frames assigned to chapters are listed in \"images\"; \"unused\" lists frames taken off the page whose files stay in the repository.",
   "unused": {
-    "jane-identity-logo-construction": "logo/logo jane svg/main logo (construction lines).svg"
+    "jane-identity-logo-construction": "logo/logo jane svg/main logo (construction lines).svg",
+    "jane-designing-with-ai-error-moss-vertical": "Ошибки/текстуры/мох плохой.png",
+    "jane-designing-with-ai-result-moss-vertical": "Ошибки/текстуры/мох хороший.jpg"
   },
   "images": {
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
@@ -57,8 +59,6 @@
     "jane-designing-with-ai-error-face-vertical": "Ошибки/урашения и лицо/неправильно лицо верт.jpg",
     "jane-designing-with-ai-result-face-vertical": "Ошибки/урашения и лицо/правильно лицо верт.jpg",
     "jane-reveal-photo-model-behind-bag-vertical": "Extra generations idk if to use/Модель_за_бордовой_сумкой_млбил.jpg",
-    "jane-campaign-photo-back-blur": "Ошибки/текстуры/only back blur.jpg",
-    "jane-designing-with-ai-error-moss-vertical": "Ошибки/текстуры/мох плохой.png",
-    "jane-designing-with-ai-result-moss-vertical": "Ошибки/текстуры/мох хороший.jpg"
+    "jane-campaign-photo-back-blur": "Ошибки/текстуры/only back blur.jpg"
   }
 }

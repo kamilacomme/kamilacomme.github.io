@@ -276,46 +276,45 @@
             "en": "Problem.",
             "fr": "Problème."
           },
-          "before": [
-            {
-              "src": "example-designing-with-ai-error-face",
-              "alt": {
-                "en": "Alt error face",
-                "fr": "Alt error face FR"
-              },
-              "caption": {
-                "en": "Before.",
-                "fr": "Avant."
-              },
-              "crop": {
-                "x": 0.4,
-                "y": 0.1,
-                "w": 0.2,
-                "h": 0.2,
-                "label": {
-                  "en": "Face",
-                  "fr": "Visage"
-                }
-              }
+          "before": {
+            "src": "example-designing-with-ai-error-face",
+            "alt": {
+              "en": "Alt error face",
+              "fr": "Alt error face FR"
+            },
+            "caption": {
+              "en": "Before.",
+              "fr": "Avant."
             }
-          ],
+          },
           "method": {
             "en": "Method.",
             "fr": "Méthode."
           },
-          "prompt": {
-            "en": "Line one\nLine two",
-            "fr": "Ligne un\nLigne deux"
-          },
-          "after": [
+          "steps": [
             {
-              "src": "example-designing-with-ai-fixed-face",
-              "alt": {
-                "en": "Alt fixed face",
-                "fr": "Alt fixed face FR"
-              }
+              "prompt": "Line one",
+              "refs": [
+                {
+                  "src": "example-designing-with-ai-ref-face",
+                  "alt": {
+                    "en": "Alt ref face",
+                    "fr": "Alt ref face FR"
+                  }
+                }
+              ]
+            },
+            {
+              "prompt": "Line two"
             }
-          ]
+          ],
+          "after": {
+            "src": "example-designing-with-ai-fixed-face",
+            "alt": {
+              "en": "Alt fixed face",
+              "fr": "Alt fixed face FR"
+            }
+          }
         }
       ]
     },

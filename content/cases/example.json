@@ -444,42 +444,32 @@
             "en": "Placeholder text. The problem in one sentence.",
             "fr": "Texte provisoire. Le problème en une phrase."
           },
-          "before": [
-            {
-              "src": "example-designing-with-ai-error-moss",
-              "alt": {
-                "en": "Example frame: before",
-                "fr": "Cadre d’exemple : avant"
-              },
-              "crop": {
-                "x": 0.55,
-                "y": 0.2,
-                "w": 0.25,
-                "h": 0.3,
-                "label": {
-                  "en": "Placeholder crop label",
-                  "fr": "Légende provisoire du détail"
-                }
-              }
+          "before": {
+            "src": "example-designing-with-ai-error-moss",
+            "alt": {
+              "en": "Example frame: before",
+              "fr": "Cadre d’exemple : avant"
             }
-          ],
+          },
           "method": {
             "en": "Placeholder text. The method in one sentence.",
             "fr": "Texte provisoire. La méthode en une phrase."
           },
-          "prompt": {
-            "en": "Prompt line one\nPrompt line two",
-            "fr": "Ligne de prompt un\nLigne de prompt deux"
-          },
-          "after": [
+          "steps": [
             {
-              "src": "example-designing-with-ai-result-moss",
-              "alt": {
-                "en": "Example frame: after",
-                "fr": "Cadre d’exemple : après"
-              }
+              "prompt": "Prompt line one"
+            },
+            {
+              "prompt": "Prompt line two"
             }
-          ]
+          ],
+          "after": {
+            "src": "example-designing-with-ai-result-moss",
+            "alt": {
+              "en": "Example frame: after",
+              "fr": "Cadre d’exemple : après"
+            }
+          }
         }
       ]
     },

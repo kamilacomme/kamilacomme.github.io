@@ -14,6 +14,10 @@
 // A text-image whose text and frame stand side by side: the text is not taller than the frame (1px; `--prove` shows the
 // check catches a long text put in the page in the browser).
 // The 4 + 8 text-image and label-columns have a pass of their own around their container steps (640px and 1080px).
+// AI episodes (tests/case/ai-episode-geometry.cjs, tasks 22 and 22.1): layouts A, B, C on the grid lines (1px), one 3:4
+// frame size, the text never taller than its frame side by side (in A, 4px to spare), text levels, spacing ladder and the
+// three rules of the block (A excepted from rules 1 and 2); also on windows of their own, some as a touch iPad, with the
+// expected layout (`--prove` covers a long text, a side field and, on Jane, a tight text in A).
 // Carousel (tests/case/carousel-geometry.cjs, tasks 20 and 20.1): from 30rem one height, each frame H x its own
 // proportions, nothing cropped, verticals at most 5 columns and horizontals 8 (7 and 11 in a portrait window), the whole
 // block at most 80% of the window height (also on low windows: CAROUSEL_LOW); under 30rem one size between 3 of 4
@@ -22,9 +26,15 @@
 // "next" enabled; when every frame fits, no buttons and the row exactly as wide as the grid (it may then pass 80%). Its frames to the right load when the row is scrolled (behavior: tests/case/carousel-check.cjs).
 const { chromium } = require('playwright');
 const { probeCarousels, checkCarousel } = require('./carousel-geometry.cjs');
+const { probeEpisodes, checkEpisodes, layoutOf } = require('./ai-episode-geometry.cjs');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const CASE_ID = process.env.CASE_ID || 'jane';
+// Windows of task 22 for the AI episodes; the last two as a touch iPad.
+// [width, height, touch, layout the first episode of a page with two or more must take (task 22.1)].
+const EPISODE_WINDOWS = [[1440, 800, false, 'A'], [1280, 720, false, 'B'], [1180, 745], [1144, 700], [1100, 700], [820, 1100], [704, 1000], [703, 900], [393, 660], [360, 640], [320, 640], [1180, 820, true], [820, 1180, true],
+  [1180, 745, true, 'B'], [1366, 768, false, 'B'], [1366, 950, true, 'B'], [1376, 960, true, 'B'], [1396, 800, false, 'B'], [1400, 800, false, 'A'], [1440, 810, false, 'A'], [1470, 830, false, 'A'], [1512, 860, false, 'A'], [1536, 760, false, 'A'], [1728, 1000, false, 'A'], [1920, 1080, false, 'A']];
+const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const settle = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 const SIZES = [[320, 640], [360, 740], [393, 852], [500, 900], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
 // Low (and portrait) windows for the carousel's 80% rule and column limits (only the carousel is checked there).
@@ -45,7 +55,7 @@ const probe = () => {
       fileW: +((heroImg?.currentSrc.match(/-(\d+)\.webp$/) || [])[1] || 0),
       largest: !!heroImg && (heroImg.currentSrc.endsWith((heroImg.srcset || '').split(',').pop().trim().split(' ')[0].split('/').pop()) || (heroImg.parentElement.tagName === 'PICTURE' && heroImg.currentSrc.endsWith((heroImg.parentElement.querySelector('source')?.srcset || '').split(',').pop().trim().split(' ')[0].split('/').pop()))) },
     h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim()),
-    pairs: [], rows: [], broken: [],
+    pairs: [], broken: [],
   };
   const cells = parent => [...parent.querySelectorAll(':scope > .kc-case-cell')].map(c => {
     const f = [...c.querySelectorAll('.kc-case-frame')].find(vis);
@@ -56,10 +66,9 @@ const probe = () => {
   out.clientWidth = document.documentElement.clientWidth;
   out.margin = parseFloat(getComputedStyle(document.querySelector('.kc-case-chapter')).paddingLeft);
   document.querySelectorAll('.kc-case-pair').forEach(el => { const c = cells(el); out.pairs.push({ container: el.parentElement.clientWidth, authored: el.hasAttribute('data-authored'), uneq: el.hasAttribute('data-uneq'), mobilePair: el.dataset.mobile === 'pair', perLine: lineCount(c), cells: c }); });
-  document.querySelectorAll('.kc-case-row').forEach(el => { const c = cells(el); out.rows.push({ container: el.parentElement.clientWidth, n: +el.dataset.n, cols: getComputedStyle(el).gridTemplateColumns.split(' ').length, cells: c, perRow: new Set(c.filter(Boolean).map(v => Math.round(v.x))).size }); });
   out.fullFrames = [...document.querySelectorAll('.kc-case-full')].map(el => { const img = el.querySelector('img'); const c = (img?.srcset || '').split(',').pop().trim().split(' ')[0]; return { fit: el.dataset.fit, w: el.querySelector('.kc-case-frame').getBoundingClientRect().width, largestW: +((c.match(/-(\d+)\.webp$/) || [])[1] || 0), src: img?.currentSrc ?? '' }; });
   document.querySelectorAll('.kc-case-block img').forEach(img => {
-    if (!vis(img) || !img.closest('.kc-case-frame, .kc-case-crop-frame, .kc-case-hero-media')) return;
+    if (!vis(img) || !img.closest('.kc-case-frame, .kc-compare-layer, .kc-case-hero-media')) return;
     if (img.closest('.kc-case-hero-media')) return;
     // File width from the name (-<width>.webp); "largest" = the biggest file the page offers for this image.
     const src = img.currentSrc || img.src;
@@ -67,7 +76,10 @@ const probe = () => {
     const fileW = +((src.match(/-(\d+)\.webp$/) || [])[1] || 0);
     const candidates = (img.srcset || '').split(',').map(c => c.trim().split(' ')[0]).filter(Boolean);
     const largestW = +((candidates.at(-1) || '').match(/-(\d+)\.webp$/) || [])[1] || fileW;
-    out.broken.push({ src, ok: img.complete && img.naturalWidth > 0, fileW, largestW, sketch: /-sketch-/.test(src), largest: !candidates.length || src.endsWith(candidates.at(-1).split('/').pop()), rendered: img.getBoundingClientRect().width });
+    // A before/after frame crops its photo to 3:4 (cover): a photo wider than that is drawn wider than the frame.
+    const box = img.getBoundingClientRect();
+    const rendered = img.closest('.kc-compare-layer') && img.naturalHeight ? Math.max(box.width, box.height * img.naturalWidth / img.naturalHeight) : box.width;
+    out.broken.push({ src, ok: img.complete && img.naturalWidth > 0, fileW, largestW, sketch: /-sketch-/.test(src), largest: !candidates.length || src.endsWith(candidates.at(-1).split('/').pop()), rendered });
   });
   // Remaining blocks: grid columns and cell sizes, measured on the page.
   const blockOf = el => el.closest('.kc-case-block').clientWidth;
@@ -159,9 +171,34 @@ const probe = () => {
     const before = failures.length;
     if (had) tallText('prove fr 1440x900 (long text put in the browser)', await p.evaluate(probe));
     const caught = failures.splice(before);
-    await ctx.close(); await b.close();
+    // The AI episodes (task 22): a text taller than its frame (layouts A and B) and a side field (a narrow, centred
+    // episode), each put into a copy of the page in the browser, must be reported.
+    const episodeProofs = [];
+    for (const [w, h, name, expect, break_] of [
+      [1440, 900, 'A long text', /is taller than its frame/, () => { document.querySelector('.kc-ai [data-kc-acc-panel]').innerHTML = Array.from({ length: 14 }, () => '<p class="kc-case-text">Texte de contrôle très long pour vérifier que la hauteur du texte dépasse celle de la photo voisine.</p>').join(''); }],
+      [820, 1100, 'B long text', /is taller than its frame/, () => { document.querySelector('.kc-ai [data-kc-acc-panel]').innerHTML = Array.from({ length: 14 }, () => '<p class="kc-case-text">Texte de contrôle très long pour vérifier que la hauteur du texte dépasse celle de la photo voisine.</p>').join(''); }],
+      [1920, 1080, 'A side field', /rule 3/, () => { document.querySelector('.kc-case-episodes').style.cssText = 'padding-inline:20px'; }],
+      // Two per row only: a text left with 2px to spare in its frame. A page with one episode has no such row.
+      ...(CASE_ID === 'jane' ? [[1440, 900, 'A tight text', /to spare/, () => { const ai = document.querySelectorAll('.kc-ai')[2], panel = [...ai.querySelectorAll('[data-kc-acc-panel]')].at(-1), row = ai.querySelector('[data-kc-drawer-open]'); panel.style.paddingBottom = `${row.getBoundingClientRect().top - panel.getBoundingClientRect().bottom - 18}px`; }]] : []),
+      [820, 1100, 'B side field', /rule 3/, () => { for (const el of document.querySelectorAll('.kc-ai')) el.style.cssText = 'padding-inline:60px'; for (const el of document.querySelectorAll('.kc-case-episodes')) el.style.paddingInline = '60px'; }],
+      [393, 660, 'C side field', /rule 3/, () => { for (const el of document.querySelectorAll('.kc-ai')) el.style.cssText = 'max-width:260px;margin-inline:auto'; }],
+    ]) {
+      const c2 = await b.newContext({ viewport: { width: w, height: h } }); const p2 = await c2.newPage();
+      await load(p2, `${BASE}/cases/${CASE_ID}/`);
+      if (!(await p2.locator('.kc-ai').count())) { await c2.close(); break; }
+      const clean = []; checkEpisodes(await p2.evaluate(probeEpisodes), msg => clean.push(msg));
+      await p2.evaluate(break_); await settle(p2);
+      const found = []; checkEpisodes(await p2.evaluate(probeEpisodes), msg => found.push(msg));
+      const hit = found.filter(msg => expect.test(msg));
+      episodeProofs.push({ name, ok: !clean.length && hit.length > 0, text: `${w}x${h} ${name}: ${clean.length ? `the page already fails (${clean[0]})` : hit[0] ?? 'NOT caught'}` });
+      await c2.close();
+    }
+    await b.close();
     console.log(had ? (caught.length ? `prove: caught\n${caught.join('\n')}` : 'prove: NOT caught') : 'prove: no text-image on this page');
-    process.exit(had && caught.length ? 0 : 1);
+    episodeProofs.forEach(x => console.log(`prove (episodes) ${x.ok ? 'caught' : 'FAILED'}: ${x.text}`));
+    // A page without a text-image (Jane) proves only the episode checks.
+    const splitOk = had ? caught.length > 0 : episodeProofs.length > 0;
+    process.exit(splitOk && episodeProofs.every(x => x.ok) ? 0 : 1);
   }
   const COLUMN_SIZES = [320, 393, 500, 600, 703, 704, 768, 863, 864, 1024, 1129, 1130, 1143, 1144, 1180, 1280, 1440, 1920];
   let columnBlocks = 0;
@@ -211,6 +248,8 @@ const probe = () => {
       }
       const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 0) fail(`${lang} ${w}px`, `overflow ${overflow}px`);
+      await p.evaluate(() => window.scrollTo(0, 0)); await settle(p);
+      checkEpisodes(await p.evaluate(probeEpisodes), msg => fail(`${lang} ${w}x900`, `ai-episode ${msg}`));
     }
     await ctx.close();
   }
@@ -220,7 +259,8 @@ const probe = () => {
       const where = `${lang} ${w}x${h}`;
       const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
       await load(p, url);
-      const m = await p.evaluate(probe); m.carousels = await p.evaluate(probeCarousels); rows.push({ lang, w, h, ...m });
+      const m = await p.evaluate(probe); m.carousels = await p.evaluate(probeCarousels); m.episodes = await p.evaluate(probeEpisodes); rows.push({ lang, w, h, ...m });
+      checkEpisodes(m.episodes, msg => fail(where, `ai-episode ${msg}`));
       if (m.overflow > 0) fail(where, `overflow ${m.overflow}px`);
       if (!m.hero) fail(where, 'no hero'); else {
         if (m.hero.y < m.navBottom - 0.5) fail(where, `hero top ${m.hero.y} under the Navbar (${m.navBottom})`);
@@ -251,14 +291,6 @@ const probe = () => {
         const want = pr.container >= 480 ? 2 : 1;
         if (pr.perLine !== want) fail(where, `pair in ${pr.container}px has ${pr.perLine} per line, expected ${want}`);
         if (pr.perLine === 2) sameSize(where, `pair ${pr.container}px`, pr.cells);
-      }
-      // ai-episode rows keep their own scheme: 1 column, 2 from 480px, then 3 for 3/5/6 frames, 4 for 4/7+ (never more than 4).
-      const colsFor = (n, c) => (c < 480 ? 1 : c < 800 || n <= 2 ? 2 : [3, 5, 6].includes(n) ? 3 : 4);
-      for (const r of m.rows) {
-        const want = colsFor(r.n, r.container);
-        if (r.cols !== want) fail(where, `row (${r.n}) in ${r.container}px has ${r.cols} columns, expected ${want}`);
-        if (r.perRow > 4 || r.cols > 4) fail(where, `row (${r.n}) has more than four frames in a line`);
-        if (r.cols > 1) sameSize(where, `row (${r.n}) ${r.container}px`, r.cells);
       }
       for (const g of m.grids) {
         const c = g.container;
@@ -348,7 +380,9 @@ const probe = () => {
     if (wide.grids.some(g => g.kind === 'trio' && !g.authored) && !wide.grids.some(g => g.kind === 'trio' && g.perLine === 3)) fail(where, 'the full-width page does not show a three-column row');
     if (wide.splits.length && !wide.splits.some(x => !x.stacked)) fail(where, 'the full-width page does not show a side-by-side split');
     if (!narrow.pairs.every(x => x.perLine === (x.mobilePair ? 2 : 1))) fail(where, 'pairs in a 340px column are not one column (two only for mobile: pair)');
-    if (!narrow.rows.every(x => x.cols === 1)) fail(where, 'ai-episode rows in a 340px column did not stack');
+    // In the narrow column the AI episodes take layout C: the text under the frame, Problem and Method folded.
+    const stacked = await p.evaluate(probeEpisodes);
+    if (stacked.some(c => c.episodes.some(e => e.copy.y < e.frame.bottom - .5 || e.items.some(i => !i.folds) || e.frame.w > c.wrap + 1))) fail(where, 'ai-episode in a 340px column did not stack into layout C');
     if (!narrow.splits.every(x => x.stacked)) fail(where, 'split did not follow the 340px column');
     for (const g of narrow.grids) {
       if (g.container >= 480) continue;
@@ -359,7 +393,19 @@ const probe = () => {
     // Phone carousel (task 20.1) in the 340px column of a 900px-high window: the 80% limit does not bind, so the frame is
     // the column minus 20px.
     if (narrow.carousels.some(c => Math.abs(c.frames[0].w - (c.block.w - 20)) > 1)) fail(where, 'carousel in the 340px column is not the column minus 20px');
-    rows.push({ lang, container: '340px column on 1440', pairs: narrow.pairs.map(x => x.perLine), rows: narrow.rows.map(x => x.cols), grids: narrow.grids.map(g => `${g.kind}:${g.perLine}`) });
+    rows.push({ lang, container: '340px column on 1440', pairs: narrow.pairs.map(x => x.perLine), grids: narrow.grids.map(g => `${g.kind}:${g.perLine}`) });
+    await ctx.close();
+  }
+  // The windows of the AI episodes, some as a touch iPad.
+  for (const lang of ['fr', 'en']) for (const [w, h, touch, layout] of EPISODE_WINDOWS) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, ...(touch ? { hasTouch: true, isMobile: true, userAgent: IPAD_UA } : {}) }); const p = await ctx.newPage();
+    await load(p, `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`);
+    const where = `${lang} ${w}x${h}${touch ? ' touch' : ''}`;
+    const measured = await p.evaluate(probeEpisodes);
+    checkEpisodes(measured, msg => fail(where, `ai-episode ${msg}`));
+    for (const m of measured) if (layout && m.episodes.length > 1 && layoutOf(m, 0) !== layout) fail(where, `ai-episode layout ${layoutOf(m, 0)} (group ${m.wrap.toFixed(1)}px), expected ${layout}`);
+    const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflow > 0) fail(where, `overflow ${overflow}px`);
     await ctx.close();
   }
   // Low windows: the carousel only (its 80% rule and geometry).
@@ -379,9 +425,9 @@ const probe = () => {
     const k = i.src.split('/').pop(); soft[k] = Math.max(soft[k] ?? 0, +(i.rendered / i.fileW).toFixed(2));
   }));
   const maxUp = Math.max(1, ...Object.values(soft));
-  const summary = { viewports: SIZES.length * 2, lowCarouselWindows: CAROUSEL_LOW.length * 2, containerTests: 2, columnBlockMeasures: columnBlocks, failures, carouselNotes, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
+  const summary = { viewports: SIZES.length * 2, lowCarouselWindows: CAROUSEL_LOW.length * 2, episodeWindows: EPISODE_WINDOWS.length * 2, containerTests: 2, columnBlockMeasures: columnBlocks, failures, carouselNotes, sourceLimitedFrames: soft, maxRenderedOverNatural: maxUp };
   if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ summary, rows }, null, 2) + '\n');
-  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN) + ${summary.lowCarouselWindows} low carousel windows + ${columnBlocks} column-block measures, ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
+  console.log(`case blocks (${CASE_ID}): ${summary.viewports} viewports + ${summary.containerTests} container tests (FR+EN) + ${summary.lowCarouselWindows} low carousel windows + ${summary.episodeWindows} AI-episode windows + ${columnBlocks} column-block measures, ${failures.length} failure(s); ${Object.keys(soft).length} frame(s) drawn wider than their source file at 1x density, at most ${maxUp}× (soft on a wide screen, listed in the report)`);
   carouselNotes.forEach(n => console.log('NOTE carousel edge', n));
   failures.forEach(f => console.log('FAIL', f));
   process.exit(failures.length ? 1 : 0);

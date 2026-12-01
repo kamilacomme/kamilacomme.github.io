@@ -3,18 +3,22 @@
 // outcome-montage, carousel, label-columns (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
 // all blocks except hero-reveal and ai-episode place their frames and text on the 12-column
-// grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen.
+// grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen;
+// ai-episode has its own grid and uses the reusable slider, accordion and side window of case-components.mjs.
 // Text never comes from here except the small fixed labels of ai-episode (LABELS).
 // Missing text or images marked as placeholders render as quiet skeletons, so a draft
 // shows its final layout; the publication gate keeps them off a published page.
 
 import { AUX_ROLES, perRowFor, roleOf } from './case-layout.mjs';
 import { carouselNumbers, carouselStyle } from './case-carousel.mjs';
+import { accordionMarkup, compareMarkup, drawerMarkup } from './case-components.mjs';
 
 const LABELS = {
-  fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après' },
-  en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After' },
+  fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après', close: 'Fermer' },
+  en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After', close: 'Close' },
 };
+// ai-episode: the shape of the before/after frame (width / height).
+const EPISODE_RATIO = 3 / 4;
 // Fixed words of the carousel (buttons, region and position for assistive technology; nothing is shown on screen).
 const CAROUSEL = {
   fr: { role: 'carrousel', name: 'Galerie d’images', track: 'Images', item: 'image', prev: 'Image précédente', next: 'Image suivante', position: n => `${n} sur {m}`, status: 'Image {n} sur {m}' },
@@ -47,6 +51,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   const esc = escapeText, attr = escapeAttribute;
   const ui = LABELS[locale];
   let carousels = 0;
+  let episodes = 0;
   const info = name => (name ? manifest[name] : undefined);
   const dimsOf = (image, name) => {
     const entry = info(name);
@@ -134,16 +139,6 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return { html: `${open}${f.html}${caption(image.caption)}${extra}</figure>`, dims: f.dims };
   }
 
-  function cropOf(image) {
-    const c = image.crop, entry = info(image.src);
-    if (!c || c.placeholder || !entry?.width) return '';
-    const ratio = `${(c.w * entry.width).toFixed(2)} / ${(c.h * entry.height).toFixed(2)}`;
-    const label = text(c.label, 'p', 'kc-case-caption kc-case-crop-label');
-    const pos = `width:${(100 / c.w).toFixed(3)}%;height:${(100 / c.h).toFixed(3)}%;left:${(-c.x / c.w * 100).toFixed(3)}%;top:${(-c.y / c.h * 100).toFixed(3)}%`;
-    return `<div class="kc-case-crop"><div class="kc-case-crop-frame" style="--r:${ratio};max-inline-size:${Math.round(c.w * entry.widths.at(-1) * MAX_STRETCH)}px">`
-      + `<img src="/assets/cases/${caseId}/${image.src}-${entry.widths.at(-1)}.webp" style="${pos}" width="${entry.width}" height="${entry.height}" alt="" loading="lazy" decoding="async"></div>${label}</div>`;
-  }
-
   /** Palette captions: a short article or preposition is tied to the next word with a no-break space (words unchanged). */
   const HANGING = /(?<=^|[\s(«])(le|la|les|un|une|des|de|du|à|au|aux|en|et|ou|ni|y|a|an|the|of|to|in|on|at|and|or|is|as|by) +/gi;
   const noHang = str => str.replace(HANGING, '$1\u00A0');
@@ -153,13 +148,27 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     if (t) return t.text.split(/\n{2,}/).map(part => `<p class="${className}"${langAttr(t)}>${esc(transform(part))}</p>`).join('');
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
-  /** A row of figures whose cells share one size (see styles/case-blocks.css, .kc-case-row). */
-  function rowOf(images, withCrops = false) {
-    // `sizes` follows the row's columns: one per frame from a 50rem container.
-    const wide = images.length >= 3 ? `(min-width: 800px) ${Math.round(100 / images.length)}vw, ` : '';
-    const sizes = `${wide}(min-width: 500px) 50vw, 100vw`;
-    const cells = images.map(image => figure(image, sizes, withCrops ? cropOf(image) : '', { cap: false }));
-    return `<div class="kc-case-row kc-case-multi" data-n="${images.length}" style="--shared:${sharedRatio(cells.map(c => c.dims))};${capStyle(capOf(images))}">${cells.map(c => c.html).join('')}</div>`;
+  /**
+   * The widest an ai-episode frame may be drawn: the frame crops its photo to 3:4 (object-fit: cover), so the photo is
+   * enlarged by its width or by its height; neither past 1.15x the largest file. One value for all episodes given.
+   */
+  function episodeCap(blocks) {
+    const limits = blocks.flatMap(block => [block.before, block.after]).map(image => {
+      const entry = info(image?.src);
+      return entry?.width ? entry.widths.at(-1) * Math.min(1, entry.height / entry.width * EPISODE_RATIO) : null;
+    }).filter(Boolean);
+    return limits.length ? Math.floor(Math.min(...limits) * MAX_STRETCH) : null;
+  }
+  /** One side of the before/after slider. */
+  function compareSide(image) {
+    const entry = info(image.src);
+    // A photo wider than 3:4 is drawn wider than its frame (cover), and `sizes` asks for that width.
+    const over = entry?.width ? Math.max(1, entry.width / entry.height / EPISODE_RATIO) : 1;
+    const vw = part => `${Math.round(part * over)}vw`;
+    const html = !entry || image.placeholder
+      ? `<div class="kc-case-ph kc-compare-ph" aria-hidden="true" data-placeholder></div>`
+      : imgTag(image, image.src, { sizes: `(min-width: 1130px) ${vw(37)}, (min-width: 704px) ${vw(52)}, ${vw(100)}` });
+    return { html, style: focusStyle(image) };
   }
   /**
    * Flags of a row of frames for the stylesheet. With authored spans: `data-authored`; when the widths differ the
@@ -252,18 +261,36 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       return shared ? `<div class="kc-case-stack kc-case-stack--caption kc-case-cols">${pair}${shared}</div>` : pair;
     },
 
-    'ai-episode'(block) {
-      // Section labels (Problem / Before / Method / After) are plain text, not headings: the episode title is the only heading.
+    /** `run` = the ai-episode blocks that stand together (one frame limit for all of them). */
+    'ai-episode'(block, meta, { run = [block] } = {}) {
+      // Problem and Method are labels, not headings: the episode title is the heading (h3). Source order is the reading
+      // order: the frame, the title, Problem, Method, the prompt.
+      const n = ++episodes;
+      const title = pick(block.title, locale);
       const titleHtml = text(block.title, 'h3', 'kc-ai-title');
-      const section = (key, body) => `<section class="kc-ai-section kc-ai-section--${key}"><p class="kc-case-label">${esc(ui[key])}</p>${body}</section>`;
-      const prompt = block.prompt ? text(block.prompt, 'p', 'kc-ai-prompt', 'kc-ai-prompt') : '';
-      return `<article class="kc-ai">`
-        + titleHtml
-        + section('problem', text(block.problem, 'p', 'kc-case-text'))
-        + section('before', rowOf(block.before, true))
-        + section('method', text(block.method, 'p', 'kc-case-text') + prompt)
-        + section('after', rowOf(block.after))
-        + `</article>`;
+      const cap = episodeCap(run);
+      const compare = compareMarkup({
+        before: compareSide(block.before), after: compareSide(block.after), labels: ui,
+        name: `${ui.before} / ${ui.after}${title ? `: ${title.text}` : ''}`,
+        style: cap ? `--cmp-cap:${cap}px;` : '', esc, attr,
+      });
+      const notes = accordionMarkup(['problem', 'method'].map(key => ({
+        id: `kc-ai-${n}-${key}`, head: esc(ui[key]), panel: text(block[key], 'p', 'kc-case-text'),
+      })));
+      // The prompts are what was sent to the image generator: English in both versions, word for word. The reference
+      // frames of a step stand under its prompt.
+      const steps = (block.steps ?? []).map(step => {
+        const refs = (step.refs ?? []).map(image => figure(image, (step.refs.length === 1 ? '(max-width: 560px) 66vw, 360px' : '(max-width: 560px) 33vw, 180px')).html).join('');
+        return `<div class="kc-ai-step"><p class="kc-ai-prompt" lang="en">${esc(step.prompt)}</p>`
+          + `${refs ? `<div class="kc-ai-refs" data-n="${step.refs.length}">${refs}</div>` : ''}</div>`;
+      }).join('');
+      const prompt = steps ? drawerMarkup({
+        id: `kc-ai-${n}-window`, label: esc(ui.prompt),
+        title: `${title ? `<span${langAttr(title)}>${esc(title.text)}</span> · ` : ''}${esc(ui.prompt)}`,
+        closeName: ui.close, body: steps, attr,
+      }) : '';
+      return `<article class="kc-ai"><div class="kc-ai-media">${compare}</div>`
+        + `<div class="kc-ai-copy">${titleHtml}<div class="kc-ai-notes">${notes}${prompt}</div></div></article>`;
     },
 
     'text-6'(block) {

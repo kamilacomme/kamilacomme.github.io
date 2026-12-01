@@ -8,6 +8,7 @@ import { checkCases } from '../../scripts/content/case-data.mjs';
 import { CAROUSEL_REFERENCE, layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
 import { carouselHeight, carouselNumbers, carouselPhoneWidth } from '../../scripts/content/case-carousel.mjs';
 import { createBlockRenderer } from '../../scripts/content/case-blocks.mjs';
+import { renderCaseContent } from '../../scripts/content/case-render.mjs';
 
 const read = async file => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
 const example = await read('./fixtures/case-example.json');
@@ -62,7 +63,8 @@ test('structure errors fail the general check', () => {
   const broken = clone(example);
   broken.chapters[2].blocks[1].images.pop();
   broken.chapters[3].blocks[0].images[0].src = 'Jane Photo.png';
-  broken.chapters[4].blocks[0].before[0].crop.w = 0.9;
+  // A zoomed crop belongs to the images of other blocks (ai-episode takes none since task 22).
+  broken.chapters[2].blocks[0].image.crop = { x: 0.4, y: 0.1, w: 0.9, h: 0.2, label: { en: 'Face', fr: 'Visage' } };
   broken.chapters[5].blocks.push({ type: 'image-carousel' });
   const errors = validateCaseFormat(broken);
   assert.ok(errors.some(e => e.includes('needs at least 2 image(s)')), errors.join('\n'));
@@ -82,12 +84,48 @@ test('Jane has its final content: it passes the general and the publication chec
   assert.deepEqual(validateCasePublication(jane, allFiles), []);
 });
 
-test('ai-episode: refs is an optional list of images', () => {
-  const episode = jane.chapters.find(c => c.id === 'designing-with-ai').blocks.find(b => b.type === 'ai-episode' && b.refs);
-  assert.ok(episode.refs.length > 0);
-  const broken = structuredClone(jane);
-  broken.chapters.find(c => c.id === 'designing-with-ai').blocks.find(b => b.refs).refs = 'sketch.png';
-  assert.ok(validateCaseFormat(broken, { id: 'jane' }).some(e => e.includes('refs') && e.includes('list of images')));
+test('ai-episode: steps is an optional list; a step has a prompt and an optional list of reference images', () => {
+  const episodes = data => data.chapters.find(c => c.id === 'designing-with-ai').blocks.filter(b => b.type === 'ai-episode');
+  const withRefs = data => episodes(data).find(e => e.steps?.some(step => step.refs));
+  assert.ok(withRefs(jane).steps.find(step => step.refs).refs.length > 0);
+  const errorsFor = change => { const broken = structuredClone(jane); change(withRefs(broken)); return validateCaseFormat(broken, { id: 'jane' }); };
+  assert.ok(errorsFor(e => { e.steps[0].refs = 'sketch.png'; }).some(e => e.includes('refs') && e.includes('list of images')));
+  assert.deepEqual(errorsFor(e => { delete e.steps; }), []);
+  assert.ok(errorsFor(e => { e.steps = []; }).some(e => e.includes('.steps: must be a non-empty list')));
+  assert.ok(errorsFor(e => { e.steps[0].prompt = { en: 'x', fr: 'y' }; }).some(e => e.includes('.prompt: must be the English prompt as a non-empty string')));
+  assert.ok(errorsFor(e => { e.steps[0].prompt = ' '; }).some(e => e.includes('.prompt: must be the English prompt')));
+  assert.ok(errorsFor(e => { e.steps[0].note = 'x'; }).some(e => e.includes('unknown field "note" in a step')));
+  assert.ok(errorsFor(e => { e.prompt = { en: 'x', fr: 'x' }; }).some(e => e.includes('unknown field "prompt" for ai-episode')));
+  assert.ok(errorsFor(e => { e.refs = []; }).some(e => e.includes('unknown field "refs" for ai-episode')));
+});
+
+test('ai-episode: exactly one "before" and one "after" image, without crop, art or SVG', () => {
+  const errorsFor = change => { const broken = structuredClone(jane); change(broken.chapters.find(c => c.id === 'designing-with-ai').blocks.find(b => b.type === 'ai-episode')); return validateCaseFormat(broken, { id: 'jane' }); };
+  assert.ok(errorsFor(e => { e.before = [e.before, e.before]; }).some(e => e.includes('.before: must be one image object, not a list')));
+  assert.ok(errorsFor(e => { delete e.after; }).some(e => e.includes('"after" is required for ai-episode')));
+  assert.ok(errorsFor(e => { e.before.crop = { x: 0, y: 0, w: 0.5, h: 0.5, label: { en: 'z', fr: 'z' } }; }).some(e => e.includes('.before.crop: ai-episode takes no "crop"')));
+  assert.ok(errorsFor(e => { e.after.crop = { placeholder: true }; }).some(e => e.includes('.after.crop: ai-episode takes no "crop"')));
+  assert.ok(errorsFor(e => { e.after.art = { horizontal: e.after.src, vertical: e.after.src }; delete e.after.src; }).some(e => e.includes('no art-direction pair')));
+  assert.ok(errorsFor(e => { e.before.format = 'svg'; }).some(e => e.includes('not SVG')));
+});
+
+test('ai-episode: the page has the slider, the folding texts and the window; consecutive episodes are one group', () => {
+  const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
+  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode', 'principles-list']);
+  assert.equal(chapter.blocks[0].span, 6);
+  const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-outcome"'));
+  assert.equal((html.match(/class="kc-case-episodes"/g) ?? []).length, 1);
+  assert.ok(!html.includes('kc-case-lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
+  assert.deepEqual([...html.matchAll(/class="kc-ai-title"[^>]*>([^<]*)</g)].map(m => m[1].replace(/\u00a0/g, ' ')),
+    ['Sac et lanières', 'Matières : le basalte', 'L\'héroïne', 'Gravité et contact'], 'the order of the rows');
+  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-ai"') && html.lastIndexOf('class="kc-ai"') < html.indexOf('kc-case-principles'), 'title, intro, episodes, principles');
+  assert.equal((html.match(/data-kc-compare>/g) ?? []).length, 4);
+  assert.equal((html.match(/<dialog /g) ?? []).length, 4);
+  assert.equal((html.match(/class="kc-ai-prompt" lang="en"/g) ?? []).length, 6, 'one prompt box per step');
+  assert.ok(html.includes('aria-label="Avant / Après: Sac et lanières"'));
+  assert.deepEqual(chapter.blocks.filter(b => b.type === 'ai-episode').map(b => b.steps.map(step => (step.refs ?? []).map(r => r.src.replace('jane-designing-with-ai-ref-', '')))),
+    [[['sketch-folded-three-quarter', 'sketch-folded-front-back', 'sketch-folded-side']], [[]], [['model-front-face'], ['hand-with-ring']], [[], []]]);
 });
 
 test('index: a draft must stay noindex; content:check passes with Jane as a draft', async () => {
@@ -104,10 +142,10 @@ test('focus points, pending crops and montage repeats', () => {
   const c = clone(example);
   c.chapters[2].blocks[0].image.focus = { x: 0.5, y: 0.2 };
   c.chapters[2].blocks[0].image.focusMobile = { x: 0.4, y: 0.25 };
-  c.chapters[4].blocks[0].before[0].crop = { placeholder: true };
+  c.chapters[2].blocks[0].image.crop = { placeholder: true };
   c.chapters[6].blocks[0].images[0].src = 'example-campaign-detail-buckle';
   assert.deepEqual(validateCaseFormat(c), []);
-  assert.ok(validateCasePublication(c, allFiles).some(e => e.includes('before[0].crop: is a placeholder')));
+  assert.ok(validateCasePublication(c, allFiles).some(e => e.includes('chapters[2].blocks[0].image.crop: is a placeholder')));
   const bad = clone(example);
   bad.chapters[2].blocks[0].image.focus = { x: 2, y: 0 };
   bad.chapters[2].blocks[1].images[0].src = 'example-campaign-detail-buckle';
@@ -172,7 +210,7 @@ test('span: columns of 12 on frames and text columns, "bleed" only for image-ful
   badNature.blocks[1].images[1].span = 'bleed';
   badNature.blocks[2].span = 'bleed';
   bad.chapters[0].blocks[0].image.span = 6;
-  bad.chapters.find(ch => ch.id === 'designing-with-ai').blocks[0].after[0].span = 6;
+  bad.chapters.find(ch => ch.id === 'designing-with-ai').blocks[0].after.span = 6;
   bad.chapters.find(ch => ch.id === 'campaign').blocks[0].span = 6;
   const errors = validateCaseFormat(bad);
   assert.ok(errors.some(e => e.includes('images[0].span: must be one of 3, 4, 6, 8, 12')), errors.join('\n'));

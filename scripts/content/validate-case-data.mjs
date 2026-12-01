@@ -32,7 +32,9 @@ export const BLOCK_TYPES = {
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },
   'palette-swatches': { swatches: 'swatches', text: 'L?', span: 'span?' },
-  'ai-episode': { title: 'L', problem: 'L', before: { kind: 'I[]', min: 1 }, method: 'L', prompt: 'L?', refs: 'I[]?', after: { kind: 'I[]', min: 1 } },
+  // One "before" and one "after" frame in a 3:4 slider; the prompt in steps, each with its own reference frames
+  // (task 22; docs/case-format.md, "ai-episode").
+  'ai-episode': { title: 'L', problem: 'L', before: 'I', method: 'L', steps: 'steps?', after: 'I' },
   'sequence': { images: { kind: 'I[]', min: 2 }, caption: 'L?', span: 'span?' },
   'detail-grid': { items: 'details' },
   'principles-list': { items: 'principles' },
@@ -90,6 +92,11 @@ function checkImage(image, where, report, ctx) {
     if (typeof name !== 'string' || !KEBAB.test(name)) report.add(where, `image name "${name}" must be latin kebab-case without extension`);
     else if (!name.startsWith(prefix) || name.slice(prefix.length).split('-').length < (ctx.anyChapter ? 3 : 2)) report.add(where, `image name "${name}" must be ${ctx.anyChapter ? `${prefix}<chapter>-` : prefix}<role>-<description>`);
   }
+  if (ctx.blockType === 'ai-episode') {
+    if (image.crop !== undefined) report.add(`${where}.crop`, 'ai-episode takes no "crop" (task 22: one "before" and one "after" frame in a 3:4 slider; use "focus")');
+    if (image.art !== undefined) report.add(`${where}.art`, 'ai-episode takes no art-direction pair (one frame at every width)');
+    if (image.format === 'svg') report.add(`${where}.format`, 'ai-episode frames are photographs, not SVG');
+  }
   if (ctx.blockType === 'carousel') {
     for (const key of CAROUSEL_IMAGE_EXCLUDED) if (image[key] !== undefined) report.add(`${where}.${key}`, `a carousel frame takes no "${key}" (one frame height and one phone cell for the whole carousel)`);
   } else if (image.span !== undefined) {
@@ -134,7 +141,21 @@ function checkField(kind, value, where, report, ctx) {
   const spec = typeof kind === 'string' ? { kind } : kind;
   switch (spec.kind) {
     case 'L': return checkLocalized(value, where, report);
-    case 'I': return checkImage(value, where, report, ctx);
+    case 'I': return Array.isArray(value)
+      ? report.add(where, 'must be one image object, not a list')
+      : checkImage(value, where, report, ctx);
+    case 'steps': {
+      // The prompt in the order it was used. A prompt is the English text sent to the image generator: a plain string,
+      // shown word for word with lang="en" in both versions. "refs" are the frames sent with that step.
+      if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list of {"prompt": "…", "refs"?: [images]}');
+      return value.forEach((step, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(step)) return report.add(at, 'must be an object {"prompt": "…", "refs"?: [images]}');
+        for (const key of Object.keys(step)) if (!['prompt', 'refs'].includes(key)) report.add(at, `unknown field "${key}" in a step`);
+        if (typeof step.prompt !== 'string' || !step.prompt.trim()) report.add(`${at}.prompt`, 'must be the English prompt as a non-empty string');
+        if (step.refs !== undefined) checkField({ kind: 'I[]', min: 1 }, step.refs, `${at}.refs`, report, ctx);
+      });
+    }
     case 'I[]': {
       if (!Array.isArray(value)) return report.add(where, 'must be a list of images');
       if (spec.min !== undefined && value.length < spec.min) report.add(where, `needs at least ${spec.min} image(s)`);

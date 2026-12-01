@@ -32,10 +32,22 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const chapter = c => {
     const anchor = chapterAnchor(c.id);
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
-    const parts = c.blocks.filter(block => block.type !== 'chapter-menu').map(block => {
-      const inner = blocks[block.type]?.(block, data.meta) ?? '';
+    const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
+    const render = (block, extra) => {
+      const inner = blocks[block.type]?.(block, data.meta, extra) ?? '';
       return `<div class="kc-case-block kc-case-block--${block.type}" data-kc-block="${block.type}">${inner}</div>`;
-    });
+    };
+    // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
+    // with one limit for all their frames.
+    const parts = [];
+    for (let i = 0; i < shown.length;) {
+      if (shown[i].type !== 'ai-episode') { parts.push(render(shown[i])); i += 1; continue; }
+      let end = i;
+      while (shown[end]?.type === 'ai-episode') end += 1;
+      const run = shown.slice(i, end);
+      parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
+      i = end;
+    }
     // The hero chapter's title is only for assistive technology; the hero shows the case title.
     const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`);
     // Heading order: the hero block carries the page h1, so the hero chapter's hidden h2 follows it.

@@ -569,7 +569,8 @@
           "text": {
             "en": "Generating a good image was the easy part. The hard part was keeping one bag, one woman and one world consistent. Here are four places where the generator broke the design, and what I changed.",
             "fr": "Générer une belle image était la partie facile. Le plus dur était de garder un sac, une femme et un monde cohérents. Voici quatre endroits où le générateur a cassé le design, et ce que j'ai changé."
-          }
+          },
+          "span": 6
         },
         {
           "type": "ai-episode",
@@ -581,92 +582,52 @@
             "en": "In one version the bag itself turned into a different bag.",
             "fr": "Dans une version, le sac lui-même est devenu un autre sac."
           },
-          "before": [
-            {
-              "src": "jane-designing-with-ai-error-bag-changed",
-              "alt": {
-                "en": "The generated frame where the bag became a different bag.",
-                "fr": "L'image générée où le sac est devenu un autre sac."
-              }
+          "before": {
+            "src": "jane-designing-with-ai-error-bag-changed",
+            "alt": {
+              "en": "The generated frame where the bag became a different bag.",
+              "fr": "L'image générée où le sac est devenu un autre sac."
             }
-          ],
+          },
           "method": {
             "en": "Fixed by sending the bag as three sketch views and replacing it in the approved frame.",
             "fr": "Corrigé en fournissant le sac en trois vues dessinées et en le remplaçant dans l'image validée."
           },
-          "prompt": {
-            "en": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
-            "fr": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition."
-          },
-          "refs": [
+          "steps": [
             {
-              "src": "jane-designing-with-ai-ref-sketch-folded-three-quarter",
-              "alt": {
-                "en": "Reference sketch, three-quarter view.",
-                "fr": "Croquis de référence, vue trois quarts."
-              }
-            },
-            {
-              "src": "jane-designing-with-ai-ref-sketch-folded-front-back",
-              "alt": {
-                "en": "Reference sketch, front and back views.",
-                "fr": "Croquis de référence, vues de face et de dos."
-              }
-            },
-            {
-              "src": "jane-designing-with-ai-ref-sketch-folded-side",
-              "alt": {
-                "en": "Reference sketch, side view.",
-                "fr": "Croquis de référence, vue de côté."
-              }
+              "prompt": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
+              "refs": [
+                {
+                  "src": "jane-designing-with-ai-ref-sketch-folded-three-quarter",
+                  "alt": {
+                    "en": "Reference sketch, three-quarter view.",
+                    "fr": "Croquis de référence, vue trois quarts."
+                  }
+                },
+                {
+                  "src": "jane-designing-with-ai-ref-sketch-folded-front-back",
+                  "alt": {
+                    "en": "Reference sketch, front and back views.",
+                    "fr": "Croquis de référence, vues de face et de dos."
+                  }
+                },
+                {
+                  "src": "jane-designing-with-ai-ref-sketch-folded-side",
+                  "alt": {
+                    "en": "Reference sketch, side view.",
+                    "fr": "Croquis de référence, vue de côté."
+                  }
+                }
+              ]
             }
           ],
-          "after": [
-            {
-              "src": "jane-designing-with-ai-result-bag-corrected",
-              "alt": {
-                "en": "The corrected frame with the right bag.",
-                "fr": "L'image corrigée avec le bon sac."
-              }
+          "after": {
+            "src": "jane-designing-with-ai-result-bag-corrected",
+            "alt": {
+              "en": "The corrected frame with the right bag.",
+              "fr": "L'image corrigée avec le bon sac."
             }
-          ]
-        },
-        {
-          "type": "ai-episode",
-          "title": {
-            "en": "Materials: moss",
-            "fr": "Matières : la mousse"
-          },
-          "problem": {
-            "en": "The moss turned into plastic clumps.",
-            "fr": "La mousse s'est transformée en touffes de plastique."
-          },
-          "before": [
-            {
-              "src": "jane-designing-with-ai-error-moss-vertical",
-              "alt": {
-                "en": "The frame where the moss looks like plastic clumps.",
-                "fr": "L'image où la mousse ressemble à des touffes de plastique."
-              }
-            }
-          ],
-          "method": {
-            "en": "Fixed with a text-only prompt: the moss redescribed as one dense, matte layer.",
-            "fr": "Corrigé par un prompt texte seul : la mousse redéfinie comme une couche dense et mate."
-          },
-          "prompt": {
-            "en": "Make the moss deep, dark forest green: one dense, velvety, matte layer with a fine texture. No tufts, clumps or pom-poms; not bright or saturated.",
-            "fr": "Make the moss deep, dark forest green: one dense, velvety, matte layer with a fine texture. No tufts, clumps or pom-poms; not bright or saturated."
-          },
-          "after": [
-            {
-              "src": "jane-designing-with-ai-result-moss-vertical",
-              "alt": {
-                "en": "The corrected frame with dense, velvety moss.",
-                "fr": "L'image corrigée avec une mousse dense et veloutée."
-              }
-            }
-          ]
+          }
         },
         {
           "type": "ai-episode",
@@ -678,32 +639,29 @@
             "en": "The basalt got flower-like patterns instead of a natural grain.",
             "fr": "Le basalte a pris des motifs de fleurs à la place d'un grain naturel."
           },
-          "before": [
-            {
-              "src": "jane-designing-with-ai-error-basalt-texture",
-              "alt": {
-                "en": "The frame where the basalt shows flower-like patterns.",
-                "fr": "L'image où le basalte montre des motifs de fleurs."
-              }
+          "before": {
+            "src": "jane-designing-with-ai-error-basalt-texture",
+            "alt": {
+              "en": "The frame where the basalt shows flower-like patterns.",
+              "fr": "L'image où le basalte montre des motifs de fleurs."
             }
-          ],
+          },
           "method": {
             "en": "Fixed with a text-only prompt that kept every crack and changed only the texture.",
             "fr": "Corrigé par un prompt texte seul qui conserve chaque fissure et ne change que la texture."
           },
-          "prompt": {
-            "en": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns.",
-            "fr": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
-          },
-          "after": [
+          "steps": [
             {
-              "src": "jane-designing-with-ai-result-basalt-texture",
-              "alt": {
-                "en": "The corrected frame with a fine-grained basalt surface.",
-                "fr": "L'image corrigée avec une surface de basalte à grain fin."
-              }
+              "prompt": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
             }
-          ]
+          ],
+          "after": {
+            "src": "jane-designing-with-ai-result-basalt-texture",
+            "alt": {
+              "en": "The corrected frame with a fine-grained basalt surface.",
+              "fr": "L'image corrigée avec une surface de basalte à grain fin."
+            }
+          }
         },
         {
           "type": "ai-episode",
@@ -715,48 +673,50 @@
             "en": "Wrong face, wrong earring, and two ordinary rings on two fingers instead of our one ring.",
             "fr": "Mauvais visage, mauvaise boucle d'oreille, et deux bagues ordinaires sur deux doigts au lieu de notre bague unique."
           },
-          "before": [
-            {
-              "src": "jane-designing-with-ai-error-face-vertical",
-              "alt": {
-                "en": "Frame with the wrong face, the wrong earring and two rings.",
-                "fr": "Image avec le mauvais visage, la mauvaise boucle d'oreille et deux bagues."
-              }
+          "before": {
+            "src": "jane-designing-with-ai-error-face-vertical",
+            "alt": {
+              "en": "Frame with the wrong face, the wrong earring and two rings.",
+              "fr": "Image avec le mauvais visage, la mauvaise boucle d'oreille et deux bagues."
             }
-          ],
+          },
           "method": {
             "en": "Face and earring replaced from a reference portrait; the two rings replaced by one, from a photo of the ring.",
             "fr": "Visage et boucle d'oreille remplacés à partir d'un portrait de référence ; les deux bagues remplacées par une seule, d'après une photo de la bague."
           },
-          "prompt": {
-            "en": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.\nReplace the two rings in image 1 with one ring on the ring finger, as in image 2.",
-            "fr": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.\nReplace the two rings in image 1 with one ring on the ring finger, as in image 2."
-          },
-          "refs": [
+          "steps": [
             {
-              "src": "jane-designing-with-ai-ref-model-front-face",
-              "alt": {
-                "en": "Reference portrait: the model's face and earring.",
-                "fr": "Portrait de référence : le visage et la boucle d'oreille du modèle."
-              }
+              "prompt": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.",
+              "refs": [
+                {
+                  "src": "jane-designing-with-ai-ref-model-front-face",
+                  "alt": {
+                    "en": "Reference portrait: the model's face and earring.",
+                    "fr": "Portrait de référence : le visage et la boucle d'oreille du modèle."
+                  }
+                }
+              ]
             },
             {
-              "src": "jane-designing-with-ai-ref-hand-with-ring",
-              "alt": {
-                "en": "Reference photo: the hand with the single ring.",
-                "fr": "Photo de référence : la main avec la bague unique."
-              }
+              "prompt": "Replace the two rings in image 1 with one ring on the ring finger, as in image 2.",
+              "refs": [
+                {
+                  "src": "jane-designing-with-ai-ref-hand-with-ring",
+                  "alt": {
+                    "en": "Reference photo: the hand with the single ring.",
+                    "fr": "Photo de référence : la main avec la bague unique."
+                  }
+                }
+              ]
             }
           ],
-          "after": [
-            {
-              "src": "jane-designing-with-ai-result-face-vertical",
-              "alt": {
-                "en": "Corrected frame with the right face, earring and a single ring.",
-                "fr": "Image corrigée avec le bon visage, la bonne boucle d'oreille et une seule bague."
-              }
+          "after": {
+            "src": "jane-designing-with-ai-result-face-vertical",
+            "alt": {
+              "en": "Corrected frame with the right face, earring and a single ring.",
+              "fr": "Image corrigée avec le bon visage, la bonne boucle d'oreille et une seule bague."
             }
-          ]
+          }
         },
         {
           "type": "ai-episode",
@@ -768,32 +728,32 @@
             "en": "The bag floated and tilted above the box, and an extra strap appeared: two errors in one frame.",
             "fr": "Le sac flottait et penchait au-dessus de la boîte, et une lanière en trop est apparue : deux erreurs sur une seule image."
           },
-          "before": [
-            {
-              "src": "jane-designing-with-ai-error-bag-in-box",
-              "alt": {
-                "en": "The frame where the bag floats tilted above the box with an extra strap.",
-                "fr": "L'image où le sac flotte, penché au-dessus de la boîte, avec une lanière en trop."
-              }
+          "before": {
+            "src": "jane-designing-with-ai-error-bag-in-box",
+            "alt": {
+              "en": "The frame where the bag floats tilted above the box with an extra strap.",
+              "fr": "L'image où le sac flotte, penché au-dessus de la boîte, avec une lanière en trop."
             }
-          ],
+          },
           "method": {
             "en": "Two separate text prompts: one placed the bag flat in the box, one fixed the strap layout.",
             "fr": "Deux prompts texte séparés : l'un pose le sac à plat dans la boîte, l'autre corrige les lanières."
           },
-          "prompt": {
-            "en": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged.\nFix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag.",
-            "fr": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged.\nFix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
-          },
-          "after": [
+          "steps": [
             {
-              "src": "jane-designing-with-ai-result-bag-in-box",
-              "alt": {
-                "en": "The corrected frame with the bag lying flat in the box.",
-                "fr": "L'image corrigée avec le sac posé à plat dans la boîte."
-              }
+              "prompt": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged."
+            },
+            {
+              "prompt": "Fix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
             }
-          ]
+          ],
+          "after": {
+            "src": "jane-designing-with-ai-result-bag-in-box",
+            "alt": {
+              "en": "The corrected frame with the bag lying flat in the box.",
+              "fr": "L'image corrigée avec le sac posé à plat dans la boîte."
+            }
+          }
         },
         {
           "type": "principles-list",

@@ -78,14 +78,6 @@
           }
         },
         {
-          "type": "chapter-intro",
-          "span": 6,
-          "text": {
-            "en": "“The jungle doesn't follow rules. Neither does Jane.”\n\nTrouve ta Jane is an experimental fashion identity exploring femininity beyond fixed definitions. The first chapter centres on THE VINE, a sculptural handbag concept built with creative direction, generative AI and manual image editing. A concept project: no physical prototype. The page starts with the result, then goes back to the logo and the process behind it.",
-            "fr": "« La jungle ne suit pas les règles. Jane non plus. »\n\nTrouve ta Jane est une identité de mode expérimentale qui explore la féminité au-delà des définitions figées. Le premier chapitre se concentre sur THE VINE, un concept de sac à main sculptural, conçu avec direction créative, IA générative et retouche d'image manuelle. Un projet conceptuel : aucun prototype physique. La page commence par le résultat, puis remonte au logo et au processus qui se cachent derrière."
-          }
-        },
-        {
           "type": "chapter-menu"
         }
       ]

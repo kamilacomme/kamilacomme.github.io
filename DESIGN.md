@@ -19,12 +19,6 @@ colors:
   ink-muted: "#5C575C"
   on-dark: "#FFFFFF"
 typography:
-  display:
-    fontFamily: "Figtree, system-ui, sans-serif"
-    fontSize: "5.5rem"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.03em"
   headline:
     fontFamily: "Figtree, system-ui, sans-serif"
     fontSize: "56px"
@@ -151,7 +145,6 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 **Character:** A binary hierarchy: a big, tight, bold Figtree against a small, plain Inter, with little in between. Tracking tightens as text grows (−0.03em) and opens as it shrinks (+0.04em on uppercase labels).
 
 ### Hierarchy
-- **Display** (Figtree 700, 88px, 1.1, −0.03em): the largest statements. Rare.
 - **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): only the case title on the cover and in the Footer. The 48px token stays as the tablet step of that title.
 - **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, 1.2, −0.03em): the titles of all case chapters (changed from Headline on 2026-12-01), project and episode titles, and the opening statement ("lead") of a case page.
 - **Body** (Inter 400, 16px, 1.6 in running text, −0.01em, Slate): descriptions and About text; keep lines to about 40rem.
@@ -162,9 +155,15 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 ### Named Rules
 **The Two Voices Rule.** Figtree for structure, Inter for everything else. No third family, and no Figtree in running text.
 **The Unused Font Note.** Epilogue was removed from the page head on 2026-11-28 by Kamila's decision; the system has no third family.
-**The Chapter Text Rule (2026-12-01, variant C).** All ordinary chapter text is Body, Inter 400 16px, 1.6, Slate; 24px is not used for running text (`--kc-case-type-intro` is the only 24px text token and is not for chapter text). On the 12-column grid: a chapter container from 896px (window about 960px) puts the title in columns 1–6 and the text in 7–12, from 1176px (window about 1240px) in 7–11 (the 12th column stays empty and limits the line); a tablet portrait stands in columns 1–8, one under the other; a phone takes all 4 columns. Photos, tiles and rows keep all 12 columns. Short words are tied to the next one with a no-break space, no syllable hyphenation, `text-wrap: pretty`. The tops of the title and the text align on the cap height (`text-box: trim-start cap alphabetic`).
+**The Chapter Text Rule (2026-12-01, variant C).** All ordinary chapter text is Body, Inter 400 16px, 1.6, Slate; 24px is not used for running text (the 24px idea is in the Reserve). On the 12-column grid: a chapter container from 896px (window about 960px) puts the title in columns 1–6 and the text in 7–12, from 1176px (window about 1240px) in 7–11 (the 12th column stays empty and limits the line); a tablet portrait stands in columns 1–8, one under the other; a phone takes all 4 columns. Photos, tiles and rows keep all 12 columns. Short words are tied to the next one with a no-break space, no syllable hyphenation, `text-wrap: pretty`. The tops of the title and the text align on the cap height (`text-box: trim-start cap alphabetic`).
 **The Support Rule.** A short small text never stands alone between blocks or at the right with nothing at its left. Every text has a support at its left (the chapter title or subtitle) or is the caption under its own block. A lone text joins the paragraphs of its chapter or becomes a caption. Do not set 24px and 16px text side by side.
 **The No-Scaling Rule.** Text keeps its approved size per profile (desktop, tablet, mobile); layouts reflow around it instead of shrinking it.
+
+## Reserve
+
+Tokens kept on the shelf: not used by any page and not linked.
+- **Display** (Figtree 700, 88px = `--display-size` 5.5rem, 1.1, −0.03em): used neither on the homepage nor on a case page. It stays in the shared token file of the design system (`_ds/…/tokens/typography.css`, not edited) and is left out of the hierarchy above.
+- **Chapter intro 24** (`--kc-case-type-intro` 24px, 20px on a phone; `--kc-case-intro-line` 1.4): the idea of larger chapter text (Kamila's note, 2026-12-01). Lives in `styles/reserve/case-type-intro.css`, which no page links.
 
 ## Layout
 

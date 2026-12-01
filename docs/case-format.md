@@ -321,7 +321,7 @@ Three interface blocks (task 22), not tied to `ai-episode` by name or markup; no
 | Level | Token |
 | --- | --- |
 | Chapter title | Figtree 700, `--kc-type-heading-*` 56/48/32, line `--display-line` 1.1 |
-| Chapter intro | Inter 400, `--kc-case-type-intro` 24/24/20, line `--kc-case-intro-line` 1.4 (`styles/case-tokens.css`) |
+| Chapter intro | Inter 400 16px, the body level (since 2026-12-01). The 24/24/20 tokens are in the reserve: `styles/reserve/case-type-intro.css` |
 | Body | Inter 400, 16px, line `--body-line` 1.6, `--text-muted` |
 | Caption | `--kc-type-body` 14, line `--kc-case-caption-line` 1.5 (`styles/case-tokens.css`), `--text-muted` |
 | Label | `--kc-type-label` 12, uppercase, 0.04em, weight 400 |

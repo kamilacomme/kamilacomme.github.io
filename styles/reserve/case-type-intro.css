@@ -1,0 +1,13 @@
+/* РЕЗЕРВ, идея про текст 24: см. заметку Камилы 01.12.
+   Reserve, the idea of 24px chapter text (note of Kamila, 2026-12-01). NOT linked to any page, not loaded by the
+   build; nothing in the repository uses these tokens (checked by search on 2026-12-02). Moved here from
+   styles/case-tokens.css when variant C made all chapter text 16px. To use again: link it after
+   styles/case-tokens.css and apply the tokens in styles/case-blocks.css (.kc-case-intro). */
+:root {
+  /* Chapter intro: Inter 400, 24px desktop and tablet, 20px mobile. */
+  --kc-case-type-intro: 24px;
+  --kc-case-intro-line: 1.4;
+}
+:root[data-kc-profile="mobile"] {
+  --kc-case-type-intro: 20px;
+}

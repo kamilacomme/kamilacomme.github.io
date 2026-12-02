@@ -1,5 +1,5 @@
 /* Opening statement after the cover (block "lead", scripts/content/case-blocks.mjs; Kamila, 2026-12-01).
-   One paragraph, Figtree 700 at the Title size (40px, tablet 32, phone 24), line 1.2, -0.03em, always all 12 columns
+   One paragraph, Figtree 700 at the Headline size (56px, tablet 48, phone 32; a trial of 2026-12-02, one commit, `git revert` returns the Title size 40/32/24), line 1.2, -0.03em, always all 12 columns
    (4 on a phone). The words are spans; scripts/case/lead.js adds html.kc-lead-on and brings them up with the scroll.
    Without the script, with prefers-reduced-motion and in print the text is at full strength. The progress follows the scroll in both directions (task 3, 2026-12-02): a word fades back when the paragraph
    moves down again. Start 50%: Ink at half strength is 3.2:1 on white (large text needs 3:1; 20% would be 1.5:1). */
@@ -7,15 +7,15 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-type-heading-desktop);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-lead { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-lead { font-size: var(--kc-type-project-mobile); }
+:root[data-kc-profile="tablet"] .kc-case-lead { font-size: var(--kc-type-heading-tablet); }
+:root[data-kc-profile="mobile"] .kc-case-lead { font-size: var(--kc-type-heading-mobile); }
 .kc-lead-on .kc-case-lead-word { opacity: 0.5; }
 /* scripts/case/lead.js writes the opacity of each word from the scroll position (0.5 to 1, both directions). */
 @media (prefers-reduced-motion: reduce) {

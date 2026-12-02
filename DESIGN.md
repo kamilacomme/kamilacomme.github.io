@@ -145,8 +145,8 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 **Character:** A binary hierarchy: a big, tight, bold Figtree against a small, plain Inter, with little in between. Tracking tightens as text grows (−0.03em) and opens as it shrinks (+0.04em on uppercase labels).
 
 ### Hierarchy
-- **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): only the case title on the cover and in the Footer. The 48px token stays as the tablet step of that title.
-- **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, 1.2, −0.03em): the titles of all case chapters (changed from Headline on 2026-12-01), project and episode titles, and the opening statement ("lead") of a case page.
+- **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): the case title on the cover and in the Footer, and, as a trial of 2026-12-02 (its own commit, `git revert` returns it to Title), the opening statement ("lead") of a case page: it keeps its own line height 1.2, tracking, full width and scroll reveal. The 48px token stays as the tablet step of the title.
+- **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, 1.2, −0.03em): the titles of all case chapters (changed from Headline on 2026-12-01), project and episode titles.
 - **Body** (Inter 400, 16px, 1.6 in running text, −0.01em, Slate): descriptions and About text; keep lines to about 40rem.
 - **Caption** (Inter 400, 14px, 1.5, Slate): captions, card descriptions, the prompt box.
 - **Label** (Inter 400, 12px, +0.04em, uppercase, Slate): navigation links, tags, section labels.

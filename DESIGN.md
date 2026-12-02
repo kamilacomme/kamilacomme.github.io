@@ -186,7 +186,7 @@ Flat. Surfaces sit on the page without shadows; hierarchy comes from tone (white
 
 ## Shapes
 
-Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes; 8px on the outer edge of the layered project ticket; a full circle on the language switch. No borders as decoration, no thick lines, no numbered markers. Images are cropped to their cell with the subject kept in view (focus point), never distorted.
+Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes; 8px on the outer edge of the layered project ticket; a full circle on the round language switch. A hairline (1px Hairline Grey) is used only where it separates or outlines items: discipline tags, the rows of the chapter list. No borders as decoration, no thick lines. Numbers appear only in the chapter dock and its list. Images are cropped to their cell with the subject kept in view (focus point), never distorted.
 
 ## Components
 
@@ -202,16 +202,31 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Style:** Figtree Bold wordmark at the left, three 12px uppercase links centred, pill and button at the right. Link colour never changes; opacity drops to 0.7 on hover. Ink flips to white over dark surfaces.
 
 ### Language switch
-- **Shape:** 44px white circle with a soft shadow, "FR"/"EN" in 12px Inter.
-- **Hover / Focus:** Slate fill with white text; 3px pink focus ring.
+- **Shape:** 44px white circle with a soft shadow, "FR"/"EN" in 12px Inter. It shows the current language.
+- **In the chapter dock:** a 44px square (4px radius) on a white 7% plate (16% on hover) with the 12px label of the language it switches to ("EN" on a French page). It is the same link and the same behaviour as the round switch, and it also carries the current chapter to the paired page.
+- **Hover / Focus:** Slate fill with white text; 3px pink focus ring (inside the plate in the dock).
 
 ### Layered project ticket
 - **Corner Style:** 8px outer, 4px for the panel and image.
 - **Background:** the project's own poster fills the ticket; a Pale Lilac Grey panel sits on it with the title (Figtree 700, 40px), a 14px description, uppercase tags and a barcode strip.
 - **Shadow Strategy:** none.
 
-### Case chapter menu
-- **Style:** a sticky row under the navigation, on the page surface, label type; inactive chapters at 64% opacity, hover, focus and current at full. Compact on narrow screens: one row with the current chapter that opens a list. No lines, no numbers.
+### Case title block (cover)
+- **Layout:** laid out from the window width, on the page grid. From 1100px the text stands in columns 1–4 and the photo in columns 5–12, both `clamp(460px, 100svh − 192px, 780px)` high: tags (and the back link, when it exists) at the top edge of the photo, title and description at its bottom edge. On 600–1099px a 6 + 6 grid: title in columns 1–6, description and tags in 7–12, then the photo across 12 columns (3:2). Under 600px one column: tags, title, description, photo (4:5 when the case has a vertical frame, else 4:3).
+- **Text:** the case title is Headline 56 / 48 / 32 by these same widths, from the tokens, no fluid scale. The description is Body 16, Slate, `text-wrap: pretty`. Text takes whole columns, never a width in pixels. On 600–1099px the tops of the title and the description line up.
+
+### Discipline tags
+- **Style:** outlined Label chips (Inter 400, 12px/20px, +0.04em, uppercase, Slate), 1px Hairline Grey border, 4px radius, padding 5px 11px (5px 7px and a 6px gap up to 1279px, 8px gap above). Each chip is as wide as its text; the group is as wide as its text columns, always at the left, wrapping with equal gaps. Never aligned to the grid, never of equal width.
+- **"+N":** at most two rows are shown. The rest hide behind a "+N" chip of the same size: a real button inside, a 44px hit area, Mist fill with Ink text on hover, `aria-expanded`. Pressing it shows every tag for good (no collapse) and moves the focus to the list. It is recounted on resize and when the fonts load.
+
+### Scroll cursor
+- **Style:** a white 80px circle with "Scroll" in Label type, Ink, no arrow, 12px right of and below the pointer, following it with no lag.
+- **Behaviour:** only over the case's main photo, only for a mouse or trackpad, only while the page is not scrolled (up to 40px). A click scrolls down by the window height minus 160px (instantly with reduced motion). Never on touch screens, never for keyboard users (the photo is not focusable).
+
+### Case chapter dock
+- **Style:** a dark panel (Ink fill, 8px radius), fixed at the bottom centre, 24px above the window edge, 58px high. Its width is whole columns of the page grid and never depends on the chapter title: 4 columns (5–8) from 1280px, 6 columns (4–9) from 768px, 8 columns (3–10) from 600px, all 4 columns on a phone. Left to right: the current chapter (number in white at 65%, tabular figures, then the title on one line, cut with an ellipsis; one button that opens the list), a 44px square language button, the pink "Me recruter" button (not on a phone), and a 2px reading-progress line along the bottom edge. A 16px chevron after the title shows that the button opens the list, and turns over while the list is open. Every control is 44px high.
+- **List:** opens above the dock at its width: white, 1px Hairline Grey border, 8px radius, 16px padding; "Sommaire" in Label type, then one 44px row per chapter (number in Slate in a 36px column, title on one line, hairline above each row, Mist on hover, the current chapter in 600 with an Ink number). An optional last row "← Tous les projets / Retour en haut" in Label type, off until the projects page exists. Closes with Esc, a click outside, a scroll of more than 40px, or a choice.
+- **Behaviour:** hidden while the first screen is in view; appears after the page is scrolled by more than 45% of the window height and goes away when the top of the Footer comes within 80px of the bottom edge. The top Navbar slides up while the dock is visible and returns in the Footer. The Navbar rule is a setting; two alternative modes are kept: always on top, and hidden only while scrolling down. Fade and 16px slide in 240ms (`--kc-case-motion-duration`), none with reduced motion.
 
 ### Case carousel
 - **Row:** on a tablet and desktop frames of one height in their own proportions, never cropped (verticals up to about 5 of 12 columns, horizontals up to 8; 7 and 11 in a portrait window; the whole carousel at most 80% of the window height, Kamila 2026-11-30); on a phone same-size frames as wide as the column minus 20px (at least 3 of 4 columns, within 80% of the window). The row runs to the screen edge; small captions under the frames.

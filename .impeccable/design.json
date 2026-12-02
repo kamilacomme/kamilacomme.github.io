@@ -423,7 +423,7 @@
       "Don't introduce a third typeface or a new colour; extend the existing tokens or ask first.",
       "Don't use greys lighter than Slate for text.",
       "Don't change a link's colour on hover; weight or opacity is the signal.",
-      "Don't add shadows, thick black lines, numbering or decorative borders to the interface.",
+      "Don't add shadows, thick black lines or decorative borders to the interface; numbers are used only as chapter numbers.",
       "Don't scale text with the viewport to make a composition fit.",
       "Don't fabricate facts, figures, clients or quotes in case studies; leave the gap instead."
     ]

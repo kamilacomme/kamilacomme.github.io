@@ -1,5 +1,5 @@
 // Behaviour QA of the AI-episode block and its three reusable blocks (tasks 22 and 22.1): before/after slider,
-// accordion, side window, chapter menu. Geometry is checked by tests/case/blocks-check.cjs (ai-episode-geometry.cjs).
+// accordion, side window, chapter dock anchors. Geometry is checked by tests/case/blocks-check.cjs (ai-episode-geometry.cjs).
 // Usage: start `npm run test:serve`, then `[CASE_ID=jane] node tests/case/ai-episode-check.cjs [report.json]`.
 // Uses CHROME_PATH (default: macOS Google Chrome) and BASE_URL (default http://127.0.0.1:8000). Chromium only: real
 // devices, Safari and screen readers are not covered. The assertion of the heroine's long prompt is about Jane's
@@ -194,20 +194,20 @@ const WORDS = { fr: { name: 'Avant / Après', before: 'Avant', after: 'Après', 
     ok(await dialog.evaluate(d => d.open), 'Enter does not open the window');
     await page.keyboard.press('Escape'); await page.waitForTimeout(80);
 
-    // ---------- reading order, scrolling heading and chapter menu ----------
-    step('order and chapter menu');
+    // ---------- reading order, scrolling heading and chapter dock ----------
+    step('order and chapter dock');
     await page.goto(url(lang), { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.addStyleTag({ content: 'html{scroll-behavior:auto !important}' });
     await page.evaluate(() => document.getElementById('chapter-designing-with-ai').scrollIntoView()); await page.waitForTimeout(300);
     const chapter = () => page.evaluate(() => {
-      const section = document.getElementById('chapter-designing-with-ai'), title = section.querySelector('.kc-case-chapter-title'), menu = document.querySelector('.kc-case-menu');
+      const section = document.getElementById('chapter-designing-with-ai'), title = section.querySelector('.kc-case-chapter-title'), dock = document.querySelector('[data-kc-dock]');
       // The order the eye reads: row by row, left to right.
       const boxes = [...section.querySelectorAll('.kc-ai')].map((el, i) => { const b = el.getBoundingClientRect(); return { i, x: b.left, y: Math.round(b.top) }; });
-      return { chapter: section.getBoundingClientRect().top, menu: menu.getBoundingClientRect().bottom, current: menu.querySelector('[aria-current]')?.getAttribute('data-kc-case-menu-link'),
+      return { chapter: section.getBoundingClientRect().top, menu: 24, current: dock.querySelector('[aria-current]')?.getAttribute('data-kc-dock-link'),
         title: title.getBoundingClientRect().top, read: boxes.sort((p, q) => p.y - q.y || p.x - q.x).map(b => b.i),
         columns: new Set(boxes.map(b => Math.round(b.x))).size };
     });
     const m = await chapter();
-    ok(Math.abs(m.chapter - m.menu) <= 2, `the anchor lands at ${m.chapter.toFixed(1)}, the menu ends at ${m.menu.toFixed(1)}`);
+    ok(Math.abs(m.chapter - m.menu) <= 2, `the anchor lands at ${m.chapter.toFixed(1)}, expected 24 (a step below the top edge)`);
     ok(m.current === 'designing-with-ai', `current chapter "${m.current}"`);
     ok(m.read.every((v, i) => v === i), `the order in the code is not the order of the rows: ${m.read.join()}`);
     ok(m.columns === (layout === 'A' ? 2 : 1), `layout ${layout}: ${m.columns} column(s) of episodes`);
@@ -244,8 +244,8 @@ const WORDS = { fr: { name: 'Avant / Après', before: 'Avant', after: 'Après', 
     const where = `fr ${size[0]}x${size[1]} #chapter-${id}`;
     const { ctx, page } = await open('fr', size, `#chapter-${id}`);
     await page.waitForTimeout(500);
-    const m = await page.evaluate(i => { const c = document.getElementById(`chapter-${i}`); return c ? { top: c.getBoundingClientRect().top, menu: document.querySelector('.kc-case-menu').getBoundingClientRect().bottom, current: document.querySelector('.kc-case-menu [aria-current]')?.getAttribute('data-kc-case-menu-link'), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 } : null; }, id);
-    if (m) { assertions++; if (!(m.end || (Math.abs(m.top - m.menu) <= 2 && m.current === id))) failures.push(`${where}: lands at ${m.top.toFixed(1)} (menu ${m.menu.toFixed(1)}), current ${m.current}`); }
+    const m = await page.evaluate(i => { const c = document.getElementById(`chapter-${i}`); return c ? { top: c.getBoundingClientRect().top, menu: 24, current: document.querySelector('[data-kc-dock] [aria-current]')?.getAttribute('data-kc-dock-link'), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 } : null; }, id);
+    if (m) { assertions++; if (!(m.end || (Math.abs(m.top - m.menu) <= 2 && m.current === id))) failures.push(`${where}: lands at ${m.top.toFixed(1)} (expected ${m.menu}), current ${m.current}`); }
     await ctx.close();
   }
 

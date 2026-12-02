@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BLOCK_TYPES, caseWarnings, validateCaseFormat, validateCaseIndexRecord, validateCasePublication } from '../../scripts/content/validate-case-data.mjs';
+import { BLOCK_TYPES, caseWarnings, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from '../../scripts/content/validate-case-data.mjs';
 import { checkCases } from '../../scripts/content/case-data.mjs';
 import { CAROUSEL_REFERENCE, layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
 import { carouselHeight, carouselNumbers, carouselPhoneWidth } from '../../scripts/content/case-carousel.mjs';
@@ -753,4 +753,43 @@ test('carousel row (task 21.3): never narrower than the grid; a few frames on a 
   // A window where the row scrolls keeps the 80% height.
   const high = carouselHeight(n, CAROUSEL_REFERENCE);
   assert.equal(high.H, high.H80); assert.ok(high.H > high.fill);
+});
+
+// ---------- Chapter dock (task 28) ----------
+const dockSetting = (over = {}) => ({ projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@example.com', label: 'Hire', }, lang: { href: '/en/cases/example/', label: 'Switch', text: 'EN' }, ...over });
+const renderDock = (locale, dock) => renderCaseContent(example, locale, { escapeText: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), escapeAttribute: s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'), manifest: {}, dock }).html;
+
+test('the dock lists the chapters after the menu marker as plain anchor links with two-digit numbers', () => {
+  const html = renderDock('fr', dockSetting());
+  const chapters = example.chapters.slice(example.chapters.findIndex(c => c.blocks.some(b => b.type === 'chapter-menu')) + 1);
+  const links = [...html.matchAll(/<a class="kc-case-dock-link" href="#chapter-([a-z0-9-]+)"/g)].map(m => m[1]);
+  assert.deepEqual(links, chapters.map(c => c.id));
+  assert.match(html, /<span class="kc-case-dock-num">01<\/span>/);
+  assert.ok(!html.includes('kc-case-menu'), 'the old sticky menu is gone');
+});
+
+test('the projects row is not in the HTML when the setting is off, and comes whole when it is on', () => {
+  const off = renderDock('fr', dockSetting());
+  assert.ok(!off.includes('kc-case-dock-more') && !off.includes('Tous les projets') && !off.includes('Retour en haut'));
+  const on = renderDock('fr', dockSetting({ projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' } }));
+  assert.match(on, /<div class="kc-case-dock-more"><a href="\/projets\/">.*Tous les projets<\/a><a href="#kc-main-content" data-kc-dock-top>Retour en haut<\/a><\/div>/);
+  const en = renderDock('en', dockSetting({ projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' } }));
+  assert.match(en, /href="\/en\/projects\/".*All projects.*Back to top/);
+});
+
+test('the dock reuses the page language link and the Navbar hire link, and carries the Navbar setting', () => {
+  const html = renderDock('fr', dockSetting({ navMode: 'down' }));
+  assert.match(html, /data-nav-mode="down"/);
+  assert.match(html, /<a class="kc-case-dock-lang" href="\/en\/cases\/example\/" aria-label="Switch" lang="fr" data-kc-language-switch data-kc-switch-to="\/en\/cases\/example\/">/);
+  assert.match(html, /<a class="kc-case-dock-hire" href="mailto:x@example.com" aria-label="Hire">Me recruter<\/a>/);
+});
+
+test('the dock setting of cases.json: defaults pass, bad values and a missing address fail', () => {
+  assert.deepEqual(validateDock(undefined), []);
+  assert.deepEqual(validateDock({ projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide' }), []);
+  assert.ok(validateDock({ navMode: 'sideways' }).some(e => e.includes('navMode')));
+  assert.ok(validateDock({ projectsLink: 'yes' }).some(e => e.includes('projectsLink')));
+  assert.ok(validateDock({ projectsLink: true, projectsHref: { fr: '', en: '' } }).some(e => e.includes('projectsHref.fr')));
+  assert.deepEqual(validateDock({ projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' } }), []);
+  assert.ok(validateDock({ extra: 1 }).some(e => e.includes('unknown field')));
 });

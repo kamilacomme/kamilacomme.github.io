@@ -320,3 +320,22 @@ export function validateCaseIndexRecord(record) {
   if (record.status !== 'publish' && !/\bnoindex\b/.test(record.robots ?? '')) report.add('robots', 'a draft must stay "noindex, nofollow"');
   return report.errors;
 }
+
+// The chapter dock (task 28): one setting for every case, kept at the top of content/cases.json.
+// projectsLink shows the "Tous les projets / Retour en haut" row (off until the projects page exists);
+// navMode: "hide" (the top Navbar leaves while the dock is shown), "keep" (always on top), "down" (hidden only while scrolling down).
+export const DOCK_NAV_MODES = ['hide', 'keep', 'down'];
+export const DOCK_DEFAULTS = { projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide' };
+export function validateDock(dock) {
+  const errors = [];
+  const at = 'cases.json dock';
+  if (dock === undefined) return errors; // optional: the defaults apply
+  if (dock === null || typeof dock !== 'object' || Array.isArray(dock)) return [`${at}: must be an object {"projectsLink", "projectsHref", "navMode"}`];
+  for (const key of Object.keys(dock)) if (!(key in DOCK_DEFAULTS)) errors.push(`${at}: unknown field "${key}"`);
+  if (dock.projectsLink !== undefined && typeof dock.projectsLink !== 'boolean') errors.push(`${at}.projectsLink: must be true or false`);
+  if (dock.navMode !== undefined && !DOCK_NAV_MODES.includes(dock.navMode)) errors.push(`${at}.navMode: must be one of ${DOCK_NAV_MODES.join(', ')}`);
+  const href = dock.projectsHref;
+  if (href !== undefined && (href === null || typeof href !== 'object' || Array.isArray(href) || LOCALES.some(l => typeof href[l] !== 'string'))) errors.push(`${at}.projectsHref: must be {"fr": "...", "en": "..."} (strings)`);
+  if (dock.projectsLink === true) for (const l of LOCALES) if (!(typeof href?.[l] === 'string' && href[l].startsWith('/'))) errors.push(`${at}.projectsHref.${l}: with projectsLink on, the address of the projects page is required (a path starting with "/")`);
+  return errors;
+}

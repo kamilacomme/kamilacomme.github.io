@@ -1,14 +1,13 @@
 // Renders the content of a case page built from content/cases/<id>.json:
-// chapter sections, the sticky chapter menu and one container per block.
+// chapter sections, the chapter dock and one container per block.
 // Block markup inside the containers is added per block type (docs/case-format.md).
-// The chapter menu's behavior is owned by scripts/case/chapter-menu.js; its
-// styles by styles/case-content.css.
+// The dock's behavior is owned by scripts/case/dock.js; its styles by styles/case-dock.css.
 
 import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
-  fr: { menu: 'Chapitres', open: 'Ouvrir', close: 'Fermer' },
-  en: { menu: 'Chapters', open: 'Open', close: 'Close' },
+  fr: { menu: 'Chapitres', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
+  en: { menu: 'Chapters', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
 export const chapterAnchor = id => `chapter-${id}`;
@@ -17,7 +16,7 @@ export const chapterAnchor = id => `chapter-${id}`;
  * Returns {html, ownsTitle}. A case with a hero-reveal block gets its page title (h1)
  * from that block; otherwise the page builder adds the plain case header.
  */
-export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest }) {
+export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock }) {
   const ui = UI[locale];
   const blocks = createBlockRenderer({ caseId: data.id, chapterIds: data.chapters.map(c => c.id), locale, manifest, escapeText, escapeAttribute });
   const ownsTitle = data.chapters.some(c => c.blocks.some(block => block.type === 'hero-reveal'));
@@ -57,21 +56,33 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
       + `${hero ? '' : `${title}\n`}${content}\n</section>`;
   };
 
+  // The chapter dock (task 28, scripts/case/dock.js): a dark panel fixed at the bottom, hidden until the script shows it.
+  // The chapter list is plain anchor links, so the markup is complete without the script. The projects row exists only
+  // when the dock setting of content/cases.json turns it on.
   const menu = () => {
-    const items = listed.map(c => {
-      const t = pick(c.title, locale);
-      if (!t) return '';
-      return `<li><a class="kc-case-menu-link" href="#${chapterAnchor(c.id)}" data-kc-case-menu-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(t.text)}</a></li>`;
-    }).join('');
-    return `<nav class="kc-case-menu" data-kc-case-menu aria-label="${escapeAttribute(ui.menu)}">\n`
-      + `<button type="button" class="kc-case-menu-toggle" aria-expanded="false" aria-controls="kc-case-menu-list" data-kc-case-menu-toggle hidden>`
-      + `<span class="kc-case-menu-current" data-kc-case-menu-current data-default="${escapeAttribute(ui.menu)}">${escapeText(ui.menu)}</span>`
-      + `<span class="kc-case-menu-action" data-kc-case-menu-action data-open="${escapeAttribute(ui.open)}" data-close="${escapeAttribute(ui.close)}" aria-hidden="true">${escapeText(ui.open)}</span>`
-      + `</button>\n<ul class="kc-case-menu-list" id="kc-case-menu-list" data-kc-case-menu-list>${items}</ul>\n</nav>`;
+    if (!dock) return ''; // a caller without the dock setting (a unit test of other blocks) gets no dock
+    const chapters = listed.map(c => ({ c, t: pick(c.title, locale) })).filter(({ t }) => t);
+    const lang = t => (t.lang ? ` lang="${t.lang}"` : '');
+    const num = i => String(i + 1).padStart(2, '0');
+    const items = chapters.map(({ c, t }, i) => `<li><a class="kc-case-dock-link" href="#${chapterAnchor(c.id)}" data-kc-dock-link="${escapeAttribute(c.id)}"${lang(t)}>`
+      + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(t.text)}</span></a></li>`).join('');
+    const first = chapters[0];
+    const more = dock.projectsLink
+      ? `\n<div class="kc-case-dock-more"><a href="${escapeAttribute(dock.projectsHref[locale])}"><span aria-hidden="true">←</span> ${escapeText(ui.projects)}</a>`
+        + `<a href="#kc-main-content" data-kc-dock-top>${escapeText(ui.top)}</a></div>` : '';
+    const bar = `<nav class="kc-case-dock-bar" aria-label="${escapeAttribute(ui.menu)}">\n`
+      + `<button type="button" class="kc-case-dock-open" aria-expanded="false" aria-controls="kc-case-dock-sheet" data-kc-dock-open>`
+      + `<span class="kc-case-dock-num" data-kc-dock-num>${first ? num(0) : ''}</span><span class="kc-case-dock-name" data-kc-dock-name${first ? lang(first.t) : ''}>${first ? escapeText(first.t.text) : ''}</span></button>\n`
+      + `<a class="kc-case-dock-lang" href="${escapeAttribute(dock.lang.href)}" aria-label="${escapeAttribute(dock.lang.label)}" lang="${locale}" data-kc-language-switch data-kc-switch-to="${escapeAttribute(dock.lang.href)}"><span aria-hidden="true">${escapeText(dock.lang.text)}</span></a>\n`
+      + `<a class="kc-case-dock-hire" href="${escapeAttribute(dock.hire.href)}" aria-label="${escapeAttribute(dock.hire.label)}">${escapeText(ui.hire)}</a>\n`
+      + `<span class="kc-case-dock-progress" aria-hidden="true"><i></i></span>\n</nav>`;
+    // The list follows the bar in the source (so Tab goes from the bar into the list); the style puts it above the bar.
+    const list = `<div class="kc-case-dock-sheet" id="kc-case-dock-sheet" data-kc-dock-sheet hidden>\n<p class="kc-case-dock-title">${escapeText(ui.contents)}</p>\n`
+      + `<ol class="kc-case-dock-list">${items}</ol>${more}\n</div>`;
+    return `<div class="kc-case-dock" data-kc-dock data-nav-mode="${escapeAttribute(dock.navMode)}">\n<div class="kc-case-dock-box">\n${bar}\n${list}\n</div>\n</div>`;
   };
 
-  // Everything after the menu sits in one container, so the sticky menu stays
-  // in view through the last chapter and leaves before the Footer.
+  // Everything after the menu marker sits in one container: the chapters the dock lists, and the dock itself.
   if (menuIndex < 0) return { html: data.chapters.map(chapter).join('\n'), ownsTitle };
   const before = data.chapters.slice(0, menuIndex + 1).map(chapter).join('\n');
   return { html: `${before}\n<div class="kc-case-chapters" data-kc-case-chapters>\n${menu()}\n${listed.map(chapter).join('\n')}\n</div>`, ownsTitle };

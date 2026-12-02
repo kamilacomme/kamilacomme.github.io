@@ -1,5 +1,10 @@
 {
   "schemaVersion": 1,
+  "dock": {
+    "projectsLink": false,
+    "projectsHref": { "fr": "", "en": "" },
+    "navMode": "hide"
+  },
   "cases": [
     {
       "id": "_foundation",

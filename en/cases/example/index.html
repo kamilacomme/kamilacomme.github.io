@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/styles/case-accordion.css">
 <link rel="stylesheet" href="/styles/case-drawer.css">
 <link rel="stylesheet" href="/styles/case-lead.css">
+<link rel="stylesheet" href="/styles/case-dock.css">
 </head>
 <body class="kc-case-page">
 <!-- Shared navbar precedes page content in source order so keyboard navigation starts at the visible navigation. -->
@@ -55,10 +56,20 @@
 <div class="kc-case-block kc-case-block--chapter-intro" data-kc-block="chapter-intro"><div class="kc-case-cols kc-case-intro-wrap"><p class="kc-case-intro">Placeholder text. A chapter intro, 8 columns by default.</p></div></div>
 </section>
 <div class="kc-case-chapters" data-kc-case-chapters>
-<nav class="kc-case-menu" data-kc-case-menu aria-label="Chapters">
-<button type="button" class="kc-case-menu-toggle" aria-expanded="false" aria-controls="kc-case-menu-list" data-kc-case-menu-toggle hidden><span class="kc-case-menu-current" data-kc-case-menu-current data-default="Chapters">Chapters</span><span class="kc-case-menu-action" data-kc-case-menu-action data-open="Open" data-close="Close" aria-hidden="true">Open</span></button>
-<ul class="kc-case-menu-list" id="kc-case-menu-list" data-kc-case-menu-list><li><a class="kc-case-menu-link" href="#chapter-identity" data-kc-case-menu-link="identity">Identity</a></li><li><a class="kc-case-menu-link" href="#chapter-nature-to-form" data-kc-case-menu-link="nature-to-form">From Nature to Form</a></li><li><a class="kc-case-menu-link" href="#chapter-multiple-forms" data-kc-case-menu-link="multiple-forms">One Bag, Multiple Forms</a></li><li><a class="kc-case-menu-link" href="#chapter-designing-with-ai" data-kc-case-menu-link="designing-with-ai">Designing with AI</a></li><li><a class="kc-case-menu-link" href="#chapter-campaign" data-kc-case-menu-link="campaign">Campaign</a></li><li><a class="kc-case-menu-link" href="#chapter-columns" data-kc-case-menu-link="columns">Widths in columns</a></li><li><a class="kc-case-menu-link" href="#chapter-outcome" data-kc-case-menu-link="outcome">Outcome</a></li></ul>
+<div class="kc-case-dock" data-kc-dock data-nav-mode="hide">
+<div class="kc-case-dock-box">
+<nav class="kc-case-dock-bar" aria-label="Chapters">
+<button type="button" class="kc-case-dock-open" aria-expanded="false" aria-controls="kc-case-dock-sheet" data-kc-dock-open><span class="kc-case-dock-num" data-kc-dock-num>01</span><span class="kc-case-dock-name" data-kc-dock-name>Identity</span></button>
+<a class="kc-case-dock-lang" href="/cases/example/" aria-label="Switch to French" lang="en" data-kc-language-switch data-kc-switch-to="/cases/example/"><span aria-hidden="true">FR</span></a>
+<a class="kc-case-dock-hire" href="mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F" aria-label="Hire me — email comme.kamila@gmail.com">Hire me</a>
+<span class="kc-case-dock-progress" aria-hidden="true"><i></i></span>
 </nav>
+<div class="kc-case-dock-sheet" id="kc-case-dock-sheet" data-kc-dock-sheet hidden>
+<p class="kc-case-dock-title">Contents</p>
+<ol class="kc-case-dock-list"><li><a class="kc-case-dock-link" href="#chapter-identity" data-kc-dock-link="identity"><span class="kc-case-dock-num">01</span><span class="kc-case-dock-name">Identity</span></a></li><li><a class="kc-case-dock-link" href="#chapter-nature-to-form" data-kc-dock-link="nature-to-form"><span class="kc-case-dock-num">02</span><span class="kc-case-dock-name">From Nature to Form</span></a></li><li><a class="kc-case-dock-link" href="#chapter-multiple-forms" data-kc-dock-link="multiple-forms"><span class="kc-case-dock-num">03</span><span class="kc-case-dock-name">One Bag, Multiple Forms</span></a></li><li><a class="kc-case-dock-link" href="#chapter-designing-with-ai" data-kc-dock-link="designing-with-ai"><span class="kc-case-dock-num">04</span><span class="kc-case-dock-name">Designing with AI</span></a></li><li><a class="kc-case-dock-link" href="#chapter-campaign" data-kc-dock-link="campaign"><span class="kc-case-dock-num">05</span><span class="kc-case-dock-name">Campaign</span></a></li><li><a class="kc-case-dock-link" href="#chapter-columns" data-kc-dock-link="columns"><span class="kc-case-dock-num">06</span><span class="kc-case-dock-name">Widths in columns</span></a></li><li><a class="kc-case-dock-link" href="#chapter-outcome" data-kc-dock-link="outcome"><span class="kc-case-dock-num">07</span><span class="kc-case-dock-name">Outcome</span></a></li></ol>
+</div>
+</div>
+</div>
 <section class="kc-case-chapter" id="chapter-identity" data-kc-chapter="identity" aria-labelledby="chapter-identity-title">
 <h2 class="kc-case-chapter-title" id="chapter-identity-title">Identity</h2>
 <div class="kc-case-block kc-case-block--chapter-intro" data-kc-block="chapter-intro"><div class="kc-case-cols kc-case-intro-wrap"><p class="kc-case-intro">Placeholder text. Logos, a palette and principles.</p></div></div>
@@ -164,11 +175,11 @@
 <script src="/scripts/footer/site-footer.js"></script>
 <script src="/scripts/static-page/static-page.js"></script>
 <script src="/scripts/case/hero.js"></script>
-<script src="/scripts/case/chapter-menu.js"></script>
 <script src="/scripts/case/carousel.js"></script>
 <script src="/scripts/case/compare.js"></script>
 <script src="/scripts/case/accordion.js"></script>
 <script src="/scripts/case/drawer.js"></script>
 <script src="/scripts/case/lead.js"></script>
+<script src="/scripts/case/dock.js"></script>
 </body>
 </html>

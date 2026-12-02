@@ -1,0 +1,157 @@
+/* Chapter dock of case pages (task 28; markup: scripts/content/case-render.mjs, behavior: scripts/case/dock.js).
+   A dark panel fixed at the bottom of the window: the current chapter (opens the list), the language link, "Me recruter"
+   and a reading-progress line. Hidden until the script shows it. Its width is whole columns of the page grid, laid out
+   from the window width (like the cover): 4 columns (5-8) from 1280px, 6 (4-9) from 768px, 8 (3-10) from 600px, all 4
+   columns under 600px. The width never depends on the title: a long one is cut with an ellipsis. */
+.kc-case-dock {
+  position: fixed;
+  z-index: 450; /* under the Navbar (500) and the language circle (510) */
+  left: 0;
+  right: 0;
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter-wide);
+  padding: 0 var(--kc-page-gutter-x);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity var(--kc-case-motion-duration) var(--kc-case-motion-ease), transform var(--kc-case-motion-duration) var(--kc-case-motion-ease), visibility 0s linear var(--kc-case-motion-duration);
+}
+.kc-case-dock[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.kc-case-dock-box { position: relative; grid-column: 5 / span 4; min-width: 0; pointer-events: auto; }
+@media (max-width: 1279px) { .kc-case-dock-box { grid-column: 4 / span 6; } }
+@media (max-width: 767px) { .kc-case-dock-box { grid-column: 3 / span 8; } }
+@media (max-width: 599px) { .kc-case-dock { display: block; } }
+
+/* The bar */
+.kc-case-dock-bar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 8px;
+  overflow: hidden;
+  border-radius: var(--space-1);
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: 0.875rem;
+  line-height: 18px;
+}
+.kc-case-dock-open,
+.kc-case-dock-lang,
+.kc-case-dock-hire {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kc-case-dock-open { flex: 1; min-width: 0; gap: 12px; padding: 0 10px; background: none; text-align: left; }
+.kc-case-dock-open:hover { background: rgba(255, 255, 255, 0.1); }
+.kc-case-dock-open .kc-case-dock-num { flex: none; opacity: 0.65; font-variant-numeric: tabular-nums; }
+.kc-case-dock-open .kc-case-dock-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kc-case-dock-lang {
+  flex: none;
+  width: 44px;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: var(--label-size);
+  line-height: 1;
+}
+.kc-case-dock-lang:hover { background: rgba(255, 255, 255, 0.16); }
+.kc-case-dock-hire { flex: none; padding: 0 var(--space-2); background: var(--primary); color: var(--text-on-primary); }
+/* A phone has no "Me recruter" in the dock (it stays in the Navbar at the top and in the Footer). */
+@media (max-width: 599px) { .kc-case-dock-hire { display: none; } }
+/* The bar clips its children, so the focus ring sits inside them. */
+.kc-case-dock-bar :is(button, a):focus-visible { outline: 2px solid #fdb4f5; outline-offset: -2px; }
+.kc-case-dock-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.2); }
+.kc-case-dock-progress i { display: block; height: 100%; background: var(--white); transform-origin: 0 50%; transform: scaleX(var(--kc-dock-progress, 0)); }
+
+/* The list: opens above the bar at its width */
+.kc-case-dock-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + var(--space-1));
+  box-sizing: border-box;
+  max-height: calc(100svh - 160px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--space-1);
+  background: var(--white);
+  color: var(--text-default);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: 0.875rem;
+}
+.kc-case-dock-sheet[hidden] { display: none; }
+.kc-case-dock-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--label-size);
+  line-height: var(--label-line);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.kc-case-dock-list { margin: 0; padding: 0; list-style: none; }
+.kc-case-dock-link {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid var(--border-subtle);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kc-case-dock-link:hover { background: var(--surface-muted); }
+.kc-case-dock-link .kc-case-dock-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kc-case-dock-link .kc-case-dock-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kc-case-dock-link[aria-current] { font-weight: 600; }
+.kc-case-dock-link[aria-current] .kc-case-dock-num { color: var(--text-default); }
+.kc-case-dock-link:focus-visible,
+.kc-case-dock-more a:focus-visible { outline: 2px solid #fdb4f5; outline-offset: -2px; }
+/* The optional row (setting "projectsLink" in content/cases.json) */
+.kc-case-dock-more { display: flex; justify-content: space-between; gap: var(--space-2); border-top: 1px solid var(--border-subtle); }
+.kc-case-dock-more a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.kc-case-dock-more a:hover { color: var(--text-default); text-decoration: underline; }
+
+/* The top Navbar leaves while the dock is shown (scripts/case/dock.js sets html[data-kc-nav-hidden] by the setting
+   "navMode": hide, keep or down). */
+.kc-responsive-nav { transition: transform var(--kc-case-motion-duration) var(--kc-case-motion-ease), visibility 0s linear 0s; }
+html[data-kc-nav-hidden] .kc-responsive-nav { transform: translateY(-100%); visibility: hidden; transition-delay: 0s, var(--kc-case-motion-duration); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-case-dock, .kc-responsive-nav { transition: none; }
+}

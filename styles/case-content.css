@@ -17,8 +17,8 @@
   column-gap: var(--kc-case-column-gap);
   align-content: start;
   padding: var(--kc-case-gap-chapter) var(--kc-page-gutter-x) 0;
-  /* Anchors land below the Navbar and the sticky menu (published by chapter-menu.js). */
-  scroll-margin-top: var(--kc-case-menu-offset, var(--space-16));
+  /* Anchors land a step below the top edge, or below the Navbar when it stays on top (published by dock.js). */
+  scroll-margin-top: var(--kc-case-anchor-top, var(--space-3));
 }
 .kc-case-chapter > * { grid-column: 1 / -1; min-width: 0; }
 /* Chapter title: Title level, Figtree 700 40px (tablet 32, phone 24), line 1.2, -0.03em (DESIGN.md "Title").

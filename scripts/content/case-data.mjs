@@ -3,7 +3,7 @@
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication } from './validate-case-data.mjs';
+import { DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from './validate-case-data.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -16,6 +16,12 @@ export async function loadCases() {
     records.push({ record, data });
   }
   return records;
+}
+
+/** The chapter dock setting of content/cases.json (defaults for what is left out). */
+export async function loadDock() {
+  const index = JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8'));
+  return { ...DOCK_DEFAULTS, ...(index.dock ?? {}), projectsHref: { ...DOCK_DEFAULTS.projectsHref, ...(index.dock?.projectsHref ?? {}) } };
 }
 
 export async function assetExists(caseId, name, format = 'webp') {
@@ -43,6 +49,7 @@ export async function checkCases() {
   const errors = [];
   const warnings = [];
   const summary = { draft: 0, publish: 0, preview: 0 };
+  errors.push(...validateDock(JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8')).dock));
   for (const { record, data } of await loadCases()) {
     if (!record.file) {
       if (record.preview !== true || !/\bnoindex\b/.test(record.robots ?? '')) errors.push(`cases.json ${record.id}: a record without a case file must be a noindex preview route`);

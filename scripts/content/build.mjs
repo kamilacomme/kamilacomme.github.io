@@ -4,7 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { loadCases } from './case-data.mjs';
+import { loadCases, loadDock } from './case-data.mjs';
 import { renderCaseContent } from './case-render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -333,6 +333,7 @@ async function buildPage(templatePath, cardSlots, locale, layoutKind) {
 // Case-study pages: shared Navbar, Footer and language link around a page-owned <main>.
 // They never load the homepage controller; see scripts/static-page/static-page.js.
 const casesData = { cases: await loadCases() };
+const dockSetting = await loadDock();
 const caseRoute = (id, locale) => `${locale === 'fr' ? '' : '/en'}/cases/${id}/`;
 
 async function buildCasePage({ record, data }, locale) {
@@ -343,14 +344,16 @@ async function buildCasePage({ record, data }, locale) {
   if (!text?.title || !text?.pageTitle) throw new Error(`Case ${record.id} is missing ${locale} text`);
   let html = await readFile(path.join(root, 'templates/case.html'), 'utf8');
   const homeRoute = locale === 'fr' ? '/' : '/en/';
-  const navbar = (await readFile(path.join(root, 'templates/partials/navbar.html'), 'utf8'))
+  const navbarPartial = await readFile(path.join(root, 'templates/partials/navbar.html'), 'utf8');
+  const hireLabel = locale === 'fr'
+    ? 'Me recruter — m’écrire à comme.kamila@gmail.com'
+    : 'Hire me — email comme.kamila@gmail.com';
+  const navbar = navbarPartial
     .replaceAll('{{navVariantClass}}', 'kc-static-nav')
     .replaceAll('{{navRefAttr}}', '')
     .replaceAll('{{pillRefAttr}}', '')
     .replaceAll('{{navLabel}}', escapeAttribute(locale === 'fr' ? 'Navigation principale' : 'Main navigation'))
-    .replaceAll('{{navHireLabel}}', escapeAttribute(locale === 'fr'
-      ? 'Me recruter — m’écrire à comme.kamila@gmail.com'
-      : 'Hire me — email comme.kamila@gmail.com'))
+    .replaceAll('{{navHireLabel}}', escapeAttribute(hireLabel))
     // Section links return to the homepage; Contact stays on this page's own Footer.
     .replace('href="#projets"', `href="${homeRoute}#projets"`)
     .replace('href="#apropos"', `href="${homeRoute}#apropos"`);
@@ -378,11 +381,12 @@ async function buildCasePage({ record, data }, locale) {
   // on the page.
   const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
   const lead = has('lead') ? ['lead'] : [];
+  const dockModule = has('chapter-menu') ? ['dock'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...lead].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...lead, ...dockModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('chapter-menu') ? ['chapter-menu'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules, ...lead];
+  const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules, ...lead, ...dockModule];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
   const grid = record.preview
@@ -390,7 +394,14 @@ async function buildCasePage({ record, data }, locale) {
     : '<div class="kc-case-grid" data-kc-case-grid></div>';
   let manifest = {};
   if (data) try { manifest = JSON.parse(await readFile(path.join(root, 'assets/cases', data.id, 'images.json'), 'utf8')).images; } catch {}
-  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest }) : null;
+  // The chapter dock reuses the Navbar's "Me recruter" address and the language link of the page (task 28).
+  const dock = {
+    ...dockSetting,
+    hire: { href: (navbarPartial.match(/href="(mailto:[^"]+)"/) ?? [])[1], label: hireLabel },
+    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'Passer en anglais' : 'Switch to French', text: other.toUpperCase() },
+  };
+  if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
+  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;
   const content = `${header}${rendered ? rendered.html : grid}`;
   html = html.replace('{{caseContent}}', () => content);

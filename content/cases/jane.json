@@ -133,7 +133,8 @@
               "focus": {
                 "x": 0.5,
                 "y": 0.62
-              }
+              },
+              "minVisible": 0.88
             },
             {
               "src": "jane-campaign-photo-bag-in-roots",
@@ -487,7 +488,7 @@
             "span": 10,
             "focus": {
               "x": 0.5,
-              "y": 0.5
+              "y": 0.4
             },
             "focusMobile": {
               "x": 0.5,
@@ -589,6 +590,10 @@
               "caption": {
                 "en": "One shoulder",
                 "fr": "Porté épaule"
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.3
               }
             },
             {
@@ -603,7 +608,7 @@
               },
               "focus": {
                 "x": 0.5,
-                "y": 0.5
+                "y": 0.4
               }
             }
           ]

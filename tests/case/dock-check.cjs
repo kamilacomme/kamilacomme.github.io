@@ -104,6 +104,19 @@ const geometry = () => {
         return out;
       });
       check(near(widths[0], widths[1], 0.5) && near(widths[0], g.width, 0.5), `${at}: the dock width follows the title (${widths.join(' / ')})`);
+      // The chevron after the title: 16px, visible, not squeezed or cut, whatever the title.
+      const arrows = await page.evaluate(() => {
+        const bar = document.querySelector('.kc-case-dock-bar'), btn = document.querySelector('[data-kc-dock-open]'), name = document.querySelector('[data-kc-dock-name]'), a = btn.querySelector('.kc-case-dock-arrow'), lang = document.querySelector('.kc-case-dock-lang');
+        const out = { present: !!a, hidden: a?.getAttribute('aria-hidden'), path: a?.querySelector('path')?.getAttribute('d'), stroke: a && getComputedStyle(a).stroke, w: a && a.getBoundingClientRect().width, h: a && a.getBoundingClientRect().height, opacity: a && getComputedStyle(a).opacity, flex: a && getComputedStyle(a).flexShrink, focusable: a?.getAttribute('focusable'), tag: a?.tagName.toLowerCase(), insideButton: !!a?.closest('button'), rows: [] };
+        for (const t of ['Résultat et enseignements', 'Résultat et enseignements, un titre bien trop long pour tenir dans le dock, jusqu’au bout']) {
+          name.textContent = t; const r = a.getBoundingClientRect(), b = btn.getBoundingClientRect(), n = name.getBoundingClientRect();
+          out.rows.push({ w: r.width, inside: r.right <= b.right + 0.5 && r.left >= n.right - 0.5 && r.right <= lang.getBoundingClientRect().left, truncated: name.scrollWidth > name.clientWidth });
+        }
+        return out;
+      });
+      check(arrows.present && arrows.hidden === 'true' && arrows.tag === 'svg' && arrows.path === 'M3.5 10.5 8 6l4.5 4.5' && near(arrows.w, 16, 0.01) && near(arrows.h, 16, 0.01) && near(parseFloat(arrows.opacity), 0.75, 0.01) && arrows.flex === '0' && arrows.insideButton, `${at}: the chevron is missing or wrong (${JSON.stringify({ ...arrows, rows: undefined })})`);
+      check(arrows.rows.every(r => r.inside && near(r.w, 16, 0.01)) && near(arrows.rows[0].w, arrows.rows[1].w, 0.01), `${at}: the chevron is squeezed or cut (${JSON.stringify(arrows.rows)})`);
+      check(arrows.rows[1].truncated, `${at}: a very long title is not cut with an ellipsis`);
       await page.evaluate(() => window.dispatchEvent(new Event('scroll'))); await settle(page);
 
       // Footer: top within 80px of the bottom edge -> no dock, Navbar back.
@@ -154,12 +167,15 @@ const geometry = () => {
     await page.click('[data-kc-dock-open]'); await settle(page);
     const o = await page.evaluate(() => { const s = document.querySelector('[data-kc-dock-sheet]').getBoundingClientRect(), b = document.querySelector('.kc-case-dock-bar').getBoundingClientRect(); return { open: !document.querySelector('[data-kc-dock-sheet]').hidden, expanded: document.querySelector('[data-kc-dock-open]').getAttribute('aria-expanded'), controls: document.querySelector('[data-kc-dock-open]').getAttribute('aria-controls'), sheetW: s.width, barW: b.width, sheetBottom: s.bottom, barTop: b.top, sheetH: s.height, rows: document.querySelectorAll('.kc-case-dock-link').length, title: document.querySelector('.kc-case-dock-title').textContent, rowH: document.querySelector('.kc-case-dock-link').getBoundingClientRect().height }; });
     check(o.open && o.expanded === 'true' && o.controls === 'kc-case-dock-sheet', `${at}: the button does not open the list (${JSON.stringify(o)})`);
+    const turned = await page.evaluate(() => getComputedStyle(document.querySelector('.kc-case-dock-arrow')).transform);
+    check(turned === 'matrix(-1, 0, 0, -1, 0, 0)', `${at}: the chevron does not turn over while the list is open (${turned})`);
     check(near(o.sheetW, o.barW), `${at}: the list is ${o.sheetW}px wide, the dock ${o.barW}`);
     check(o.sheetBottom <= o.barTop, `${at}: the list is not above the dock`);
     check(o.sheetH <= 800 - 160 + 1, `${at}: the list is ${o.sheetH}px high, more than the window minus 160`);
     check(o.rows >= 2 && near(o.rowH, 44, 0.5), `${at}: rows ${o.rows}, ${o.rowH}px high`);
     check(await page.evaluate(() => !!document.querySelector('.kc-case-dock-link[aria-current]')), `${at}: no current chapter in the list`);
     await page.keyboard.press('Escape'); await settle(page);
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.kc-case-dock-arrow')).transform) === 'none', `${at}: the chevron does not turn back when the list closes`);
     check(!(await listOpen(page)) && await page.evaluate(() => document.activeElement === document.querySelector('[data-kc-dock-open]')), `${at}: Escape does not close the list and return the focus to the chapter button`);
     await page.click('[data-kc-dock-open]'); await page.mouse.click(40, 300); await settle(page);
     check(!(await listOpen(page)), `${at}: a click outside does not close the list`);

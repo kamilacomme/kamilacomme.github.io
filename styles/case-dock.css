@@ -69,6 +69,16 @@
 .kc-case-dock-open:hover { background: rgba(255, 255, 255, 0.1); }
 .kc-case-dock-open .kc-case-dock-num { flex: none; opacity: 0.65; font-variant-numeric: tabular-nums; }
 .kc-case-dock-open .kc-case-dock-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* A 16px chevron after the title: the button opens the list (upwards); it turns over while the list is open. */
+.kc-case-dock-arrow {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  opacity: 0.75;
+  transition: transform var(--kc-case-motion-duration) var(--kc-case-motion-ease);
+}
+.kc-case-dock-open[aria-expanded="true"] .kc-case-dock-arrow { transform: rotate(180deg); }
 .kc-case-dock-lang {
   flex: none;
   width: 44px;
@@ -153,5 +163,5 @@
 html[data-kc-nav-hidden] .kc-responsive-nav { transform: translateY(-100%); visibility: hidden; transition-delay: 0s, var(--kc-case-motion-duration); }
 
 @media (prefers-reduced-motion: reduce) {
-  .kc-case-dock, .kc-responsive-nav { transition: none; }
+  .kc-case-dock, .kc-responsive-nav, .kc-case-dock-arrow { transition: none; }
 }

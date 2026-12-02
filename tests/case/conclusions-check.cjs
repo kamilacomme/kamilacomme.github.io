@@ -9,6 +9,7 @@
 //   - every line of the blocks is 1px --border-subtle (rgb(230, 224, 230)), nothing else draws a line;
 //   - the track is horizontal exactly from a 73.5rem container (and only with 4 or 8 stages), 8 short ones in one row;
 //   - the view of a title-table follows data-fit / data-stacked (each value in one line when it is in one line);
+//   - from a 73.5rem container no item text is wider than 5 columns (the text of a chapter);
 //   - the frames of cards-photo are 4:3.
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
@@ -55,6 +56,9 @@ function measure(types) {
     };
     const item = (el, label) => { const r = el.getBoundingClientRect(); rec.items.push({ label, left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom) }); };
     rec.starts = starts.map(round); rec.ends = ends.map(round);
+    // The text of an item: from 73.5rem never wider than 5 columns (the text of a chapter), measured by its box.
+    rec.texts = [...block.querySelectorAll('.kc-case-text')].map(el => { const r = el.getBoundingClientRect(); return { left: round(r.left), width: round(r.width) }; });
+    rec.col = round(col); rec.gutter = g;
     if (['columns-3', 'two-columns'].includes(type) && block.querySelector('.kc-case-cardgrid')) {
       block.querySelectorAll('.kc-case-cardgrid > li').forEach((li, i) => { item(li, `card ${i + 1}`); lineOf(li, `card ${i + 1}`); });
     }
@@ -139,6 +143,10 @@ function measure(types) {
       // Cards of one row start at one height.
       const cards = r.items.filter(i => /^card \d+$/.test(i.label));
       for (const c of cards) { const row = cards.filter(o => Math.abs(o.top - c.top) < 2); if (row.length > 1 && row.some(o => Math.abs(o.top - row[0].top) > 1)) fail(at, 'cards of one row do not start at one height'); }
+      if (r.container >= 1176) {
+        const five = 5 * r.col + 4 * r.gutter;
+        r.texts.forEach((t, i) => { if (t.width > five + 1) fail(at, `text ${i + 1} is ${t.width}px wide, over 5 columns (${Math.round(five)}px) in a container of ${r.container}px`); });
+      }
       for (const l of r.lines) if (l.width !== 1 || l.color !== LINE) fail(at, `${l.where} ${l.side}: line ${l.width}px ${l.color}, expected 1px ${LINE}`);
       if (r.type === 'numbered-rows') {
         for (const t of r.tops) {

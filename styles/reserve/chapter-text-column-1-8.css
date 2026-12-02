@@ -1,0 +1,9 @@
+/* РЕЗЕРВ: столбик 1-8 для вертикального планшета (решение Камилы 2026-12-02: «сохраним на всякий как запас»).
+   Reserve: the previous rule of the chapter text on a tablet portrait. NOT linked to any page.
+   Until 2026-12-02 the two columns (title 1-6, text 7-12) began only from a chapter container of 56rem (896px, a window of
+   about 960px); a container from 30rem to under 56rem kept the title and the text one under the other in columns 1-8
+   (about 65 characters per line at 834px). Since 2026-12-02 the two columns begin at 40rem (640px, a window of about
+   704px: iPad mini, iPad portrait) and this stack applies only from 30rem to under 40rem.
+   To bring the stack back: change the two "min-width: 40rem" thresholds of the chapter text in styles/case-content.css and
+   of the principles in styles/case-blocks.css back to 56rem, and the 640 of two-column in tests/case/ai-episode-geometry.cjs
+   back to 896. Variant 5 + 7 (title 1-5, text 6-12) was also tried on a preview page and not adopted. */

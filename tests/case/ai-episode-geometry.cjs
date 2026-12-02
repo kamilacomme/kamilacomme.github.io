@@ -73,9 +73,9 @@ function checkEpisodes(chapters, fail) {
     // The title and the introduction stand on top and scroll with the page.
     if (m.headPosition.some(p => p === 'sticky' || p === 'fixed')) fail(`the chapter title or intro is ${m.headPosition.join('/')}`);
     if (!near(m.title.x, start(1))) fail(`chapter title: left edge ${m.title.x.toFixed(1)}px is not the left page margin`);
-    // Where the chapter text stands (styles/case-content.css): a phone all 4 columns; a chapter container under 896px
-    // columns 1-8 under the title; from 896px the title in columns 1-6 and the text in 7-12, from 1176px in 7-11.
-    const cw = m.clientWidth - 2 * m.margin, two = !phone && cw >= 896;
+    // Where the chapter text stands (styles/case-content.css): a phone all 4 columns; a chapter container under 640px
+    // columns 1-8 under the title; from 640px the title in columns 1-6 and the text in 7-12, from 1176px in 7-11.
+    const cw = m.clientWidth - 2 * m.margin, two = !phone && cw >= 640;
     if (m.intro) {
       if (phone) edges('chapter intro', m.intro, 1, last);
       else if (!two) edges('chapter intro', m.intro, 1, 8);

@@ -405,7 +405,8 @@ const probe = () => {
     const where = `${lang} ${w}x${h}${touch ? ' touch' : ''}`;
     const measured = await p.evaluate(probeEpisodes);
     checkEpisodes(measured, msg => fail(where, `ai-episode ${msg}`));
-    for (const m of measured) if (layout && m.episodes.length > 1 && layoutOf(m, 0) !== layout) fail(where, `ai-episode layout ${layoutOf(m, 0)} (group ${m.wrap.toFixed(1)}px), expected ${layout}`);
+    // Task 7e: on a desktop (profile desktop, window from 1100px) the episodes are one row (layout R), whatever the old A / B window said.
+    for (const m of measured) if (layout && m.episodes.length > 1 && layoutOf(m, 0) !== (m.profile === 'desktop' && w >= 1100 ? 'R' : layout)) fail(where, `ai-episode layout ${layoutOf(m, 0)} (group ${m.wrap.toFixed(1)}px), expected ${m.profile === 'desktop' && w >= 1100 ? 'R' : layout}`);
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) fail(where, `overflow ${overflow}px`);
     await ctx.close();

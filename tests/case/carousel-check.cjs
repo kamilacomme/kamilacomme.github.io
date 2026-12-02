@@ -47,7 +47,7 @@ const STATUS = { fr: n => `Image ${n} sur 5`, en: n => `Image ${n} of 5` };
 const NAMES = { fr: ['Image précédente', 'Image suivante'], en: ['Previous image', 'Next image'] };
 
 const probe = () => {
-  const root = document.querySelector('[data-kc-carousel]');
+  const root = document.querySelector('.kc-case-carousel[data-kc-carousel]');
   const track = root.querySelector('[data-kc-carousel-track]');
   const items = [...track.querySelectorAll('[data-kc-carousel-item]')];
   const prev = root.querySelector('[data-kc-carousel-prev]'), next = root.querySelector('[data-kc-carousel-next]');
@@ -79,7 +79,7 @@ const probe = () => {
       const ctx = await b.newContext(opts); const p = await ctx.newPage();
       await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
       await p.addStyleTag({ content: '.kc-case-carousel.kc-case-carousel { --car-vh: 100svh; }' });
-      await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
+      await p.evaluate(() => document.querySelector('.kc-case-carousel[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
       const caught = [];
       checkCarousel((await p.evaluate(probeCarousels))[0], msg => caught.push(msg));
       await ctx.close();
@@ -101,7 +101,7 @@ const probe = () => {
         const p = await ctx.newPage();
         await p.goto(`${BASE}${lang === 'en' ? '/en' : ''}/cases/example/`, { waitUntil: 'load' });
         await p.evaluate(() => document.fonts.ready);
-        await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' }));
+        await p.evaluate(() => document.querySelector('.kc-case-carousel[data-kc-carousel]').scrollIntoView({ block: 'center' }));
         await settle(p);
         const statusAt = async () => { await p.waitForTimeout(400); return (await p.evaluate(probe)).status; };
         let m = await p.evaluate(probe);
@@ -180,7 +180,7 @@ const probe = () => {
           const after = await p.evaluate(probe);
           if ((await p.evaluate(() => scrollY)) <= y0) fail('the vertical wheel over the row does not scroll the page');
           if (after.scrollLeft > 1) fail('the vertical wheel moved the row');
-          await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' }));
+          await p.evaluate(() => document.querySelector('.kc-case-carousel[data-kc-carousel]').scrollIntoView({ block: 'center' }));
           m = await p.evaluate(probe);
           await p.mouse.move(m.frames[0].left + 20, (m.frames[0].top + m.frames[0].bottom) / 2); // centre: the sticky chapter menu may cover the top
           // More than half a frame, so snap settles on the next frame rather than back on the first.
@@ -219,7 +219,7 @@ const probe = () => {
     const ctx = await b.newContext({ viewport: { width: from[0], height: from[1] }, hasTouch: !!touch, isMobile: touch === 'phone', userAgent: touch === 'phone' ? IPHONE_UA : touch ? IPAD_UA : undefined, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(`${BASE}/cases/example/`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
-    await p.evaluate(() => document.querySelector('[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
+    await p.evaluate(() => document.querySelector('.kc-case-carousel[data-kc-carousel]').scrollIntoView({ block: 'center' })); await settle(p);
     await (touch ? p.tap('[data-kc-carousel-next]') : p.click('[data-kc-carousel-next]')); await p.waitForTimeout(300);
     const H0 = (await p.evaluate(probeCarousels))[0].frames[0].h;
     await p.setViewportSize({ width: to[0], height: to[1] }); await p.waitForTimeout(600); await settle(p);

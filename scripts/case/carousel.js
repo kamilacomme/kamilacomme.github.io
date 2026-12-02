@@ -101,6 +101,9 @@
     function update() {
       const scrolls = max() > 1;
       controls.hidden = !scrolls;
+      // A row of AI episodes (data-kc-carousel-tab) is a tab stop only while it scrolls, so a layout where it does not
+      // (a tablet, a phone) keeps its own focus order.
+      if (track.hasAttribute("data-kc-carousel-tab")) { if (scrolls) track.setAttribute("tabindex", "0"); else track.removeAttribute("tabindex"); }
       setDisabled(prev, atStart());
       setDisabled(next, atEnd());
     }
@@ -120,6 +123,8 @@
     next.addEventListener("click", () => { if (next.getAttribute("aria-disabled") !== "true") step(1); });
     track.addEventListener("keydown", (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      // Only the row itself takes the keys: the slider, buttons and rows inside an episode keep theirs (arrow keys move the slider).
+      if (event.target !== track) return;
       const keys = { ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => edge(false), End: () => edge(true) };
       if (!keys[event.key]) return;
       event.preventDefault();

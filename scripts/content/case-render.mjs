@@ -10,6 +10,13 @@ const UI = {
   en: { menu: 'Chapters', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
+// The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
+const EPISODES = {
+  fr: { role: 'carrousel', name: 'Épisodes', prev: 'Épisode précédent', next: 'Épisode suivant', status: 'Épisode {n} sur {m}' },
+  en: { role: 'carousel', name: 'Episodes', prev: 'Previous episode', next: 'Next episode', status: 'Episode {n} of {m}' },
+};
+const ARROW = d => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+
 export const chapterAnchor = id => `chapter-${id}`;
 
 /**
@@ -28,13 +35,14 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
 
+  let groups = 0;
   const chapter = c => {
     const anchor = chapterAnchor(c.id);
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
-    const render = (block, extra) => {
+    const render = (block, extra, attrs = '') => {
       const inner = blocks[block.type]?.(block, data.meta, extra) ?? '';
-      return `<div class="kc-case-block kc-case-block--${block.type}" data-kc-block="${block.type}">${inner}</div>`;
+      return `<div class="kc-case-block kc-case-block--${block.type}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
     // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
     // with one limit for all their frames.
@@ -44,7 +52,20 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
       let end = i;
       while (shown[end]?.type === 'ai-episode') end += 1;
       const run = shown.slice(i, end);
-      parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
+      if (run.length < 2) {
+        parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
+      } else {
+        // Two or more episodes: on a desktop one row that scrolls sideways (styles/case-blocks.css, "ai-episode"), by the
+        // behavior of the carousel (scripts/case/carousel.js). In every other layout the markup is the same group as before:
+        // the buttons stay hidden, nothing scrolls, and without the script all episodes are in the page in reading order.
+        const words = EPISODES[locale];
+        const id = `kc-case-episodes-${++groups}`;
+        const button = (key, d) => `<button type="button" class="kc-case-carousel-button" aria-controls="${id}" aria-label="${escapeAttribute(words[key])}" data-kc-carousel-${key}>${ARROW(d)}</button>`;
+        parts.push(`<div class="kc-case-episodes" role="group" aria-roledescription="${words.role}" aria-label="${escapeAttribute(words.name)}" data-kc-carousel>`
+          + `<div class="kc-case-carousel-controls" data-kc-carousel-controls hidden>${button('prev', 'M16 10H4M9 5l-5 5 5 5')}${button('next', 'M4 10h12M11 5l5 5-5 5')}</div>`
+          + `<div class="kc-case-episodes-grid" id="${id}" data-kc-carousel-track data-kc-carousel-tab>\n${run.map(block => render(block, { run }, ' data-kc-carousel-item')).join('\n')}\n</div>`
+          + `<p class="kc-case-visually-hidden" aria-live="polite" aria-atomic="true" data-kc-carousel-status data-template="${escapeAttribute(words.status)}"></p></div>`);
+      }
       i = end;
     }
     // The hero chapter's title is only for assistive technology; the hero shows the case title.

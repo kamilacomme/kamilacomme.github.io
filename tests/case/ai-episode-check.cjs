@@ -204,13 +204,13 @@ const WORDS = { fr: { name: 'Avant / Après', before: 'Avant', after: 'Après', 
       const boxes = [...section.querySelectorAll('.kc-ai')].map((el, i) => { const b = el.getBoundingClientRect(); return { i, x: b.left, y: Math.round(b.top) }; });
       return { chapter: section.getBoundingClientRect().top, menu: 24, current: dock.querySelector('[aria-current]')?.getAttribute('data-kc-dock-link'),
         title: title.getBoundingClientRect().top, read: boxes.sort((p, q) => p.y - q.y || p.x - q.x).map(b => b.i),
-        columns: new Set(boxes.map(b => Math.round(b.x))).size };
+        columns: new Set(boxes.map(b => Math.round(b.x))).size, carousel: getComputedStyle(section.querySelector('.kc-case-episodes-grid')).display === 'flex' };
     });
     const m = await chapter();
     ok(Math.abs(m.chapter - m.menu) <= 2, `the anchor lands at ${m.chapter.toFixed(1)}, expected 24 (a step below the top edge)`);
     ok(m.current === 'designing-with-ai', `current chapter "${m.current}"`);
     ok(m.read.every((v, i) => v === i), `the order in the code is not the order of the rows: ${m.read.join()}`);
-    ok(m.columns === (layout === 'A' ? 2 : 1), `layout ${layout}: ${m.columns} column(s) of episodes`);
+    ok(m.columns === (m.carousel ? 4 : layout === 'A' ? 2 : 1), `layout ${layout}${m.carousel ? ' (carousel)' : ''}: ${m.columns} column(s) of episodes`);
     await page.evaluate(() => scrollBy(0, 400)); await page.waitForTimeout(150);
     ok(Math.abs((await chapter()).title - (m.title - 400)) <= 1, 'the chapter title must scroll with the page');
     await page.evaluate(() => { const all = document.querySelectorAll('.kc-ai'); all[all.length - 1].scrollIntoView(); }); await page.waitForTimeout(200);
@@ -227,14 +227,15 @@ const WORDS = { fr: { name: 'Avant / Après', before: 'Avant', after: 'Après', 
     for (const w of [1500, 1420, 1400, 1397, 1396, 1390, 1280, 1396, 1400, 1500]) {
       await page.setViewportSize({ width: w, height: 810 }); await page.waitForTimeout(300); await frames(page);
       const m = await page.evaluate(() => { const group = document.querySelector('.kc-case-episodes');
-        return { group: group.getBoundingClientRect().width, count: group.querySelectorAll('.kc-ai').length, columns: new Set([...group.querySelectorAll('.kc-ai')].map(e => Math.round(e.getBoundingClientRect().left))).size,
+        return { carousel: getComputedStyle(group.querySelector('.kc-case-episodes-grid')).display === 'flex', group: group.getBoundingClientRect().width, count: group.querySelectorAll('.kc-ai').length, columns: new Set([...group.querySelectorAll('.kc-ai')].map(e => Math.round(e.getBoundingClientRect().left))).size,
           folds: group.querySelectorAll('[data-kc-acc-folds]').length, hidden: [...group.querySelectorAll('[data-kc-acc-panel]')].filter(p => p.hidden).length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
       const two = m.count > 1 && m.group >= A_FROM - 0.01; seen.add(two);
+      // From a 1100px window in the desktop profile the episodes are one row (task 7e): one column per episode.
       assertions++;
-      if (m.columns !== (two ? 2 : 1) || m.folds || m.hidden || m.overflow > 0) failures.push(`fr resized to ${w}x810: ${JSON.stringify(m)}`);
+      if (m.columns !== (m.carousel ? m.count : two ? 2 : 1) || m.folds || m.hidden || m.overflow > 0) failures.push(`fr resized to ${w}x810: ${JSON.stringify(m)}`);
     }
     assertions++;
-    if (CASE_ID === 'jane' && seen.size !== 2) failures.push('the resize around the threshold must pass both layouts');
+    // (The old threshold 1336 no longer changes the layout on a desktop: every window here is one row.)
     if (errors.length) failures.push(`fr resize: ${errors.join(' | ')}`);
     await ctx.close();
   }

@@ -10,6 +10,10 @@
 // and two rows are all 24px apart; the elements are alike, and 12 columns without an empty one allow nothing else.
 // Exceptions that exist on the site: an introduction on 6 columns and the 1.15x limit of a picture.
 const A_FROM = 1336;
+// Task 7e (trial): on a desktop (profile desktop, window from 1100px) the group is one row that scrolls (layout R): every
+// episode as wide as max(41rem, (the grid - 24px - 80px) / 2), 24px apart, on one line, the first at the left margin; its frame
+// and text are laid out as in A (frame, 24px, text; the text not taller than the frame with 4px to spare).
+const R_MIN = 656, R_PEEK = 80, R_GAP = 24;
 
 // Runs in the page.
 const probeEpisodes = () => [...document.querySelectorAll('.kc-case-chapter:has(.kc-ai)')].map(chapter => {
@@ -24,6 +28,7 @@ const probeEpisodes = () => [...document.querySelectorAll('.kc-case-chapter:has(
     // The margin to the grid: the chapter box can sit centred (above 1584px of content, task 7), so its left offset counts.
     margin: chapter.getBoundingClientRect().left + parseFloat(getComputedStyle(chapter).paddingLeft),
     wrap: group.getBoundingClientRect().width,
+    carousel: getComputedStyle(group.querySelector('.kc-case-episodes-grid')).display === 'flex',
     // Whether the group follows the chapter title (and its introduction) directly.
     opens: group.previousElementSibling === intro?.closest('.kc-case-block') || group.previousElementSibling === title,
     headPosition: [title, intro].filter(Boolean).map(el => getComputedStyle(el.closest('.kc-case-block') ?? el).position),
@@ -47,6 +52,7 @@ const SIZE = { desktop: { title: 40, intro: 16, episode: 40 }, tablet: { title: 
 
 /** The layout of episode i of a group measured by probeEpisodes(). */
 const layoutOf = (m, i) => {
+  if (m.carousel) return 'R';
   const lone = m.episodes.length % 2 === 1 && i === m.episodes.length - 1;
   return m.wrap >= A_FROM - 0.01 && !lone ? 'A' : m.episodes[i].box.w >= 640 ? 'B' : 'C';
 };
@@ -104,6 +110,19 @@ function checkEpisodes(chapters, fail) {
       const panel = e.items.find(item => item.panel);
       if (panel && e.fonts.text.size !== 16) fail(`${at}: body text ${e.fonts.text.size}px`);
       if (e.row && e.sign !== (folds ? '→' : '+')) fail(`${layout} ${at}: prompt row sign "${e.sign}"`);
+      if (layout === 'R') {
+        const grid = m.clientWidth - 2 * m.margin, want = Math.max(R_MIN, (grid - R_GAP - R_PEEK) / 2);
+        if (!near(e.box.w, want)) fail(`R ${at}: ${e.box.w.toFixed(1)}px wide, expected ${want.toFixed(1)}px (max(656, (grid - 24 - 80) / 2))`);
+        if (!near(e.copy.x - f.right, R_GAP)) fail(`R ${at}: frame to text ${(e.copy.x - f.right).toFixed(1)}px, expected ${R_GAP}`);
+        if (!near(f.x, e.box.x) || !near(e.copy.right, e.box.right)) fail(`R ${at}: frame and text do not fill the episode`);
+        if (!near(e.title.y, f.y)) fail(`R ${at}: the text starts ${(e.title.y - f.y).toFixed(1)}px off the top of the frame`);
+        if (e.copy.h > f.h + 1) fail(`R ${at}: the text (${e.copy.h.toFixed(1)}px) is taller than its frame (${f.h.toFixed(1)}px)`);
+        else if (e.row && !near(e.row.bottom, f.bottom)) fail(`R ${at}: the prompt row ends ${(f.bottom - e.row.bottom).toFixed(1)}px off the bottom of the frame`);
+        const method = e.items.at(-1).panel;
+        if (e.row && method && !(e.row.y - method.bottom >= 16 + 4 - 0.5)) fail(`R ${at}: the text has ${(e.row.y - method.bottom - 16).toFixed(1)}px to spare in its frame, expected at least 4`);
+        if (i === 0 && !near(e.box.x, m.margin)) fail(`R ${at}: the first episode starts at ${e.box.x.toFixed(1)}px, not at the left margin ${m.margin.toFixed(1)}px`);
+        return;
+      }
       if (layout === 'A' || layout === 'B') {
         const [pf, pt, tf, tt] = layout === 'B' ? [1, 6, 7, 12] : i % 2 === 0 ? [1, 3, 4, 6] : [7, 9, 10, 12];
         edges(`${layout} ${at} frame`, f, pf, pt, e.cap); edges(`${layout} ${at} text`, e.copy, tf, tt); edges(`${layout} ${at} block`, e.box, pf, tt);
@@ -123,6 +142,11 @@ function checkEpisodes(chapters, fail) {
     // and rule 2; under an A row, a last episode without a neighbour also takes the block step.
     m.episodes.slice(1).forEach((e, i) => {
       const k = i + 1, prev = m.episodes[i], layout = layoutOf(m, k);
+      if (layout === 'R') {
+        if (!near(e.box.y, prev.box.y)) fail(`R episodes ${k}-${k + 1}: not on one line (${(e.box.y - prev.box.y).toFixed(1)}px)`);
+        if (!near(e.box.x - prev.box.right, R_GAP)) fail(`R episodes ${k}-${k + 1}: ${(e.box.x - prev.box.right).toFixed(1)}px apart, expected ${R_GAP}`);
+        return;
+      }
       if (layout === 'A' && k % 2 === 1) {
         if (!near(e.frame.y, prev.frame.y)) fail(`A episodes ${k}-${k + 1}: not on one line (${(e.frame.y - prev.frame.y).toFixed(1)}px)`);
         const inside = prev.copy.x - prev.frame.right, between = e.frame.x - prev.copy.right;
@@ -146,9 +170,10 @@ function checkEpisodes(chapters, fail) {
       const most = Math.max(...inner);
       if (!(between >= 1.5 * most - .5)) fail(`rule 2, episodes ${k}-${k + 1}: ${between.toFixed(1)}px between them, ${most.toFixed(1)}px inside`);
     });
-    const bottom = Math.max(...m.episodes.slice(-2).map(e => e.box.bottom));
+    const bottom = Math.max(...(m.carousel ? m.episodes : m.episodes.slice(-2)).map(e => e.box.bottom));
     if (m.next && !near(m.next.y - bottom, step.block)) fail(`last episode to the next block ${(m.next.y - bottom).toFixed(1)}px, expected ${step.block}`);
-    // Rule 3: every row of episodes reaches both page margins.
+    // Rule 3: every row of episodes reaches both page margins (the carousel row starts at the left margin and runs on).
+    if (m.carousel) continue;
     const rows = [];
     m.episodes.forEach((e, i) => (layoutOf(m, i) === 'A' && i % 2 === 1 ? rows.at(-1).push(e) : rows.push([e])));
     rows.forEach(row => {

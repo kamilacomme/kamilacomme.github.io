@@ -26,7 +26,7 @@
 async function probeCarousels() {
   const rect = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; };
   const vis = el => el.getClientRects().length > 0;
-  const records = [...document.querySelectorAll('[data-kc-carousel]')].filter(vis).map(root => {
+  const records = [...document.querySelectorAll('.kc-case-carousel[data-kc-carousel]')].filter(vis).map(root => {
     const track = root.querySelector('[data-kc-carousel-track]');
     const controls = root.querySelector('[data-kc-carousel-controls]');
     const items = [...track.querySelectorAll('[data-kc-carousel-item]')];

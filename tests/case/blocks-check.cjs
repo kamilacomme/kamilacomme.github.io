@@ -64,7 +64,8 @@ const probe = () => {
   // Frames in the most crowded line of a row (cells sharing the same top).
   const lineCount = list => { const ys = list.filter(Boolean).map(c => Math.round(c.y)); return ys.length ? Math.max(...ys.map(y => ys.filter(v => Math.abs(v - y) < 2).length)) : 0; };
   out.clientWidth = document.documentElement.clientWidth;
-  out.margin = parseFloat(getComputedStyle(document.querySelector('.kc-case-chapter')).paddingLeft);
+  const chap = document.querySelector('.kc-case-chapter');
+  out.margin = chap.getBoundingClientRect().left + parseFloat(getComputedStyle(chap).paddingLeft); // the chapter box is centred above 1584px of content (task 7)
   document.querySelectorAll('.kc-case-pair').forEach(el => { const c = cells(el); out.pairs.push({ container: el.parentElement.clientWidth, authored: el.hasAttribute('data-authored'), uneq: el.hasAttribute('data-uneq'), mobilePair: el.dataset.mobile === 'pair', perLine: lineCount(c), cells: c }); });
   out.fullFrames = [...document.querySelectorAll('.kc-case-full')].map(el => { const img = el.querySelector('img'); const c = (img?.srcset || '').split(',').pop().trim().split(' ')[0]; return { fit: el.dataset.fit, w: el.querySelector('.kc-case-frame').getBoundingClientRect().width, largestW: +((c.match(/-(\d+)\.webp$/) || [])[1] || 0), src: img?.currentSrc ?? '' }; });
   document.querySelectorAll('.kc-case-block img').forEach(img => {

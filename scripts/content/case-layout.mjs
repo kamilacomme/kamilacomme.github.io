@@ -32,10 +32,10 @@ export const columnsWidth = cols => cols * DESKTOP_COLUMN + (cols - 1) * DESKTOP
 // proportions; H is the formula of scripts/content/case-carousel.mjs (the same as styles/case-blocks.css), computed
 // here on two reference windows of the case page with a mouse (grid = 12 columns, 24px gutters):
 // - 1440 x 800: the grid is 1376px (column 92.67px); it is the window Kamila approved the layout on (H 551px);
-// - 1920 x 1080: the grid is 1850.4px (column 132.2px, the page margin grows with the scene scale); the widest the frames
+// - 1920 x 1080: the grid is 1584px (column 110px: the content stops growing at 1584px, task 7, 2026-12-02); the widest the frames
 //   are drawn, so the 1.15x stretch limit is checked there. A frame is never narrowed to that limit (one height): report.
 export const CAROUSEL_REFERENCE = { width: 1376, height: 800 };
-export const CAROUSEL_WIDE_REFERENCE = { width: 1850.4, height: 1080 };
+export const CAROUSEL_WIDE_REFERENCE = { width: 1584, height: 1080 };
 export const CAROUSEL_MAX_STRETCH = 1.15;
 export const CAROUSEL_CROP_MAX = 0.2;
 export const CAROUSEL_CAPTION_MAX = 60;

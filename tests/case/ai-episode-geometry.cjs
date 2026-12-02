@@ -21,7 +21,8 @@ const probeEpisodes = () => [...document.querySelectorAll('.kc-case-chapter:has(
   const next = group.nextElementSibling;
   return {
     profile: document.documentElement.dataset.kcProfile, clientWidth: document.documentElement.clientWidth,
-    margin: parseFloat(getComputedStyle(chapter).paddingLeft),
+    // The margin to the grid: the chapter box can sit centred (above 1584px of content, task 7), so its left offset counts.
+    margin: chapter.getBoundingClientRect().left + parseFloat(getComputedStyle(chapter).paddingLeft),
     wrap: group.getBoundingClientRect().width,
     // Whether the group follows the chapter title (and its introduction) directly.
     opens: group.previousElementSibling === intro?.closest('.kc-case-block') || group.previousElementSibling === title,

@@ -17,6 +17,10 @@
   column-gap: var(--kc-case-column-gap);
   align-content: start;
   padding: var(--kc-case-gap-chapter) var(--kc-page-gutter-x) 0;
+  /* Content stops growing at --layout-max (1584px, DESIGN.md; task 7): above it only the margins grow and the content stays
+     centred. The box is the content plus the two page margins, so the container the blocks measure is at most 1584px. */
+  max-width: calc(var(--layout-max, 1584px) + 2 * var(--kc-page-gutter-x));
+  margin-inline: auto;
   /* Anchors land a step below the top edge, or below the Navbar when it stays on top (published by dock.js). */
   scroll-margin-top: var(--kc-case-anchor-top, var(--space-3));
 }
@@ -96,6 +100,9 @@
     :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; text-box: trim-start cap alphabetic; }
   }
 }
+
+/* The carousel row runs to the window edge above the maximum content width; 100vw counts a scrollbar, so the sideways overflow is clipped. */
+.kc-case-chapters { overflow-x: clip; }
 
 /* The last chapter ends 80px above the Footer. */
 .kc-case-chapters > .kc-case-chapter:last-child { padding-bottom: var(--space-10); }

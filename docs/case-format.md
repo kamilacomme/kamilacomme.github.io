@@ -141,6 +141,8 @@ Task 7 (Kamila, 2026-12-02). Rules of the system, not exceptions of one page.
 
 **Sharpness.** A frame is soft when its file is smaller than the frame in device pixels. On a 1584px page: 10 columns are 1316px, 6 columns 780px. Check the file width against these (and against the window of the screen, ×2 on a Retina display) before choosing a size; sources are never modified. `case:layout-check` does not report softness.
 
+**Maximum content width.** The content of a case page stops growing at 1584px (`--layout-max`, the content without the page margins). Above it the margins grow and the content stays centred; the chapters, the cover, the dock and the case title block are limited, the Navbar and the language circle follow the edges of the content on case pages (`styles/case.css`). The carousel keeps its right bleed. The homepage and the project pages are not changed.
+
 ### Layout rules and `case:layout-check`
 
 Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme`, `error`, `detail`, `macro` are supporting frames; `photo` is a regular or final frame.

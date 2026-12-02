@@ -753,7 +753,10 @@
    A line step is clamp(0px, (needed - available) x 1000, one line): 0 when the text fits, one line when it does not. */
 .kc-case-carousel {
   --car-g: var(--gutter-wide);
-  --car-bleed: var(--kc-page-gutter-x, var(--space-4));
+  /* The row runs to the right edge of the window (task 20). Above the maximum content width the chapter box is centred, so
+     the bleed is the page margin plus the empty side space (task 7: the carousel is not changed past 1584px; the chapters
+     clip the sideways overflow of 100vw, which counts a scrollbar). */
+  --car-bleed: calc(var(--kc-page-gutter-x, var(--space-4)) + max(0px, (100vw - var(--layout-max, 1584px) - 2 * var(--kc-page-gutter-x, var(--space-4))) / 2));
   /* 80% of the window height: svh (the small viewport, browser bars shown) where supported, vh before that. */
   --car-vh: 80vh;
   --car-em: var(--kc-type-body);

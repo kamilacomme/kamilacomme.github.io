@@ -21,6 +21,8 @@ body.kc-case-page {
 .kc-case-header {
   box-sizing: border-box;
   padding: var(--space-16) var(--kc-page-gutter-x) var(--space-12);
+  max-width: calc(var(--layout-max, 1584px) + 2 * var(--kc-page-gutter-x));
+  margin-inline: auto;
 }
 
 .kc-case-title {
@@ -44,6 +46,8 @@ body.kc-case-page {
   grid-template-columns: repeat(var(--kc-case-columns), minmax(0, 1fr));
   column-gap: var(--kc-case-column-gap);
   padding-inline: var(--kc-page-gutter-x);
+  max-width: calc(var(--layout-max, 1584px) + 2 * var(--kc-page-gutter-x));
+  margin-inline: auto;
 }
 
 /* Foundation route only: make the column tracks visible for review. */
@@ -57,3 +61,14 @@ body.kc-case-page {
   background: var(--surface-muted);
 }
 :root[data-kc-profile="mobile"] .kc-case-grid--preview > span:nth-child(n + 5) { display: none; }
+
+/* Above the maximum content width (--layout-max, 1584px) the Navbar and the language circle follow the edges of the content,
+   not the edges of the window (task 7, Kamila 2026-12-02). Only on case pages: the homepage and the project pages keep
+   their window edges (recorded in docs/PROJECT-STATUS.md as later work). The Navbar sets its padding inline, hence
+   !important; percentages are of the viewport width (without a scrollbar). Under 1584px + two margins it changes nothing. */
+body.kc-case-page .kc-responsive-nav {
+  padding-inline: max(var(--kc-nav-gutter, 32px), calc((100% - var(--layout-max, 1584px)) / 2)) !important;
+}
+body.kc-case-page .kc-language-switch {
+  right: calc(max(var(--kc-page-gutter-x, 32px), (100% - var(--layout-max, 1584px)) / 2) + env(safe-area-inset-right, 0px));
+}

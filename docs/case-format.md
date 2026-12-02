@@ -81,6 +81,12 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | `outcome-montage` | `images` 3+ I, `text` L?, `span`? |
 | `carousel` | `images` 3–12 I (no `span`, `art` or `crop`; `caption` and `focus` as everywhere), `frame` `3`/`4`/`5`/`6`? (desktop width in columns, default 5), `ratio` `"w:h"`? (one cell for every frame, default the first frame's proportions), `label` L? (name for assistive technology, nothing on screen), `caption` L? (one caption under the row, 6 columns); see [Carousel](#carousel) |
 | `label-columns` | `label` L, `columns` exactly 2 L (left, then right); no `span` or other settings; see [label-columns](#label-columns) |
+| `columns-3` | `items` 3 or 6 [{`title` L, `text` L}]; see [Conclusion blocks](#conclusion-blocks) |
+| `title-table` | `title` L, `rows` 2–8 [{`name` L, `value` L}], `stacked` true?; see [Conclusion blocks](#conclusion-blocks) |
+| `numbered-rows` | `items` 2–8 [{`title` L, `text` L}], `compact` true?, `layout` `"columns-3"`? (then 3 or 6 items, no `compact`); see [Conclusion blocks](#conclusion-blocks) |
+| `two-columns` | `mode` `"list"` (`items` 2, 4 or 6) or `"compare"` (`groups` exactly two [{`label` L, `items` 2–6 [{`title`, `text`}]}], the same number in both, `compact` true?); see [Conclusion blocks](#conclusion-blocks) |
+| `cards-photo` | `items` exactly 4 [{`title` L, `text` L, `image` I?}] (every card has a frame or none; the frames may be any frame of the page, like the montage; no `span`); see [Conclusion blocks](#conclusion-blocks) |
+| `track` | `label` L, `stages` 3, 4, 6 or 8 [{`title` L, `text` L, `done` true/false}]; see [Conclusion blocks](#conclusion-blocks) |
 | `chapter-menu` | no fields; at most once per case, the last block of its chapter: the chapter dock lists the chapters after it |
 
 ## Widths in columns
@@ -107,7 +113,7 @@ Defaults without `span` (what the blocks do today, `DEFAULT_SPANS` in `scripts/c
 | `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase` | up to 4 frames in one row; 5–6 frames make rows of 3, 7 and more rows of 4; each frame 12 / frames per row |
 | Text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage` | 6 |
 
-**Phone = one column (decision of Kamila, 2026-11-28).** In a container under 30rem (a phone, or any narrow column: the 4-column grid, 16px margins and gutter) every frame and every text column takes all 4 columns and they stack, whatever the `span`; a frame never stands beside empty space. This applies to `image-pair`, `image-row-3`, `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase`, `principles-list` and `text-image`; `palette-swatches` stand two per line, 2 columns each (Kamila, 2026-12-01). The earlier idea of mapping 3 and 4 columns to 2 on a phone was tried and rejected.
+**Phone = one column (decision of Kamila, 2026-11-28).** In a container under 30rem (a phone, or any narrow column: the 4-column grid, 16px margins and gutter) every frame and every text column takes all 4 columns and they stack, whatever the `span`; a frame never stands beside empty space. This applies to `image-pair`, `image-row-3`, `sequence`, `detail-grid`, `outcome-montage`, `logo-showcase`, `principles-list` and `text-image`; `palette-swatches` stand two per line, 2 columns each (Kamila, 2026-12-01). `numbered-rows` (full width) keeps its number in column 1 and puts the title and the text, one under the other, in columns 2–4 (Kamila, 2026-12-02). The earlier idea of mapping 3 and 4 columns to 2 on a phone was tried and rejected.
 
 **Set by the author:** `"mobile": "pair"` on an `image-pair` keeps its two frames side by side on a phone, 2 columns each (same size); on an `image-row-3` it does the same for the first two frames and the third takes all 4 columns (Kamila, 2026-12-01). There is no default: the field is absent unless the author sets it. A frame caption under a `mobile: "pair"` is only 2 of 4 columns wide on a phone, so keep it short (40 characters, either language) or give the pair one caption of its own (below). It is meant to be rare, for two vertical frames that read as a pair; `case:layout-check` warns when it is set on anything other than exactly two vertical frames (an art-directed frame counts as vertical, a phone shows its vertical file). The field is allowed on `image-pair` and `image-row-3` only.
 
@@ -142,8 +148,17 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `carousel-crop` | on a phone (the only place a carousel crops) a frame loses more than 20% to the shared cell and has neither `focus` nor `focusMobile` (crop rule v1.1: faces and the main object are never cut) |
 | `carousel-stretch` | a carousel frame is drawn over 1.15× its largest file on the 1920 × 1080 window (H × w/h; one height for all frames, so a frame is not narrowed: report only) |
 | `carousel-caption-long` | a carousel frame caption over 60 characters (either language): two lines under a phone frame |
+| `item-title-length` | an item title of a conclusion block outside 12–32 characters (a track of 8 in one row: 4–12) |
+| `item-text-length` | an item text outside 90–180 characters (the stages of a track of 8 in one row: 30–45) |
+| `item-text-spread` | the texts of one block differ by more than 2 lines on a 1440px desktop (estimated: Inter 16px, glyph 0.52em, the item's columns) |
+| `item-text-sentence` | an item text that is not one full sentence with a capital: a ";", a second sentence or no capital |
+| `table-value-long` | a `title-table` value over 24 characters (the whole table goes to the "value under the name" view) unless `"stacked": true` was set on purpose |
+| `table-sum-long` | the longest name and the longest value of a `title-table` add up to more than 52 characters (the table is always in the "value under the name" view) |
+| `cards-photo-frames` | some cards of a `cards-photo` have a frame and others do not |
+| `columns3-next-to-text6` | a three-column block (`columns-3`, `numbered-rows` with `layout: "columns-3"`) right before or after a 6 + 6 block (`text-6`, `principles-list`, `numbered-rows`, `title-table`, `two-columns`, `image-pair`, `text-image`); neighbours that are fine: `image-full` or other 4 + 4 + 4 blocks (also `label-columns`); a `chapter-intro` beside the chapter title is not counted |
+| `columns3-next-to-columns4` | a three-column block right before or after a four-column block (`cards-photo`) |
 
-Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches, `principles-list` and `label-columns` (own layout; `label-columns` has fixed widths per screen, so it has nothing to report). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
+Not checked: `hero-reveal`, `ai-episode`, `chapter-menu`, the swatches, `principles-list` and `label-columns` (own layout; `label-columns` has fixed widths per screen, so it has nothing to report). The conclusion blocks are checked for lengths, sameness and neighbours only (the counts of items are errors of `content:check`). Rules and tests: `scripts/content/case-layout.mjs`, `npm run test:case-format`.
 
 ## Spacing ladder
 
@@ -177,7 +192,7 @@ The chapter menu is a dark panel fixed at the bottom of the window (task 28). Th
 
 ## Block layouts
 
-All 15 content blocks are built in a neutral classic layout, without polish (`scripts/content/case-blocks.mjs`, `styles/case-blocks.css`); the design pass comes after the content is in place. Page wrapper (replaceable without touching blocks): chapter sections and rhythm in `styles/case-content.css`, the chapter menu above, the case header in `styles/case.css`.
+All 24 content blocks are built in a neutral classic layout, without polish (`scripts/content/case-blocks.mjs`, `styles/case-blocks.css`); the design pass comes after the content is in place. Page wrapper (replaceable without touching blocks): chapter sections and rhythm in `styles/case-content.css`, the chapter menu above, the case header in `styles/case.css`.
 
 - **Container-based.** Each block is a CSS container (`container-type: inline-size`) and lays itself out from its own width, not the window's. Tiers of the container: under 30rem a 4-column grid with a 16px gutter (the mobile grid) and everything in one column, from 30rem the 12-column grid with the 24px gutter; text and rows are kept readable in the 30–40rem and 40–50rem steps (text full width below 40rem, rows of two below 50rem), and the full defaults apply from 40rem (text, trio, text-image, principles) or 50rem (rows). Proof: the same page in a 340px column on a 1440px screen lays out like a phone (`tests/case/blocks-check.cjs`). Exception: hero-reveal is laid out from the window width (see [hero-reveal](#blocks)); ai-episode has its own grid ([ai-episode](#ai-episode)).
 - **Column grid.** Every block except hero-reveal and ai-episode is a grid (`.kc-case-cols`, 12 columns, or 4 in a narrow container): frames and text columns take `grid-column: span N` from their `span` or the default, so their edges are page grid lines (`tests/case/blocks-check.cjs` checks them against the lines of the grid overlay, ±1px, at 393, 768 and 1440; above 1440px the page margin grows with the scene scale while the overlay stays at 32px). Frames of unequal widths in one row share one height; same-width frames share one size. Known: between 500 and 543px the tablet profile shows the 12-column overlay while blocks use 4 columns (container under 480px).
@@ -197,11 +212,12 @@ All 15 content blocks are built in a neutral classic layout, without polish (`sc
 - **palette-swatches.** Strips of the given hex (128px tall); under each, 16px down, the role (Inter 400 16px Ink, up to two lines), then one line "name · code" (Inter 400 14px Slate, no-break spaces, the code never breaks). Four in a row from a 30rem container, two per line on a phone. No caption text (removed 2026-12-01). The removed Jane phrase, kept here: FR "Quatre couleurs pour tout le projet. Le bordeaux est la couleur phare, l'olive donne la structure, la crème est le neutre doux, le basalte est la roche de la campagne." / EN "Four colours for the whole project. Burgundy is the hero, olive gives structure, cream is the soft neutral, basalt is the rock of the campaign."
 - **sequence.** Frames in order as a row of same-size cells on the row scheme (the first may be art-directed), optional caption below (6 columns).
 - **detail-grid.** Same-size cells with an optional text each, on the row scheme: four details are 3 columns each from 50rem.
-- **principles-list.** Title 4 columns and text 6 columns (columns 5–10) from 40rem, stacked below.
+- **principles-list.** From a 40rem container the title in columns 1–6 and the text in 7–12 (from 73.5rem 7–11, the 12th stays empty), their letter tops meeting (`text-box` trim); from 30rem both in columns 1–8, one under the other; a phone all 4 columns (corrected 2026-12-02 to the stylesheet: the old text said 4 + 6 columns, 5–10).
 - **outcome-montage.** Same-size cells on the row scheme (rows of up to four; five and six make rows of three, seven and more rows of four), two per row from 30rem, one column on a phone; optional text below (6 columns).
 - **carousel.** See [Carousel](#carousel).
 - **label-columns.** See [label-columns](#label-columns).
-- QA: `[CASE_ID=example] node tests/case/blocks-check.cjs [report.json]` (default `jane`) (320–1920, FR and EN, columns and cell sizes of every grid, text-image text no taller than its frame, chapter intro size, container test, the AI episodes), `[CASE_ID=example] node tests/case/ai-episode-check.cjs [report.json]` (their behaviour) and `node tests/case/blocks-screenshots.cjs <dir>` (blocks and five whole chapters).
+- **Conclusion blocks** (`columns-3`, `title-table`, `numbered-rows`, `two-columns`, `cards-photo`, `track`). See [Conclusion blocks](#conclusion-blocks).
+- QA: `[CASE_ID=example] node tests/case/blocks-check.cjs [report.json]` (default `jane`) (320–1920, FR and EN, columns and cell sizes of every grid, text-image text no taller than its frame, chapter intro size, container test, the AI episodes), `[CASE_ID=example] node tests/case/ai-episode-check.cjs [report.json]` (their behaviour) and `node tests/case/blocks-screenshots.cjs <dir>` (blocks and five whole chapters). The conclusion blocks: `node tests/case/conclusions-check.cjs [report.json]` (`BROWSER=webkit` for WebKit; 1920–360, FR and EN: no sideways scroll, items on the column lines ±1px, tops of rows, 1px `--border-subtle` lines, the track view and its 73.5rem threshold, the table views and the worst real pair of each step).
 
 ## Carousel
 
@@ -256,6 +272,70 @@ A label and two text columns (task 17, 2026-11-30); widths below (task 18). Text
 
 - **Spacing.** Between the parts the frame step of the [spacing ladder](#spacing-ladder) (24, phone 16); between blocks 96 (phone 64).
 - **Checks.** `content:check` refuses a missing label, a missing `columns` and anything other than exactly two columns; `case:publish-check` lists an empty EN or FR label or column; `case:layout-check` reports nothing for the block. Example: the end of the `columns` chapter of the example page, with the texts of Jane's identity chapter.
+
+## Conclusion blocks
+
+Task 29 (2026-12-02). Six blocks for conclusions and lists, so that "what worked / what remains", principles, errors and stages do not all look like ordinary chapter text: `columns-3`, `title-table`, `numbered-rows`, `two-columns` (`list` and `compare`), `cards-photo` and `track`. On the example page only (chapter `conclusion-blocks`, a noindex draft); which of them go into Jane is decided in the content chat, the rest stay templates. `content/cases/jane.json` and the older blocks are unchanged. Code: `scripts/content/case-blocks.mjs` (markup), `validate-case-data.mjs` (counts), `case-layout.mjs` (lengths, views, neighbours), `styles/case-conclusions.css` (loaded only by a page that has one of them; nothing added to `case-blocks.css`). Checks: `npm run test:case-format`, `node tests/case/conclusions-check.cjs`.
+
+All six use only existing tokens: Ink `--text-default`, Slate `--text-muted`, the line `--border-subtle` (1px, the only line there is), `--surface-muted` for a frame, `--radius` (4px), the spacing ladder (8 / 16 / 24 / 32 / 40 / 48), Body 16/1.6 Inter, the item title Figtree 700 24px 1.2 with `--display-track` (the token of `--kc-type-project-mobile`; the same as `.kc-case-principle-title`), and for the heading of a table the Title size (`--kc-type-project-desktop` / `-tablet` / `-mobile`, 40 / 32 / 24). Nothing has a size of its own. Every block is a container like `principles-list`: the tiers are **under 30rem** (a phone, 4 columns, one column of items), **30–40rem** (the items stack in columns 1–8), **from 40rem** (the full layout) and **from 73.5rem** (the text columns lose their 12th column; the track may go horizontal). Where a title and a text stand in one row, the tops of the letters meet (`text-box: trim-start cap alphabetic`; without it a negative margin in em, as in `principles-list`).
+
+The group caption (the name of a group of items) is Body 16 Ink, never the Label level (12px capitals), which stays for navigation and tags.
+
+### Fields
+
+An item is `{ "title": L, "text": L }` (`cards-photo`: also `"image": I`). `L` = `{en, fr}`; a draft may have an empty French text, the English one is shown with `lang="en"`.
+
+| Block | Data | Layout |
+| --- | --- | --- |
+| `columns-3` | `items`: 3 or 6 | A card = a line above, 24px (phone 16px) to the title, title (24), 16px, text. Columns 1–4, 5–8, 9–12 from 40rem, rows 40px apart; below it one column, 32px apart. |
+| `title-table` | `title`, `rows` 2–8 `{name, value}`, `stacked`? | The title (Title size) at the left, columns 1–6, the table at the right, columns 7–12 (7–11 from 73.5rem); its top meets the line above the first row. A row: a line above, 16px, text, 16px; the last row also has a line below. Under 40rem the title above the table. Two views of the WHOLE table, see below. |
+| `numbered-rows` | `items` 2–8, `compact`?, `layout`? | A row: a line above (the last row also below), 24px (compact and phone: 16px), then the number `01` (tabular-nums, Body 16 Slate) in column 1, the title (24) in columns 2–6, the text in 7–12 (7–11 from 73.5rem). Under 40rem the title and the text stand one under the other, 8px apart, in columns 2–4 of a phone (2–9 from 30rem). Compact: the title is Body 16 Ink, for secondary items. `layout: "columns-3"`: the same numbers over the title in the three cards of `columns-3` (3 or 6 items; no `compact`). |
+| `two-columns`, `mode: "list"` | `items`: 2, 4 or 6 | The cards of `columns-3`, 6 + 6, rows 40px apart, one column under 40rem. Values are not compared. |
+| `two-columns`, `mode: "compare"` | `groups`: exactly two `{label, items}`, the same count (2–6) in both; `compact`? | A parallel register. Two captions (Body 16 Ink) over columns 1–6 and 7–12; rows of the two groups side by side (a CSS subgrid: a taller cell makes both cells of its row taller); a row: line above, 24px (compact 16px), title (compact: Body 16 Ink) and text, the last row also a line below. Under 40rem the left group, then the right, each with its own caption. |
+| `cards-photo` | `items`: exactly 4, each with or without `image` | A frame 4:3 on `--surface-muted`, radius 4px; 16px, title (24), 8px, text. 4 in a row (3 columns each) from 73.5rem, 2 × 2 (6 columns, rows 40px) from 40rem, one column (32px apart) under it. The frames may be any frame of the page (as in `outcome-montage`) or `placeholder: true`; no `span`. A card with no frame gets the line above like the other cards. |
+| `track` | `label` L, `stages` 3, 4, 6 or 8 `{title, text, done}` | Stages on a line. Dot 16px (`done: true` filled Ink; `false` empty: a 1px Ink ring, white), the 1px line to the next dot 8px clear of both; the last stage has no line. **Vertical** (the default): dots in a column at the left, 24px, then title (24), 8px, text, 32px after a stage; from 40rem the caption of the group at the left (columns 1–6, its top meets the top of the first title), the track in 7–12 (7–11 from 73.5rem); under 40rem the caption above the track; a phone all 4 columns. **Horizontal**: only from a 73.5rem container and only with 4 or 8 stages: the caption above the row, each stage 3 columns, a row = dot + line, 24px, title, 8px, text. 8 stages with every text 45 characters or less: one row of 8 equal columns; otherwise two rows of 4, each with its own line, 48px apart. 3 and 6 stages are always vertical. The state (done / not done yet) is also written for assistive technology. |
+
+The numbers: `numbered-rows` is the one place of the site that numbers items (Kamila's exception to the "no numbering" rule, 2026-12-02, DESIGN.md); the number is `aria-hidden` because the list is an `ol`.
+
+### Table views
+
+A `title-table` is in one of two views, the same for every row (a table with rows in different views looks broken). The view is chosen **when the page is built** from the data (`tableMode()` in `case-layout.mjs`), written as `data-stacked` or `data-fit="a|b|c"`, and the width is decided by the container in the stylesheet. No script.
+
+- **Stacked** (the value, Ink, under the name, Slate, at the left): always on a phone and under 40rem; for the whole table when `"stacked": true`, when any value is longer than 24 characters, or when the longest name and the longest value together are over 52 characters.
+- **In one line** (the name at the left, the value at the right edge): otherwise, from the container width where the sum S of the longest name and the longest value (the longer of the two languages; a missing French text counts as the English one) fits the column: **a** S ≤ 32, **b** S ≤ 40, **c** S ≤ 52.
+
+Measured on 2026-12-02 (Chrome 158, Inter 16px, −0.01em; 20 English and 16 French phrases of a table; per character: mean 7.9px, 90th percentile 8.8px, widest 9.4px, a short word such as "Changes" being the widest; the table column is 6 columns up to 73.5rem and 5 columns from it, 7–12 and 7–11). The width needed is S × 8.8px + 24px (the gap), the 90th percentile; the container width where the column has it:
+
+| Step | S | Needs | Container from | Window about |
+| --- | --- | --- | --- | --- |
+| a | 32 | 305px | 40rem (640px) | 704px |
+| b | 40 | 376px | 48.5rem (776px) | 840px |
+| c | 52 | 481px | 62rem (992px) up to 73.49rem, and again from 74.5rem (1192px; the column narrows from 6 to 5 columns at 73.5rem and 476px is not enough) | 1056–1240px and 1256px |
+
+A pair of words that is wider than the 90th percentile (uppercase, "m" and "w") can still wrap at the threshold: this is the price of a rule counted in characters; the check `node tests/case/conclusions-check.cjs` measures the worst real pair of each step at its threshold. The example table: "Reference hierarchy" + "Relief and asymmetry" = 39 characters = step b.
+
+### Editing rules (for the author)
+
+Checked by `content:check` (errors: the number of items and stages) and by `npm run case:layout-check -- <id>` (warnings: lengths, neighbours). They are about the text of a case; the code does not shorten anything.
+
+1. **The number of items fills a row.** Two columns: 2 or 4 (6). Three columns: 3 or 6. Four columns (`cards-photo`): 4. `track`: 3, 4, 6 or 8 (5 and 7 are refused: an odd number breaks the rule of even rows). An odd number only in `numbered-rows` across the full width.
+2. **Item title: 12–32 characters** (at most two lines at 24px; the titles of a track of 8 in one row: 4–12). The name of a group is short, Body 16.
+3. **Item text: ONE full sentence with a capital, 90–180 characters** (at least two lines on a desktop). The texts of one block run to the same number of lines, within two (estimated on a 1440px desktop). Exception: the stages of a track of 8 in one row, 30–45 characters.
+4. **Table: a value up to 24 characters.** A longer value puts the whole table in the "under the name" view.
+5. **The 24px title only over a text of two lines or more.** A shorter text means the compact view or a table.
+6. **No Label (capitals) for the names of groups and for numbers.**
+7. **Texts only from the facts of the case; no chains through ";".** Bad: the "Other errors" of Jane in one paragraph of five items; split it into four items.
+8. **Do not put blocks with a different number of columns side by side.** A three-column block (`columns-3`, `numbered-rows` with `layout: "columns-3"`) does not stand next to a 6 + 6 block (`text-6`, `principles-list`, `numbered-rows`, `title-table`, `two-columns`, `image-pair`, `text-image`) nor next to a four-column block (`cards-photo`); between them a full-bleed photo (`image-full`) or other 4 + 4 + 4 blocks (`label-columns`, another three-column block). The layout check reports it as `columns3-next-to-text6` and `columns3-next-to-columns4`.
+
+| Rule id | Rule |
+| --- | --- |
+| error | the number of items or stages (1), the structure of every block |
+| `item-title-length`, `item-text-length`, `item-text-spread`, `item-text-sentence` | rules 2 and 3 |
+| `table-value-long`, `table-sum-long` | rule 4 |
+| `cards-photo-frames` | every card of a `cards-photo` has a frame or none |
+| `columns3-next-to-text6`, `columns3-next-to-columns4` | rule 8 |
+
+The example page keeps two findings on purpose: a `columns-3` before a `text-6` (bad neighbours) and a table with a long value ("THE VINE: Chapter 01 of a collection", 26 characters), next to the two older kept ones (`campaign:vertical-alone`, `nature-to-form:aux-too-wide`). The test `layout report on the example page` lists them.
 
 ## text-image at the bottom
 

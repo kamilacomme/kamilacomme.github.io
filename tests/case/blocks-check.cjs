@@ -102,7 +102,8 @@ const probe = () => {
   // Every frame and text column placed on the column grid: its box edges against the grid lines.
   out.items = [...document.querySelectorAll('.kc-case-cols > :not(.kc-case-cols)')].filter(vis).map(el => {
     const b = el.getBoundingClientRect();
-    return { block: el.closest('.kc-case-block').dataset.kcBlock, mobilePair: !!el.closest('.kc-case-pair[data-mobile]') || el.matches('.kc-case-trio[data-mobile] > :nth-child(-n + 2), .kc-case-swatch'), cls: String(el.className).split(' ')[0].replace('kc-case-', ''), left: b.left, right: b.right, capped: getComputedStyle(el).getPropertyValue('--cap').trim() !== '' };
+    return { block: el.closest('.kc-case-block').dataset.kcBlock, // numbered-rows (task 29) is the other documented exception to "phone = one column": the number in column 1, the title and the text in columns 2-4 (tests/case/conclusions-check.cjs measures it).
+    mobilePair: !!el.closest('.kc-case-pair[data-mobile]') || !!el.closest('.kc-case-nrows:not([data-layout])') || el.matches('.kc-case-trio[data-mobile] > :nth-child(-n + 2), .kc-case-swatch'), cls: String(el.className).split(' ')[0].replace('kc-case-', ''), left: b.left, right: b.right, capped: getComputedStyle(el).getPropertyValue('--cap').trim() !== '' };
   });
   out.splits = [...document.querySelectorAll('.kc-case-split')].map(el => {
     const copy = el.querySelector('.kc-case-copy').getBoundingClientRect(), fig = el.querySelector('.kc-case-cell').getBoundingClientRect();

@@ -852,6 +852,954 @@
           }
         }
       ]
+    },
+    {
+      "id": "conclusion-blocks",
+      "title": {
+        "en": "Conclusion blocks",
+        "fr": "Blocs de conclusion"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "en": "Placeholder text. Blocks for conclusions and lists: columns, a table, numbered rows, two columns, cards with a frame and a track of stages.",
+            "fr": "Texte provisoire. Des blocs pour les conclusions et les listes : colonnes, tableau, lignes numérotées, deux colonnes, cartes avec cadre et trajet par étapes."
+          }
+        },
+        {
+          "type": "columns-3",
+          "items": [
+            {
+              "title": {
+                "en": "A clear reference hierarchy",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each reference has one job: one image gives the structure, another the design, a third the setting.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "One change at a time",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Hand edits where it fails",
+                "fr": ""
+              },
+              "text": {
+                "en": "When the generator saw an ordinary backpack, the pose was placed by hand, not left to the prompt.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "numbered-rows",
+          "layout": "columns-3",
+          "items": [
+            {
+              "title": {
+                "en": "Setting from the text",
+                "fr": ""
+              },
+              "text": {
+                "en": "The setting comes from the text prompt, while the references only fix the bag and its identity in the frame.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Frame as master",
+                "fr": ""
+              },
+              "text": {
+                "en": "A frame that is approved becomes the master, and every later correction starts again from that frame.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Hand edits come last",
+                "fr": ""
+              },
+              "text": {
+                "en": "Hand edits come after the generator, once the frame is right, so they never fight the text of the prompt.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "track",
+          "label": {
+            "en": "What remains",
+            "fr": ""
+          },
+          "stages": [
+            {
+              "title": {
+                "en": "Concept designed",
+                "fr": ""
+              },
+              "text": {
+                "en": "This is a concept designed in this case: the bag exists as images and sketches, not yet as an object.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "No prototype yet",
+                "fr": ""
+              },
+              "text": {
+                "en": "No physical prototype has been made yet, so the bag has not been built, handled or worn by anyone.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Ergonomic tests",
+                "fr": ""
+              },
+              "text": {
+                "en": "The carrying configurations stay untested: no ergonomic tests were made on how the straps carry the bag.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Chapter 01 of a collection",
+                "fr": ""
+              },
+              "text": {
+                "en": "THE VINE is chapter 01 of a collection, and Seed and Root stay concepts that are not designed here.",
+                "fr": ""
+              },
+              "done": true
+            }
+          ]
+        },
+        {
+          "type": "numbered-rows",
+          "items": [
+            {
+              "title": {
+                "en": "Lighting design",
+                "fr": ""
+              },
+              "text": {
+                "en": "Light is designed as shapes first, before any lighting adjectives or mood words are added to the prompt.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Product identity",
+                "fr": ""
+              },
+              "text": {
+                "en": "A reference gives the identity of the bag, and the composition comes from the text, never copied from the reference.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "A single change per step",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each fix starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Character before function",
+                "fr": ""
+              },
+              "text": {
+                "en": "When function killed the character and the bag became stock, relief and asymmetry brought it back.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "numbered-rows",
+          "compact": true,
+          "items": [
+            {
+              "title": {
+                "en": "The backpack view",
+                "fr": ""
+              },
+              "text": {
+                "en": "The generator kept drawing an ordinary backpack, so the pose and the straps were placed by hand in the end.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Flat lighting",
+                "fr": ""
+              },
+              "text": {
+                "en": "Without shapes of light first, the frames came out flat and the bag lost its relief and its volume on the page.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Reference copying",
+                "fr": ""
+              },
+              "text": {
+                "en": "When a reference was copied, the composition came from the picture instead of coming from the text prompt.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Swapped bags",
+                "fr": ""
+              },
+              "text": {
+                "en": "Between two corrections the generator sometimes swapped the bag for another one, so those frames were redone.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "title-table",
+          "title": {
+            "en": "What worked",
+            "fr": ""
+          },
+          "rows": [
+            {
+              "name": {
+                "en": "Reference hierarchy",
+                "fr": ""
+              },
+              "value": {
+                "en": "Clear",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "Changes",
+                "fr": ""
+              },
+              "value": {
+                "en": "One at a time",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "Generator failures",
+                "fr": ""
+              },
+              "value": {
+                "en": "Hand edits",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "Character",
+                "fr": ""
+              },
+              "value": {
+                "en": "Relief and asymmetry",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "title-table",
+          "title": {
+            "en": "What remains",
+            "fr": ""
+          },
+          "rows": [
+            {
+              "name": {
+                "en": "Concept",
+                "fr": ""
+              },
+              "value": {
+                "en": "Designed",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "Prototype",
+                "fr": ""
+              },
+              "value": {
+                "en": "Not built",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "Ergonomics",
+                "fr": ""
+              },
+              "value": {
+                "en": "Untested",
+                "fr": ""
+              }
+            },
+            {
+              "name": {
+                "en": "THE VINE",
+                "fr": ""
+              },
+              "value": {
+                "en": "Chapter 01 of a collection",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "two-columns",
+          "mode": "list",
+          "items": [
+            {
+              "title": {
+                "en": "A clear reference hierarchy",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each reference has one job: one image gives the structure, another the design, a third the setting.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "One change at a time",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Hand edits where it fails",
+                "fr": ""
+              },
+              "text": {
+                "en": "When the generator saw an ordinary backpack, the pose was placed by hand, not left to the prompt.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Relief and asymmetry",
+                "fr": ""
+              },
+              "text": {
+                "en": "When function killed the character and the bag became stock, relief and asymmetry brought it back.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "two-columns",
+          "mode": "compare",
+          "groups": [
+            {
+              "label": {
+                "en": "What worked",
+                "fr": ""
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "A clear reference hierarchy",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "Each reference has one job: one image gives the structure, another the design, a third the setting.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "One change at a time",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "Every correction starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Hand edits where it fails",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "When the generator saw an ordinary backpack, the pose was placed by hand, not left to the prompt.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Relief and asymmetry",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "When function killed the character and the bag became stock, relief and asymmetry brought it back.",
+                    "fr": ""
+                  }
+                }
+              ]
+            },
+            {
+              "label": {
+                "en": "What remains",
+                "fr": ""
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Concept designed",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "This is a concept designed in this case: the bag exists as images and sketches, not yet as an object.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "No prototype yet",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "No physical prototype has been made yet, so the bag has not been built, handled or worn by anyone.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Ergonomic tests",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "The carrying configurations stay untested: no ergonomic tests were made on how the straps carry the bag.",
+                    "fr": ""
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Chapter 01 of a collection",
+                    "fr": ""
+                  },
+                  "text": {
+                    "en": "THE VINE is chapter 01 of a collection, and Seed and Root stay concepts that are not designed here.",
+                    "fr": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "track",
+          "label": {
+            "en": "How the frames were made",
+            "fr": ""
+          },
+          "stages": [
+            {
+              "title": {
+                "en": "Reference images",
+                "fr": ""
+              },
+              "text": {
+                "en": "One image gives the structure, another the design and a third the setting, each with one job to do.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Approved master frame",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame and changes one thing only, so nothing good is lost.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Hand-edited details",
+                "fr": ""
+              },
+              "text": {
+                "en": "Where the generator failed, the pose and the details were edited by hand, not left to the prompt.",
+                "fr": ""
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "type": "cards-photo",
+          "items": [
+            {
+              "title": {
+                "en": "A clear reference hierarchy",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each reference has one job: one image gives the structure, another the design, a third the setting.",
+                "fr": ""
+              },
+              "image": {
+                "src": "example-columns-photo-bag-in-box",
+                "alt": {
+                  "en": "Example frame: bag in a box",
+                  "fr": ""
+                }
+              }
+            },
+            {
+              "title": {
+                "en": "One change at a time",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                "fr": ""
+              },
+              "image": {
+                "src": "example-columns-photo-dust-bag",
+                "alt": {
+                  "en": "Example frame: dust bag",
+                  "fr": ""
+                }
+              }
+            },
+            {
+              "title": {
+                "en": "Hand edits where it fails",
+                "fr": ""
+              },
+              "text": {
+                "en": "When the generator saw an ordinary backpack, the pose was placed by hand, not left to the prompt.",
+                "fr": ""
+              },
+              "image": {
+                "src": "example-columns-photo-forest-folded",
+                "alt": {
+                  "en": "Example frame: folded in the forest",
+                  "fr": ""
+                }
+              }
+            },
+            {
+              "title": {
+                "en": "Relief and asymmetry",
+                "fr": ""
+              },
+              "text": {
+                "en": "When function killed the character and the bag became stock, relief and asymmetry brought it back.",
+                "fr": ""
+              },
+              "image": {
+                "src": "example-columns-photo-on-heel",
+                "alt": {
+                  "en": "Example frame: on the heel",
+                  "fr": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "cards-photo",
+          "items": [
+            {
+              "title": {
+                "en": "The backpack view",
+                "fr": ""
+              },
+              "text": {
+                "en": "The generator kept drawing an ordinary backpack, so the pose and the straps were placed by hand in the end.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Flat lighting",
+                "fr": ""
+              },
+              "text": {
+                "en": "Without shapes of light first, the frames came out flat and the bag lost its relief and its volume on the page.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Reference copying",
+                "fr": ""
+              },
+              "text": {
+                "en": "When a reference was copied, the composition came from the picture instead of coming from the text prompt.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Swapped bags",
+                "fr": ""
+              },
+              "text": {
+                "en": "Between two corrections the generator sometimes swapped the bag for another one, so those frames were redone.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "track",
+          "label": {
+            "en": "How the frames were made",
+            "fr": ""
+          },
+          "stages": [
+            {
+              "title": {
+                "en": "Reference images",
+                "fr": ""
+              },
+              "text": {
+                "en": "One image gives the structure, another the design and a third the setting, each with one job to do.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Approved master frame",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame and changes one thing only, so nothing good is lost.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Hand-edited details",
+                "fr": ""
+              },
+              "text": {
+                "en": "Where the generator failed, the pose and the details were edited by hand, not left to the prompt.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Relief and asymmetry",
+                "fr": ""
+              },
+              "text": {
+                "en": "When function killed the character, relief and asymmetry gave the bag its character back in the end.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "No prototype yet",
+                "fr": ""
+              },
+              "text": {
+                "en": "No physical prototype has been made yet, so the bag has not been built, handled or worn by anyone.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Ergonomic tests",
+                "fr": ""
+              },
+              "text": {
+                "en": "The carrying configurations stay untested: no ergonomic tests were made on how the straps carry the bag.",
+                "fr": ""
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "type": "track",
+          "label": {
+            "en": "The whole way",
+            "fr": ""
+          },
+          "stages": [
+            {
+              "title": {
+                "en": "Reference",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each reference image has one job.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Frames",
+                "fr": ""
+              },
+              "text": {
+                "en": "One change at a time, from a master.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Hand edits",
+                "fr": ""
+              },
+              "text": {
+                "en": "The pose is placed by hand, not prompted.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Concept",
+                "fr": ""
+              },
+              "text": {
+                "en": "The bag exists as images and sketches.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Prototype",
+                "fr": ""
+              },
+              "text": {
+                "en": "No physical prototype has been made yet.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Ergonomics",
+                "fr": ""
+              },
+              "text": {
+                "en": "The carrying configurations are untested.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Chapter 01",
+                "fr": ""
+              },
+              "text": {
+                "en": "THE VINE is the first of a collection.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Collection",
+                "fr": ""
+              },
+              "text": {
+                "en": "Seed and Root stay concepts for now.",
+                "fr": ""
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "type": "track",
+          "label": {
+            "en": "The whole way, in detail",
+            "fr": ""
+          },
+          "stages": [
+            {
+              "title": {
+                "en": "Reference images",
+                "fr": ""
+              },
+              "text": {
+                "en": "One image gives the structure, another the design and a third the setting, each with one job to do.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Approved master frame",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame and changes one thing only, so nothing good is lost.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "One change at a time",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each correction changes a single thing in the frame, so a good frame is never lost on the way there.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Hand-edited details",
+                "fr": ""
+              },
+              "text": {
+                "en": "Where the generator failed, the pose and the details were edited by hand, not left to the prompt.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Relief and asymmetry",
+                "fr": ""
+              },
+              "text": {
+                "en": "When function killed the character, relief and asymmetry gave the bag its character back in the end.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "Concept designed",
+                "fr": ""
+              },
+              "text": {
+                "en": "This is a concept designed in this case: the bag exists as images and sketches, not yet as an object.",
+                "fr": ""
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "en": "No prototype yet",
+                "fr": ""
+              },
+              "text": {
+                "en": "No physical prototype has been made yet, so the bag has not been built, handled or worn by anyone.",
+                "fr": ""
+              },
+              "done": false
+            },
+            {
+              "title": {
+                "en": "Ergonomic tests",
+                "fr": ""
+              },
+              "text": {
+                "en": "The carrying configurations stay untested: no ergonomic tests were made on how the straps carry the bag.",
+                "fr": ""
+              },
+              "done": false
+            }
+          ]
+        },
+        {
+          "type": "columns-3",
+          "items": [
+            {
+              "title": {
+                "en": "A clear reference hierarchy",
+                "fr": ""
+              },
+              "text": {
+                "en": "Each reference has one job: one image gives the structure, another the design, a third the setting.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "One change at a time",
+                "fr": ""
+              },
+              "text": {
+                "en": "Every correction starts from the approved frame as master and changes one thing only, so a good frame is never lost.",
+                "fr": ""
+              }
+            },
+            {
+              "title": {
+                "en": "Hand edits where it fails",
+                "fr": ""
+              },
+              "text": {
+                "en": "When the generator saw an ordinary backpack, the pose was placed by hand, not left to the prompt.",
+                "fr": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "en": "Placeholder text. A text of six columns right after a three-column block: the layout check reports this pair on purpose, as an example of bad neighbours.",
+            "fr": ""
+          }
+        }
+      ]
     }
   ]
 }

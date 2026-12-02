@@ -1,6 +1,7 @@
 // Markup of the case blocks: hero-reveal, image-pair, ai-episode, chapter-intro, image-full, image-row-3,
 // text-image, logo-showcase, palette-swatches, sequence, detail-grid, principles-list,
-// outcome-montage, carousel, label-columns (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
+// outcome-montage, carousel, label-columns, and the conclusion blocks columns-3, title-table, numbered-rows, two-columns,
+// cards-photo, track (task 29; styles/case-conclusions.css) (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
 // all blocks except hero-reveal and ai-episode place their frames and text on the 12-column
 // grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal (the cover) is laid out from the window width;
@@ -9,15 +10,15 @@
 // Missing text or images marked as placeholders render as quiet skeletons, so a draft
 // shows its final layout; the publication gate keeps them off a published page.
 
-import { AUX_ROLES, perRowFor, roleOf } from './case-layout.mjs';
+import { AUX_ROLES, perRowFor, roleOf, tableMode, trackLayout } from './case-layout.mjs';
 import { carouselNumbers, carouselStyle } from './case-carousel.mjs';
 import { accordionMarkup, compareMarkup, drawerMarkup } from './case-components.mjs';
 
 const LABELS = {
   fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après', close: 'Fermer',
-    back: 'Tous les projets', disciplines: 'Disciplines', moreTags: 'Afficher {n} disciplines de plus', moreTag: 'Afficher 1 discipline de plus' },
+    back: 'Tous les projets', stageDone: 'Fait', stageOpen: 'Pas encore fait', disciplines: 'Disciplines', moreTags: 'Afficher {n} disciplines de plus', moreTag: 'Afficher 1 discipline de plus' },
   en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After', close: 'Close',
-    back: 'All projects', disciplines: 'Disciplines', moreTags: 'Show {n} more disciplines', moreTag: 'Show 1 more discipline' },
+    back: 'All projects', stageDone: 'Done', stageOpen: 'Not done yet', disciplines: 'Disciplines', moreTags: 'Show {n} more disciplines', moreTag: 'Show 1 more discipline' },
 };
 // ai-episode: the shape of the before/after frame (width / height).
 const EPISODE_RATIO = 3 / 4;
@@ -470,6 +471,64 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const rows = rowStyles(block.images, probe);
       const cells = block.images.map((image, i) => figure(image, sizesOf(image, rowSizes(block.images.length)), '', { cap: flags.uneq, style: rows?.[i] ?? '' }));
       return withText(gridRow(block.images, cells.map(c => c.html).join(''), cells.map(c => c.dims)), block.text, block.span);
+    },
+
+    // ---------- Conclusion blocks (task 29; docs/case-format.md, "Conclusion blocks"; styles/case-conclusions.css) ----------
+    // Items are {title, text}. Titles are h3 (h4 where the block has its own group label), like the titles of principles-list.
+    // Which view a block takes (a row of columns, the table in one line or stacked, the track horizontal or vertical) is
+    // decided here from the data and written as data-* attributes; the width is decided by the container in the stylesheet.
+    'columns-3'(block) {
+      const items = block.items.map(item => `<li class="kc-case-card">${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
+      return `<ul class="kc-case-cardgrid kc-case-cols" data-per="3" data-n="${block.items.length}">${items.join('')}</ul>`;
+    },
+
+    'title-table'(block) {
+      const mode = tableMode(block.rows, block.stacked);
+      const rows = block.rows.map(row => `<div class="kc-case-table-row">${text(row.name, 'dt', 'kc-case-table-name')}${text(row.value, 'dd', 'kc-case-table-value')}</div>`);
+      return `<div class="kc-case-ttable kc-case-cols" ${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title')}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
+    },
+
+    'numbered-rows'(block) {
+      const num = i => `<span class="kc-case-nrow-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`;
+      if (block.layout === 'columns-3') {
+        const items = block.items.map((item, i) => `<li class="kc-case-card kc-case-nrow">${num(i)}${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
+        return `<ol class="kc-case-cardgrid kc-case-nrows kc-case-cols" data-per="3" data-layout="columns-3" data-n="${block.items.length}">${items.join('')}</ol>`;
+      }
+      const items = block.items.map((item, i) => `<li class="kc-case-nrow kc-case-cols">${num(i)}${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
+      return `<ol class="kc-case-nrows" data-n="${block.items.length}"${block.compact ? ' data-compact' : ''}>${items.join('')}</ol>`;
+    },
+
+    'two-columns'(block) {
+      if (block.mode === 'compare') {
+        // Two groups with their own labels: the source reads the left group, then the right one. From 40rem the rows of
+        // the two lie side by side (a subgrid), under it the groups stack.
+        const n = block.groups[0].items.length;
+        const group = g => `<section class="kc-case-compare-group">${text(g.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-compare-list">`
+          + `${g.items.map(item => `<li class="kc-case-compare-row">${text(item.title, 'h4', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`).join('')}</ol></section>`;
+        return `<div class="kc-case-compare kc-case-cols" style="--rows:${n};"${block.compact ? ' data-compact' : ''}>${block.groups.map(group).join('')}</div>`;
+      }
+      const items = block.items.map(item => `<li class="kc-case-card">${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
+      return `<ul class="kc-case-cardgrid kc-case-cols" data-per="2" data-n="${block.items.length}">${items.join('')}</ul>`;
+    },
+
+    'cards-photo'(block) {
+      const framed = block.items.every(item => item.image);
+      const items = block.items.map(item => {
+        const f = item.image ? frame(item.image, item.image.src, { sizes: '(min-width: 1130px) 23vw, (min-width: 704px) 46vw, 92vw' }).html : '';
+        return `<li class="kc-case-photocard${item.image ? '' : ' kc-case-card'}">${f}${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`;
+      });
+      return `<ul class="kc-case-cardgrid kc-case-photocards kc-case-cols" data-per="4" data-n="${block.items.length}"${framed ? ' data-frames' : ''}>${items.join('')}</ul>`;
+    },
+
+    'track'(block) {
+      // A mark per stage (a dot and the line to the next one) and its body. Done = filled dot, not done = empty dot; the
+      // state is also written for assistive technology. The view comes from the number of stages (trackLayout).
+      const view = trackLayout(block.stages);
+      const items = block.stages.map(stage => `<li class="kc-case-stage"><span class="kc-case-stage-mark"><span class="kc-case-stage-dot" data-done="${stage.done}"></span>`
+        + `<span class="kc-case-visually-hidden">${esc(stage.done ? ui.stageDone : ui.stageOpen)}. </span></span>`
+        + `<div class="kc-case-stage-body">${text(stage.title, 'h4', 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
+      return `<div class="kc-case-track kc-case-cols" data-n="${block.stages.length}"${view.horizontal ? ` data-h data-rows="${view.rows}"` : ''}>`
+        + `${text(block.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-stages">${items.join('')}</ol></div>`;
     },
   };
 }

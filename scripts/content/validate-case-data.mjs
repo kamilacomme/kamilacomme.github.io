@@ -48,7 +48,17 @@ export const BLOCK_TYPES = {
   'carousel': { images: { kind: 'I[]', min: 3, max: 12 }, ratio: 'ratio?', label: 'L?', caption: 'L?' },
   // Label and two text columns (docs/case-format.md, "label-columns"): fixed layout, no span; read as label, left, right.
   'label-columns': { label: 'L', columns: 'columns' },
+  // The conclusion blocks (task 29, docs/case-format.md, "Conclusion blocks"): items are {title, text}; the number of items
+  // fills a row (an error), the lengths are reported by case:layout-check (scripts/content/case-layout.mjs).
+  'columns-3': { items: { kind: 'cards', counts: [3, 6] } },
+  'title-table': { title: 'L', rows: 'rows', stacked: 'flag?' },
+  'numbered-rows': { items: { kind: 'cards', min: 2, max: 8 }, layout: 'rowlayout?', compact: 'flag?' },
+  'two-columns': { mode: 'twomode', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?' },
+  'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
+  'track': { label: 'L', stages: 'stages' },
 };
+export const TRACK_COUNTS = [3, 4, 6, 8];
+export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
 
 // One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
@@ -58,7 +68,7 @@ const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop'
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
 export const SPANS = [...TEXT_SPANS, 'bleed'];
 // hero-reveal and ai-episode keep their own layout: their images take no span.
-const NO_SPAN_BLOCKS = new Set(['hero-reveal', 'ai-episode']);
+const NO_SPAN_BLOCKS = new Set(['hero-reveal', 'ai-episode', 'cards-photo']);
 export const IMAGE_FORMATS = ['webp', 'svg'];
 const RATIO = /^[1-9]\d*:[1-9]\d*$/;
 
@@ -147,6 +157,58 @@ function checkField(kind, value, where, report, ctx) {
     case 'I': return Array.isArray(value)
       ? report.add(where, 'must be one image object, not a list')
       : checkImage(value, where, report, ctx);
+    case 'cards': {
+      // Items {title, text}; a cards-photo item may carry an image (its alt is required). The count fills a row.
+      if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list of {"title": {...}, "text": {...}}');
+      if (spec.counts && !spec.counts.includes(value.length)) report.add(where, `${ctx.blockType} needs ${spec.counts.join(' or ')} items to fill its rows (got ${value.length})`);
+      if (spec.min !== undefined && value.length < spec.min) report.add(where, `needs at least ${spec.min} items`);
+      if (spec.max !== undefined && value.length > spec.max) report.add(where, `allows at most ${spec.max} items`);
+      return value.forEach((item, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(item)) return report.add(at, 'must be an object {"title", "text"}');
+        for (const key of Object.keys(item)) if (!['title', 'text', ...(spec.image ? ['image'] : [])].includes(key)) report.add(at, `unknown field "${key}" in an item`);
+        checkLocalized(item.title, `${at}.title`, report);
+        checkLocalized(item.text, `${at}.text`, report);
+        if (item.image !== undefined) checkImage(item.image, `${at}.image`, report, ctx);
+      });
+    }
+    case 'rows': {
+      if (!Array.isArray(value) || value.length < 2 || value.length > 8) return report.add(where, 'must be a list of 2 to 8 rows {"name": {...}, "value": {...}}');
+      return value.forEach((row, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(row)) return report.add(at, 'must be an object {"name", "value"}');
+        for (const key of Object.keys(row)) if (!['name', 'value'].includes(key)) report.add(at, `unknown field "${key}" in a row`);
+        checkLocalized(row.name, `${at}.name`, report);
+        checkLocalized(row.value, `${at}.value`, report);
+      });
+    }
+    case 'stages': {
+      if (!Array.isArray(value) || !TRACK_COUNTS.includes(value.length)) return report.add(where, `a track has ${TRACK_COUNTS.join(', ')} stages (an odd number breaks the rule of even rows); got ${Array.isArray(value) ? value.length : 'none'}`);
+      return value.forEach((stage, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(stage)) return report.add(at, 'must be an object {"title", "text", "done"}');
+        for (const key of Object.keys(stage)) if (!['title', 'text', 'done'].includes(key)) report.add(at, `unknown field "${key}" in a stage`);
+        checkLocalized(stage.title, `${at}.title`, report);
+        checkLocalized(stage.text, `${at}.text`, report);
+        if (typeof stage.done !== 'boolean') report.add(`${at}.done`, 'must be true or false');
+      });
+    }
+    case 'groups': {
+      // compare: two groups, each {label, items}, with the same number of items (the cells of a row lie side by side).
+      if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be exactly two groups [{"label", "items"}, {"label", "items"}]');
+      value.forEach((group, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(group)) return report.add(at, 'must be an object {"label", "items"}');
+        for (const key of Object.keys(group)) if (!['label', 'items'].includes(key)) report.add(at, `unknown field "${key}" in a group`);
+        checkLocalized(group.label, `${at}.label`, report);
+        checkField({ kind: 'cards', counts: COMPARE_COUNTS }, group.items, `${at}.items`, report, ctx);
+      });
+      if (value.every(group => Array.isArray(group?.items)) && value[0].items.length !== value[1].items.length) report.add(where, `the two groups need the same number of items (${value[0].items.length} and ${value[1].items.length})`);
+      return;
+    }
+    case 'twomode': if (!['list', 'compare'].includes(value)) report.add(where, 'must be "list" (values are not compared) or "compare" (a parallel register)'); return;
+    case 'flag': if (typeof value !== 'boolean') report.add(where, 'must be true or false'); return;
+    case 'rowlayout': if (value !== 'columns-3') report.add(where, 'must be "columns-3" or be left out (numbered rows across the full width)'); return;
     case 'steps': {
       // The prompt in the order it was used. A prompt is the English text sent to the image generator: a plain string,
       // shown word for word with lang="en" in both versions. "refs" are the frames sent with that step.
@@ -253,10 +315,24 @@ export function validateCaseFormat(data, { id } = {}) {
         else if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
       }
       for (const [field, rawKind] of Object.entries(fields)) {
-        const optional = typeof rawKind === 'string' && rawKind.endsWith('?');
-        const kind = optional ? rawKind.slice(0, -1) : rawKind;
+        const optional = (typeof rawKind === 'string' && rawKind.endsWith('?')) || rawKind?.optional === true;
+        const kind = typeof rawKind === 'string' && optional ? rawKind.slice(0, -1) : rawKind;
         if (block[field] === undefined) { if (!optional) report.add(where, `"${field}" is required for ${block.type}`); continue; }
-        checkField(kind, block[field], `${where}.${field}`, report, { caseId: data.id, chapterId: chapter.id, anyChapter: block.type === 'outcome-montage', blockType: block.type });
+        checkField(kind, block[field], `${where}.${field}`, report, { caseId: data.id, chapterId: chapter.id, anyChapter: block.type === 'outcome-montage' || block.type === 'cards-photo', blockType: block.type });
+      }
+      if (block.type === 'numbered-rows' && block.layout === 'columns-3') {
+        if (![3, 6].includes(block.items?.length)) report.add(`${where}.items`, `numbered-rows with layout "columns-3" needs 3 or 6 items to fill its rows (got ${block.items?.length ?? 0}); an odd count is only for the full-width rows`);
+        if (block.compact !== undefined) report.add(`${where}.compact`, 'the compact view is only for the full-width rows (no layout)');
+      }
+      if (block.type === 'two-columns') {
+        if (block.mode === 'list') {
+          if (block.items === undefined) report.add(where, '"items" is required for two-columns with mode "list"');
+          if (block.groups !== undefined) report.add(`${where}.groups`, 'groups are only for mode "compare"');
+          if (block.compact !== undefined) report.add(`${where}.compact`, 'compact is only for mode "compare"');
+        } else if (block.mode === 'compare') {
+          if (block.groups === undefined) report.add(where, '"groups" is required for two-columns with mode "compare"');
+          if (block.items !== undefined) report.add(`${where}.items`, 'items are only for mode "list"');
+        }
       }
       // The bottom of the text meets the bottom of the frame: a caption under the frame would move it.
       if (block.type === 'text-image' && block.align === 'end' && isObject(block.image) && block.image.caption !== undefined) report.add(`${where}.image.caption`, 'a text-image with "align": "end" takes no frame caption (the text stands on the bottom of the frame)');

@@ -4,6 +4,7 @@
 // Every frame and text column gets a width: its `span` from the data, else the default of its block
 // (DEFAULT_SPANS, which describes what the block does today). The rules below are checked on those widths.
 // hero-reveal, ai-episode, chapter-menu, palette swatches, principles-list and label-columns keep their own layout and are not checked.
+// The conclusion blocks (task 29) are checked for lengths, sameness and their neighbours (RULES below).
 
 import { carouselNumbers, carouselHeight } from './case-carousel.mjs';
 
@@ -68,6 +69,63 @@ export const DEFAULT_SPANS = {
 // they stack, whatever the span (decision of Kamila, 2026-11-28). The one exception is explicit: an image-pair
 // marked `mobile: "pair"` keeps its two vertical frames side by side, 2 columns each.
 
+// ---------- Conclusion blocks (task 29; docs/case-format.md, "Conclusion blocks") ----------
+// The numbers of the editing rules. Lengths are counted in characters of the longer of the two languages (a missing
+// French text counts as the English one it falls back to).
+export const ITEM_TITLE = [12, 32];
+export const ITEM_TEXT = [90, 180];
+export const TRACK_SHORT_TEXT = [30, 45];
+// A track of 8 in one row has cells of about 126px at the narrowest: its titles are single short words.
+export const TRACK_SHORT_TITLE = [4, 12];
+export const TABLE_VALUE_MAX = 24;
+// A table goes in one line only if (longest name + longest value) fits its column: the steps by that sum.
+export const TABLE_FIT_STEPS = [['a', 32], ['b', 40], ['c', 52]];
+export const ITEM_SPREAD_LINES = 2;
+// Columns the text of an item has on the 1440px desktop, by block, for the estimate of its lines (Inter 16px).
+const ITEM_COLUMNS = { 'columns-3': 4, 'numbered-rows': 5, 'two-columns': 6, 'cards-photo': 3, 'track': 5 };
+const BODY_SIZE = 16;
+const BODY_EM = 0.52;
+const lineCount = (text, cols) => {
+  const perLine = Math.floor(columnsWidth(cols) / (BODY_SIZE * BODY_EM));
+  let lines = 1, used = 0;
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const len = [...word].length;
+    if (used === 0) used = len; else if (used + 1 + len <= perLine) used += 1 + len; else { lines += 1; used = len; }
+  }
+  return lines;
+};
+/** Length of a localized text: the longest of the languages that have it; French falls back to English as on the page. */
+export function worstLength(value) {
+  const en = typeof value?.en === 'string' ? value.en.trim() : '';
+  const fr = typeof value?.fr === 'string' && value.fr.trim() ? value.fr.trim() : en;
+  return Math.max([...en].length, [...fr].length);
+}
+const texts = value => {
+  const en = typeof value?.en === 'string' ? value.en.trim() : '';
+  const fr = typeof value?.fr === 'string' && value.fr.trim() ? value.fr.trim() : en;
+  return [en, fr].filter(Boolean);
+};
+/** How a track is drawn: horizontal from a 73.5rem container for 4 and 8 stages; 8 stages go in one row when every text is short. */
+export function trackLayout(stages) {
+  const n = stages?.length ?? 0;
+  const horizontal = n === 4 || n === 8;
+  const short = n === 8 && stages.every(stage => worstLength(stage?.text) <= TRACK_SHORT_TEXT[1]);
+  return { horizontal, rows: n === 8 ? (short ? 1 : 2) : horizontal ? 1 : null, short };
+}
+/** How a table is drawn: "stacked" (the value under the name) for the whole table, or the step "a" | "b" | "c" from which it goes in one line. */
+export function tableMode(rows, stacked = false) {
+  const list = rows ?? [];
+  if (stacked === true) return { stacked: true, reason: 'stacked' };
+  if (list.some(row => worstLength(row?.value) > TABLE_VALUE_MAX)) return { stacked: true, reason: 'value' };
+  const sums = ['en', 'fr'].map((_, i) => {
+    const pick = value => Math.max(0, ...texts(value).map(t => [...t].length).filter((_, k, all) => all.length === 1 || k === i));
+    return Math.max(0, ...list.map(row => pick(row?.name))) + Math.max(0, ...list.map(row => pick(row?.value)));
+  });
+  const sum = Math.max(...sums);
+  const step = TABLE_FIT_STEPS.find(([, max]) => sum <= max);
+  return step ? { stacked: false, fit: step[0], sum } : { stacked: true, reason: 'sum', sum };
+}
+
 export const RULES = {
   'aux-too-wide': 'A supporting frame (sketch, scheme, error, detail, macro) is 3–4 columns, at most 6, never full-bleed',
   'bleed-small': 'Full-bleed only for a frame 1600px wide or more',
@@ -86,7 +144,23 @@ export const RULES = {
   'carousel-crop': `On a phone a carousel frame cropped by more than ${CAROUSEL_CROP_MAX * 100}% to the shared cell needs a focus point (faces and the main object are never cut); from 30rem nothing is cropped`,
   'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on the 1920 x 1080 window)`,
   'carousel-caption-long': `A carousel frame caption is at most ${CAROUSEL_CAPTION_MAX} characters (either language): two lines under a phone frame`,
+  'item-title-length': `An item title is ${ITEM_TITLE[0]}–${ITEM_TITLE[1]} characters (at most two lines at 24px); the titles of a track of 8 in one row ${TRACK_SHORT_TITLE[0]}–${TRACK_SHORT_TITLE[1]}`,
+  'item-text-length': `An item text is ${ITEM_TEXT[0]}–${ITEM_TEXT[1]} characters (two lines on a desktop at least); the stages of a track of 8 in one row: ${TRACK_SHORT_TEXT[0]}–${TRACK_SHORT_TEXT[1]}`,
+  'item-text-spread': `The texts of one block run to the same number of lines, within ${ITEM_SPREAD_LINES} (estimated on a 1440px desktop)`,
+  'item-text-sentence': 'An item text is ONE full sentence with a capital, no chain through ";"',
+  'table-value-long': `A table value is at most ${TABLE_VALUE_MAX} characters; a longer value puts the WHOLE table in the "value under the name" view (or set "stacked": true on purpose)`,
+  'table-sum-long': `The longest name and the longest value of a table add up to at most ${TABLE_FIT_STEPS.at(-1)[1]} characters; a longer table is always in the "value under the name" view`,
+  'cards-photo-frames': 'In one cards-photo either every card has a frame or none does',
+  'columns3-next-to-text6': 'A three-column block (columns-3, numbered-rows with layout "columns-3") does not stand next to a 6 + 6 text block (text-6, principles-list, numbered-rows, title-table, two-columns, image-pair, text-image); neighbours are a full-bleed photo (image-full) or other 4 + 4 + 4 blocks',
+  'columns3-next-to-columns4': 'A three-column block does not stand right before or after a four-column block (cards-photo): the step is too visible',
 };
+
+// Neighbour rules of the three-column blocks (task 29).
+const isThreeColumns = block => block?.type === 'columns-3' || (block?.type === 'numbered-rows' && block.layout === 'columns-3');
+const isSixSix = block => ['text-6', 'principles-list', 'numbered-rows', 'title-table', 'two-columns', 'image-pair'].includes(block?.type)
+  ? !isThreeColumns(block)
+  : block?.type === 'text-image' && !(block.span === 4 && block.image?.span === 8);
+const isFourColumns = block => block?.type === 'cards-photo';
 
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const namesOf = image => (image?.art ? [image.art.horizontal, image.art.vertical] : [image?.src]).filter(Boolean);
@@ -103,6 +177,37 @@ export function roleOf(name, caseId, chapterIds) {
 
 /** Frames per row for a block of n same-size cells (one scheme for sequence, detail-grid, montage, logos). */
 export const perRowFor = n => (n <= MAX_PER_ROW ? n : n <= 6 ? 3 : 4);
+
+/** The lengths and the sameness of the items of a conclusion block (report only). `add(rule, image, message)` is the issue writer. */
+function conclusionIssues(block, add) {
+  const t = block.type;
+  const cols = ITEM_COLUMNS[t];
+  const groups = t === 'two-columns' && block.mode === 'compare' ? (block.groups ?? []).map(g => g?.items ?? []) : [block.items ?? block.stages ?? []];
+  const items = groups.flat();
+  const shortTrack = t === 'track' && trackLayout(block.stages).short;
+  const [lo, hi] = shortTrack ? TRACK_SHORT_TEXT : ITEM_TEXT;
+  const [tlo, thi] = shortTrack ? TRACK_SHORT_TITLE : ITEM_TITLE;
+  const lines = [];
+  items.forEach((item, i) => {
+    const name = `item ${i + 1}`;
+    const tl = worstLength(item?.title);
+    if (tl && (tl < tlo || tl > thi)) add('item-title-length', null, `${name}: title of ${tl} characters (${tlo}–${thi})`);
+    const x = worstLength(item?.text);
+    if (x && (x < lo || x > hi)) add('item-text-length', null, `${name}: text of ${x} characters (${lo}–${hi})`);
+    if (texts(item?.text).some(v => v.includes(';') || /[.!?…]\s+\p{Lu}/u.test(v) || !/^\p{Lu}/u.test(v))) add('item-text-sentence', null, `${name}: the text is not one sentence with a capital (a ";", a second sentence, or no capital)`);
+    if (cols && texts(item?.text).length) lines.push(Math.max(...texts(item.text).map(v => lineCount(v, cols))));
+  });
+  if (lines.length > 1 && Math.max(...lines) - Math.min(...lines) > ITEM_SPREAD_LINES) add('item-text-spread', null, `texts run to ${Math.min(...lines)}–${Math.max(...lines)} lines on a desktop (estimated; at most ${ITEM_SPREAD_LINES} apart)`);
+  if (t === 'cards-photo') {
+    const framed = items.filter(item => item?.image).length;
+    if (framed && framed < items.length) add('cards-photo-frames', null, `${framed} of ${items.length} cards have a frame (all or none)`);
+  }
+  if (t === 'title-table') {
+    const mode = tableMode(block.rows, block.stacked);
+    if (mode.reason === 'value') add('table-value-long', null, `a value is over ${TABLE_VALUE_MAX} characters: the whole table is in the "value under the name" view`);
+    if (mode.reason === 'sum') add('table-sum-long', null, `the longest name and value add up to ${mode.sum} characters (at most ${TABLE_FIT_STEPS.at(-1)[1]} for one line): the table is always in the "value under the name" view`);
+  }
+}
 
 /**
  * Issues of a case. `manifest` is assets/cases/<id>/images.json → images (intrinsic sizes); without it the
@@ -180,6 +285,13 @@ export function layoutIssues(data, manifest = {}) {
         rows.forEach((row, i) => { row.forEach(checkFrame); checkRow(row, rows.length > 1 ? `${label} row ${i + 1}` : label); });
       };
 
+      if (isThreeColumns(block)) {
+        const around = [chapter.blocks[b - 1], chapter.blocks[b + 1]].filter(Boolean);
+        for (const other of around) {
+          if (isSixSix(other)) add('columns3-next-to-text6', null, `${block.type}${block.layout ? ` (${block.layout})` : ''} stands next to ${other.type}${other.mode ? ` (${other.mode})` : ''}, a 6 + 6 block`);
+          if (isFourColumns(other)) add('columns3-next-to-columns4', null, `${block.type} stands next to ${other.type}, a four-column block`);
+        }
+      }
       switch (block.type) {
         case 'image-full': {
           const image = block.image ?? {};
@@ -279,6 +391,10 @@ export function layoutIssues(data, manifest = {}) {
             if (longest > CAROUSEL_CAPTION_MAX) add('carousel-caption-long', name, `frame caption of ${longest} characters (at most ${CAROUSEL_CAPTION_MAX})`);
           });
           if (block.caption) checkText(TEXT_MAX, TEXT_MAX, 'caption');
+          break;
+        }
+        case 'columns-3': case 'numbered-rows': case 'cards-photo': case 'two-columns': case 'track': case 'title-table': {
+          conclusionIssues(block, add);
           break;
         }
         // label-columns: a fixed 4 + 4 + 4 (= 12, text columns of 4 are within the body text limit): nothing to report.

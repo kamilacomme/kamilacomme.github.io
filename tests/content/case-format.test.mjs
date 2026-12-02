@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { BLOCK_TYPES, caseWarnings, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from '../../scripts/content/validate-case-data.mjs';
 import { checkCases } from '../../scripts/content/case-data.mjs';
-import { CAROUSEL_REFERENCE, layoutIssues, roleOf } from '../../scripts/content/case-layout.mjs';
+import { CAROUSEL_REFERENCE, layoutIssues, roleOf, tableMode, trackLayout } from '../../scripts/content/case-layout.mjs';
 import { carouselHeight, carouselNumbers, carouselPhoneWidth } from '../../scripts/content/case-carousel.mjs';
 import { createBlockRenderer } from '../../scripts/content/case-blocks.mjs';
 import { renderCaseContent } from '../../scripts/content/case-render.mjs';
@@ -15,11 +15,13 @@ const example = await read('./fixtures/case-example.json');
 const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
+// The chapter the tests of single blocks append to (the last chapter was the outcome before the conclusion chapter, task 29).
+const outcomeOf = data => data.chapters.find(ch => ch.id === 'outcome');
 
-test('the example case uses all 18 block types and passes both levels', () => {
+test('the example case uses all 24 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 18);
+  assert.equal(used.size, 24);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -184,7 +186,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 18 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 24 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -295,7 +297,8 @@ test('annotated-image is removed (task 19): the type is refused', () => {
 
 test('layout report on the example page: only the issues kept on purpose', () => {
   const rules = layoutIssues(examplePage, exampleManifest).map(i => `${i.chapter}:${i.rule}`).sort();
-  assert.deepEqual(rules, ['campaign:vertical-alone', 'nature-to-form:aux-too-wide']);
+  // conclusion-blocks: the bad neighbours (a columns-3 before a text-6) and the table with a long value are on purpose (task 29).
+  assert.deepEqual(rules, ['campaign:vertical-alone', 'conclusion-blocks:columns3-next-to-text6', 'conclusion-blocks:table-value-long', 'nature-to-form:aux-too-wide']);
 });
 
 // Phone = one column (decision of Kamila, 2026-11-28); mobile: "pair" on an image-pair, and since 2026-12-01 on an
@@ -419,7 +422,7 @@ test('outcome-montage with spans of 6: rows are packed in pairs, each row keeps 
 // Task 07: text-6, row captions, logo scale.
 test('text-6: width 6 (default) or 8, nothing else; the layout check allows 8 and flags 12', () => {
   const block = span => ({ type: 'text-6', text: { en: 'Text.', fr: 'Texte.' }, ...(span === undefined ? {} : { span }) });
-  const check = span => { const d = clone(example); d.chapters.at(-1).blocks.push(block(span)); return validateCaseFormat(d); };
+  const check = span => { const d = clone(example); outcomeOf(d).blocks.push(block(span)); return validateCaseFormat(d); };
   assert.deepEqual(check(undefined), []);
   assert.deepEqual(check(6), []);
   assert.deepEqual(check(8), []);
@@ -480,7 +483,7 @@ test('layout rule intro-after-media: a chapter-intro after a media block is repo
 
 test('logo scale: optional number from 0.3 to 1.5, only in a logo-showcase; the renderer sets --k on the logo cell', () => {
   const logo = extra => ({ src: 'example-outcome-logo-x', format: 'svg', alt: { en: 'a', fr: 'a' }, ...extra });
-  const check = (image, type = 'logo-showcase') => { const d = clone(example); d.chapters.at(-1).blocks.push(type === 'logo-showcase' ? { type, images: [image] } : { type: 'image-full', image }); return validateCaseFormat(d); };
+  const check = (image, type = 'logo-showcase') => { const d = clone(example); outcomeOf(d).blocks.push(type === 'logo-showcase' ? { type, images: [image] } : { type: 'image-full', image }); return validateCaseFormat(d); };
   assert.deepEqual(check(logo({ scale: 0.7 })), []);
   assert.ok(check(logo({ scale: 2 })).some(e => /scale/.test(e)));
   assert.ok(check(logo({ scale: 'big' })).some(e => /scale/.test(e)));
@@ -625,7 +628,7 @@ test('carousel behavior script is loaded only by pages with a carousel', async (
 
 // Task 17: label-columns, a label and two text columns.
 const labelColumns = (extra = {}) => ({ type: 'label-columns', label: { en: 'Label', fr: 'Rubrique' }, columns: [{ en: 'Left one.\n\nLeft two.', fr: 'Gauche un.\n\nGauche deux.' }, { en: 'Right.', fr: 'Droite.' }], ...extra });
-const withBlock = block => { const d = clone(example); d.chapters.at(-1).blocks.push(block); return d; };
+const withBlock = block => { const d = clone(example); outcomeOf(d).blocks.push(block); return d; };
 
 test('label-columns: a label and exactly two columns, no span', () => {
   assert.deepEqual(validateCaseFormat(withBlock(labelColumns())), []);
@@ -647,7 +650,7 @@ test('label-columns: an empty French label or column passes a draft and blocks p
   const draft = withBlock(labelColumns({ label: { en: 'Label', fr: '' }, columns: [{ en: 'Left.', fr: 'Gauche.' }, { en: 'Right.', fr: '' }] }));
   assert.deepEqual(validateCaseFormat(draft), []);
   const errors = validateCasePublication(draft, allFiles);
-  const at = `blocks[${draft.chapters.at(-1).blocks.length - 1}]`;
+  const at = `blocks[${outcomeOf(draft).blocks.length - 1}]`;
   assert.ok(errors.some(e => e.includes(`${at}.label: FR text is missing`)), errors.join('\n'));
   assert.ok(errors.some(e => e.includes(`${at}.columns[1]: FR text is missing`)), errors.join('\n'));
   assert.ok(!errors.some(e => e.includes(`${at}.columns[0]`)), errors.join('\n'));
@@ -792,4 +795,110 @@ test('the dock setting of cases.json: defaults pass, bad values and a missing ad
   assert.ok(validateDock({ projectsLink: true, projectsHref: { fr: '', en: '' } }).some(e => e.includes('projectsHref.fr')));
   assert.deepEqual(validateDock({ projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' } }), []);
   assert.ok(validateDock({ extra: 1 }).some(e => e.includes('unknown field')));
+});
+
+// ---------- Conclusion blocks (task 29) ----------
+const L = en => ({ en, fr: '' });
+const sentence = n => `${'Word '.repeat(Math.ceil(n / 5)).slice(0, n - 1).trim().padEnd(n - 1, 'x')}.`;
+const card = (title = 'A clear title here', text = sentence(100)) => ({ title: L(title), text: L(text) });
+const cards = (n, make = card) => Array.from({ length: n }, () => make());
+const stage = (done = true, text = sentence(100), title = 'A stage title') => ({ title: L(title), text: L(text), done });
+const formatErrors = block => validateCaseFormat({ ...clone(example), chapters: [{ id: 'c', title: L('C'), blocks: [block] }] });
+const issuesOf = (...blocks) => layoutIssues(layoutCase(blocks), {});
+
+test('conclusion blocks: the number of items must fill a row (an error)', () => {
+  assert.deepEqual(formatErrors({ type: 'columns-3', items: cards(3) }), []);
+  assert.deepEqual(formatErrors({ type: 'columns-3', items: cards(6) }), []);
+  assert.ok(formatErrors({ type: 'columns-3', items: cards(4) }).some(e => e.includes('needs 3 or 6 items')));
+  assert.deepEqual(formatErrors({ type: 'numbered-rows', items: cards(5) }), [], 'an odd count is allowed in full-width rows');
+  assert.ok(formatErrors({ type: 'numbered-rows', layout: 'columns-3', items: cards(4) }).some(e => e.includes('3 or 6')));
+  assert.ok(formatErrors({ type: 'numbered-rows', layout: 'columns-3', compact: true, items: cards(3) }).some(e => e.includes('compact')));
+  assert.deepEqual(formatErrors({ type: 'two-columns', mode: 'list', items: cards(4) }), []);
+  assert.ok(formatErrors({ type: 'two-columns', mode: 'list', items: cards(3) }).some(e => e.includes('2 or 4 or 6')));
+  assert.ok(formatErrors({ type: 'two-columns', mode: 'list', groups: [] }).length);
+  const group = n => ({ label: L('Group'), items: cards(n) });
+  assert.deepEqual(formatErrors({ type: 'two-columns', mode: 'compare', groups: [group(4), group(4)] }), []);
+  assert.ok(formatErrors({ type: 'two-columns', mode: 'compare', groups: [group(4), group(3)] }).some(e => e.includes('same number of items')));
+  assert.ok(formatErrors({ type: 'two-columns', mode: 'compare', groups: [group(4)] }).some(e => e.includes('exactly two groups')));
+  assert.ok(formatErrors({ type: 'cards-photo', items: cards(3) }).some(e => e.includes('needs 4 items')));
+  for (const n of [3, 4, 6, 8]) assert.deepEqual(formatErrors({ type: 'track', label: L('Track'), stages: Array.from({ length: n }, () => stage()) }), [], `${n} stages`);
+  for (const n of [2, 5, 7]) assert.ok(formatErrors({ type: 'track', label: L('Track'), stages: Array.from({ length: n }, () => stage()) }).some(e => e.includes('a track has 3, 4, 6, 8 stages')), `${n} stages`);
+  assert.ok(formatErrors({ type: 'track', label: L('Track'), stages: [stage(), stage(), { ...stage(), done: 'yes' }] }).some(e => e.includes('done')));
+  assert.ok(formatErrors({ type: 'title-table', title: L('T'), rows: [{ name: L('a'), value: L('b') }] }).some(e => e.includes('2 to 8 rows')));
+});
+
+test('cards-photo: frames of any chapter (like the montage), alt required, no span', () => {
+  const framed = { ...card(), image: { src: 'example-columns-photo-dust-bag', alt: L('Example') } };
+  assert.deepEqual(formatErrors({ type: 'cards-photo', items: [framed, framed, framed, framed] }), []);
+  assert.ok(formatErrors({ type: 'cards-photo', items: [{ ...framed, image: { src: 'example-columns-photo-dust-bag' } }, framed, framed, framed] }).some(e => e.includes('"alt" is required')));
+  assert.ok(formatErrors({ type: 'cards-photo', items: [{ ...framed, image: { ...framed.image, span: 6 } }, framed, framed, framed] }).some(e => e.includes('keeps its own layout')));
+});
+
+test('conclusion blocks: lengths, one sentence, spread and frames are layout-check findings, not errors', () => {
+  const rules = (...blocks) => issuesOf(...blocks).map(i => i.rule);
+  assert.deepEqual(rules({ type: 'columns-3', items: cards(3) }), []);
+  assert.ok(rules({ type: 'columns-3', items: [card('Short', sentence(100)), card(), card()] }).includes('item-title-length'));
+  assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', sentence(40)), card(), card()] }).includes('item-text-length'));
+  assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', 'Two parts; chained together in one text that is long enough to pass the length rule of the block.'), card(), card()] }).includes('item-text-sentence'));
+  assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', 'Two sentences in one text. The second one begins here and the whole is long enough for the length rule.'), card(), card()] }).includes('item-text-sentence'));
+  assert.ok(rules({ type: 'cards-photo', items: [card('A clear title here', sentence(90)), card('A clear title here', sentence(240)), card(), card()] }).includes('item-text-spread'), '3 against 7 lines in 3 columns');
+  assert.ok(!rules({ type: 'columns-3', items: [card('A clear title here', sentence(90)), card('A clear title here', sentence(180)), card()] }).includes('item-text-spread'), '2 against 4 lines in 4 columns is within 2');
+  const frame = { src: 'x-c-photo-wide-aaaaa', alt: L('a') };
+  assert.ok(rules({ type: 'cards-photo', items: [{ ...card(), image: frame }, card(), card(), card()] }).includes('cards-photo-frames'));
+  assert.ok(!rules({ type: 'cards-photo', items: cards(4) }).includes('cards-photo-frames'));
+  // A track of 8 in one row: short texts (30-45) and short titles; otherwise the usual 90-180.
+  const short = Array.from({ length: 8 }, () => stage(true, sentence(38), 'Frames'));
+  assert.deepEqual(rules({ type: 'track', label: L('T'), stages: short }), []);
+  assert.ok(rules({ type: 'track', label: L('T'), stages: [...short.slice(0, 7), stage(true, sentence(100), 'Frames')] }).includes('item-text-length'), 'one long text puts all 8 in two rows: the short ones are too short');
+});
+
+test('title-table: the view of the whole table follows the longest value and the sum of the longest name and value (worst language)', () => {
+  const rows = (...pairs) => pairs.map(([name, value]) => ({ name: L(name), value: L(value) }));
+  assert.deepEqual(tableMode(rows(['Changes', 'Clear'])), { stacked: false, fit: 'a', sum: 12 });
+  assert.equal(tableMode(rows(['Reference hierarchy', 'Relief and asymmetry'])).fit, 'b', '39 characters');
+  assert.equal(tableMode(rows(['Reference hierarchy plus', 'Relief and asymmetry ok'])).fit, 'c');
+  assert.equal(tableMode(rows(['A very long name of a row in the table', 'Relief and asymmetry ok'])).reason, 'sum');
+  assert.equal(tableMode(rows(['THE VINE', 'Chapter 01 of a collection'])).reason, 'value', 'a value over 24 characters');
+  assert.equal(tableMode(rows(['a', 'b']), true).reason, 'stacked');
+  // French counts when it is longer; an empty French text counts as the English one it falls back to.
+  const fr = [{ name: { en: 'Changes', fr: 'Les changements de référence' }, value: { en: 'Clear', fr: 'Clair' } }];
+  assert.equal(tableMode(fr).fit, 'b');
+  const html = createBlockRenderer({ caseId: 'x', chapterIds: ['c'], locale: 'en', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
+  assert.match(html['title-table']({ title: L('T'), rows: rows(['Changes', 'Clear'], ['Character', 'Relief']) }), /data-fit="a"/);
+  assert.match(html['title-table']({ title: L('T'), rows: rows(['THE VINE', 'Chapter 01 of a collection'], ['Character', 'Relief']) }), /data-stacked/);
+});
+
+test('track: which view the stages take (horizontal only for 4 and 8; 8 in one row when every text is 45 characters or less)', () => {
+  const n = (count, len = 100) => Array.from({ length: count }, () => stage(true, sentence(len)));
+  assert.deepEqual(trackLayout(n(3)), { horizontal: false, rows: null, short: false });
+  assert.deepEqual(trackLayout(n(6)), { horizontal: false, rows: null, short: false });
+  assert.deepEqual(trackLayout(n(4)), { horizontal: true, rows: 1, short: false });
+  assert.deepEqual(trackLayout(n(8, 40)), { horizontal: true, rows: 1, short: true });
+  assert.deepEqual(trackLayout(n(8, 46)), { horizontal: true, rows: 2, short: false });
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['c'], locale: 'en', manifest: {}, escapeText: t => t, escapeAttribute: t => t });
+  const html = render.track({ type: 'track', label: L('Track'), stages: [stage(true), stage(false), stage(false), stage(false)] });
+  assert.match(html, /data-h data-rows="1"/);
+  assert.equal((html.match(/data-done="true"/g) ?? []).length, 1);
+  assert.equal((html.match(/data-done="false"/g) ?? []).length, 3);
+  assert.ok(html.includes('Done. ') && html.includes('Not done yet. '), 'the state is also written for assistive technology');
+  assert.doesNotMatch(render.track({ type: 'track', label: L('T'), stages: n(3) }), /data-h/);
+});
+
+test('neighbours of a three-column block: not next to a 6 + 6 block or a four-column block (warnings of layout-check)', () => {
+  const cols3 = { type: 'columns-3', items: cards(3) };
+  const rows3 = { type: 'numbered-rows', layout: 'columns-3', items: cards(3) };
+  const rulesNear = (...blocks) => issuesOf(...blocks).map(i => i.rule).filter(r => r.startsWith('columns3'));
+  assert.deepEqual(rulesNear(cols3, { type: 'text-6', text: L('Text') }), ['columns3-next-to-text6']);
+  assert.deepEqual(rulesNear({ type: 'principles-list', items: cards(2) }, rows3), ['columns3-next-to-text6']);
+  assert.deepEqual(rulesNear(cols3, { type: 'numbered-rows', items: cards(3) }), ['columns3-next-to-text6'], 'full-width numbered rows are 6 + 6');
+  assert.deepEqual(rulesNear(cols3, { type: 'cards-photo', items: cards(4) }), ['columns3-next-to-columns4']);
+  assert.deepEqual(rulesNear(cols3, rows3, cols3), [], 'three-column blocks may stand together');
+  assert.deepEqual(rulesNear(cols3, { type: 'label-columns', label: L('L'), columns: [L('a'), L('b')] }), []);
+  assert.deepEqual(rulesNear({ type: 'chapter-intro', text: L('Text') }, cols3), [], 'the intro stands beside the chapter title');
+  assert.deepEqual(rulesNear(cols3, { type: 'track', label: L('T'), stages: [stage(), stage(), stage()] }, { type: 'text-6', text: L('Text') }), [], 'a track between them is not a neighbour');
+});
+
+test('the example page: the conclusion chapter shows the one deliberate bad pair and nothing else of its own', () => {
+  const rules = layoutIssues(examplePage, exampleManifest).filter(i => i.chapter === 'conclusion-blocks').map(i => i.rule).sort();
+  assert.deepEqual(rules, ['columns3-next-to-text6', 'table-value-long']);
 });

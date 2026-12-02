@@ -382,9 +382,11 @@ async function buildCasePage({ record, data }, locale) {
   const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
   const lead = has('lead') ? ['lead'] : [];
   const dockModule = has('chapter-menu') ? ['dock'] : [];
+  // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
+  const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...lead, ...dockModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...lead, ...dockModule, ...conclusions].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
   const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') ? ['carousel'] : []), ...modules, ...lead, ...dockModule];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));

@@ -2,8 +2,8 @@
 // Usage: start `npm run test:serve`, then `[CASE_ID=example] node tests/case/blocks-check.cjs [report.json]`.
 // Uses CHROME_PATH (default: macOS Google Chrome) and BASE_URL (default http://127.0.0.1:8000).
 //
-// Checks per width (320–1920, both languages): no horizontal overflow; hero between the Navbar and the
-// bottom of the first screen, with the portrait/landscape frame matching the screen; every block follows its
+// Checks per width (320–1920, both languages): no horizontal overflow; hero under the Navbar, with the vertical frame
+// on a phone (under 600px) and the horizontal one otherwise (the cover layout itself: tests/case/hero-check.cjs); every block follows its
 // container (frames per line by container tier, see styles/case-blocks.css; a phone is ONE column; the exceptions are
 // an image-pair or the first two frames of an image-row-3 marked mobile: "pair", and the palette swatches, two per line) and its cells are the same size
 // (same height when the widths differ); every rendered image has loaded; the left and right edge of every frame
@@ -264,10 +264,10 @@ const probe = () => {
       if (m.overflow > 0) fail(where, `overflow ${m.overflow}px`);
       if (!m.hero) fail(where, 'no hero'); else {
         if (m.hero.y < m.navBottom - 0.5) fail(where, `hero top ${m.hero.y} under the Navbar (${m.navBottom})`);
-        if (m.hero.bottom > h + 0.5) fail(where, `hero bottom ${m.hero.bottom} below the first screen (${h})`);
-        if (Math.abs(m.hero.bottom - (h - 32)) > 1.5 && m.hero.h > 321) fail(where, `hero does not fill the first screen (bottom ${m.hero.bottom}, expected ${h - 32})`);
+        // Task 27: the cover no longer fills the first screen (text column + photo; its size is checked by tests/case/hero-check.cjs).
         if (!m.hero.loaded) fail(where, 'hero image not loaded');
-        if (m.portrait !== /vertical/.test(m.hero.src)) fail(where, `hero frame ${m.hero.src.split('/').pop()} does not match ${m.portrait ? 'portrait' : 'landscape'}`);
+        // Art direction follows the window width since task 27: the vertical frame on a phone (under 600px), else the horizontal one.
+        if ((m.clientWidth < 600) !== /vertical/.test(m.hero.src)) fail(where, `hero frame ${m.hero.src.split('/').pop()} does not match a ${m.clientWidth < 600 ? 'phone (vertical)' : 'wide (horizontal)'} window`);
       }
       if (m.h1.length !== 1 || !m.h1[0]) fail(where, `h1 ${JSON.stringify(m.h1)}`);
       // Frames per line by container tier (styles/case-blocks.css); an authored `span` sets its own widths from 480px,

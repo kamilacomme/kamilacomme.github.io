@@ -37,6 +37,14 @@
             "en": "An experimental fashion identity. The first chapter is a sculptural handbag concept.",
             "fr": "Une identité de mode expérimentale. Premier chapitre : un concept de sac à main sculptural."
           },
+          "tags": [
+            { "en": "Brand identity", "fr": "Identité de marque" },
+            { "en": "Product concept", "fr": "Concept produit" },
+            { "en": "Nano Banana", "fr": "Nano Banana" },
+            { "en": "AI art direction", "fr": "Direction artistique IA" },
+            { "en": "Generative AI", "fr": "IA générative" },
+            { "en": "Packaging", "fr": "Packaging" }
+          ],
           "facts": [
             {
               "label": {

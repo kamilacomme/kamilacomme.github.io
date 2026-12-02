@@ -3,7 +3,7 @@
 // outcome-montage, carousel, label-columns (chapter-menu: case-render.mjs; carousel behavior: scripts/case/carousel.js).
 // Every block is laid out from the width of its own container (styles/case-blocks.css, container queries);
 // all blocks except hero-reveal and ai-episode place their frames and text on the 12-column
-// grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal fills the first screen;
+// grid (4 columns in a narrow container) from `span` or the defaults. hero-reveal (the cover) is laid out from the window width;
 // ai-episode has its own grid and uses the reusable slider, accordion and side window of case-components.mjs.
 // Text never comes from here except the small fixed labels of ai-episode (LABELS).
 // Missing text or images marked as placeholders render as quiet skeletons, so a draft
@@ -14,8 +14,10 @@ import { carouselNumbers, carouselStyle } from './case-carousel.mjs';
 import { accordionMarkup, compareMarkup, drawerMarkup } from './case-components.mjs';
 
 const LABELS = {
-  fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après', close: 'Fermer' },
-  en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After', close: 'Close' },
+  fr: { problem: 'Problème', before: 'Avant', method: 'Méthode', prompt: 'Prompt', after: 'Après', close: 'Fermer',
+    back: 'Tous les projets', disciplines: 'Disciplines', moreTags: 'Afficher {n} disciplines de plus', moreTag: 'Afficher 1 discipline de plus' },
+  en: { problem: 'Problem', before: 'Before', method: 'Method', prompt: 'Prompt', after: 'After', close: 'Close',
+    back: 'All projects', disciplines: 'Disciplines', moreTags: 'Show {n} more disciplines', moreTag: 'Show 1 more discipline' },
 };
 // ai-episode: the shape of the before/after frame (width / height).
 const EPISODE_RATIO = 3 / 4;
@@ -230,28 +232,38 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
 
   return {
     'hero-reveal'(block, meta) {
+      // The cover (task 27): back link (off by default), discipline tags, title and description in the text column,
+      // then the photo. Layout by window width (styles/case-blocks.css): 4 + 8 columns from 1100px, 6 + 6 from 600px,
+      // one column below. The tags are folded to two rows by scripts/case/hero.js; without it every tag shows.
+      // "Mon rôle" and the other `facts` are data only: they are not shown here.
       const image = block.image;
       const names = image.art ? [image.art.horizontal, image.art.vertical] : [image.src];
+      const SIZES_HERO = '(max-width: 1099px) 100vw, 67vw';
       let media;
       if (image.placeholder || names.some(n => !info(n))) {
-        media = `<div class="kc-case-hero-media kc-case-ph" style="${focusStyle(image)}" aria-hidden="true" data-placeholder></div>`;
+        media = `<div class="kc-case-hero-media kc-case-ph" style="${focusStyle(image)}" aria-hidden="true" data-placeholder data-kc-hero-media></div>`;
       } else if (image.art) {
-        // Full-screen exception: art direction follows the screen, not a container.
-        media = `<div class="kc-case-hero-media" style="${focusStyle(image)}"><picture>`
-          + `<source media="(orientation: portrait)" srcset="${srcsetOf(image.art.vertical)}" sizes="${SIZES_FULL}" width="${info(image.art.vertical).width}" height="${info(image.art.vertical).height}">`
-          + `${imgTag(image, image.art.horizontal, { eager: true, sizes: SIZES_FULL })}</picture></div>`;
+        // Art direction by window width: the vertical frame (4:5) on a phone, the horizontal one everywhere else.
+        media = `<div class="kc-case-hero-media kc-case-hero-media--tall" style="${focusStyle(image)}" data-kc-hero-media><picture>`
+          + `<source media="(max-width: 599px)" srcset="${srcsetOf(image.art.vertical)}" sizes="100vw" width="${info(image.art.vertical).width}" height="${info(image.art.vertical).height}">`
+          + `${imgTag(image, image.art.horizontal, { eager: true, sizes: SIZES_HERO })}</picture></div>`;
       } else {
-        media = `<div class="kc-case-hero-media" style="${focusStyle(image)}">${imgTag(image, image.src, { eager: true, sizes: SIZES_FULL })}</div>`;
+        media = `<div class="kc-case-hero-media" style="${focusStyle(image)}" data-kc-hero-media>${imgTag(image, image.src, { eager: true, sizes: SIZES_HERO })}</div>`;
       }
       const title = pick(block.title, locale) ?? pick(meta.title, locale);
-      const subtitle = text(block.subtitle, 'p', 'kc-case-text kc-case-hero-subtitle');
-      const facts = (block.facts ?? []).map(fact => {
-        const label = pick(fact.label, locale), value = pick(fact.value, locale);
-        return label && value ? `<div class="kc-case-fact"><dt class="kc-case-label"${langAttr(label)}>${esc(label.text)}</dt><dd class="kc-case-text"${langAttr(value)}>${esc(value.text)}</dd></div>` : '';
-      }).join('');
-      return `<div class="kc-case-hero">${media}\n<div class="kc-case-hero-text">`
-        + `<h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(title.text) : ''}</h1>${subtitle}`
-        + `${facts ? `<dl class="kc-case-facts">${facts}</dl>` : ''}</div></div>`;
+      const desc = pick(block.subtitle, locale) ?? pick(block.subtitleShort, locale) ?? pick(block.subtitleLong, locale);
+      const tags = (block.tags ?? []).map(tag => pick(tag, locale)).filter(Boolean);
+      const home = locale === 'fr' ? '/' : '/en/';
+      const back = block.back === true
+        ? `<a class="kc-case-hero-back" href="${home}#projets"><span aria-hidden="true">←</span> ${esc(ui.back)}</a>` : '';
+      const tagList = tags.length
+        ? `<ul class="kc-case-tags" aria-label="${attr(ui.disciplines)}" data-kc-tags data-more="${attr(ui.moreTags)}" data-more-one="${attr(ui.moreTag)}">`
+          + `${tags.map(t => `<li${langAttr(t)}>${esc(t.text)}</li>`).join('')}</ul>` : '';
+      const descHtml = desc ? `<p class="kc-case-hero-desc"${langAttr(desc)}>${esc(desc.text)}</p>` : '';
+      return `<div class="kc-case-hero${back ? ' kc-case-hero--back' : ''}" data-kc-hero><div class="kc-case-hero-text">`
+        + `<div class="kc-case-hero-top">${back}${tagList}</div>`
+        + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(title.text) : ''}</h1>${descHtml}</div>`
+        + `</div>\n${media}</div>`;
     },
 
     'image-pair'(block) {

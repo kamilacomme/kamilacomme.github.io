@@ -2,7 +2,7 @@
    Each block is laid out from the width of its own container (container queries), so
    it works the same in a full-width column, a narrower column or a mobile page; the
    page wrapper (styles/case-content.css) only supplies gutters and rhythm. The one
-   exception is hero-reveal, which fills the first screen.
+   exception is hero-reveal, the cover, which is laid out from the window width.
    Every block except hero-reveal and ai-episode places its frames and
    text on one column grid, ".kc-case-cols" (see "Column grid" below): 12 columns, 4 in a
    container under 30rem. Widths come from the data (`span`, docs/case-format.md) or from
@@ -90,16 +90,40 @@
 .kc-case-ph.kc-case-text { height: 4.5rem; }
 .kc-case-ph.kc-ai-title { height: 3rem; max-inline-size: 28rem; }
 
-/* ---------- hero-reveal (full-screen exception: sized from the screen) ---------- */
-.kc-case-hero { display: grid; row-gap: var(--space-4); }
+/* ---------- hero-reveal: the cover (task 27) ----------
+   Laid out from the window width (the cover is the first-screen exception, not a container block):
+   - from 1100px: text in columns 1-4, photo in columns 5-12, both clamp(460px, 100svh - 192px, 780px) high; tags and the back
+     link at the top edge of the photo, title and description at its bottom edge;
+   - 600-1099px: 6 + 6. Title in columns 1-6 and description in 7-12, tags in 7-12, then the photo on 12 columns (3:2);
+   - under 600px: one column: tags, title, description, photo (4:5 when the case has a vertical frame, else 4:3).
+   Text takes whole columns, never a width in pixels. The title is Headline 56 / 48 / 32 by these same widths (tokens, no
+   fluid scale). The back link is off until the projects page exists (`back: true` in the data). */
+.kc-case-hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--kc-case-column-gap);
+  align-items: start;
+  --hero-h: clamp(460px, calc(100svh - 192px), 780px);
+}
+.kc-case-hero-text {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+  min-width: 0;
+  height: var(--hero-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.kc-case-hero-top { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.kc-case-hero-name { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .kc-case-hero-media {
   position: relative;
+  grid-column: 5 / span 8;
+  grid-row: 1;
+  height: var(--hero-h);
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-muted);
-  /* The first screen: under the Navbar (chapter padding), above the bottom gutter. */
-  height: calc(100svh - var(--space-10) - var(--space-4));
-  min-height: 20rem;
 }
 .kc-case-hero-media img {
   position: absolute;
@@ -110,19 +134,137 @@
   object-fit: cover;
   object-position: var(--focus, 50% 35%);
 }
-@media (orientation: portrait) {
+:root[data-kc-profile] .kc-case-hero .kc-case-title { font-size: var(--kc-type-heading-desktop); text-wrap: pretty; }
+.kc-case-title:empty { display: none; }
+.kc-case-hero-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.kc-case-hero-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  margin-top: -12px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.kc-case-hero-back:hover { color: var(--text-default); text-decoration: underline; }
+
+/* Discipline tags: outlined label chips, each as wide as its text, always at the left, wrapping with equal gaps. */
+.kc-case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.kc-case-tags li {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 5px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--label-size);
+  line-height: 20px;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.kc-case-tags li[hidden] { display: none; }
+/* "+N": the same chip with a real button inside; the hit area grows to 44px without changing the look. */
+.kc-case-tags li.kc-case-tags-more { padding: 0; }
+.kc-case-tags-more button {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: calc(var(--radius) - 1px);
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  line-height: 20px;
+  color: inherit;
+  cursor: pointer;
+}
+.kc-case-tags-more button::before { content: ""; position: absolute; inset: -12px -8px; }
+.kc-case-tags-more button:hover { background: var(--surface-muted); color: var(--text-default); }
+.kc-case-tags-more button:focus-visible { outline: 2px solid #fdb4f5; outline-offset: 3px; }
+@media (max-width: 1279px) {
+  .kc-case-tags { gap: 6px; }
+  .kc-case-tags li { padding: 5px 7px; }
+  .kc-case-tags-more button { padding: 5px 7px; }
+}
+
+/* 600-1099: 6 + 6. The text wrappers dissolve so title, description and tags sit on the 12 columns. */
+@media (max-width: 1099px) {
+  .kc-case-hero { --r: 0; row-gap: var(--space-2); }
+  .kc-case-hero--back { --r: 1; }
+  .kc-case-hero-text, .kc-case-hero-top, .kc-case-hero-name { display: contents; }
+  .kc-case-hero-back { grid-column: 1 / -1; grid-row: 1; margin: 0 0 -8px; }
+  :root[data-kc-profile] .kc-case-hero .kc-case-title { grid-column: 1 / span 6; grid-row: calc(1 + var(--r)); align-self: baseline; font-size: var(--kc-type-heading-tablet); }
+  .kc-case-hero-desc { grid-column: 7 / span 6; grid-row: calc(1 + var(--r)); align-self: baseline; }
+  .kc-case-tags { grid-column: 7 / span 6; grid-row: calc(2 + var(--r)); }
+  .kc-case-hero-media { grid-column: 1 / -1; grid-row: calc(3 + var(--r)); height: auto; aspect-ratio: 3 / 2; margin-top: var(--space-1); }
+}
+
+/* Under 600: one column, whole width. */
+@media (max-width: 599px) {
+  .kc-case-hero { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
+  .kc-case-hero-text { display: flex; flex-direction: column; gap: var(--space-2); height: auto; justify-content: flex-start; }
+  .kc-case-hero-top { display: flex; flex-direction: column; gap: var(--space-2); }
+  .kc-case-hero-name { display: flex; }
+  .kc-case-hero-back { margin: 0 0 -12px; }
+  :root[data-kc-profile] .kc-case-hero .kc-case-title { font-size: var(--kc-type-heading-mobile); align-self: stretch; }
+  .kc-case-hero-desc { align-self: stretch; }
+  .kc-case-hero-media { height: auto; aspect-ratio: 4 / 3; margin-top: var(--space-2); }
+  .kc-case-hero-media--tall { aspect-ratio: 4 / 5; }
   .kc-case-hero-media img { object-position: var(--focus-m, var(--focus, 50% 35%)); }
 }
-.kc-case-hero-text { display: grid; row-gap: var(--space-2); }
-.kc-case-title:empty { display: none; }
-.kc-case-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-3) var(--kc-case-column-gap);
-  margin: var(--space-2) 0 0;
+
+/* "Scroll" cursor over the photo (scripts/case/hero.js adds it for a mouse or trackpad only). */
+.kc-case-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  margin: 12px 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--text-default);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms linear;
 }
-.kc-case-fact { display: grid; row-gap: var(--space-half); margin: 0; }
-.kc-case-fact dd { margin: 0; }
+.kc-case-cursor[data-on] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .kc-case-cursor { transition: none; } }
 
 /* ---------- Column grid ----------
    The one grid of the case blocks: 12 columns with the 24px editorial gutter (--gutter-wide), 4 columns with a

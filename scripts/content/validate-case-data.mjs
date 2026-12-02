@@ -22,7 +22,8 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // `span` on a block is the width of its text column in columns of the 12-column grid (TEXT_SPANS);
 // `span` on an image is the width of that frame (SPANS). Defaults and rules: scripts/content/case-layout.mjs.
 export const BLOCK_TYPES = {
-  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', facts: 'facts?' },
+  // `tags`: the discipline tags of the cover (task 27); `back`: true shows the "All projects" link (off until the projects page exists).
+  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', tags: 'tags?', back: 'back?', facts: 'facts?' },
   // The opening statement after the cover (Figtree 700 at the Title size, all 12 columns, words appear with the scroll).
   'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
@@ -173,6 +174,11 @@ function checkField(kind, value, where, report, ctx) {
       if (!Array.isArray(value) || value.length !== 2) return report.add(where, `must be a list of exactly two texts [left, right], each {"en": "...", "fr": "..."}${Array.isArray(value) ? ` (got ${value.length})` : ''}`);
       return value.forEach((column, i) => checkLocalized(column, `${where}[${i}]`, report));
     }
+    case 'tags': {
+      if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list of {"en": "...", "fr": "..."}');
+      return value.forEach((tag, i) => checkLocalized(tag, `${where}[${i}]`, report));
+    }
+    case 'back': if (typeof value !== 'boolean') report.add(where, 'must be true (show the "All projects" link) or false'); return;
     case 'align': if (value !== 'end') report.add(where, 'must be "end" (the text stands at the bottom of the frame) or be left out (top)'); return;
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
     case 'facts': case 'principles': case 'swatches': case 'details': {

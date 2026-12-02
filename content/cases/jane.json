@@ -107,13 +107,18 @@
         },
         {
           "type": "image-full",
+          "side": "left",
           "image": {
             "src": "jane-campaign-photo-tree-roots-improved",
             "alt": {
               "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
               "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
             },
-            "span": 12
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            }
           }
         },
         {
@@ -124,6 +129,10 @@
               "alt": {
                 "en": "Jane with the bag on black basalt, showing its proportions.",
                 "fr": "Jane avec le sac sur du basalte noir, qui montre ses proportions."
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.62
               }
             },
             {
@@ -137,13 +146,18 @@
         },
         {
           "type": "image-full",
+          "side": "right",
           "image": {
             "src": "jane-campaign-photo-back-blur",
             "alt": {
               "en": "Jane in a cream dress striding between black basalt rocks, the bag at her side, a soft blur of light trailing behind her.",
               "fr": "Jane en robe crème marchant entre des rochers de basalte noir, le sac à son côté, un léger flou de lumière dans son sillage."
             },
-            "span": 12
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            }
           }
         }
       ]
@@ -165,21 +179,23 @@
         },
         {
           "type": "image-full",
+          "side": "left",
           "image": {
             "src": "jane-beyond-the-product-photo-stacked-boxes-horizontal",
             "alt": {
               "en": "Stacked olive packaging boxes in the studio.",
               "fr": "Boîtes de packaging olive empilées en studio."
             },
-            "caption": {
-              "en": "Box.",
-              "fr": "La boîte."
-            },
-            "span": 12
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            }
           }
         },
         {
           "type": "image-pair",
+          "ratio": "6:5",
           "images": [
             {
               "src": "jane-beyond-the-product-photo-bag-in-box",
@@ -193,22 +209,6 @@
               }
             },
             {
-              "src": "jane-beyond-the-product-photo-tag-on-bag-horizontal",
-              "alt": {
-                "en": "The hang tag on the bag, studio shot.",
-                "fr": "L'étiquette suspendue sur le sac, photo de studio."
-              },
-              "caption": {
-                "en": "Only one bag in the box, only the essentials: no price, no barcode.",
-                "fr": "Un seul sac dans la boîte, seulement l'essentiel : ni prix, ni code-barres."
-              }
-            }
-          ]
-        },
-        {
-          "type": "image-pair",
-          "images": [
-            {
               "src": "jane-beyond-the-product-photo-dust-bag-and-box",
               "alt": {
                 "en": "The soft dust bag beside the box.",
@@ -218,19 +218,46 @@
                 "en": "Dust bag.",
                 "fr": "La housse."
               },
-              "span": 4
-            },
+              "focus": {
+                "x": 0.5,
+                "y": 0.08
+              }
+            }
+          ]
+        },
+        {
+          "type": "image-pair",
+          "ratio": "1:1",
+          "images": [
             {
-              "src": "jane-beyond-the-product-photo-bag-with-dust-bag",
+              "src": "jane-beyond-the-product-photo-tag-on-bag-horizontal",
               "alt": {
-                "en": "The bag half out of its cream dust bag, the intertwined handles trailing across the surface.",
-                "fr": "Le sac à moitié sorti de sa housse crème, les anses entrelacées étalées sur la surface."
+                "en": "The hang tag on the bag, studio shot.",
+                "fr": "L'étiquette suspendue sur le sac, photo de studio."
               },
               "caption": {
-                "en": "Bag and dust bag.",
-                "fr": "Le sac et sa housse."
+                "en": "Only one bag in the box, only the essentials: no price, no barcode.",
+                "fr": "Un seul sac dans la boîte, seulement l'essentiel : ni prix, ni code-barres."
               },
-              "span": 8
+              "focus": {
+                "x": 0.4,
+                "y": 0.5
+              }
+            },
+            {
+              "src": "jane-beyond-the-product-detail-identity-tag",
+              "alt": {
+                "en": "Close-up of the hang tag on a burgundy background.",
+                "fr": "Gros plan sur l'étiquette suspendue, sur fond bordeaux."
+              },
+              "caption": {
+                "en": "Hang tag",
+                "fr": "Étiquette suspendue"
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.6
+              }
             }
           ]
         }
@@ -353,31 +380,25 @@
           "span": 12
         },
         {
-          "type": "carousel",
-          "ratio": "3:4",
+          "type": "image-full",
+          "side": "right",
+          "image": {
+            "src": "jane-identity-detail-inner-patch",
+            "alt": {
+              "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
+              "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
+            },
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          }
+        },
+        {
+          "type": "image-pair",
+          "ratio": "1:1",
           "images": [
-            {
-              "src": "jane-identity-detail-paper-wax-seal",
-              "alt": {
-                "en": "Close-up of the wax seal on cream tissue.",
-                "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
-              },
-              "caption": {
-                "en": "Wax seal on tissue",
-                "fr": "Sceau de cire sur le papier de soie"
-              }
-            },
-            {
-              "src": "jane-identity-detail-inner-patch",
-              "alt": {
-                "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
-                "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
-              },
-              "caption": {
-                "en": "Inner leather patch with tone-on-tone emboss",
-                "fr": "Patch en cuir à l'intérieur, avec gaufrage ton sur ton"
-              }
-            },
             {
               "src": "jane-identity-detail-charm",
               "alt": {
@@ -387,17 +408,21 @@
               "caption": {
                 "en": "Heart-shaped pendant on the strap hardware",
                 "fr": "Pendentif en forme de cœur sur la quincaillerie de la lanière"
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.6
               }
             },
             {
-              "src": "jane-identity-detail-tag",
+              "src": "jane-identity-detail-paper-wax-seal",
               "alt": {
-                "en": "Close-up of the hang tag on a burgundy background.",
-                "fr": "Gros plan sur l'étiquette suspendue, sur fond bordeaux."
+                "en": "Close-up of the wax seal on cream tissue.",
+                "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
               },
               "caption": {
-                "en": "Hang tag",
-                "fr": "Étiquette suspendue"
+                "en": "Wax seal on tissue",
+                "fr": "Sceau de cire sur le papier de soie"
               }
             }
           ]
@@ -451,6 +476,7 @@
         },
         {
           "type": "image-full",
+          "side": "left",
           "ratioMobile": "3:4",
           "image": {
             "src": "jane-nature-to-form-image-final-vines",
@@ -458,7 +484,11 @@
               "en": "The finished bag with its intertwined burgundy handles, resting on a gnarled branch.",
               "fr": "Le sac abouti, aux anses bordeaux entrelacées, posé sur une branche noueuse."
             },
-            "span": 12,
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            },
             "focusMobile": {
               "x": 0.5,
               "y": 0.5
@@ -570,6 +600,10 @@
               "caption": {
                 "en": "Backpack",
                 "fr": "Sac à dos"
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.5
               }
             }
           ]
@@ -844,6 +878,10 @@
               "alt": {
                 "en": "Jane standing in the forest with the bag.",
                 "fr": "Jane debout dans la forêt avec le sac."
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.85
               }
             },
             {
@@ -857,13 +895,18 @@
         },
         {
           "type": "image-full",
+          "side": "right",
           "image": {
             "src": "jane-outcome-photo-close-face",
             "alt": {
               "en": "Close portrait of Jane lying down, the burgundy bag resting above her face.",
               "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."
             },
-            "span": 12
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.0
+            }
           }
         },
         {

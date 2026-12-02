@@ -39,7 +39,23 @@ const colsOf = span => (span === 'bleed' ? 12 : span);
 const spanVars = (span, name = 'sp') => (span === undefined ? '' : `--${name}:${colsOf(span)};`);
 const pct = (cols, of) => `${Math.round((cols / of) * 100)}vw`;
 /** `sizes` of an image with an authored span, else the given default hint. */
-const sizesOf = (image, fallback) => (image?.span === undefined ? fallback : `(min-width: 500px) ${pct(colsOf(image.span), 12)}, 100vw`);
+const sizesOf = (image, fallback) => {
+  if (image?.span === undefined) return fallback;
+  // The wide key frame (10 columns) is capped by the page's maximum width (1584px of content, 1316px for 10 columns).
+  if (image.span === 10) return '(min-width: 1100px) min(83.4vw, 1320px), 100vw';
+  return `(min-width: 500px) ${pct(colsOf(image.span), 12)}, 100vw`;
+};
+/** A "w / h" ratio as a number, for the desktop height limit (--hr). */
+const ratioNumber = ratio => { const [w, h] = String(ratio).split('/').map(Number); return w / h; };
+/**
+ * Desktop height limit (docs/case-format.md, "Photo layout"): a row of frames is at most 90% of the window high.
+ * The stylesheet needs the width of the reference cell (--hk columns of 12), the proportions of the row (--hr) and the share
+ * of the frame that must stay visible (--mv, the largest `minVisible` of the row; default none).
+ */
+const hcapVars = (cols, ratio, images) => {
+  const mv = Math.max(0, ...images.map(image => image?.minVisible ?? 0));
+  return `--hk:${cols};--hr:${Number(ratio).toFixed(4)};${mv ? `--mv:${mv};` : ''}`;
+};
 
 /** Text for a locale. A draft may lack French: it falls back to English, marked lang="en". */
 export function pick(value, locale) {
@@ -271,7 +287,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const probe = block.images.map(image => dimsOf(image, mainName(image)));
       const flags = rowFlags(block.images, probe);
       const cells = block.images.map(image => figure(image, sizesOf(image, block.mobile === 'pair' ? '50vw' : '(min-width: 500px) 50vw, 100vw'), '', { cap: flags.uneq }));
-      const pair = `<div class="kc-case-pair kc-case-cols"${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${sharedRatio(cells.map(c => c.dims))};${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
+      // An authored `ratio` ("6:5", "1:1") is the proportion of both frames, cropped at their focus points; else the first frame's.
+      const pairRatio = block.ratio ? block.ratio.split(':').join(' / ') : sharedRatio(cells.map(c => c.dims));
+      const k = block.images.findIndex(image => image.span !== undefined);
+      const hcap = hcapVars(k < 0 ? 6 : colsOf(block.images[k].span), flags.uneq ? flags.style.match(/--ref-r:([\d.]+)/)[1] : ratioNumber(pairRatio), block.images);
+      const pair = `<div class="kc-case-pair kc-case-cols" data-hcap${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${pairRatio};${hcap}${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
       // One caption for the whole pair, drawn once under it (6 columns on a tablet and desktop, the full width on a phone).
       const shared = text(block.caption, 'p', 'kc-case-caption kc-case-pair-caption', 'kc-case-caption');
       return shared ? `<div class="kc-case-stack kc-case-stack--caption kc-case-cols">${pair}${shared}</div>` : pair;
@@ -345,7 +365,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const [mw, mh] = block.ratioMobile ? block.ratioMobile.split(':').map(Number) : [];
       const over = mw && dims ? Math.max(1, dims[0] / dims[1] / (mw / mh)) : 1;
       const f = figure(block.image, mw ? `(max-width: 543px) ${Math.ceil(over * 100)}vw, ${wide}` : wide);
-      return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}${mw ? ` data-ratio-m style="--r-m:${mw} / ${mh};"` : ''}>${f.html}</div>`;
+      // The wide key frame (span 10, task 7): 3:2 on a desktop, at the left (columns 1-10) or right (3-12) as `side` says.
+      const wideKey = block.image.span === 10;
+      const vars = `${mw ? `--r-m:${mw} / ${mh};` : ''}${wideKey ? hcapVars(10, 1.5, [block.image]) : ''}`;
+      return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}${wideKey ? ` data-wide data-hcap data-side="${block.side}"` : ''}${mw ? ' data-ratio-m' : ''}${vars ? ` style="${vars}"` : ''}>${f.html}</div>`;
     },
 
     'image-row-3'(block) {
@@ -355,7 +378,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         const sizes = sizesOf(image, '(min-width: 704px) 33vw, 100vw');
         return figure(image, block.mobile === 'pair' && i < 2 ? `(max-width: 543px) 50vw, ${sizes}` : sizes, '', { cap: flags.uneq });
       });
-      return `<div class="kc-case-trio kc-case-cols"${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${sharedRatio(cells.map(c => c.dims))};${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
+      const shared = sharedRatio(cells.map(c => c.dims));
+      const k = block.images.findIndex(image => image.span !== undefined);
+      const hcap = hcapVars(k < 0 ? 4 : colsOf(block.images[k].span), flags.uneq ? flags.style.match(/--ref-r:([\d.]+)/)[1] : ratioNumber(shared), block.images);
+      return `<div class="kc-case-trio kc-case-cols" data-hcap${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${shared};${hcap}${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
     },
 
     'text-image'(block) {

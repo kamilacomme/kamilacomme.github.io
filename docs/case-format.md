@@ -49,11 +49,12 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 ```
 
 - Name: `<case>-<chapter>-<role>-<description>`, latin kebab-case, no extension, e.g. `jane-campaign-photo-basalt-movement`. The chapter must be the chapter that contains the image.
-- `span`: optional width in columns of the 12-column grid, see [Widths in columns](#widths-in-columns).
+- `span`: optional width in columns of the 12-column grid (`3`, `4`, `6`, `8`, `10`, `12`, `"bleed"`), see [Widths in columns](#widths-in-columns) and [Photo layout](#photo-layout).
 - `alt` is required; `caption` and `crop` are optional. `crop` is a fraction (0–1) of the image: a zoomed fragment with its label. No block draws it since task 22 (`ai-episode` was its only user and refuses it); the validator still checks a crop given to another block's image. A crop not marked yet: `{"placeholder": true}`.
 - `format`: `webp` (default, generated from the source frame) or `svg` (vector art such as logos, copied unchanged from an `.svg` source to `assets/cases/<id>/<name>.svg`).
 - `ratio` `"width:height"`: real proportions of a frame not delivered yet (`placeholder: true`), so the layout does not change when the file arrives. Jane logos: horizontal `1000:148`, main vertical `918:692`, sign `303:356` (from the PNG versions).
 - `focus` / `focusMobile` `{x, y}` (0–1): the point kept in view when a frame is cropped to its cell (`object-position`); faces must not be cut. Default: centre.
+- `minVisible` (0–1, only in `image-full`, `image-pair`, `image-row-3`): the share of the frame's height that must stay visible under the desktop 90% height limit, see [Photo layout](#photo-layout).
 - One frame belongs to one chapter (its name carries the chapter). Only `outcome-montage` may repeat frames of any chapter.
 - Art direction: instead of `src`, `"art": {"horizontal": name, "vertical": name}` — the vertical frame on mobile, the horizontal one on wider screens. Approved pairs so far: studio close face, basalt movement.
 - An image not chosen yet: `{"alt": {…}, "placeholder": true}` without `src`.
@@ -68,8 +69,8 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | `hero-reveal` | `title` L, `subtitle` L?, `subtitleLong` L?, `subtitleShort` L?, `image` I, `tags` [L]? (discipline tags), `back` true?, `facts` [{`label` L, `value` L}]? |
 | `chapter-intro` | `text` L, `span`? |
 | `text-6` | `text` L, `span`? (`6` default or `8`) |
-| `image-full` | `image` I, `ratioMobile` `"w:h"`? (on a phone the frame has these proportions, cropped at the focus point; without it the image's own) |
-| `image-pair` | `images` exactly 2 I, `caption` L? (one caption for the whole pair), `mobile` `"pair"`? (two vertical frames stay side by side on a phone, see [Widths in columns](#widths-in-columns)) |
+| `image-full` | `image` I, `ratioMobile` `"w:h"`? (on a phone the frame has these proportions, cropped at the focus point; without it the image's own), `side` `"left"`/`"right"` (required exactly when the frame has `span: 10`) |
+| `image-pair` | `images` exactly 2 I, `caption` L? (one caption for the whole pair), `mobile` `"pair"`?, `ratio` `"w:h"`? (the proportion of both frames, cropped at their focus points, e.g. `"6:5"`, `"1:1"`; without it the first frame's, or 1:1 when the orientations differ) |
 | `image-row-3` | `images` exactly 3 I, `mobile` `"pair"`? (the first two frames stay side by side on a phone, see [Widths in columns](#widths-in-columns)) |
 | `text-image` | `text` L, `image` I, `side` `"left"`/`"right"` (the side of the image), `span`? (text column), `align` `"end"`? (the text at the bottom of the frame, see [text-image at the bottom](#text-image-at-the-bottom); no frame caption with it) |
 | `logo-showcase` | `images` 1+ I, `text` L?, `span`? |
@@ -93,7 +94,7 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 
 The case page uses the site grid: desktop and tablet 12 columns, margins 32, gutter 24; mobile 4 columns, 16/16. A width is a number of columns, never a free size.
 
-- **`span` on an image**: `3`, `4`, `6`, `8`, `12`, or `"bleed"` (full-bleed, only for the frame of an `image-full`). Not allowed in `hero-reveal` and `ai-episode`, which keep their own layout.
+- **`span` on an image**: `3`, `4`, `6`, `8`, `10` (the wide key frame, only for the frame of an `image-full`, see [Photo layout](#photo-layout)), `12`, or `"bleed"` (full-bleed, only for the frame of an `image-full`). Not allowed in `hero-reveal` and `ai-episode`, which keep their own layout.
 - **Line length** (task 19, an agreed exception to "the text ends at the column edge"): in the text column of a **4 + 8** `text-image` and in both columns of `label-columns`, in the tier where they stand 4 + 8 and 4 + 4 + 4 (a block from 67.5rem), a line is at most **35rem**; the text starts on the column edge. It changes something only where the column is wider than 35rem (a block from about 108rem, a window of about 1790px): measured, nothing changes at 704, 864, 1144 and 1440; at 1920 the column text goes from 601px to 560px, from about 77 to about 71 characters a line (FR and EN). Pairs 6 + 6, `text-6`, intros and other blocks keep the column edge (with the general 40rem of `.kc-case-text`). Reference: WCAG 2.2, 1.4.8 Visual Presentation (AAA) names 80 characters as the upper bound.
 - **`span` on a block**: the width of its text column, `3`, `4`, `6`, `8` or `12`: `chapter-intro`, `text-image` (the text beside the image), and the text of `logo-showcase`, `palette-swatches`, `sequence`, `outcome-montage`.
 - **Rows with spans.** In `sequence`, `detail-grid` and `outcome-montage` the frames with a `span` are packed in order into rows of 12 columns (for example eight frames of `span: 6` make four pairs). When every frame has a `span` and there is more than one row, each row has its own size and its own 1.15× limit, so a row of verticals stays vertical next to a row of horizontals; a single row keeps the block-level scheme. Frames of unequal widths in the same row share one height only in a single-row block: use an `image-pair` (`4 + 8`) or an `image-row-3` (`3 + 3 + 6`) for them.
@@ -124,6 +125,22 @@ Both at once is a warning (`caseWarnings`, shown by `content:check` and `case:la
 
 **The carousel** is the second exception: on a phone its frame is the container minus 20px (at least 3 of the 4 columns, the whole block within 80% of the window) and the next one shows about 20px; from 30rem its frames have one height and their own proportions, so their right edges need not be on grid lines (task 20; see [Carousel](#carousel)).
 
+### Photo layout
+
+Task 7 (Kamila, 2026-12-02). Rules of the system, not exceptions of one page.
+
+1. **Size gives the role.** A key, strong frame is wide: 10 columns. Frames of equal weight are a pair, 6 + 6. Secondary frames: 4 + 4 + 4. 3 + 3 + 3 + 3 only for very small frames and only with Kamila's agreement. Sketches, schemes and failed attempts follow the earlier rule, 3–6.
+2. **Good details are not hidden in a carousel and not smaller than 6 columns.** A weak frame does not get the size of a strong one; if the story does not need it, it is left out.
+3. **A row has one width and one height.** A pair of two photos is not 4 + 8: a frame that does not fit is cropped to the common proportion (`ratio` on the pair, `focus` on the frame). No holes beside a row.
+4. **Neighbours.** Frames of a similar plan or background do not stand next to each other; many equal red details in a row are broken up; frames that belong together stand together; a frame is not repeated.
+5. **A crop never cuts a face or the main object.** The position is the `focus` of the frame. If a crop cuts anyway, the frame is narrowed and the author is told.
+
+**The wide key frame** (`image-full`, `image.span: 10`, `side`): on the desktop profile from a 1100px window it is 3:2, 10 columns, in columns 1–10 (`"side": "left"`) or 3–12 (`"side": "right"`); the frame is cropped to 3:2 at its `focus`. The sides alternate down the page, the first at the left (`case:layout-check`, rule `wide-side`). It has no visible caption (the validator refuses one; the `alt` stays). 12 columns is no longer used for these frames. On a tablet (the tablet profile, an iPad at any size, also in landscape) and a phone it stays the full width in its own proportions, as `span: 12` was; `side` and 3:2 do not apply there.
+
+**The height limit.** On the desktop profile from a window of 1100px a wide frame and a row of `image-pair` or `image-row-3` frames is at most 90% of the window height (`90svh`, `90vh` where `svh` is missing). The width does not change; the rest is cropped at the `focus` (`object-fit: cover`). All frames of a row get one height. Not part of it: the cover (`hero-reveal`), carousels, `ai-episode`, SVG logos. `minVisible` on a frame (the largest of the row counts) is the share of its height that must stay visible: the row is then `max(90%, minVisible × the height without the limit)` high, so a face or the main object wins over the limit; the width and the equal heights stay. It is a property of the frame in the data, not an exception in the stylesheet. Implementation: `data-hcap` and `--hk` (the width of the reference cell in columns), `--hr` (proportions), `--mv` on the row (`scripts/content/case-blocks.mjs`), `styles/case-blocks.css`, "Photo layout on a desktop".
+
+**Sharpness.** A frame is soft when its file is smaller than the frame in device pixels. On a 1584px page: 10 columns are 1316px, 6 columns 780px. Check the file width against these (and against the window of the screen, ×2 on a Retina display) before choosing a size; sources are never modified. `case:layout-check` does not report softness.
+
 ### Layout rules and `case:layout-check`
 
 Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme`, `error`, `detail`, `macro` are supporting frames; `photo` is a regular or final frame.
@@ -132,7 +149,8 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 
 | Rule id | Reported when |
 | --- | --- |
-| `aux-too-wide` | a supporting frame is wider than 6 columns or full-bleed (supporting frames are 3–4, at most 6) |
+| `aux-too-wide` | a supporting frame is wider than 6 columns or full-bleed (supporting frames are 3–4, at most 6); a 10-column key frame is the author's choice and is not reported |
+| `wide-side` | the 10-column key frames of the page do not alternate sides, left first |
 | `bleed-small` | a full-bleed frame is under 1600px wide |
 | `bleed-count` | more than 4 full-bleed frames on the page |
 | `row-sum` | the widths of a row (pair, row, text + image, a row of a multi-frame block) do not add up to 12 |

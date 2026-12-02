@@ -375,27 +375,58 @@ test('the example page shows both pair captions: one for the pair, and two short
 const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 
 test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
-  // Task 21 (Kamila, 2026-12-01): the identity detail grid and the five sketches of multiple-forms are carousels. Three
-  // notes of the carousel rules are left on purpose (texts and sizes are not changed to silence them): the FR pendant
-  // caption of 61 characters, the inner patch in the 3:4 phone cell (Kamila chose 3:4 knowing the sides of the patch are
-  // cut; a focus point cannot keep it whole), and the 16:9 sketch that sets the frame height on 1440 x 800. Nothing else
-  // may appear.
-  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(),
-    ['identity/4:carousel-caption-long', 'identity/4:carousel-crop', 'multiple-forms/1:carousel-wide-frame']);
-  // Kamila's frame decisions of 2026-11-29 (task 04b): no montage in outcome, a pair and one 12-column frame.
-  const outcomeBlocks = jane.chapters.find(c => c.id === 'outcome').blocks;
-  assert.ok(!outcomeBlocks.some(b => b.type === 'outcome-montage'), 'the montage of eight frames is gone');
-  // Task of 2026-12-02: the chapter intro comes first, next to the title, then the pair and the 12-column frame.
-  assert.deepEqual(outcomeBlocks.slice(0, 3).map(b => b.type), ['chapter-intro', 'image-pair', 'image-full']);
-  assert.equal(outcomeBlocks[2].image.span, 12);
-  const campaign = jane.chapters.find(c => c.id === 'campaign').blocks.map(b => b.type);
-  assert.deepEqual(campaign, ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
-  const beyondBlocks = jane.chapters.find(c => c.id === 'beyond-the-product').blocks;
-  assert.deepEqual(beyondBlocks.map(b => b.type), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
-  assert.equal(beyondBlocks[1].image.span, 12);
-  const nature = jane.chapters.find(c => c.id === 'nature-to-form').blocks.find(b => b.type === 'image-row-3');
-  assert.deepEqual(nature.images.map(i => i.span), [3, 3, 6]);
+  // Task 7 (Kamila, 2026-12-02): the identity carousel is gone (its frames are a wide key frame and a pair). One note of
+  // the carousel rules is left on purpose (sizes are not changed to silence it): the 16:9 sketch of multiple-forms that sets
+  // the frame height on 1440 x 800. Nothing else may appear.
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['multiple-forms/1:carousel-wide-frame']);
+  const chapter = id => jane.chapters.find(c => c.id === id).blocks;
+  const types = id => chapter(id).map(b => b.type);
+  assert.deepEqual(types('campaign'), ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
+  assert.deepEqual(types('beyond-the-product'), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
+  assert.deepEqual(types('identity'), ['chapter-intro', 'text-6', 'logo-showcase', 'palette-swatches', 'image-full', 'image-pair']);
+  assert.deepEqual(types('nature-to-form'), ['chapter-intro', 'image-row-3', 'image-full']);
+  assert.deepEqual(types('outcome').slice(0, 3), ['chapter-intro', 'image-pair', 'image-full']);
+  // The six wide key frames: 10 columns, alternate sides, no caption; 12 columns is no longer used for them.
+  const wide = jane.chapters.flatMap(c => c.blocks).filter(b => b.type === 'image-full');
+  assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left', 'right']);
+  assert.ok(wide.every(b => b.image.span === 10 && b.image.caption === undefined));
+  assert.deepEqual(wide.map(b => b.image.src.replace('jane-', '').split('-photo-').pop().split('-image-').pop().split('-detail-').pop()), ['tree-roots-improved', 'back-blur', 'stacked-boxes-horizontal', 'inner-patch', 'final-vines', 'close-face']);
+  const pairs = id => chapter(id).filter(b => b.type === 'image-pair');
+  assert.deepEqual(pairs('beyond-the-product').map(b => b.ratio), ['6:5', '1:1']);
+  assert.deepEqual(pairs('identity').map(b => b.ratio), ['1:1']);
+  assert.ok(!JSON.stringify(jane).includes('bag-with-dust-bag') && !JSON.stringify(jane).includes('jane-identity-detail-tag'), 'the dust-bag frame is off the page; the hang tag moved to beyond-the-product');
+  assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').images.map(i => i.span).join(), '3,3,6');
   assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'sequence' && c.id === 'beyond-the-product')), 'the sequence of beyond-the-product is gone');
+});
+
+test('wide key frame (task 7): span 10 needs a side, takes no caption, only an image-full; the sides alternate', () => {
+  const manifest = {};
+  // `prefix` of the name: the example page for the format checks (withBlock), x-a for the layout rules and the markup.
+  const maker = prefix => (name, extra = {}) => { manifest[`${prefix}${name}`] = { width: 2400, height: 1792, widths: [640, 1600, 2400] }; return { src: `${prefix}${name}`, alt: { en: 'a', fr: 'a' }, ...extra }; };
+  const vimg = maker('example-outcome-photo-'), img = maker('x-a-photo-');
+  const vwide = (name, side, extra = {}) => ({ type: 'image-full', ...(side ? { side } : {}), image: vimg(name, { span: 10, ...extra }) });
+  const wide = (name, side, extra = {}) => ({ type: 'image-full', ...(side ? { side } : {}), image: img(name, { span: 10, ...extra }) });
+  assert.deepEqual(validateCaseFormat(withBlock(vwide('one', 'left'))), []);
+  assert.deepEqual(validateCaseFormat(withBlock(vwide('one', 'right', { minVisible: 0.86 }))), []);
+  assert.ok(validateCaseFormat(withBlock(vwide('one'))).some(e => e.includes('.side') && e.includes('required')));
+  assert.ok(validateCaseFormat(withBlock({ type: 'image-full', side: 'left', image: vimg('one', { span: 12 }) })).some(e => e.includes('.side') && e.includes('only for')));
+  assert.ok(validateCaseFormat(withBlock(vwide('one', 'left', { caption: { en: 'Box.', fr: 'La boîte.' } }))).some(e => e.includes('.caption') && e.includes('no visible caption')));
+  assert.ok(validateCaseFormat(withBlock({ type: 'image-pair', images: [vimg('one', { span: 10 }), vimg('two')] })).some(e => e.includes('only for the frame of an image-full')));
+  assert.ok(validateCaseFormat(withBlock(vwide('one', 'left', { minVisible: 1.2 }))).some(e => e.includes('minVisible')));
+  assert.ok(validateCaseFormat(withBlock({ type: 'carousel', images: [vimg('a'), vimg('b'), vimg('c', { minVisible: 0.9 })] })).some(e => e.includes('minVisible')));
+  const rules = blocks => layoutIssues(layoutCase(blocks), manifest).map(i => i.rule);
+  assert.ok(!rules([wide('a', 'left'), wide('b', 'right'), wide('c', 'left')]).includes('wide-side'));
+  assert.ok(rules([wide('a', 'right')]).includes('wide-side'), 'the first one stands at the left');
+  assert.ok(rules([wide('a', 'left'), wide('b', 'left')]).includes('wide-side'), 'two in a row on one side');
+  // Markup: the side, the 3:2 limit variables and the share that must stay visible.
+  const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'en', manifest, escapeText: t => t, escapeAttribute: t => t });
+  const html = render['image-full'](wide('a', 'right', { minVisible: 0.86 }));
+  assert.ok(html.includes('data-wide data-hcap data-side="right"') && html.includes('--hk:10;--hr:1.5000;--mv:0.86;'), html);
+  assert.ok(html.includes('sizes="(min-width: 1100px) min(83.4vw, 1320px), 100vw"'));
+  // A pair with an authored ratio and a minimum share: the proportion of both frames, the limit variables of the row.
+  const pair = render['image-pair']({ type: 'image-pair', ratio: '6:5', images: [img('p'), img('q', { minVisible: 0.9 })] });
+  assert.ok(pair.includes('data-hcap') && pair.includes('--shared:6 / 5;--hk:6;--hr:1.2000;--mv:0.9;'), pair);
+  assert.ok(!render['image-full']({ type: 'image-full', image: img('plain', { span: 12 }) }).includes('data-hcap'));
 });
 
 test('outcome-montage with spans of 6: rows are packed in pairs, each row keeps its own size and its own 1.15x limit', () => {
@@ -737,7 +768,7 @@ test('image-row-3 mobile: "pair" and image-full ratioMobile (Kamila, 2026-12-01)
   assert.ok(layoutIssues(layoutCase([flat]), manifest).some(i => i.rule === 'mobile-pair'), 'a horizontal frame among the first two');
   const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'fr', manifest, escapeText: t => t, escapeAttribute: t => t });
   const rowHtml = render['image-row-3'](row), fullHtml = render['image-full'](full);
-  assert.ok(rowHtml.includes('class="kc-case-trio kc-case-cols" data-mobile="pair"'));
+  assert.ok(rowHtml.includes('class="kc-case-trio kc-case-cols" data-hcap data-mobile="pair"'));
   assert.equal((rowHtml.match(/sizes="\(max-width: 543px\) 50vw, /g) ?? []).length, 2, 'only the first two frames are half the phone wide');
   assert.ok(fullHtml.includes('data-ratio-m style="--r-m:3 / 4;"'));
   assert.ok(fullHtml.includes('sizes="(max-width: 543px) 187vw, 100vw"'), 'a covered frame asks for the width it is drawn at');

@@ -326,6 +326,33 @@
   .kc-case-pair[data-mobile="pair"] .kc-case-frame { aspect-ratio: var(--shared); }
 }
 
+/* ---------- Photo layout on a desktop (task 7, Kamila 2026-12-02; docs/case-format.md, "Photo layout") ----------
+   Only the desktop profile from a 1100px window; a tablet (an iPad at any size) and a phone keep their layouts.
+   - The wide key frame (image-full with span 10, `side` in the data): 10 columns, 3:2, columns 1-10 (left) or 3-12
+     (right). Below the desktop it stays the full width in its own proportions, as span 12 did.
+   - The height limit: a wide frame or a row of frames (image-pair, image-row-3) is at most 90% of the window high. The
+     width stays, the rest is cropped at the focus point (object-fit: cover). All frames of a row get one height (they
+     share one width and one proportion, or the reference frame of an uneven row). --h0 is the height of the row without the
+     limit: the width of the reference cell (--hk columns of 12) over the proportions (--hr).
+   - `minVisible` on a frame (--mv, the largest of the row): the limit never shows less of the frame's height than this
+     share; the row may then be higher than 90% of the window (faces and the main object come first).
+   hero-reveal, carousels and ai-episode are not part of it. */
+.kc-case-full[data-wide] > .kc-case-cell { grid-column: 1 / -1; }
+.kc-case-cols[data-hcap] { --hcap-h: 90vh; }
+@supports (height: 1svh) { .kc-case-cols[data-hcap] { --hcap-h: 90svh; } }
+@media (min-width: 1100px) {
+  :root[data-kc-profile="desktop"] .kc-case-full[data-wide][data-side="left"] > .kc-case-cell { grid-column: 1 / span 10; }
+  :root[data-kc-profile="desktop"] .kc-case-full[data-wide][data-side="right"] > .kc-case-cell { grid-column: 3 / span 10; }
+  :root[data-kc-profile="desktop"] .kc-case-full[data-wide] .kc-case-frame { aspect-ratio: 3 / 2; }
+  :root[data-kc-profile="desktop"] .kc-case-cols[data-hcap] {
+    --h0: calc((var(--hk) * (100cqw - 11 * var(--g)) / 12 + (var(--hk) - 1) * var(--g)) / var(--hr));
+  }
+  :root[data-kc-profile="desktop"] .kc-case-cols[data-hcap] .kc-case-cell .kc-case-frame {
+    aspect-ratio: auto;
+    height: min(var(--h0), max(var(--hcap-h), var(--h0) * var(--mv, 0)));
+  }
+}
+
 /* ---------- ai-episode ----------
    One episode: the before/after slider (styles/case-compare.css), the title, Problem and Method
    (styles/case-accordion.css) and the row that opens the prompt window (styles/case-drawer.css). Consecutive episodes

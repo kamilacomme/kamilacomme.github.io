@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "quality": 80,
   "images": {
+    "jane-beyond-the-product-detail-identity-tag": {
+      "width": 895,
+      "height": 1200,
+      "widths": [
+        640,
+        895
+      ]
+    },
     "jane-beyond-the-product-photo-bag-in-box": {
       "width": 2400,
       "height": 1792,
@@ -10,15 +18,6 @@
         1024,
         1600,
         2400
-      ]
-    },
-    "jane-beyond-the-product-photo-bag-with-dust-bag": {
-      "width": 1450,
-      "height": 1085,
-      "widths": [
-        640,
-        1024,
-        1450
       ]
     },
     "jane-beyond-the-product-photo-dust-bag-and-box": {
@@ -206,14 +205,6 @@
       ]
     },
     "jane-identity-detail-paper-wax-seal": {
-      "width": 895,
-      "height": 1200,
-      "widths": [
-        640,
-        895
-      ]
-    },
-    "jane-identity-detail-tag": {
       "width": 895,
       "height": 1200,
       "widths": [

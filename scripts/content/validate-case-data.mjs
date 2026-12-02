@@ -28,8 +28,8 @@ export const BLOCK_TYPES = {
   'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
-  'image-full': { image: 'I', ratioMobile: 'ratio?' },
-  'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?' },
+  'image-full': { image: 'I', ratioMobile: 'ratio?', side: 'side?' },
+  'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?' },
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?' },
   // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
@@ -63,10 +63,14 @@ export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
 // One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
 
-const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale']);
+const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible']);
 // Widths in columns of the 12-column grid; "bleed" (full-bleed) only for the frame of an image-full.
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
-export const SPANS = [...TEXT_SPANS, 'bleed'];
+// 10 is the wide key frame (task 7, 2026-12-02): only the frame of an image-full, with `side` on the block.
+export const WIDE_SPAN = 10;
+export const SPANS = [...TEXT_SPANS, WIDE_SPAN, 'bleed'];
+// Blocks whose frames may carry `minVisible` (the desktop 90% height limit never shows less of the frame).
+const MIN_VISIBLE_BLOCKS = new Set(['image-full', 'image-pair', 'image-row-3']);
 // hero-reveal and ai-episode keep their own layout: their images take no span.
 const NO_SPAN_BLOCKS = new Set(['hero-reveal', 'ai-episode', 'cards-photo']);
 export const IMAGE_FORMATS = ['webp', 'svg'];
@@ -114,8 +118,14 @@ function checkImage(image, where, report, ctx) {
     for (const key of CAROUSEL_IMAGE_EXCLUDED) if (image[key] !== undefined) report.add(`${where}.${key}`, `a carousel frame takes no "${key}" (one frame height and one phone cell for the whole carousel)`);
   } else if (image.span !== undefined) {
     if (NO_SPAN_BLOCKS.has(ctx.blockType)) report.add(`${where}.span`, `${ctx.blockType} keeps its own layout: its images take no span`);
-    else if (!SPANS.includes(image.span)) report.add(`${where}.span`, `must be one of ${TEXT_SPANS.join(', ')} (columns of 12) or "bleed"`);
+    else if (!SPANS.includes(image.span)) report.add(`${where}.span`, `must be one of ${TEXT_SPANS.join(', ')}, ${WIDE_SPAN} (columns of 12) or "bleed"`);
     else if (image.span === 'bleed' && ctx.blockType !== 'image-full') report.add(`${where}.span`, '"bleed" (full-bleed) is only for the frame of an image-full');
+    else if (image.span === WIDE_SPAN && ctx.blockType !== 'image-full') report.add(`${where}.span`, `${WIDE_SPAN} columns (the wide key frame) is only for the frame of an image-full`);
+    else if (image.span === WIDE_SPAN && image.caption !== undefined) report.add(`${where}.caption`, `a ${WIDE_SPAN}-column frame has no visible caption (its alt stays); remove the caption`);
+  }
+  if (image.minVisible !== undefined) {
+    if (!MIN_VISIBLE_BLOCKS.has(ctx.blockType)) report.add(`${where}.minVisible`, '"minVisible" is only for the frames of an image-full, image-pair or image-row-3');
+    else if (typeof image.minVisible !== 'number' || !(image.minVisible > 0 && image.minVisible <= 1)) report.add(`${where}.minVisible`, 'must be a fraction above 0 and at most 1 (the share of the frame\'s height that must stay visible under the 90% height limit)');
   }
   if (image.scale !== undefined) {
     if (ctx.blockType !== 'logo-showcase') report.add(`${where}.scale`, '"scale" (optical size coefficient, default 1) is only for the logos of a logo-showcase');
@@ -319,6 +329,11 @@ export function validateCaseFormat(data, { id } = {}) {
         const kind = typeof rawKind === 'string' && optional ? rawKind.slice(0, -1) : rawKind;
         if (block[field] === undefined) { if (!optional) report.add(where, `"${field}" is required for ${block.type}`); continue; }
         checkField(kind, block[field], `${where}.${field}`, report, { caseId: data.id, chapterId: chapter.id, anyChapter: block.type === 'outcome-montage' || block.type === 'cards-photo', blockType: block.type });
+      }
+      if (block.type === 'image-full') {
+        const wide = block.image?.span === WIDE_SPAN;
+        if (wide && block.side === undefined) report.add(`${where}.side`, `"side" ("left" or "right") is required for a ${WIDE_SPAN}-column frame`);
+        if (!wide && block.side !== undefined) report.add(`${where}.side`, `"side" is only for an image-full whose frame has span ${WIDE_SPAN}`);
       }
       if (block.type === 'numbered-rows' && block.layout === 'columns-3') {
         if (![3, 6].includes(block.items?.length)) report.add(`${where}.items`, `numbered-rows with layout "columns-3" needs 3 or 6 items to fill its rows (got ${block.items?.length ?? 0}); an odd count is only for the full-width rows`);

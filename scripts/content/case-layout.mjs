@@ -8,6 +8,9 @@
 
 import { carouselNumbers, carouselHeight } from './case-carousel.mjs';
 
+/** The wide key frame: 10 columns, 3:2, at the left (columns 1-10) or right (3-12) of the desktop grid. */
+export const WIDE_SPAN = 10;
+
 /** Blocks without media: a chapter-intro may follow them and still stand beside its title. */
 const TEXT_ONLY = ['hero-reveal', 'lead', 'chapter-menu', 'chapter-intro', 'text-6'];
 export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro'];
@@ -127,7 +130,8 @@ export function tableMode(rows, stacked = false) {
 }
 
 export const RULES = {
-  'aux-too-wide': 'A supporting frame (sketch, scheme, error, detail, macro) is 3–4 columns, at most 6, never full-bleed',
+  'aux-too-wide': 'A supporting frame (sketch, scheme, error, detail, macro) is 3–4 columns, at most 6, never full-bleed (a 10-column key frame is the author\'s choice and is not reported)',
+  'wide-side': 'The 10-column key frames of a page stand on alternate sides, the first at the left (left, right, left, …)',
   'bleed-small': 'Full-bleed only for a frame 1600px wide or more',
   'bleed-count': `At most ${MAX_BLEEDS} full-bleed frames on a page`,
   'row-sum': 'The widths of a row add up to 12',
@@ -230,6 +234,7 @@ export function layoutIssues(data, manifest = {}) {
     return { name: mainName(image) ?? '(placeholder)', caption: image?.caption, span: image?.span ?? span, role, aux: AUX_ROLES.includes(role), portrait: !!d && d[1] > d[0], width: sourceWidth(image) };
   };
   let bleeds = 0;
+  let nextSide = 'left';
 
   data.chapters.forEach((chapter, c) => {
     (chapter?.blocks ?? []).forEach((block, b) => {
@@ -238,7 +243,7 @@ export function layoutIssues(data, manifest = {}) {
       const frames = [];
       const checkFrame = f => {
         if (f.span === 'bleed') bleeds += 1;
-        if (f.aux && (f.span === 'bleed' || f.span > 6)) add('aux-too-wide', f.name, `${f.role} frame is ${f.span === 'bleed' ? 'full-bleed' : `${f.span} columns`} (supporting: 3–4, at most 6)`);
+        if (f.aux && f.span !== WIDE_SPAN && (f.span === 'bleed' || f.span > 6)) add('aux-too-wide', f.name, `${f.role} frame is ${f.span === 'bleed' ? 'full-bleed' : `${f.span} columns`} (supporting: 3–4, at most 6)`);
         if (f.span === 'bleed' && f.width && f.width < BLEED_MIN_WIDTH) add('bleed-small', f.name, `full-bleed frame is ${f.width}px wide (needs ${BLEED_MIN_WIDTH}px)`);
       };
       const checkRow = (row, label = 'row') => {
@@ -302,6 +307,10 @@ export function layoutIssues(data, manifest = {}) {
           const fallback = AUX_ROLES.includes(role) || (d && d[1] > d[0]) ? 6 : width < BLEED_MIN_WIDTH ? 12 : 'bleed';
           const f = frameOf(image, fallback);
           checkFrame(f);
+          if (image.span === WIDE_SPAN) {
+            if (block.side !== nextSide) add('wide-side', f.name, `key frame stands at the ${block.side ?? '?'}, the next one should be at the ${nextSide} (sides alternate, starting at the left)`);
+            nextSide = nextSide === 'left' ? 'right' : 'left';
+          }
           if (f.portrait) add('vertical-alone', f.name, `vertical frame alone in an image-full (${f.span === 'bleed' ? 'full-bleed' : `${f.span} columns`})`);
           break;
         }

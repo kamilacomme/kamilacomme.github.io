@@ -224,6 +224,14 @@
   .kc-case-hero-media { grid-column: 1 / -1; grid-row: calc(3 + var(--r)); height: auto; aspect-ratio: 3 / 2; margin-top: var(--space-1); }
 }
 
+/* The tops of the title and the description line up (cap height of the first line) where the browser can trim the
+   half-leading above them; elsewhere they stay aligned on the first baseline (set above). */
+@supports (text-box: trim-start cap alphabetic) {
+  @media (min-width: 600px) and (max-width: 1099px) {
+    :root[data-kc-profile] .kc-case-hero .kc-case-title, .kc-case-hero-desc { align-self: start; text-box: trim-start cap alphabetic; }
+  }
+}
+
 /* Under 600: one column, whole width. */
 @media (max-width: 599px) {
   .kc-case-hero { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }

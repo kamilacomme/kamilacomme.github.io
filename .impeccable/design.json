@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T02:36:40.000Z",
+  "generatedAt": "2026-12-02T12:56:04.000Z",
   "title": "Design System: Kamila Comme — Portfolio",
   "extensions": {
     "colorMeta": {
@@ -268,6 +268,11 @@
         "name": "availability-dot",
         "value": "kcDot 1.8s ease-in-out infinite",
         "purpose": "Pulsing availability dot; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "case-motion",
+        "value": "240ms cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Case pages only: the dock fade and 16px slide, the chevron turn, the carousel buttons. None with reduced motion."
       }
     ],
     "breakpoints": [
@@ -306,7 +311,7 @@
       "name": "Language Switch",
       "kind": "custom",
       "refersTo": "language-switch",
-      "description": "Fixed 44px circle at the bottom-right gutter.",
+      "description": "Fixed 44px circle at the bottom-right gutter showing the current language; in the chapter dock a 44px square on a white 7% plate showing the language it switches to.",
       "html": "<a class=\"ds-lang\" href=\"#\">EN</a>",
       "css": ".ds-lang{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid #fff;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(8,8,10,.22);color:#222022;font-family:'Inter',sans-serif;font-size:12px;text-decoration:none}.ds-lang:hover{border-color:#5C575C;background:#5C575C;color:#fff}.ds-lang:focus-visible{outline:3px solid #FDB4F5;outline-offset:3px}"
     },
@@ -327,12 +332,28 @@
       "css": ".ds-ticket{box-sizing:border-box;width:320px;padding:20px;border-radius:4px;background:#F2EEF2;color:#222022}.ds-ticket h3{margin:0 0 8px;font:700 40px/1 'Figtree',sans-serif;letter-spacing:-.03em}.ds-ticket p{margin:0 0 16px;font:400 14px/1.5 'Inter',sans-serif;letter-spacing:-.01em;color:#5C575C}.ds-tag{font:400 12px/1.5 'Inter',sans-serif;letter-spacing:.04em;text-transform:uppercase}"
     },
     {
-      "name": "Case Chapter Menu",
+      "name": "Case Chapter Dock",
       "kind": "nav",
-      "refersTo": "label",
-      "description": "Sticky chapter row; inactive 64% opacity, current and hover 100%.",
-      "html": "<nav class=\"ds-menu\"><a aria-current=\"location\" href=\"#\">Identity</a><a href=\"#\">From Nature to Form</a><a href=\"#\">Campaign</a></nav>",
-      "css": ".ds-menu{display:flex;gap:24px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#222022}.ds-menu a{min-height:44px;display:flex;align-items:center;color:inherit;text-decoration:none;opacity:.64;transition:opacity 150ms ease}.ds-menu a:hover,.ds-menu a[aria-current]{opacity:1}"
+      "refersTo": "dock",
+      "description": "Dark panel fixed at the bottom of case pages: current chapter (opens the list), language, Me recruter, reading progress. Width in whole page columns.",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-dock-open\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-dock-num\">04</span><span class=\"ds-dock-name\">De la nature à la forme</span><span class=\"ds-dock-chev\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10.5 8 6l4.5 4.5\"/></svg></span></button><a class=\"ds-dock-lang\" href=\"#\">EN</a><a class=\"ds-dock-hire\" href=\"#\">Me recruter</a><span class=\"ds-dock-bar\"><i></i></span></div>",
+      "css": ".ds-dock{position:relative;display:flex;align-items:center;gap:4px;box-sizing:border-box;width:100%;padding:6px 6px 8px;overflow:hidden;border-radius:8px;background:#222022;color:#fff;font-family:'Inter',sans-serif;font-size:14px;line-height:18px}.ds-dock-open,.ds-dock-lang,.ds-dock-hire{box-sizing:border-box;display:flex;align-items:center;height:44px;margin:0;border:0;border-radius:4px;font:inherit;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}.ds-dock-open{flex:1;min-width:0;gap:12px;padding:0 10px;background:none;text-align:left}.ds-dock-open:hover{background:rgba(255,255,255,.1)}.ds-dock-num{flex:none;opacity:.65;font-variant-numeric:tabular-nums}.ds-dock-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.ds-dock-chev{flex:none;display:block;width:16px;height:16px;opacity:.75;transition:transform 240ms cubic-bezier(0.2,0,0,1)}.ds-dock-open[aria-expanded=true] .ds-dock-chev{transform:rotate(180deg)}.ds-dock-chev svg{display:block}.ds-dock-lang{flex:none;width:44px;justify-content:center;background:rgba(255,255,255,.07);font-size:12px;line-height:1}.ds-dock-lang:hover{background:rgba(255,255,255,.16)}.ds-dock-hire{flex:none;padding:0 16px;background:#FDB4F5;color:#222022}.ds-dock :is(button,a):focus-visible{outline:2px solid #FDB4F5;outline-offset:-2px}.ds-dock-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.2)}.ds-dock-bar i{display:block;width:38%;height:100%;background:#fff}"
+    },
+    {
+      "name": "Discipline Tags",
+      "kind": "chip",
+      "refersTo": "tags",
+      "description": "Outlined label chips, each as wide as its text, at most two rows; the rest fold into a +N chip.",
+      "html": "<ul class=\"ds-tags\"><li>Identité de marque</li><li>Concept produit</li><li>Nano Banana</li><li class=\"ds-tags-more\"><button type=\"button\">+3</button></li></ul>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.ds-tags li{box-sizing:border-box;padding:5px 11px;border:1px solid #BDB6BD;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;line-height:20px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#5C575C}.ds-tags li.ds-tags-more{padding:0}.ds-tags-more button{position:relative;display:block;margin:0;padding:5px 11px;border:0;border-radius:3px;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;line-height:20px;color:inherit;cursor:pointer}.ds-tags-more button::before{content:\"\";position:absolute;inset:-12px -8px}.ds-tags-more button:hover{background:#F6F4F6;color:#222022}.ds-tags-more button:focus-visible{outline:2px solid #FDB4F5;outline-offset:3px}"
+    },
+    {
+      "name": "Scroll Cursor",
+      "kind": "custom",
+      "refersTo": "cursor",
+      "description": "White 80px circle that follows a mouse over the case's main photo while the page is not scrolled.",
+      "html": "<div class=\"ds-cursor\">Scroll</div>",
+      "css": ".ds-cursor{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#fff;color:#222022;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 0 1px #E6E0E6}"
     },
     {
       "name": "Case Prompt Box",

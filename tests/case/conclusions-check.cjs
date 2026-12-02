@@ -9,7 +9,7 @@
 //   - every line of the blocks is 1px --border-subtle (rgb(230, 224, 230)), nothing else draws a line;
 //   - the track is horizontal exactly from a 73.5rem container (and only with 4 or 8 stages), 8 short ones in one row;
 //   - the view of a title-table follows data-fit / data-stacked (each value in one line when it is in one line);
-//   - from a 73.5rem container no item text is wider than 5 columns (the text of a chapter);
+//   - from a 73.5rem container no item text is wider than 4 columns (the text of a chapter, task 7);
 //   - the frames of cards-photo are 4:3.
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
@@ -56,7 +56,7 @@ function measure(types) {
     };
     const item = (el, label) => { const r = el.getBoundingClientRect(); rec.items.push({ label, left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom) }); };
     rec.starts = starts.map(round); rec.ends = ends.map(round);
-    // The text of an item: from 73.5rem never wider than 5 columns (the text of a chapter), measured by its box.
+    // The text of an item: from 73.5rem never wider than 4 columns (the text of a chapter), measured by its box.
     rec.texts = [...block.querySelectorAll('.kc-case-text')].map(el => { const r = el.getBoundingClientRect(); return { left: round(r.left), width: round(r.width) }; });
     rec.col = round(col); rec.gutter = g;
     if (['columns-3', 'two-columns'].includes(type) && block.querySelector('.kc-case-cardgrid')) {
@@ -144,8 +144,8 @@ function measure(types) {
       const cards = r.items.filter(i => /^card \d+$/.test(i.label));
       for (const c of cards) { const row = cards.filter(o => Math.abs(o.top - c.top) < 2); if (row.length > 1 && row.some(o => Math.abs(o.top - row[0].top) > 1)) fail(at, 'cards of one row do not start at one height'); }
       if (r.container >= 1176) {
-        const five = 5 * r.col + 4 * r.gutter;
-        r.texts.forEach((t, i) => { if (t.width > five + 1) fail(at, `text ${i + 1} is ${t.width}px wide, over 5 columns (${Math.round(five)}px) in a container of ${r.container}px`); });
+        const four = 4 * r.col + 3 * r.gutter;
+        r.texts.forEach((t, i) => { if (t.width > four + 1) fail(at, `text ${i + 1} is ${t.width}px wide, over 4 columns (${Math.round(four)}px) in a container of ${r.container}px`); });
       }
       for (const l of r.lines) if (l.width !== 1 || l.color !== LINE) fail(at, `${l.where} ${l.side}: line ${l.width}px ${l.color}, expected 1px ${LINE}`);
       if (r.type === 'numbered-rows') {
@@ -209,7 +209,7 @@ function measure(types) {
   // the step) must stay in one line at the first container width of the step.
   const NAMES = ['Hiérarchie des références', 'Un changement à la fois', 'Retouches à la main', 'Relief et asymétrie', 'Échecs du générateur', 'Caractère du sac', 'Reference hierarchy', 'Generator failures', 'Relief and asymmetry', 'Approved master frame', 'Product identity', 'Hand-edited details', 'Tests ergonomiques', 'Changes', 'Concept', 'Prototype', 'THE VINE', 'Ergonomics'];
   const VALUES = ['Clair', 'Une seule chose', 'Non construit', 'Non testé', 'Relief et asymétrie', 'Chapitre 01', 'One at a time', 'Hand edits', 'Relief and asymmetry', 'Untested', 'Designed', 'Not built', 'Clear', 'Chapter 01'];
-  const stepWindows = { a: [712], b: [848], c: [1064, 1264] }; // a few pixels past each threshold: a container is rarely a whole number
+  const stepWindows = { a: [712], b: [848, 1250], c: [1064, 1575] }; // a few pixels past each threshold: a container is rarely a whole number
   const stepSums = { a: 32, b: 40, c: 52 };
   const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page2 = await ctx2.newPage();

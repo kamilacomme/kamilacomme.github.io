@@ -79,7 +79,7 @@ function checkEpisodes(chapters, fail) {
     if (m.intro) {
       if (phone) edges('chapter intro', m.intro, 1, last);
       else if (!two) edges('chapter intro', m.intro, 1, 8);
-      else edges('chapter intro', m.intro, 7, cw >= 1176 ? 11 : 12);
+      else edges('chapter intro', m.intro, 7, cw >= 1176 ? 10 : 12);
       if (two) { if (Math.abs(m.intro.y - m.title.y) > 8) fail(`the chapter text starts ${(m.intro.y - m.title.y).toFixed(1)}px from the title top, expected the same line`); }
       else if (!near(m.intro.y - m.title.bottom, step.title)) fail(`title to intro ${(m.intro.y - m.title.bottom).toFixed(1)}px, expected ${step.title}`);
     }

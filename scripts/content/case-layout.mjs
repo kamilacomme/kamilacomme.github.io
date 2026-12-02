@@ -85,7 +85,7 @@ export const TABLE_VALUE_MAX = 24;
 export const TABLE_FIT_STEPS = [['a', 32], ['b', 40], ['c', 52]];
 export const ITEM_SPREAD_LINES = 2;
 // Columns the text of an item has on the 1440px desktop, by block, for the estimate of its lines (Inter 16px).
-const ITEM_COLUMNS = { 'columns-3': 4, 'numbered-rows': 5, 'two-columns': 6, 'cards-photo': 3, 'track': 5 };
+const ITEM_COLUMNS = { 'columns-3': 4, 'numbered-rows': 4, 'two-columns': 4, 'cards-photo': 3, 'track': 4 };
 const BODY_SIZE = 16;
 const BODY_EM = 0.52;
 const lineCount = (text, cols) => {

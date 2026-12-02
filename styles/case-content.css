@@ -44,7 +44,7 @@
    - chapter container under 40rem (640px; a window under about 704px): title and text in columns 1-8, one under the other
      (the old tablet stack up to 56rem is kept in styles/reserve/chapter-text-column-1-8.css);
    - from 40rem (a window of about 704px, an iPad portrait): the title in columns 1-6 and the text on its right, columns 7-12;
-   - from 73.5rem (1176px, a window of about 1240px): columns 7-11, the 12th stays empty (it limits the line length).
+   - from 73.5rem (1176px, a window of about 1240px): columns 7-10 (4 columns; task 7, 2026-12-02), the 11th and 12th stay empty (they limit the line length); a text without a title at its left stands in columns 1-4.
    Photos, tiles and rows of frames keep all 12 columns. The authored `span` of these two blocks does not apply.
    RULE: a short small text never stands alone between blocks or at the right with nothing at its left. Every text
    has a support at its left (the chapter title or subtitle) or is the caption under its own block (DESIGN.md,
@@ -61,10 +61,10 @@
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > :is(.kc-case-block--chapter-intro) { grid-column: 7 / span 6; }
 }
 @container kc-chapter (min-width: 73.5rem) {
-  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 5; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 4; }
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6),
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6,
-  :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > :is(.kc-case-block--chapter-intro) { grid-column: 7 / span 5; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > :is(.kc-case-block--chapter-intro) { grid-column: 7 / span 4; }
 }
 
 /* ---------- Rhythm inside a chapter ---------- */

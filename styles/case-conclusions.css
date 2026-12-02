@@ -62,10 +62,10 @@
 }
 @container (min-width: 73.5rem) {
   .kc-case-cardgrid[data-per="4"] > li { grid-column: span 3; }
-  /* two-columns (list and compare): the line and the title stay 6 columns wide, the text is at most 5 (the text of a chapter
-     is 5 columns from 73.5rem, never wider): 5 columns = (5 x the cell - one gutter) / 6. */
+  /* two-columns (list and compare): the line and the title stay 6 columns wide, the text is at most 4 (the text of a chapter
+     is 4 columns from 73.5rem, never wider): 4 columns of the 6 = (4 x the cell - two gutters) / 6. */
   .kc-case-cardgrid[data-per="2"] .kc-case-text,
-  .kc-case-compare .kc-case-compare-row > .kc-case-text { max-inline-size: calc((5 * 100% - var(--g)) / 6); }
+  .kc-case-compare .kc-case-compare-row > .kc-case-text { max-inline-size: calc((4 * 100% - 2 * var(--g)) / 6); }
 }
 
 /* ---------- numbered-rows (layout "columns-3"): the number above the title ---------- */
@@ -83,7 +83,7 @@
 
 /* ---------- numbered-rows: one row per item ----------
    A line above each row and under the last; 24px (compact and phone: 16px) above and below. The number in column 1, the
-   title in columns 2-6 and the text in 7-12 (from 73.5rem 7-11); under 40rem the title and the text stand one under the
+   title in columns 2-6 and the text in 7-12 (from 73.5rem 7-10); under 40rem the title and the text stand one under the
    other (8px apart) in columns 2-4 of a phone / 2-9. */
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow {
   row-gap: var(--space-1);
@@ -108,7 +108,7 @@
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 7 / span 6; grid-row: 1; }
 }
 @container (min-width: 73.5rem) {
-  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 7 / span 5; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 7 / span 4; }
 }
 /* The compact view: the title is Body 16 Ink (a secondary item). */
 .kc-case-nrows[data-compact] .kc-case-item-title {
@@ -137,7 +137,7 @@
 
 /* ---------- title-table: a title and a table ----------
    Under 40rem the title above, the table under it. From 40rem the title (Title level, like a chapter title) in columns 1-6
-   and the table in 7-12 (from 73.5rem 7-11); the top of the title meets the line above the first row. A row: a line above,
+   and the table in 7-12 (from 73.5rem 7-10); the top of the title meets the line above the first row. A row: a line above,
    16px above and below, the last row also a line under it. The table is in ONE of two views, chosen for the whole table
    when the page is built (scripts/content/case-layout.mjs, tableMode):
    - "stacked" (data-stacked): the name (Slate) with the value (Ink) under it, at the left. Always on a phone, and for the
@@ -185,10 +185,10 @@
   }
 }
 @container (min-width: 73.5rem) {
-  .kc-case-ttable > .kc-case-table { grid-column: 7 / span 5; }
+  .kc-case-ttable > .kc-case-table { grid-column: 7 / span 4; }
 }
 /* In one line: the thresholds are the container widths where the step's sum of characters fits the column (measured, docs/case-format.md,
-   "Table views": S x 8.8px + 24px; the column is 6 columns up to 73.5rem and 5 from it, so step c has two ranges). */
+   "Table views": S x 8.8px + 24px; the column is 6 columns up to 73.5rem and 4 from it, so step c has two ranges). */
 @container (min-width: 40rem) {
   .kc-case-ttable[data-fit="a"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="a"] .kc-case-table-value { text-align: right; }
@@ -197,7 +197,7 @@
   .kc-case-ttable[data-fit="b"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="b"] .kc-case-table-value { text-align: right; }
 }
-@container ((min-width: 62rem) and (max-width: 73.49rem)) or (min-width: 74.5rem) {
+@container ((min-width: 62rem) and (max-width: 73.49rem)) or (min-width: 93.5rem) {
   .kc-case-ttable[data-fit="c"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="c"] .kc-case-table-value { text-align: right; }
 }
@@ -245,7 +245,7 @@
    A dot (16px; done = filled Ink, not done = empty with a 1px Ink ring and a white fill) and the 1px --border-subtle line
    to the next dot, 8px clear of both dots; the last stage has no line. Vertical (the default): the dots in a column at the
    left, 24px, then the title (24) and the text 8px under it; 32px after a stage. From 40rem the caption of the group is at
-   the left (columns 1-6) and the track in columns 7-12 (from 73.5rem 7-11); the top of the caption meets the top of the
+   the left (columns 1-6) and the track in columns 7-12 (from 73.5rem 7-10); the top of the caption meets the top of the
    first title. Horizontal (data-h: 4 or 8 stages, only from 73.5rem): the caption above the row, each stage 3 columns
    (8 stages: 8 equal columns when every text is short, else two rows of 4, 48px apart); a row: dot + line, 24px, title,
    8px, text. */
@@ -300,7 +300,7 @@
   }
 }
 @container (min-width: 73.5rem) {
-  .kc-case-track > .kc-case-stages { grid-column: 7 / span 5; }
+  .kc-case-track > .kc-case-stages { grid-column: 7 / span 4; }
   .kc-case-track[data-h] > .kc-case-group-label { grid-column: 1 / -1; margin-bottom: var(--kc-case-gap-title); margin-top: 0; text-box: none; }
   .kc-case-track[data-h] > .kc-case-stages {
     grid-column: 1 / -1;

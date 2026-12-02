@@ -448,7 +448,7 @@
 .kc-case-copy { display: grid; row-gap: var(--space-2); align-content: start; }
 
 /* chapter-intro and text-6: ordinary chapter text, Inter 400 16px (the body level, Slate). Where they stand on the page
-   grid (beside the title, columns 7-12 or 7-11, or in columns 1-8 / the phone's 4 columns) is decided by the chapter
+   grid (beside the title, columns 7-12 or 7-10, or in columns 1-8 / the phone's 4 columns) is decided by the chapter
    (styles/case-content.css, "Where the text of a chapter stands"); inside their block they always take its whole
    width, so the authored `span` does not apply. Short words stay tied to the next one (scripts/content/case-blocks.mjs),
    no syllable hyphenation. One paragraph under another, never two side by side. */
@@ -685,7 +685,7 @@
 /* principles-list (task of 2026-12-02): the title and the text follow the chapter text rule (styles/case-content.css,
    "Where the text of a chapter stands"). The block is as wide as its chapter, so its container is the chapter's:
    phone (under 30rem) all 4 columns, stacked; 30-40rem columns 1-8, one under the other; from 40rem (a window of about
-   704px) the title in columns 1-6 and the text in 7-12; from 73.5rem (about 1240px) the text in 7-11. The tops of the
+   704px) the title in columns 1-6 and the text in 7-12; from 73.5rem (about 1240px) the text in 7-10. The tops of the
    letters of the title and of the text meet (text-box trim; without support a negative margin in em, Figtree 1.2 and
    Inter 1.6). Row gaps and text sizes are unchanged. */
 .kc-case-principles { row-gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
@@ -705,7 +705,7 @@
   }
 }
 @container (min-width: 73.5rem) {
-  .kc-case-principle > .kc-case-text { grid-column: 7 / span 5; }
+  .kc-case-principle > .kc-case-text { grid-column: 7 / span 4; }
 }
 .kc-case-principle-title {
   margin: 0;

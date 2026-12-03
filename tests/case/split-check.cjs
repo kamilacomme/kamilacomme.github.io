@@ -22,7 +22,7 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const BROWSER = process.env.BROWSER || 'chromium';
 const CASE = process.env.CASE || 'jane';
 const DESKTOP = [[1280, 720], [1440, 812], [1920, 940], [3200, 1600], [1100, 800]];
-const OTHER = [[1099, 800], [1024, 768], [834, 1194], [768, 1024], [430, 932], [390, 844]];
+const OTHER = [[1099, 800], [1024, 768], [834, 1194], [1032, 1376], [768, 1024], [430, 932], [390, 844]];
 const failures = [];
 const rows = [];
 const check = (ok, message) => { if (!ok) failures.push(message); };
@@ -170,6 +170,91 @@ const aiState = () => {
   };
 };
 
+
+// "Keep exploring" and the logo link: the same on every layout and size (task 9).
+const nextBlock = () => {
+  const r = el => el.getBoundingClientRect();
+  const root = document.documentElement;
+  const W = root.clientWidth;
+  const g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
+  const sec = document.querySelector('[data-kc-next]');
+  const title = sec.querySelector('.kc-case-next-title');
+  const cards = [...sec.querySelectorAll('.kc-case-next-card')];
+  const media = cards.map(c => c.querySelector('.kc-case-next-media'));
+  const last = [...document.querySelectorAll('.kc-case-chapter')].at(-1);
+  const lastBlock = [...last.children].filter(e => getComputedStyle(e).position !== 'absolute').at(-1);
+  const footer = document.getElementById('contact');
+  const cs = el => getComputedStyle(el);
+  return {
+    W, g,
+    isH2: title.tagName === 'H2', title: title.textContent, titleSize: parseFloat(cs(title).fontSize),
+    sec: { left: r(sec).left, right: r(sec).right, top: r(sec).top + scrollY, bottom: r(sec).bottom + scrollY },
+    titleBox: { left: r(title).left, top: r(title).top + scrollY, bottom: r(title).bottom + scrollY },
+    lastBottom: r(lastBlock).bottom + scrollY,
+    footerTop: r(footer).top + scrollY,
+    cards: cards.map((c, i) => ({
+      tag: c.tagName, href: c.getAttribute('href'), target: c.getAttribute('target'), rel: c.getAttribute('rel'), label: c.getAttribute('aria-label'),
+      links: c.querySelectorAll('a').length,
+      left: r(c).left, right: r(c).right, top: r(c).top + scrollY, bottom: r(c).bottom + scrollY,
+      mediaW: r(media[i]).width, mediaH: r(media[i]).height, radius: cs(media[i]).borderTopLeftRadius,
+      imgFit: cs(media[i].querySelector('img')).objectFit, alt: media[i].querySelector('img').getAttribute('alt'),
+      nameSize: parseFloat(cs(c.querySelector('.kc-case-next-name')).fontSize), name: c.querySelector('.kc-case-next-name').textContent,
+      tagsSize: parseFloat(cs(c.querySelector('.kc-case-next-tags')).fontSize), tagsColor: cs(c.querySelector('.kc-case-next-tags')).color, tags: c.querySelector('.kc-case-next-tags').textContent,
+      nameBottom: r(c.querySelector('.kc-case-next-name')).top - r(media[i]).bottom,
+    })),
+  };
+};
+const logoInfo = () => {
+  const a = document.querySelector('.kc-case-logo-link');
+  const r = a.getBoundingClientRect();
+  return { href: a.getAttribute('href'), label: a.getAttribute('aria-label'), w: r.width, h: r.height, top: r.top, text: a.textContent.replace(/\s+/g, ' ').trim() };
+};
+
+async function nextChecks(p, at, w, lang, { split = false } = {}) {
+  await scrollToEl(p, '[data-kc-next]', -200);
+  const n = await p.evaluate(nextBlock);
+  const phone = w < 500;
+  check(n.isH2 && /^(Continuer à explorer\.|Continue exploring\.)$/.test(n.title) && n.title === (lang === 'fr' ? 'Continuer à explorer.' : 'Continue exploring.'), `${at}: next heading "${n.title}"`);
+  check(n.titleSize === (phone ? 24 : 32), `${at}: next heading ${n.titleSize}px (${phone ? 24 : 32})`);
+  check(n.cards.length === 2 && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/www\.behance\.net\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
+  check(n.cards.every(c => near(c.mediaW / c.mediaH, 4 / 3, 0.01) && c.radius === '4px' && c.imgFit === 'cover'), `${at}: next photos are not 4:3 with radius 4 ${JSON.stringify(n.cards.map(c => [c.mediaW, c.mediaH, c.radius]))}`);
+  check(n.cards.every(c => c.nameSize === 24 && c.tagsSize >= 12 && c.tagsSize <= 14 && c.name && c.tags), `${at}: next name / tags sizes ${JSON.stringify(n.cards.map(c => [c.nameSize, c.tagsSize]))}`);
+  check(n.cards.every(c => contrast(c.tagsColor, 'rgb(255, 255, 255)') >= 4.5), `${at}: next caption contrast ${n.cards.map(c => c.tagsColor)}`);
+  check(n.cards[0].tags === (lang === 'fr' ? 'full brand identity, app & web design' : 'full brand identity, app & web design') && /^Tour de parole$/.test(n.cards[0].name) && /^Napoli$/.test(n.cards[1].name), `${at}: next data ${JSON.stringify(n.cards.map(c => [c.name, c.tags]))}`);
+  const gap = 24;
+  if (phone) {
+    check(n.cards[0].left === n.cards[1].left && near(n.cards[1].top - n.cards[0].bottom, 64, 1.5), `${at}: phone cards are not one column 64px apart (${n.cards[1].top - n.cards[0].bottom})`);
+  } else {
+    const half = (n.sec.right - n.sec.left - 2 * n.g - gap) / 2;
+    check(near(n.cards[0].top, n.cards[1].top, 1) && near(n.cards[0].right - n.cards[0].left, half, 2) && near(n.cards[1].left - n.cards[0].right, gap, 1.5), `${at}: cards are not 6 + 6 (${JSON.stringify(n.cards.map(c => [c.left, c.right]))}, half ${half})`);
+  }
+  // Ladder: chapter to block 128 (phone 96), heading to cards 32, 80 above the Footer.
+  check(near(n.titleBox.top - n.lastBottom, phone ? 96 : 128, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${phone ? 96 : 128})`);
+  check(near(n.cards[0].top - n.titleBox.bottom, 32, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (32)`);
+  check(near(n.footerTop - n.cards.at(-1).bottom, 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - n.cards.at(-1).bottom).toFixed(1)} (80)`);
+  if (split && w >= 1100) {
+    check(near(n.sec.left, 0, 1) && near(n.cards[0].left, n.g, 1.5) && near(n.cards.at(-1).right, n.W - n.g, 1.5), `${at}: in the split layout the block is not 12 columns wide (${n.cards[0].left}-${n.cards.at(-1).right}, margin ${n.g})`);
+  }
+  // Focus: visible outline from the keyboard.
+  await p.focus('.kc-case-next-card');
+  await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab');
+  const f = await p.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return { cls: a.className, w: parseFloat(s.outlineWidth), style: s.outlineStyle }; });
+  check(/kc-case-next-card/.test(f.cls) && f.style !== 'none' && f.w >= 2, `${at}: next card has no visible focus ${JSON.stringify(f)}`);
+  return n;
+}
+
+async function logoChecks(p, at) {
+  const l = await p.evaluate(logoInfo);
+  check(/Kamila Comme/.test(l.text) && l.label && /Kamila Comme/.test(l.label), `${at}: the logo link name "${l.label}"`);
+  check(l.href === (at.startsWith('fr') ? '/' : '/en/'), `${at}: the logo link goes to ${l.href}`);
+  await scrollTo(p, 0);
+  await p.focus('.kc-case-logo-link');
+  await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab');
+  const f = await p.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return { cls: a.className, w: parseFloat(s.outlineWidth), style: s.outlineStyle }; });
+  check(/kc-case-logo-link/.test(f.cls) && f.style !== 'none' && f.w >= 2, `${at}: the logo link has no visible focus ${JSON.stringify(f)}`);
+  return l;
+}
+
 async function desktopChecks(browser, lang, [w, h]) {
   const at = `${lang} ${w}x${h}`;
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
@@ -239,6 +324,16 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(!mid.dockShown, `${at}: the dock shows in the middle of the page`);
   const cur = await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link][aria-current]')].map(a => a.dataset.kcSideLink));
   check(cur.length === 1 && cur[0] === 'identity', `${at}: current chapter ${JSON.stringify(cur)}, expected identity`);
+  // The chapter list marks the current chapter by weight and colour only: no line under it.
+  const curStyle = await p.evaluate(() => { const a = document.querySelector('[data-kc-side-link][aria-current]'); const s = getComputedStyle(a), o = getComputedStyle(document.querySelector('[data-kc-side-link]:not([aria-current])')); return { shadow: s.boxShadow, weight: s.fontWeight, color: s.color, otherWeight: o.fontWeight, bg: s.backgroundColor, ink: getComputedStyle(document.body).getPropertyValue('--text-default') }; });
+  check(curStyle.shadow === 'none' && curStyle.weight === '600' && curStyle.otherWeight !== '600' && /rgba\(0, 0, 0, 0\)|transparent/.test(curStyle.bg), `${at}: the current chapter is marked by ${JSON.stringify(curStyle)}`);
+  // "Keep exploring": all 12 columns, the column leaves before it.
+  await nextChecks(p, at, w, lang, { split: true });
+  const lifted = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(); return { colBottom: col.bottom }; });
+  await scrollToEl(p, '[data-kc-next]', -Math.round(h * 0.4));
+  const lift = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(), n = document.querySelector('[data-kc-next]').getBoundingClientRect(); return { colBottom: col.bottom, nextTop: n.top, g: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kc-page-gutter-x')) || 32 }; });
+  check(lift.colBottom <= lift.nextTop - lift.g + 2.5, `${at}: the column (bottom ${lift.colBottom}) is not above "keep exploring" (top ${lift.nextTop})`);
+  await logoChecks(p, at);
   // Footer: the column leaves with it, the Navbar stays white, the pill is readable.
   await scrollTo(p, await p.evaluate(() => document.documentElement.scrollHeight));
   const end = await p.evaluate(measure);
@@ -423,6 +518,81 @@ async function otherChecks(browser, lang, [w, h]) {
   check(dock.display !== 'none' && dock.shown && dock.pos === 'fixed', `${at}: the bottom dock ${JSON.stringify(dock)}`);
   const ai = await p.evaluate(() => { const g = document.querySelector('[data-kc-ai]'); const l = g.querySelector('[data-kc-ai-tablist]'); return { list: !l.hidden && getComputedStyle(l).display !== 'none', mode: g.getAttribute('data-kc-ai-mode'), shown: [...g.querySelectorAll('[data-kc-ai-panel]')].filter(e => !e.hidden && getComputedStyle(e).display !== 'none').length, roles: g.querySelectorAll('[role=tabpanel]').length }; });
   check(!ai.list && ai.shown === 4 && ai.roles === 0, `${at}: AI episodes ${JSON.stringify(ai)} (all four shown, no tabs)`);
+  // The episodes stand one under another with the block step of the ladder (96px; 64px on a phone), never touching (task 8 follow-up:
+  // the group lost its grid on a tablet and a phone and the episodes were 0px apart).
+  const gaps = await p.evaluate(() => {
+    const blocks = [...document.querySelectorAll('[data-kc-ai-panel]')].map(e => e.getBoundingClientRect());
+    const grid = getComputedStyle(document.querySelector('.kc-case-ai-grid'));
+    return { gaps: blocks.slice(1).map((r, i) => r.top - blocks[i].bottom), rowGap: parseFloat(grid.rowGap), cols: grid.gridTemplateColumns.split(' ').length };
+  });
+  const step = w < 500 ? 64 : 96;
+  check(gaps.cols === 1 && gaps.rowGap === step && gaps.gaps.length === 3 && gaps.gaps.every(g => near(g, step, 1.5)), `${at}: gaps between the AI episodes ${JSON.stringify(gaps)}, expected ${step}px in one column`);
+
+  // Tablet held upright: 48px under the Navbar buttons, title + description, photo, the tags in ONE row 24px under the photo, the opening
+  // statement 64px below; no language circle (the dock has the language link). A phone has its own order (tags, title, description, photo).
+  const portrait = h > w && w >= 600 && w < 1100;
+  await scrollTo(p, 0);
+  if (portrait) {
+    const t = await p.evaluate(() => {
+      const r = el => el.getBoundingClientRect();
+      const btn = [...document.querySelectorAll('[data-kc-navbar-actions] > *')].map(e => r(e).bottom);
+      const title = document.querySelector('.kc-case-hero .kc-case-title'), desc = document.querySelector('.kc-case-hero-desc'), photo = document.querySelector('.kc-case-hero-media');
+      const tags = [...document.querySelectorAll('.kc-case-tags > li:not([hidden])')], lead = document.querySelector('.kc-case-lead');
+      const range = document.createRange(); range.selectNodeContents(title);
+      const cap = range.getClientRects()[0];
+      const sw = document.querySelector('.kc-language-switch');
+      return { btnBottom: Math.max(...btn), titleTop: r(title).top, descTop: r(desc).top, photoTop: r(photo).top, photoBottom: r(photo).bottom, tagTops: [...new Set(tags.map(e => Math.round(r(e).top)))], tagsTop: Math.min(...tags.map(e => r(e).top)), tagsBottom: Math.max(...tags.map(e => r(e).bottom)), tagCount: tags.length, more: !!document.querySelector('.kc-case-tags-more'), leadTop: r(lead).top, switchDisplay: sw && getComputedStyle(sw).display, dockLang: !!document.querySelector('.kc-case-dock-lang'), W: document.documentElement.clientWidth, tagsRight: Math.max(...tags.map(e => r(e).right)) };
+    });
+    check(near(t.titleTop - t.btnBottom, 48, 2), `${at}: Navbar buttons to the title ${(t.titleTop - t.btnBottom).toFixed(1)} (48)`);
+    check(t.titleTop < t.photoTop && t.descTop < t.photoTop && t.photoBottom < t.tagsTop && t.tagsBottom < t.leadTop, `${at}: the order title / photo / tags / lead is broken ${JSON.stringify(t)}`);
+    check(t.tagTops.length === 1, `${at}: the tags stand in ${t.tagTops.length} rows (1)`);
+    check(near(t.tagsTop - t.photoBottom, 24, 2), `${at}: photo to the tags ${(t.tagsTop - t.photoBottom).toFixed(1)} (24)`);
+    check(near(t.leadTop - t.tagsBottom, 64, 2), `${at}: tags to the opening statement ${(t.leadTop - t.tagsBottom).toFixed(1)} (64)`);
+    check(t.switchDisplay === 'none' && t.dockLang, `${at}: the language circle is ${t.switchDisplay} on an upright tablet (none), dock language link ${t.dockLang}`);
+  } else {
+    const sw = await p.evaluate(() => { const e = document.querySelector('.kc-language-switch'); return e && getComputedStyle(e).display; });
+    check(sw !== 'none', `${at}: the language circle is hidden here (only an upright tablet hides it)`);
+  }
+  // The photo of the outcome: the vertical frame on a phone only.
+  await scrollToEl(p, '#chapter-outcome .kc-case-full', -Math.round(h / 4));
+  await p.waitForFunction(() => [...document.querySelectorAll('#chapter-outcome .kc-case-full img')].some(e => e.currentSrc), null, { timeout: 5000 }).catch(() => {});
+  const src = await p.evaluate(() => { return [...document.querySelectorAll('#chapter-outcome .kc-case-full img')].map(e => ({ name: e.currentSrc.split('/').pop(), shown: e.getBoundingClientRect().width > 0, ratio: e.getBoundingClientRect().width / e.getBoundingClientRect().height })); });
+  const shownImg = src.find(x => x.shown);
+  check(shownImg && (phone ? /close-face-vertical/.test(shownImg.name) && shownImg.ratio < 1 : /close-face-\d+\.webp/.test(shownImg.name) && !/vertical/.test(shownImg.name)), `${at}: the outcome photo shown is ${JSON.stringify(shownImg)} (${phone ? 'vertical' : 'horizontal'})`);
+  // Phone / tablet: the dock stands above the language circle and covers it while it is shown; every button of the dock works.
+  if (!(w >= 1100)) {
+    await scrollTo(p, Math.round(h * 0.8));
+    const z = await p.evaluate(() => {
+      const d = document.querySelector('.kc-case-dock'), c = document.querySelector('.kc-language-switch');
+      const dz = parseInt(getComputedStyle(d).zIndex, 10), cz = c && getComputedStyle(c).display !== 'none' ? parseInt(getComputedStyle(c).zIndex, 10) : -1;
+      const bar = d.querySelector('.kc-case-dock-bar').getBoundingClientRect();
+      const circle = c && getComputedStyle(c).display !== 'none' ? c.getBoundingClientRect() : null;
+      const overlap = circle && !(circle.right < bar.left || circle.left > bar.right || circle.bottom < bar.top || circle.top > bar.bottom);
+      const hits = {};
+      for (const [k, sel] of [['open', '.kc-case-dock-open'], ['lang', '.kc-case-dock-lang'], ['hire', '.kc-case-dock-hire']]) {
+        const e = d.querySelector(sel); if (!e || getComputedStyle(e).display === 'none') continue;
+        const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        hits[k] = !!top && (top === e || e.contains(top));
+      }
+      return { dz, cz, overlap, hits };
+    });
+    check(z.dz > z.cz, `${at}: the dock (z ${z.dz}) is not above the language circle (z ${z.cz})`);
+    check(Object.values(z.hits).length >= 2 && Object.values(z.hits).every(Boolean), `${at}: a dock button is covered ${JSON.stringify(z.hits)}`);
+    await p.click('.kc-case-dock-open'); await settle(p);
+    const listOk = await p.evaluate(() => { const l = document.querySelector('[data-kc-dock-sheet]'); const a = l.querySelector('a'); const r = a.getBoundingClientRect(); const t = document.elementFromPoint(r.left + 10, r.top + r.height / 2); return !l.hidden && !!t && l.contains(t); });
+    check(listOk, `${at}: the chapter list of the dock is covered or not open`);
+    await p.keyboard.press('Escape'); await settle(p);
+    // Near the top the dock is not there and the circle is seen as before.
+    await scrollTo(p, 0);
+    const vis = await p.evaluate(() => { const c = document.querySelector('.kc-language-switch'); if (!c || getComputedStyle(c).display === 'none') return null; const r = c.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (t === c || c.contains(t)); });
+    check(vis !== false, `${at}: the language circle is covered while the dock is hidden`);
+    // "Keep exploring": the dock hides when it comes in, the Navbar does not stand on the cards.
+    await scrollToEl(p, '[data-kc-next]', -Math.round(h * 0.45)); await settle(p);
+    const nd = await p.evaluate(() => ({ dock: document.querySelector('[data-kc-dock]').hasAttribute('data-visible'), nav: document.documentElement.hasAttribute('data-kc-nav-hidden') }));
+    check(!nd.dock && nd.nav, `${at}: at "keep exploring" the dock shows ${nd.dock} and the Navbar is hidden ${nd.nav} (dock hidden, Navbar hidden until the Footer)`);
+  }
+  await nextChecks(p, at, w, lang);
+  await logoChecks(p, at);
   check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
   rows.push({ at, nav: m.nav.bg, dock, ai });
   await ctx.close();

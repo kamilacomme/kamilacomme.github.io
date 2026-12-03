@@ -91,7 +91,10 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
       } else if (w >= 600) {
         check(near(p.titleGrid.span, 6) && near(p.titleGrid.start, 0), `${at}: title is not columns 1-6`);
         check(near(p.descGrid.span, 6) && near(p.descGrid.start, 6), `${at}: description is not columns 7-12`);
-        check(near(p.tagsGrid.span, 6) && near(p.tagsGrid.start, 6), `${at}: tags are not in columns 7-12`);
+        // An upright tablet (task 9) shows the tags in ONE row of all 12 columns under the photo (checked by tests/case/split-check.cjs);
+        // a tablet held sideways keeps them in columns 7-12 above it.
+        const upright = h > w && w < 1100;
+        check(upright ? near(p.tagsGrid.span, 12) && near(p.tagsGrid.start, 0) : near(p.tagsGrid.span, 6) && near(p.tagsGrid.start, 6), `${at}: tags are not in ${upright ? 'all 12 columns (upright tablet)' : 'columns 7-12'}`);
         check(near(p.mediaGrid.span, 12), `${at}: photo is not 12 columns`);
         check(near(p.mediaW / p.mediaH, 1.5, 0.02), `${at}: photo is not 3:2`);
       } else {

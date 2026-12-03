@@ -121,13 +121,19 @@ const geometry = () => {
       check(arrows.rows[1].truncated, `${at}: a very long title is not cut with an ellipsis`);
       await page.evaluate(() => window.dispatchEvent(new Event('scroll'))); await settle(page);
 
-      // Footer: top within 80px of the bottom edge -> no dock, Navbar back.
-      for (const [offset, shouldShow] of [[60, true], [100, false]]) {
+      // Footer: top within 80px of the bottom edge -> no dock; the Navbar is back once the Footer reaches the top.
+      for (const [offset, shouldShow] of [[60, true], [100, false], [h - 40, false]]) {
         await page.evaluate(o => { const f = document.querySelector('[data-kc-footer-root]'); scrollTo(0, scrollY + f.getBoundingClientRect().top - (innerHeight - o)); }, offset);
         await settle(page);
         const f = await page.evaluate(`(() => ({ top: document.querySelector('[data-kc-footer-root]').getBoundingClientRect().top, ...(${geometry})() }))()`);
-        check((f.visibility === 'visible') === shouldShow, `${at}: footer top ${Math.round(f.top)} (window ${h}): dock ${f.visibility}, expected ${shouldShow ? 'visible' : 'hidden'}`);
-        check(f.navHidden === shouldShow, `${at}: footer top ${Math.round(f.top)}: the Navbar is ${f.navHidden ? 'away' : 'on top'}`);
+        // A page with "keep exploring" (task 9): that block stands above the Footer, so the dock is hidden here already (it hides when the
+        // block's top comes within 80px of the bottom edge) while the Navbar stays away until the Footer comes.
+        const hasNext = await page.evaluate(() => !!document.querySelector('[data-kc-next]'));
+        const dockShould = shouldShow && !hasNext;
+        check((f.visibility === 'visible') === dockShould, `${at}: footer top ${Math.round(f.top)} (window ${h}): dock ${f.visibility}, expected ${dockShould ? 'visible' : 'hidden'}`);
+        // The Navbar returns when the Footer reaches the top of the window (task 9; before, it stood on the last chapter or the cards).
+        const navH = await page.evaluate(() => document.querySelector('.kc-responsive-nav').offsetHeight);
+        check(f.navHidden === (f.top > navH), `${at}: footer top ${Math.round(f.top)}: the Navbar is ${f.navHidden ? 'away' : 'on top'}, expected ${f.top > navH ? 'away' : 'on top'}`);
       }
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await settle(page);
       g = await page.evaluate(geometry);

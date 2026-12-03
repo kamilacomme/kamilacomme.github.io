@@ -390,7 +390,7 @@ test('Jane: the five rebuilt chapters and the whole page have no layout issue; e
   const wide = jane.chapters.flatMap(c => c.blocks).filter(b => b.type === 'image-full');
   assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left', 'right']);
   assert.ok(wide.every(b => b.image.span === 10 && b.image.caption === undefined));
-  assert.deepEqual(wide.map(b => b.image.src.replace('jane-', '').split('-photo-').pop().split('-image-').pop().split('-detail-').pop()), ['tree-roots-improved', 'back-blur', 'stacked-boxes-horizontal', 'inner-patch', 'final-vines', 'close-face']);
+  assert.deepEqual(wide.map(b => (b.image.src ?? b.image.art.horizontal).replace('jane-', '').split('-photo-').pop().split('-image-').pop().split('-detail-').pop()), ['tree-roots-improved', 'back-blur', 'stacked-boxes-horizontal', 'inner-patch', 'final-vines', 'close-face']);
   const pairs = id => chapter(id).filter(b => b.type === 'image-pair');
   assert.deepEqual(pairs('beyond-the-product').map(b => b.ratio), ['6:5', '1:1']);
   assert.deepEqual(pairs('identity').map(b => b.ratio), ['1:1']);
@@ -993,4 +993,47 @@ test('Jane: the outcome is two tables, "what worked" (3 rows) and "what remains"
   assert.deepEqual(tables.map(t => t.title.en), ['What worked', 'What remains']);
   assert.deepEqual(tables.map(t => t.title.fr), ['Ce qui a fonctionné', 'Ce qui reste']);
   assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'principles-list')), 'the old list is gone');
+});
+
+// Task 9 (2026-12-03): "keep exploring" before the Footer and the logo link.
+test('next: two project ids, validated and found in content/projects.json', async () => {
+  const { nextErrors, loadProjects } = await import('../../scripts/content/case-data.mjs');
+  const projects = await loadProjects();
+  assert.deepEqual(jane.next, ['tour-de-parole', 'napoli']);
+  assert.deepEqual(validateCaseFormat(jane, { id: 'jane' }), []);
+  assert.deepEqual(nextErrors(jane, projects), []);
+  for (const bad of [['napoli'], ['napoli', 'napoli'], ['napoli', 'tour-de-parole', 'pilates'], 'napoli', [1, 2], ['Napoli', 'x y']]) {
+    const broken = clone(jane); broken.next = bad;
+    assert.ok(validateCaseFormat(broken, { id: 'jane' }).some(e => e.includes('next: must be a list of two different project ids')), JSON.stringify(bad));
+  }
+  const unknown = clone(jane); unknown.next = ['tour-de-parole', 'no-such-project'];
+  assert.equal(validateCaseFormat(unknown, { id: 'jane' }).length, 0, 'the shape is fine');
+  assert.ok(nextErrors(unknown, projects).some(e => e.includes('"no-such-project" is not a project id')));
+  const without = clone(jane); delete without.next;
+  assert.deepEqual(validateCaseFormat(without, { id: 'jane' }), [], 'the setting is optional');
+});
+
+test('next: the block takes its data from the projects and each card is one link; no block without the setting', () => {
+  const args = { escapeText: x => x, escapeAttribute: x => x, manifest: {} };
+  const cards = [
+    { id: 'a', title: 'A', tags: ['one', 'two'], href: 'https://example.org/a', label: 'See A', image: 'assets/projets/opt/a.webp' },
+    { id: 'b', title: 'B', tags: ['three'], href: 'https://example.org/b', label: 'See B', image: 'assets/projets/opt/b.webp' },
+  ];
+  for (const layout of ['split', 'dock']) {
+    const html = renderCaseContent(jane, 'fr', { ...args, layout, nextProjects: cards }).html;
+    const block = html.slice(html.indexOf('data-kc-next'));
+    assert.ok(html.indexOf('data-kc-next') > html.indexOf('data-kc-case-chapters'), 'after the chapters');
+    assert.ok(/<h2 class="kc-case-next-title"[^>]*>Continuer à explorer\.<\/h2>/.test(block));
+    assert.equal((block.match(/<a class="kc-case-next-card"/g) ?? []).length, 2);
+    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('one, two</span>'));
+    assert.ok(!/<a [^>]*>[^]*<a /.test(block.replace(/<\/a>/, '</a>\n').split('\n')[0]), 'no link inside a link');
+    assert.ok(block.includes('alt=""'));
+  }
+  assert.ok(renderCaseContent(jane, 'en', { ...args, nextProjects: cards }).html.includes('Continue exploring.'));
+  assert.ok(!renderCaseContent(jane, 'en', args).html.includes('data-kc-next'), 'no cards, no block');
+});
+
+test('Jane: the outcome photo has a vertical frame for a phone', () => {
+  const photo = jane.chapters.find(c => c.id === 'outcome').blocks.find(b => b.type === 'image-full' && b.image.art);
+  assert.deepEqual(photo.image.art, { horizontal: 'jane-outcome-photo-close-face', vertical: 'jane-outcome-photo-close-face-vertical' });
 });

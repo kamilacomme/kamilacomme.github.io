@@ -104,6 +104,9 @@
 /* The carousel row runs to the window edge above the maximum content width; 100vw counts a scrollbar, so the sideways overflow is clipped. */
 .kc-case-chapters { overflow-x: clip; }
 
+/* The opening statement stands one intro step (64px) under the cover photo. Before task 11 the hidden chapter title stood between them and took that step. */
+.kc-case-chapter--hero > .kc-case-block--hero-reveal + .kc-case-block--lead { margin-top: var(--kc-case-gap-intro); }
+
 /* A cover chapter that goes on with a text of its own (Jane's "Le projet", task 11): its title follows the opening statement one chapter step below. */
 :root .kc-case-chapter--hero > .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
 

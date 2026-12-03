@@ -6,7 +6,7 @@
    The source stands above the quotation in the Label style (12px, capitals, Ink), without a plate, a frame or a border, so
    that it does not read as a button; 16px above the quotation. The quotation is the accent quote (Figtree 400 italic at the
    Title size 40 / 32 / 24; DESIGN.md "Case accent quote"), English word for word, balanced lines. */
-.kc-case-quote { margin: 0; }
+.kc-case-quote { margin: 0; row-gap: 0; }
 .kc-case-quote > * { grid-column: 1 / -1; min-width: 0; }
 .kc-case-quote-source {
   margin: 0 0 var(--space-2);

@@ -104,16 +104,16 @@ const ladder = () => {
   out.titleToIntro = top(k[1]) - bottom(title);
   out.introToFrame = top(k[2]) - bottom(k[1]);
   out.blockToBlock = top(k[3]) - bottom(k[2]);
-  // Chapter to chapter: the end of the last block to the next title (nature-to-form follows beyond-the-product and the identity).
+  // Chapter to chapter: the end of the last block to the next title (identity follows campaign).
   const gapBetween = (a, b) => {
     const last = kids(chapter(a)).at(-1);
     const next = chapter(b).querySelector('.kc-case-chapter-title');
     return top(next) - bottom(last);
   };
-  out.chapterToChapter = gapBetween('campaign', 'beyond-the-product');
-  // After the six learnings (the AI chapter's last block) the next chapter title is also 128 away.
-  const cards = [...chapter('designing-with-ai').querySelectorAll('.kc-case-cardgrid > li')];
-  out.afterLearnings = top(chapter('outcome').querySelector('.kc-case-chapter-title')) - Math.max(...cards.map(bottom));
+  out.chapterToChapter = gapBetween('campaign', 'identity');
+  // After the last AI episodes (the AI chapter's last block) the next chapter title is also 128 away.
+  const episodes = chapter('designing-with-ai').querySelector('.kc-case-ai');
+  out.afterLearnings = top(chapter('beyond-the-product').querySelector('.kc-case-chapter-title')) - bottom(episodes);
   return out;
 };
 
@@ -143,7 +143,6 @@ const body = () => {
   out.sizes.aiNote = px('.kc-ai-notes .kc-case-text');
   out.sizes.lead = px('.kc-case-lead');
   out.sizes.caption = px('.kc-case-caption');
-  out.sizes.setTitle = px('.kc-case-cardset-title');
   out.sizes.aiTitle = [...document.querySelectorAll('.kc-ai-title')].map(e => ({ size: parseFloat(getComputedStyle(e).fontSize), shown: r(e).width > 2 }));
   return out;
 };
@@ -199,7 +198,10 @@ const nextBlock = () => {
       mediaW: r(media[i]).width, mediaH: r(media[i]).height, radius: cs(media[i]).borderTopLeftRadius,
       imgFit: cs(media[i].querySelector('img')).objectFit, alt: media[i].querySelector('img').getAttribute('alt'),
       nameSize: parseFloat(cs(c.querySelector('.kc-case-next-name')).fontSize), name: c.querySelector('.kc-case-next-name').textContent,
-      tagsSize: parseFloat(cs(c.querySelector('.kc-case-next-tags')).fontSize), tagsColor: cs(c.querySelector('.kc-case-next-tags')).color, tags: c.querySelector('.kc-case-next-tags').textContent,
+      tags: [...c.querySelectorAll('.kc-case-next-tag')].map(t => ({ text: t.textContent.replace(/\u00a0/g, ' '), size: parseFloat(cs(t).fontSize), bg: cs(t).backgroundColor, radius: cs(t).borderTopLeftRadius, tt: cs(t).textTransform, color: cs(t).color, dx: r(t).left - r(media[i]).left, dy: r(t).top - r(media[i]).top, inMedia: media[i].contains(t), bottom: r(t).bottom - r(media[i]).top })),
+      tagsRows: new Set([...c.querySelectorAll('.kc-case-next-tag')].map(t => Math.round(r(t).top))).size,
+      desc: c.querySelector('.kc-case-next-desc') && { text: c.querySelector('.kc-case-next-desc').textContent.replace(/\u00a0/g, ' '), size: parseFloat(cs(c.querySelector('.kc-case-next-desc')).fontSize), line: parseFloat(cs(c.querySelector('.kc-case-next-desc')).lineHeight), top: r(c.querySelector('.kc-case-next-desc')).top, nameBottom: r(c.querySelector('.kc-case-next-name')).bottom },
+      oldTagsLine: [...c.querySelectorAll('.kc-case-next-tags')].some(t => !media[i].contains(t)),
       nameBottom: r(c.querySelector('.kc-case-next-name')).top - r(media[i]).bottom,
     })),
   };
@@ -218,9 +220,21 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   check(n.titleSize === (phone ? 24 : 32), `${at}: next heading ${n.titleSize}px (${phone ? 24 : 32})`);
   check(n.cards.length === 2 && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/www\.behance\.net\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
   check(n.cards.every(c => near(c.mediaW / c.mediaH, 4 / 3, 0.01) && c.radius === '4px' && c.imgFit === 'cover'), `${at}: next photos are not 4:3 with radius 4 ${JSON.stringify(n.cards.map(c => [c.mediaW, c.mediaH, c.radius]))}`);
-  check(n.cards.every(c => c.nameSize === 24 && c.tagsSize >= 12 && c.tagsSize <= 14 && c.name && c.tags), `${at}: next name / tags sizes ${JSON.stringify(n.cards.map(c => [c.nameSize, c.tagsSize]))}`);
-  check(n.cards.every(c => contrast(c.tagsColor, 'rgb(255, 255, 255)') >= 4.5), `${at}: next caption contrast ${n.cards.map(c => c.tagsColor)}`);
-  check(n.cards[0].tags === (lang === 'fr' ? 'full brand identity, app & web design' : 'full brand identity, app & web design') && /^Tour de parole$/.test(n.cards[0].name) && /^Napoli$/.test(n.cards[1].name), `${at}: next data ${JSON.stringify(n.cards.map(c => [c.name, c.tags]))}`);
+  const run = w >= 1600 ? 24 : 20;
+  check(n.cards.every(c => c.nameSize === 24 && c.name), `${at}: next name sizes ${JSON.stringify(n.cards.map(c => c.nameSize))}`);
+  // Task 11: three tag plates on the photo (top left, 16px in, phone 8; white, radius 4, Label 12 in capitals, Ink), the description under the name at the running size.
+  const off = phone ? 8 : 16;
+  check(n.cards.every(c => c.tags.length === 3 && c.tags.every(t => t.inMedia && t.size === 12 && t.bg === 'rgb(255, 255, 255)' && t.radius === '4px' && t.tt === 'uppercase' && contrast(t.color, t.bg) >= 4.5)), `${at}: next tags ${JSON.stringify(n.cards.map(c => c.tags.map(t => [t.text, t.size, t.bg, t.radius, t.tt])))}`);
+  check(n.cards.every(c => near(c.tags[0].dx, off, 1) && near(c.tags[0].dy, off, 1) && c.tags.every(t => t.bottom < c.mediaH)), `${at}: next tags are not ${off}px from the top left ${JSON.stringify(n.cards.map(c => [c.tags[0].dx, c.tags[0].dy]))}`);
+  check(n.cards.every(c => !c.oldTagsLine), `${at}: a line of tags under the name is still there`);
+  check(n.cards.every(c => c.desc && c.desc.size === run && c.desc.top >= c.desc.nameBottom - 1), `${at}: next description ${JSON.stringify(n.cards.map(c => c.desc && [c.desc.size, c.desc.top - c.desc.nameBottom]))} (${run}px under the name)`);
+  const fr = lang === 'fr';
+  const want = [
+    [fr ? ['Identité de marque', 'App & web design', 'Packaging'] : ['Brand identity', 'App & web design', 'Packaging'], 'Tour de parole', fr ? 'Une école en ligne qui apprend aux jeunes à négocier un salaire, un tarif ou un entretien, de manière ludique.' : 'An online school that teaches young people to negotiate salaries, rates and interviews through play.'],
+    [fr ? ['Identité de marque', 'Web design', 'Print'] : ['Brand identity', 'Web design', 'Print'], 'Napoli caffè', fr ? 'Un vrai bout d’Italie ouvert à Montreuil, entre focaccias, pâtisseries italiennes et espresso napolitain.' : 'An authentic taste of Italy in Montreuil: focaccia, Italian pastries and Neapolitan espresso.'],
+  ];
+  const norm = x => x.replace(/\s+/g, ' ').trim();
+  check(n.cards.every((c, i) => JSON.stringify(c.tags.map(t => norm(t.text))) === JSON.stringify(want[i][0]) && norm(c.name.replace(/\u00a0/g, ' ')) === want[i][1] && norm(c.desc.text) === want[i][2]), `${at}: next data ${JSON.stringify(n.cards.map(c => [c.name, c.tags.map(t => t.text), c.desc && c.desc.text]))}`);
   const gap = 24;
   if (phone) {
     check(n.cards[0].left === n.cards[1].left && near(n.cards[1].top - n.cards[0].bottom, 64, 1.5), `${at}: phone cards are not one column 64px apart (${n.cards[1].top - n.cards[0].bottom})`);
@@ -231,7 +245,7 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   // Ladder: chapter to block 128 (phone 96), heading to cards 32, 80 above the Footer.
   check(near(n.titleBox.top - n.lastBottom, phone ? 96 : 128, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${phone ? 96 : 128})`);
   check(near(n.cards[0].top - n.titleBox.bottom, 32, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (32)`);
-  check(near(n.footerTop - n.cards.at(-1).bottom, 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - n.cards.at(-1).bottom).toFixed(1)} (80)`);
+  check(near(n.footerTop - Math.max(...n.cards.map(c => c.bottom)), 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - Math.max(...n.cards.map(c => c.bottom))).toFixed(1)} (80)`);
   if (split && w >= 1100) {
     check(near(n.sec.left, 0, 1) && near(n.cards[0].left, n.g, 1.5) && near(n.cards.at(-1).right, n.W - n.g, 1.5), `${at}: in the split layout the block is not 12 columns wide (${n.cards[0].left}-${n.cards.at(-1).right}, margin ${n.g})`);
   }
@@ -300,21 +314,20 @@ async function desktopChecks(browser, lang, [w, h]) {
   const b = await p.evaluate(body);
   check(b.outside.length === 0, `${at}: content outside the 8 columns: ${b.outside.slice(0, 4).join('; ')}`);
   check(b.wide && near(b.wide.width, b.eight, 2) && near(b.wide.left, b.left, 1.5), `${at}: wide photo ${JSON.stringify(b.wide)}, expected width ${b.eight.toFixed(1)}`);
-  for (const key of ['intro', 'text6']) for (const s of b.sizes[key]) {
+  for (const key of ['intro']) for (const s of b.sizes[key]) {
     check(s.size === run && near(s.line, 1.5, 0.01), `${at}: ${key} ${s.size}px / ${s.line.toFixed(2)} (${run}px / 1.5)`);
     check(s.width <= 48 * s.em + 1, `${at}: ${key} is ${s.width.toFixed(0)}px wide, over 48em (${48 * s.em})`);
   }
-  check(b.sizes.intro.length > 0 && b.sizes.text6.length > 0, `${at}: no chapter intro / text found`);
+  check(b.sizes.intro.length > 0, `${at}: no chapter intro found`);
   for (const s of b.sizes.card) check(s.size === 16, `${at}: card text ${s.size}px (16)`);
   for (const s of b.sizes.aiNote) check(s.size === 16, `${at}: episode note ${s.size}px (16)`);
   for (const s of b.sizes.caption) check(s.size === 14, `${at}: caption ${s.size}px (14)`);
-  check(b.sizes.setTitle.length === 1 && b.sizes.setTitle[0].size === 32, `${at}: the heading of the learnings is ${JSON.stringify(b.sizes.setTitle)}`);
   const lad = await p.evaluate(ladder);
   check(near(lad.titleToIntro, 24, 1.5), `${at}: title to intro ${lad.titleToIntro.toFixed(1)} (24)`);
   check(near(lad.introToFrame, 64, 1.5), `${at}: intro to the first frame ${lad.introToFrame.toFixed(1)} (64)`);
   check(near(lad.blockToBlock, 96, 1.5), `${at}: block to block ${lad.blockToBlock.toFixed(1)} (96)`);
   check(near(lad.chapterToChapter, 128, 1.5), `${at}: chapter to chapter ${lad.chapterToChapter.toFixed(1)} (128)`);
-  check(near(lad.afterLearnings, 128, 1.5), `${at}: the last row of the six learnings to the next chapter title is ${lad.afterLearnings.toFixed(1)} (128)`);
+  check(near(lad.afterLearnings, 128, 1.5), `${at}: the AI episodes to the next chapter title is ${lad.afterLearnings.toFixed(1)} (128)`);
 
   // The column stays while the page scrolls; the Navbar stays and is white; the list marks the current chapter.
   await scrollToEl(p, '#chapter-identity', 200);
@@ -374,7 +387,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   const cb = await p.evaluate(() => { const r = document.querySelector('.kc-case-next-media').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   await p.mouse.move(cb[0] - 8, cb[1]); await p.mouse.move(cb[0], cb[1]); await p.waitForTimeout(250);
   const c2 = await p.evaluate(() => { const card = document.querySelector('.kc-case-next-card'); const n = card.querySelector('.kc-case-next-name'), t = card.querySelector('.kc-case-next-tags'); return { cursors: [...document.querySelectorAll('.kc-case-cursor')].filter(c => c.hasAttribute('data-on')).map(c => c.textContent), underline: [n, t].map(e => getComputedStyle(e).textDecorationLine), opacity: getComputedStyle(card).opacity, img: getComputedStyle(card.querySelector('img')).filter, imgOpacity: getComputedStyle(card.querySelector('img')).opacity, label: card.getAttribute('data-cursor-label') }; });
-  check(c2.cursors.length === 1 && c2.cursors[0] === (lang === 'fr' ? 'Ouvrir' : 'Open') && c2.label === c2.cursors[0], `${at}: the card cursor is ${JSON.stringify(c2.cursors)}`);
+  check(c2.cursors.length === 1 && c2.cursors[0] === (lang === 'fr' ? 'Voir' : 'View') && c2.label === c2.cursors[0], `${at}: the card cursor is ${JSON.stringify(c2.cursors)}`);
   check(c2.underline.every(u => u === 'none') && c2.opacity === '1' && c2.img === 'none' && c2.imgOpacity === '1', `${at}: a hovered card changes: ${JSON.stringify(c2)}`);
   await p.mouse.move(5, 300);
   // Footer: the column leaves with it, the Navbar stays white, the pill is readable.
@@ -481,8 +494,10 @@ async function aiChecks(browser, lang) {
   await ctx.close();
 }
 
+// Task 11 (Kamila, 2026-12-03): the rows "name | text" and the passport, the plate of the challenge, the quotation with its source above
+// it, and the anatomy of a prompt. Measured at 1440 x 900; the sizes of the whole matrix are in tests/case/jane-task11-check.cjs.
 async function conclusionChecks(browser, lang) {
-  const at = `${lang} conclusions`;
+  const at = `${lang} task 11 content`;
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto(url(lang), { waitUntil: 'load' });
@@ -490,30 +505,47 @@ async function conclusionChecks(browser, lang) {
   await settle(p);
   const c = await p.evaluate(() => {
     const r = el => el.getBoundingClientRect();
-    const set = document.querySelector('.kc-case-cardset');
-    const cards = [...set.querySelectorAll('.kc-case-cardgrid > li')];
-    const tables = [...document.querySelectorAll('#chapter-outcome .kc-case-ttable')];
-    const root = document.documentElement, W = root.clientWidth, g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
-    const col = (W - 2 * g - 11 * 24) / 12, left8 = g + 4 * (col + 24);
+    const cs = el => getComputedStyle(el);
+    const root = document.documentElement, W = root.clientWidth, g = parseFloat(cs(root).getPropertyValue('--kc-page-gutter-x')) || 32;
+    const col = (W - 2 * g - 11 * 24) / 12, left8 = g + 4 * (col + 24), eight = 8 * col + 7 * 24, col8 = (eight - 7 * 24) / 8;
+    const fifth = left8 + 4 * (col8 + 24);
+    const token = prop => { const d = document.createElement('div'); d.style.color = `var(${prop})`; document.body.append(d); const v = cs(d).color; d.remove(); return v; };
+    const bgToken = prop => { const d = document.createElement('div'); d.style.backgroundColor = `var(${prop})`; document.body.append(d); const v = cs(d).backgroundColor; d.remove(); return v; };
+    const lists = [...document.querySelectorAll('.kc-case-principles')].map(ul => ({
+      chapter: ul.closest('[data-kc-chapter]').dataset.kcChapter,
+      rows: [...ul.children].map(li => { const t = li.querySelector('.kc-case-principle-title'), x = li.querySelector('.kc-case-text'); return { title: t.textContent, tl: r(t).left, xl: r(x).left, ts: parseFloat(cs(t).fontSize), xs: parseFloat(cs(x).fontSize), top: r(li).top + scrollY, bottom: r(li).bottom + scrollY, xr: r(x).right }; }),
+    }));
+    const callout = document.querySelector('.kc-case-callout');
+    const prompt = document.querySelector('.kc-ai-prompt');
+    const q = document.querySelector('.kc-case-quote');
+    const src = q.querySelector('.kc-case-quote-source'), qt = q.querySelector('.kc-case-quote-text > p');
+    const anat = document.querySelector('[data-kc-anat]');
+    const frame = anat.querySelector('.kc-case-frame'), colEl = anat.querySelector('[data-kc-anat-col]'), button = colEl.querySelector('.kc-drawer-row');
     return {
-      heading: set.querySelector('.kc-case-cardset-title').textContent, level: set.querySelector('.kc-case-cardset-title').tagName,
-      itemLevels: [...new Set(cards.map(li => li.firstElementChild.tagName))],
-      n: cards.length, lefts: [...new Set(cards.map(li => Math.round(r(li).left)))], tops: [...new Set(cards.map(li => Math.round(r(li).top)))],
-      numbers: document.querySelectorAll('.kc-case-nrow-num').length, principles: document.querySelectorAll('.kc-case-principles').length,
-      headingTop: r(set.querySelector('.kc-case-cardset-title')).bottom, firstCardTop: r(cards[0]).top,
-      tables: tables.map(t => ({ title: t.querySelector('.kc-case-ttable-title').textContent, titleLeft: r(t.querySelector('.kc-case-ttable-title')).left, tableLeft: r(t.querySelector('.kc-case-table')).left, tableRight: r(t.querySelector('.kc-case-table')).right, rows: t.querySelectorAll('.kc-case-table-row').length })),
-      left8, col, g, W,
+      left8, fifth, right: W - g, lists,
+      callout: { tag: callout.tagName, bg: cs(callout).backgroundColor, radius: cs(callout).borderTopLeftRadius, wantBg: bgToken('--surface-muted'), wantRadius: cs(prompt).borderTopLeftRadius, left: r(callout).left, label: callout.querySelector('.kc-case-callout-label').textContent },
+      quote: { srcSize: parseFloat(cs(src).fontSize), srcTt: cs(src).textTransform, srcColor: cs(src).color, wantInk: token('--text-default'), bg: cs(src).backgroundColor, border: cs(src).borderTopWidth + cs(src).borderLeftWidth, pad: cs(src).paddingTop + cs(src).paddingLeft, gap: r(qt).top - r(src).bottom, lang: qt.closest('[lang]').getAttribute('lang'), text: qt.textContent.replace(/\u00a0/g, ' '), size: parseFloat(cs(qt).fontSize), style: cs(qt).fontStyle, above: r(src).bottom <= r(qt).top, srcText: src.textContent.replace(/\u00a0|\u202f/g, ' ') },
+      anat: { frameLeft: r(frame).left, frameRight: r(frame).right, frameBottom: r(frame).bottom, colLeft: r(colEl).left, colRight: r(colEl).right, buttonBottom: r(button).bottom, colBottom: r(colEl).bottom, rows: colEl.querySelectorAll('[data-kc-anat-row]').length, inTable: colEl.querySelectorAll('[data-kc-anat-rows] [data-kc-anat-row]').length, inPanel: anat.querySelectorAll('[data-kc-anat-extra] [data-kc-anat-row]').length, last: [...colEl.children].map(e => r(e).bottom) },
     };
   });
-  check(c.n === 6 && c.lefts.length === 2 && c.tops.length === 3, `${at}: the learnings are ${c.n} cards in ${c.lefts.length} columns and ${c.tops.length} rows (6, 2, 3)`);
-  check(c.level === 'H3' && c.itemLevels.length === 1 && c.itemLevels[0] === 'H4', `${at}: heading ${c.level}, item titles ${c.itemLevels}`);
-  check(/^(What I learned|Ce que j.ai appris)$/.test(c.heading), `${at}: heading "${c.heading}"`);
-  check(c.numbers === 0 && c.principles === 0, `${at}: numbers (${c.numbers}) or the old list (${c.principles}) are still on the page`);
-  check(near(c.firstCardTop - c.headingTop, 32, 2), `${at}: heading to the cards ${(c.firstCardTop - c.headingTop).toFixed(1)} (32)`);
-  check(c.tables.length === 2 && c.tables.every(t => near(t.titleLeft, c.left8, 1.5)), `${at}: outcome tables ${JSON.stringify(c.tables)}`);
-  const half = (c.W - c.g - c.left8 - 24) / 2 + 24;
-  check(c.tables.every(t => near(t.tableLeft, c.left8 + half, 2) && near(t.tableRight, c.W - c.g, 1.5)), `${at}: the table rows are not in the right 4 columns (left ${c.tables.map(t => t.tableLeft)}, expected ${(c.left8 + half).toFixed(1)})`);
-  check(c.tables[0].rows === 3 && c.tables[1].rows === 5, `${at}: rows ${c.tables.map(t => t.rows)} (3, 5)`);
+  const names = { reveal: lang === 'fr' ? ['Type', 'Année', 'Rôle', 'Livrables', 'Outils'] : ['Type', 'Year', 'Role', 'Deliverables', 'Tools'] };
+  check(c.lists.length === 4 && c.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: rows lists ${c.lists.map(l => `${l.chapter}:${l.rows.length}`)} (5, 3, 4, 6)`);
+  for (const l of c.lists) {
+    check(l.rows.every(row => near(row.tl, c.left8, 1.5) && near(row.xl, c.fifth, 2) && row.xr <= c.right + 1), `${at}: ${l.chapter} rows start at ${l.rows.map(row => [row.tl, row.xl])}, expected ${c.left8} and column 5 of 8 at ${c.fifth.toFixed(1)}`);
+    check(l.rows.every(row => row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16)`);
+    check(l.rows.every((row, i) => i === 0 || row.top >= l.rows[i - 1].bottom - 1), `${at}: ${l.chapter} rows overlap or are not read from top to bottom`);
+  }
+  check(JSON.stringify(c.lists[0].rows.map(row => row.title)) === JSON.stringify(names.reveal), `${at}: passport ${c.lists[0].rows.map(row => row.title)}`);
+  check(c.callout.tag === 'P' && c.callout.bg === c.callout.wantBg && c.callout.radius === c.callout.wantRadius && near(c.callout.left, c.left8, 1.5) && /^(Le\s*défi|The\s*challenge)/.test(c.callout.label), `${at}: the plate of the challenge ${JSON.stringify(c.callout)}`);
+  const qk = c.quote;
+  check(qk.srcSize === 12 && qk.srcTt === 'uppercase' && qk.srcColor === qk.wantInk && qk.bg === 'rgba(0, 0, 0, 0)' && qk.border === '00px'.replace('00px', '0px0px') && near(qk.gap, 16, 1.5) && qk.above, `${at}: the source of the quotation ${JSON.stringify({ size: qk.srcSize, tt: qk.srcTt, color: qk.srcColor, bg: qk.bg, border: qk.border, gap: qk.gap })}`);
+  check(qk.lang === 'en' && qk.text === 'Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.' && qk.size === 40 && qk.style === 'italic', `${at}: the quotation ${JSON.stringify([qk.lang, qk.text, qk.size, qk.style])}`);
+  check(/^(Extrait du prompt « La douceur sous pression »|From the prompt “Softness under pressure”)$/.test(qk.srcText.replace(/«\s*/g, '« ').replace(/\s*»/g, ' »').trim()), `${at}: the source text "${qk.srcText}"`);
+  // The rule: the column beside a photo never runs lower than the bottom of the photo; the row of the window stands on its bottom line.
+  const a = c.anat;
+  check(a.colLeft >= a.frameRight - 1 && near(a.frameLeft, c.left8, 1.5), `${at}: the column does not stand beside the photo (${a.frameLeft}-${a.frameRight}, ${a.colLeft})`);
+  check(Math.max(...a.last) <= a.frameBottom + 1 && near(a.buttonBottom, a.frameBottom, 1.5), `${at}: the column runs to ${Math.max(...a.last)}, the button ends at ${a.buttonBottom}, the photo at ${a.frameBottom}`);
+  check(a.inTable + a.inPanel === a.rows && a.rows === 6, `${at}: rows ${a.inTable} in the table and ${a.inPanel} in the window of ${a.rows} (6)`);
   await ctx.close();
 }
 

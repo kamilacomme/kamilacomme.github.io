@@ -1047,3 +1047,104 @@ test('Jane: the outcome photo has a vertical frame for a phone', () => {
   const photo = jane.chapters.find(c => c.id === 'outcome').blocks.find(b => b.type === 'image-full' && b.image.art);
   assert.deepEqual(photo.image.art, { horizontal: 'jane-outcome-photo-close-face', vertical: 'jane-outcome-photo-close-face-vertical' });
 });
+
+// ---------- Task 11 (Kamila, 2026-12-03): new blocks, texts word for word, typography ----------
+const janeBuilt = async locale => readFile(new URL(`../../${locale === 'fr' ? '' : 'en/'}cases/jane/index.html`, import.meta.url), 'utf8');
+const unescape = html => html.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+test('task 11 blocks: callout, subheading, quote and prompt-anatomy have fields, counts and markup', () => {
+  const chapter = example.chapters.find(c => c.id === 'nature-to-form');
+  const [callout, subheading, quote, anatomy] = chapter.blocks.slice(-4);
+  assert.deepEqual([callout.type, subheading.type, quote.type, anatomy.type], ['callout', 'subheading', 'quote', 'prompt-anatomy']);
+  assert.deepEqual(validateCaseFormat(example), []);
+  const bad = (patch, text) => { const d = clone(example); Object.assign(d.chapters.find(c => c.id === 'nature-to-form').blocks.at(-1), patch); assert.ok(validateCaseFormat(d).some(e => e.includes(text)), text); };
+  bad({ prompt: { title: { en: 'A', fr: 'A' } } }, 'English prompt');
+  bad({ rows: [{ name: { en: 'A', fr: 'A' }, value: { en: 'B', fr: 'B' } }] }, '2 to 8 rows');
+  bad({ extra: true }, 'unknown field "extra"');
+  const q = clone(example); q.chapters.find(c => c.id === 'nature-to-form').blocks.at(-2).text = '';
+  assert.ok(validateCaseFormat(q).some(e => e.includes('non-empty string')));
+  const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  assert.ok(/<strong class="kc-case-callout-label">Le\u00a0défi\u00a0:<\/strong> construire/.test(html), 'the label, a no-break space and the colon');
+  assert.ok(/<p class="kc-case-quote-source">Extrait[\s\u00a0]+du[\s\u00a0]+prompt[^<]*<\/p><blockquote class="kc-case-quote-text" lang="en">/.test(html), 'the source stands above the quotation');
+  assert.ok(html.includes('data-kc-anat') && html.includes('data-kc-anat-col') && html.includes('data-kc-anat-extra hidden'));
+  assert.equal((html.match(/data-kc-anat-row>/g) ?? []).length, 6);
+  assert.ok(html.indexOf('data-kc-anat-rows') < html.indexOf('data-kc-drawer-open'), 'the row of the window follows the table');
+});
+
+test('task 11: image-row-3 takes one caption for the row; nothing else got one', () => {
+  const d = clone(example);
+  const row = d.chapters.flatMap(c => c.blocks).find(b => b.type === 'image-row-3');
+  row.caption = { en: 'One caption.', fr: 'Une légende.' };
+  assert.deepEqual(validateCaseFormat(d), []);
+  const html = renderCaseContent(d, 'en', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  assert.ok(html.includes('kc-case-pair-caption'));
+  const hero = clone(example); hero.chapters[0].blocks.find(b => b.type === 'hero-reveal').caption = { en: 'x', fr: 'x' };
+  assert.ok(validateCaseFormat(hero).some(e => e.includes('unknown field "caption" for hero-reveal')));
+});
+
+test('task 11: a cover chapter with an intro shows its title after the opening statement; without it the title stays hidden', () => {
+  const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  const cover = html.slice(html.indexOf('id="chapter-reveal"'), html.indexOf('data-kc-case-chapters'));
+  assert.ok(!cover.includes('kc-case-visually-hidden'), 'the title of "Le projet" is shown');
+  assert.ok(cover.indexOf('kc-case-lead') < cover.indexOf('id="chapter-reveal-title"') && cover.indexOf('id="chapter-reveal-title"') < cover.indexOf('kc-case-intro'));
+  const plain = clone(jane); plain.chapters[0].blocks = plain.chapters[0].blocks.filter(b => !['chapter-intro', 'callout', 'principles-list'].includes(b.type));
+  const hidden = renderCaseContent(plain, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  assert.ok(/<h2 class="kc-case-chapter-title kc-case-visually-hidden" id="chapter-reveal-title">/.test(hidden));
+});
+
+test('task 11: the contents list reads 00 Le projet ... 07 Bilan in French and English', () => {
+  for (const [locale, titles] of [['fr', ['Le projet', 'Campagne', 'Logo et couleurs', 'Design du sac', 'Façons de le porter', 'Direction IA', 'Packaging', 'Bilan']], ['en', ['The project', 'Campaign', 'Logo and colours', 'Bag design', 'Ways to carry', 'AI direction', 'Packaging', 'Outcome']]]) {
+    const html = renderCaseContent(jane, locale, { escapeText: x => x, escapeAttribute: x => x, manifest: {}, layout: 'split' }).html;
+    const items = [...html.matchAll(/<span class="kc-case-side-num" aria-hidden="true">(\d\d)<\/span><span class="kc-case-side-name">([^<]*)<\/span>/g)].map(m => `${m[1]} ${m[2].replace(/ /g, ' ')}`);
+    assert.deepEqual(items, titles.map((t, i) => `0${i} ${t}`));
+  }
+});
+
+test('task 11: English prompts and the quotation are word for word in the built pages (no typography applied to them)', async () => {
+  const prompts = [];
+  for (const chapter of jane.chapters) for (const block of chapter.blocks) {
+    if (block.type === 'ai-episode') prompts.push(...block.steps.map(step => step.prompt));
+    if (block.type === 'prompt-anatomy') prompts.push(block.prompt.text);
+  }
+  assert.equal(prompts.length, 7);
+  const quote = jane.chapters.flatMap(c => c.blocks).find(b => b.type === 'quote').text;
+  for (const locale of ['fr', 'en']) {
+    const html = await janeBuilt(locale);
+    const got = [...html.matchAll(/<p class="kc-ai-prompt" lang="en">([^]*?)<\/p>/g)].map(m => unescape(m[1]));
+    for (const prompt of prompts) assert.ok(got.includes(prompt), `${locale}: ${prompt.slice(0, 60)}`);
+    const q = [...html.matchAll(/<blockquote class="kc-case-quote-text" lang="en"><p>([^]*?)<\/p>/g)].map(m => unescape(m[1]).replace(/ /g, ' '));
+    assert.deepEqual(q, [quote]);
+  }
+});
+
+test('task 11: THE VINE is nowhere in the built pages, the data or the alt texts', async () => {
+  for (const locale of ['fr', 'en']) assert.ok(!/the\s*vine/i.test(await janeBuilt(locale)), locale);
+  assert.ok(!/the\s*vine/i.test(JSON.stringify(jane)));
+});
+
+test('task 11: typography: short words are tied, French punctuation has no ordinary space, no hyphenation by syllables', async () => {
+  const { tieShortWords } = await import('../../scripts/content/case-blocks.mjs');
+  assert.equal(tieShortWords('Le sac et la femme dans un monde pour les autres a an of the sur').replace(/\u00a0/g, '_'), 'Le_sac et_la_femme dans_un_monde pour_les_autres a_an_of_the_sur');
+  assert.equal(tieShortWords('« La douceur sous pression »').replace(/\u00a0/g, '_'), '« La_douceur sous_pression »');
+  // French text nodes of the built page, outside the English prompts: no ordinary space before : ; ? ! and none inside « ».
+  const fr = await janeBuilt('fr');
+  const main = fr.slice(fr.indexOf('<main'), fr.indexOf('</main>')).replace(/<script[^]*?<\/script>/g, '').replace(/<p class="kc-ai-prompt"[^]*?<\/p>/g, '').replace(/<blockquote[^]*?<\/blockquote>/g, '');
+  const nodes = [...main.matchAll(/>([^<>]+)</g)].map(m => unescape(m[1]));
+  assert.deepEqual(nodes.filter(n => / [:;?!]/.test(n) || /« | »/.test(n)), [], 'ordinary spaces before French punctuation');
+  assert.ok(nodes.some(n => /\u202f[:;?!]/.test(n)) && nodes.some(n => /«\u202f/.test(n)), 'the build sets the narrow no-break spaces');
+  const css = await readFile(new URL('../../styles/case-blocks.css', import.meta.url), 'utf8');
+  assert.ok(!/hyphens:\s*auto/.test(css), 'no hyphenation by syllables');
+  assert.ok(/h1, h2, h3, h4, \.kc-case-lead[^{]*\{ text-wrap: balance;/.test(css), 'headings and leads balance their lines');
+});
+
+test('task 11: the cards of "keep exploring" have their own fields in content/projects.json, in both languages', async () => {
+  const { loadProjects, nextErrors } = await import('../../scripts/content/case-data.mjs');
+  const projects = await loadProjects();
+  for (const id of ['tour-de-parole', 'napoli']) for (const locale of ['fr', 'en']) {
+    const card = projects.find(p => p.id === id).locales[locale].caseNext;
+    assert.ok(card.title && card.description && card.tags.length === 3, `${id}/${locale}`);
+  }
+  const broken = structuredClone(projects);
+  delete broken.find(p => p.id === 'napoli').locales.en.caseNext.description;
+  assert.ok(nextErrors(jane, broken).some(e => e.includes('napoli') && e.includes('caseNext')));
+});

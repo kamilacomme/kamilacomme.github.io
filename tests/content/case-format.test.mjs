@@ -113,7 +113,7 @@ test('ai-episode: exactly one "before" and one "after" image, without crop, art 
 
 test('ai-episode: the page has the slider, the folding texts and the window; consecutive episodes are one group', () => {
   const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
-  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode', 'principles-list']);
+  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode', 'two-columns']);
   assert.equal(chapter.blocks[0].span, 6);
   const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
   const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-outcome"'));
@@ -121,7 +121,7 @@ test('ai-episode: the page has the slider, the folding texts and the window; con
   assert.ok(!html.includes('kc-case-lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
   assert.deepEqual([...html.matchAll(/class="kc-ai-title"[^>]*>([^<]*)</g)].map(m => m[1].replace(/\u00a0/g, ' ')),
     ['Sac et lanières', 'Matières : le basalte', 'L\'héroïne', 'Gravité et contact'], 'the order of the rows');
-  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-ai"') && html.lastIndexOf('class="kc-ai"') < html.indexOf('kc-case-principles'), 'title, intro, episodes, principles');
+  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-ai"') && html.lastIndexOf('class="kc-ai"') < html.indexOf('kc-case-cardset'), 'title, intro, episodes, the six learnings');
   assert.equal((html.match(/data-kc-compare>/g) ?? []).length, 4);
   assert.equal((html.match(/<dialog /g) ?? []).length, 4);
   assert.equal((html.match(/class="kc-ai-prompt" lang="en"/g) ?? []).length, 6, 'one prompt box per step');
@@ -932,4 +932,65 @@ test('neighbours of a three-column block: not next to a 6 + 6 block or a four-co
 test('the example page: the conclusion chapter shows the one deliberate bad pair and nothing else of its own', () => {
   const rules = layoutIssues(examplePage, exampleManifest).filter(i => i.chapter === 'conclusion-blocks').map(i => i.rule).sort();
   assert.deepEqual(rules, ['columns3-next-to-text6', 'table-value-long']);
+});
+
+// Task 8 (2026-12-03): the page layout setting "split" | "dock", the fixed column, the AI tabs and the titled card set.
+test('layout: the setting is "split" or "dock", split is the default and needs a cover', async () => {
+  const { layoutOf } = await import('../../scripts/content/case-data.mjs');
+  assert.equal(layoutOf({ id: 'x' }), 'split');
+  assert.equal(layoutOf({ id: 'x', layout: 'dock' }), 'dock');
+  const record = { id: 'jane', file: 'cases/jane.json', status: 'draft', robots: 'noindex, nofollow' };
+  assert.deepEqual(validateCaseIndexRecord({ ...record, layout: 'split' }), []);
+  assert.deepEqual(validateCaseIndexRecord({ ...record, layout: 'dock' }), []);
+  assert.ok(validateCaseIndexRecord({ ...record, layout: 'tabs' }).some(e => e.includes('layout: must be one of split, dock')));
+  const index = await read('../../content/cases.json');
+  assert.equal(index.cases.find(c => c.id === 'jane').layout, undefined, 'Jane takes the default (split)');
+  assert.equal(index.cases.find(c => c.id === 'example').layout, 'dock', 'the example page stays on the dock layout: the block tests and the dock test need its 12-column page');
+});
+
+test('layout dock: the page as it was (bottom dock, carousel of episodes, no fixed column, no tabs)', () => {
+  const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {}, dock: { projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@y.z', label: 'x' }, lang: { href: '/en/cases/jane/', label: 'x', text: 'EN' } }, layout: 'dock' }).html;
+  assert.ok(html.includes('data-kc-dock') && html.includes('data-kc-carousel'));
+  assert.ok(!html.includes('data-kc-side-nav') && !html.includes('data-kc-ai-tablist') && !html.includes('kc-case-ai"'));
+});
+
+test('layout split: one h1, the chapter list inside the fixed column, the AI episodes as tabs, the dock kept for a tablet and a phone', () => {
+  const dock = { projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@y.z', label: 'x' }, lang: { href: '/en/cases/jane/', label: 'x', text: 'EN' } };
+  for (const locale of ['fr', 'en']) {
+    const html = renderCaseContent(jane, locale, { escapeText: x => x, escapeAttribute: x => x, manifest: {}, dock, layout: 'split' }).html;
+    assert.equal((html.match(/<h1 /g) ?? []).length, 1, 'the title once');
+    const text = html.slice(html.indexOf('kc-case-hero-text'), html.indexOf('data-kc-hero-media'));
+    assert.ok(text.includes('<h1 ') && text.includes('data-kc-side-nav'), 'the title and the chapter list share the column');
+    assert.ok(!/Me recruter|Hire me/.test(text), 'no hire button in the column');
+    const links = [...html.matchAll(/data-kc-side-link="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(links, jane.chapters.map(c => c.id), 'every chapter, the cover first');
+    for (const id of links) assert.ok(html.includes(`id="chapter-${id}"`), `the anchor of ${id}`);
+    assert.ok(html.includes('data-kc-dock'), 'the dock stays for a tablet and a phone');
+    assert.equal((html.match(/data-kc-ai-tab>/g) ?? []).length, 4);
+    assert.equal((html.match(/data-kc-ai-panel/g) ?? []).length, 4);
+    assert.ok(/<div class="kc-case-ai-tabs" role="tablist"[^>]* hidden>/.test(html), 'the tab list is hidden until the script turns it on');
+    assert.ok(!html.includes('data-kc-carousel>') || !html.includes('kc-case-episodes-grid" id="kc-case-episodes'), 'no carousel of episodes in the split layout');
+  }
+});
+
+test('two-columns list with a title: a heading and cards whose titles are h4; the title is not for mode compare', () => {
+  const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
+  const block = chapter.blocks.at(-1);
+  assert.equal(block.type, 'two-columns');
+  assert.equal(block.items.length, 6);
+  const html = renderCaseContent(jane, 'en', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  assert.ok(/<h3 class="kc-case-cardset-title">What I learned<\/h3>/.test(html));
+  assert.equal((html.match(/<h4 class="kc-case-item-title"/g) ?? []).length, 6);
+  const bad = clone(jane);
+  const target = bad.chapters.find(c => c.id === 'designing-with-ai').blocks.at(-1);
+  target.mode = 'compare'; target.groups = [{ label: target.title, items: target.items.slice(0, 2) }, { label: target.title, items: target.items.slice(2, 4) }]; delete target.items;
+  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('a title is only for mode "list"')));
+});
+
+test('Jane: the outcome is two tables, "what worked" (3 rows) and "what remains" (5 rows), in both languages', () => {
+  const tables = jane.chapters.find(c => c.id === 'outcome').blocks.filter(b => b.type === 'title-table');
+  assert.deepEqual(tables.map(t => t.rows.length), [3, 5]);
+  assert.deepEqual(tables.map(t => t.title.en), ['What worked', 'What remains']);
+  assert.deepEqual(tables.map(t => t.title.fr), ['Ce qui a fonctionné', 'Ce qui reste']);
+  assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'principles-list')), 'the old list is gone');
 });

@@ -1,4 +1,4 @@
-// Chapter dock QA on /cases/jane/ and /en/cases/jane/ (task 28, docs/case-format.md "Chapter dock").
+// Chapter dock QA on the example page, /cases/example/ and /en/cases/example/ (layout "dock"; CASE=<id> for another case in that layout; task 28, docs/case-format.md "Chapter dock").
 // Usage: start `npm run test:serve`, then `node tests/case/dock-check.cjs [report.json]`.
 // Env: BASE_URL (default http://127.0.0.1:8000), BROWSER=chromium|webkit (default chromium),
 //      CHROME_PATH (chromium only; default macOS Google Chrome).
@@ -15,6 +15,8 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const BROWSER = process.env.BROWSER || 'chromium';
+// The dock belongs to layout "dock" (content/cases.json, `layout`); Jane is "split" on a desktop, so the dock is checked on the example page, which is kept on "dock" (task 8).
+const CASE = process.env.CASE || 'example';
 const SIZES = [[1920, 1080], [1440, 800], [1280, 720], [1194, 834], [1024, 768], [834, 1194], [768, 1024], [430, 932], [393, 852], [360, 740], [320, 640],
   [1279, 720], [767, 900], [600, 900], [599, 900]];
 const failures = [];
@@ -54,7 +56,7 @@ const geometry = () => {
   const type = pw[BROWSER];
   const browser = await type.launch(BROWSER === 'chromium' ? { executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' } : {});
   const render = await import(pathToFileURL(path.join(__dirname, '../../scripts/content/case-render.mjs')).href);
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../../content/cases/jane.json'), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, `../../content/cases/${CASE}.json`), 'utf8'));
 
   for (const lang of ['fr', 'en']) {
     for (const [w, h] of SIZES) {
@@ -64,7 +66,7 @@ const geometry = () => {
       const errors = [];
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', e => errors.push(String(e)));
-      await page.goto(`${BASE}${lang === 'fr' ? '' : '/en'}/cases/jane/`, { waitUntil: 'load' });
+      await page.goto(`${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE}/`, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await settle(page);
 
@@ -153,7 +155,7 @@ const geometry = () => {
     const errors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`${BASE}${lang}/cases/jane/`, { waitUntil: 'load' });
+    await page.goto(`${BASE}${lang}/cases/${CASE}/`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => scrollTo(0, 3000)); await settle(page);
     return { ctx, page, errors };
@@ -228,13 +230,13 @@ const geometry = () => {
       lang: document.querySelector('.kc-case-dock-lang').getBoundingClientRect(), hireBox: document.querySelector('.kc-case-dock-hire').getBoundingClientRect(),
       cur: document.querySelector('[data-kc-dock-link][aria-current]').getAttribute('data-kc-dock-link'),
     }));
-    check(l.hasAttr && l.href === `${other}/cases/jane/`, `${at}: the language link is ${l.href}`);
+    check(l.hasAttr && l.href === `${other}/cases/${CASE}/`, `${at}: the language link is ${l.href}`);
     check(l.label === (lang === '' ? 'Passer en anglais' : 'Switch to French') && l.text === (lang === '' ? 'EN' : 'FR'), `${at}: language label "${l.label}" / text "${l.text}"`);
     check(l.hire === l.navHire && l.hireLabel === l.navHireLabel, `${at}: "Me recruter" does not match the Navbar's link`);
     check(l.hireText === (lang === '' ? 'Me recruter' : 'Hire me'), `${at}: hire text "${l.hireText}"`);
     check(near(l.lang.width, 44) && near(l.lang.height, 44) && near(l.hireBox.height, 44), `${at}: controls are not 44px (${l.lang.width}x${l.lang.height}, ${l.hireBox.height})`);
-    await Promise.all([page.waitForURL(u => u.pathname === `${other}/cases/jane/`, { timeout: 8000 }), page.click('.kc-case-dock-lang')]);
-    check(page.url().endsWith(`${other}/cases/jane/#chapter-${l.cur}`), `${at}: after the language switch the URL is ${page.url()}, expected the anchor #chapter-${l.cur}`);
+    await Promise.all([page.waitForURL(u => u.pathname === `${other}/cases/${CASE}/`, { timeout: 8000 }), page.click('.kc-case-dock-lang')]);
+    check(page.url().endsWith(`${other}/cases/${CASE}/#chapter-${l.cur}`), `${at}: after the language switch the URL is ${page.url()}, expected the anchor #chapter-${l.cur}`);
     await settle(page);
     const t = await page.evaluate(id => document.getElementById('chapter-' + id).getBoundingClientRect().top, l.cur);
     check(t >= -2 && t < 200, `${at}: the paired page does not open on the chapter (top ${t})`);
@@ -263,7 +265,7 @@ const geometry = () => {
     const { ctx, page } = await open('', { width: 1440, height: 800 }, { reducedMotion: 'reduce' });
     check(await page.evaluate(() => !document.querySelector('.kc-case-dock-more') && !document.querySelector('[data-kc-dock-top]')), `${at}: with the flag off the row must not be in the HTML`);
     const html = id => render.renderCaseContent(data, id, { escapeText: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), escapeAttribute: s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'), manifest: {},
-      dock: { projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' }, navMode: 'hide', hire: { href: 'mailto:x@example.com', label: 'x' }, lang: { href: '/en/cases/jane/', label: 'x', text: 'EN' } } }).html;
+      dock: { projectsLink: true, projectsHref: { fr: '/projets/', en: '/en/projects/' }, navMode: 'hide', hire: { href: 'mailto:x@example.com', label: 'x' }, lang: { href: `/en/cases/${CASE}/`, label: 'x', text: 'EN' } } }).html;
     const row = (html('fr').match(/<div class="kc-case-dock-more">[\s\S]*?<\/div>/) || [])[0];
     check(!!row && row.includes('href="/projets/"') && row.includes('Tous les projets') && row.includes('Retour en haut'), `${at}: the rendered row is missing or wrong`);
     const rowEn = (html('en').match(/<div class="kc-case-dock-more">[\s\S]*?<\/div>/) || [])[0];

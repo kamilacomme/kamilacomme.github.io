@@ -1,0 +1,445 @@
+// Split layout QA on /cases/jane/ and /en/cases/jane/ (task 8, docs/case-format.md "Layout").
+// Usage: start `npm run test:serve`, then `node tests/case/split-check.cjs [report.json]`.
+// Env: BASE_URL (default http://127.0.0.1:8000), BROWSER=chromium|webkit (default chromium),
+//      CHROME_PATH (chromium only; default macOS Google Chrome), CASE (default jane; a case in layout "split").
+//
+// Desktop (the desktop profile from a 1100px window; 1280x720, 1440x812, 1920x940, 3200x1600, 1100x800), FR and EN:
+//   no horizontal scroll and no console errors; the fixed column of 4 of 12 columns (tags, the only h1, description, chapter list; no
+//   "Me recruter") stays put while the page scrolls and leaves with the Footer; the chapters stand in the other 8 columns, the margin is
+//   the shared gutter and the 1584px ceiling does not apply; the top of the cover photo is the top of the first tag (the title at a
+//   height of 760 or less); the photo is 100svh - top - 128 high; the opening statement is 64px under it and its first line is on the
+//   first screen; the spacing ladder (title 24 intro, intro 64 frame, block 96 block, chapter 128 chapter, also after the six
+//   learnings); lead 40px, running text 20px (24px from 1600) at line 1.5 and at most 48em; the Navbar is white and on top in every
+//   place (also over the Footer, pill readable); no bottom dock; the chapter links are real anchors with aria-current and a visible
+//   focus; the AI episodes are four tabs under 1600 (ARIA roles, arrows, Home / End) and a 2 x 2 grid from 1600, switching with the
+//   width without a reload; Problem and Method are text; six learnings 2 x 3 without numbers; the outcome tables 4 + 4 columns;
+//   prefers-reduced-motion keeps the page still.
+// Under 1100px, on a tablet and on a phone: the page is as before (no fixed column, no side list, the dock at the bottom, all
+//   episodes shown, no tab list). Layout "dock" is covered by tests/case/dock-check.cjs and tests/content/case-format.test.mjs.
+const pw = require('playwright');
+const fs = require('fs');
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
+const BROWSER = process.env.BROWSER || 'chromium';
+const CASE = process.env.CASE || 'jane';
+const DESKTOP = [[1280, 720], [1440, 812], [1920, 940], [3200, 1600], [1100, 800]];
+const OTHER = [[1099, 800], [1024, 768], [834, 1194], [768, 1024], [430, 932], [390, 844]];
+const failures = [];
+const rows = [];
+const check = (ok, message) => { if (!ok) failures.push(message); };
+const near = (a, b, t = 1.5) => Math.abs(a - b) <= t;
+const settle = p => p.waitForTimeout(350);
+const url = lang => `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE}/`;
+
+async function launch() {
+  if (BROWSER === 'webkit') return pw.webkit.launch();
+  return pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+}
+const scrollTo = async (p, y) => { await p.evaluate(v => window.scrollTo({ top: v, behavior: 'instant' }), y); await settle(p); };
+const scrollToEl = async (p, selector, offset = 0) => {
+  await p.evaluate(([s, o]) => { const e = document.querySelector(s); window.scrollTo({ top: e.getBoundingClientRect().top + scrollY + o, behavior: 'instant' }); }, [selector, offset]);
+  await settle(p);
+};
+
+// Everything the page says about its own geometry at one scroll position.
+const measure = () => {
+  const r = el => el.getBoundingClientRect();
+  const root = document.documentElement;
+  const W = root.clientWidth, H = window.innerHeight;
+  const g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
+  const gap = 24;
+  const col = (W - 2 * g - 11 * gap) / 12;
+  const text = document.querySelector('.kc-case-hero-text');
+  const media = document.querySelector('.kc-case-hero-media');
+  const tags = document.querySelector('.kc-case-tags');
+  const title = document.querySelector('.kc-case-hero .kc-case-title');
+  const desc = document.querySelector('.kc-case-hero-desc');
+  const nav = document.querySelector('.kc-responsive-nav');
+  const lead = document.querySelector('.kc-case-lead');
+  const dock = document.querySelector('[data-kc-dock]');
+  const side = document.querySelector('[data-kc-side-nav]');
+  const visible = el => !!el && getComputedStyle(el).display !== 'none' && r(el).width > 0;
+  const hero = document.querySelector('.kc-case-chapter--hero');
+  return {
+    W, H, g, col, gap,
+    scrollW: root.scrollWidth, scrollX: window.scrollX,
+    layout: root.getAttribute('data-kc-layout'), profile: root.getAttribute('data-kc-profile'),
+    h1s: document.querySelectorAll('h1').length,
+    h1InColumn: !!title && !!text && text.contains(title),
+    textPos: text && getComputedStyle(text).position,
+    text: text && { left: r(text).left, top: r(text).top, right: r(text).right, bottom: r(text).bottom, width: r(text).width },
+    hasHire: !!text && /Me recruter|Hire me/.test(text.textContent),
+    tagsVisible: visible(tags), tagsTop: tags && r(tags).top,
+    titleTop: title && r(title).top, titleSize: title && parseFloat(getComputedStyle(title).fontSize),
+    descSize: desc && parseFloat(getComputedStyle(desc).fontSize), descLine: desc && parseFloat(getComputedStyle(desc).lineHeight),
+    descWidth: desc && r(desc).width,
+    sideVisible: visible(side),
+    media: media && { left: r(media).left, top: r(media).top, right: r(media).right, bottom: r(media).bottom, height: r(media).height, width: r(media).width },
+    lead: lead && { top: r(lead).top, left: r(lead).left, right: r(lead).right, size: parseFloat(getComputedStyle(lead).fontSize) },
+    heroContainer: hero && getComputedStyle(hero).containerType,
+    nav: nav && { top: r(nav).top, bottom: r(nav).bottom, bg: getComputedStyle(nav).backgroundColor, hidden: root.hasAttribute('data-kc-nav-hidden'), vis: getComputedStyle(nav).visibility },
+    pill: (() => { const e = document.querySelector('[data-kc-nav-availability-copy]'); return e && getComputedStyle(e).color; })(),
+    dockShown: visible(dock) && getComputedStyle(dock).visibility !== 'hidden' && getComputedStyle(dock).opacity !== '0',
+    dockDisplay: dock && getComputedStyle(dock).display,
+    lang: (() => { const e = document.querySelector('.kc-language-switch'); return e && { right: r(e).right, w: r(e).width }; })(),
+  };
+};
+
+const luminance = rgb => {
+  const [R, G, B] = (rgb.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+};
+const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+// The vertical ladder of the chapters, measured on element boxes.
+const ladder = () => {
+  const r = el => el.getBoundingClientRect();
+  const top = el => r(el).top + scrollY, bottom = el => r(el).bottom + scrollY;
+  const out = {};
+  const chapter = id => document.getElementById(`chapter-${id}`);
+  const kids = c => [...c.children].filter(e => getComputedStyle(e).position !== 'absolute');
+  // Title to intro, intro to its first frame, block to block (in "campaign": title, intro, photo, pair, photo).
+  const c = chapter('campaign');
+  const k = kids(c);
+  const title = k.find(e => e.classList.contains('kc-case-chapter-title'));
+  out.titleToIntro = top(k[1]) - bottom(title);
+  out.introToFrame = top(k[2]) - bottom(k[1]);
+  out.blockToBlock = top(k[3]) - bottom(k[2]);
+  // Chapter to chapter: the end of the last block to the next title (nature-to-form follows beyond-the-product and the identity).
+  const gapBetween = (a, b) => {
+    const last = kids(chapter(a)).at(-1);
+    const next = chapter(b).querySelector('.kc-case-chapter-title');
+    return top(next) - bottom(last);
+  };
+  out.chapterToChapter = gapBetween('campaign', 'beyond-the-product');
+  // After the six learnings (the AI chapter's last block) the next chapter title is also 128 away.
+  const cards = [...chapter('designing-with-ai').querySelectorAll('.kc-case-cardgrid > li')];
+  out.afterLearnings = top(chapter('outcome').querySelector('.kc-case-chapter-title')) - Math.max(...cards.map(bottom));
+  return out;
+};
+
+const body = () => {
+  const r = el => el.getBoundingClientRect();
+  const root = document.documentElement;
+  const W = root.clientWidth;
+  const g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
+  const col = (W - 2 * g - 11 * 24) / 12;
+  const left = g + 4 * (col + 24), right = W - g, eight = 8 * col + 7 * 24;
+  const out = { left, right, eight, outside: [], sizes: {} };
+  // Everything inside a chapter stands in the 8 columns (the carousel row may run on to the window edge: it is clipped, not counted).
+  for (const el of document.querySelectorAll('.kc-case-chapter .kc-case-block, .kc-case-chapter .kc-case-chapter-title')) {
+    if (el.closest('[data-kc-carousel]')) continue;
+    const b = r(el);
+    if (b.width && (b.left < left - 1.5 || b.right > right + 1.5)) out.outside.push(`${el.className.split(' ').slice(0, 2).join('.')} ${b.left.toFixed(0)}-${b.right.toFixed(0)}`);
+  }
+  const wide = document.querySelector('.kc-case-full[data-wide] .kc-case-frame');
+  out.wide = wide && { width: r(wide).width, left: r(wide).left };
+  const px = (sel, prop = 'fontSize') => [...document.querySelectorAll(sel)].map(e => {
+    const s = getComputedStyle(e);
+    return { size: parseFloat(s[prop]), line: parseFloat(s.lineHeight) / parseFloat(s.fontSize), width: r(e).width, em: parseFloat(s.fontSize) };
+  });
+  out.sizes.intro = px('.kc-case-block--chapter-intro .kc-case-intro');
+  out.sizes.text6 = px('.kc-case-block--text-6 .kc-case-text');
+  out.sizes.card = px('.kc-case-cardgrid .kc-case-text');
+  out.sizes.aiNote = px('.kc-ai-notes .kc-case-text');
+  out.sizes.lead = px('.kc-case-lead');
+  out.sizes.caption = px('.kc-case-caption');
+  out.sizes.setTitle = px('.kc-case-cardset-title');
+  out.sizes.aiTitle = [...document.querySelectorAll('.kc-ai-title')].map(e => ({ size: parseFloat(getComputedStyle(e).fontSize), shown: r(e).width > 2 }));
+  return out;
+};
+
+const aiState = () => {
+  const r = el => el.getBoundingClientRect();
+  const group = document.querySelector('[data-kc-ai]');
+  const list = group.querySelector('[data-kc-ai-tablist]');
+  const tabs = [...group.querySelectorAll('[data-kc-ai-tab]')];
+  const panels = [...group.querySelectorAll('[data-kc-ai-panel]')];
+  const shown = panels.filter(p => !p.hidden && getComputedStyle(p).display !== 'none');
+  return {
+    mode: group.getAttribute('data-kc-ai-mode'),
+    listShown: !list.hidden && getComputedStyle(list).display !== 'none',
+    listRole: list.getAttribute('role'),
+    tabs: tabs.map(t => ({ role: t.getAttribute('role'), sel: t.getAttribute('aria-selected'), idx: t.tabIndex, ctl: t.getAttribute('aria-controls'), left: r(t).left, w: r(t).width, top: r(t).top, text: t.textContent })),
+    panels: panels.map(p => ({ id: p.id, role: p.getAttribute('role'), by: p.getAttribute('aria-labelledby'), hidden: p.hidden || getComputedStyle(p).display === 'none' })),
+    shown: shown.length,
+    rects: shown.map(p => ({ left: r(p).left, top: r(p).top, w: r(p).width, h: r(p).height })),
+    // Only the episodes on screen: a hidden episode is not measured and unfolds when it is shown.
+    foldedHeads: shown.reduce((n, e) => n + e.querySelectorAll('.kc-ai-notes button[aria-expanded]').length, 0),
+    hiddenNotes: shown.reduce((n, e) => n + e.querySelectorAll('.kc-ai-notes .kc-acc-panel[hidden]').length, 0),
+    active: document.activeElement && document.activeElement.id,
+  };
+};
+
+async function desktopChecks(browser, lang, [w, h]) {
+  const at = `${lang} ${w}x${h}`;
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  p.on('pageerror', e => errors.push(String(e)));
+  await p.goto(url(lang), { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await settle(p);
+  const m = await p.evaluate(measure);
+  check(m.profile === 'desktop' && m.layout === 'split', `${at}: profile ${m.profile}, layout ${m.layout}`);
+  check(m.scrollW <= m.W, `${at}: horizontal scroll (${m.scrollW} > ${m.W})`);
+  check(m.h1s === 1 && m.h1InColumn, `${at}: ${m.h1s} h1 on the page, in the fixed column: ${m.h1InColumn}`);
+  check(m.textPos === 'fixed', `${at}: the column is ${m.textPos}, not fixed`);
+  check(!m.hasHire, `${at}: the column has a "Me recruter" button`);
+  check(m.heroContainer === 'normal', `${at}: the cover chapter is a size container (${m.heroContainer}); a fixed column inside would scroll`);
+  // Column: left at the gutter, 4 columns wide.
+  const col4 = 4 * m.col + 3 * m.gap;
+  check(near(m.text.left, m.g) && near(m.text.width, col4, 2), `${at}: column left ${m.text.left}, width ${m.text.width} (gutter ${m.g}, 4 columns ${col4.toFixed(1)})`);
+  check(m.text.bottom <= m.H - m.g + 1 && near(m.text.bottom, m.H - m.g, 1.5), `${at}: the column ends ${m.H - m.text.bottom}px above the window bottom (margin ${m.g})`);
+  // Photo: in the 8 columns, the margin on the right is the gutter, top = first tag.
+  const left8 = m.g + 4 * (m.col + m.gap);
+  check(near(m.media.left, left8) && near(m.media.right, m.W - m.g), `${at}: photo ${m.media.left}-${m.media.right}, expected ${left8.toFixed(1)}-${m.W - m.g} (8 columns, no 1584px ceiling)`);
+  const firstTop = m.tagsVisible ? m.tagsTop : m.titleTop;
+  check(h <= 760 ? !m.tagsVisible : m.tagsVisible, `${at}: tags shown ${m.tagsVisible} at height ${h}`);
+  check(near(m.media.top, firstTop, 2), `${at}: photo top ${m.media.top} is not the top of the first ${m.tagsVisible ? 'tag' : 'title'} (${firstTop})`);
+  check(near(m.media.top, m.nav.bottom + m.g - 2, 1.5), `${at}: photo top ${m.media.top} is not Navbar bottom ${m.nav.bottom} + margin ${m.g} - 2`);
+  check(near(m.media.height, h - m.media.top - 128, 1.5), `${at}: photo height ${m.media.height}, expected ${h - m.media.top - 128}`);
+  check(near(m.lead.top - m.media.bottom, 64, 1.5), `${at}: photo to the opening statement is ${m.lead.top - m.media.bottom}px (64)`);
+  check(m.lead.size === 40, `${at}: lead is ${m.lead.size}px (40)`);
+  const firstLine = await p.evaluate(() => { const e = document.querySelector('.kc-case-lead'); const range = document.createRange(); range.selectNodeContents(e); const rect = range.getClientRects()[0]; return { bottom: rect.bottom, H: innerHeight }; });
+  check(firstLine.bottom <= firstLine.H, `${at}: the first line of the opening statement ends at ${firstLine.bottom} below the window (${firstLine.H})`);
+  check(m.titleSize === (h <= 760 ? 32 : 40), `${at}: page title ${m.titleSize}px`);
+  const run = w >= 1600 ? 24 : 20;
+  check(m.descSize === run && near(m.descLine / m.descSize, 1.5, 0.01), `${at}: description ${m.descSize}px / ${(m.descLine / m.descSize).toFixed(2)} (${run}px / 1.5)`);
+  check(m.sideVisible, `${at}: the chapter list is hidden`);
+  check(m.nav.top === 0 && /rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(m.nav.bg), `${at}: Navbar top ${m.nav.top}, background ${m.nav.bg}`);
+  check(!m.dockShown && m.dockDisplay === 'none', `${at}: the dock is there (display ${m.dockDisplay})`);
+  check(!!m.lang && m.lang.w > 0, `${at}: the language switch is missing`);
+
+  // Content: 8 columns, text sizes, ladder.
+  const b = await p.evaluate(body);
+  check(b.outside.length === 0, `${at}: content outside the 8 columns: ${b.outside.slice(0, 4).join('; ')}`);
+  check(b.wide && near(b.wide.width, b.eight, 2) && near(b.wide.left, b.left, 1.5), `${at}: wide photo ${JSON.stringify(b.wide)}, expected width ${b.eight.toFixed(1)}`);
+  for (const key of ['intro', 'text6']) for (const s of b.sizes[key]) {
+    check(s.size === run && near(s.line, 1.5, 0.01), `${at}: ${key} ${s.size}px / ${s.line.toFixed(2)} (${run}px / 1.5)`);
+    check(s.width <= 48 * s.em + 1, `${at}: ${key} is ${s.width.toFixed(0)}px wide, over 48em (${48 * s.em})`);
+  }
+  check(b.sizes.intro.length > 0 && b.sizes.text6.length > 0, `${at}: no chapter intro / text found`);
+  for (const s of b.sizes.card) check(s.size === 16, `${at}: card text ${s.size}px (16)`);
+  for (const s of b.sizes.aiNote) check(s.size === 16, `${at}: episode note ${s.size}px (16)`);
+  for (const s of b.sizes.caption) check(s.size === 14, `${at}: caption ${s.size}px (14)`);
+  check(b.sizes.setTitle.length === 1 && b.sizes.setTitle[0].size === 32, `${at}: the heading of the learnings is ${JSON.stringify(b.sizes.setTitle)}`);
+  const lad = await p.evaluate(ladder);
+  check(near(lad.titleToIntro, 24, 1.5), `${at}: title to intro ${lad.titleToIntro.toFixed(1)} (24)`);
+  check(near(lad.introToFrame, 64, 1.5), `${at}: intro to the first frame ${lad.introToFrame.toFixed(1)} (64)`);
+  check(near(lad.blockToBlock, 96, 1.5), `${at}: block to block ${lad.blockToBlock.toFixed(1)} (96)`);
+  check(near(lad.chapterToChapter, 128, 1.5), `${at}: chapter to chapter ${lad.chapterToChapter.toFixed(1)} (128)`);
+  check(near(lad.afterLearnings, 128, 1.5), `${at}: the last row of the six learnings to the next chapter title is ${lad.afterLearnings.toFixed(1)} (128)`);
+
+  // The column stays while the page scrolls; the Navbar stays and is white; the list marks the current chapter.
+  await scrollToEl(p, '#chapter-identity', 200);
+  const mid = await p.evaluate(measure);
+  check(near(mid.text.top, m.text.top, 1) && near(mid.text.left, m.text.left, 1), `${at}: the column moved while scrolling (${m.text.top} -> ${mid.text.top})`);
+  check(mid.nav.top === 0 && !mid.nav.hidden && mid.nav.vis === 'visible', `${at}: Navbar top ${mid.nav.top}, hidden ${mid.nav.hidden}`);
+  check(!mid.dockShown, `${at}: the dock shows in the middle of the page`);
+  const cur = await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link][aria-current]')].map(a => a.dataset.kcSideLink));
+  check(cur.length === 1 && cur[0] === 'identity', `${at}: current chapter ${JSON.stringify(cur)}, expected identity`);
+  // Footer: the column leaves with it, the Navbar stays white, the pill is readable.
+  await scrollTo(p, await p.evaluate(() => document.documentElement.scrollHeight));
+  const end = await p.evaluate(measure);
+  const footerTop = await p.evaluate(() => document.getElementById('contact').getBoundingClientRect().top);
+  check(end.text.bottom <= footerTop - end.g + 2.5, `${at}: at the Footer the column ends at ${end.text.bottom}, the Footer starts at ${footerTop}`);
+  check(/rgb\(255, 255, 255\)/.test(end.nav.bg) && !end.nav.hidden, `${at}: over the Footer the Navbar is ${end.nav.bg}`);
+  check(end.pill && contrast(end.pill, 'rgb(255, 255, 255)') >= 4.5, `${at}: the pill text ${end.pill} on white has contrast ${end.pill ? contrast(end.pill, 'rgb(255, 255, 255)').toFixed(2) : '?'}`);
+  // A page at the end also fits: no horizontal scroll.
+  check(end.scrollW <= end.W, `${at}: horizontal scroll at the end`);
+
+  // Chapter links: real anchors, one current chapter, keyboard.
+  const links = await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link]')].map(a => ({ href: a.getAttribute('href'), ok: !!document.getElementById(a.getAttribute('href').slice(1)), tag: a.tagName })));
+  check(links.length === 8 && links.every(l => l.tag === 'A' && l.ok && /^#chapter-/.test(l.href)), `${at}: chapter links ${JSON.stringify(links)}`);
+  await scrollTo(p, 0);
+  await p.focus('[data-kc-side-link="campaign"]');
+  await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab');
+  const focus = await p.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return { id: a.dataset.kcSideLink, outline: s.outlineStyle, w: parseFloat(s.outlineWidth) }; });
+  check(focus.id === 'campaign' && focus.outline !== 'none' && focus.w >= 2, `${at}: the chapter link has no visible focus (${JSON.stringify(focus)})`);
+  await p.keyboard.press('Enter');
+  // A smooth scroll ends when the position stays the same for a while (WebKit is slower than Chromium).
+  { let last = -1, still = 0; for (let i = 0; i < 100 && still < 4; i++) { await p.waitForTimeout(100); const y = await p.evaluate(() => scrollY); still = y === last ? still + 1 : 0; last = y; } }
+  const after = await p.evaluate(() => ({ top: document.querySelector('#chapter-campaign .kc-case-chapter-title').getBoundingClientRect().top, cur: [...document.querySelectorAll('[data-kc-side-link][aria-current]')].map(a => a.dataset.kcSideLink), tags: document.querySelector('.kc-case-tags') ? document.querySelector('.kc-case-tags').getBoundingClientRect().top : 0 }));
+  check(near(after.top, m.media.top, 3), `${at}: after the link the chapter title is at ${after.top}, the photo / tag line is ${m.media.top}`);
+  check(after.cur.length === 1 && after.cur[0] === 'campaign', `${at}: after the link the current chapter is ${JSON.stringify(after.cur)}`);
+
+  rows.push({ at, column: m.text, photo: m.media, lead: m.lead, ladder: lad, titleToIntro: lad.titleToIntro });
+  check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
+async function aiChecks(browser, lang) {
+  const at = `${lang} AI`;
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  p.on('pageerror', e => errors.push(String(e)));
+  await p.goto(url(lang), { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await scrollToEl(p, '[data-kc-ai]', -250);
+  let s = await p.evaluate(aiState);
+  check(s.mode === 'tabs' && s.listShown && s.listRole === 'tablist', `${at} 1440: mode ${s.mode}, tab list shown ${s.listShown}`);
+  check(s.tabs.length === 4 && s.tabs.every(t => t.role === 'tab'), `${at}: four tabs with role tab`);
+  check(s.tabs.every((t, i) => near(t.w, s.tabs[0].w, 1) && (i === 0 || t.left > s.tabs[i - 1].left)), `${at}: the four tabs are one row of equal widths`);
+  check(s.shown === 1 && s.panels.filter(x => !x.hidden)[0].role === 'tabpanel', `${at}: ${s.shown} episodes shown in tabs`);
+  check(s.tabs[0].sel === 'true' && s.tabs[0].idx === 0 && s.tabs.slice(1).every(t => t.sel === 'false' && t.idx === -1), `${at}: roving tabindex / aria-selected ${JSON.stringify(s.tabs.map(t => [t.sel, t.idx]))}`);
+  check(s.panels.every(x => !x.role || x.by), `${at}: a tab panel has no aria-labelledby`);
+  check(s.foldedHeads === 0 && s.hiddenNotes === 0, `${at}: Problem / Method are folded (${s.foldedHeads} buttons, ${s.hiddenNotes} hidden)`);
+  // The title of the episode is hidden visually in tabs and the shown episode has its frame and text side by side.
+  const t0 = await p.evaluate(() => [...document.querySelectorAll('.kc-ai-title')].map(e => e.getBoundingClientRect().width > 2));
+  check(t0.every(v => !v), `${at}: an episode title is visible in tabs`);
+  const sideBySide = await p.evaluate(() => { const a = document.querySelector('[data-kc-ai-panel]:not([hidden])'); const m = a.querySelector('.kc-ai-media').getBoundingClientRect(), c = a.querySelector('.kc-ai-copy').getBoundingClientRect(); return { mediaRight: m.right, copyLeft: c.left, mediaW: m.width, copyW: c.width }; });
+  check(sideBySide.copyLeft >= sideBySide.mediaRight && near(sideBySide.mediaW, sideBySide.copyW, 6), `${at}: episode media ${sideBySide.mediaW} and text ${sideBySide.copyW} are not 4 + 4 columns side by side`);
+  // Keyboard: Tab reaches the selected tab, arrows move and select, Home / End.
+  await p.focus('[data-kc-ai-tab]');
+  await p.keyboard.press('ArrowRight');
+  s = await p.evaluate(aiState);
+  check(s.tabs[1].sel === 'true' && s.active === s.tabs[1].ctl.replace(/-(\d)$/, '-tab-$1') && s.shown === 1 && !s.panels[1].hidden, `${at}: ArrowRight did not select and focus the second tab (${JSON.stringify(s.tabs.map(t => t.sel))}, focus ${s.active})`);
+  await p.keyboard.press('End');
+  s = await p.evaluate(aiState);
+  check(s.tabs[3].sel === 'true' && !s.panels[3].hidden, `${at}: End did not select the last tab`);
+  await p.keyboard.press('ArrowRight');
+  s = await p.evaluate(aiState);
+  check(s.tabs[0].sel === 'true', `${at}: ArrowRight after the last tab did not wrap to the first`);
+  await p.keyboard.press('ArrowLeft');
+  s = await p.evaluate(aiState);
+  check(s.tabs[3].sel === 'true', `${at}: ArrowLeft before the first tab did not wrap to the last`);
+  await p.keyboard.press('Home');
+  s = await p.evaluate(aiState);
+  check(s.tabs[0].sel === 'true' && s.shown === 1, `${at}: Home did not select the first tab`);
+  const tabStops = await p.evaluate(() => [...document.querySelectorAll('[data-kc-ai-tab]')].filter(t => t.tabIndex >= 0).length);
+  check(tabStops === 1, `${at}: ${tabStops} tab stops in the tab list (1)`);
+  await p.click('[data-kc-ai-tab]:nth-child(3)');
+  s = await p.evaluate(aiState);
+  check(s.tabs[2].sel === 'true' && s.shown === 1 && !s.panels[2].hidden, `${at}: a click did not select the third tab`);
+  await settle(p);
+  s = await p.evaluate(aiState);
+  check(s.foldedHeads === 0 && s.hiddenNotes === 0, `${at}: after a tab change Problem / Method are folded (${s.foldedHeads} buttons, ${s.hiddenNotes} hidden)`);
+  // 1599 -> 1600 -> 1599 without a reload: tabs / 2 x 2 / tabs, the chosen tab is kept.
+  await p.setViewportSize({ width: 1600, height: 900 }); await settle(p);
+  s = await p.evaluate(aiState);
+  check(s.mode === 'grid' && !s.listShown && s.shown === 4, `${at} 1600: mode ${s.mode}, list shown ${s.listShown}, ${s.shown} episodes`);
+  check(s.panels.every(x => !x.role && !x.by), `${at} 1600: tab roles remain on the episodes`);
+  const lefts = [...new Set(s.rects.map(r => Math.round(r.left)))], tops = [...new Set(s.rects.map(r => Math.round(r.top)))];
+  check(lefts.length === 2 && tops.length === 2, `${at} 1600: the episodes are not 2 x 2 (${lefts.length} columns, ${tops.length} rows)`);
+  check(s.rects.every(r => near(r.w, s.rects[0].w, 1)) && near(s.rects[0].h, s.rects[1].h, 2) && near(s.rects[2].h, s.rects[3].h, 2), `${at} 1600: the 2 x 2 cells are not equal ${JSON.stringify(s.rects)}`);
+  const t1 = await p.evaluate(() => [...document.querySelectorAll('.kc-ai-title')].map(e => ({ size: parseFloat(getComputedStyle(e).fontSize), shown: e.getBoundingClientRect().width > 2 })));
+  check(t1.every(t => t.size === 24 && t.shown), `${at} 1600: episode titles ${JSON.stringify(t1)} (24, shown)`);
+  const stacked = await p.evaluate(() => { const a = document.querySelector('[data-kc-ai-panel]'); return a.querySelector('.kc-ai-copy').getBoundingClientRect().top >= a.querySelector('.kc-ai-media').getBoundingClientRect().bottom - 1; });
+  check(stacked, `${at} 1600: in the 2 x 2 grid the text is not under its frame`);
+  await p.setViewportSize({ width: 1599, height: 900 }); await settle(p);
+  s = await p.evaluate(aiState);
+  check(s.mode === 'tabs' && s.listShown && s.shown === 1 && s.tabs[2].sel === 'true', `${at} 1599 again: mode ${s.mode}, ${s.shown} shown, tab ${s.tabs.map(t => t.sel)}`);
+  // A narrow desktop window (1100) in tabs too; below 1100 every episode is shown.
+  await p.setViewportSize({ width: 1100, height: 900 }); await settle(p);
+  s = await p.evaluate(aiState);
+  check(s.mode === 'tabs' && s.shown === 1, `${at} 1100: mode ${s.mode}`);
+  await p.setViewportSize({ width: 1099, height: 900 }); await settle(p);
+  s = await p.evaluate(aiState);
+  check(s.mode === 'off' && !s.listShown && s.shown === 4 && s.panels.every(x => !x.role), `${at} 1099: mode ${s.mode}, list ${s.listShown}, ${s.shown} shown`);
+  check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
+  await ctx.close();
+}
+
+async function conclusionChecks(browser, lang) {
+  const at = `${lang} conclusions`;
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(url(lang), { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await settle(p);
+  const c = await p.evaluate(() => {
+    const r = el => el.getBoundingClientRect();
+    const set = document.querySelector('.kc-case-cardset');
+    const cards = [...set.querySelectorAll('.kc-case-cardgrid > li')];
+    const tables = [...document.querySelectorAll('#chapter-outcome .kc-case-ttable')];
+    const root = document.documentElement, W = root.clientWidth, g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
+    const col = (W - 2 * g - 11 * 24) / 12, left8 = g + 4 * (col + 24);
+    return {
+      heading: set.querySelector('.kc-case-cardset-title').textContent, level: set.querySelector('.kc-case-cardset-title').tagName,
+      itemLevels: [...new Set(cards.map(li => li.firstElementChild.tagName))],
+      n: cards.length, lefts: [...new Set(cards.map(li => Math.round(r(li).left)))], tops: [...new Set(cards.map(li => Math.round(r(li).top)))],
+      numbers: document.querySelectorAll('.kc-case-nrow-num').length, principles: document.querySelectorAll('.kc-case-principles').length,
+      headingTop: r(set.querySelector('.kc-case-cardset-title')).bottom, firstCardTop: r(cards[0]).top,
+      tables: tables.map(t => ({ title: t.querySelector('.kc-case-ttable-title').textContent, titleLeft: r(t.querySelector('.kc-case-ttable-title')).left, tableLeft: r(t.querySelector('.kc-case-table')).left, tableRight: r(t.querySelector('.kc-case-table')).right, rows: t.querySelectorAll('.kc-case-table-row').length })),
+      left8, col, g, W,
+    };
+  });
+  check(c.n === 6 && c.lefts.length === 2 && c.tops.length === 3, `${at}: the learnings are ${c.n} cards in ${c.lefts.length} columns and ${c.tops.length} rows (6, 2, 3)`);
+  check(c.level === 'H3' && c.itemLevels.length === 1 && c.itemLevels[0] === 'H4', `${at}: heading ${c.level}, item titles ${c.itemLevels}`);
+  check(/^(What I learned|Ce que j.ai appris)$/.test(c.heading), `${at}: heading "${c.heading}"`);
+  check(c.numbers === 0 && c.principles === 0, `${at}: numbers (${c.numbers}) or the old list (${c.principles}) are still on the page`);
+  check(near(c.firstCardTop - c.headingTop, 32, 2), `${at}: heading to the cards ${(c.firstCardTop - c.headingTop).toFixed(1)} (32)`);
+  check(c.tables.length === 2 && c.tables.every(t => near(t.titleLeft, c.left8, 1.5)), `${at}: outcome tables ${JSON.stringify(c.tables)}`);
+  const half = (c.W - c.g - c.left8 - 24) / 2 + 24;
+  check(c.tables.every(t => near(t.tableLeft, c.left8 + half, 2) && near(t.tableRight, c.W - c.g, 1.5)), `${at}: the table rows are not in the right 4 columns (left ${c.tables.map(t => t.tableLeft)}, expected ${(c.left8 + half).toFixed(1)})`);
+  check(c.tables[0].rows === 3 && c.tables[1].rows === 5, `${at}: rows ${c.tables.map(t => t.rows)} (3, 5)`);
+  await ctx.close();
+}
+
+async function motionChecks(browser, lang) {
+  const at = `${lang} reduced motion`;
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 812 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(url(lang), { waitUntil: 'load' });
+  await settle(p);
+  const m = await p.evaluate(() => ({
+    behavior: getComputedStyle(document.documentElement).scrollBehavior,
+    words: [...document.querySelectorAll('.kc-case-lead-word')].every(w => getComputedStyle(w).opacity === '1'),
+    lead: document.documentElement.classList.contains('kc-lead-on'),
+  }));
+  check(m.behavior === 'auto', `${at}: scroll-behavior is ${m.behavior} (auto)`);
+  check(m.words && !m.lead, `${at}: the opening statement is not at full strength`);
+  await p.click('[data-kc-side-link="identity"]');
+  await settle(p);
+  const y = await p.evaluate(() => scrollY);
+  check(y > 500, `${at}: the chapter link did not move the page (${y})`);
+  await ctx.close();
+}
+
+async function otherChecks(browser, lang, [w, h]) {
+  const at = `${lang} ${w}x${h}`;
+  const phone = w < 500;
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100 && w !== 1099 ? true : false, isMobile: phone });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  p.on('pageerror', e => errors.push(String(e)));
+  await p.goto(url(lang), { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await settle(p);
+  const m = await p.evaluate(measure);
+  check(m.scrollW <= m.W, `${at}: horizontal scroll (${m.scrollW} > ${m.W})`);
+  check(m.textPos !== 'fixed', `${at}: the column is fixed under 1100px / on a tablet / on a phone`);
+  check(!m.sideVisible, `${at}: the chapter list of the column shows`);
+  check(m.h1s === 1, `${at}: ${m.h1s} h1`);
+  check(m.heroContainer !== 'normal', `${at}: the cover chapter lost its container`);
+  check(!/rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(m.nav.bg), `${at}: the Navbar is solid (${m.nav.bg}); it was transparent here`);
+  check(near(m.media.left, m.g) || w >= 1080, `${at}: photo left ${m.media.left}`);
+  await scrollTo(p, Math.round(h * 0.8));
+  const dock = await p.evaluate(() => { const d = document.querySelector('[data-kc-dock]'); const s = getComputedStyle(d); return { display: s.display, shown: d.hasAttribute('data-visible'), pos: s.position }; });
+  check(dock.display !== 'none' && dock.shown && dock.pos === 'fixed', `${at}: the bottom dock ${JSON.stringify(dock)}`);
+  const ai = await p.evaluate(() => { const g = document.querySelector('[data-kc-ai]'); const l = g.querySelector('[data-kc-ai-tablist]'); return { list: !l.hidden && getComputedStyle(l).display !== 'none', mode: g.getAttribute('data-kc-ai-mode'), shown: [...g.querySelectorAll('[data-kc-ai-panel]')].filter(e => !e.hidden && getComputedStyle(e).display !== 'none').length, roles: g.querySelectorAll('[role=tabpanel]').length }; });
+  check(!ai.list && ai.shown === 4 && ai.roles === 0, `${at}: AI episodes ${JSON.stringify(ai)} (all four shown, no tabs)`);
+  check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
+  rows.push({ at, nav: m.nav.bg, dock, ai });
+  await ctx.close();
+}
+
+(async () => {
+  const browser = await launch();
+  try {
+    for (const lang of ['fr', 'en']) {
+      for (const size of DESKTOP) await desktopChecks(browser, lang, size);
+      await aiChecks(browser, lang);
+      await conclusionChecks(browser, lang);
+      await motionChecks(browser, lang);
+      for (const size of OTHER) await otherChecks(browser, lang, size);
+    }
+  } finally { await browser.close(); }
+  if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ failures, rows }, null, 2));
+  if (failures.length) { console.error(`${failures.length} failure(s):\n${failures.map(f => ` - ${f}`).join('\n')}`); process.exit(1); }
+  console.log(`split-check (${BROWSER}): all checks passed on ${rows.length} runs, FR and EN.`);
+})().catch(e => { console.error(e); process.exit(2); });

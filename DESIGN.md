@@ -171,7 +171,7 @@ A 12-column grid with a 24px gutter on desktop and tablet, 4 columns and a 16px 
 
 Responsive behaviour follows the active profile (mobile under 500px; tablet up to 1080px or touch devices up to 1366px; otherwise desktop), not width alone. A composition that cannot fit grows and scrolls; it does not shrink its text. Case-study blocks are laid out from the width of their own container (one column, two, then one per frame), so they behave the same in any column; only the full-screen hero follows the screen.
 
-A fixed navigation bar (72px) sits above everything, with a fixed 44px language switch at the bottom-right gutter. Tap targets are at least 44px.
+On a case page the logo in the Navbar is a link to the homepage. A fixed navigation bar (72px) sits above everything, with a fixed 44px language switch at the bottom-right gutter. Tap targets are at least 44px.
 
 ## Elevation & Depth
 
@@ -227,7 +227,11 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Setting:** `layout` of the case in `content/cases.json`, `split` (default) or `dock`. `dock` is the page with the chapter dock below; `split` is the desktop layout from a 1100px window in the desktop profile (a tablet, a phone and anything narrower keep the dock page). Details: `docs/case-format.md`, "Layout".
 - **Split:** a fixed column of 4 of the 12 columns at the page margin (cover tags, page title 40px (32px at a height of 760px or less), description, chapter list; no hire button) and the chapters in the other 8. The 1584px ceiling (`--layout-max`) does not apply: the page follows the window. The Navbar is always on top and white. The top of the cover photo is the top of the first tag (2 x margin + 38px); the photo is `100svh - top - 128px` high, the opening statement is 64px under it and 40px.
 - **Case running text (temporary exception to the scale):** chapter intros, texts and the description in the column are 20px, 24px from a 1600px window, line 1.5, at most 48em. Tokens `--kc-case-run-size`, `--kc-case-run-line`, `--kc-case-run-measure` (`styles/case-tokens.css`); Body stays 16px for captions, episode texts, cards and tables.
+- **Chapter list:** the current chapter is marked by weight 600 and Ink only, with the hairline dividers, hover and focus kept; no line under it, no background.
 - **AI episodes in split:** four tabs under 1600px (two columns each), a 2 x 2 grid from 1600px (episode title 24px); Problem and Method as text.
+
+### Case "keep exploring" block
+- Before the Footer of a case page that has `next`: a heading "Continuer à explorer." (Title 32px, phone 24) and two project cards, 6 + 6 columns (one column on a phone). A card is one link: a 4:3 photo with the 4px radius, the name in Title 24px, the tags as a 14px Slate caption. Distances follow the case ladder (chapter to block 128px, 96px on a phone; heading to cards 32px; 80px above the Footer). In the split layout it takes all 12 columns.
 
 ### Case chapter dock
 - **Style:** a dark panel (Ink fill, 8px radius), fixed at the bottom centre, 24px above the window edge, 58px high. Its width is whole columns of the page grid and never depends on the chapter title: 4 columns (5–8) from 1280px, 6 columns (4–9) from 768px, 8 columns (3–10) from 600px, all 4 columns on a phone. Left to right: the current chapter (number in white at 65%, tabular figures, then the title on one line, cut with an ellipsis; one button that opens the list), a 44px square language button, the pink "Me recruter" button (not on a phone), and a 2px reading-progress line along the bottom edge. A 16px chevron after the title shows that the button opens the list, and turns over while the list is open. Every control is 44px high.

@@ -207,6 +207,15 @@ Task 8 (2026-12-03). The page layout of a desktop case page is a setting of the 
 - **Learnings and outcome**: `two-columns` mode `list` takes an optional `title` (the cards stand under an h3 heading of 32px, their titles are h4; 6 cards = 2 x 3, no numbers); the outcome is two `title-table` blocks (the title in the left 4 of the 8 columns, the rows in the right 4).
 - QA: `node tests/case/split-check.cjs [report.json]` (`BROWSER=webkit` for WebKit), then `node --test tests/content/case-format.test.mjs`.
 
+## Follow-up of task 8 (task 9, 2026-12-03)
+
+- **AI episodes on a tablet and a phone**: the group `.kc-case-ai` and its grid are styled for every profile in `styles/case-split.css` (one column, the block step `--kc-case-gap-block` between episodes: 96px, phone 64px). The split task had styled them only for the desktop and the episodes touched; `tests/case/split-check.cjs` now measures the gap on every non-desktop size.
+- **Chapter list of the split column**: the current chapter is marked by weight 600 and the Ink colour only (no line, no background).
+- **Phone**: the outcome photo `jane-outcome-photo-close-face` has an art-directed vertical frame (`art`, source `jane studio close face vertical.png`, 1122 x 1402); a tablet and a desktop keep the horizontal one. The chapter dock stands above the language circle (z-index 520 over 510) and covers it while shown.
+- **Upright tablet** (tablet profile, 600-1099px, portrait): 48px from the bottom of the Navbar buttons to the title; title and description, the photo, the tags in one row 24px under the photo (`hero.js` folds the rest into "+N", never a second row), the opening statement 64px below; the language circle is hidden (the dock keeps the language link). A tablet held sideways and a desktop are as before.
+- **"Keep exploring"**: setting `next` in the case file, two different project ids of `content/projects.json` (shape checked by `validate-case-data.mjs`, existence by `content:check` and the build). Rendered before the Footer, outside the chapter container, by `case-render.mjs`; styles `styles/case-next.css`. Title "Continuer à explorer." / "Continue exploring." (h2, 32px, phone 24); two cards 6 + 6 (phone one column): the project's phone photo at 4:3, radius 4, the name (24px) and its tags as a caption (14px, Slate); one card = one link (new tab, noopener, the ticket's accessible name, visible focus). Distances: chapter to block 128px (phone 96), heading to cards 32, card to card the block step on a phone, 80 above the Footer. In the split layout the block takes all 12 columns, the fixed column leaves before it (`side.js`), and the dock hides when it comes in (`dock.js`); the Navbar then returns when the Footer reaches the top of the window, not before.
+- **Logo**: on every case page "Kamila Comme" is a link to the homepage (`/`, `/en/`) with an accessible name and a visible focus; its look is unchanged.
+
 ## Chapter dock
 
 The chapter menu is a dark panel fixed at the bottom of the window (task 28). The `chapter-menu` block stays in the data as the marker: the dock lists the chapters after it, numbered `01`, `02`… in order.

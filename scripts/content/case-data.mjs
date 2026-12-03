@@ -27,6 +27,17 @@ export async function loadDock() {
 /** "split" or "dock" (content/cases.json, `layout` of the case; default split). */
 export const layoutOf = record => record.layout ?? DEFAULT_CASE_LAYOUT;
 
+/** The projects of the portfolio the "next" setting of a case may name (content/projects.json). */
+export async function loadProjects() {
+  return JSON.parse(await readFile(path.join(root, 'content/projects.json'), 'utf8')).projects;
+}
+
+/** Errors of the "next" setting of a case: every id must be a project of the portfolio. */
+export function nextErrors(data, projects) {
+  const known = new Set(projects.map(project => project.id));
+  return (Array.isArray(data?.next) ? data.next : []).filter(id => !known.has(id)).map(id => `case ${data.id} next: "${id}" is not a project id of content/projects.json (${[...known].join(', ')})`);
+}
+
 export async function assetExists(caseId, name, format = 'webp') {
   if (format === 'svg') {
     try { await access(path.join(root, 'assets/cases', caseId, `${name}.svg`)); return true; } catch { return false; }
@@ -52,6 +63,7 @@ export async function checkCases() {
   const errors = [];
   const warnings = [];
   const summary = { draft: 0, publish: 0, preview: 0 };
+  const projects = await loadProjects();
   errors.push(...validateDock(JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8')).dock));
   for (const { record, data } of await loadCases()) {
     if (!record.file) {
@@ -64,6 +76,7 @@ export async function checkCases() {
     if (layoutOf(record) === 'split' && !data.chapters?.some(c => c.blocks?.some(block => block.type === 'hero-reveal'))) {
       errors.push(`cases.json ${record.id}: layout "split" needs a hero-reveal block (its title, tags and description fill the fixed column); use "layout": "dock" or add a cover`);
     }
+    errors.push(...nextErrors(data, projects));
     warnings.push(...caseWarnings(data));
     if (record.status === 'publish') errors.push(...await publicationErrors(data));
     summary[record.status] = (summary[record.status] ?? 0) + 1;

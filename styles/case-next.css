@@ -1,0 +1,67 @@
+/* "Keep exploring" before the Footer of a case page (task 9, 2026-12-03; setting `next` in the case file, markup in
+   scripts/content/case-render.mjs, data from content/projects.json). A heading (Title 32px, phone 24) and two cards: a 4:3 photo
+   with the 4px radius, the project's name (Title 24px) and its tags as a caption (Body 14px, Slate). Two cards 6 + 6 on a desktop
+   and a tablet, one column on a phone. The block takes all 12 columns, also in the split layout (it stands outside the chapter
+   container; the fixed column leaves before it, scripts/case/side.js, and the dock hides, scripts/case/dock.js). Distances follow
+   the case ladder: chapter to block 128px (phone 96), card to card the block step, 80px above the Footer. One card = one link,
+   like the tickets of the homepage (new tab, noopener, visible focus). Loaded only by pages that have `next`. */
+.kc-case-next {
+  box-sizing: border-box;
+  padding: var(--kc-case-gap-chapter) var(--kc-page-gutter-x) var(--space-10);
+  max-width: calc(var(--layout-max, 1584px) + 2 * var(--kc-page-gutter-x));
+  margin-inline: auto;
+}
+.kc-case-chapters:has(+ .kc-case-next) > .kc-case-chapter:last-child { padding-bottom: 0; }
+.kc-case-next-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-tablet);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: pretty;
+}
+:root[data-kc-profile="mobile"] .kc-case-next-title { font-size: var(--kc-type-project-mobile); }
+.kc-case-next-list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter-wide);
+  row-gap: var(--kc-case-gap-block);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-case-next-list > li { grid-column: span 6; min-width: 0; }
+:root[data-kc-profile="mobile"] .kc-case-next-list { grid-template-columns: minmax(0, 1fr); column-gap: var(--space-2); }
+:root[data-kc-profile="mobile"] .kc-case-next-list > li { grid-column: 1; }
+.kc-case-next-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); }
+.kc-case-next-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+}
+.kc-case-next-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.kc-case-next-name {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-mobile);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+}
+.kc-case-next-tags {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--kc-type-body);
+  line-height: var(--kc-case-caption-line);
+  color: var(--text-muted);
+}
+.kc-case-next-card:hover .kc-case-next-name { text-decoration: underline; text-underline-offset: 4px; }
+.kc-case-next-card:focus-visible { outline: 2px solid var(--text-default); outline-offset: 4px; }

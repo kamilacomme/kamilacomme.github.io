@@ -224,6 +224,15 @@
   .kc-case-hero-media { grid-column: 1 / -1; grid-row: calc(3 + var(--r)); height: auto; aspect-ratio: 3 / 2; margin-top: var(--space-1); }
 }
 
+/* A tablet held upright (task 9): 48px under the bottom of the Navbar buttons (centred in the 72px bar, 44px high), then the title and the description, the photo, and the tags in ONE row 24px
+   under the photo (scripts/case/hero.js folds what does not fit into "+N"); the opening statement follows 64px below as usual.
+   A tablet held sideways and a desktop keep the layout above. */
+@media (min-width: 600px) and (max-width: 1099px) and (orientation: portrait) {
+  :root[data-kc-profile="tablet"] .kc-case-chapter--hero { padding-top: calc((72px * var(--kc-nav-scale, 1) + 44px) / 2 + var(--space-6)); }
+  :root[data-kc-profile="tablet"] .kc-case-hero-media { grid-row: calc(2 + var(--r)); }
+  :root[data-kc-profile="tablet"] .kc-case-tags { grid-column: 1 / -1; grid-row: calc(3 + var(--r)); margin-top: var(--space-1); }
+}
+
 /* The tops of the title and the description line up (cap height of the first line) where the browser can trim the
    half-leading above them; elsewhere they stay aligned on the first baseline (set above). */
 @supports (text-box: trim-start cap alphabetic) {

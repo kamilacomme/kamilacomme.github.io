@@ -212,9 +212,6 @@
         895
       ]
     },
-    "jane-identity-logo-construction": {
-      "format": "svg"
-    },
     "jane-identity-logo-horizontal": {
       "format": "svg"
     },
@@ -335,6 +332,14 @@
         1024,
         1600,
         2400
+      ]
+    },
+    "jane-outcome-photo-close-face-vertical": {
+      "width": 1122,
+      "height": 1402,
+      "widths": [
+        640,
+        1024
       ]
     },
     "jane-outcome-photo-forest-standing": {

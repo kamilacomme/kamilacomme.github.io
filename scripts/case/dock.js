@@ -30,6 +30,7 @@
   var links = Array.prototype.slice.call(dock.querySelectorAll("[data-kc-dock-link]"));
   var sections = links.map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); });
   var footer = document.querySelector("[data-kc-footer-root]");
+  var nextBlock = document.querySelector("[data-kc-next]"); // "keep exploring" (task 9): the dock hides when it comes into view, like in the Footer
   var navbar = document.querySelector(".kc-responsive-nav");
   // The Navbar rule is one attribute, read at every update: hide (default), keep or down.
   function modeNow() { return dock.getAttribute("data-nav-mode") || "hide"; }
@@ -89,15 +90,20 @@
     }
     if (modeNow() !== mode) { mode = modeNow(); layout(); return; }
     var y = window.scrollY, vh = window.innerHeight;
-    var atEnd = !!footer && footer.getBoundingClientRect().top < vh - FOOTER_GAP;
+    var atFooter = !!footer && footer.getBoundingClientRect().top < vh - FOOTER_GAP;
+    var atEnd = atFooter || (!!nextBlock && nextBlock.getBoundingClientRect().top < vh - FOOTER_GAP);
     var visible = y > vh * SHOW_AT && !atEnd;
+    // The Navbar (transparent) returns when the Footer reaches the top of the window: before that it would stand on the last chapter or on
+    // the "keep exploring" cards (task 9).
+    var navH = navbar ? navbar.offsetHeight : 72;
+    var navAway = y > vh * SHOW_AT && !(!!footer && footer.getBoundingClientRect().top <= navH);
     if (visible !== shown) {
       shown = visible;
       if (visible) dock.setAttribute("data-visible", ""); else { dock.removeAttribute("data-visible"); if (isOpen()) setOpen(false); }
     }
     // Top Navbar by the setting.
     if (mode === "keep") setNavHidden(false);
-    else if (!visible) setNavHidden(false);
+    else if (!navAway) setNavHidden(false);
     else if (mode === "hide") setNavHidden(true);
     else if (y > lastY + 4) setNavHidden(true);
     else if (y < lastY - 4) setNavHidden(false);

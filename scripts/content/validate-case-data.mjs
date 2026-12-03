@@ -295,6 +295,10 @@ export function validateCaseFormat(data, { id } = {}) {
   if (data.schemaVersion !== 1) report.add('schemaVersion', 'must be 1');
   if (id !== undefined && data.id !== id) report.add('id', `must equal the index id "${id}"`);
   if (typeof data.id !== 'string' || !KEBAB.test(data.id)) report.add('id', 'must be latin kebab-case');
+  // The block "keep exploring" before the Footer: two other projects of the portfolio by id (content/projects.json; existence is checked by content:check).
+  if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length === 2 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && data.next[0] !== data.next[1])) {
+    report.add('next', 'must be a list of two different project ids, e.g. ["tour-de-parole", "napoli"]');
+  }
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
     for (const locale of LOCALES) if (typeof data.approval[locale] !== 'boolean') report.add(`approval.${locale}`, 'must be true or false');

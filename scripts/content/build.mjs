@@ -4,7 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { layoutOf, loadCases, loadDock } from './case-data.mjs';
+import { layoutOf, loadCases, loadDock, loadProjects, nextErrors } from './case-data.mjs';
 import { renderCaseContent } from './case-render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -355,6 +355,9 @@ async function buildCasePage({ record, data }, locale) {
     .replaceAll('{{navLabel}}', escapeAttribute(locale === 'fr' ? 'Navigation principale' : 'Main navigation'))
     .replaceAll('{{navHireLabel}}', escapeAttribute(hireLabel))
     // Section links return to the homepage; Contact stays on this page's own Footer.
+    // The logo is a link to the homepage on every case page (looks as before; visible focus and a name: styles/case.css).
+    .replace(/^(\s*)(<span style="display: inline-flex; align-items: flex-start;[^\n]*?<\/span><\/span>)/m, (_, space, logo) =>
+      `${space}<a class="kc-case-logo-link" tabindex="0" href="${homeRoute}" aria-label="${escapeAttribute(locale === 'fr' ? 'Kamila Comme — retour à l’accueil' : 'Kamila Comme — back to the homepage')}">${logo}</a>`)
     .replace('href="#projets"', `href="${homeRoute}#projets"`)
     .replace('href="#apropos"', `href="${homeRoute}#apropos"`);
   if (!html.includes('{{navbar}}')) throw new Error('Missing shared navbar slot in templates/case.html');
@@ -387,11 +390,12 @@ async function buildCasePage({ record, data }, locale) {
   // Layout of the page (content/cases.json, `layout`): "split" adds the fixed column and the AI tabs; "dock" is the page with the bottom dock only.
   const layout = data ? layoutOf(record) : null;
   const splitModule = layout === 'split' ? ['split'] : [];
+  const nextModule = data?.next ? ['next'] : [];
   // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
   const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...lead, ...dockModule, ...conclusions, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
   const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...lead, ...dockModule,
     ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
@@ -409,7 +413,15 @@ async function buildCasePage({ record, data }, locale) {
     lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'Passer en anglais' : 'Switch to French', text: other.toUpperCase() },
   };
   if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
-  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout }) : null;
+  // The "keep exploring" cards: the two projects named by `next`, their title, tags, link, accessible name and photo from content/projects.json.
+  const projects = data?.next ? await loadProjects() : [];
+  if (data?.next) { const bad = nextErrors(data, projects); if (bad.length) throw new Error(bad.join('\n')); }
+  const nextProjects = (data?.next ?? []).map(id => {
+    const project = projects.find(item => item.id === id);
+    const text = project.locales[locale];
+    return { id, title: text.title, tags: text.tags, href: project.url, label: text.accessibility.card, image: project.presentations.mobile.media.find(item => item.element === 'img').src };
+  });
+  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;
   const content = `${header}${rendered ? rendered.html : grid}`;
   html = html.replace('{{caseContent}}', () => content);

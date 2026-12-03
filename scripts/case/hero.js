@@ -9,12 +9,18 @@
 (function () {
   'use strict';
   var MAX_ROWS = 2;
+  // A tablet held upright shows the tags in one row under the photo (styles/case-blocks.css); everywhere else two rows.
+  function maxRows() {
+    var root = document.documentElement;
+    var upright = window.matchMedia && window.matchMedia('(min-width: 600px) and (max-width: 1099px) and (orientation: portrait)').matches;
+    return upright && root.getAttribute('data-kc-profile') === 'tablet' ? 1 : MAX_ROWS;
+  }
 
   function initTags(list) {
     var items = Array.prototype.slice.call(list.children);
     if (items.length < 2) return;
     var expanded = false;
-    var width = -1;
+    var width = -1, shownRows = 0;
     function rows() {
       var tops = {};
       for (var i = 0; i < items.length; i += 1) if (!items[i].hidden) tops[items[i].offsetTop] = true;
@@ -30,8 +36,9 @@
     }
     function fit() {
       width = list.clientWidth;
+      shownRows = maxRows();
       clear();
-      if (expanded || rows() <= MAX_ROWS) return;
+      if (expanded || rows() <= maxRows()) return;
       var li = document.createElement('li');
       li.className = 'kc-case-tags-more';
       var button = document.createElement('button');
@@ -41,7 +48,7 @@
       list.appendChild(li);
       var hidden = 0;
       button.textContent = '+0';
-      while (rows() > MAX_ROWS && hidden < items.length - 1) {
+      while (rows() > maxRows() && hidden < items.length - 1) {
         items[items.length - 1 - hidden].hidden = true;
         hidden += 1;
         button.textContent = '+' + hidden;
@@ -57,6 +64,8 @@
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    // The tags' parent has no box on a tablet (display: contents), so the observer cannot see it: a resize or a turn of the tablet refolds too.
+    window.addEventListener('resize', function () { if (list.clientWidth !== width || maxRows() !== shownRows) fit(); });
     if (window.ResizeObserver) {
       // The tags are folded on the next frame, outside the observer's callback: folding changes the height, and doing that inside
       // the callback ends the loop with "ResizeObserver loop completed with undelivered notifications" in Safari.

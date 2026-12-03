@@ -6,7 +6,8 @@
  * - Publishes the Navbar's real height as --kc-split-nav; the top of the first tag and of the first photo is set from it.
  * - Marks the current chapter in the chapter list with aria-current="location": the last chapter whose top is above 40% of the
  *   window height (the first one before that).
- * - Moves the column up with the Footer (--kc-side-lift): once the Footer's top enters the window the column leaves with it.
+ * - Moves the column up with the next full-width block (--kc-side-lift): once the top of "keep exploring" (else of the Footer) enters
+ *   the window the column leaves with it.
  * Only on the desktop profile from a 1100px window; elsewhere it does nothing and the column's list stays hidden (CSS).
  * The links are plain anchors: without this script they still work, the current chapter is just not marked.
  */
@@ -17,7 +18,8 @@
   var links = Array.prototype.slice.call(document.querySelectorAll("[data-kc-side-link]"));
   var sections = links.map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); });
   var navbar = document.querySelector(".kc-responsive-nav");
-  var footer = document.getElementById("contact") || document.querySelector("[data-kc-footer-root]");
+  // The column leaves before the block that takes all 12 columns: "keep exploring" when the page has it, else the Footer.
+  var footer = document.querySelector("[data-kc-next]") || document.getElementById("contact") || document.querySelector("[data-kc-footer-root]");
   var current = -1, raf = 0;
   // Safari does not stop on plain links with Tab: the chapter links are explicit tab stops (as in the dock).
   links.forEach(function (link) { link.tabIndex = 0; });

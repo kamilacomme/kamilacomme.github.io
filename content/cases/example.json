@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "example",
+  "next": ["tour-de-parole", "napoli"],
   "approval": {
     "en": false,
     "fr": false

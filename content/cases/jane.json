@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jane",
+  "next": ["tour-de-parole", "napoli"],
   "approval": {
     "en": true,
     "fr": true
@@ -928,7 +929,7 @@
           "type": "image-full",
           "side": "right",
           "image": {
-            "src": "jane-outcome-photo-close-face",
+            "art": { "horizontal": "jane-outcome-photo-close-face", "vertical": "jane-outcome-photo-close-face-vertical" },
             "alt": {
               "en": "Close portrait of Jane lying down, the burgundy bag resting above her face.",
               "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."

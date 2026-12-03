@@ -6,8 +6,8 @@
 import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
-  fr: { menu: 'Chapitres', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
-  en: { menu: 'Chapters', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
+  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
+  en: { menu: 'Chapters', next: 'Continue exploring.', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
 // The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
@@ -23,7 +23,7 @@ export const chapterAnchor = id => `chapter-${id}`;
  * Returns {html, ownsTitle}. A case with a hero-reveal block gets its page title (h1)
  * from that block; otherwise the page builder adds the plain case header.
  */
-export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout = 'dock' }) {
+export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout = 'dock', nextProjects = [] }) {
   const ui = UI[locale];
   // Layout "split" (task 8): on a desktop the cover's title, tags and description and the chapter list stand in a fixed column
   // of 4 columns and the chapters scroll in the other 8 (styles/case-split.css, scripts/case/side.js). The markup also
@@ -128,8 +128,17 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     return `<div class="kc-case-dock" data-kc-dock data-nav-mode="${escapeAttribute(dock.navMode)}">\n<div class="kc-case-dock-box">\n${bar}\n${list}\n</div>\n</div>`;
   };
 
+  // "Keep exploring" (task 9): two other projects before the Footer, outside the chapter container so that in the split layout it
+  // takes all 12 columns. One card = one link, like the tickets of the homepage (new tab, noopener, the card's accessible name).
+  const next = !nextProjects.length ? '' : `\n<section class="kc-case-next" aria-labelledby="kc-case-next-title" data-kc-next>`
+    + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
+    + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
+      + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async"></span>`
+      + `<span class="kc-case-next-name">${escapeText(card.title)}</span><span class="kc-case-next-tags">${escapeText(card.tags.join(', '))}</span></a></li>`).join('')
+    + `</ul></section>`;
+
   // Everything after the menu marker sits in one container: the chapters the dock lists, and the dock itself.
-  if (menuIndex < 0) return { html: data.chapters.map(chapter).join('\n'), ownsTitle };
+  if (menuIndex < 0) return { html: `${data.chapters.map(chapter).join('\n')}${next}`, ownsTitle };
   const before = data.chapters.slice(0, menuIndex + 1).map(chapter).join('\n');
-  return { html: `${before}\n<div class="kc-case-chapters" data-kc-case-chapters>\n${menu()}\n${listed.map(chapter).join('\n')}\n</div>`, ownsTitle };
+  return { html: `${before}\n<div class="kc-case-chapters" data-kc-case-chapters>\n${menu()}\n${listed.map(chapter).join('\n')}\n</div>${next}`, ownsTitle };
 }

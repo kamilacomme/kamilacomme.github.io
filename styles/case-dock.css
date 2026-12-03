@@ -5,7 +5,7 @@
    columns under 600px. The width never depends on the title: a long one is cut with an ellipsis. */
 .kc-case-dock {
   position: fixed;
-  z-index: 450; /* under the Navbar (500) and the language circle (510) */
+  z-index: 520; /* above the Navbar (500) and the language circle (510): the dock covers the circle, all its buttons work while it is shown */
   left: 0;
   right: 0;
   bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));

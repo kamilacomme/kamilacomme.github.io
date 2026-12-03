@@ -72,3 +72,12 @@ body.kc-case-page .kc-responsive-nav {
 body.kc-case-page .kc-language-switch {
   right: calc(max(var(--kc-page-gutter-x, 32px), (100% - var(--layout-max, 1584px)) / 2) + env(safe-area-inset-right, 0px));
 }
+
+/* The logo of the Navbar is a link to the homepage on case pages (task 9): it looks as before; it has a visible focus and a name. */
+.kc-case-logo-link { display: inline-flex; color: inherit; text-decoration: none; border-radius: var(--radius); pointer-events: auto; }
+.kc-case-logo-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+/* A tablet held upright: the language circle is hidden (the language stays in the chapter dock). Accepted by Kamila as temporary. */
+@media (min-width: 600px) and (orientation: portrait) {
+  :root[data-kc-profile="tablet"] body.kc-case-page .kc-language-switch { display: none; }
+}

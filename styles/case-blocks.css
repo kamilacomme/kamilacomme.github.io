@@ -271,6 +271,7 @@
   padding: 0 var(--space-1);
   text-align: center;
   line-height: 1.2;
+  white-space: nowrap;
   border-radius: 50%;
   background: var(--white);
   color: var(--text-default);

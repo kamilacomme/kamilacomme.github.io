@@ -6,8 +6,8 @@
 import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
-  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', view: 'Voir le projet', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
-  en: { menu: 'Chapters', next: 'Continue exploring.', view: 'View project', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
+  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', view: 'Ouvrir', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
+  en: { menu: 'Chapters', next: 'Continue exploring.', view: 'Open', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
 // The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
@@ -41,7 +41,8 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
 
   const numberOf = i => String(i).padStart(2, '0');
   // The chapter list of the fixed column: plain links to every chapter, the cover's chapter first ("00").
-  const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-label="${escapeAttribute(ui.menu)}" data-kc-side-nav><ol class="kc-case-side-list">`
+  const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-labelledby="kc-case-side-title" data-kc-side-nav>`
+    + `<p class="kc-case-side-title" id="kc-case-side-title">${escapeText(ui.contents)}</p><ol class="kc-case-side-list">`
     + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
       `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
       + `<span class="kc-case-side-num" aria-hidden="true">${numberOf(i)}</span><span class="kc-case-side-name">${escapeText(t.text)}</span></a></li>`).join('')

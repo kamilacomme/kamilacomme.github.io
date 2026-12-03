@@ -1028,7 +1028,7 @@ test('next: the block takes its data from the projects and each card is one link
     assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('one, two</span>'));
     assert.ok(!/<a [^>]*>[^]*<a /.test(block.replace(/<\/a>/, '</a>\n').split('\n')[0]), 'no link inside a link');
     assert.ok(block.includes('alt=""'));
-    assert.ok(block.includes('data-cursor-label="Voir le projet"'), 'the cursor label of the card');
+    assert.ok(block.includes('data-cursor-label="Ouvrir"'), 'the cursor label of the card');
   }
   assert.ok(renderCaseContent(jane, 'en', { ...args, nextProjects: cards }).html.includes('Continue exploring.'));
   assert.ok(!renderCaseContent(jane, 'en', args).html.includes('data-kc-next'), 'no cards, no block');

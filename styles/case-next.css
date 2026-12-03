@@ -63,6 +63,6 @@
   line-height: var(--kc-case-caption-line);
   color: var(--text-muted);
 }
-/* No hover effect on the text or the photo (the global dimming of links, base-and-accessibility.css, is cancelled here): over a card a mouse shows the white round cursor of the cover with "Voir le projet" (scripts/case/hero.js). */
+/* No hover effect on the text or the photo (the global dimming of links, base-and-accessibility.css, is cancelled here): over a card a mouse shows the white round cursor of the cover with "Ouvrir" (scripts/case/hero.js). */
 .kc-case-next-card:hover { opacity: 1; }
 .kc-case-next-card:focus-visible { outline: 2px solid var(--text-default); outline-offset: 4px; }

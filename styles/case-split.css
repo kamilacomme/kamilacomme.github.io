@@ -91,7 +91,7 @@
     display: flex;
     gap: var(--space-2);
     align-items: baseline;
-    padding: var(--space-1) 0;
+    padding: var(--space-1) 12px;
     border-bottom: 1px solid var(--border-subtle);
     font-family: var(--font-body);
     font-size: var(--kc-type-body);
@@ -101,8 +101,19 @@
   }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-num { flex: none; inline-size: 2ch; font-variant-numeric: tabular-nums; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:hover { color: var(--text-default); }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { color: var(--text-default); font-weight: 600; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { color: var(--text-default); font-weight: 600; background-color: var(--kc-case-toc-current-bg); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  /* "Sommaire" / "Contents": a visible name of the list (not a heading), 12px in like the rows. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-title {
+    margin: 0 0 var(--space-1);
+    padding-inline: 12px;
+    font-family: var(--font-body);
+    font-size: var(--label-size);
+    line-height: 18px;
+    letter-spacing: var(--label-track);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
   /* A short window: no tags, the title 32px, a denser list. */
   @media (max-height: 760px) {
     :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text { gap: var(--space-2); }

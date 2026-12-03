@@ -326,7 +326,37 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(cur.length === 1 && cur[0] === 'identity', `${at}: current chapter ${JSON.stringify(cur)}, expected identity`);
   // The chapter list marks the current chapter by weight and colour only: no line under it.
   const curStyle = await p.evaluate(() => { const a = document.querySelector('[data-kc-side-link][aria-current]'); const s = getComputedStyle(a), o = getComputedStyle(document.querySelector('[data-kc-side-link]:not([aria-current])')); return { shadow: s.boxShadow, weight: s.fontWeight, color: s.color, otherWeight: o.fontWeight, bg: s.backgroundColor, ink: getComputedStyle(document.body).getPropertyValue('--text-default') }; });
-  check(curStyle.shadow === 'none' && curStyle.weight === '600' && curStyle.otherWeight !== '600' && /rgba\(0, 0, 0, 0\)|transparent/.test(curStyle.bg), `${at}: the current chapter is marked by ${JSON.stringify(curStyle)}`);
+  check(curStyle.shadow === 'none' && curStyle.weight === '600' && curStyle.otherWeight !== '600' && curStyle.bg === 'rgb(248, 247, 248)', `${at}: the current chapter is marked by ${JSON.stringify(curStyle)} (weight 600, background #f8f7f8, no line)`);
+  // The list has a visible name ("Sommaire" / "Contents": a label, not a heading), 12px in, full-width dividers, and fits in the column.
+  const toc = await p.evaluate(() => {
+    const r = el => el.getBoundingClientRect(), cs = el => getComputedStyle(el);
+    const nav = document.querySelector('[data-kc-side-nav]'), title = nav.querySelector('.kc-case-side-title'), list = nav.querySelector('.kc-case-side-list'), link = nav.querySelector('.kc-case-side-link');
+    const col = document.querySelector('.kc-case-hero-text'), desc = document.querySelector('.kc-case-hero-desc'), tags = document.querySelector('.kc-case-tags'), h1 = document.querySelector('.kc-case-hero .kc-case-title');
+    const labelled = document.getElementById(nav.getAttribute('aria-labelledby'));
+    return { text: title.textContent, tag: title.tagName, size: cs(title).fontSize, line: cs(title).lineHeight, upper: cs(title).textTransform, track: cs(title).letterSpacing, color: cs(title).color, mb: cs(title).marginBottom, pl: cs(title).paddingLeft, pr: cs(title).paddingRight,
+      linkPl: cs(link).paddingLeft, linkPr: cs(link).paddingRight, linkW: r(link).width, listW: r(list).width, labelledBy: labelled === title, navLabel: nav.getAttribute('aria-label'), navHeadings: nav.querySelectorAll('h1,h2,h3,h4,h5,h6').length, h1s: document.querySelectorAll('h1').length,
+      overflow: col.scrollHeight - col.clientHeight, navTop: r(nav).top, above: Math.max(r(desc).bottom, r(h1).bottom, tags && getComputedStyle(tags).display !== 'none' ? r(tags).bottom : 0), listBottom: r(list).bottom, colBottom: r(col).bottom };
+  });
+  check(toc.text === (lang === 'fr' ? 'Sommaire' : 'Contents') && toc.tag === 'P' && toc.labelledBy && toc.navLabel === null, `${at}: the list name ${JSON.stringify([toc.text, toc.tag, toc.labelledBy, toc.navLabel])}`);
+  check(toc.size === '12px' && toc.line === '18px' && toc.upper === 'uppercase' && near(parseFloat(toc.track), 0.48, 0.02) && toc.mb === '8px' && toc.pl === '12px' && toc.pr === '12px', `${at}: the list name style ${JSON.stringify([toc.size, toc.line, toc.upper, toc.track, toc.mb, toc.pl, toc.pr])}`);
+  check(toc.linkPl === '12px' && toc.linkPr === '12px' && near(toc.linkW, toc.listW, 1), `${at}: rows ${toc.linkPl}/${toc.linkPr} in, width ${toc.linkW} of ${toc.listW}`);
+  check(contrast(toc.color, 'rgb(255, 255, 255)') >= 4.5, `${at}: the list name colour ${toc.color}`);
+  check(toc.navHeadings === 0 && toc.h1s === 1, `${at}: the list name is a heading (${toc.navHeadings}) or h1 count changed (${toc.h1s})`);
+  check(toc.overflow <= 1 && toc.navTop >= toc.above, `${at}: the list overlaps the title / description / tags or is cut (overflow ${toc.overflow}, list top ${toc.navTop}, text bottom ${toc.above})`);
+  check(toc.listBottom <= toc.colBottom + 1, `${at}: the list ends below the column (${toc.listBottom} > ${toc.colBottom})`);
+  // The grey follows the scroll up and down; the focus ring is seen on the grey row.
+  const seq = [];
+  for (const id of ['identity', 'designing-with-ai', 'campaign', 'reveal']) {
+    await scrollToEl(p, id === 'reveal' ? '.kc-case-hero' : `#chapter-${id}`, id === 'reveal' ? -9999 : 120);
+    seq.push(await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link]')].filter(a => getComputedStyle(a).backgroundColor === 'rgb(248, 247, 248)').map(a => a.dataset.kcSideLink + (a.hasAttribute('aria-current') ? '*' : ''))));
+  }
+  check(JSON.stringify(seq) === JSON.stringify([['identity*'], ['designing-with-ai*'], ['campaign*'], ['reveal*']]), `${at}: the grey row while scrolling down then up ${JSON.stringify(seq)}`);
+  await scrollToEl(p, '#chapter-identity', 120);
+  await p.focus('[data-kc-side-link][aria-current]');
+  await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab');
+  const gf = await p.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { cur: a.hasAttribute('aria-current'), bg: s.backgroundColor, outline: s.outlineStyle, w: parseFloat(s.outlineWidth), color: s.outlineColor }; });
+  check(gf.cur && gf.bg === 'rgb(248, 247, 248)' && gf.outline !== 'none' && gf.w >= 2, `${at}: focus on the grey row ${JSON.stringify(gf)}`);
+  await scrollTo(p, 0);
   // "Keep exploring": all 12 columns, the column leaves before it.
   await nextChecks(p, at, w, lang, { split: true });
   const lifted = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(); return { colBottom: col.bottom }; });
@@ -344,7 +374,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   const cb = await p.evaluate(() => { const r = document.querySelector('.kc-case-next-media').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   await p.mouse.move(cb[0] - 8, cb[1]); await p.mouse.move(cb[0], cb[1]); await p.waitForTimeout(250);
   const c2 = await p.evaluate(() => { const card = document.querySelector('.kc-case-next-card'); const n = card.querySelector('.kc-case-next-name'), t = card.querySelector('.kc-case-next-tags'); return { cursors: [...document.querySelectorAll('.kc-case-cursor')].filter(c => c.hasAttribute('data-on')).map(c => c.textContent), underline: [n, t].map(e => getComputedStyle(e).textDecorationLine), opacity: getComputedStyle(card).opacity, img: getComputedStyle(card.querySelector('img')).filter, imgOpacity: getComputedStyle(card.querySelector('img')).opacity, label: card.getAttribute('data-cursor-label') }; });
-  check(c2.cursors.length === 1 && c2.cursors[0] === (lang === 'fr' ? 'Voir le projet' : 'View project') && c2.label === c2.cursors[0], `${at}: the card cursor is ${JSON.stringify(c2.cursors)}`);
+  check(c2.cursors.length === 1 && c2.cursors[0] === (lang === 'fr' ? 'Ouvrir' : 'Open') && c2.label === c2.cursors[0], `${at}: the card cursor is ${JSON.stringify(c2.cursors)}`);
   check(c2.underline.every(u => u === 'none') && c2.opacity === '1' && c2.img === 'none' && c2.imgOpacity === '1', `${at}: a hovered card changes: ${JSON.stringify(c2)}`);
   await p.mouse.move(5, 300);
   // Footer: the column leaves with it, the Navbar stays white, the pill is readable.

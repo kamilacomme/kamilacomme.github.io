@@ -47,3 +47,8 @@
 @media (min-width: 1600px) {
   :root { --kc-case-run-size: 24px; }
 }
+:root {
+  /* Background of the current chapter in the split layout's contents list (task 10, Kamila 2026-12-03). The same value as the
+     Navbar pill (--kc-nav-pill-bg of styles/static-nav.css, local to .kc-static-nav); it is not a palette primitive. */
+  --kc-case-toc-current-bg: #f8f7f8;
+}

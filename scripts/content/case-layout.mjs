@@ -360,7 +360,7 @@ export function layoutIssues(data, manifest = {}) {
           if (before.length) add('intro-after-media', null, `the chapter intro comes after ${before.map(x => x.type).join(', ')}; the title is far above it and nothing stands at its left`);
           break;
         }
-        case 'sequence': checkRows(block.images ?? [], 'sequence'); if (block.caption) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'caption'); break;
+        case 'sequence': checkRows(block.images ?? [], 'sequence'); if (block.caption) checkText(block.span ?? TEXT_MAX, 12, 'caption'); break; // task 12: the caption of a row may run the whole width of it, like the caption of a palette
         case 'detail-grid': checkRows((block.items ?? []).map(item => ({ ...(item?.image ?? {}), caption: item?.text })), 'detail grid'); break;
         case 'outcome-montage': checkRows(block.images ?? [], 'montage'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;
         case 'logo-showcase': checkRows(block.images ?? [], 'logos'); if (block.text) checkText(block.span ?? TEXT_MAX, TEXT_MAX, 'text'); break;

@@ -387,7 +387,7 @@ async function buildCasePage({ record, data }, locale) {
   // The prompt-anatomy block (task 11) only needs the side window; its stylesheet and script are its own (case-prompt, anatomy).
   const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : has('prompt-anatomy') ? ['drawer'] : [];
   const promptModule = has('prompt-anatomy') || has('quote') ? ['prompt'] : [];
-  const lead = has('lead') ? ['lead'] : [];
+  const lead = has('lead') || has('quote') ? ['lead'] : [];
   const dockModule = has('chapter-menu') ? ['dock'] : [];
   // Layout of the page (content/cases.json, `layout`): "split" adds the fixed column and the AI tabs; "dock" is the page with the bottom dock only.
   const layout = data ? layoutOf(record) : null;

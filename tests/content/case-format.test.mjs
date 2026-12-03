@@ -118,7 +118,7 @@ test('ai-episode: the page has the slider, the folding texts and the window; con
   const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
   const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-beyond-the-product"'));
   assert.equal((html.match(/class="kc-case-episodes"/g) ?? []).length, 1);
-  assert.ok(!html.includes('kc-case-lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
+  assert.ok(!html.includes('kc-case-block--lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
   assert.deepEqual([...html.matchAll(/class="kc-ai-title"[^>]*>([^<]*)</g)].map(m => m[1].replace(/\u00a0/g, ' ')),
     ['Sac et anses', 'Matière : le basalte', 'Visage et bijoux', 'Gravité et contact'], 'the order of the rows');
   assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('kc-case-anat') && html.indexOf('kc-case-anat') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'title, intro, anatomy of a prompt, then the episodes');
@@ -383,19 +383,31 @@ test('Jane: the eight chapters of task 11 and the whole page have no layout issu
   assert.deepEqual(jane.chapters.map(c => c.title.fr), ['Le projet', 'Campagne', 'Logo et couleurs', 'Design du sac', 'Façons de le porter', 'Direction IA', 'Packaging', 'Bilan']);
   assert.deepEqual(types('reveal'), ['hero-reveal', 'lead', 'chapter-intro', 'callout', 'principles-list', 'chapter-menu']);
   assert.deepEqual(types('campaign'), ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
-  assert.deepEqual(types('identity'), ['chapter-intro', 'logo-showcase', 'logo-showcase', 'principles-list', 'palette-swatches', 'image-pair']);
+  assert.deepEqual(types('identity'), ['chapter-intro', 'logo-showcase', 'principles-list', 'palette-swatches', 'image-full', 'image-pair']);
   assert.deepEqual(types('nature-to-form'), ['chapter-intro', 'image-row-3', 'image-full']);
   assert.deepEqual(types('multiple-forms'), ['chapter-intro', 'image-pair', 'image-pair']);
   assert.deepEqual(types('beyond-the-product'), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
   assert.deepEqual(types('outcome'), ['chapter-intro', 'image-pair', 'image-full', 'principles-list']);
   // The wide key frames: 10 columns, alternate sides, no caption.
   const wide = jane.chapters.flatMap(c => c.blocks).filter(b => b.type === 'image-full' && b.image.span === 10);
-  assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left']);
+  assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left', 'right']);
   assert.ok(wide.every(b => b.image.caption === undefined));
-  assert.deepEqual(wide.map(b => (b.image.src ?? b.image.art.horizontal).replace('jane-', '').split('-photo-').pop().split('-image-').pop()), ['tree-roots-improved', 'back-blur', 'final-vines', 'stacked-boxes-horizontal', 'close-face']);
+  assert.deepEqual(wide.map(b => (b.image.src ?? b.image.art.horizontal).replace('jane-', '').split('-photo-').pop().split('-image-').pop().split('-detail-').pop()), ['tree-roots-improved', 'back-blur', 'inner-patch', 'final-vines', 'stacked-boxes-horizontal', 'close-face']);
   const pairs = id => chapter(id).filter(b => b.type === 'image-pair');
   assert.deepEqual(pairs('beyond-the-product').map(b => b.ratio), ['6:5', '1:1']);
   assert.deepEqual(pairs('identity').map(b => b.ratio), ['1:1']);
+  // Task 12: the three logos in one row with their captions; the pair of details has both captions; the packaging pair has none.
+  const logos = chapter('identity').find(b => b.type === 'logo-showcase');
+  assert.deepEqual(logos.images.map(i => i.src.replace('jane-identity-logo-', '')), ['vertical', 'horizontal', 'symbol']);
+  assert.deepEqual(logos.images.map(i => i.caption.fr), ['Vertical', 'Horizontal', 'Symbole']);
+  assert.deepEqual(pairs('identity')[0].images.map(i => i.caption.fr), ['Le symbole devient pendentif.', 'Le symbole scelle le papier de soie.']);
+  assert.deepEqual(pairs('identity')[0].images.map(i => i.caption.en), ['The symbol becomes a charm.', 'The symbol seals the tissue paper.']);
+  assert.deepEqual(pairs('beyond-the-product')[1].images.map(i => i.src.split('-').slice(-3).join('-')), ['tag-on-bag-horizontal', 'detail-identity-tag'].map(x => x.split('-').slice(-3).join('-')));
+  assert.ok(pairs('beyond-the-product')[1].images.every(i => i.caption === undefined) && pairs('beyond-the-product')[1].caption === undefined);
+  // Every pair of photos: a caption on both frames or on neither.
+  for (const c of jane.chapters) for (const b of c.blocks.filter(x => x.type === 'image-pair')) assert.ok(b.images.every(i => i.caption) || b.images.every(i => !i.caption), `${c.id}: captions of a pair`);
+  const kit = chapter('designing-with-ai').find(b => b.type === 'sequence');
+  assert.equal(kit.span, 12, 'the caption under the four photos of the model runs the whole width');
   assert.deepEqual(pairs('campaign').map(b => b.ratio), ['1:1']);
   assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').images.map(i => i.span).join(), '3,3,6');
   assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').caption.fr, 'De la liane à l’anse : portée parallèle ou entrelacée.');
@@ -403,7 +415,7 @@ test('Jane: the eight chapters of task 11 and the whole page have no layout issu
   const json = JSON.stringify(jane);
   assert.ok(!/THE VINE/i.test(json), 'THE VINE is nowhere');
   assert.ok(!jane.chapters.some(c => c.blocks.some(b => ['two-columns', 'title-table', 'carousel'].includes(b.type))));
-  assert.ok(!json.includes('tag-on-bag') && !json.includes('sketch-basic-config'), 'unused frames are off the page');
+  assert.ok(!json.includes('sketch-basic-config') && !json.includes('beyond-the-product-detail-paper-wax-seal'), 'unused frames are off the page');
 });
 
 test('wide key frame (task 7): span 10 needs a side, takes no caption, only an image-full; the sides alternate', () => {
@@ -1033,7 +1045,7 @@ test('next: the block takes its data from the projects and each card is one link
     assert.ok(html.indexOf('data-kc-next') > html.indexOf('data-kc-case-chapters'), 'after the chapters');
     assert.ok(/<h2 class="kc-case-next-title"[^>]*>Continuer à explorer\.<\/h2>/.test(block));
     assert.equal((block.match(/<a class="kc-case-next-card"/g) ?? []).length, 2);
-    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('<span class="kc-case-next-tag">one</span><span class="kc-case-next-tag">two</span><span class="kc-case-next-tag">three</span>'));
+    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('<span class="kc-case-plate kc-case-next-tag">one</span><span class="kc-case-plate kc-case-next-tag">two</span><span class="kc-case-plate kc-case-next-tag">three</span>'));
     assert.ok(block.includes('<span class="kc-case-next-desc">About A.</span>') && !block.includes('kc-case-next-tags"></span>'), 'task 11: three tag plates on the photo, the description under the name');
     assert.ok(!/<a [^>]*>[^]*<a /.test(block.replace(/<\/a>/, '</a>\n').split('\n')[0]), 'no link inside a link');
     assert.ok(block.includes('alt=""'));
@@ -1065,7 +1077,7 @@ test('task 11 blocks: callout, subheading, quote and prompt-anatomy have fields,
   assert.ok(validateCaseFormat(q).some(e => e.includes('non-empty string')));
   const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
   assert.ok(/<strong class="kc-case-callout-label">Le\u00a0défi\u00a0:<\/strong> construire/.test(html), 'the label, a no-break space and the colon');
-  assert.ok(/<p class="kc-case-quote-source">Extrait[\s\u00a0]+du[\s\u00a0]+prompt[^<]*<\/p><blockquote class="kc-case-quote-text" lang="en">/.test(html), 'the source stands above the quotation');
+  assert.ok(/<p class="kc-case-quote-source">Extrait[\s\u00a0]+du[\s\u00a0]+prompt[^<]*<\/p><blockquote class="kc-case-quote-text" lang="en"><p class="kc-case-lead" data-kc-lead>/.test(html), 'the source stands above the quotation');
   assert.ok(html.includes('data-kc-anat') && html.includes('data-kc-anat-col') && html.includes('data-kc-anat-extra hidden'));
   assert.equal((html.match(/data-kc-anat-row>/g) ?? []).length, 6);
   assert.ok(html.indexOf('data-kc-anat-rows') < html.indexOf('data-kc-drawer-open'), 'the row of the window follows the table');
@@ -1112,7 +1124,7 @@ test('task 11: English prompts and the quotation are word for word in the built 
     const html = await janeBuilt(locale);
     const got = [...html.matchAll(/<p class="kc-ai-prompt" lang="en">([^]*?)<\/p>/g)].map(m => unescape(m[1]));
     for (const prompt of prompts) assert.ok(got.includes(prompt), `${locale}: ${prompt.slice(0, 60)}`);
-    const q = [...html.matchAll(/<blockquote class="kc-case-quote-text" lang="en"><p>([^]*?)<\/p>/g)].map(m => unescape(m[1]).replace(/ /g, ' '));
+    const q = [...html.matchAll(/<blockquote class="kc-case-quote-text" lang="en"><p class="kc-case-lead" data-kc-lead>([^]*?)<\/p>/g)].map(m => unescape(m[1].replace(/<[^>]+>/g, '')).replace(/\u00a0/g, ' '));
     assert.deepEqual(q, [quote]);
   }
 });
@@ -1134,7 +1146,9 @@ test('task 11: typography: short words are tied, French punctuation has no ordin
   assert.ok(nodes.some(n => /\u202f[:;?!]/.test(n)) && nodes.some(n => /«\u202f/.test(n)), 'the build sets the narrow no-break spaces');
   const css = await readFile(new URL('../../styles/case-blocks.css', import.meta.url), 'utf8');
   assert.ok(!/hyphens:\s*auto/.test(css), 'no hyphenation by syllables');
-  assert.ok(/h1, h2, h3, h4, \.kc-case-lead[^{]*\{ text-wrap: balance;/.test(css), 'headings and leads balance their lines');
+  assert.ok(/h1, h2, h3, h4, \.kc-case-title[^{]*\{ text-wrap: balance;/.test(css), 'headings balance their lines');
+  const leadCss = await readFile(new URL('../../styles/case-lead.css', import.meta.url), 'utf8');
+  assert.ok(/\.kc-case-lead \{[^}]*text-wrap: pretty/.test(leadCss) && !/\.kc-case-lead[^{]*\{[^}]*balance/.test(css), 'task 12: the lead is pretty, never balanced (balance narrows the paragraph)');
 });
 
 test('task 11: the cards of "keep exploring" have their own fields in content/projects.json, in both languages', async () => {

@@ -78,6 +78,20 @@ const measure = () => {
   out.quote = { size: parseFloat(cs(src).fontSize), tt: cs(src).textTransform, color: cs(src).color, ink: color('--text-default'), bg: cs(src).backgroundColor, border: [cs(src).borderTopWidth, cs(src).borderRightWidth, cs(src).borderBottomWidth, cs(src).borderLeftWidth].join(), shadow: cs(src).boxShadow, pad: cs(src).padding,
     gap: r(qt).top - r(src).bottom, above: r(src).bottom <= r(qt).top, text: qt.textContent.replace(/ /g, ' '), lang: qt.closest('[lang]').getAttribute('lang'), qsize: parseFloat(cs(qt).fontSize) };
 
+  // --- Task 12: the quotation is a lead, the plate lies on the photo, the logos stand in one row, the caption of the four photos is as wide as their row
+  const lead0 = document.querySelector('.kc-case-block--lead .kc-case-lead');
+  out.lead = { size: parseFloat(cs(lead0).fontSize), weight: cs(lead0).fontWeight, style: cs(lead0).fontStyle, width: r(lead0).width, left: r(lead0).left, wrap: cs(lead0).textWrap, words: lead0.querySelectorAll('.kc-case-lead-word').length };
+  out.qlead = { size: parseFloat(cs(qt).fontSize), weight: cs(qt).fontWeight, style: cs(qt).fontStyle, width: r(qt).width, left: r(qt).left, wrap: cs(qt).textWrap, words: qt.querySelectorAll('.kc-case-lead-word').length, isLead: qt.classList.contains('kc-case-lead') && qt.hasAttribute('data-kc-lead') };
+  const plate = document.querySelector('[data-kc-anat] .kc-case-frame-plate'), tag = document.querySelector('.kc-case-next-tag'), aframe = document.querySelector('[data-kc-anat] .kc-case-frame');
+  const look = el => { const c = cs(el); return [c.backgroundColor, c.borderTopLeftRadius, c.fontSize, c.textTransform, c.color, c.letterSpacing, c.paddingTop, c.paddingLeft, c.fontFamily].join('|'); };
+  out.plate = { text: plate.textContent.replace(/\u00a0/g, ' '), dx: r(plate).left - r(aframe).left, dy: r(plate).top - r(aframe).top, same: look(plate) === look(tag), shared: plate.classList.contains('kc-case-plate') && tag.classList.contains('kc-case-plate'), caption: !!document.querySelector('[data-kc-anat] figcaption'), inside: r(plate).right <= r(aframe).right && r(plate).bottom <= r(aframe).bottom };
+  const logos = document.querySelector('.kc-case-logos');
+  out.logos = { n: logos.children.length, tops: [...new Set([...logos.children].map(f => Math.round(r(f).top)))].length, caps: [...logos.querySelectorAll('figcaption')].map(c => c.textContent), width: r(logos).width, blocks: document.querySelectorAll('.kc-case-logos').length };
+  const seq = document.querySelector('.kc-case-rowgrid'), seqCap = seq.parentElement.querySelector('.kc-case-text');
+  out.seq = { rowW: r(seq).width, capW: r(seqCap).width, capLeft: r(seqCap).left, rowLeft: r(seq).left, n: seq.querySelectorAll('figure').length };
+  const light = [...document.querySelectorAll('.kc-case-full figcaption')].find(c => /Portail|portal/i.test(c.textContent));
+  out.lightCap = light && { w: r(light).width, fig: r(light.closest('figure')).width };
+
   // --- Keep exploring
   out.next = [...document.querySelectorAll('.kc-case-next-card')].map(c => {
     const media = c.querySelector('.kc-case-next-media'), tags = [...c.querySelectorAll('.kc-case-next-tag')], name = c.querySelector('.kc-case-next-name'), desc = c.querySelector('.kc-case-next-desc');
@@ -87,6 +101,7 @@ const measure = () => {
 
   // --- Typography
   const SHORT = new Set(['le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'à', 'au', 'aux', 'en', 'et', 'ou', 'ni', 'y', 'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'and', 'or', 'is', 'as', 'by', 'ta', 'ton', 'sa', 'son', 'ses', 'ce', 'que', 'qui', 'sur', 'par', 'pour', 'dans', 'avec', 'for', 'with', 'but']);
+  const UNITS = new Set(['mm', 'cm', 'km', 'kg', 'k', '°']); // a unit tied to its number is not a short word
   const hanging = [], widows = [], punctuation = [], hyphens = [];
   const textEls = [...document.querySelectorAll('.kc-case p, .kc-case h1, .kc-case h2, .kc-case h3, .kc-case h4, .kc-case dt, .kc-case dd, .kc-case figcaption, .kc-case li, .kc-case-lead')]
     .filter(el => shown(el) && !el.closest('dialog') && !el.closest('[lang="en"]:not(html)') && !el.closest('.kc-case-side-nav') && !el.closest('.kc-case-footer, footer'));
@@ -107,7 +122,8 @@ const measure = () => {
       const t = tokens[i], next = tokens[i + 1];
       if (next.top > t.lastTop + 4) {
         const w = t.word.toLowerCase().replace(/^[«“(‘’'"]+|[.,;:!?»”)‘’'"]+$/g, '');
-        if (SHORT.has(w) || (w.length <= 2 && /^\p{L}+$/u.test(w))) hanging.push(`${t.word} | ${next.word} in "${el.textContent.trim().slice(0, 50)}"`);
+        // A word that closes a sentence ('...owns it.') is not a preposition left hanging.
+        if (!/[.!?…:;]$/.test(t.word) && !UNITS.has(w) && (SHORT.has(w) || (w.length <= 2 && /^\p{L}+$/u.test(w)))) hanging.push(`${t.word} | ${next.word} in "${el.textContent.trim().slice(0, 50)}"`);
       }
     }
     if (el.matches('.kc-case-lead, h1, h2, h3, h4, .kc-case-quote-text p') && tokens.length > 3) {
@@ -134,7 +150,7 @@ const measure = () => {
   out.overlaps = [];
   for (const ch of document.querySelectorAll('.kc-case-chapter')) {
     const kids = [...ch.children].filter(e => cs(e).position !== 'absolute' && r(e).height > 0);
-    for (let i = 1; i < kids.length; i++) if (r(kids[i]).top < r(kids[i - 1]).bottom - 0.5) out.overlaps.push(`${ch.dataset.kcChapter}: ${kids[i - 1].dataset.kcBlock || kids[i - 1].tagName} / ${kids[i].dataset.kcBlock || kids[i].tagName}`);
+    for (let i = 1; i < kids.length; i++) if (r(kids[i]).top < r(kids[i - 1]).bottom - 0.5 && r(kids[i]).left < r(kids[i - 1]).right - 1 && r(kids[i]).right > r(kids[i - 1]).left + 1) out.overlaps.push(`${ch.dataset.kcChapter}: ${kids[i - 1].dataset.kcBlock || kids[i - 1].tagName} / ${kids[i].dataset.kcBlock || kids[i].tagName}`);
   }
   return out;
 };
@@ -165,6 +181,7 @@ async function page(browser, lang, w, h, errors) {
     const m = await p.evaluate(measure);
     report.push({ at, ...m });
     const phone = m.profile === 'mobile';
+    const off0 = ph => (ph ? 8 : 16);
     check(errors.length === 0, `${at}: console errors ${JSON.stringify(errors.slice(0, 3))}`);
     check(m.scrollW <= m.W, `${at}: horizontal scroll (${m.scrollW} > ${m.W})`);
     check(!m.vine, `${at}: "THE VINE" is still in the text or an alt`);
@@ -193,7 +210,17 @@ async function page(browser, lang, w, h, errors) {
     check(m.callout.bg === m.callout.wantBg && m.callout.radius === m.callout.wantRadius, `${at}: the plate ${JSON.stringify(m.callout)}`);
     const q = m.quote;
     check(q.size === 12 && q.tt === 'uppercase' && q.color === q.ink && q.bg === 'rgba(0, 0, 0, 0)' && q.border === '0px,0px,0px,0px' && q.shadow === 'none' && q.pad === '0px' && near(q.gap, 16, 1.5) && q.above, `${at}: the source of the quotation ${JSON.stringify(q)}`);
-    check(q.lang === 'en' && q.text === 'Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.' && q.qsize === ({ desktop: 40, tablet: 32, mobile: 24 })[m.profile], `${at}: the quotation ${JSON.stringify([q.lang, q.qsize, m.profile])}`);
+    check(q.lang === 'en' && q.text === 'Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.', `${at}: the quotation ${JSON.stringify([q.lang, q.text])}`);
+    // Task 12: the quotation is the opening statement over again: same size, weight, width and words; no italic; pretty, not balanced.
+    check(m.qlead.isLead && m.qlead.size === m.lead.size && m.qlead.weight === m.lead.weight && m.qlead.style === 'normal' && near(m.qlead.width, m.lead.width, 1.5) && near(m.qlead.left, m.lead.left, 1.5), `${at}: the quotation is not the lead ${JSON.stringify([m.qlead, m.lead])}`);
+    check(m.qlead.words > 10 && m.lead.words > 10 && (!m.wrap.pretty || (m.qlead.wrap === 'pretty' && m.lead.wrap === 'pretty')), `${at}: lead wrap ${m.lead.wrap} / ${m.qlead.wrap}`);
+    // The opening statement fills the whole right part (8 columns) of a desktop: its box is as wide as the chapters.
+    check(m.profile !== 'desktop' || near(m.lead.width, m.lists[0].width, 1.5), `${at}: the lead is ${m.lead.width.toFixed(1)}px wide, the 8 columns ${m.lists[0].width.toFixed(1)}`);
+    // The plate on the photo (the same class as the tags of the cards), no caption under it
+    check(m.plate.shared && m.plate.same && m.plate.inside && !m.plate.caption && near(m.plate.dx, off0(phone), 1) && near(m.plate.dy, off0(phone), 1) && /^C · L.ombre découpée$|^C · Shadow cut$/.test(m.plate.text), `${at}: the plate on the photo ${JSON.stringify(m.plate)}`);
+    // The logos: three in one row with captions (a row from a 40rem block, one under another below it)
+    check(m.logos.blocks === 1 && m.logos.n === 3 && m.logos.caps.length === 3 && (m.logos.width >= 640 ? m.logos.tops === 1 : m.logos.tops === 3), `${at}: logos ${JSON.stringify(m.logos)}`);
+    check(m.seq.n === 4 && near(m.seq.capW, m.seq.rowW, 2) && near(m.seq.capLeft, m.seq.rowLeft, 1.5) && m.lightCap && near(m.lightCap.w, m.lightCap.fig, 2), `${at}: the caption under the four photos ${JSON.stringify([m.seq, m.lightCap])}`);
     // Keep exploring
     const off = phone ? 8 : 16, run = w >= 1600 ? 24 : 20;
     check(m.next.length === 2 && m.next.every(c => c.n === 3 && near(c.dx, off, 1) && near(c.dy, off, 1) && c.size === 12 && c.bg === 'rgb(255, 255, 255)' && c.radius === '4px' && c.tt === 'uppercase' && c.inside && c.descSize === run && c.descBelow && !c.oldLine), `${at}: keep exploring ${JSON.stringify(m.next)} (offset ${off}, description ${run}px)`);
@@ -202,7 +229,7 @@ async function page(browser, lang, w, h, errors) {
     check(m.widows.length === 0, `${at}: a lone word on the last line: ${m.widows.slice(0, 3).join(' || ')}`);
     check(m.punctuation.length === 0, `${at}: French punctuation with an ordinary space: ${m.punctuation.slice(0, 3).join(' || ')}`);
     check(m.hyphens.length === 0, `${at}: hyphens: auto on ${m.hyphens.slice(0, 3)}`);
-    if (m.wrap.balance) check(m.wrap.lead === 'balance' && m.wrap.title === 'balance', `${at}: lead / title wrap ${m.wrap.lead} / ${m.wrap.title}`);
+    if (m.wrap.balance) check(m.wrap.title === 'balance', `${at}: title wrap ${m.wrap.title}`);
     if (m.wrap.pretty) check(m.wrap.text === 'pretty', `${at}: text wrap ${m.wrap.text}`);
     check(m.overlaps.length === 0, `${at}: blocks overlap: ${m.overlaps.slice(0, 3).join('; ')}`);
     await ctx.close();

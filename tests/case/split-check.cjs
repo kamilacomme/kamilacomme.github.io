@@ -539,7 +539,7 @@ async function conclusionChecks(browser, lang) {
   check(c.callout.tag === 'P' && c.callout.bg === c.callout.wantBg && c.callout.radius === c.callout.wantRadius && near(c.callout.left, c.left8, 1.5) && /^(Le\s*défi|The\s*challenge)/.test(c.callout.label), `${at}: the plate of the challenge ${JSON.stringify(c.callout)}`);
   const qk = c.quote;
   check(qk.srcSize === 12 && qk.srcTt === 'uppercase' && qk.srcColor === qk.wantInk && qk.bg === 'rgba(0, 0, 0, 0)' && qk.border === '00px'.replace('00px', '0px0px') && near(qk.gap, 16, 1.5) && qk.above, `${at}: the source of the quotation ${JSON.stringify({ size: qk.srcSize, tt: qk.srcTt, color: qk.srcColor, bg: qk.bg, border: qk.border, gap: qk.gap })}`);
-  check(qk.lang === 'en' && qk.text === 'Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.' && qk.size === 40 && qk.style === 'italic', `${at}: the quotation ${JSON.stringify([qk.lang, qk.text, qk.size, qk.style])}`);
+  check(qk.lang === 'en' && qk.text === 'Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.' && qk.size === 40 && qk.style === 'normal', `${at}: the quotation (task 12: a lead, not italic) ${JSON.stringify([qk.lang, qk.text, qk.size, qk.style])}`);
   check(/^(Extrait du prompt « La douceur sous pression »|From the prompt “Softness under pressure”)$/.test(qk.srcText.replace(/«\s*/g, '« ').replace(/\s*»/g, ' »').trim()), `${at}: the source text "${qk.srcText}"`);
   // The rule: the column beside a photo never runs lower than the bottom of the photo; the row of the window stands on its bottom line.
   const a = c.anat;

@@ -70,18 +70,7 @@
   pointer-events: none;
 }
 :root[data-kc-profile="mobile"] .kc-case-next-tags { top: var(--space-1); left: var(--space-1); right: var(--space-1); }
-.kc-case-next-tag {
-  padding: var(--space-half) var(--space-1);
-  border-radius: var(--radius);
-  background: var(--white);
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
-  font-size: var(--kc-type-label);
-  line-height: var(--label-line);
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
-  color: var(--text-default);
-}
+/* .kc-case-next-tag only marks the plate; its look is the shared plate, .kc-case-plate (styles/case-blocks.css). */
 .kc-case-next-desc {
   display: block;
   margin-top: var(--space-1);

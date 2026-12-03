@@ -6,34 +6,38 @@
    but opacity changes, so the layout never moves. Does nothing with prefers-reduced-motion (the text stays complete). */
 (function () {
   'use strict';
-  var lead = document.querySelector('[data-kc-lead]');
-  if (!lead) return;
+  // Every lead on the page: the opening statement and, since task 11, the quotation of a prompt (block "quote").
+  var leads = Array.prototype.slice.call(document.querySelectorAll('[data-kc-lead]'));
+  if (!leads.length) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduce && reduce.matches) return;
-  var words = Array.prototype.slice.call(lead.querySelectorAll('.kc-case-lead-word')); // cached once
-  var n = words.length;
-  if (!n) return;
-  var shown = new Array(n), queued = false, active = false;
-  function paint(value) { // value: opacity per word, written only when it changed
-    for (var i = 0; i < n; i += 1) {
-      var o = 0.5 + 0.5 * Math.min(1, Math.max(0, value * n - i));
-      if (shown[i] !== o) { shown[i] = o; words[i].style.opacity = o; }
+  var states = leads.map(function (lead) {
+    var words = Array.prototype.slice.call(lead.querySelectorAll('.kc-case-lead-word')); // cached once
+    return { lead: lead, words: words, n: words.length, shown: new Array(words.length) };
+  }).filter(function (st) { return st.n; });
+  if (!states.length) return;
+  var queued = false, active = false;
+  function paint(st, value) { // value: opacity per word, written only when it changed
+    for (var i = 0; i < st.n; i += 1) {
+      var o = 0.5 + 0.5 * Math.min(1, Math.max(0, value * st.n - i));
+      if (st.shown[i] !== o) { st.shown[i] = o; st.words[i].style.opacity = o; }
     }
   }
   function update() {
     queued = false;
     if (!active) return;
     var h = window.innerHeight || document.documentElement.clientHeight;
-    var progress = (0.9 * h - lead.getBoundingClientRect().top) / (0.55 * h);
-    paint(Math.min(1, Math.max(0, progress)));
+    states.forEach(function (st) {
+      var progress = (0.9 * h - st.lead.getBoundingClientRect().top) / (0.55 * h);
+      paint(st, Math.min(1, Math.max(0, progress)));
+    });
   }
   function request() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
   function start() { active = true; document.documentElement.classList.add('kc-lead-on'); update(); }
   function stop() {
     active = false;
     document.documentElement.classList.remove('kc-lead-on');
-    words.forEach(function (w) { w.style.opacity = ''; });
-    shown = new Array(n);
+    states.forEach(function (st) { st.words.forEach(function (w) { w.style.opacity = ''; }); st.shown = new Array(st.n); });
   }
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);

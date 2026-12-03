@@ -694,11 +694,6 @@
   .kc-case-logo-frame { aspect-ratio: 16 / 9; }
   .kc-case-logos > .kc-case-logo { --logo-inset-block: var(--space-4); }
 }
-/* One logo alone (task 11: the horizontal logo across the 8 columns under a pair): a low cell, 8:3, the height of the two 4:3 cells of the pair
-   above it, so the wide logo is not drawn on a 4:3 plate as tall as the page column is wide. */
-@container (min-width: 30rem) {
-  .kc-case-logos[data-n="1"] .kc-case-logo-frame { aspect-ratio: 8 / 3; }
-}
 /* A logo not delivered yet: a skeleton in its real proportions. */
 .kc-case-logo-mark {
   position: absolute;
@@ -994,11 +989,28 @@
 :root[data-kc-profile="mobile"] .kc-case-subhead { font-size: var(--kc-type-project-mobile); }
 
 /* ---------- Typography of every text of a case (task 11) ----------
-   No syllable hyphenation anywhere; running text, captions, rows and table cells avoid a lone last word (pretty); headings, leads and
+   No syllable hyphenation anywhere; running text, captions, rows and table cells avoid a lone last word (pretty); headings and
    titles balance their lines. Short words are tied to the next one in the markup (scripts/content/case-blocks.mjs, tieShortWords). */
 .kc-case :is(p, dt, dd, li, figcaption, span) { hyphens: manual; }
 .kc-case :is(.kc-case-text, .kc-case-intro, .kc-case-caption, .kc-case-swatch-role, .kc-case-table-name, .kc-case-table-value, .kc-ai-notes p, .kc-acc-head) { text-wrap: pretty; }
-.kc-case :is(h1, h2, h3, h4, .kc-case-lead, .kc-case-title, .kc-ai-title, .kc-case-principle-title, .kc-case-item-title) { text-wrap: balance; hyphens: manual; }
+.kc-case :is(h1, h2, h3, h4, .kc-case-title, .kc-ai-title, .kc-case-principle-title, .kc-case-item-title) { text-wrap: balance; hyphens: manual; }
 
 /* A subheading is close to what it introduces: the title step (24px) to the block under it, as a chapter title to its intro. */
 .kc-case-chapter > .kc-case-block--subheading + :is(.kc-case-block, .kc-case-ai, .kc-case-episodes) { margin-top: var(--kc-case-gap-title); }
+
+/* The plate (Kamila, 2026-12-03): the tags of the "keep exploring" cards and the label on the photo of the anatomy of a prompt share this one
+   look: white, radius 4px, Label 12px in capitals, Ink (the plate of the before/after labels). */
+.kc-case-plate {
+  padding: var(--space-half) var(--space-1);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--kc-type-label);
+  line-height: var(--label-line);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-default);
+}
+.kc-case-frame-plate { position: absolute; top: var(--space-2); left: var(--space-2); max-inline-size: calc(100% - 2 * var(--space-2)); }
+:root[data-kc-profile="mobile"] .kc-case-frame-plate { top: var(--space-1); left: var(--space-1); max-inline-size: calc(100% - 2 * var(--space-1)); }

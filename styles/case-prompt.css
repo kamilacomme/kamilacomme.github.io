@@ -4,8 +4,8 @@
 
 /* ---------- quote ----------
    The source stands above the quotation in the Label style (12px, capitals, Ink), without a plate, a frame or a border, so
-   that it does not read as a button; 16px above the quotation. The quotation is the accent quote (Figtree 400 italic at the
-   Title size 40 / 32 / 24; DESIGN.md "Case accent quote"), English word for word, balanced lines. */
+   that it does not read as a button; 16px above the quotation. The quotation is a `lead` (Figtree 700, the size of the opening
+   statement, all 8 columns, no italic), English word for word. */
 .kc-case-quote { margin: 0; row-gap: 0; }
 .kc-case-quote > * { grid-column: 1 / -1; min-width: 0; }
 .kc-case-quote-source {
@@ -20,21 +20,7 @@
   text-wrap: balance;
 }
 .kc-case-quote-text { margin: 0; }
-.kc-case-quote-text > p {
-  margin: 0;
-  max-inline-size: 28em;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: var(--kc-type-project-desktop);
-  line-height: var(--heading-line);
-  letter-spacing: var(--display-track);
-  color: var(--text-default);
-  text-wrap: balance;
-  hyphens: manual;
-}
-:root[data-kc-profile="tablet"] .kc-case-quote-text > p { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-quote-text > p { font-size: var(--kc-type-project-mobile); }
+/* The quotation is a `lead` (styles/case-lead.css): same size, weight and width, words coming up with the scroll. */
 
 /* ---------- prompt-anatomy ----------
    A frame (4 of the 8 page columns = 6 of the block's 12) and beside it a column of the same width: title, text, the lines of the

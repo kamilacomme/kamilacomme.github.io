@@ -277,6 +277,23 @@
               "alt": {
                 "en": "Trouve ta Jane logo, vertical version.",
                 "fr": "Logo Trouve ta Jane, version verticale."
+              },
+              "caption": {
+                "en": "Vertical",
+                "fr": "Vertical"
+              }
+            },
+            {
+              "src": "jane-identity-logo-horizontal",
+              "format": "svg",
+              "scale": 1.1,
+              "alt": {
+                "en": "Trouve ta Jane logo, horizontal version.",
+                "fr": "Logo Trouve ta Jane, version horizontale."
+              },
+              "caption": {
+                "en": "Horizontal",
+                "fr": "Horizontal"
               }
             },
             {
@@ -286,20 +303,10 @@
               "alt": {
                 "en": "The sign: a heart and a tropical leaf in one.",
                 "fr": "Le signe : un cœur et une feuille tropicale en un seul trait."
-              }
-            }
-          ]
-        },
-        {
-          "type": "logo-showcase",
-          "images": [
-            {
-              "src": "jane-identity-logo-horizontal",
-              "format": "svg",
-              "scale": 0.8,
-              "alt": {
-                "en": "Trouve ta Jane logo, horizontal version.",
-                "fr": "Logo Trouve ta Jane, version horizontale."
+              },
+              "caption": {
+                "en": "Symbol",
+                "fr": "Symbole"
               }
             }
           ]
@@ -390,37 +397,49 @@
           "span": 12
         },
         {
+          "type": "image-full",
+          "side": "left",
+          "image": {
+            "src": "jane-identity-detail-inner-patch",
+            "alt": {
+              "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
+              "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
+            },
+            "span": 10,
+            "focus": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          }
+        },
+        {
           "type": "image-pair",
           "ratio": "1:1",
           "images": [
-            {
-              "src": "jane-identity-detail-inner-patch",
-              "alt": {
-                "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
-                "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "caption": {
-                "en": "Inside: the full name, embossed tone on tone.",
-                "fr": "À l’intérieur : le nom complet, gaufré ton sur ton."
-              }
-            },
             {
               "src": "jane-identity-detail-charm",
               "alt": {
                 "en": "Close-up of the heart-shaped pendant on the strap hardware.",
                 "fr": "Gros plan sur le pendentif en forme de cœur, sur la quincaillerie de la lanière."
               },
-              "focus": {
-                "x": 0.5,
-                "y": 0.6
-              },
               "caption": {
                 "en": "The symbol becomes a charm.",
                 "fr": "Le symbole devient pendentif."
+              },
+              "focus": {
+                "x": 0.5,
+                "y": 0.6
+              }
+            },
+            {
+              "src": "jane-identity-detail-paper-wax-seal",
+              "alt": {
+                "en": "Close-up of the wax seal on cream tissue.",
+                "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
+              },
+              "caption": {
+                "en": "The symbol seals the tissue paper.",
+                "fr": "Le symbole scelle le papier de soie."
               }
             }
           ]
@@ -478,7 +497,7 @@
         },
         {
           "type": "image-full",
-          "side": "left",
+          "side": "right",
           "ratioMobile": "3:4",
           "image": {
             "src": "jane-nature-to-form-image-final-vines",
@@ -673,7 +692,8 @@
                 "fr": "La main avec la bague unique de Jane."
               }
             }
-          ]
+          ],
+          "span": 12
         },
         {
           "type": "subheading",
@@ -712,10 +732,6 @@
             "alt": {
               "en": "The burgundy bag on a grey floor between black rocks, a beam of light cutting across the rock behind it.",
               "fr": "Le sac bordeaux sur un sol gris entre des rochers noirs, un faisceau de lumière qui découpe la roche derrière lui."
-            },
-            "caption": {
-              "en": "C · Shadow cut",
-              "fr": "C · L’ombre découpée"
             }
           },
           "title": {
@@ -798,6 +814,10 @@
               "fr": "La douceur sous pression"
             },
             "text": "Create a single photorealistic avant-garde luxury handbag campaign photograph.\n\nSHOT P02 — THE MONOLITH.\n\nCONCEPT: SOFTNESS UNDER PRESSURE.\n\nREFERENCE PRIORITY\n\nIMAGE 1 — ABSOLUTE HANDBAG CONSTRUCTION MASTER.\nReproduce the exact sculptural burgundy leather handbag in its compact, folded configuration. Preserve its distinctive diagonal leather folds, original silhouette, tubular leather elements along the sides and front, all attachment points, and the single bottom fastening tab with its metal rivet.\n\nIMAGE 2 — COMPOSITION AND LOCATION MASTER.\nUse the arrangement of the two enormous black basalt rock walls, the diagonal orientation of the handbag, the pale overcast sky visible through the gap, and the camera perspective.\n\nIMAGE 3 — LIGHTING REFERENCE ONLY.\nUse the dramatic backlighting and deep, controlled shadows of the experimental studio photograph. Do not copy its handbag, product placement or rock geometry.\n\nSCENE AND PHYSICAL INTERACTION\n\nThe handbag is suspended in midair between two enormous, irregular, near-black volcanic basalt rock formations.\n\nThe LEFT rock protrudes inward beneath the lower-left portion of the handbag.\n\nThe RIGHT rock presses inward against the upper-right portion of the handbag.\n\nThe handbag is trapped by these two opposing contact points, with no supporting rock beneath its center or bottom.\n\nThe handbag is tilted approximately 20 degrees counterclockwise: its left end is visibly lower than its right end.\n\nMake the physical compression subtle but unmistakable.\n\nThe soft leather yields only at the two rock-contact zones. Create local indentations, slightly tightened folds and believable compression wrinkles exactly where the rocks exert pressure.\n\nThe leather immediately outside these contact zones retains its original volume, sculptural silhouette and natural fullness.\n\nCRITICAL — HANDBAG CONSTRUCTION\n\nThe handbag must remain the exact same product as IMAGE 1.\n\nDo not stretch, flatten, elongate, twist, melt or redesign the handbag.\n\nPreserve the continuous tubular leather elements and their physical attachment points.\n\nThe front leather folds remain sculptural and full.\n\nDo not create additional handles, straps, seams, rivets, fasteners or decorative elements.\n\nDo not allow the rocks to conceal or destroy the recognizable construction of the handbag.\n\nThe visible body remains substantially undeformed, except for subtle local pressure at the two opposite side contact points.\n\nROCK ENVIRONMENT\n\nTwo monumental walls of authentic volcanic basalt frame the photograph vertically on the left and right.\n\nThe basalt is almost black, matte and naturally irregular, with rugged fractured surfaces, rough pores, broken edges and subtle tonal variation.\n\nThe rocks feel massive, cold, dense and physically real.\n\nTheir edges are asymmetric and organically fractured rather than smooth or architectural.\n\nThe center of the image opens onto a luminous pale-grey sky.\n\nNo visible ground, rock pedestal, horizon, vegetation, ocean or artificial structures.\n\nSTUDIO LIGHTING — CRITICAL\n\nPhotograph the scene as a controlled high-fashion studio installation with genuine basalt rocks and a large, neutral-white luminous background behind the narrow opening.\n\nThe studio ambient lights are switched off.\n\nPRIMARY BACKLIGHT:\n\nA broad, neutral daylight-balanced 5600 K source positioned behind the rock gap, producing a luminous pale-grey-to-white background.\n\nThe background source creates restrained rim illumination along the irregular basalt edges and the upper contours of the handbag.\n\nSECONDARY SCULPTING LIGHT:\n\nA small, controlled, neutral-white directional source positioned to camera-left and slightly above the handbag.\n\nThe light is carefully flagged so it illuminates only selected planes of the burgundy leather, especially the raised diagonal folds and portions of the tubular leather elements.\n\nCreate a deliberate transition from illuminated convex folds into deep, rich shadows.\n\nThe narrow source produces directional, moderately crisp highlights that reveal the sculptural form without creating artificial metallic gloss.\n\nSHADOWS AND CONTACT\n\nDeep occlusion shadows must appear exactly where the rocks press into the handbag.\n\nThe illuminated leather must transition gradually into shadow according to its curved geometry.\n\nRock faces remain predominantly dark but retain readable microtexture near the contact points.\n\nDo not illuminate the handbag evenly.\n\nDo not create an artificial glowing outline, blown-out leather highlights or flat digital shadow overlays.\n\nCOLOR AND MATERIAL FIDELITY\n\nHANDBAG:\n\nDeep muted oxblood-burgundy leather with a fine, irregular, natural pebble grain.\n\nSoft satin-matte finish with restrained, physically plausible specular highlights following the leather folds and rounded tubular elements.\n\nThe leather remains flexible, tactile and substantial.\n\nNo crocodile embossing, snakeskin pattern, large repeated geometric grain, lacquered finish or plastic shine.\n\nBASALT:\n\nNear-black charcoal with extremely low reflectivity, subtle surface texture and physically natural roughness.\n\nBACKGROUND:\n\nNeutral luminous cool-grey or off-white, without yellow, green or cyan coloration.\n\nKeep the original burgundy handbag color consistent between shadows and highlights.\n\nCAMERA AND COMPOSITION\n\nVertical 4:5 editorial photograph.\n\nNatural full-frame 50 mm lens perspective.\n\nCamera positioned approximately level with the center of the handbag, looking slightly upward through the rocky gap.\n\nThe handbag is the main subject, occupying approximately the central half of the image width, with the basalt walls forming a powerful irregular frame around it.\n\nPreserve generous negative space within the illuminated gap.\n\nAvoid symmetrical rock placement, centered catalog-style staging or a perfectly horizontal handbag.\n\nUse realistic optical rendering, clear product details, natural depth separation, refined contrast and subtle film-like tonal transitions.\n\nFINAL IMAGE\n\nA highly original, physically believable luxury fashion still life: a recognizable sculptural burgundy handbag caught diagonally between two gigantic black basalt formations, its soft leather gently compressed only at the points of contact, with carefully controlled neutral-white backlighting and expressive directional light revealing its natural folded form.\n\nNo text, watermark, labels, additional products, visible lighting equipment or decorative props."
+          },
+          "plate": {
+            "en": "C · Shadow cut",
+            "fr": "C · L’ombre découpée"
           }
         },
         {
@@ -1009,7 +1029,7 @@
         },
         {
           "type": "image-full",
-          "side": "right",
+          "side": "left",
           "image": {
             "src": "jane-beyond-the-product-photo-stacked-boxes-horizontal",
             "alt": {
@@ -1052,10 +1072,14 @@
           "ratio": "1:1",
           "images": [
             {
-              "src": "jane-beyond-the-product-detail-paper-wax-seal",
+              "src": "jane-beyond-the-product-photo-tag-on-bag-horizontal",
               "alt": {
-                "en": "Close-up of the wax seal on cream tissue.",
-                "fr": "Gros plan sur le sceau de cire sur le papier de soie crème."
+                "en": "The hang tag on the bag, studio shot.",
+                "fr": "L'étiquette suspendue sur le sac, photo de studio."
+              },
+              "focus": {
+                "x": 0.4,
+                "y": 0.5
               }
             },
             {
@@ -1069,11 +1093,7 @@
                 "y": 0.6
               }
             }
-          ],
-          "caption": {
-            "en": "The symbol seals the tissue paper.",
-            "fr": "Le symbole scelle le papier de soie."
-          }
+          ]
         }
       ]
     },
@@ -1118,7 +1138,7 @@
         },
         {
           "type": "image-full",
-          "side": "left",
+          "side": "right",
           "image": {
             "art": {
               "horizontal": "jane-outcome-photo-close-face",

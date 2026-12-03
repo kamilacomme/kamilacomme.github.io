@@ -63,7 +63,8 @@ export const BLOCK_TYPES = {
   'subheading': { title: 'L' },
   // `text` is the English excerpt of a prompt: a plain string, shown word for word with lang="en" in both versions.
   'quote': { source: 'L?', text: 'string' },
-  'prompt-anatomy': { image: 'I', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
+  // `plate`: a short label lying on the photo at its top left (the plate of the card tags), instead of a caption under it.
+  'prompt-anatomy': { image: 'I', plate: 'L?', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
 };
 export const TRACK_COUNTS = [3, 4, 6, 8];
 export const COMPARE_COUNTS = [2, 3, 4, 5, 6];

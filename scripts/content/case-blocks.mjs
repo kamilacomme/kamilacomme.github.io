@@ -77,7 +77,9 @@ const TIED_WORDS = [
   'the', 'and', 'for', 'with', 'from', 'into', 'but', 'nor', 'that', 'than', 'then', 'this', 'its', 'our', 'his', 'her', 'not', 'one', 'two', 'any',
 ];
 const HANGING = new RegExp(`(?<=^|[\\s(«“])(${TIED_WORDS.join('|')}|\\p{L}{1,2}) +`, 'giu');
-export const tieShortWords = str => str.replace(HANGING, '$1\u00A0');
+// A number stays with its unit (50 mm, 5600 K, 20 °).
+const UNIT = /(?<=\d) +(?=(?:mm|cm|km|kg|K|°|%)(?![\p{L}]))/gu;
+export const tieShortWords = str => str.replace(HANGING, '$1\u00A0').replace(UNIT, '\u00A0');
 
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {
   const esc = escapeText, attr = escapeAttribute;
@@ -528,10 +530,12 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'quote'(block) {
-      // A large quotation (an excerpt of a prompt, English word for word in both versions). The source stands above it in the
-      // Label style (12px, capitals, Ink), without a plate or a frame, 16px above the quotation, so it does not read as a button.
+      // A large quotation (an excerpt of a prompt, English word for word in both versions): the block "lead" over again, so the same
+      // size, weight, width (all 8 columns) and the same words coming up with the scroll (scripts/case/lead.js). The source stands
+      // above it in the Label style (12px, capitals, Ink), without a plate or a frame, 16px above the quotation.
       const source = text(block.source, 'p', 'kc-case-quote-source', 'kc-case-caption');
-      return `<figure class="kc-case-quote kc-case-cols">${source}<blockquote class="kc-case-quote-text" lang="en"><p>${esc(tieShortWords(block.text))}</p></blockquote></figure>`;
+      const words = tieShortWords(block.text.replace(/\s+/g, ' ').trim()).split(' ').map(word => `<span class="kc-case-lead-word">${esc(word)}</span>`).join(' ');
+      return `<figure class="kc-case-quote kc-case-cols">${source}<blockquote class="kc-case-quote-text" lang="en"><p class="kc-case-lead" data-kc-lead>${words}</p></blockquote></figure>`;
     },
 
     'prompt-anatomy'(block) {
@@ -542,6 +546,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       n_anatomy += 1;
       const id = `kc-anat-${n_anatomy}`;
       const f = figure(block.image, '(min-width: 1130px) 33vw, (min-width: 704px) 50vw, 100vw');
+      // The label of the photo lies on it at the top left (the same plate as the tags of the "keep exploring" cards).
+      const plate = pick(block.plate, locale);
+      if (plate) f.html = f.html.replace(/<\/div>(<\/figure>)$/, `<span class="kc-case-plate kc-case-frame-plate"${langAttr(plate)}>${esc(tieShortWords(plate.text))}</span></div>$1`);
       const rows = block.rows.map(row => `<div class="kc-case-anat-row" data-kc-anat-row>${text(row.name, 'dt', 'kc-case-anat-name')}${text(row.value, 'dd', 'kc-case-anat-value')}</div>`).join('');
       const title = pick(block.prompt.title, locale);
       const full = drawerMarkup({

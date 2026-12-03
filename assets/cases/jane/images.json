@@ -10,14 +10,6 @@
         895
       ]
     },
-    "jane-beyond-the-product-detail-paper-wax-seal": {
-      "width": 895,
-      "height": 1200,
-      "widths": [
-        640,
-        895
-      ]
-    },
     "jane-beyond-the-product-photo-bag-in-box": {
       "width": 2400,
       "height": 1792,
@@ -44,6 +36,15 @@
         1024,
         1600,
         2400
+      ]
+    },
+    "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
+      "width": 1200,
+      "height": 896,
+      "widths": [
+        640,
+        1024,
+        1200
       ]
     },
     "jane-campaign-photo-back-blur": {
@@ -236,6 +237,14 @@
         640,
         1024,
         1536
+      ]
+    },
+    "jane-identity-detail-paper-wax-seal": {
+      "width": 895,
+      "height": 1200,
+      "widths": [
+        640,
+        895
       ]
     },
     "jane-identity-logo-horizontal": {

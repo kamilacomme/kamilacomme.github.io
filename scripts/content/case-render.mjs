@@ -140,7 +140,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     // (the fields `caseNext` of content/projects.json; the homepage keeps its own description and tags).
     + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
       + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">`
-      + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
+      + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-plate kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
       + `<span class="kc-case-next-name">${escapeText(tieShortWords(card.title))}</span>${card.description ? `<span class="kc-case-next-desc">${escapeText(tieShortWords(card.description))}</span>` : ''}</a></li>`).join('')
     + `</ul></section>`;
 

@@ -694,6 +694,11 @@
   .kc-case-logo-frame { aspect-ratio: 16 / 9; }
   .kc-case-logos > .kc-case-logo { --logo-inset-block: var(--space-4); }
 }
+/* One logo alone (task 11: the horizontal logo across the 8 columns under a pair): a low cell, 8:3, the height of the two 4:3 cells of the pair
+   above it, so the wide logo is not drawn on a 4:3 plate as tall as the page column is wide. */
+@container (min-width: 30rem) {
+  .kc-case-logos[data-n="1"] .kc-case-logo-frame { aspect-ratio: 8 / 3; }
+}
 /* A logo not delivered yet: a skeleton in its real proportions. */
 .kc-case-logo-mark {
   position: absolute;
@@ -950,3 +955,50 @@
 @media (prefers-reduced-motion: reduce) {
   .kc-case-carousel-button { transition: none; }
 }
+
+/* ---------- Task 11 blocks (Kamila, 2026-12-03): callout and subheading ----------
+   callout: a plate on --surface-muted with the radius of the prompt box; a label (600) and one sentence. subheading: a heading
+   inside a chapter at the Title size 40 / 32 / 24 (the level of the AI episode titles). Balanced lines, no syllable hyphenation. */
+.kc-case-callout-wrap > .kc-case-callout { grid-column: 1 / -1; }
+.kc-case-callout {
+  margin: 0;
+  box-sizing: border-box;
+  max-inline-size: 48em;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  letter-spacing: var(--body-track);
+  color: var(--text-default);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+.kc-case-callout-label { font-weight: 600; }
+:root[data-kc-profile="mobile"] .kc-case-callout { padding: var(--space-2); }
+.kc-case-subhead-wrap > .kc-case-subhead { grid-column: 1 / -1; }
+.kc-case-subhead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-desktop);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: balance;
+  hyphens: manual;
+}
+:root[data-kc-profile="tablet"] .kc-case-subhead { font-size: var(--kc-type-project-tablet); }
+:root[data-kc-profile="mobile"] .kc-case-subhead { font-size: var(--kc-type-project-mobile); }
+
+/* ---------- Typography of every text of a case (task 11) ----------
+   No syllable hyphenation anywhere; running text, captions, rows and table cells avoid a lone last word (pretty); headings, leads and
+   titles balance their lines. Short words are tied to the next one in the markup (scripts/content/case-blocks.mjs, tieShortWords). */
+.kc-case :is(p, dt, dd, li, figcaption, span) { hyphens: manual; }
+.kc-case :is(.kc-case-text, .kc-case-intro, .kc-case-caption, .kc-case-swatch-role, .kc-case-table-name, .kc-case-table-value, .kc-ai-notes p, .kc-acc-head) { text-wrap: pretty; }
+.kc-case :is(h1, h2, h3, h4, .kc-case-lead, .kc-case-title, .kc-ai-title, .kc-case-principle-title, .kc-case-item-title) { text-wrap: balance; hyphens: manual; }
+
+/* A subheading is close to what it introduces: the title step (24px) to the block under it, as a chapter title to its intro. */
+.kc-case-chapter > .kc-case-block--subheading + :is(.kc-case-block, .kc-case-ai, .kc-case-episodes) { margin-top: var(--kc-case-gap-title); }

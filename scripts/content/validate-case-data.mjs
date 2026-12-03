@@ -30,7 +30,8 @@ export const BLOCK_TYPES = {
   'text-6': { text: 'L', span: 'span?' },
   'image-full': { image: 'I', ratioMobile: 'ratio?', side: 'side?' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?' },
-  'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?' },
+  // `caption` (task 11): one caption for the whole row, like the caption of an image-pair.
+  'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?', caption: 'L?' },
   // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
   'text-image': { text: 'L', image: 'I', side: 'side', span: 'span?', align: 'align?' },
   'logo-showcase': { images: { kind: 'I[]', min: 1 }, text: 'L?', span: 'span?' },
@@ -56,6 +57,13 @@ export const BLOCK_TYPES = {
   'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?' },
   'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
   'track': { label: 'L', stages: 'stages' },
+  // Task 11 (docs/case-format.md, "Task 11 blocks"): a plate with a short label and a sentence (the challenge of a project),
+  // a heading inside a chapter, a large quotation with its source above it, and a frame beside the anatomy of a prompt.
+  'callout': { label: 'L', text: 'L' },
+  'subheading': { title: 'L' },
+  // `text` is the English excerpt of a prompt: a plain string, shown word for word with lang="en" in both versions.
+  'quote': { source: 'L?', text: 'string' },
+  'prompt-anatomy': { image: 'I', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
 };
 export const TRACK_COUNTS = [3, 4, 6, 8];
 export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
@@ -214,6 +222,15 @@ function checkField(kind, value, where, report, ctx) {
         checkField({ kind: 'cards', counts: COMPARE_COUNTS }, group.items, `${at}.items`, report, ctx);
       });
       if (value.every(group => Array.isArray(group?.items)) && value[0].items.length !== value[1].items.length) report.add(where, `the two groups need the same number of items (${value[0].items.length} and ${value[1].items.length})`);
+      return;
+    }
+    case 'string': if (typeof value !== 'string' || !value.trim()) report.add(where, 'must be a non-empty string (the English text, shown word for word)'); return;
+    case 'promptwindow': {
+      // The full prompt of a prompt-anatomy: the window's title and the English prompt as it was sent to the generator.
+      if (!isObject(value)) return report.add(where, 'must be {"title": {...}, "text": "…"}');
+      for (const key of Object.keys(value)) if (!['title', 'text'].includes(key)) report.add(where, `unknown field "${key}" in a prompt window`);
+      checkLocalized(value.title, `${where}.title`, report);
+      if (typeof value.text !== 'string' || !value.text.trim()) report.add(`${where}.text`, 'must be the English prompt as a non-empty string');
       return;
     }
     case 'twomode': if (!['list', 'compare'].includes(value)) report.add(where, 'must be "list" (values are not compared) or "compare" (a parallel register)'); return;

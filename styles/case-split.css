@@ -140,6 +140,13 @@
     line-height: var(--kc-case-run-line);
     max-inline-size: var(--kc-case-run-measure);
   }
+  /* The title of the cover chapter ("Le projet") one chapter step under the opening statement; the plate of the challenge at the running size. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-callout {
+    font-size: var(--kc-case-run-size);
+    line-height: var(--kc-case-run-line);
+    max-inline-size: var(--kc-case-run-measure);
+  }
   /* The wide key photo takes all 8 columns (its height limit counts the whole width). */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-full[data-wide][data-side] > .kc-case-cell { grid-column: 1 / -1; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-cols[data-wide][data-hcap] { --h0: calc(100cqw / var(--hr)); }

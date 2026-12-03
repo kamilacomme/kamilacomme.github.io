@@ -24,3 +24,6 @@
 @media print {
   .kc-lead-on .kc-case-lead-word { opacity: 1 !important; }
 }
+
+/* A hyphenated word (au-delà) is never broken at its hyphen: each word, with the short words tied to it, stays on one line. */
+.kc-case-lead-word { white-space: nowrap; }

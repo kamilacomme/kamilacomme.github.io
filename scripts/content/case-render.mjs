@@ -6,8 +6,8 @@
 import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
-  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', view: 'Ouvrir', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
-  en: { menu: 'Chapters', next: 'Continue exploring.', view: 'Open', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
+  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', view: 'Voir', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
+  en: { menu: 'Chapters', next: 'Continue exploring.', view: 'View', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
 // The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
@@ -34,7 +34,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const textNode = (value, tag, attrs = '') => {
     const t = pick(value, locale);
     if (!t) return '';
-    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tag === 'h2' ? tieShortWords(t.text) : t.text)}</${tag}>`;
+    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tieShortWords(t.text))}</${tag}>`;
   };
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
@@ -45,7 +45,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     + `<p class="kc-case-side-title" id="kc-case-side-title">${escapeText(ui.contents)}</p><ol class="kc-case-side-list">`
     + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
       `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
-      + `<span class="kc-case-side-num" aria-hidden="true">${numberOf(i)}</span><span class="kc-case-side-name">${escapeText(t.text)}</span></a></li>`).join('')
+      + `<span class="kc-case-side-num" aria-hidden="true">${numberOf(i)}</span><span class="kc-case-side-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('')
     + `</ol></nav>`;
 
   let groups = 0;
@@ -73,7 +73,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
         const base = `kc-case-ai-${++groups}`;
         const tabs = run.map((block, k) => ({ t: pick(block.title, locale), k })).filter(({ t }) => t).map(({ t, k }) =>
           `<button type="button" class="kc-case-ai-tab" role="tab" id="${base}-tab-${k + 1}" aria-controls="${base}-${k + 1}" aria-selected="false" tabindex="-1" data-kc-ai-tab>`
-          + `<span class="kc-case-ai-tab-num" aria-hidden="true">${numberOf(k + 1)}</span><span${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(t.text)}</span></button>`).join('');
+          + `<span class="kc-case-ai-tab-num" aria-hidden="true">${numberOf(k + 1)}</span><span${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tieShortWords(t.text))}</span></button>`).join('');
         parts.push(`<div class="kc-case-ai" data-kc-ai>`
           + `<div class="kc-case-ai-tabs" role="tablist" aria-label="${escapeAttribute(words.name)}" data-kc-ai-tablist hidden>${tabs}</div>`
           + `<div class="kc-case-ai-grid">\n${run.map((block, k) => render(block, { run }, ` id="${base}-${k + 1}" data-kc-ai-panel`)).join('\n')}\n</div></div>`);
@@ -93,10 +93,13 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
       }
       i = end;
     }
-    // The hero chapter's title is only for assistive technology; the hero shows the case title.
-    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`);
-    // Heading order: the hero block carries the page h1, so the hero chapter's hidden h2 follows it.
-    if (hero) parts.splice(1, 0, title);
+    // The hero chapter's title is only for assistive technology; the hero shows the case title. A cover chapter that goes on
+    // with a text of its own (a chapter-intro after the opening statement: Jane's "Le projet", task 11) shows its title
+    // like any chapter, right before that text.
+    const body = hero && shown.some(block => block.type === 'chapter-intro');
+    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`);
+    // Heading order: the hero block carries the page h1, so the hero chapter's h2 follows it.
+    if (hero) parts.splice(body ? shown.findIndex(block => block.type === 'chapter-intro') : 1, 0, title);
     const content = parts.join('\n');
     return `<section class="kc-case-chapter${hero ? ' kc-case-chapter--hero' : ''}" id="${anchor}" data-kc-chapter="${escapeAttribute(c.id)}" aria-labelledby="${anchor}-title">\n`
       + `${hero ? '' : `${title}\n`}${content}\n</section>`;
@@ -111,7 +114,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     const lang = t => (t.lang ? ` lang="${t.lang}"` : '');
     const num = i => String(i + 1).padStart(2, '0');
     const items = chapters.map(({ c, t }, i) => `<li><a class="kc-case-dock-link" href="#${chapterAnchor(c.id)}" data-kc-dock-link="${escapeAttribute(c.id)}"${lang(t)}>`
-      + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(t.text)}</span></a></li>`).join('');
+      + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('');
     const first = chapters[0];
     const more = dock.projectsLink
       ? `\n<div class="kc-case-dock-more"><a href="${escapeAttribute(dock.projectsHref[locale])}"><span aria-hidden="true">←</span> ${escapeText(ui.projects)}</a>`
@@ -133,9 +136,12 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   // takes all 12 columns. One card = one link, like the tickets of the homepage (new tab, noopener, the card's accessible name).
   const next = !nextProjects.length ? '' : `\n<section class="kc-case-next" aria-labelledby="kc-case-next-title" data-kc-next>`
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
+    // Task 11: up to three tags on the photo (top left, white plates), under it the name and the description of the card
+    // (the fields `caseNext` of content/projects.json; the homepage keeps its own description and tags).
     + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
-      + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async"></span>`
-      + `<span class="kc-case-next-name">${escapeText(card.title)}</span><span class="kc-case-next-tags">${escapeText(card.tags.join(', '))}</span></a></li>`).join('')
+      + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">`
+      + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
+      + `<span class="kc-case-next-name">${escapeText(tieShortWords(card.title))}</span>${card.description ? `<span class="kc-case-next-desc">${escapeText(tieShortWords(card.description))}</span>` : ''}</a></li>`).join('')
     + `</ul></section>`;
 
   // Everything after the menu marker sits in one container: the chapters the dock lists, and the dock itself.

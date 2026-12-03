@@ -35,7 +35,17 @@ export async function loadProjects() {
 /** Errors of the "next" setting of a case: every id must be a project of the portfolio. */
 export function nextErrors(data, projects) {
   const known = new Set(projects.map(project => project.id));
-  return (Array.isArray(data?.next) ? data.next : []).filter(id => !known.has(id)).map(id => `case ${data.id} next: "${id}" is not a project id of content/projects.json (${[...known].join(', ')})`);
+  const ids = Array.isArray(data?.next) ? data.next : [];
+  const errors = ids.filter(id => !known.has(id)).map(id => `case ${data.id} next: "${id}" is not a project id of content/projects.json (${[...known].join(', ')})`);
+  // Task 11: the cards of "keep exploring" have fields of their own, `caseNext` {title, description, tags 1-3} in both languages
+  // (the homepage keeps its description and tags).
+  for (const id of ids) for (const locale of ['fr', 'en']) {
+    const card = projects.find(project => project.id === id)?.locales?.[locale]?.caseNext;
+    const ok = card && typeof card.title === 'string' && card.title.trim() && typeof card.description === 'string' && card.description.trim()
+      && Array.isArray(card.tags) && card.tags.length >= 1 && card.tags.length <= 3 && card.tags.every(tag => typeof tag === 'string' && tag.trim());
+    if (known.has(id) && !ok) errors.push(`case ${data.id} next: project "${id}" needs locales.${locale}.caseNext {title, description, tags (1 to 3)} in content/projects.json`);
+  }
+  return errors;
 }
 
 export async function assetExists(caseId, name, format = 'webp') {

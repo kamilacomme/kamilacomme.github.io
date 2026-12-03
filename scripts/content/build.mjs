@@ -384,7 +384,9 @@ async function buildCasePage({ record, data }, locale) {
   const has = type => !!data?.chapters.some(c => c.blocks.some(block => block.type === type));
   // Styles and behaviour of the reusable blocks (slider, accordion, side window) only where a block that uses them is
   // on the page.
-  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
+  // The prompt-anatomy block (task 11) only needs the side window; its stylesheet and script are its own (case-prompt, anatomy).
+  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : has('prompt-anatomy') ? ['drawer'] : [];
+  const promptModule = has('prompt-anatomy') || has('quote') ? ['prompt'] : [];
   const lead = has('lead') ? ['lead'] : [];
   const dockModule = has('chapter-menu') ? ['dock'] : [];
   // Layout of the page (content/cases.json, `layout`): "split" adds the fixed column and the AI tabs; "dock" is the page with the bottom dock only.
@@ -395,9 +397,9 @@ async function buildCasePage({ record, data }, locale) {
   const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...lead, ...dockModule,
+  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...(has('prompt-anatomy') ? ['anatomy'] : []), ...lead, ...dockModule,
     ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
@@ -420,7 +422,8 @@ async function buildCasePage({ record, data }, locale) {
   const nextProjects = (data?.next ?? []).map(id => {
     const project = projects.find(item => item.id === id);
     const text = project.locales[locale];
-    return { id, title: text.title, tags: text.tags, href: project.url, label: text.accessibility.card, image: project.presentations.mobile.media.find(item => item.element === 'img').src };
+    const card = text.caseNext;
+    return { id, title: card.title, description: card.description, tags: card.tags, href: project.url, label: text.accessibility.card, image: project.presentations.mobile.media.find(item => item.element === 'img').src };
   });
   const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;

@@ -67,8 +67,16 @@ export function pick(value, locale) {
 
 /** Block renderers for one case page. `manifest` is assets/cases/<id>/images.json → images. */
 /** A short article, preposition or conjunction is tied to the next word with a no-break space (words unchanged), so a
- *  line never ends on "de", "à", "the". Used for chapter titles and every chapter text. */
-const HANGING = /(?<=^|[\s(«])(le|la|les|un|une|des|de|du|à|au|aux|en|et|ou|ni|y|a|an|the|of|to|in|on|at|and|or|is|as|by|\p{L}{1,2}) +/giu;
+ *  line never ends on "de", "à", "the". One rule for every text of a case page (task 11): chapter titles, running text,
+ *  captions, rows, tables, plates, side windows and the keep-exploring cards, in French and in English. Words of one or
+ *  two letters and the list below (up to five letters) are tied. French punctuation (a no-break space before : ; ? ! and
+ *  inside « ») is set by the page build for the whole French page (scripts/content/build.mjs, normalizeFrenchTypography). */
+const TIED_WORDS = [
+  'le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'au', 'aux', 'en', 'et', 'ou', 'ni', 'que', 'qui', 'sur', 'sous', 'par', 'pour',
+  'dans', 'avec', 'sans', 'mais', 'car', 'donc', 'dont', 'chez', 'vers', 'ses', 'son', 'sa', 'ce', 'cet', 'cette', 'ces', 'mon', 'ma', 'mes', 'ton', 'ta',
+  'the', 'and', 'for', 'with', 'from', 'into', 'but', 'nor', 'that', 'than', 'then', 'this', 'its', 'our', 'his', 'her', 'not', 'one', 'two', 'any',
+];
+const HANGING = new RegExp(`(?<=^|[\\s(«“])(${TIED_WORDS.join('|')}|\\p{L}{1,2}) +`, 'giu');
 export const tieShortWords = str => str.replace(HANGING, '$1\u00A0');
 
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {
@@ -76,6 +84,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   const ui = LABELS[locale];
   let carousels = 0;
   let episodes = 0;
+  let n_anatomy = 0;
   const info = name => (name ? manifest[name] : undefined);
   const dimsOf = (image, name) => {
     const entry = info(name);
@@ -90,7 +99,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   /** A text element, or a skeleton when the text is still a placeholder; nothing when absent. */
   function text(value, tag, className, skeletonClass) {
     const t = pick(value, locale);
-    if (t) return `<${tag} class="${className}"${langAttr(t)}>${esc(t.text)}</${tag}>`;
+    if (t) return `<${tag} class="${className}"${langAttr(t)}>${esc(tieShortWords(t.text))}</${tag}>`;
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   const caption = value => text(value, 'figcaption', 'kc-case-caption', 'kc-case-caption');
@@ -164,8 +173,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   }
 
   const noHang = tieShortWords;
-  /** Body text: one paragraph per blank line; a skeleton while it is a placeholder. */
-  function paragraphs(value, className, skeletonClass, transform = x => x) {
+  /** Body text: one paragraph per blank line; a skeleton while it is a placeholder. Short words are tied to the next one. */
+  function paragraphs(value, className, skeletonClass, transform = tieShortWords) {
     const t = pick(value, locale);
     if (t) return t.text.split(/\n{2,}/).map(part => `<p class="${className}"${langAttr(t)}>${esc(transform(part))}</p>`).join('');
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
@@ -275,11 +284,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         ? `<a class="kc-case-hero-back" href="${home}#projets"><span aria-hidden="true">←</span> ${esc(ui.back)}</a>` : '';
       const tagList = tags.length
         ? `<ul class="kc-case-tags" aria-label="${attr(ui.disciplines)}" data-kc-tags data-more="${attr(ui.moreTags)}" data-more-one="${attr(ui.moreTag)}">`
-          + `${tags.map(t => `<li${langAttr(t)}>${esc(t.text)}</li>`).join('')}</ul>` : '';
-      const descHtml = desc ? `<p class="kc-case-hero-desc"${langAttr(desc)}>${esc(desc.text)}</p>` : '';
+          + `${tags.map(t => `<li${langAttr(t)}>${esc(tieShortWords(t.text))}</li>`).join('')}</ul>` : '';
+      const descHtml = desc ? `<p class="kc-case-hero-desc"${langAttr(desc)}>${esc(tieShortWords(desc.text))}</p>` : '';
       return `<div class="kc-case-hero${back ? ' kc-case-hero--back' : ''}" data-kc-hero><div class="kc-case-hero-text">`
         + `<div class="kc-case-hero-top">${back}${tagList}</div>`
-        + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(title.text) : ''}</h1>${descHtml}</div>`
+        + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(tieShortWords(title.text)) : ''}</h1>${descHtml}</div>`
         // The chapter list of the fixed column (layout "split", scripts/content/case-render.mjs): inside the text so the
         // column is one element; hidden everywhere but the desktop split (styles/case-split.css).
         + `${extra.sideNav ?? ''}</div>\n${media}</div>`;
@@ -324,7 +333,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       }).join('');
       const prompt = steps ? drawerMarkup({
         id: `kc-ai-${n}-window`, label: esc(ui.prompt),
-        title: `${title ? `<span${langAttr(title)}>${esc(title.text)}</span> · ` : ''}${esc(ui.prompt)}`,
+        title: `${title ? `<span${langAttr(title)}>${esc(tieShortWords(title.text))}</span> · ` : ''}${esc(ui.prompt)}`,
         closeName: ui.close, body: steps, attr,
       }) : '';
       return `<article class="kc-ai"><div class="kc-ai-media">${compare}</div>`
@@ -383,7 +392,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const shared = sharedRatio(cells.map(c => c.dims));
       const k = block.images.findIndex(image => image.span !== undefined);
       const hcap = hcapVars(k < 0 ? 4 : colsOf(block.images[k].span), flags.uneq ? flags.style.match(/--ref-r:([\d.]+)/)[1] : ratioNumber(shared), block.images);
-      return `<div class="kc-case-trio kc-case-cols" data-hcap${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${shared};${hcap}${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
+      const trio = `<div class="kc-case-trio kc-case-cols" data-hcap${block.mobile === 'pair' ? ' data-mobile="pair"' : ''}${flags.attrs} style="--shared:${shared};${hcap}${flags.uneq ? '' : capStyle(capOf(block.images))}${flags.style}">${cells.map(c => c.html).join('')}</div>`;
+      // One caption for the whole row (task 11), drawn once under it as under an image-pair.
+      const shared_caption = text(block.caption, 'p', 'kc-case-caption kc-case-pair-caption', 'kc-case-caption');
+      return shared_caption ? `<div class="kc-case-stack kc-case-stack--caption kc-case-cols">${trio}${shared_caption}</div>` : trio;
     },
 
     'text-image'(block) {
@@ -417,7 +429,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         const chip = sw.hex ? `<span class="kc-case-swatch-chip" style="background:${attr(sw.hex)}"></span>` : `<span class="kc-case-swatch-chip kc-case-ph" aria-hidden="true" data-placeholder></span>`;
         const role = sw.role ? text(sw.role, 'p', 'kc-case-swatch-role', 'kc-case-caption') : '';
         const name = pick(sw.name, locale);
-        const meta = name ? `<p class="kc-case-caption kc-case-swatch-name"${langAttr(name)}>${esc(name.text)}${sw.hex ? `\u00A0·\u00A0<span class="kc-case-swatch-code">${esc(sw.hex)}</span>` : ''}</p>` : (sw.hex ? `<p class="kc-case-caption kc-case-swatch-name"><span class="kc-case-swatch-code">${esc(sw.hex)}</span></p>` : skeleton('kc-case-caption'));
+        const meta = name ? `<p class="kc-case-caption kc-case-swatch-name"${langAttr(name)}>${esc(tieShortWords(name.text))}${sw.hex ? `\u00A0·\u00A0<span class="kc-case-swatch-code">${esc(sw.hex)}</span>` : ''}</p>` : (sw.hex ? `<p class="kc-case-caption kc-case-swatch-name"><span class="kc-case-swatch-code">${esc(sw.hex)}</span></p>` : skeleton('kc-case-caption'));
         return `<li class="kc-case-swatch">${chip}${role}${meta}</li>`;
       });
       return `<ul class="kc-case-swatches kc-case-cols">${items.join('')}</ul>`;
@@ -499,6 +511,48 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const rows = rowStyles(block.images, probe);
       const cells = block.images.map((image, i) => figure(image, sizesOf(image, rowSizes(block.images.length)), '', { cap: flags.uneq, style: rows?.[i] ?? '' }));
       return withText(gridRow(block.images, cells.map(c => c.html).join(''), cells.map(c => c.dims)), block.text, block.span);
+    },
+
+    // ---------- Task 11 blocks (docs/case-format.md, "Task 11 blocks") ----------
+    'callout'(block) {
+      // A plate (--surface-muted, the radius of the prompt box) with a short label and one sentence: the challenge of a project.
+      const label = pick(block.label, locale), body = pick(block.text, locale);
+      if (!label && !body) return block.label?.placeholder || block.text?.placeholder ? skeleton('kc-case-callout-ph') : '';
+      const colon = locale === 'fr' ? '\u00A0:' : ':';
+      return `<div class="kc-case-callout-wrap kc-case-cols"><p class="kc-case-callout"${langAttr(body ?? label)}>`
+        + `${label ? `<strong class="kc-case-callout-label">${esc(tieShortWords(label.text))}${colon}</strong> ` : ''}${body ? esc(tieShortWords(body.text)) : ''}</p></div>`;
+    },
+
+    'subheading'(block) {
+      return `<div class="kc-case-subhead-wrap kc-case-cols">${text(block.title, 'h3', 'kc-case-subhead')}</div>`;
+    },
+
+    'quote'(block) {
+      // A large quotation (an excerpt of a prompt, English word for word in both versions). The source stands above it in the
+      // Label style (12px, capitals, Ink), without a plate or a frame, 16px above the quotation, so it does not read as a button.
+      const source = text(block.source, 'p', 'kc-case-quote-source', 'kc-case-caption');
+      return `<figure class="kc-case-quote kc-case-cols">${source}<blockquote class="kc-case-quote-text" lang="en"><p>${esc(tieShortWords(block.text))}</p></blockquote></figure>`;
+    },
+
+    'prompt-anatomy'(block) {
+      // A frame (4 of the 8 page columns) and beside it a column: title, text, the lines of the prompt as a table, and at the
+      // bottom of the frame the "full prompt" row that opens the side window. The column never runs lower than the frame:
+      // scripts/case/anatomy.js moves the last rows into the side window, before the prompt, when they do not fit; below
+      // 40rem (a phone) the column stands under the frame and every row stays. Without the script everything is on the page.
+      n_anatomy += 1;
+      const id = `kc-anat-${n_anatomy}`;
+      const f = figure(block.image, '(min-width: 1130px) 33vw, (min-width: 704px) 50vw, 100vw');
+      const rows = block.rows.map(row => `<div class="kc-case-anat-row" data-kc-anat-row>${text(row.name, 'dt', 'kc-case-anat-name')}${text(row.value, 'dd', 'kc-case-anat-value')}</div>`).join('');
+      const title = pick(block.prompt.title, locale);
+      const full = drawerMarkup({
+        id: `${id}-window`, label: esc(tieShortWords(pick(block.label, locale)?.text ?? ui.prompt)),
+        title: `${title ? `<span${langAttr(title)}>${esc(tieShortWords(title.text))}</span> · ` : ''}${esc(ui.prompt)}`,
+        closeName: ui.close, attr,
+        body: `<dl class="kc-case-anat-extra" data-kc-anat-extra hidden></dl><div class="kc-ai-step"><p class="kc-ai-prompt" lang="en">${esc(block.prompt.text)}</p></div>`,
+      });
+      return `<div class="kc-case-anat kc-case-cols" data-kc-anat>${f.html}`
+        + `<div class="kc-case-anat-col" data-kc-anat-col>${text(block.title, 'h3', 'kc-case-anat-title')}${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}`
+        + `<dl class="kc-case-anat-rows" data-kc-anat-rows>${rows}</dl>${full}</div></div>`;
     },
 
     // ---------- Conclusion blocks (task 29; docs/case-format.md, "Conclusion blocks"; styles/case-conclusions.css) ----------

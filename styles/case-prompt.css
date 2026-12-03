@@ -1,0 +1,86 @@
+/* Task 11 (Kamila, 2026-12-03): the large quotation and the anatomy of a prompt of Jane's "Direction IA" chapter.
+   Markup: scripts/content/case-blocks.mjs ("quote", "prompt-anatomy"); behaviour of the second: scripts/case/anatomy.js.
+   Loaded only by pages that have one of the two blocks. Existing tokens only; nothing animates. */
+
+/* ---------- quote ----------
+   The source stands above the quotation in the Label style (12px, capitals, Ink), without a plate, a frame or a border, so
+   that it does not read as a button; 16px above the quotation. The quotation is the accent quote (Figtree 400 italic at the
+   Title size 40 / 32 / 24; DESIGN.md "Case accent quote"), English word for word, balanced lines. */
+.kc-case-quote { margin: 0; }
+.kc-case-quote > * { grid-column: 1 / -1; min-width: 0; }
+.kc-case-quote-source {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--fw-body);
+  font-size: var(--kc-type-label);
+  line-height: var(--label-line);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--text-default);
+  text-wrap: balance;
+}
+.kc-case-quote-text { margin: 0; }
+.kc-case-quote-text > p {
+  margin: 0;
+  max-inline-size: 28em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--kc-type-project-desktop);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: balance;
+  hyphens: manual;
+}
+:root[data-kc-profile="tablet"] .kc-case-quote-text > p { font-size: var(--kc-type-project-tablet); }
+:root[data-kc-profile="mobile"] .kc-case-quote-text > p { font-size: var(--kc-type-project-mobile); }
+
+/* ---------- prompt-anatomy ----------
+   A frame (4 of the 8 page columns = 6 of the block's 12) and beside it a column of the same width: title, text, the lines of the
+   prompt, and at the bottom of the frame the "full prompt" row that opens the side window. THE RULE (task 11): a column beside a
+   photo never runs lower than the bottom of the photo. scripts/case/anatomy.js moves the last rows into the side window, before
+   the prompt, until the column fits; the row of the window stands on the bottom line of the photo. Under 40rem (a phone, a narrow
+   tablet) the column stands under the photo and every row stays. Without the script every row and the prompt are in the page. */
+.kc-case-anat { align-items: start; row-gap: var(--kc-case-gap-frame); }
+.kc-case-anat > .kc-case-cell,
+.kc-case-anat > .kc-case-anat-col { grid-column: 1 / -1; min-width: 0; }
+@container (min-width: 40rem) {
+  .kc-case-anat > .kc-case-cell,
+  .kc-case-anat > .kc-case-anat-col { grid-column: span 6; }
+}
+.kc-case-anat-col { display: flex; flex-direction: column; }
+.kc-case-anat-col[data-kc-fit] { min-block-size: var(--anat-h, 0px); }
+.kc-case-anat-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-mobile);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: balance;
+  hyphens: manual;
+}
+.kc-case-anat-col > .kc-case-text { margin: 0; }
+.kc-case-anat-rows, .kc-case-anat-extra { margin: var(--space-3) 0 0; padding: 0; }
+.kc-case-anat-rows:empty { display: none; }
+.kc-case-anat-extra { margin-block: 0 var(--space-3); }
+.kc-case-anat-row {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--border-subtle);
+}
+.kc-case-anat-rows > .kc-case-anat-row:last-child,
+.kc-case-anat-extra > .kc-case-anat-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+.kc-case-anat-name,
+.kc-case-anat-value { margin: 0; text-wrap: pretty; hyphens: manual; }
+.kc-case-anat-name { font-family: var(--font-body); font-size: var(--kc-type-body); line-height: var(--kc-case-caption-line); color: var(--text-muted); }
+.kc-case-anat-value { font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); }
+.kc-case-anat-rows + .kc-drawer-row { margin-top: var(--space-3); }
+.kc-case-anat-col[data-kc-fit] > .kc-drawer-row { margin-top: auto; }
+.kc-case-anat-col[data-kc-fit] > .kc-case-anat-rows { margin-bottom: var(--space-3); }
+/* In the side window the full prompt follows the rows that did not fit. */
+.kc-drawer-body .kc-case-anat-extra { margin-block-start: 0; }

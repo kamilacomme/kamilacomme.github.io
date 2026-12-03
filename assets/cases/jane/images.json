@@ -10,6 +10,14 @@
         895
       ]
     },
+    "jane-beyond-the-product-detail-paper-wax-seal": {
+      "width": 895,
+      "height": 1200,
+      "widths": [
+        640,
+        895
+      ]
+    },
     "jane-beyond-the-product-photo-bag-in-box": {
       "width": 2400,
       "height": 1792,
@@ -36,15 +44,6 @@
         1024,
         1600,
         2400
-      ]
-    },
-    "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
-      "width": 1200,
-      "height": 896,
-      "widths": [
-        640,
-        1024,
-        1200
       ]
     },
     "jane-campaign-photo-back-blur": {
@@ -116,6 +115,23 @@
         574
       ]
     },
+    "jane-designing-with-ai-photo-light-study-4-schemes": {
+      "width": 1448,
+      "height": 1086,
+      "widths": [
+        640,
+        1024,
+        1448
+      ]
+    },
+    "jane-designing-with-ai-photo-light-study-c-shadow-cut": {
+      "width": 1080,
+      "height": 1456,
+      "widths": [
+        640,
+        1024
+      ]
+    },
     "jane-designing-with-ai-ref-hand-with-ring": {
       "width": 852,
       "height": 1065,
@@ -130,6 +146,24 @@
       "widths": [
         640,
         1024
+      ]
+    },
+    "jane-designing-with-ai-ref-model-in-outfit": {
+      "width": 1792,
+      "height": 2400,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1792
+      ]
+    },
+    "jane-designing-with-ai-ref-model-side-face": {
+      "width": 922,
+      "height": 1152,
+      "widths": [
+        640,
+        922
       ]
     },
     "jane-designing-with-ai-ref-sketch-folded-front-back": {
@@ -204,14 +238,6 @@
         1536
       ]
     },
-    "jane-identity-detail-paper-wax-seal": {
-      "width": 895,
-      "height": 1200,
-      "widths": [
-        640,
-        895
-      ]
-    },
     "jane-identity-logo-horizontal": {
       "format": "svg"
     },
@@ -235,33 +261,6 @@
       "widths": [
         640,
         1024
-      ]
-    },
-    "jane-multiple-forms-sketch-backpack-config": {
-      "width": 1591,
-      "height": 989,
-      "widths": [
-        640,
-        1024,
-        1591
-      ]
-    },
-    "jane-multiple-forms-sketch-basic-config": {
-      "width": 1591,
-      "height": 989,
-      "widths": [
-        640,
-        1024,
-        1591
-      ]
-    },
-    "jane-multiple-forms-sketch-folded-config": {
-      "width": 1591,
-      "height": 989,
-      "widths": [
-        640,
-        1024,
-        1591
       ]
     },
     "jane-multiple-forms-sketch-three-configurations": {

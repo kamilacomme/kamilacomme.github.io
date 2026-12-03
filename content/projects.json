@@ -279,6 +279,15 @@
           "accessibility": {
             "card": "Voir le projet Tour de parole",
             "mediaPreview": "Aperçu animé du projet Tour de parole"
+          },
+          "caseNext": {
+            "title": "Tour de parole",
+            "description": "Une école en ligne qui apprend aux jeunes à négocier un salaire, un tarif ou un entretien, de manière ludique.",
+            "tags": [
+              "Identité de marque",
+              "App & web design",
+              "Packaging"
+            ]
           }
         },
         "en": {
@@ -297,6 +306,15 @@
           "accessibility": {
             "card": "View the Tour de parole project",
             "mediaPreview": "Animated preview of the Tour de parole project"
+          },
+          "caseNext": {
+            "title": "Tour de parole",
+            "description": "An online school that teaches young people to negotiate salaries, rates and interviews through play.",
+            "tags": [
+              "Brand identity",
+              "App & web design",
+              "Packaging"
+            ]
           }
         }
       },
@@ -704,6 +722,15 @@
           "accessibility": {
             "card": "Voir le projet Napoli",
             "mediaPreview": "Aperçu animé du projet Napoli"
+          },
+          "caseNext": {
+            "title": "Napoli caffè",
+            "description": "Un vrai bout d’Italie ouvert à Montreuil, entre focaccias, pâtisseries italiennes et espresso napolitain.",
+            "tags": [
+              "Identité de marque",
+              "Web design",
+              "Print"
+            ]
           }
         },
         "en": {
@@ -738,6 +765,15 @@
           "accessibility": {
             "card": "View the Napoli project",
             "mediaPreview": "Animated preview of the Napoli project"
+          },
+          "caseNext": {
+            "title": "Napoli caffè",
+            "description": "An authentic taste of Italy in Montreuil: focaccia, Italian pastries and Neapolitan espresso.",
+            "tags": [
+              "Brand identity",
+              "Web design",
+              "Print"
+            ]
           }
         }
       },

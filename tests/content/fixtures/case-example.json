@@ -205,6 +205,107 @@
             }
           },
           "side": "left"
+        },
+        {
+          "type": "callout",
+          "label": {
+            "en": "The challenge",
+            "fr": "Le défi"
+          },
+          "text": {
+            "en": "building a coherent world where the bag, the woman and the light stay the same from one image to the next.",
+            "fr": "construire un univers cohérent, où le sac, la femme et la lumière restent les mêmes d’une image à l’autre."
+          }
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "en": "Light study",
+            "fr": "Étude de lumière"
+          }
+        },
+        {
+          "type": "quote",
+          "source": {
+            "en": "From the prompt “Softness under pressure”",
+            "fr": "Extrait du prompt « La douceur sous pression »"
+          },
+          "text": "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones."
+        },
+        {
+          "type": "prompt-anatomy",
+          "image": {
+            "src": "example-nature-to-form-sketch-vines",
+            "alt": {
+              "en": "The burgundy bag on a grey floor between black rocks, a beam of light cutting across the rock behind it.",
+              "fr": "Le sac bordeaux sur un sol gris entre des rochers noirs, un faisceau de lumière qui découpe la roche derrière lui."
+            },
+            "caption": {
+              "en": "C · Shadow cut",
+              "fr": "C · L’ombre découpée"
+            }
+          },
+          "title": {
+            "en": "Anatomy of a prompt",
+            "fr": "Anatomie d’un prompt"
+          },
+          "text": {
+            "en": "Written for another shot in the series, with the bag suspended between two rocks. Every line protects its construction.",
+            "fr": "Écrit pour un autre plan de la série, avec le sac suspendu entre deux rochers. Chaque ligne protège sa construction."
+          },
+          "rows": [
+            {
+              "name": {
+                "en": "References",
+                "fr": "Références"
+              },
+              "value": {
+                "en": "Three images, three roles: construction, composition, light",
+                "fr": "Trois images, trois rôles : construction, composition, lumière"
+              }
+            },
+            {
+              "name": {
+                "en": "Physics",
+                "fr": "Physique"
+              },
+              "value": {
+                "en": "The bag held at two points, tilted about 20°",
+                "fr": "Le sac coincé en deux points, incliné d’environ 20°"
+              }
+            },
+            {
+              "name": {
+                "en": "Locks",
+                "fr": "Verrous"
+              },
+              "value": {
+                "en": "Same construction, no added details",
+                "fr": "Même construction, aucun détail ajouté"
+              }
+            },
+            {
+              "name": {
+                "en": "Light",
+                "fr": "Lumière"
+              },
+              "value": {
+                "en": "5600 K backlight and a controlled side accent",
+                "fr": "Contre-jour 5600 K et accent latéral dirigé"
+              }
+            }
+          ],
+          "label": {
+            "en": "Full prompt",
+            "fr": "Prompt complet"
+          },
+          "prompt": {
+            "title": {
+              "en": "Softness under pressure",
+              "fr": "La douceur sous pression"
+            },
+            "text": "Create a single photorealistic luxury handbag photograph.\n\nKeep the construction of the bag exactly as in image 1."
+          }
         }
       ]
     },

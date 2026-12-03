@@ -13,7 +13,8 @@ export const WIDE_SPAN = 10;
 
 /** Blocks without media: a chapter-intro may follow them and still stand beside its title. */
 const TEXT_ONLY = ['hero-reveal', 'lead', 'chapter-menu', 'chapter-intro', 'text-6'];
-export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro'];
+// `ref` (task 11): the reference frames of a prompt (the model kit) are supporting frames like sketches and details.
+export const AUX_ROLES = ['sketch', 'scheme', 'error', 'detail', 'macro', 'ref'];
 export const BLEED_MIN_WIDTH = 1600;
 export const MAX_BLEEDS = 4;
 export const MAX_PER_ROW = 4;

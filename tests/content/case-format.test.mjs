@@ -18,10 +18,10 @@ const allFiles = { assetExists: () => true };
 // The chapter the tests of single blocks append to (the last chapter was the outcome before the conclusion chapter, task 29).
 const outcomeOf = data => data.chapters.find(ch => ch.id === 'outcome');
 
-test('the example case uses all 24 block types and passes both levels', () => {
+test('the example case uses all 28 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
-  assert.equal(used.size, 24);
+  assert.equal(used.size, 28);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -113,19 +113,19 @@ test('ai-episode: exactly one "before" and one "after" image, without crop, art 
 
 test('ai-episode: the page has the slider, the folding texts and the window; consecutive episodes are one group', () => {
   const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
-  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode', 'two-columns']);
+  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'principles-list', 'sequence', 'subheading', 'image-full', 'quote', 'prompt-anatomy', 'subheading', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode']);
   assert.equal(chapter.blocks[0].span, 6);
   const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
-  const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-outcome"'));
+  const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-beyond-the-product"'));
   assert.equal((html.match(/class="kc-case-episodes"/g) ?? []).length, 1);
   assert.ok(!html.includes('kc-case-lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
   assert.deepEqual([...html.matchAll(/class="kc-ai-title"[^>]*>([^<]*)</g)].map(m => m[1].replace(/\u00a0/g, ' ')),
-    ['Sac et lanières', 'Matières : le basalte', 'L\'héroïne', 'Gravité et contact'], 'the order of the rows');
-  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-ai"') && html.lastIndexOf('class="kc-ai"') < html.indexOf('kc-case-cardset'), 'title, intro, episodes, the six learnings');
+    ['Sac et anses', 'Matière : le basalte', 'Visage et bijoux', 'Gravité et contact'], 'the order of the rows');
+  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('kc-case-anat') && html.indexOf('kc-case-anat') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'title, intro, anatomy of a prompt, then the episodes');
   assert.equal((html.match(/data-kc-compare>/g) ?? []).length, 4);
-  assert.equal((html.match(/<dialog /g) ?? []).length, 4);
-  assert.equal((html.match(/class="kc-ai-prompt" lang="en"/g) ?? []).length, 6, 'one prompt box per step');
-  assert.ok(html.includes('aria-label="Avant / Après: Sac et lanières"'));
+  assert.equal((html.match(/<dialog /g) ?? []).length, 5, 'four episodes and the full prompt');
+  assert.equal((html.match(/class="kc-ai-prompt" lang="en"/g) ?? []).length, 7, 'one prompt box per step, and the full prompt');
+  assert.ok(html.includes('aria-label="Avant / Après: Sac et anses"'));
   assert.deepEqual(chapter.blocks.filter(b => b.type === 'ai-episode').map(b => b.steps.map(step => (step.refs ?? []).map(r => r.src.replace('jane-designing-with-ai-ref-', '')))),
     [[['sketch-folded-three-quarter', 'sketch-folded-front-back', 'sketch-folded-side']], [[]], [['model-front-face'], ['hand-with-ring']], [[], []]]);
 });
@@ -186,7 +186,7 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 24 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 28 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
@@ -374,29 +374,36 @@ test('the example page shows both pair captions: one for the pair, and two short
 // Task 04: Jane's chapters on columns; rows of an outcome-montage with spans.
 const janeManifest = (await read('../../assets/cases/jane/images.json')).images;
 
-test('Jane: the five rebuilt chapters and the whole page have no layout issue; every frame and text is still there', () => {
-  // Task 7 (Kamila, 2026-12-02): the identity carousel is gone (its frames are a wide key frame and a pair). One note of
-  // the carousel rules is left on purpose (sizes are not changed to silence it): the 16:9 sketch of multiple-forms that sets
-  // the frame height on 1440 x 800. Nothing else may appear.
-  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), ['multiple-forms/1:carousel-wide-frame']);
+test('Jane: the eight chapters of task 11 and the whole page have no layout issue; every frame and text is still there', () => {
+  // Task 11 (Kamila, 2026-12-03): the new order and frames. No layout issue may appear on the page.
+  assert.deepEqual(layoutIssues(jane, janeManifest).map(i => `${i.chapter}/${i.block}:${i.rule}`).sort(), []);
   const chapter = id => jane.chapters.find(c => c.id === id).blocks;
   const types = id => chapter(id).map(b => b.type);
+  assert.deepEqual(jane.chapters.map(c => c.id), ['reveal', 'campaign', 'identity', 'nature-to-form', 'multiple-forms', 'designing-with-ai', 'beyond-the-product', 'outcome']);
+  assert.deepEqual(jane.chapters.map(c => c.title.fr), ['Le projet', 'Campagne', 'Logo et couleurs', 'Design du sac', 'Façons de le porter', 'Direction IA', 'Packaging', 'Bilan']);
+  assert.deepEqual(types('reveal'), ['hero-reveal', 'lead', 'chapter-intro', 'callout', 'principles-list', 'chapter-menu']);
   assert.deepEqual(types('campaign'), ['chapter-intro', 'image-full', 'image-pair', 'image-full']);
-  assert.deepEqual(types('beyond-the-product'), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
-  assert.deepEqual(types('identity'), ['chapter-intro', 'text-6', 'logo-showcase', 'palette-swatches', 'image-full', 'image-pair']);
+  assert.deepEqual(types('identity'), ['chapter-intro', 'logo-showcase', 'logo-showcase', 'principles-list', 'palette-swatches', 'image-pair']);
   assert.deepEqual(types('nature-to-form'), ['chapter-intro', 'image-row-3', 'image-full']);
-  assert.deepEqual(types('outcome').slice(0, 3), ['chapter-intro', 'image-pair', 'image-full']);
-  // The six wide key frames: 10 columns, alternate sides, no caption; 12 columns is no longer used for them.
-  const wide = jane.chapters.flatMap(c => c.blocks).filter(b => b.type === 'image-full');
-  assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left', 'right']);
-  assert.ok(wide.every(b => b.image.span === 10 && b.image.caption === undefined));
-  assert.deepEqual(wide.map(b => (b.image.src ?? b.image.art.horizontal).replace('jane-', '').split('-photo-').pop().split('-image-').pop().split('-detail-').pop()), ['tree-roots-improved', 'back-blur', 'stacked-boxes-horizontal', 'inner-patch', 'final-vines', 'close-face']);
+  assert.deepEqual(types('multiple-forms'), ['chapter-intro', 'image-pair', 'image-pair']);
+  assert.deepEqual(types('beyond-the-product'), ['chapter-intro', 'image-full', 'image-pair', 'image-pair']);
+  assert.deepEqual(types('outcome'), ['chapter-intro', 'image-pair', 'image-full', 'principles-list']);
+  // The wide key frames: 10 columns, alternate sides, no caption.
+  const wide = jane.chapters.flatMap(c => c.blocks).filter(b => b.type === 'image-full' && b.image.span === 10);
+  assert.deepEqual(wide.map(b => b.side), ['left', 'right', 'left', 'right', 'left']);
+  assert.ok(wide.every(b => b.image.caption === undefined));
+  assert.deepEqual(wide.map(b => (b.image.src ?? b.image.art.horizontal).replace('jane-', '').split('-photo-').pop().split('-image-').pop()), ['tree-roots-improved', 'back-blur', 'final-vines', 'stacked-boxes-horizontal', 'close-face']);
   const pairs = id => chapter(id).filter(b => b.type === 'image-pair');
   assert.deepEqual(pairs('beyond-the-product').map(b => b.ratio), ['6:5', '1:1']);
   assert.deepEqual(pairs('identity').map(b => b.ratio), ['1:1']);
-  assert.ok(!JSON.stringify(jane).includes('bag-with-dust-bag') && !JSON.stringify(jane).includes('jane-identity-detail-tag'), 'the dust-bag frame is off the page; the hang tag moved to beyond-the-product');
+  assert.deepEqual(pairs('campaign').map(b => b.ratio), ['1:1']);
   assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').images.map(i => i.span).join(), '3,3,6');
-  assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'sequence' && c.id === 'beyond-the-product')), 'the sequence of beyond-the-product is gone');
+  assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').caption.fr, 'De la liane à l’anse : portée parallèle ou entrelacée.');
+  // The six "what I learned" cards, the summary tables, the carousel of sketches and THE VINE are gone from the page.
+  const json = JSON.stringify(jane);
+  assert.ok(!/THE VINE/i.test(json), 'THE VINE is nowhere');
+  assert.ok(!jane.chapters.some(c => c.blocks.some(b => ['two-columns', 'title-table', 'carousel'].includes(b.type))));
+  assert.ok(!json.includes('tag-on-bag') && !json.includes('sketch-basic-config'), 'unused frames are off the page');
 });
 
 test('wide key frame (task 7): span 10 needs a side, takes no caption, only an image-full; the sides alternate', () => {
@@ -651,8 +658,9 @@ test('carousel behavior script is loaded only by pages with a carousel', async (
   const page = async p => readFile(new URL(`../../${p}`, import.meta.url), 'utf8');
   assert.ok((await page('cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
   assert.ok((await page('en/cases/example/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
-  assert.ok((await page('cases/jane/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
-  assert.ok((await page('en/cases/jane/index.html')).includes('<script src="/scripts/case/carousel.js"></script>'));
+  // Jane (layout "split") has no carousel since task 11: its episodes are tabs, so the script is not loaded.
+  assert.ok(!(await page('cases/jane/index.html')).includes('carousel.js'));
+  assert.ok(!(await page('en/cases/jane/index.html')).includes('carousel.js'));
   assert.ok(!(await page('cases/_foundation/index.html')).includes('carousel'));
   assert.ok(!(await page('en/cases/_foundation/index.html')).includes('carousel'));
 });
@@ -710,10 +718,9 @@ test('the example page shows label-columns with Jane identity texts and a second
   const [labelBlock, split] = blocks.slice(-2);
   assert.equal(labelBlock.type, 'label-columns');
   assert.deepEqual(labelBlock.label, { en: 'Label', fr: 'Rubrique' });
-  const identity = jane.chapters.find(c => c.id === 'identity').blocks;
-  const janeText = locale => identity.map(b => b.text?.[locale] ?? '').join('\n\n');
+  // The example keeps the identity texts of Jane's earlier version as real text (Jane's own identity chapter was rewritten in task 11).
   for (const locale of ['en', 'fr']) for (const column of labelBlock.columns) {
-    for (const paragraph of column[locale].split('\n\n')) assert.ok(janeText(locale).includes(paragraph), `${locale}: ${paragraph.slice(0, 40)}`);
+    assert.ok(column[locale].split('\n\n').every(paragraph => paragraph.trim().length > 40), `${locale}: real paragraphs`);
   }
   assert.equal(split.type, 'text-image');
   assert.equal(split.span, 4);
@@ -974,25 +981,26 @@ test('layout split: one h1, the chapter list inside the fixed column, the AI epi
 });
 
 test('two-columns list with a title: a heading and cards whose titles are h4; the title is not for mode compare', () => {
-  const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
-  const block = chapter.blocks.at(-1);
-  assert.equal(block.type, 'two-columns');
-  assert.equal(block.items.length, 6);
-  const html = renderCaseContent(jane, 'en', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
-  assert.ok(/<h3 class="kc-case-cardset-title">What I learned<\/h3>/.test(html));
-  assert.equal((html.match(/<h4 class="kc-case-item-title"/g) ?? []).length, 6);
-  const bad = clone(jane);
-  const target = bad.chapters.find(c => c.id === 'designing-with-ai').blocks.at(-1);
-  target.mode = 'compare'; target.groups = [{ label: target.title, items: target.items.slice(0, 2) }, { label: target.title, items: target.items.slice(2, 4) }]; delete target.items;
-  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('a title is only for mode "list"')));
+  const data = clone(example);
+  const block = data.chapters.flatMap(c => c.blocks).find(b => b.type === 'two-columns' && b.mode === 'list');
+  block.title = { en: 'What I learned', fr: 'Ce que j’ai appris' };
+  assert.deepEqual(validateCaseFormat(data, { id: 'example' }), []);
+  const html = renderCaseContent(data, 'en', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  // Short words are tied with no-break spaces (task 11): "I" stays with "learned".
+  assert.ok(/<h3 class="kc-case-cardset-title">What I\u00a0learned<\/h3>/.test(html));
+  assert.equal((html.match(/<h4 class="kc-case-item-title"/g) ?? []).length >= block.items.length, true);
+  const bad = clone(data);
+  const target = bad.chapters.flatMap(c => c.blocks).find(b => b.type === 'two-columns' && b.title);
+  target.mode = 'compare'; target.groups = [{ label: target.title, items: target.items.slice(0, 2) }, { label: target.title, items: target.items.slice(0, 2) }]; delete target.items;
+  assert.ok(validateCaseFormat(bad, { id: 'example' }).some(e => e.includes('a title is only for mode "list"')));
 });
 
-test('Jane: the outcome is two tables, "what worked" (3 rows) and "what remains" (5 rows), in both languages', () => {
-  const tables = jane.chapters.find(c => c.id === 'outcome').blocks.filter(b => b.type === 'title-table');
-  assert.deepEqual(tables.map(t => t.rows.length), [3, 5]);
-  assert.deepEqual(tables.map(t => t.title.en), ['What worked', 'What remains']);
-  assert.deepEqual(tables.map(t => t.title.fr), ['Ce qui a fonctionné', 'Ce qui reste']);
-  assert.ok(!jane.chapters.some(c => c.blocks.some(b => b.type === 'principles-list')), 'the old list is gone');
+test('Jane: the outcome is six rows "name | text" and no cards or tables of the earlier version', () => {
+  const blocks = jane.chapters.find(c => c.id === 'outcome').blocks;
+  const rows = blocks.find(b => b.type === 'principles-list');
+  assert.deepEqual(rows.items.map(i => i.title.fr), ['Identité', 'Produit', 'Image', 'Packaging', 'Compétences', 'Et ensuite']);
+  assert.deepEqual(rows.items.map(i => i.title.en), ['Identity', 'Product', 'Image', 'Packaging', 'Skills', 'What’s next']);
+  assert.ok(!blocks.some(b => b.type === 'title-table' || b.type === 'two-columns'));
 });
 
 // Task 9 (2026-12-03): "keep exploring" before the Footer and the logo link.
@@ -1016,8 +1024,8 @@ test('next: two project ids, validated and found in content/projects.json', asyn
 test('next: the block takes its data from the projects and each card is one link; no block without the setting', () => {
   const args = { escapeText: x => x, escapeAttribute: x => x, manifest: {} };
   const cards = [
-    { id: 'a', title: 'A', tags: ['one', 'two'], href: 'https://example.org/a', label: 'See A', image: 'assets/projets/opt/a.webp' },
-    { id: 'b', title: 'B', tags: ['three'], href: 'https://example.org/b', label: 'See B', image: 'assets/projets/opt/b.webp' },
+    { id: 'a', title: 'A', description: 'About A.', tags: ['one', 'two', 'three'], href: 'https://example.org/a', label: 'See A', image: 'assets/projets/opt/a.webp' },
+    { id: 'b', title: 'B', description: 'About B.', tags: ['four'], href: 'https://example.org/b', label: 'See B', image: 'assets/projets/opt/b.webp' },
   ];
   for (const layout of ['split', 'dock']) {
     const html = renderCaseContent(jane, 'fr', { ...args, layout, nextProjects: cards }).html;
@@ -1025,10 +1033,11 @@ test('next: the block takes its data from the projects and each card is one link
     assert.ok(html.indexOf('data-kc-next') > html.indexOf('data-kc-case-chapters'), 'after the chapters');
     assert.ok(/<h2 class="kc-case-next-title"[^>]*>Continuer à explorer\.<\/h2>/.test(block));
     assert.equal((block.match(/<a class="kc-case-next-card"/g) ?? []).length, 2);
-    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('one, two</span>'));
+    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('<span class="kc-case-next-tag">one</span><span class="kc-case-next-tag">two</span><span class="kc-case-next-tag">three</span>'));
+    assert.ok(block.includes('<span class="kc-case-next-desc">About A.</span>') && !block.includes('kc-case-next-tags"></span>'), 'task 11: three tag plates on the photo, the description under the name');
     assert.ok(!/<a [^>]*>[^]*<a /.test(block.replace(/<\/a>/, '</a>\n').split('\n')[0]), 'no link inside a link');
     assert.ok(block.includes('alt=""'));
-    assert.ok(block.includes('data-cursor-label="Ouvrir"'), 'the cursor label of the card');
+    assert.ok(block.includes('data-cursor-label="Voir"'), 'the cursor label of the card');
   }
   assert.ok(renderCaseContent(jane, 'en', { ...args, nextProjects: cards }).html.includes('Continue exploring.'));
   assert.ok(!renderCaseContent(jane, 'en', args).html.includes('data-kc-next'), 'no cards, no block');

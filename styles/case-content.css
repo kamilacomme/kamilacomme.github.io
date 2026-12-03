@@ -84,10 +84,10 @@
 .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 + .kc-case-block { margin-top: var(--kc-case-gap-intro); }
 /* AI episodes stand in one group (styles/case-blocks.css, "ai-episode"): the intro step before it, the block step
    after it. */
-.kc-case-chapter-title + .kc-case-episodes,
-.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-episodes { margin-top: var(--kc-case-gap-intro); }
-.kc-case-chapter > .kc-case-block + .kc-case-episodes,
-.kc-case-chapter > .kc-case-episodes + .kc-case-block { margin-top: var(--kc-case-gap-block); }
+.kc-case-chapter-title + :is(.kc-case-episodes, .kc-case-ai),
+.kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + :is(.kc-case-episodes, .kc-case-ai) { margin-top: var(--kc-case-gap-intro); }
+.kc-case-chapter > .kc-case-block + :is(.kc-case-episodes, .kc-case-ai),
+.kc-case-chapter > :is(.kc-case-episodes, .kc-case-ai) + .kc-case-block { margin-top: var(--kc-case-gap-block); }
 
 /* Two columns (chapter container from 40rem): the text stands beside its title, and the tops of the letters meet on one
    line (text-box trim; without support a negative margin of the same size in em for Figtree 1.2 and Inter 1.6). */

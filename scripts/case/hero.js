@@ -58,7 +58,14 @@
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     if (window.ResizeObserver) {
-      new ResizeObserver(function () { if (list.clientWidth !== width) fit(); }).observe(list.parentElement || list);
+      // The tags are folded on the next frame, outside the observer's callback: folding changes the height, and doing that inside
+      // the callback ends the loop with "ResizeObserver loop completed with undelivered notifications" in Safari.
+      var queued = false;
+      new ResizeObserver(function () {
+        if (queued || list.clientWidth === width) return;
+        queued = true;
+        window.requestAnimationFrame(function () { queued = false; if (list.clientWidth !== width) fit(); });
+      }).observe(list.parentElement || list);
     } else window.addEventListener('resize', fit);
   }
 

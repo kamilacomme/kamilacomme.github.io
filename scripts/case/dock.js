@@ -76,7 +76,17 @@
     if (hidden) root.setAttribute("data-kc-nav-hidden", ""); else root.removeAttribute("data-kc-nav-hidden");
   }
 
+  // Layout "split" (task 8): on a desktop the fixed column replaces the dock and the Navbar stays on top; the dock does nothing there.
+  function splitNow() {
+    return root.getAttribute("data-kc-layout") === "split" && root.getAttribute("data-kc-profile") === "desktop" && window.innerWidth >= 1100;
+  }
+
   function update() {
+    if (splitNow()) {
+      if (shown) { shown = false; dock.removeAttribute("data-visible"); if (isOpen()) setOpen(false); }
+      setNavHidden(false);
+      return;
+    }
     if (modeNow() !== mode) { mode = modeNow(); layout(); return; }
     var y = window.scrollY, vh = window.innerHeight;
     var atEnd = !!footer && footer.getBoundingClientRect().top < vh - FOOTER_GAP;

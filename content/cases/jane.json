@@ -814,7 +814,12 @@
           }
         },
         {
-          "type": "principles-list",
+          "type": "two-columns",
+          "mode": "list",
+          "title": {
+            "en": "What I learned",
+            "fr": "Ce que j'ai appris"
+          },
           "items": [
             {
               "title": {
@@ -822,8 +827,8 @@
                 "fr": "Concevoir la lumière"
               },
               "text": {
-                "en": "Before lighting adjectives.",
-                "fr": "Avant d'empiler les adjectifs de lumière."
+                "en": "Light was first drawn as shapes, and only then did the mood words go into the text of the prompt.",
+                "fr": "La lumière a d'abord été dessinée en formes, puis seulement l'ambiance est entrée dans le prompt."
               }
             },
             {
@@ -832,28 +837,48 @@
                 "fr": "Garder l'identité du produit"
               },
               "text": {
-                "en": "Without composition copying.",
-                "fr": "Sans copier la composition."
+                "en": "One reference gave the identity of the bag, while the composition came from the text and was not copied.",
+                "fr": "Une référence donnait l'identité du sac, tandis que la composition venait du texte, sans copie."
               }
             },
             {
               "title": {
                 "en": "One change at a time",
-                "fr": "Changer une seule chose à la fois"
+                "fr": "Changer une chose à la fois"
               },
               "text": {
-                "en": "With the approved frame as master.",
-                "fr": "Avec l'image validée comme référence."
+                "en": "Every correction started again from the approved image as the reference and changed only one thing.",
+                "fr": "Chaque correction repartait de l'image validée comme référence et ne modifiait qu'un seul élément."
               }
             },
             {
               "title": {
-                "en": "Other errors",
-                "fr": "Autres erreurs"
+                "en": "Character before function",
+                "fr": "Le caractère avant la fonction"
               },
               "text": {
-                "en": "function killed the character (the bag became stock, relief and asymmetry brought it back); the backpack view (the generator saw an ordinary backpack, so the pose was placed by hand); flat lighting (the light was designed as shapes before mood); reference copying (a reference gave identity, composition came from text); bag swaps (one image gives structure, another design, a third the setting).",
-                "fr": "la fonction a tué le personnage (le sac est devenu banal, le relief et l'asymétrie l'ont ramené) ; la vue sac à dos (le générateur voyait un sac à dos ordinaire, la pose a donc été placée à la main) ; l'éclairage plat (la lumière a d'abord été dessinée en formes, avant l'ambiance) ; la copie de référence (une référence donnait l'identité, la composition venait du texte) ; les échanges de sac (une image donne la structure, une autre le design, une troisième le décor)."
+                "en": "When function made the bag ordinary, relief and asymmetry were what brought its character back.",
+                "fr": "Quand la fonction a rendu le sac banal, le relief et l'asymétrie lui ont rendu son personnage."
+              }
+            },
+            {
+              "title": {
+                "en": "One image, one role",
+                "fr": "Une image, un rôle"
+              },
+              "text": {
+                "en": "To swap the bag, one image gave the structure, another the design and a third one the setting.",
+                "fr": "Pour échanger le sac, une image donnait la structure, une autre le design, une troisième le décor."
+              }
+            },
+            {
+              "title": {
+                "en": "The pose placed by hand",
+                "fr": "La pose placée à la main"
+              },
+              "text": {
+                "en": "The generator kept seeing an ordinary backpack, so the pose for this view was placed by hand.",
+                "fr": "Le générateur voyait toujours un sac à dos ordinaire, la pose de cette vue a donc été placée à la main."
               }
             }
           ]
@@ -916,26 +941,99 @@
           }
         },
         {
-          "type": "principles-list",
-          "items": [
+          "type": "title-table",
+          "title": {
+            "en": "What worked",
+            "fr": "Ce qui a fonctionné"
+          },
+          "rows": [
             {
-              "title": {
-                "en": "What worked",
-                "fr": "Ce qui a fonctionné"
+              "name": {
+                "en": "References",
+                "fr": "Les références"
               },
-              "text": {
-                "en": "A clear reference hierarchy, one change at a time, hand edits where the generator fails.",
-                "fr": "Une hiérarchie claire des références, un seul changement à la fois, des retouches manuelles là où le générateur échoue."
+              "value": {
+                "en": "Clear hierarchy",
+                "fr": "Hiérarchie claire"
               }
             },
             {
-              "title": {
-                "en": "What remains",
-                "fr": "Ce qui reste"
+              "name": {
+                "en": "Corrections",
+                "fr": "Les changements"
               },
-              "text": {
-                "en": "This is a concept, with no prototype and no ergonomic tests. THE VINE is chapter 01 of a collection; Seed and Root stay concepts.",
-                "fr": "C'est un concept, sans prototype ni tests d'ergonomie. THE VINE est le chapitre 01 d'une collection ; Seed et Root restent des concepts."
+              "value": {
+                "en": "One at a time",
+                "fr": "Un à la fois"
+              }
+            },
+            {
+              "name": {
+                "en": "Generator failures",
+                "fr": "Les échecs du générateur"
+              },
+              "value": {
+                "en": "Hand edits",
+                "fr": "Retouche manuelle"
+              }
+            }
+          ]
+        },
+        {
+          "type": "title-table",
+          "title": {
+            "en": "What remains",
+            "fr": "Ce qui reste"
+          },
+          "rows": [
+            {
+              "name": {
+                "en": "Status",
+                "fr": "Statut"
+              },
+              "value": {
+                "en": "Concept",
+                "fr": "Concept"
+              }
+            },
+            {
+              "name": {
+                "en": "Prototype",
+                "fr": "Prototype"
+              },
+              "value": {
+                "en": "None",
+                "fr": "Aucun"
+              }
+            },
+            {
+              "name": {
+                "en": "Ergonomic tests",
+                "fr": "Tests d'ergonomie"
+              },
+              "value": {
+                "en": "None",
+                "fr": "Aucun"
+              }
+            },
+            {
+              "name": {
+                "en": "THE VINE",
+                "fr": "THE VINE"
+              },
+              "value": {
+                "en": "Chapter 01",
+                "fr": "Chapitre 01"
+              }
+            },
+            {
+              "name": {
+                "en": "Seed and Root",
+                "fr": "Seed et Root"
+              },
+              "value": {
+                "en": "Concepts",
+                "fr": "Concepts"
               }
             }
           ]

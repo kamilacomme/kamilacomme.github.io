@@ -1,0 +1,192 @@
+/* Layout "split" of a case page (task 8, Kamila 2026-12-03; setting `layout` in content/cases.json, default "split").
+   Only the desktop profile from a 1100px window: a fixed column of 4 of the 12 columns (the cover's tags, the page title, the
+   description and the chapter list) and the chapters scrolling in the other 8. A tablet, a phone and a window under 1100px keep
+   the page as it is (cover text above the photo, chapter dock at the bottom); the fixed column's chapter list stays hidden there.
+   Markup: scripts/content/case-render.mjs, scripts/content/case-blocks.mjs ("hero-reveal"). Behavior: scripts/case/side.js (current chapter,
+   the column leaving with the Footer, the Navbar height) and scripts/case/ai-tabs.js (tabs of the AI episodes).
+   Loaded last, after case-blocks / case-content / case-dock; each rule is more specific than the rule it replaces, so nothing here is
+   !important. The page margin is the shared gutter (--kc-page-gutter-x); the ceiling --layout-max (1584px) does not apply, the page
+   follows the window. Sizes are existing tokens, except the running text 20/24px (styles/case-tokens.css, a temporary exception). */
+.kc-case-side-nav { display: none; }
+.kc-case-ai-tabs[hidden] { display: none; }
+
+@media (min-width: 1100px) {
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] {
+    --layout-max: 100vw;
+    --kc-case-columns: 8;
+    --kc-split-gutter: var(--kc-page-gutter-x, 32px);
+    /* The top of the first photo and of the first tag: the Navbar's real height (published by side.js; 72px until then)
+       plus the page margin less 2px = 2 x margin + 38px on a 1440px window. */
+    --kc-split-top: calc(var(--kc-split-nav, 72px) + var(--kc-split-gutter) - 2px);
+    /* The 4 columns and their gutter: a third of the content width plus a gutter. Percent of the page width. */
+    --kc-split-side: calc((100% - 2 * var(--kc-split-gutter) + var(--kc-case-column-gap)) / 3);
+    scroll-padding-top: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] { scroll-behavior: smooth; }
+  }
+
+  /* ---------- Navbar: always on top, white; no bottom dock ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-responsive-nav { background: var(--surface-page); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-dock { display: none; }
+
+  /* ---------- The 8 scrolling columns ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case > :is(.kc-case-chapter, .kc-case-chapters) {
+    margin-left: var(--kc-split-side);
+    margin-right: 0;
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter { max-width: none; margin-inline: 0; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case > .kc-case-chapter { margin-left: var(--kc-split-side); }
+  /* Anchors land with the chapter title on the line of the first tag and photo. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter { scroll-margin-top: calc(var(--kc-split-top) - var(--kc-case-gap-chapter)); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero { scroll-margin-top: 0; }
+
+  /* ---------- Cover: the photo only; the text is the fixed column ---------- */
+  /* The cover chapter is not a size container here: a container would make the fixed column scroll with the page. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero { container-type: normal; padding-top: var(--kc-split-top); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero { display: block; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-media { height: calc(100vh - var(--kc-split-top) - var(--space-16)); }
+  @supports (height: 1svh) {
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-media { height: calc(100svh - var(--kc-split-top) - var(--space-16)); }
+  }
+  /* The photo is 64px above the opening statement: the hidden chapter title takes no step of its own. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-lead { font-size: var(--kc-type-project-desktop); }
+
+  /* ---------- The fixed column ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text {
+    position: fixed;
+    z-index: 40; /* under the Navbar (500) */
+    top: var(--kc-split-top);
+    bottom: var(--kc-split-gutter);
+    left: var(--kc-split-gutter);
+    width: calc(var(--kc-split-side) - var(--kc-case-column-gap));
+    height: auto;
+    gap: var(--space-3);
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* side.js moves the column up with the Footer. */
+    transform: translateY(var(--kc-side-lift, 0px));
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text::-webkit-scrollbar { display: none; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero .kc-case-title {
+    font-size: var(--kc-type-project-desktop);
+    line-height: var(--heading-line);
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-name { gap: var(--space-2); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-desc {
+    font-size: var(--kc-case-run-size);
+    line-height: var(--kc-case-run-line);
+    max-inline-size: var(--kc-case-run-measure);
+  }
+  /* The chapter list: plain links, the current one in Ink with a line under it. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-nav { display: block; margin-top: auto; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-subtle); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-body);
+    font-size: var(--kc-type-body);
+    line-height: 1.3;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-num { flex: none; inline-size: 2ch; font-variant-numeric: tabular-nums; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:hover { color: var(--text-default); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { color: var(--text-default); font-weight: 600; box-shadow: inset 0 -2px 0 currentColor; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  /* A short window: no tags, the title 32px, a denser list. */
+  @media (max-height: 760px) {
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text { gap: var(--space-2); }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-top { display: none; }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero .kc-case-title { font-size: var(--kc-type-project-tablet); }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link { padding-block: 6px; }
+  }
+
+  /* ---------- Everything stacks inside the 8 columns ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden),
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6),
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6),
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6,
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero > .kc-case-block--chapter-intro { grid-column: 1 / -1; }
+  /* The chapter title and its text one under the other: the steps of the ladder (title 24 intro 64 frame), no trimmed first line. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; text-box: normal; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-title); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-intro); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-title); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; text-box: normal; }
+  /* Running text: 20px (24px from a 1600px window), line 1.5, all 8 columns but at most 48em. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text) {
+    font-size: var(--kc-case-run-size);
+    line-height: var(--kc-case-run-line);
+    max-inline-size: var(--kc-case-run-measure);
+  }
+  /* The wide key photo takes all 8 columns (its height limit counts the whole width). */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-full[data-wide][data-side] > .kc-case-cell { grid-column: 1 / -1; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-cols[data-wide][data-hcap] { --h0: calc(100cqw / var(--hr)); }
+
+  /* ---------- Conclusions ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable > .kc-case-ttable-title { grid-column: 1 / span 6; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable > .kc-case-table { grid-column: 7 / span 6; }
+  /* A table row is one line, the name at the left and the value at the right, wrapping when the column is narrow. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-fit] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-fit] .kc-case-table-value { text-align: right; }
+
+  /* ---------- AI episodes: four tabs below 1600px, a 2 x 2 grid from it ---------- */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai { min-width: 0; container: kc-episodes / inline-size; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-case-gap-block) var(--gutter-wide); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-grid > .kc-case-block[hidden] { display: none; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai-title { font-size: var(--kc-type-project-mobile); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter-wide);
+    margin-block-end: var(--space-3);
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tabs[hidden] { display: none; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-height: 44px;
+    margin: 0;
+    padding: var(--space-2) 0;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: none;
+    font-family: var(--font-body);
+    font-size: var(--kc-type-body);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: start;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab-num { font-size: var(--kc-type-label); font-variant-numeric: tabular-nums; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab:hover { color: var(--text-default); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab[aria-selected="true"] { color: var(--text-default); box-shadow: inset 0 -2px 0 currentColor; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  /* In tabs the tab names the episode: its title stays for assistive technology only. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai[data-kc-ai-mode="tabs"] .kc-ai-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (min-width: 1600px) {
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-grid > .kc-case-block,
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-grid > .kc-case-block > .kc-ai { height: 100%; }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai-media,
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai-copy { grid-column: 1 / -1; }
+  }
+}

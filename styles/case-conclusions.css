@@ -36,6 +36,22 @@
 }
 .kc-case-ph.kc-case-item-title { height: 2rem; max-inline-size: 14rem; }
 
+/* two-columns "list" with a `title`: the cards stand under a heading of their own, Title level 32px (phone 24), 32px above the cards
+   (the last row has no inner space below it: the next chapter is the chapter step away). */
+.kc-case-cardset { display: grid; row-gap: var(--space-4); }
+.kc-case-cardset-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-tablet);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+:root[data-kc-profile="mobile"] .kc-case-cardset-title { font-size: var(--kc-type-project-mobile); }
+
 /* A card: a line above, 24px (phone 16) to the title, 16px from the title to the text. */
 .kc-case-card {
   border-top: 1px solid var(--border-subtle);

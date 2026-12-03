@@ -110,7 +110,9 @@
   function updateNavInk() {
     if (!nav) return;
     const navBox = nav.getBoundingClientRect();
-    const onDark = footer.getBoundingClientRect().top <= navBox.top + navBox.height / 2;
+    // A Navbar with a solid surface (a case page in the split layout) keeps its ink over the Footer: the bar stays white.
+    const solid = !/^rgba\(.*, 0\)$|^transparent$/.test(getComputedStyle(nav).backgroundColor);
+    const onDark = !solid && footer.getBoundingClientRect().top <= navBox.top + navBox.height / 2;
     if (onDark === navOnDark) return;
     navOnDark = onDark;
     Object.entries(darkInk).forEach(([name, value]) => {

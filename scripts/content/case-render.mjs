@@ -23,8 +23,12 @@ export const chapterAnchor = id => `chapter-${id}`;
  * Returns {html, ownsTitle}. A case with a hero-reveal block gets its page title (h1)
  * from that block; otherwise the page builder adds the plain case header.
  */
-export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock }) {
+export function renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout = 'dock' }) {
   const ui = UI[locale];
+  // Layout "split" (task 8): on a desktop the cover's title, tags and description and the chapter list stand in a fixed column
+  // of 4 columns and the chapters scroll in the other 8 (styles/case-split.css, scripts/case/side.js). The markup also
+  // keeps the bottom dock, which a tablet and a phone show as before.
+  const split = layout === 'split';
   const blocks = createBlockRenderer({ caseId: data.id, chapterIds: data.chapters.map(c => c.id), locale, manifest, escapeText, escapeAttribute });
   const ownsTitle = data.chapters.some(c => c.blocks.some(block => block.type === 'hero-reveal'));
   const textNode = (value, tag, attrs = '') => {
@@ -35,13 +39,21 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
 
+  const numberOf = i => String(i).padStart(2, '0');
+  // The chapter list of the fixed column: plain links to every chapter, the cover's chapter first ("00").
+  const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-label="${escapeAttribute(ui.menu)}" data-kc-side-nav><ol class="kc-case-side-list">`
+    + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
+      `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
+      + `<span class="kc-case-side-num" aria-hidden="true">${numberOf(i)}</span><span class="kc-case-side-name">${escapeText(t.text)}</span></a></li>`).join('')
+    + `</ol></nav>`;
+
   let groups = 0;
   const chapter = c => {
     const anchor = chapterAnchor(c.id);
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
     const render = (block, extra, attrs = '') => {
-      const inner = blocks[block.type]?.(block, data.meta, extra) ?? '';
+      const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : extra) ?? '';
       return `<div class="kc-case-block kc-case-block--${block.type}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
     // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
@@ -52,7 +64,19 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
       let end = i;
       while (shown[end]?.type === 'ai-episode') end += 1;
       const run = shown.slice(i, end);
-      if (run.length < 2) {
+      if (split && run.length >= 2) {
+        // Layout "split": the episodes are four tabs below 1600px (one episode shown) and a 2 x 2 grid from 1600px
+        // (scripts/case/ai-tabs.js, styles/case-split.css). The tab list is hidden and every episode is shown until the
+        // script switches the tabs on, so without it the page reads in full. No sideways carousel here.
+        const words = EPISODES[locale];
+        const base = `kc-case-ai-${++groups}`;
+        const tabs = run.map((block, k) => ({ t: pick(block.title, locale), k })).filter(({ t }) => t).map(({ t, k }) =>
+          `<button type="button" class="kc-case-ai-tab" role="tab" id="${base}-tab-${k + 1}" aria-controls="${base}-${k + 1}" aria-selected="false" tabindex="-1" data-kc-ai-tab>`
+          + `<span class="kc-case-ai-tab-num" aria-hidden="true">${numberOf(k + 1)}</span><span${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(t.text)}</span></button>`).join('');
+        parts.push(`<div class="kc-case-ai" data-kc-ai>`
+          + `<div class="kc-case-ai-tabs" role="tablist" aria-label="${escapeAttribute(words.name)}" data-kc-ai-tablist hidden>${tabs}</div>`
+          + `<div class="kc-case-ai-grid">\n${run.map((block, k) => render(block, { run }, ` id="${base}-${k + 1}" data-kc-ai-panel`)).join('\n')}\n</div></div>`);
+      } else if (run.length < 2) {
         parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       } else {
         // Two or more episodes: on a desktop one row that scrolls sideways (styles/case-blocks.css, "ai-episode"), by the

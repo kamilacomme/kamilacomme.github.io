@@ -4,7 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { loadCases, loadDock } from './case-data.mjs';
+import { layoutOf, loadCases, loadDock } from './case-data.mjs';
 import { renderCaseContent } from './case-render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -374,6 +374,8 @@ async function buildCasePage({ record, data }, locale) {
     languageSwitchLocale: locale,
     languageSwitchText: locale.toUpperCase(),
   };
+  // The layout setting is on <html> (data-kc-layout) so the stylesheets and scripts can read it; the foundation route has none.
+  html = html.replace('{{htmlAttrs}}', data ? ` data-kc-layout="${layoutOf(record)}"` : '');
   for (const [key, value] of Object.entries(fields)) html = html.replaceAll(`{{${key}}}`, escapeAttribute(value));
   // Pages built from a case file add the case tokens; the foundation route stays byte-identical.
   const has = type => !!data?.chapters.some(c => c.blocks.some(block => block.type === type));
@@ -382,13 +384,17 @@ async function buildCasePage({ record, data }, locale) {
   const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : [];
   const lead = has('lead') ? ['lead'] : [];
   const dockModule = has('chapter-menu') ? ['dock'] : [];
+  // Layout of the page (content/cases.json, `layout`): "split" adds the fixed column and the AI tabs; "dock" is the page with the bottom dock only.
+  const layout = data ? layoutOf(record) : null;
+  const splitModule = layout === 'split' ? ['split'] : [];
   // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
   const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...lead, ...dockModule, ...conclusions].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...lead, ...dockModule, ...conclusions, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') || has('ai-episode') ? ['carousel'] : []), ...modules, ...lead, ...dockModule];
+  const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...lead, ...dockModule,
+    ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
   const grid = record.preview
@@ -403,7 +409,7 @@ async function buildCasePage({ record, data }, locale) {
     lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'Passer en anglais' : 'Switch to French', text: other.toUpperCase() },
   };
   if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
-  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock }) : null;
+  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;
   const content = `${header}${rendered ? rendered.html : grid}`;
   html = html.replace('{{caseContent}}', () => content);

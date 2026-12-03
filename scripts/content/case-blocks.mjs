@@ -248,7 +248,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   }
 
   return {
-    'hero-reveal'(block, meta) {
+    'hero-reveal'(block, meta, extra = {}) {
       // The cover (task 27): back link (off by default), discipline tags, title and description in the text column,
       // then the photo. Layout by window width (styles/case-blocks.css): 4 + 8 columns from 1100px, 6 + 6 from 600px,
       // one column below. The tags are folded to two rows by scripts/case/hero.js; without it every tag shows.
@@ -280,7 +280,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       return `<div class="kc-case-hero${back ? ' kc-case-hero--back' : ''}" data-kc-hero><div class="kc-case-hero-text">`
         + `<div class="kc-case-hero-top">${back}${tagList}</div>`
         + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(title.text) : ''}</h1>${descHtml}</div>`
-        + `</div>\n${media}</div>`;
+        // The chapter list of the fixed column (layout "split", scripts/content/case-render.mjs): inside the text so the
+        // column is one element; hidden everywhere but the desktop split (styles/case-split.css).
+        + `${extra.sideNav ?? ''}</div>\n${media}</div>`;
     },
 
     'image-pair'(block) {
@@ -533,8 +535,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
           + `${g.items.map(item => `<li class="kc-case-compare-row">${text(item.title, 'h4', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`).join('')}</ol></section>`;
         return `<div class="kc-case-compare kc-case-cols" style="--rows:${n};"${block.compact ? ' data-compact' : ''}>${block.groups.map(group).join('')}</div>`;
       }
-      const items = block.items.map(item => `<li class="kc-case-card">${text(item.title, 'h3', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
-      return `<ul class="kc-case-cardgrid kc-case-cols" data-per="2" data-n="${block.items.length}">${items.join('')}</ul>`;
+      // With a `title` the cards stand under a heading of their own (h3) and their titles are h4.
+      const level = block.title ? 'h4' : 'h3';
+      const items = block.items.map(item => `<li class="kc-case-card">${text(item.title, level, 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
+      const grid = `<ul class="kc-case-cardgrid kc-case-cols" data-per="2" data-n="${block.items.length}">${items.join('')}</ul>`;
+      return block.title ? `<div class="kc-case-cardset">${text(block.title, 'h3', 'kc-case-cardset-title')}${grid}</div>` : grid;
     },
 
     'cards-photo'(block) {

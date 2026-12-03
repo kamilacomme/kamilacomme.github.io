@@ -33,6 +33,7 @@
       "id": "example",
       "purpose": "Example page with every case block on real frames, for block prototypes. Draft: not linked from the site, not in the project list, noindex.",
       "file": "cases/example.json",
+      "layout": "dock",
       "status": "draft",
       "robots": "noindex, nofollow"
     }

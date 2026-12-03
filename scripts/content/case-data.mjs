@@ -3,7 +3,7 @@
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from './validate-case-data.mjs';
+import { DEFAULT_CASE_LAYOUT, DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from './validate-case-data.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -23,6 +23,9 @@ export async function loadDock() {
   const index = JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8'));
   return { ...DOCK_DEFAULTS, ...(index.dock ?? {}), projectsHref: { ...DOCK_DEFAULTS.projectsHref, ...(index.dock?.projectsHref ?? {}) } };
 }
+
+/** "split" or "dock" (content/cases.json, `layout` of the case; default split). */
+export const layoutOf = record => record.layout ?? DEFAULT_CASE_LAYOUT;
 
 export async function assetExists(caseId, name, format = 'webp') {
   if (format === 'svg') {
@@ -57,6 +60,10 @@ export async function checkCases() {
       continue;
     }
     errors.push(...validateCaseIndexRecord(record), ...validateCaseFormat(data, { id: record.id }));
+    // The split layout puts the cover's title, tags and description in the fixed column: it needs a cover.
+    if (layoutOf(record) === 'split' && !data.chapters?.some(c => c.blocks?.some(block => block.type === 'hero-reveal'))) {
+      errors.push(`cases.json ${record.id}: layout "split" needs a hero-reveal block (its title, tags and description fill the fixed column); use "layout": "dock" or add a cover`);
+    }
     warnings.push(...caseWarnings(data));
     if (record.status === 'publish') errors.push(...await publicationErrors(data));
     summary[record.status] = (summary[record.status] ?? 0) + 1;

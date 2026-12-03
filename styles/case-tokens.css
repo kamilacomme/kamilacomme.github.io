@@ -36,3 +36,14 @@
   --kc-case-gap-block: var(--space-8);
   --kc-case-gap-chapter: var(--space-12);
 }
+:root {
+  /* Running text of the split layout (task 8, Kamila 2026-12-03): the chapter intros, the texts and the description in the fixed
+     column are 20px, 24px from a 1600px window, line 1.5, at most 48em wide. A TEMPORARY EXCEPTION to the type scale (DESIGN.md,
+     "Case running text"): the scale has no level between Body 16 and Title 40. Used only by styles/case-split.css. */
+  --kc-case-run-size: 20px;
+  --kc-case-run-line: 1.5;
+  --kc-case-run-measure: 48em;
+}
+@media (min-width: 1600px) {
+  :root { --kc-case-run-size: 24px; }
+}

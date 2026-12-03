@@ -53,7 +53,7 @@ export const BLOCK_TYPES = {
   'columns-3': { items: { kind: 'cards', counts: [3, 6] } },
   'title-table': { title: 'L', rows: 'rows', stacked: 'flag?' },
   'numbered-rows': { items: { kind: 'cards', min: 2, max: 8 }, layout: 'rowlayout?', compact: 'flag?' },
-  'two-columns': { mode: 'twomode', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?' },
+  'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?' },
   'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
   'track': { label: 'L', stages: 'stages' },
 };
@@ -340,6 +340,7 @@ export function validateCaseFormat(data, { id } = {}) {
         if (block.compact !== undefined) report.add(`${where}.compact`, 'the compact view is only for the full-width rows (no layout)');
       }
       if (block.type === 'two-columns') {
+        if (block.title !== undefined && block.mode !== 'list') report.add(`${where}.title`, 'a title is only for mode "list" (mode "compare" has a label on each group)');
         if (block.mode === 'list') {
           if (block.items === undefined) report.add(where, '"items" is required for two-columns with mode "list"');
           if (block.groups !== undefined) report.add(`${where}.groups`, 'groups are only for mode "compare"');
@@ -404,8 +405,13 @@ export function validateCasePublication(data, { assetExists } = {}) {
 }
 
 /** Index record checks (content/cases.json). Non-published pages must stay out of search engines. */
+// Page layout of a desktop case page (task 8, 2026-12-03): "split" = 4 fixed columns + 8 scrolling ones (default),
+// "dock" = the page with the chapter dock at the bottom. Under 1100px, a tablet and a phone are the same in both.
+export const CASE_LAYOUTS = ['split', 'dock'];
+export const DEFAULT_CASE_LAYOUT = 'split';
 export function validateCaseIndexRecord(record) {
   const report = new Report(`cases.json ${record?.id ?? '?'}`);
+  if (record.layout !== undefined && !CASE_LAYOUTS.includes(record.layout)) report.add('layout', `must be one of ${CASE_LAYOUTS.join(', ')} (default ${DEFAULT_CASE_LAYOUT})`);
   if (!STATUSES.includes(record.status)) report.add('status', `must be one of ${STATUSES.join(', ')}`);
   if (typeof record.file !== 'string' || record.file !== `cases/${record.id}.json`) report.add('file', `must be "cases/${record.id}.json"`);
   if (record.status !== 'publish' && !/\bnoindex\b/.test(record.robots ?? '')) report.add('robots', 'a draft must stay "noindex, nofollow"');

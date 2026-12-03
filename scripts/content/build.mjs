@@ -397,7 +397,7 @@ async function buildCasePage({ record, data }, locale) {
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
       + [...modules, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...lead, ...dockModule,
+  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...lead, ...dockModule,
     ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
@@ -410,7 +410,8 @@ async function buildCasePage({ record, data }, locale) {
   const dock = {
     ...dockSetting,
     hire: { href: (navbarPartial.match(/href="(mailto:[^"]+)"/) ?? [])[1], label: hireLabel },
-    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'Passer en anglais' : 'Switch to French', text: other.toUpperCase() },
+    // The dock shows the CURRENT language, like the round switch (task 9); its name says what pressing it does.
+    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'FR — Langue actuelle : français. Passer en anglais.' : 'EN — Current language: English. Switch to French.', text: locale.toUpperCase() },
   };
   if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
   // The "keep exploring" cards: the two projects named by `next`, their title, tags, link, accessible name and photo from content/projects.json.

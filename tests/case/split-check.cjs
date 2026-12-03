@@ -334,6 +334,19 @@ async function desktopChecks(browser, lang, [w, h]) {
   const lift = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(), n = document.querySelector('[data-kc-next]').getBoundingClientRect(); return { colBottom: col.bottom, nextTop: n.top, g: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kc-page-gutter-x')) || 32 }; });
   check(lift.colBottom <= lift.nextTop - lift.g + 2.5, `${at}: the column (bottom ${lift.colBottom}) is not above "keep exploring" (top ${lift.nextTop})`);
   await logoChecks(p, at);
+  // The white round cursor: "Scroll" over the cover photo at the top of the page, "Voir le projet" over a card; no underline and no dimming on a card.
+  await scrollTo(p, 0);
+  const pb = await p.evaluate(() => { const r = document.querySelector('.kc-case-hero-media').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  await p.mouse.move(pb[0] - 8, pb[1]); await p.mouse.move(pb[0], pb[1]); await p.waitForTimeout(250);
+  const c1 = await p.evaluate(() => [...document.querySelectorAll('.kc-case-cursor')].filter(c => c.hasAttribute('data-on')).map(c => [c.textContent, getComputedStyle(c).opacity, getComputedStyle(c).backgroundColor]));
+  check(c1.length === 1 && c1[0][0] === 'Scroll' && c1[0][1] === '1' && /255, 255, 255/.test(c1[0][2]), `${at}: the cover cursor over the photo is ${JSON.stringify(c1)}`);
+  await scrollToEl(p, '[data-kc-next]', -Math.round(h * 0.2)); await p.waitForTimeout(1200);
+  const cb = await p.evaluate(() => { const r = document.querySelector('.kc-case-next-media').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  await p.mouse.move(cb[0] - 8, cb[1]); await p.mouse.move(cb[0], cb[1]); await p.waitForTimeout(250);
+  const c2 = await p.evaluate(() => { const card = document.querySelector('.kc-case-next-card'); const n = card.querySelector('.kc-case-next-name'), t = card.querySelector('.kc-case-next-tags'); return { cursors: [...document.querySelectorAll('.kc-case-cursor')].filter(c => c.hasAttribute('data-on')).map(c => c.textContent), underline: [n, t].map(e => getComputedStyle(e).textDecorationLine), opacity: getComputedStyle(card).opacity, img: getComputedStyle(card.querySelector('img')).filter, imgOpacity: getComputedStyle(card.querySelector('img')).opacity, label: card.getAttribute('data-cursor-label') }; });
+  check(c2.cursors.length === 1 && c2.cursors[0] === (lang === 'fr' ? 'Voir le projet' : 'View project') && c2.label === c2.cursors[0], `${at}: the card cursor is ${JSON.stringify(c2.cursors)}`);
+  check(c2.underline.every(u => u === 'none') && c2.opacity === '1' && c2.img === 'none' && c2.imgOpacity === '1', `${at}: a hovered card changes: ${JSON.stringify(c2)}`);
+  await p.mouse.move(5, 300);
   // Footer: the column leaves with it, the Navbar stays white, the pill is readable.
   await scrollTo(p, await p.evaluate(() => document.documentElement.scrollHeight));
   const end = await p.evaluate(measure);
@@ -593,6 +606,11 @@ async function otherChecks(browser, lang, [w, h]) {
   }
   await nextChecks(p, at, w, lang);
   await logoChecks(p, at);
+  // The dock names the CURRENT language, like the round switch (FR on the French page, EN on the English one).
+  if (!portrait) {
+    const lt = await p.evaluate(() => ({ dock: document.querySelector('.kc-case-dock-lang').textContent.trim(), circle: document.querySelector('.kc-language-switch').textContent.trim(), label: document.querySelector('.kc-case-dock-lang').getAttribute('aria-label') }));
+    check(lt.dock === lt.circle && lt.dock === lang.toUpperCase() && /^(FR|EN) — /.test(lt.label), `${at}: dock language ${JSON.stringify(lt)}`);
+  }
   check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
   rows.push({ at, nav: m.nav.bg, dock, ai });
   await ctx.close();

@@ -1,11 +1,12 @@
-/* Cover of a case page (block "hero-reveal", styles/case-blocks.css). Two small behaviours, both optional:
+/* Cover of a case page (block "hero-reveal", styles/case-blocks.css) and the cards of "keep exploring". Three small behaviours, all optional:
    1. Discipline tags: at most two rows show; the rest hide behind a "+N" chip. Pressing it shows every tag for good (no way
       back), takes the button away and moves focus to the list (tabindex="-1") so it is not lost. The count is worked out again
       when the width of the list changes and when the fonts are loaded; an opened list stays open. Without this script every
       tag shows.
    2. "Scroll" cursor: a white circle that follows a mouse or trackpad over the photo while the page is not scrolled (up to 40px);
       a click scrolls down by the window height minus 160px. Never for touch or pen, never for keyboard users (the photo is not
-      focusable and carries no role). */
+      focusable and carries no role).
+   3. The same round cursor over a card of "keep exploring" with the card's own label ("Voir le projet"); a click follows the link. */
 (function () {
   'use strict';
   var MAX_ROWS = 2;
@@ -78,8 +79,12 @@
     } else window.addEventListener('resize', fit);
   }
 
-  function initCursor(media) {
+  // The white round cursor (a mouse or trackpad only). `options.top`: only while the page is not scrolled (up to 40px) and a click scrolls
+  // down by the window height minus 160px (the cover's "Scroll"); without it the cursor follows the pointer over the whole target and a click
+  // is left to the target (a card of "keep exploring", whose label is its data-cursor-label).
+  function initCursor(media, options) {
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var top = !!(options && options.top);
     var cursor = document.createElement('div');
     cursor.className = 'kc-case-cursor';
     cursor.setAttribute('aria-hidden', 'true');
@@ -87,12 +92,13 @@
     document.body.appendChild(cursor);
     function hide() { cursor.removeAttribute('data-on'); }
     media.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || window.scrollY > 40) return hide();
+      if (e.pointerType !== 'mouse' || (top && window.scrollY > 40)) return hide();
       cursor.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
       cursor.setAttribute('data-on', '');
     });
     media.addEventListener('pointerleave', hide);
-    window.addEventListener('scroll', function () { if (window.scrollY > 40) hide(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (!top || window.scrollY > 40) hide(); }, { passive: true });
+    if (!top) return;
     media.addEventListener('click', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
       if (window.scrollY > 40) return;
@@ -101,10 +107,13 @@
     });
   }
 
+  // "Keep exploring" cards (every layout, also a page without a cover).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kc-next-card]'), function (card) { initCursor(card, { top: false }); });
+
   var hero = document.querySelector('[data-kc-hero]');
   if (!hero) return;
   var tags = hero.querySelector('[data-kc-tags]');
   if (tags) initTags(tags);
   var media = hero.querySelector('[data-kc-hero-media]');
-  if (media) initCursor(media);
+  if (media) initCursor(media, { top: true });
 })();

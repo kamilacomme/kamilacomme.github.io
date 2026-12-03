@@ -6,8 +6,8 @@
 import { createBlockRenderer, pick, tieShortWords } from './case-blocks.mjs';
 
 const UI = {
-  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
-  en: { menu: 'Chapters', next: 'Continue exploring.', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
+  fr: { menu: 'Chapitres', next: 'Continuer à explorer.', view: 'Voir le projet', contents: 'Sommaire', projects: 'Tous les projets', top: 'Retour en haut', hire: 'Me recruter' },
+  en: { menu: 'Chapters', next: 'Continue exploring.', view: 'View project', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
 // The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
@@ -132,7 +132,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   // takes all 12 columns. One card = one link, like the tickets of the homepage (new tab, noopener, the card's accessible name).
   const next = !nextProjects.length ? '' : `\n<section class="kc-case-next" aria-labelledby="kc-case-next-title" data-kc-next>`
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
-    + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
+    + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
       + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async"></span>`
       + `<span class="kc-case-next-name">${escapeText(card.title)}</span><span class="kc-case-next-tags">${escapeText(card.tags.join(', '))}</span></a></li>`).join('')
     + `</ul></section>`;

@@ -1046,7 +1046,7 @@ test('next: the block takes its data from the projects and each card is one link
     assert.ok(html.indexOf('data-kc-next') > html.indexOf('data-kc-case-chapters'), 'after the chapters');
     assert.ok(/<h2 class="kc-case-next-title"[^>]*>Continuer à explorer\.<\/h2>/.test(block));
     assert.equal((block.match(/<a class="kc-case-next-card"/g) ?? []).length, 2);
-    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" aria-label="See A"') && block.includes('<span class="kc-case-plate kc-case-next-tag">one</span><span class="kc-case-plate kc-case-next-tag">two</span><span class="kc-case-plate kc-case-next-tag">three</span>'));
+    assert.ok(block.includes('target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="See A"') && block.includes('<span class="kc-case-plate kc-case-next-tag">one</span><span class="kc-case-plate kc-case-next-tag">two</span><span class="kc-case-plate kc-case-next-tag">three</span>'));
     assert.ok(block.includes('<span class="kc-case-next-desc">About A.</span>') && !block.includes('kc-case-next-tags"></span>'), 'task 11: three tag plates on the photo, the description under the name');
     assert.ok(!/<a [^>]*>[^]*<a /.test(block.replace(/<\/a>/, '</a>\n').split('\n')[0]), 'no link inside a link');
     assert.ok(block.includes('alt=""'));

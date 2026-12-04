@@ -1,6 +1,6 @@
 // Layout report of one case in columns of the 12-column grid (rules: scripts/content/case-layout.mjs).
 // Report only: exits 0 whatever it finds, so content:check, npm test and CI are not affected.
-// Usage: npm run case:layout-check -- <case-id> [--json] [--render [--base=http://127.0.0.1:8000]]
+// Usage: npm run case:layout-check -- <case-id> [--json] [--render [--base=http://127.0.0.1:8000] [--locale=en]]
 // --render also opens the page in Chromium (npm run test:serve must be running) at 1440, 820 and 390 and reports the flags that need a rendered page
 // (scripts/content/case-layout-flags.mjs: heading without text, lines of intros and descriptions, titles of a row, holes in a grid, tags of the next cards).
 import { readFile } from 'node:fs/promises';
@@ -38,13 +38,14 @@ for (const [rule, text] of Object.entries(RULES)) {
 if (!issues.length) console.log('No issues.');
 if (args.includes('--render')) {
   const base = (args.find(arg => arg.startsWith('--base=')) ?? '--base=http://127.0.0.1:8000').slice('--base='.length);
+  const prefix = args.includes('--locale=en') ? '/en' : '';
   const { chromium } = await import('playwright');
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || process.env.CHROMIUM_PATH || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/chromium') });
-  console.log(`\nRendered flags (report only) for ${base}/cases/${id}/:`);
+  console.log(`\nRendered flags (report only) for ${base}${prefix}/cases/${id}/:`);
   let total = 0;
   for (const [width, height] of [[1440, 900], [820, 1180], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height } });
-    await page.goto(`${base}/cases/${id}/`, { waitUntil: 'load' });
+    await page.goto(`${base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
     const flags = await page.evaluate(collectFlags);

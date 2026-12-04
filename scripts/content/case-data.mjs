@@ -1,6 +1,6 @@
 // Loads content/cases.json and the per-case files, and runs the case checks.
 // Used by validate-project-data.mjs (content:check), build.mjs and case-publish-check.mjs.
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_CASE_LAYOUT, DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from './validate-case-data.mjs';
@@ -83,12 +83,28 @@ export async function publicationErrors(data) {
   return validateCasePublication(data, { assetExists: (_, name) => known.get(name) === true });
 }
 
+/** Words the site never uses (case layout rules §12): found in any string of the content files, fr or en. */
+export const FORBIDDEN_WORDS = /alternan|apprenti|work-study|apprentice/i;
+export async function forbiddenWordErrors() {
+  const errors = [];
+  for (const dir of ['content', 'content/cases']) {
+    for (const name of (await readdir(path.join(root, dir))).filter(n => n.endsWith('.json'))) {
+      (await readFile(path.join(root, dir, name), 'utf8')).split('\n').forEach((line, i) => {
+        const hit = line.match(FORBIDDEN_WORDS);
+        if (hit) errors.push(`${dir}/${name}:${i + 1}: forbidden word "${hit[0]}" (case layout rules §12)`);
+      });
+    }
+  }
+  return errors;
+}
+
 /** content:check: structure for every case; the publication gate only for status "publish". */
 export async function checkCases() {
   const errors = [];
   const warnings = [];
   const summary = { draft: 0, publish: 0, preview: 0 };
   const projects = await loadProjects();
+  errors.push(...await forbiddenWordErrors());
   errors.push(...validateDock(JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8')).dock));
   for (const { record, data } of await loadCases()) {
     if (!record.file) {

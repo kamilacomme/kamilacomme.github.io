@@ -19,41 +19,51 @@
     {
       "id": "reveal",
       "title": {
-        "fr": "Le projet"
+        "fr": "Le projet",
+        "en": "The project"
       },
       "blocks": [
         {
           "type": "hero-reveal",
           "title": {
-            "fr": "Workflow IA pour\nGoogle Slides"
+            "fr": "Workflow IA pour\nGoogle Slides",
+            "en": "AI workflow for\nGoogle Slides"
           },
           "subtitle": {
-            "fr": "Du Google Slides hétérogène à un workflow Claude documenté."
+            "fr": "Du Google Slides hétérogène à un workflow Claude documenté.",
+            "en": "From messy Google Slides to a documented Claude workflow."
           },
           "tags": [
             {
-              "fr": "Workflow IA"
+              "fr": "Workflow IA",
+              "en": "AI workflow"
             },
             {
-              "fr": "Design system"
+              "fr": "Design system",
+              "en": "Design system"
             },
             {
-              "fr": "Claude Design"
+              "fr": "Claude Design",
+              "en": "Claude Design"
             },
             {
-              "fr": "Google Slides"
+              "fr": "Google Slides",
+              "en": "Google Slides"
             },
             {
-              "fr": "Apps Script"
+              "fr": "Apps Script",
+              "en": "Apps Script"
             }
           ],
           "facts": [
             {
               "label": {
-                "fr": "Rôle"
+                "fr": "Rôle",
+                "en": "Role"
               },
               "value": {
-                "fr": "Brand Designer en alternance chez Greenly"
+                "fr": "Brand Designer chez Greenly",
+                "en": "Brand Designer at Greenly"
               }
             }
           ],
@@ -63,20 +73,23 @@
               "vertical": "greenly-reveal-photo-cover-vertical"
             },
             "alt": {
-              "fr": "Couverture du projet Greenly : slides du workflow sur un fond vert clair."
+              "fr": "Couverture du projet Greenly : slides du workflow sur un fond vert clair.",
+              "en": "Greenly project cover: workflow slides on a light green background."
             }
           }
         },
         {
           "type": "lead",
           "text": {
-            "fr": "Une présentation simple de 20 slides : environ 6 h à la main, 1 h à 1 h 30 avec le workflow. J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires."
+            "fr": "Une présentation simple de 20 slides : environ 6 h à la main, 1 h à 1 h 30 avec le workflow. J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.",
+            "en": "A simple 20-slide presentation takes about 6 hours by hand and 1 to 1.5 hours with the workflow. I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits."
           }
         },
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Projet de clôture de mon alternance de Brand Designer chez Greenly (septembre 2024 – août 2026) : en 2 à 3 semaines, construire un système que d’autres, y compris des non-designers, puissent reprendre."
+            "fr": "Projet de clôture de mon poste de Brand Designer chez Greenly (septembre 2024 – août 2026) : en 2 à 3 semaines, construire un système que d’autres, y compris des non-designers, puissent reprendre.",
+            "en": "The closing project of my time as Brand Designer at Greenly (September 2024 – August 2026): in 2 to 3 weeks, build a system that others, including non-designers, could take over."
           }
         },
         {
@@ -84,26 +97,32 @@
           "items": [
             {
               "title": {
-                "fr": "Ce qui entre"
+                "fr": "Ce qui entre",
+                "en": "What goes in"
               },
               "text": {
-                "fr": "Une ancienne présentation ou un contenu brut, le design system et un prompt de départ qui cadre la demande."
+                "fr": "Une ancienne présentation ou un contenu brut, le design system et un prompt de départ qui cadre la demande.",
+                "en": "An old presentation or raw content, the design system and a starter prompt that frames the request."
               }
             },
             {
               "title": {
-                "fr": "Ce qui se passe"
+                "fr": "Ce qui se passe",
+                "en": "What happens"
               },
               "text": {
-                "fr": "Claude Design applique les règles et les blocs, puis je contrôle, je corrige et je place les photos."
+                "fr": "Claude Design applique les règles et les blocs, puis je contrôle, je corrige et je place les photos.",
+                "en": "Claude Design applies the rules and the blocks, then I review, correct and place the photos myself."
               }
             },
             {
               "title": {
-                "fr": "Ce qui est livré"
+                "fr": "Ce qui est livré",
+                "en": "What’s delivered"
               },
               "text": {
-                "fr": "Une présentation Google Slides à la charte, dont on peut modifier le texte sans toucher au design."
+                "fr": "Une présentation Google Slides à la charte, dont on peut modifier le texte sans toucher au design.",
+                "en": "An on-brand Google Slides presentation whose text can be edited without touching the design."
               }
             }
           ]
@@ -111,13 +130,15 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Une slide, avant et après"
+            "fr": "Une slide, avant et après",
+            "en": "One slide, before and after"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "Une même slide avant et après passage dans le workflow : le contenu reste identique, seule la mise en forme change."
+            "fr": "Une même slide avant et après passage dans le workflow : le contenu reste identique, seule la mise en forme change.",
+            "en": "The same slide before and after going through the workflow: the content stays identical, only the layout changes."
           }
         },
         {
@@ -126,19 +147,23 @@
             {
               "src": "greenly-reveal-photo-governance-before-slide",
               "alt": {
-                "fr": "Slide « Une gouvernance de projet efficace » avant : deux colonnes de puces sur fond blanc."
+                "fr": "Slide « Une gouvernance de projet efficace » avant : deux colonnes de puces sur fond blanc.",
+                "en": "“Effective project governance” slide, before: two columns of bullet points on a white background."
               },
               "caption": {
-                "fr": "Avant"
+                "fr": "Avant",
+                "en": "Before"
               }
             },
             {
               "src": "greenly-reveal-photo-governance-after-slide",
               "alt": {
-                "fr": "Slide « Une gouvernance de projet efficace » après : deux colonnes numérotées, l’une claire, l’autre vert foncé."
+                "fr": "Slide « Une gouvernance de projet efficace » après : deux colonnes numérotées, l’une claire, l’autre vert foncé.",
+                "en": "“Effective project governance” slide, after: two numbered columns, one light and the other dark green."
               },
               "caption": {
-                "fr": "Après"
+                "fr": "Après",
+                "en": "After"
               }
             }
           ],
@@ -153,13 +178,15 @@
     {
       "id": "probleme",
       "title": {
-        "fr": "Le problème"
+        "fr": "Le problème",
+        "en": "The problem"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Des années de présentations s’étaient accumulées dans Google Slides, mêlant anciennes et nouvelles directions graphiques. On m’a confié des présentations anciennes, longues et toujours importantes, à mettre à jour rapidement. Faites à la main, ces mises à jour sont lentes et répétitives."
+            "fr": "Des années de présentations s’étaient accumulées dans Google Slides, mêlant anciennes et nouvelles directions graphiques. On m’a confié des présentations anciennes, longues et toujours importantes, à mettre à jour rapidement. Faites à la main, ces mises à jour sont lentes et répétitives.",
+            "en": "Years of presentations had piled up in Google Slides, mixing old and new graphic directions. I was handed old, long decks that were still important and had to be updated quickly. Done by hand, these updates are slow and repetitive, and they eat up a lot of time."
           }
         },
         {
@@ -167,18 +194,22 @@
           "items": [
             {
               "title": {
-                "fr": "Refondre"
+                "fr": "Refondre",
+                "en": "Redesign"
               },
               "text": {
-                "fr": "Reprendre une présentation existante pour l’aligner sur la charte."
+                "fr": "Reprendre une présentation existante pour l’aligner sur la charte.",
+                "en": "Take an existing presentation and bring it in line with the brand guidelines."
               }
             },
             {
               "title": {
-                "fr": "Créer"
+                "fr": "Créer",
+                "en": "Create"
               },
               "text": {
-                "fr": "Construire une présentation à partir de zéro, avec les mêmes règles."
+                "fr": "Construire une présentation à partir de zéro, avec les mêmes règles.",
+                "en": "Build a presentation from scratch, following the same rules."
               }
             }
           ]
@@ -186,23 +217,27 @@
         {
           "type": "callout",
           "label": {
-            "fr": "Le vrai enjeu"
+            "fr": "Le vrai enjeu",
+            "en": "The real issue"
           },
           "text": {
-            "fr": "obtenir non pas un beau deck une fois, mais un système précis que d’autres, y compris des non-designers, puissent reprendre."
+            "fr": "obtenir non pas un beau deck une fois, mais un système précis que d’autres, y compris des non-designers, puissent reprendre.",
+            "en": "getting not just one good-looking deck once, but a precise system that others, including non-designers, can pick up."
           },
           "follows": true
         },
         {
           "type": "subheading",
           "title": {
-            "fr": "Premiers tests"
+            "fr": "Premiers tests",
+            "en": "First test runs"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "Trois étapes pour comprendre où Claude était utile et où il ne suffisait pas."
+            "fr": "Trois étapes pour comprendre où Claude était utile et où il ne suffisait pas.",
+            "en": "Three steps to understand where Claude was useful and where it wasn’t enough."
           }
         },
         {
@@ -210,26 +245,32 @@
           "items": [
             {
               "title": {
-                "fr": "Dans le chat, avec des artefacts"
+                "fr": "Dans le chat, avec des artefacts",
+                "en": "In the chat, using artifacts"
               },
               "text": {
-                "fr": "Utile pour réfléchir, mais la qualité n’était pas suffisante pour produire de vraies présentations."
+                "fr": "Utile pour réfléchir, mais la qualité n’était pas suffisante pour produire de vraies présentations.",
+                "en": "Useful for thinking things through, but the quality wasn’t good enough to produce real presentations."
               }
             },
             {
               "title": {
-                "fr": "Dans Claude Design"
+                "fr": "Dans Claude Design",
+                "en": "In Claude Design"
               },
               "text": {
-                "fr": "Avec le design system existant, le résultat était nettement meilleur que dans le chat avec des artefacts."
+                "fr": "Avec le design system existant, le résultat était nettement meilleur que dans le chat avec des artefacts.",
+                "en": "With the existing design system, the result was clearly much better than in the chat with artifacts."
               }
             },
             {
               "title": {
-                "fr": "Un premier cas réel"
+                "fr": "Un premier cas réel",
+                "en": "A first real case"
               },
               "text": {
-                "fr": "Une ancienne présentation, le design system et une demande simple : la mettre à jour selon les guidelines."
+                "fr": "Une ancienne présentation, le design system et une demande simple : la mettre à jour selon les guidelines.",
+                "en": "An old presentation, the design system and a simple request: update it according to the guidelines."
               }
             }
           ],
@@ -238,17 +279,20 @@
         {
           "type": "text-6",
           "text": {
-            "fr": "Le résultat était prometteur, mais pas livrable : tailles de texte mélangées, titres qui changeaient de place, slides trop vides ou trop pleines."
+            "fr": "Le résultat était prometteur, mais pas livrable : tailles de texte mélangées, titres qui changeaient de place, slides trop vides ou trop pleines.",
+            "en": "The result was promising but not deliverable: mixed text sizes, titles that moved around, slides that were too empty or too full."
           },
           "follows": true
         },
         {
           "type": "callout",
           "label": {
-            "fr": "Ce qui manquait"
+            "fr": "Ce qui manquait",
+            "en": "What was missing"
           },
           "text": {
-            "fr": "le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire."
+            "fr": "le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire.",
+            "en": "the design system described the brand, but it didn’t say enough about how to compose a slide. That’s what I had to write."
           },
           "follows": true
         }
@@ -257,13 +301,15 @@
     {
       "id": "blocs",
       "title": {
-        "fr": "Règles et blocs"
+        "fr": "Règles et blocs",
+        "en": "Rules and blocks"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Six règles écrites pour que Claude compose chaque slide de la même façon. Ces règles ont ensuite servi à construire les blocs récurrents, de la couverture à la clôture."
+            "fr": "Six règles écrites pour que Claude compose chaque slide de la même façon. Ces règles ont ensuite servi à construire les blocs récurrents, de la couverture à la clôture.",
+            "en": "Six written rules so that Claude composes every slide the same way. These rules were then used to build the recurring blocks, from the cover to the closing slide."
           }
         },
         {
@@ -271,50 +317,62 @@
           "items": [
             {
               "title": {
-                "fr": "Hiérarchie fermée"
+                "fr": "Hiérarchie fermée",
+                "en": "Closed hierarchy"
               },
               "text": {
-                "fr": "Quatre tailles (42, 24, 20 et 18 pt), deux graisses et un titre toujours placé au même endroit de la slide."
+                "fr": "Quatre tailles (42, 24, 20 et 18 pt), deux graisses et un titre toujours placé au même endroit de la slide.",
+                "en": "Four sizes (42, 24, 20 and 18 pt), two weights and a title always placed in the same spot on the slide."
               }
             },
             {
               "title": {
-                "fr": "Palette et icônes"
+                "fr": "Palette et icônes",
+                "en": "Palette and icons"
               },
               "text": {
-                "fr": "Une palette fermée et des icônes pleines issues d’un seul jeu, sans exception d’une slide à l’autre."
+                "fr": "Une palette fermée et des icônes pleines issues d’un seul jeu, sans exception d’une slide à l’autre.",
+                "en": "A closed palette and filled icons from a single set, with no exceptions from one slide to the next."
               }
             },
             {
               "title": {
-                "fr": "Pas de décor inutile"
+                "fr": "Pas de décor inutile",
+                "en": "No useless decoration"
               },
               "text": {
-                "fr": "Les filets décoratifs sont supprimés de toutes les slides, la mise en page ne garde que l’essentiel."
+                "fr": "Les filets décoratifs sont supprimés de toutes les slides, la mise en page ne garde que l’essentiel.",
+                "en": "Decorative lines are removed from all slides, and the layout keeps only the essentials."
               }
             },
             {
               "title": {
-                "fr": "Contenu avant gabarit"
+                "fr": "Contenu avant gabarit",
+                "en": "Content before template"
               },
               "text": {
-                "fr": "Une slide trop dense est découpée par idée sans réduire la police, une slide trop vide reçoit une photo horizontale."
+                "fr": "Une slide trop dense est découpée par idée sans réduire la police, une slide trop vide reçoit une photo horizontale.",
+                "en": "A slide that is too dense is split by idea without shrinking the font; a slide that is too empty gets a horizontal photo."
               }
             },
             {
               "title": {
-                "fr": "Texte source intact"
+                "fr": "Texte source intact",
+                "en": "Source text intact"
               },
               "text": {
-                "fr": "Le texte d’origine n’est ni reformulé, ni complété, ni coupé : seule la mise en page change."
+                "fr": "Le texte d’origine n’est ni reformulé, ni complété, ni coupé : seule la mise en page change.",
+                "en": "The original text is never reworded, extended or shortened: only the layout changes."
               }
             },
             {
               "title": {
-                "fr": "Colonnes alignées"
+                "fr": "Colonnes alignées",
+                "en": "Aligned columns"
               },
               "text": {
-                "fr": "Sur les slides comparatives, les lignes des deux colonnes sont au même niveau pour que l’œil ne saute pas."
+                "fr": "Sur les slides comparatives, les lignes des deux colonnes sont au même niveau pour que l’œil ne saute pas.",
+                "en": "On comparison slides, the rows of both columns sit at the same level so the eye doesn’t jump."
               }
             }
           ]
@@ -322,13 +380,15 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Les blocs récurrents"
+            "fr": "Les blocs récurrents",
+            "en": "The recurring blocks"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "J’ai repéré les slides qui reviennent d’une présentation à l’autre (couverture, présentation de l’entreprise, sommaire, 2, 3 ou 4 points, tableaux, planning, clôture) et je les ai designées avec leur composition et leurs photos. Pour une nouvelle présentation, il reste surtout à changer le texte."
+            "fr": "J’ai repéré les slides qui reviennent d’une présentation à l’autre (couverture, présentation de l’entreprise, sommaire, 2, 3 ou 4 points, tableaux, planning, clôture) et je les ai designées avec leur composition et leurs photos. Pour une nouvelle présentation, il reste surtout à changer le texte.",
+            "en": "I spotted the slides that come back from one presentation to the next (cover, company introduction, contents, 2, 3 or 4 points, tables, schedule, closing) and designed each one with its layout and photos. For a new presentation, mostly the text is left to change."
           }
         },
         {
@@ -338,101 +398,121 @@
             {
               "src": "greenly-blocs-photo-cover",
               "alt": {
-                "fr": "Bloc récurrent « Couverture » de la présentation Greenly."
+                "fr": "Bloc récurrent « Couverture » de la présentation Greenly.",
+                "en": "Recurring block “Cover” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Couverture"
+                "fr": "Couverture",
+                "en": "Cover"
               }
             },
             {
               "src": "greenly-blocs-photo-contents",
               "alt": {
-                "fr": "Bloc récurrent « Sommaire » de la présentation Greenly."
+                "fr": "Bloc récurrent « Sommaire » de la présentation Greenly.",
+                "en": "Recurring block “Contents” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Sommaire"
+                "fr": "Sommaire",
+                "en": "Contents"
               }
             },
             {
               "src": "greenly-blocs-photo-chapter",
               "alt": {
-                "fr": "Bloc récurrent « Chapitre » de la présentation Greenly."
+                "fr": "Bloc récurrent « Chapitre » de la présentation Greenly.",
+                "en": "Recurring block “Chapter” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Chapitre"
+                "fr": "Chapitre",
+                "en": "Chapter"
               }
             },
             {
               "src": "greenly-blocs-photo-two-columns",
               "alt": {
-                "fr": "Bloc récurrent « Deux colonnes » de la présentation Greenly."
+                "fr": "Bloc récurrent « Deux colonnes » de la présentation Greenly.",
+                "en": "Recurring block “Two columns” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Deux colonnes"
+                "fr": "Deux colonnes",
+                "en": "Two columns"
               }
             },
             {
               "src": "greenly-blocs-photo-three-cards",
               "alt": {
-                "fr": "Bloc récurrent « Trois cartes » de la présentation Greenly."
+                "fr": "Bloc récurrent « Trois cartes » de la présentation Greenly.",
+                "en": "Recurring block “Three cards” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Trois cartes"
+                "fr": "Trois cartes",
+                "en": "Three cards"
               }
             },
             {
               "src": "greenly-blocs-photo-four-cards",
               "alt": {
-                "fr": "Bloc récurrent « Quatre cartes » de la présentation Greenly."
+                "fr": "Bloc récurrent « Quatre cartes » de la présentation Greenly.",
+                "en": "Recurring block “Four cards” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Quatre cartes"
+                "fr": "Quatre cartes",
+                "en": "Four cards"
               }
             },
             {
               "src": "greenly-blocs-photo-grid-of-six",
               "alt": {
-                "fr": "Bloc récurrent « Grille de six » de la présentation Greenly."
+                "fr": "Bloc récurrent « Grille de six » de la présentation Greenly.",
+                "en": "Recurring block “Grid of six” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Grille de six"
+                "fr": "Grille de six",
+                "en": "Grid of six"
               }
             },
             {
               "src": "greenly-blocs-photo-table",
               "alt": {
-                "fr": "Bloc récurrent « Tableau » de la présentation Greenly."
+                "fr": "Bloc récurrent « Tableau » de la présentation Greenly.",
+                "en": "Recurring block “Table” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Tableau"
+                "fr": "Tableau",
+                "en": "Table"
               }
             },
             {
               "src": "greenly-blocs-photo-planning",
               "alt": {
-                "fr": "Bloc récurrent « Planning » de la présentation Greenly."
+                "fr": "Bloc récurrent « Planning » de la présentation Greenly.",
+                "en": "Recurring block “Schedule” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Planning"
+                "fr": "Planning",
+                "en": "Schedule"
               }
             },
             {
               "src": "greenly-blocs-photo-closing",
               "alt": {
-                "fr": "Bloc récurrent « Clôture » de la présentation Greenly."
+                "fr": "Bloc récurrent « Clôture » de la présentation Greenly.",
+                "en": "Recurring block “Closing” from the Greenly presentation."
               },
               "span": 6,
               "caption": {
-                "fr": "Clôture"
+                "fr": "Clôture",
+                "en": "Closing"
               }
             }
           ],
@@ -443,13 +523,15 @@
     {
       "id": "workflow",
       "title": {
-        "fr": "Le workflow"
+        "fr": "Le workflow",
+        "en": "The workflow"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Du design system à l’export : six étapes, avec une revue humaine au milieu. Claude produit, je relis chaque slide et je corrige avant l’export."
+            "fr": "Du design system à l’export : six étapes, avec une revue humaine au milieu. Claude produit, je relis chaque slide et je corrige avant l’export.",
+            "en": "From design system to export: six steps, with a human review in the middle. Claude produces, I read through each slide and fix it before the export."
           }
         },
         {
@@ -458,55 +540,67 @@
           "stages": [
             {
               "title": {
-                "fr": "Design system"
+                "fr": "Design system",
+                "en": "Design system"
               },
               "text": {
-                "fr": "La base vient de ma manager et c’est moi qui l’ai complétée pour couvrir les besoins des présentations."
+                "fr": "La base vient de ma manager et c’est moi qui l’ai complétée pour couvrir les besoins des présentations.",
+                "en": "The base came from my manager, and I was the one who completed it to cover the needs of presentations."
               },
               "done": true
             },
             {
               "title": {
-                "fr": "Règles écrites (skill)"
+                "fr": "Règles écrites (skill)",
+                "en": "Written rules (skill)"
               },
               "text": {
-                "fr": "Des règles écrites pour les decks, qui disent comment composer une slide et pas seulement quelles sont les couleurs de la marque."
+                "fr": "Des règles écrites pour les decks, qui disent comment composer une slide et pas seulement quelles sont les couleurs de la marque.",
+                "en": "Rules written specifically for decks, which say how to compose a slide and not only which colors the brand uses."
               },
               "done": true
             },
             {
               "title": {
-                "fr": "Prompt de départ"
+                "fr": "Prompt de départ",
+                "en": "Starter prompt"
               },
               "text": {
-                "fr": "Un prompt pour une refonte ou pour un nouveau deck, qui demande d’abord un inventaire des slides avant toute production."
+                "fr": "Un prompt pour une refonte ou pour un nouveau deck, qui demande d’abord un inventaire des slides avant toute production.",
+                "en": "A prompt for a redesign or for a new deck, which first asks for an inventory of the slides before any production."
               },
               "done": true
             },
             {
               "title": {
-                "fr": "Production et revue"
+                "fr": "Production et revue",
+                "en": "Production and review"
               },
               "text": {
-                "fr": "Claude Design produit, je relis chaque slide et je corrige, puis chaque erreur récurrente devient une nouvelle règle."
+                "fr": "Claude Design produit, je relis chaque slide et je corrige, puis chaque erreur récurrente devient une nouvelle règle.",
+                "en": "Claude Design produces, I read each slide and fix it, then every recurring mistake becomes a new rule."
               },
               "done": true
             },
             {
               "title": {
-                "fr": "Photos et vérification"
+                "fr": "Photos et vérification",
+                "en": "Photos and final check"
               },
               "text": {
-                "fr": "Je place les photos à la main puis je fais une dernière vérification de l’ensemble avant l’export."
+                "fr": "Je place les photos à la main puis je fais une dernière vérification de l’ensemble avant l’export.",
+                "en": "I place the photos by hand, then run one last check on the whole deck before the export."
               },
               "done": true
             },
             {
               "title": {
-                "fr": "Export Google Slides"
+                "fr": "Export Google Slides",
+                "en": "Google Slides export"
               },
               "text": {
-                "fr": "La présentation sort en Google Slides, avec un script de correction pour les icônes et la graisse des polices."
+                "fr": "La présentation sort en Google Slides, avec un script de correction pour les icônes et la graisse des polices.",
+                "en": "The presentation comes out in Google Slides, with a correction script for the icons and the font weight."
               },
               "done": true
             }
@@ -515,7 +609,8 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Extrait des règles"
+            "fr": "Extrait des règles",
+            "en": "Excerpt of the rules"
           }
         },
         {
@@ -525,16 +620,19 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Exemple de prompt de refonte"
+            "fr": "Exemple de prompt de refonte",
+            "en": "Example of a redesign prompt"
           }
         },
         {
           "type": "code-box",
           "label": {
-            "fr": "Prompt de refonte"
+            "fr": "Prompt de refonte",
+            "en": "Redesign prompt"
           },
           "note": {
-            "fr": "Réécrit pour ce dossier à partir des règles du système."
+            "fr": "Réécrit pour ce dossier à partir des règles du système.",
+            "en": "Rewritten for this case study from the system’s rules."
           },
           "code": "Contexte : refonte d’une présentation existante avec le design system joint.\n\nAvant de produire :\n1. Inventorie les slides et associe chacune à un bloc existant.\n2. Signale les slides sans bloc adapté et celles à découper. Attends ma validation.\n\nRègles :\n- Texte source repris tel quel, placeholders compris. Rien d’ajouté, rien de supprimé.\n- 4 tailles et 2 graisses uniquement. Titre toujours à la même position.\n- Trop de texte : découpe par idée, ne réduis jamais la police.\n- Slide trop vide : réserve un emplacement photo horizontal.\n- Graphiques : reproduis toutes les séries, zones, axes et légendes de l’original.\n\nAvant de livrer, liste : texte coupé, éléments qui débordent, graphiques à comparer\nà la source, photos à placer, points dont tu n’es pas sûr."
         }
@@ -543,13 +641,15 @@
     {
       "id": "protection",
       "title": {
-        "fr": "Protéger le design"
+        "fr": "Protéger le design",
+        "en": "Protect the design"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "La version Google Slides livrée reposait sur un master template où seul le texte se modifie. Exemple du bloc « 3 cartes » : en vert, ce qui se modifie ; en bleu, ce qui se choisit dans le jeu validé ; en rouge, ce qui reste verrouillé."
+            "fr": "La version Google Slides livrée reposait sur un master template où seul le texte se modifie. Exemple du bloc « 3 cartes » : en vert, ce qui se modifie ; en bleu, ce qui se choisit dans le jeu validé ; en rouge, ce qui reste verrouillé.",
+            "en": "The delivered Google Slides version relied on a master template where only the text can be edited. Example of the “3 cards” block: in green, what can be edited; in blue, what is chosen from the approved set; in red, what stays locked."
           }
         },
         {
@@ -558,7 +658,8 @@
           "image": {
             "src": "greenly-protection-photo-editable-zones",
             "alt": {
-              "fr": "Le bloc « 3 cartes » annoté : textes modifiables en vert, icônes au choix en bleu, pied de page et logo verrouillés en rouge."
+              "fr": "Le bloc « 3 cartes » annoté : textes modifiables en vert, icônes au choix en bleu, pied de page et logo verrouillés en rouge.",
+              "en": "The annotated “3 cards” block: editable text in green, icons chosen from the set in blue, footer and logo locked in red."
             },
             "span": 12
           }
@@ -566,47 +667,58 @@
         {
           "type": "title-table",
           "title": {
-            "fr": "Libre, au choix ou verrouillé"
+            "fr": "Libre, au choix ou verrouillé",
+            "en": "Editable, selectable or locked"
           },
           "rows": [
             {
               "name": {
-                "fr": "Titre, sous-titre"
+                "fr": "Titre, sous-titre",
+                "en": "Title, subtitle"
               },
               "value": {
-                "fr": "Modifiable"
+                "fr": "Modifiable",
+                "en": "Editable"
               }
             },
             {
               "name": {
-                "fr": "Étiquette, titre, corps"
+                "fr": "Étiquette, titre, corps",
+                "en": "Label, title, body text"
               },
               "value": {
-                "fr": "Modifiable"
+                "fr": "Modifiable",
+                "en": "Editable"
               }
             },
             {
               "name": {
-                "fr": "Icône"
+                "fr": "Icône",
+                "en": "Icon"
               },
               "value": {
-                "fr": "Au choix"
+                "fr": "Au choix",
+                "en": "Selectable"
               }
             },
             {
               "name": {
-                "fr": "Grille, marges, couleurs"
+                "fr": "Grille, marges, couleurs",
+                "en": "Grid, margins and colors"
               },
               "value": {
-                "fr": "Verrouillé"
+                "fr": "Verrouillé",
+                "en": "Locked"
               }
             },
             {
               "name": {
-                "fr": "Pied de page, logo"
+                "fr": "Pied de page, logo",
+                "en": "Footer and logo"
               },
               "value": {
-                "fr": "Verrouillé"
+                "fr": "Verrouillé",
+                "en": "Locked"
               }
             }
           ],
@@ -615,10 +727,12 @@
         {
           "type": "callout",
           "label": {
-            "fr": "Prochaine itération (proposition)"
+            "fr": "Prochaine itération (proposition)",
+            "en": "Next iteration (my proposal)"
           },
           "text": {
-            "fr": "dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas."
+            "fr": "dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas.",
+            "en": "in Claude, define for each block what is free to change and what is not."
           },
           "follows": true
         }
@@ -627,13 +741,15 @@
     {
       "id": "qui-fait-quoi",
       "title": {
-        "fr": "Qui fait quoi"
+        "fr": "Qui fait quoi",
+        "en": "Who does what"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Claude exécute et propose, je contrôle et je décide. Chaque tâche a un responsable clair, et la décision finale reste toujours humaine."
+            "fr": "Claude exécute et propose, je contrôle et je décide. Chaque tâche a un responsable clair, et la décision finale reste toujours humaine.",
+            "en": "Claude carries out and proposes, I check and decide. Every task has a clear owner, and the final decision is always human."
           }
         },
         {
@@ -643,39 +759,48 @@
           "groups": [
             {
               "label": {
-                "fr": "Confié à Claude"
+                "fr": "Confié à Claude",
+                "en": "Handed to Claude"
               },
               "items": [
                 {
                   "title": {
-                    "fr": "Typographie et palette"
+                    "fr": "Typographie et palette",
+                    "en": "Typography and palette"
                   },
                   "text": {
-                    "fr": "Claude applique les quatre tailles, les deux graisses et la palette fermée à chaque slide qu’il produit."
+                    "fr": "Claude applique les quatre tailles, les deux graisses et la palette fermée à chaque slide qu’il produit.",
+                    "en": "Claude applies the four sizes, the two weights and the closed palette to every slide it produces."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Recomposition dans les blocs"
+                    "fr": "Recomposition dans les blocs",
+                    "en": "Recomposing within blocks"
                   },
                   "text": {
-                    "fr": "Claude recompose les contenus dans les blocs existants au lieu d’inventer une mise en page à chaque fois."
+                    "fr": "Claude recompose les contenus dans les blocs existants au lieu d’inventer une mise en page à chaque fois.",
+                    "en": "Claude recomposes the content within the existing blocks instead of inventing a new layout each time."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Proposition de découpage"
+                    "fr": "Proposition de découpage",
+                    "en": "Proposing how to split"
                   },
                   "text": {
-                    "fr": "Claude propose comment découper les slides trop denses, par idée et sans réduire la taille du texte."
+                    "fr": "Claude propose comment découper les slides trop denses, par idée et sans réduire la taille du texte.",
+                    "en": "Claude suggests how to split slides that are too dense, by idea and without reducing the text size."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Tableaux et graphiques"
+                    "fr": "Tableaux et graphiques",
+                    "en": "Tables and charts"
                   },
                   "text": {
-                    "fr": "Claude reconstruit les tableaux et les graphiques de l’ancienne présentation dans la nouvelle charte."
+                    "fr": "Claude reconstruit les tableaux et les graphiques de l’ancienne présentation dans la nouvelle charte.",
+                    "en": "Claude rebuilds the tables and charts from the old presentation in line with the new brand guidelines."
                   }
                 }
               ],
@@ -683,39 +808,48 @@
             },
             {
               "label": {
-                "fr": "Contrôle humain"
+                "fr": "Contrôle humain",
+                "en": "Human control"
               },
               "items": [
                 {
                   "title": {
-                    "fr": "Vérification visuelle"
+                    "fr": "Vérification visuelle",
+                    "en": "Visual verification"
                   },
                   "text": {
-                    "fr": "Je vérifie visuellement chaque slide produite, une par une, avant de la considérer comme prête."
+                    "fr": "Je vérifie visuellement chaque slide produite, une par une, avant de la considérer comme prête.",
+                    "en": "I check every slide that gets produced visually, one by one, before I consider it ready."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Choix des photos"
+                    "fr": "Choix des photos",
+                    "en": "Choosing photos"
                   },
                   "text": {
-                    "fr": "Je choisis et je place les photos moi-même, faute d’une solution qui ne consomme pas trop de tokens."
+                    "fr": "Je choisis et je place les photos moi-même, faute d’une solution qui ne consomme pas trop de tokens.",
+                    "en": "I choose and place the photos myself, for lack of a solution that doesn’t use up too many tokens."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Validation du découpage"
+                    "fr": "Validation du découpage",
+                    "en": "Validating the split"
                   },
                   "text": {
-                    "fr": "Je valide le découpage proposé et je m’assure que le sens du contenu reste intact après coup."
+                    "fr": "Je valide le découpage proposé et je m’assure que le sens du contenu reste intact après coup.",
+                    "en": "I validate the proposed split and make sure the meaning of the content stays intact afterwards."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Comparaison avec l’original"
+                    "fr": "Comparaison avec l’original",
+                    "en": "Comparing with the original"
                   },
                   "text": {
-                    "fr": "Je compare chaque tableau et chaque graphique reconstruit avec sa source avant de le valider."
+                    "fr": "Je compare chaque tableau et chaque graphique reconstruit avec sa source avant de le valider.",
+                    "en": "I compare each table and each chart that was rebuilt with its source before I approve it."
                   }
                 }
               ],
@@ -728,13 +862,15 @@
     {
       "id": "blocages",
       "title": {
-        "fr": "Blocages et solutions"
+        "fr": "Blocages et solutions",
+        "en": "Blockers and solutions"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Ce qui a coincé, ce que j’ai changé dans les règles, et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège."
+            "fr": "Ce qui a coincé, ce que j’ai changé dans les règles, et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège.",
+            "en": "What got stuck, what I changed in the rules, and what is still open. Every blocker became a rule or a check, so I wouldn’t fall into the same trap again."
           }
         },
         {
@@ -742,18 +878,22 @@
           "items": [
             {
               "title": {
-                "fr": "La hiérarchie bougeait"
+                "fr": "La hiérarchie bougeait",
+                "en": "The hierarchy moved"
               },
               "text": {
-                "fr": "Tailles mélangées, titres plus ou moins hauts. Réponse : des tailles fermées et une position fixe du titre, écrites comme règles plutôt que corrigées à la main à chaque fois."
+                "fr": "Tailles mélangées, titres plus ou moins hauts. Réponse : des tailles fermées et une position fixe du titre, écrites comme règles plutôt que corrigées à la main à chaque fois.",
+                "en": "Mixed sizes, titles sitting a bit higher or lower each time. Response: closed sizes and a fixed title position, written as rules instead of being corrected by hand every time."
               }
             },
             {
               "title": {
-                "fr": "Trop vide ou trop plein"
+                "fr": "Trop vide ou trop plein",
+                "en": "Too empty or too full"
               },
               "text": {
-                "fr": "Réponse : découpage par idée pour les slides longues, photo horizontale pour les slides aérées."
+                "fr": "Réponse : découpage par idée pour les slides longues, photo horizontale pour les slides aérées.",
+                "en": "Response: split long slides by idea, and add a horizontal photo to the slides that feel airy."
               }
             }
           ]
@@ -764,19 +904,23 @@
             {
               "src": "greenly-blocages-photo-dense-table-before",
               "alt": {
-                "fr": "Un tableau dense de 20 lignes sur une seule slide, avant refonte."
+                "fr": "Un tableau dense de 20 lignes sur une seule slide, avant refonte.",
+                "en": "A dense 20-row table on a single slide, before the redesign."
               },
               "caption": {
-                "fr": "Avant"
+                "fr": "Avant",
+                "en": "Before"
               }
             },
             {
               "src": "greenly-blocages-photo-dense-table-after",
               "alt": {
-                "fr": "Le même tableau découpé en quatre slides lisibles."
+                "fr": "Le même tableau découpé en quatre slides lisibles.",
+                "en": "The same table split into four readable slides."
               },
               "caption": {
-                "fr": "Après : un tableau dense devenu 4 slides lisibles"
+                "fr": "Après : un tableau dense devenu 4 slides lisibles",
+                "en": "After: one dense table turned into 4 readable slides"
               }
             }
           ],
@@ -788,26 +932,32 @@
           "items": [
             {
               "title": {
-                "fr": "Les slides à deux colonnes"
+                "fr": "Les slides à deux colonnes",
+                "en": "The slides with two columns"
               },
               "text": {
-                "fr": "Elles ont demandé trois passes : les deux colonnes se construisaient comme deux piles indépendantes. Réponse : une grille partagée, des lignes de hauteur égale, des numéros alignés sur la première ligne."
+                "fr": "Elles ont demandé trois passes : les deux colonnes se construisaient comme deux piles indépendantes. Réponse : une grille partagée, des lignes de hauteur égale, des numéros alignés sur la première ligne.",
+                "en": "They took three passes, because the two columns were being built as two independent stacks. Response: a shared grid, rows of equal height, and numbers aligned with the first line of text."
               }
             },
             {
               "title": {
-                "fr": "Un automatisme qui touche au contenu"
+                "fr": "Un automatisme qui touche au contenu",
+                "en": "An automation that touches content"
               },
               "text": {
-                "fr": "Une correction automatique a modifié un placeholder. Leçon : après chaque modification en masse, je compare le texte à la source."
+                "fr": "Une correction automatique a modifié un placeholder. Leçon : après chaque modification en masse, je compare le texte à la source.",
+                "en": "An automatic correction modified a placeholder. Lesson: after every bulk change, I compare the text against the source."
               }
             },
             {
               "title": {
-                "fr": "Un graphique « propre » mais faux"
+                "fr": "Un graphique « propre » mais faux",
+                "en": "A “clean” chart that was wrong"
               },
               "text": {
-                "fr": "Sur la trajectoire Net Zéro, la première reconstruction simplifiait les courbes et supprimait des zones : harmonieux, mais inexact. Règle : tout graphique reconstruit est comparé à sa source avant validation."
+                "fr": "Sur la trajectoire Net Zéro, la première reconstruction simplifiait les courbes et supprimait des zones : harmonieux, mais inexact. Règle : tout graphique reconstruit est comparé à sa source avant validation.",
+                "en": "On the Net Zero trajectory, the first rebuild simplified the curves and removed some areas: harmonious, but inaccurate. Rule: every rebuilt chart is compared with its source before approval."
               }
             }
           ]
@@ -818,19 +968,23 @@
             {
               "src": "greenly-blocages-photo-trajectory-before",
               "alt": {
-                "fr": "Slide « S’engager en faveur d’une trajectoire Net Zéro » d’origine : courbes, zones et liste des réglementations."
+                "fr": "Slide « S’engager en faveur d’une trajectoire Net Zéro » d’origine : courbes, zones et liste des réglementations.",
+                "en": "Original slide “Committing to a Net Zero trajectory”: curves, areas and a list of the regulations that apply."
               },
               "caption": {
-                "fr": "Avant"
+                "fr": "Avant",
+                "en": "Before"
               }
             },
             {
               "src": "greenly-blocages-photo-trajectory-after",
               "alt": {
-                "fr": "La même slide refaite : toutes les courbes et les zones, sur fond vert foncé."
+                "fr": "La même slide refaite : toutes les courbes et les zones, sur fond vert foncé.",
+                "en": "The same slide redone: all the curves and areas, on a dark green background."
               },
               "caption": {
-                "fr": "Après"
+                "fr": "Après",
+                "en": "After"
               }
             }
           ],
@@ -842,26 +996,32 @@
           "items": [
             {
               "title": {
-                "fr": "Les photos"
+                "fr": "Les photos",
+                "en": "The photos"
               },
               "text": {
-                "fr": "J’ai essayé de faire chercher des images sur Unsplash, puis d’utiliser les photos de Greenly. Cette seconde piste consommait trop de tokens. Choix retenu : des placeholders, puis un placement manuel. La question reste ouverte."
+                "fr": "J’ai essayé de faire chercher des images sur Unsplash, puis d’utiliser les photos de Greenly. Cette seconde piste consommait trop de tokens. Choix retenu : des placeholders, puis un placement manuel. La question reste ouverte.",
+                "en": "I tried getting Claude to look for images on Unsplash, then to use Greenly’s own photos. That second route used too many tokens. What I kept: placeholders, then manual placement. The question is still open."
               }
             },
             {
               "title": {
-                "fr": "L’export vers Google Slides"
+                "fr": "L’export vers Google Slides",
+                "en": "The export to Google Slides"
               },
               "text": {
-                "fr": "Les icônes absentes de Google Slides sont intégrées en PNG. Les icônes et les ligatures altérées sont à contrôler après chaque export. Le semi-bold altéré est corrigé par un script Apps Script écrit avec Claude."
+                "fr": "Les icônes absentes de Google Slides sont intégrées en PNG. Les icônes et les ligatures altérées sont à contrôler après chaque export. Le semi-bold altéré est corrigé par un script Apps Script écrit avec Claude.",
+                "en": "Icons missing from Google Slides are embedded as PNG. Altered icons and ligatures need checking after each export. The altered semi-bold is fixed by an Apps Script written with Claude."
               }
             },
             {
               "title": {
-                "fr": "Les limites d’utilisation de Claude"
+                "fr": "Les limites d’utilisation de Claude",
+                "en": "Working within Claude’s usage limits"
               },
               "text": {
-                "fr": "Elles ont fortement pesé sur le rythme. Mon organisation : des rôles différents pour Haiku, Sonnet et Opus selon la tâche, une documentation de suivi pour ne rien perdre, de nouveaux chats pour garder un contexte léger, et l’attente de la réinitialisation quand c’était nécessaire."
+                "fr": "Elles ont fortement pesé sur le rythme. Mon organisation : des rôles différents pour Haiku, Sonnet et Opus selon la tâche, une documentation de suivi pour ne rien perdre, de nouveaux chats pour garder un contexte léger, et l’attente de la réinitialisation quand c’était nécessaire.",
+                "en": "They weighed heavily on the pace. How I organized myself: different roles for Haiku, Sonnet and Opus depending on the task, tracking documentation so nothing gets lost, new chats to keep the context light, and waiting for the reset when necessary."
               }
             }
           ]
@@ -869,10 +1029,12 @@
         {
           "type": "code-box",
           "label": {
-            "fr": "Extrait du script d’export"
+            "fr": "Extrait du script d’export",
+            "en": "Excerpt of the export script"
           },
           "note": {
-            "fr": "Le style appliqué pour retrouver le semi-bold."
+            "fr": "Le style appliqué pour retrouver le semi-bold.",
+            "en": "The style applied to get the semi-bold back."
           },
           "code": "style: {\n  fontFamily: 'Inter',\n  weightedFontFamily: { fontFamily: 'Inter', weight: 600 },\n  bold: false,\n}",
           "follows": true
@@ -882,36 +1044,43 @@
     {
       "id": "resultats",
       "title": {
-        "fr": "Résultats"
+        "fr": "Résultats",
+        "en": "Results"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Un gain de temps estimé sur une présentation simple, et des chiffres mesurés sur le deck de référence (le kick-off)."
+            "fr": "Un gain de temps estimé sur une présentation simple, et des chiffres mesurés sur le deck de référence (le kick-off).",
+            "en": "An estimated time saving on a simple presentation, and measured figures from the reference deck (the kick-off)."
           }
         },
         {
           "type": "stat-bars",
           "title": {
-            "fr": "Présentation simple de 20 slides"
+            "fr": "Présentation simple de 20 slides",
+            "en": "Simple 20-slide presentation"
           },
           "bars": [
             {
               "label": {
-                "fr": "À la main"
+                "fr": "À la main",
+                "en": "Manually"
               },
               "value": {
-                "fr": "environ 6 h"
+                "fr": "environ 6 h",
+                "en": "about 6 h"
               },
               "max": 360
             },
             {
               "label": {
-                "fr": "Avec le workflow"
+                "fr": "Avec le workflow",
+                "en": "With the workflow"
               },
               "value": {
-                "fr": "1 h à 1 h 30"
+                "fr": "1 h à 1 h 30",
+                "en": "1 h to 1 h 30"
               },
               "min": 60,
               "max": 90
@@ -921,70 +1090,85 @@
         {
           "type": "stat-grid",
           "title": {
-            "fr": "Deck de référence"
+            "fr": "Deck de référence",
+            "en": "The reference deck"
           },
           "items": [
             {
               "value": {
-                "fr": "48 → 60+"
+                "fr": "48 → 60+",
+                "en": "48 → 60+"
               },
               "label": {
-                "fr": "Slides"
+                "fr": "Slides",
+                "en": "Slides"
               }
             },
             {
               "value": {
-                "fr": "52"
+                "fr": "52",
+                "en": "52"
               },
               "label": {
-                "fr": "Sous-titres harmonisés"
+                "fr": "Sous-titres harmonisés",
+                "en": "Subtitles harmonized"
               }
             },
             {
               "value": {
-                "fr": "12"
+                "fr": "12",
+                "en": "12"
               },
               "label": {
-                "fr": "Filets supprimés"
+                "fr": "Filets supprimés",
+                "en": "Lines removed"
               }
             },
             {
               "value": {
-                "fr": "72"
+                "fr": "72",
+                "en": "72"
               },
               "label": {
-                "fr": "Icônes sur un jeu cohérent"
+                "fr": "Icônes sur un jeu cohérent",
+                "en": "Icons on a consistent set"
               }
             },
             {
               "value": {
-                "fr": "10"
+                "fr": "10",
+                "en": "10"
               },
               "label": {
-                "fr": "Slides au contenu coupé, résolues"
+                "fr": "Slides au contenu coupé, résolues",
+                "en": "Slides with cut-off content, fixed"
               }
             }
           ],
           "text": {
-            "fr": "La version finale a été transmise à ma manager et au responsable marketing, qui ont dit vouloir l’utiliser. Je n’ai pas de visibilité sur l’usage depuis mon départ."
+            "fr": "La version finale a été transmise à ma manager et au responsable marketing, qui ont dit vouloir l’utiliser. Je n’ai pas de visibilité sur l’usage depuis mon départ.",
+            "en": "The final version was passed on to my manager and the head of marketing, who said they wanted to use it. I have no visibility on its use since I left."
           },
           "photo": {
             "src": "greenly-resultats-photo-small-case",
             "alt": {
-              "fr": "Deux logos côte à côte, l’un noir sur fond rose, l’autre orange sur fond blanc, sur un fond rose clair."
+              "fr": "Deux logos côte à côte, l’un noir sur fond rose, l’autre orange sur fond blanc, sur un fond rose clair.",
+              "en": "Two logos side by side: one black on pink, the other orange on white, set on a light pink background."
             }
           }
         },
         {
           "type": "subheading",
           "title": {
-            "fr": "Transmission"
+            "fr": "Transmission",
+            "en": "Handing over"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "J’ai conservé mes tests dans Claude Design, partagé l’accès au projet et rédigé une page Notion pour l’équipe : le mode d’emploi pour une refonte et pour une création, le prompt de chaque cas, les blocs prêts à l’emploi, les limites connues (icônes, photos, graisse), le prompt du script de correction et les recommandations d’export."
+            "fr": "J’ai conservé mes tests dans Claude Design, partagé l’accès au projet et rédigé une page Notion pour l’équipe : le mode d’emploi pour une refonte et pour une création, le prompt de chaque cas, les blocs prêts à l’emploi, les limites connues (icônes, photos, graisse), le prompt du script de correction et les recommandations d’export.",
+            "en": "I kept my tests in Claude Design, shared access to the project and wrote a Notion page for the team: instructions for a redesign and for a new creation, the prompt for each case, ready-to-use blocks, known limits (icons, photos, weight), the prompt for the correction script and export recommendations."
           }
         }
       ]
@@ -992,13 +1176,15 @@
     {
       "id": "suite",
       "title": {
-        "fr": "Limites et suite"
+        "fr": "Limites et suite",
+        "en": "Limits and next steps"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Ce que le workflow ne fait pas encore, et ce que je proposerais ensuite. Les limites sont connues, et chaque piste est une étape concrète à tester."
+            "fr": "Ce que le workflow ne fait pas encore, et ce que je proposerais ensuite. Les limites sont connues, et chaque piste est une étape concrète à tester.",
+            "en": "What the workflow doesn’t do yet, and what I would suggest next. The limits are known, and each lead is a concrete step to test."
           }
         },
         {
@@ -1008,39 +1194,48 @@
           "groups": [
             {
               "label": {
-                "fr": "Limite"
+                "fr": "Limite",
+                "en": "Limits"
               },
               "items": [
                 {
                   "title": {
-                    "fr": "Photos ajoutées à la main"
+                    "fr": "Photos ajoutées à la main",
+                    "en": "Photos still added by hand"
                   },
                   "text": {
-                    "fr": "Les photos sont choisies et placées à la main, ce qui ralentit chaque nouvelle présentation."
+                    "fr": "Les photos sont choisies et placées à la main, ce qui ralentit chaque nouvelle présentation.",
+                    "en": "The photos are chosen and placed by hand, which slows down every new presentation."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Verrouillage absent de Claude"
+                    "fr": "Verrouillage absent de Claude",
+                    "en": "Locking missing in Claude"
                   },
                   "text": {
-                    "fr": "Le verrouillage existe dans le master template de Google Slides, mais il n’est pas encore appliqué dans Claude."
+                    "fr": "Le verrouillage existe dans le master template de Google Slides, mais il n’est pas encore appliqué dans Claude.",
+                    "en": "Locking exists in the Google Slides master template, but it is not yet enforced inside Claude itself."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Petit échantillon de test"
+                    "fr": "Petit échantillon de test",
+                    "en": "A small sample for testing"
                   },
                   "text": {
-                    "fr": "La cohérence entre présentations a été testée sur un petit échantillon seulement, sans grille de contrôle commune."
+                    "fr": "La cohérence entre présentations a été testée sur un petit échantillon seulement, sans grille de contrôle commune.",
+                    "en": "Consistency between presentations was tested on a small sample only, and without a shared checking grid."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Temps estimé, non mesuré"
+                    "fr": "Temps estimé, non mesuré",
+                    "en": "Time estimated, not measured"
                   },
                   "text": {
-                    "fr": "Le gain de temps repose sur mon estimation et n’a jamais été chronométré sur une vraie présentation."
+                    "fr": "Le gain de temps repose sur mon estimation et n’a jamais été chronométré sur une vraie présentation.",
+                    "en": "The time saving rests on my own estimate and has never been timed on a real, full presentation."
                   }
                 }
               ],
@@ -1048,39 +1243,48 @@
             },
             {
               "label": {
-                "fr": "Prochaine étape"
+                "fr": "Prochaine étape",
+                "en": "What comes next"
               },
               "items": [
                 {
                   "title": {
-                    "fr": "Une photothèque légère"
+                    "fr": "Une photothèque légère",
+                    "en": "A light photo library"
                   },
                   "text": {
-                    "fr": "Une photothèque indexée par thème, où Claude choisirait les photos à partir de leur description."
+                    "fr": "Une photothèque indexée par thème, où Claude choisirait les photos à partir de leur description.",
+                    "en": "A photo library indexed by theme, where Claude would pick the photos based on their description."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Un tableau pour chaque bloc"
+                    "fr": "Un tableau pour chaque bloc",
+                    "en": "A table for every block"
                   },
                   "text": {
-                    "fr": "Appliquer le tableau modifiable et verrouillé à chaque bloc, pour protéger le design dans Claude aussi."
+                    "fr": "Appliquer le tableau modifiable et verrouillé à chaque bloc, pour protéger le design dans Claude aussi.",
+                    "en": "Apply the editable-and-locked table to every block, to protect the design in Claude as well."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Un lot avec grille de contrôle"
+                    "fr": "Un lot avec grille de contrôle",
+                    "en": "A batch with a checking grid"
                   },
                   "text": {
-                    "fr": "Tester un lot de présentations avec une grille de contrôle commune pour mesurer la cohérence."
+                    "fr": "Tester un lot de présentations avec une grille de contrôle commune pour mesurer la cohérence.",
+                    "en": "Test a batch of presentations with a shared checking grid to measure consistency."
                   }
                 },
                 {
                   "title": {
-                    "fr": "Chronométrer dès le premier lot"
+                    "fr": "Chronométrer dès le premier lot",
+                    "en": "Time it from the first batch"
                   },
                   "text": {
-                    "fr": "Mesurer le temps réel dès le premier lot de présentations pour remplacer l’estimation par un chiffre."
+                    "fr": "Mesurer le temps réel dès le premier lot de présentations pour remplacer l’estimation par un chiffre.",
+                    "en": "Measure the real time from the very first batch of presentations, to replace the estimate with a number."
                   }
                 }
               ],
@@ -1091,13 +1295,15 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Autres initiatives avec Claude"
+            "fr": "Autres initiatives avec Claude",
+            "en": "Other initiatives with Claude"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "D’autres usages de Claude testés en dehors de ce workflow, pour automatiser des tâches répétitives de design."
+            "fr": "D’autres usages de Claude testés en dehors de ce workflow, pour automatiser des tâches répétitives de design.",
+            "en": "Other ways of using Claude that I tested outside this workflow, to automate repetitive design tasks."
           }
         },
         {
@@ -1105,18 +1311,22 @@
           "items": [
             {
               "title": {
-                "fr": "Graphiques dans Google Docs"
+                "fr": "Graphiques dans Google Docs",
+                "en": "Charts inside Google Docs"
               },
               "text": {
-                "fr": "Des documents ne contenaient que du texte et des captures de graphiques. J’ai amélioré la mise en forme (couverture, séparateurs, numéros de chapitre) et créé un modèle réutilisable. J’ai ensuite proposé un skill : d’abord lui apprendre nos types de graphiques, puis lui faire repérer dans un document les chiffres à visualiser. Les erreurs concernaient surtout le design, par exemple les annotations de parts trop étroites. La vérification des chiffres restait visuelle : c’est le premier point que je renforcerais. Une personne d’une autre équipe l’a utilisé."
+                "fr": "Des documents ne contenaient que du texte et des captures de graphiques. J’ai amélioré la mise en forme (couverture, séparateurs, numéros de chapitre) et créé un modèle réutilisable. J’ai ensuite proposé un skill : d’abord lui apprendre nos types de graphiques, puis lui faire repérer dans un document les chiffres à visualiser. Les erreurs concernaient surtout le design, par exemple les annotations de parts trop étroites. La vérification des chiffres restait visuelle : c’est le premier point que je renforcerais. Une personne d’une autre équipe l’a utilisé.",
+                "en": "Some documents contained only text and screenshots of charts. I improved the layout (cover, dividers, chapter numbers) and created a reusable template. I then proposed a skill: first teach it our chart types, then have it spot the figures worth visualizing in a document. The mistakes were mostly about design, for example share annotations that were too narrow. Checking the figures was still done visually: that is the first point I would strengthen. Someone from another team used it."
               }
             },
             {
               "title": {
-                "fr": "La roadmap design"
+                "fr": "La roadmap design",
+                "en": "The design roadmap"
               },
               "text": {
-                "fr": "De ma propre initiative, j’ai refait la roadmap design avec Claude. Elle a été utilisée par l’équipe design et d’autres équipes."
+                "fr": "De ma propre initiative, j’ai refait la roadmap design avec Claude. Elle a été utilisée par l’équipe design et d’autres équipes.",
+                "en": "On my own initiative, I redid the design roadmap with Claude. It was used by the design team and by other teams."
               }
             }
           ],
@@ -1125,13 +1335,15 @@
         {
           "type": "subheading",
           "title": {
-            "fr": "Comment je peux automatiser vos processus"
+            "fr": "Comment je peux automatiser vos processus",
+            "en": "How I can help automate your processes"
           }
         },
         {
           "type": "text-6",
           "text": {
-            "fr": "Si votre équipe produit régulièrement des présentations, des supports ou des déclinaisons, je peux documenter vos règles de marque, en faire des blocs réutilisables et mettre en place un workflow IA qui garde le contrôle humain là où il compte."
+            "fr": "Si votre équipe produit régulièrement des présentations, des supports ou des déclinaisons, je peux documenter vos règles de marque, en faire des blocs réutilisables et mettre en place un workflow IA qui garde le contrôle humain là où il compte.",
+            "en": "If your team regularly produces presentations, materials or adaptations, I can document your brand rules, turn them into reusable blocks and set up an AI workflow that keeps human control where it matters most."
           }
         },
         {
@@ -1139,42 +1351,52 @@
           "items": [
             {
               "title": {
-                "fr": "Rapports et études"
+                "fr": "Rapports et études",
+                "en": "Reports and studies"
               },
               "text": {
-                "fr": "Un contenu validé en entrée, des déclinaisons (deck, visuels sociaux, one-pager) en sortie."
+                "fr": "Un contenu validé en entrée, des déclinaisons (deck, visuels sociaux, one-pager) en sortie.",
+                "en": "Approved content as the input, and versions of it (deck, social visuals, one-pager) as the output."
               }
             },
             {
               "title": {
-                "fr": "Chiffres"
+                "fr": "Chiffres",
+                "en": "Figures"
               },
               "text": {
-                "fr": "Repris tels quels, contrôlés face à la source."
+                "fr": "Repris tels quels, contrôlés face à la source.",
+                "en": "Used as they are, checked against the source."
               }
             },
             {
               "title": {
-                "fr": "Données sensibles"
+                "fr": "Données sensibles",
+                "en": "Sensitive data"
               },
               "text": {
-                "fr": "Définir dès le départ ce qui peut ou non être transmis à un outil d’IA."
+                "fr": "Définir dès le départ ce qui peut ou non être transmis à un outil d’IA.",
+                "en": "Defining from the start what can and cannot be passed to an AI tool."
               }
             },
             {
               "title": {
-                "fr": "Adoption"
+                "fr": "Adoption",
+                "en": "Adoption"
               },
               "text": {
-                "fr": "Chaque workflow documenté pour que l’équipe puisse le reprendre."
+                "fr": "Chaque workflow documenté pour que l’équipe puisse le reprendre.",
+                "en": "Every workflow documented so that the team can take it over."
               }
             },
             {
               "title": {
-                "fr": "Validation créative et réglementaire"
+                "fr": "Validation créative et réglementaire",
+                "en": "Creative and regulatory approval"
               },
               "text": {
-                "fr": "Toujours humaine."
+                "fr": "Toujours humaine.",
+                "en": "Always human-led."
               }
             }
           ],

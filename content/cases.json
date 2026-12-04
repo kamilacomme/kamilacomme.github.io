@@ -44,6 +44,16 @@
               "Direction artistique"
             ],
             "label": "Voir le projet Trouve ta Jane"
+          },
+          "en": {
+            "title": "Trouve ta Jane",
+            "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
+            "tags": [
+              "Brand identity",
+              "Product design",
+              "Art direction"
+            ],
+            "label": "View the Trouve ta Jane project"
           }
         }
       }

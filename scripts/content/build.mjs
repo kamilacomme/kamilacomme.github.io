@@ -366,6 +366,11 @@ async function buildCasePage({ record, data }, locale) {
   const languageSwitch = (await readFile(path.join(root, 'templates/partials/language-switch.html'), 'utf8')).trimEnd();
   html = html.replace('{{languageSwitch}}', () => languageSwitch);
   const other = locale === 'fr' ? 'en' : 'fr';
+  // Canonical, hreflang and og:locale of case pages built from a case file (the foundation route stays byte-identical).
+  const site = 'https://kamilacomme.github.io';
+  html = html.replace('{{seoLinks}}', () => data
+    ? `\n<meta property="og:locale" content="${locale === 'fr' ? 'fr_FR' : 'en_US'}">\n<link rel="canonical" href="${site}${caseRoute(record.id, locale)}">\n<link rel="alternate" hreflang="fr" href="${site}${caseRoute(record.id, 'fr')}">\n<link rel="alternate" hreflang="en" href="${site}${caseRoute(record.id, 'en')}">`
+    : '');
   const fields = {
     pageLocale: locale,
     pageTitle: text.pageTitle,

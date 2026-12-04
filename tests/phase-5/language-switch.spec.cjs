@@ -9,8 +9,8 @@ test('shared FR/EN language link stays aligned, keyboard reachable and preserves
   const link = page.locator('[data-kc-language-switch]');
   const initialPath = language === 'fr' ? '/' : '/en/';
   const nextPath = language === 'fr' ? '/en/' : '/';
-  const activeText = language === 'fr' ? 'FR' : 'EN';
-  const expectedLabel = language === 'fr' ? /français.*anglais/i : /english.*french/i;
+  const activeText = language === 'fr' ? 'EN' : 'FR'; // the switch shows the language it goes to
+  const expectedLabel = language === 'fr' ? /switch to english/i : /passer en français/i;
   await expect(link).toBeVisible();
   await expect(link).toHaveText(activeText);
   await expect(link).toHaveAttribute('href', nextPath);
@@ -132,7 +132,7 @@ test('shared FR/EN language link stays aligned, keyboard reachable and preserves
   await link.press('Enter');
   await expect(page).toHaveURL(new RegExp(`${nextPath.replaceAll('/','\\/')}#${projectId}$`));
   await expect.poll(activeProject,{timeout:10000}).toBe(focusedProject);
-  await expect(page.locator('[data-kc-language-switch]')).toHaveText(language === 'fr' ? 'EN' : 'FR');
+  await expect(page.locator('[data-kc-language-switch]')).toHaveText(language === 'fr' ? 'FR' : 'EN');
 
   // After the route change, the same one-click control returns to the prior locale
   // and preserves the active section through its corresponding static anchor.

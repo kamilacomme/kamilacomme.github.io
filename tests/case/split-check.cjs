@@ -686,7 +686,7 @@ async function otherChecks(browser, lang, [w, h]) {
   // The dock names the CURRENT language, like the round switch (FR on the French page, EN on the English one).
   if (!portrait) {
     const lt = await p.evaluate(() => ({ dock: document.querySelector('.kc-case-dock-lang').textContent.trim(), circle: document.querySelector('.kc-language-switch').textContent.trim(), label: document.querySelector('.kc-case-dock-lang').getAttribute('aria-label') }));
-    check(lt.dock === lt.circle && lt.dock === lang.toUpperCase() && /^(FR|EN) — /.test(lt.label), `${at}: dock language ${JSON.stringify(lt)}`);
+    check(lt.dock === lt.circle && lt.dock === (lang === 'en' ? 'FR' : 'EN') && /^(FR|EN) — /.test(lt.label), `${at}: dock language ${JSON.stringify(lt)}`);
   }
   check(errors.length === 0, `${at}: console errors ${errors.join(' | ')}`);
   rows.push({ at, nav: m.nav.bg, dock, ai });

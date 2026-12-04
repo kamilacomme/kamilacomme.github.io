@@ -238,7 +238,7 @@ const geometry = () => {
     }));
     check(l.hasAttr && l.href === `${other}/cases/${CASE}/`, `${at}: the language link is ${l.href}`);
     l.label = l.label.replace(/[\u00a0\u202f]/g, ' '); // French typography puts no-break spaces before ":" and "—"
-    check(l.label === (lang === '' ? 'FR — Langue actuelle : français. Passer en anglais.' : 'EN — Current language: English. Switch to French.') && l.text === (lang === '' ? 'FR' : 'EN'), `${at}: language label "${l.label}" / text "${l.text}"`);
+    check(l.label === (lang === '' ? 'EN — Switch to English' : 'FR — Passer en français') && l.text === (lang === '' ? 'EN' : 'FR'), `${at}: language label "${l.label}" / text "${l.text}"`);
     check(l.hire === l.navHire && l.hireLabel === l.navHireLabel, `${at}: "Me recruter" does not match the Navbar's link`);
     check(l.hireText === (lang === '' ? 'Me recruter' : 'Hire me'), `${at}: hire text "${l.hireText}"`);
     check(near(l.lang.width, 44) && near(l.lang.height, 44) && near(l.hireBox.height, 44), `${at}: controls are not 44px (${l.lang.width}x${l.lang.height}, ${l.hireBox.height})`);

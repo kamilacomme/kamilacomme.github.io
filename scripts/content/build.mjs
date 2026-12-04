@@ -299,8 +299,8 @@ async function buildPage(templatePath, cardSlots, locale, layoutKind) {
     if (!html.includes('{{languageSwitch}}')) throw new Error(`Missing language switch slot in ${templatePath}`);
     html = html.replace('{{languageSwitch}}', () => languageSwitch);
     const switchFields = locale === 'fr'
-      ? { languageSwitchHref: '/en/', languageSwitchLabel: 'FR — Langue actuelle : français. Passer en anglais.', languageSwitchLocale: 'fr', languageSwitchText: 'FR', navHireLabel: 'Me recruter — m’écrire à comme.kamila@gmail.com', navLabel: 'Navigation principale' }
-      : { languageSwitchHref: '/', languageSwitchLabel: 'EN — Current language: English. Switch to French.', languageSwitchLocale: 'en', languageSwitchText: 'EN', navHireLabel: 'Hire me — email comme.kamila@gmail.com', navLabel: 'Main navigation' };
+      ? { languageSwitchHref: '/en/', languageSwitchLabel: 'EN — Switch to English', languageSwitchLocale: 'en', languageSwitchText: 'EN', navHireLabel: 'Me recruter — m’écrire à comme.kamila@gmail.com', navLabel: 'Navigation principale' }
+      : { languageSwitchHref: '/', languageSwitchLabel: 'FR — Passer en français', languageSwitchLocale: 'fr', languageSwitchText: 'FR', navHireLabel: 'Hire me — email comme.kamila@gmail.com', navLabel: 'Main navigation' };
     for (const [key, value] of Object.entries(switchFields)) {
       html = html.replaceAll(`{{${key}}}`, escapeAttribute(value));
     }
@@ -371,11 +371,10 @@ async function buildCasePage({ record, data }, locale) {
     pageTitle: text.pageTitle,
     robots: record.robots,
     languageSwitchHref: caseRoute(record.id, other),
-    languageSwitchLabel: locale === 'fr'
-      ? 'FR — Langue actuelle : français. Passer en anglais.'
-      : 'EN — Current language: English. Switch to French.',
-    languageSwitchLocale: locale,
-    languageSwitchText: locale.toUpperCase(),
+    // The switch shows the language it goes to (Kamila, 2026-12-04): "EN" on a French page, "FR" on an English one; its name and `lang` are in that language.
+    languageSwitchLabel: locale === 'fr' ? 'EN — Switch to English' : 'FR — Passer en français',
+    languageSwitchLocale: other,
+    languageSwitchText: other.toUpperCase(),
   };
   // The layout setting is on <html> (data-kc-layout) so the stylesheets and scripts can read it; the foundation route has none.
   html = html.replace('{{htmlAttrs}}', data ? ` data-kc-layout="${layoutOf(record)}"` : '');
@@ -412,8 +411,8 @@ async function buildCasePage({ record, data }, locale) {
   const dock = {
     ...dockSetting,
     hire: { href: (navbarPartial.match(/href="(mailto:[^"]+)"/) ?? [])[1], label: hireLabel },
-    // The dock shows the CURRENT language, like the round switch (task 9); its name says what pressing it does.
-    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'FR — Langue actuelle : français. Passer en anglais.' : 'EN — Current language: English. Switch to French.', text: locale.toUpperCase() },
+    // The dock shows the language it goes to, like the round switch (Kamila, 2026-12-04).
+    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'EN — Switch to English' : 'FR — Passer en français', text: other.toUpperCase(), locale: other },
   };
   if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
   // The "keep exploring" cards: the two projects named by `next`, their title, tags, link, accessible name and photo from content/projects.json.

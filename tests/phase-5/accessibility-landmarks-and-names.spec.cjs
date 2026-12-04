@@ -19,7 +19,7 @@ test('localized control names and the primary landmark are exposed by Chromium; 
   await qa.routes(context);
   await qa.ready(page, language);
 
-  const expectedSwitch = language === 'en' ? 'EN' : 'FR';
+  const expectedSwitch = language === 'en' ? 'FR' : 'EN';
   const expectedHire = language === 'en' ? 'Hire me' : 'Me recruter';
   const switchAx = await accessibilityNode(page, '[data-kc-language-switch]');
   const hireAx = await accessibilityNode(page, '.kc-responsive-nav a[href^="mailto"]');
@@ -28,7 +28,7 @@ test('localized control names and the primary landmark are exposed by Chromium; 
 
   expect(switchAx.role.value).toBe('link');
   expect(switchAx.name.value).toContain(expectedSwitch);
-  expect(switchAx.name.value).toMatch(language === 'en' ? /Current language.*Switch to French/ : /Langue actuelle.*Passer en anglais/);
+  expect(switchAx.name.value).toMatch(language === 'en' ? /^FR.*Passer en français/ : /^EN.*Switch to English/);
   expect(hireAx.role.value).toBe('link');
   expect(hireAx.name.value).toContain(expectedHire);
   expect(hireAx.name.value).toContain('comme.kamila@gmail.com');

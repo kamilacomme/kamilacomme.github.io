@@ -124,7 +124,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
       + `<button type="button" class="kc-case-dock-open" aria-expanded="false" aria-controls="kc-case-dock-sheet" data-kc-dock-open>`
       + `<span class="kc-case-dock-num" data-kc-dock-num>${first ? num(0) : ''}</span><span class="kc-case-dock-name" data-kc-dock-name${first ? lang(first.t) : ''}>${first ? escapeText(first.t.text) : ''}</span>`
       + `<svg class="kc-case-dock-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 8 6l4.5 4.5"/></svg></button>\n`
-      + `<a class="kc-case-dock-lang" href="${escapeAttribute(dock.lang.href)}" aria-label="${escapeAttribute(dock.lang.label)}" lang="${locale}" data-kc-language-switch data-kc-switch-to="${escapeAttribute(dock.lang.href)}"><span aria-hidden="true">${escapeText(dock.lang.text)}</span></a>\n`
+      + `<a class="kc-case-dock-lang" href="${escapeAttribute(dock.lang.href)}" aria-label="${escapeAttribute(dock.lang.label)}" lang="${dock.lang.locale}" data-kc-language-switch data-kc-switch-to="${escapeAttribute(dock.lang.href)}"><span aria-hidden="true">${escapeText(dock.lang.text)}</span></a>\n`
       + `<a class="kc-case-dock-hire" href="${escapeAttribute(dock.hire.href)}" aria-label="${escapeAttribute(dock.hire.label)}">${escapeText(ui.hire)}</a>\n`
       + `<span class="kc-case-dock-progress" aria-hidden="true"><i></i></span>\n</nav>`;
     // The list follows the bar in the source (so Tab goes from the bar into the list); the style puts it above the bar.

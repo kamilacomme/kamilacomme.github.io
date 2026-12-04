@@ -29,8 +29,8 @@
       "id": "jane",
       "purpose": "Case study “Trouve ta Jane”. Draft: content is filled in the content chat; noindex until Kamila decides to publish.",
       "file": "cases/jane.json",
-      "status": "draft",
-      "robots": "noindex, nofollow",
+      "status": "publish",
+      "robots": "index, follow",
       "caseNext": {
         "id": "trouve-ta-jane",
         "image": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
@@ -71,8 +71,8 @@
       "purpose": "Case study “Workflow IA pour les présentations” (Greenly), sent to a recruiter. Draft: noindex, not linked from the site, not in the project list.",
       "file": "cases/greenly.json",
       "layout": "split",
-      "status": "draft",
-      "robots": "noindex, nofollow"
+      "status": "publish",
+      "robots": "index, follow"
     }
   ]
 }

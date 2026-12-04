@@ -137,9 +137,9 @@ test('index: a draft must stay noindex; content:check passes with Jane as a draf
   assert.ok(validateCaseIndexRecord({ id: 'jane', file: 'cases/jane.json', status: 'draft', robots: 'index, follow' }).some(e => e.includes('noindex')));
   const { errors, summary } = await checkCases();
   assert.deepEqual(errors, []);
-  // Three drafts: Jane, the example page (content/cases/example.json) and Greenly.
-  assert.equal(summary.draft, 3);
-  assert.equal(summary.publish, 0);
+  // One draft (the example page, content/cases/example.json); Jane and Greenly are published (2026-12-04, Kamila's decision).
+  assert.equal(summary.draft, 1);
+  assert.equal(summary.publish, 2);
 });
 
 test('focus points, pending crops and montage repeats', () => {

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "greenly",
   "approval": {
-    "en": false,
-    "fr": false
+    "en": true,
+    "fr": true
   },
   "meta": {
     "pageTitle": {

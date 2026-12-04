@@ -103,6 +103,14 @@ Checks on the committed site files (macOS, Chrome, development evidence): `conte
 
 **Accepted limitations and deferred work:** the 44×44 language switcher may overlap content at exceptionally short heights; this was accepted. The duplicate runtime document fetch remains deferred because its source package and editor/preview behavior could not be validated safely. Lighthouse median budgets passed in the final controlled comparison, with one English mobile LCP sample above its median ceiling; physical Safari/iOS and field performance were not covered. Do not interpret earlier dated entries in this tracker as current blockers when they are superseded by this release record.
 
+## Greenly and Trouve ta Jane published (branch `case-studies/jane-format`, 2026-12-04)
+
+- Kamila chose an urgent publication WITHOUT the Linux lab run of `npm test` and WITHOUT the 492-point matrix (her explicit decision in chat, 2026-12-04). Both are still owed before any further merge. The `carousel-check`/`blocks-check` results were not compared with HEAD: `blocks-check` failed on 3 runs (ai-episode title-to-intro 48px, expected 64, at 1536/1728/1920; the block is not on Greenly).
+- Work commit `273e23a`: English text of Greenly (script `scripts/content/import-case-en.mjs`), "alternance" removed (fr, en) with a check in `content:check`, canonical/hreflang/og:locale on case pages, English card of Jane.
+- Publication commit (the last one of the branch, one `git revert` undoes it): Greenly and Jane `status: publish`, `robots: index, follow`, `approval.en` and `approval.fr` true; `tests/content/case-format.test.mjs` counts updated (1 draft, 2 publish). Its hash is in the git log.
+- Checks run: `content:check`, `content:build:check`, `case:publish-check` greenly and jane, 230 hashes, `test:case-format`, `split-check`. Not run: Linux lab, 492 matrix, WebKit.
+- No `sitemap.xml` exists on the site (accepted limitation).
+
 ## Task 2 — case format and chapter menu (branch `case-studies/jane-format`, 2026-11-26)
 
 **Status: closed (marked 2026-12-01): the format, the blocks and the chapter menu are in place and the later tasks recorded above build on them (final content `c2e2427`, tasks 01 to 21.3). Not merged or published.** The "Waiting for Kamila" and "Next" lines below are the state of 2026-11-26/27. Plan accepted by Kamila 2026-11-26 with corrections (accepted Jane chapter order, no "Extra generations", draft/publish split, WebP only for frames assigned to chapters with a 15 MB size check before commit, step 0 token inventory).

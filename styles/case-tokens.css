@@ -10,15 +10,17 @@
   --kc-case-caption-line: 1.5;
 }
 :root {
-  /* Spacing ladder of the case pages (task 10, Kamila 2026-11-29): little inside a
-     group, much between groups. Every step is an existing spacing token; the last
-     block ends --space-10 above the Footer (styles/case-content.css). */
-  --kc-case-gap-caption: var(--space-1);  /* frame to its caption */
-  --kc-case-gap-title: var(--space-3);    /* chapter title to its intro */
-  --kc-case-gap-frame: var(--space-3);    /* frame to frame, row to row */
-  --kc-case-gap-intro: var(--space-8);    /* intro to the first frame or row */
+  /* Spacing ladder of the case pages: DOUBLING STEPS (task 13, Kamila 2026-12-04). Inside a pair the distance is smaller
+     than between pairs and each next level is about twice the previous one. Text boxes are trimmed to cap height and baseline
+     (styles/case-content.css, styles/case-blocks.css), so a box gap is the visible gap. Tablet and desktop 8 | 24 | 48 | 96 | 192,
+     phone 8 | 16 | 32 | 64 | 128; every value is a multiple of the base unit (--space-1 = 8). The scale has no token above
+     128, so the chapter step 192 is 24 base units. The last block ends --space-10 above the Footer (styles/case-content.css). */
+  --kc-case-gap-caption: var(--space-1);  /* caption to its picture, the same for every caption */
+  --kc-case-gap-title: var(--space-3);    /* pair: heading to what it heads (title to intro, subheading to content) */
+  --kc-case-gap-frame: var(--space-3);    /* pair: frame to frame, row to row, photo block to photo block, Navbar to cover */
+  --kc-case-gap-intro: var(--space-6);    /* group: intro to the first block; a block and the block attached to it (`follows`) */
   --kc-case-gap-block: var(--space-12);   /* block to block */
-  --kc-case-gap-chapter: var(--space-16); /* chapter to chapter */
+  --kc-case-gap-chapter: calc(var(--space-1) * 24); /* chapter to chapter */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one
@@ -32,17 +34,16 @@
   /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */
   --kc-case-gap-title: var(--space-2);
   --kc-case-gap-frame: var(--space-2);
-  --kc-case-gap-intro: var(--space-5);
+  --kc-case-gap-intro: var(--space-4);
   --kc-case-gap-block: var(--space-8);
-  --kc-case-gap-chapter: var(--space-12);
+  --kc-case-gap-chapter: var(--space-16);
 }
 :root {
   /* Running text of the split layout (task 8, Kamila 2026-12-03): the chapter intros, the texts and the description in the fixed
-     column are 20px, 24px from a 1600px window, line 1.5, at most 48em wide. A TEMPORARY EXCEPTION to the type scale (DESIGN.md,
+     column are 20px, 24px from a 1600px window, line 1.5 (task 13: they fill their columns, no 48em stop). A TEMPORARY EXCEPTION to the type scale (DESIGN.md,
      "Case running text"): the scale has no level between Body 16 and Title 40. Used only by styles/case-split.css. */
   --kc-case-run-size: 20px;
   --kc-case-run-line: 1.5;
-  --kc-case-run-measure: 48em;
 }
 @media (min-width: 1600px) {
   :root { --kc-case-run-size: 24px; }

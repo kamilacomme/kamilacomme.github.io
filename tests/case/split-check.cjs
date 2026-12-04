@@ -103,7 +103,10 @@ const ladder = () => {
   const title = k.find(e => e.classList.contains('kc-case-chapter-title'));
   out.titleToIntro = top(k[1]) - bottom(title);
   out.introToFrame = top(k[2]) - bottom(k[1]);
-  out.blockToBlock = top(k[3]) - bottom(k[2]);
+  out.photoToPhoto = top(k[3]) - bottom(k[2]);
+  // Block to block: the list of principles to the palette in "identity" (title, intro, logos, list, palette).
+  const kid = kids(chapter('identity'));
+  out.blockToBlock = top(kid[4]) - bottom(kid[3]);
   // Chapter to chapter: the end of the last block to the next title (identity follows campaign).
   const gapBetween = (a, b) => {
     const last = kids(chapter(a)).at(-1);
@@ -178,7 +181,7 @@ const nextBlock = () => {
   const g = parseFloat(getComputedStyle(root).getPropertyValue('--kc-page-gutter-x')) || 32;
   const sec = document.querySelector('[data-kc-next]');
   const title = sec.querySelector('.kc-case-next-title');
-  const cards = [...sec.querySelectorAll('.kc-case-next-card')];
+  const cards = [...sec.querySelectorAll('.kc-case-next-card')].filter(c => c.offsetParent !== null);
   const media = cards.map(c => c.querySelector('.kc-case-next-media'));
   const last = [...document.querySelectorAll('.kc-case-chapter')].at(-1);
   const lastBlock = [...last.children].filter(e => getComputedStyle(e).position !== 'absolute').at(-1);
@@ -218,13 +221,15 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   const phone = w < 500;
   check(n.isH2 && /^(Continuer à explorer\.|Continue exploring\.)$/.test(n.title) && n.title === (lang === 'fr' ? 'Continuer à explorer.' : 'Continue exploring.'), `${at}: next heading "${n.title}"`);
   check(n.titleSize === (phone ? 24 : 32), `${at}: next heading ${n.titleSize}px (${phone ? 24 : 32})`);
-  check(n.cards.length === 2 && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/www\.behance\.net\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
+  // Task 13: three cards on a desktop (from 1100px, not a phone), two below 1100px (the third is not shown).
+  const wantCards = w >= 1100 && !phone ? 3 : 2;
+  check(n.cards.length === wantCards && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/(www\.behance\.net|www\.youtube\.com)\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
   check(n.cards.every(c => near(c.mediaW / c.mediaH, 4 / 3, 0.01) && c.radius === '4px' && c.imgFit === 'cover'), `${at}: next photos are not 4:3 with radius 4 ${JSON.stringify(n.cards.map(c => [c.mediaW, c.mediaH, c.radius]))}`);
-  const run = w >= 1600 ? 24 : 20;
+  const run = 16; // task 13: the description is Body 16 on every width
   check(n.cards.every(c => c.nameSize === 24 && c.name), `${at}: next name sizes ${JSON.stringify(n.cards.map(c => c.nameSize))}`);
-  // Task 11: three tag plates on the photo (top left, 16px in, phone 8; white, radius 4, Label 12 in capitals, Ink), the description under the name at the running size.
+  // Task 11: three tag plates on the photo (top left, 16px in, phone 8; white, radius 4, Label 12 in capitals, Ink), the description under the name at Body 16.
   const off = phone ? 8 : 16;
-  check(n.cards.every(c => c.tags.length === 3 && c.tags.every(t => t.inMedia && t.size === 12 && t.bg === 'rgb(255, 255, 255)' && t.radius === '4px' && t.tt === 'uppercase' && contrast(t.color, t.bg) >= 4.5)), `${at}: next tags ${JSON.stringify(n.cards.map(c => c.tags.map(t => [t.text, t.size, t.bg, t.radius, t.tt])))}`);
+  check(n.cards.every(c => c.tags.length >= 2 && c.tags.every(t => t.inMedia && t.size === 12 && t.bg === 'rgb(255, 255, 255)' && t.radius === '4px' && t.tt === 'uppercase' && contrast(t.color, t.bg) >= 4.5)), `${at}: next tags ${JSON.stringify(n.cards.map(c => c.tags.map(t => [t.text, t.size, t.bg, t.radius, t.tt])))}`);
   check(n.cards.every(c => near(c.tags[0].dx, off, 1) && near(c.tags[0].dy, off, 1) && c.tags.every(t => t.bottom < c.mediaH)), `${at}: next tags are not ${off}px from the top left ${JSON.stringify(n.cards.map(c => [c.tags[0].dx, c.tags[0].dy]))}`);
   check(n.cards.every(c => !c.oldTagsLine), `${at}: a line of tags under the name is still there`);
   check(n.cards.every(c => c.desc && c.desc.size === run && c.desc.top >= c.desc.nameBottom - 1), `${at}: next description ${JSON.stringify(n.cards.map(c => c.desc && [c.desc.size, c.desc.top - c.desc.nameBottom]))} (${run}px under the name)`);
@@ -232,6 +237,7 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   const want = [
     [fr ? ['Identité de marque', 'App & web design', 'Packaging'] : ['Brand identity', 'App & web design', 'Packaging'], 'Tour de parole', fr ? 'Une école en ligne qui apprend aux jeunes à négocier un salaire, un tarif ou un entretien, de manière ludique.' : 'An online school that teaches young people to negotiate salaries, rates and interviews through play.'],
     [fr ? ['Identité de marque', 'Web design', 'Print'] : ['Brand identity', 'Web design', 'Print'], 'Napoli caffè', fr ? 'Un vrai bout d’Italie ouvert à Montreuil, entre focaccias, pâtisseries italiennes et espresso napolitain.' : 'An authentic taste of Italy in Montreuil: focaccia, Italian pastries and Neapolitan espresso.'],
+    [fr ? ['Direction artistique', 'Motion design'] : ['Art direction', 'Motion design'], 'Inside out', fr ? 'Un motion sur la santé mentale : l’anxiété sociale et le sentiment d’être submergé.' : 'A motion design piece about mental health: social anxiety and feeling overwhelmed.'],
   ];
   const norm = x => x.replace(/\s+/g, ' ').trim();
   check(n.cards.every((c, i) => JSON.stringify(c.tags.map(t => norm(t.text))) === JSON.stringify(want[i][0]) && norm(c.name.replace(/\u00a0/g, ' ')) === want[i][1] && norm(c.desc.text) === want[i][2]), `${at}: next data ${JSON.stringify(n.cards.map(c => [c.name, c.tags.map(t => t.text), c.desc && c.desc.text]))}`);
@@ -239,12 +245,13 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   if (phone) {
     check(n.cards[0].left === n.cards[1].left && near(n.cards[1].top - n.cards[0].bottom, 64, 1.5), `${at}: phone cards are not one column 64px apart (${n.cards[1].top - n.cards[0].bottom})`);
   } else {
-    const half = (n.sec.right - n.sec.left - 2 * n.g - gap) / 2;
-    check(near(n.cards[0].top, n.cards[1].top, 1) && near(n.cards[0].right - n.cards[0].left, half, 2) && near(n.cards[1].left - n.cards[0].right, gap, 1.5), `${at}: cards are not 6 + 6 (${JSON.stringify(n.cards.map(c => [c.left, c.right]))}, half ${half})`);
+    // Three cards of 4 columns on a desktop, two of 6 columns below 1100px.
+    const each = (n.sec.right - n.sec.left - 2 * n.g - (wantCards - 1) * gap) / wantCards;
+    check(n.cards.every((c, i) => near(c.top, n.cards[0].top, 1) && near(c.right - c.left, each, 2) && (i === 0 || near(c.left - n.cards[i - 1].right, gap, 1.5))), `${at}: cards are not ${wantCards === 3 ? '4 + 4 + 4' : '6 + 6'} (${JSON.stringify(n.cards.map(c => [c.left, c.right]))}, each ${each})`);
   }
-  // Ladder: chapter to block 128 (phone 96), heading to cards 32, 80 above the Footer.
-  check(near(n.titleBox.top - n.lastBottom, phone ? 96 : 128, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${phone ? 96 : 128})`);
-  check(near(n.cards[0].top - n.titleBox.bottom, 32, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (32)`);
+  // Ladder: chapter step above the block (192, phone 128), heading to cards the title step (24, phone 16), 80 above the Footer.
+  check(near(n.titleBox.top - n.lastBottom, phone ? 128 : 192, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${phone ? 128 : 192})`);
+  check(near(n.cards[0].top - n.titleBox.bottom, phone ? 16 : 24, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (${phone ? 16 : 24})`);
   check(near(n.footerTop - Math.max(...n.cards.map(c => c.bottom)), 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - Math.max(...n.cards.map(c => c.bottom))).toFixed(1)} (80)`);
   if (split && w >= 1100) {
     check(near(n.sec.left, 0, 1) && near(n.cards[0].left, n.g, 1.5) && near(n.cards.at(-1).right, n.W - n.g, 1.5), `${at}: in the split layout the block is not 12 columns wide (${n.cards[0].left}-${n.cards.at(-1).right}, margin ${n.g})`);
@@ -294,15 +301,15 @@ async function desktopChecks(browser, lang, [w, h]) {
   const left8 = m.g + 4 * (m.col + m.gap);
   check(near(m.media.left, left8) && near(m.media.right, m.W - m.g), `${at}: photo ${m.media.left}-${m.media.right}, expected ${left8.toFixed(1)}-${m.W - m.g} (8 columns, no 1584px ceiling)`);
   const firstTop = m.tagsVisible ? m.tagsTop : m.titleTop;
-  check(h <= 760 ? !m.tagsVisible : m.tagsVisible, `${at}: tags shown ${m.tagsVisible} at height ${h}`);
+  check(m.tagsVisible, `${at}: tags hidden at height ${h} (task 13: they fold into one row with +N, never vanish)`);
   check(near(m.media.top, firstTop, 2), `${at}: photo top ${m.media.top} is not the top of the first ${m.tagsVisible ? 'tag' : 'title'} (${firstTop})`);
-  check(near(m.media.top, m.nav.bottom + m.g - 2, 1.5), `${at}: photo top ${m.media.top} is not Navbar bottom ${m.nav.bottom} + margin ${m.g} - 2`);
+  check(near(m.media.top, m.nav.bottom + 24, 1.5), `${at}: photo top ${m.media.top} is not Navbar bottom ${m.nav.bottom} + 24 (one frame step)`);
   check(near(m.media.height, h - m.media.top - 128, 1.5), `${at}: photo height ${m.media.height}, expected ${h - m.media.top - 128}`);
-  check(near(m.lead.top - m.media.bottom, 64, 1.5), `${at}: photo to the opening statement is ${m.lead.top - m.media.bottom}px (64)`);
+  check(near(m.lead.top - m.media.bottom, 48, 1.5), `${at}: photo to the opening statement is ${m.lead.top - m.media.bottom}px (48, the group step)`);
   check(m.lead.size === 40, `${at}: lead is ${m.lead.size}px (40)`);
   const firstLine = await p.evaluate(() => { const e = document.querySelector('.kc-case-lead'); const range = document.createRange(); range.selectNodeContents(e); const rect = range.getClientRects()[0]; return { bottom: rect.bottom, H: innerHeight }; });
   check(firstLine.bottom <= firstLine.H, `${at}: the first line of the opening statement ends at ${firstLine.bottom} below the window (${firstLine.H})`);
-  check(m.titleSize === (h <= 760 ? 32 : 40), `${at}: page title ${m.titleSize}px`);
+  check(m.titleSize === 40 && m.lead.size === 40, `${at}: page title ${m.titleSize}px, lead ${m.lead.size}px (both 40 at every height, task 13 item 34)`);
   const run = w >= 1600 ? 24 : 20;
   check(m.descSize === run && near(m.descLine / m.descSize, 1.5, 0.01), `${at}: description ${m.descSize}px / ${(m.descLine / m.descSize).toFixed(2)} (${run}px / 1.5)`);
   check(m.sideVisible, `${at}: the chapter list is hidden`);
@@ -316,7 +323,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(b.wide && near(b.wide.width, b.eight, 2) && near(b.wide.left, b.left, 1.5), `${at}: wide photo ${JSON.stringify(b.wide)}, expected width ${b.eight.toFixed(1)}`);
   for (const key of ['intro']) for (const s of b.sizes[key]) {
     check(s.size === run && near(s.line, 1.5, 0.01), `${at}: ${key} ${s.size}px / ${s.line.toFixed(2)} (${run}px / 1.5)`);
-    check(s.width <= 48 * s.em + 1, `${at}: ${key} is ${s.width.toFixed(0)}px wide, over 48em (${48 * s.em})`);
+    check(near(s.width, b.eight, 2), `${at}: ${key} is ${s.width.toFixed(0)}px wide, not the 8 columns (${b.eight.toFixed(0)}; no 48em stop since task 13)`);
   }
   check(b.sizes.intro.length > 0, `${at}: no chapter intro found`);
   for (const s of b.sizes.card) check(s.size === 16, `${at}: card text ${s.size}px (16)`);
@@ -324,10 +331,11 @@ async function desktopChecks(browser, lang, [w, h]) {
   for (const s of b.sizes.caption) check(s.size === 14, `${at}: caption ${s.size}px (14)`);
   const lad = await p.evaluate(ladder);
   check(near(lad.titleToIntro, 24, 1.5), `${at}: title to intro ${lad.titleToIntro.toFixed(1)} (24)`);
-  check(near(lad.introToFrame, 64, 1.5), `${at}: intro to the first frame ${lad.introToFrame.toFixed(1)} (64)`);
+  check(near(lad.introToFrame, 48, 1.5), `${at}: intro to the first frame ${lad.introToFrame.toFixed(1)} (48)`);
+  check(near(lad.photoToPhoto, 24, 1.5), `${at}: photo block to photo block ${lad.photoToPhoto.toFixed(1)} (24)`);
   check(near(lad.blockToBlock, 96, 1.5), `${at}: block to block ${lad.blockToBlock.toFixed(1)} (96)`);
-  check(near(lad.chapterToChapter, 128, 1.5), `${at}: chapter to chapter ${lad.chapterToChapter.toFixed(1)} (128)`);
-  check(near(lad.afterLearnings, 128, 1.5), `${at}: the AI episodes to the next chapter title is ${lad.afterLearnings.toFixed(1)} (128)`);
+  check(near(lad.chapterToChapter, 192, 1.5), `${at}: chapter to chapter ${lad.chapterToChapter.toFixed(1)} (192)`);
+  check(near(lad.afterLearnings, 192, 1.5), `${at}: the AI episodes to the next chapter title is ${lad.afterLearnings.toFixed(1)} (192)`);
 
   // The column stays while the page scrolls; the Navbar stays and is white; the list marks the current chapter.
   await scrollToEl(p, '#chapter-identity', 200);
@@ -513,6 +521,7 @@ async function conclusionChecks(browser, lang) {
     const bgToken = prop => { const d = document.createElement('div'); d.style.backgroundColor = `var(${prop})`; document.body.append(d); const v = cs(d).backgroundColor; d.remove(); return v; };
     const lists = [...document.querySelectorAll('.kc-case-principles')].map(ul => ({
       chapter: ul.closest('[data-kc-chapter]').dataset.kcChapter,
+      closing: !!ul.querySelector('.kc-case-principle--closing'),
       rows: [...ul.children].map(li => { const t = li.querySelector('.kc-case-principle-title'), x = li.querySelector('.kc-case-text'); return { title: t.textContent, tl: r(t).left, xl: r(x).left, ts: parseFloat(cs(t).fontSize), xs: parseFloat(cs(x).fontSize), top: r(li).top + scrollY, bottom: r(li).bottom + scrollY, xr: r(x).right }; }),
     }));
     const callout = document.querySelector('.kc-case-callout');
@@ -531,8 +540,9 @@ async function conclusionChecks(browser, lang) {
   const names = { reveal: lang === 'fr' ? ['Type', 'Année', 'Rôle', 'Livrables', 'Outils'] : ['Type', 'Year', 'Role', 'Deliverables', 'Tools'] };
   check(c.lists.length === 4 && c.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: rows lists ${c.lists.map(l => `${l.chapter}:${l.rows.length}`)} (5, 3, 4, 6)`);
   for (const l of c.lists) {
-    check(l.rows.every(row => near(row.tl, c.left8, 1.5) && near(row.xl, c.fifth, 2) && row.xr <= c.right + 1), `${at}: ${l.chapter} rows start at ${l.rows.map(row => [row.tl, row.xl])}, expected ${c.left8} and column 5 of 8 at ${c.fifth.toFixed(1)}`);
-    check(l.rows.every(row => row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16)`);
+    check(l.rows.every((row, i) => near(row.tl, c.left8, 1.5) && (near(row.xl, c.fifth, 2) || (l.closing && i === l.rows.length - 1 && near(row.xl, c.left8, 1.5))) && row.xr <= c.right + 1), `${at}: ${l.chapter} rows start at ${l.rows.map(row => [row.tl, row.xl])}, expected ${c.left8} and column 5 of 8 at ${c.fifth.toFixed(1)}`);
+    // The closing item of "Bilan" (task 13): its title is set like a chapter title (40) and its text at the running size (20).
+    check(l.rows.every((row, i) => (l.closing && i === l.rows.length - 1) ? row.ts === 40 && row.xs === 20 : row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16; the closing row 40, 20)`);
     check(l.rows.every((row, i) => i === 0 || row.top >= l.rows[i - 1].bottom - 1), `${at}: ${l.chapter} rows overlap or are not read from top to bottom`);
   }
   check(JSON.stringify(c.lists[0].rows.map(row => row.title)) === JSON.stringify(names.reveal), `${at}: passport ${c.lists[0].rows.map(row => row.title)}`);
@@ -587,7 +597,7 @@ async function otherChecks(browser, lang, [w, h]) {
   check(m.h1s === 1, `${at}: ${m.h1s} h1`);
   check(m.heroContainer !== 'normal', `${at}: the cover chapter lost its container`);
   check(!/rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(m.nav.bg), `${at}: the Navbar is solid (${m.nav.bg}); it was transparent here`);
-  check(near(m.media.left, m.g) || w >= 1080, `${at}: photo left ${m.media.left}`);
+  check(near(m.media.left, m.g) || w >= 600, `${at}: photo left ${m.media.left}`);
   await scrollTo(p, Math.round(h * 0.8));
   const dock = await p.evaluate(() => { const d = document.querySelector('[data-kc-dock]'); const s = getComputedStyle(d); return { display: s.display, shown: d.hasAttribute('data-visible'), pos: s.position }; });
   check(dock.display !== 'none' && dock.shown && dock.pos === 'fixed', `${at}: the bottom dock ${JSON.stringify(dock)}`);
@@ -603,28 +613,33 @@ async function otherChecks(browser, lang, [w, h]) {
   const step = w < 500 ? 64 : 96;
   check(gaps.cols === 1 && gaps.rowGap === step && gaps.gaps.length === 3 && gaps.gaps.every(g => near(g, step, 1.5)), `${at}: gaps between the AI episodes ${JSON.stringify(gaps)}, expected ${step}px in one column`);
 
-  // Tablet held upright: 48px under the Navbar buttons, title + description, photo, the tags in ONE row 24px under the photo, the opening
-  // statement 64px below; no language circle (the dock has the language link). A phone has its own order (tags, title, description, photo).
-  const portrait = h > w && w >= 600 && w < 1100;
+  // Tablet window of 600-1099px (task 13, item 4): the cover is 6 + 6 on the 12 columns. Left: tags (up to three rows), title, description; right: the vertical photo
+  // (4:5, columns 7-12). The first tag and the photo stand 24px (one frame step) under the Navbar; the opening statement is 48px under the lower of the two halves.
+  // The language circle is hidden on an upright tablet (the dock has the language link). A phone has its own order (tags, title, description, photo).
+  const tabletCover = w >= 600 && w < 1100;
+  const portrait = h > w && tabletCover;
   await scrollTo(p, 0);
-  if (portrait) {
+  if (tabletCover) {
     const t = await p.evaluate(() => {
       const r = el => el.getBoundingClientRect();
-      const btn = [...document.querySelectorAll('[data-kc-navbar-actions] > *')].map(e => r(e).bottom);
+      const nav = document.querySelector('.kc-responsive-nav');
       const title = document.querySelector('.kc-case-hero .kc-case-title'), desc = document.querySelector('.kc-case-hero-desc'), photo = document.querySelector('.kc-case-hero-media');
       const tags = [...document.querySelectorAll('.kc-case-tags > li:not([hidden])')], lead = document.querySelector('.kc-case-lead');
-      const range = document.createRange(); range.selectNodeContents(title);
-      const cap = range.getClientRects()[0];
+      const text = document.querySelector('.kc-case-hero-text');
+      const img = photo.querySelector('img');
       const sw = document.querySelector('.kc-language-switch');
-      return { btnBottom: Math.max(...btn), titleTop: r(title).top, descTop: r(desc).top, photoTop: r(photo).top, photoBottom: r(photo).bottom, tagTops: [...new Set(tags.map(e => Math.round(r(e).top)))], tagsTop: Math.min(...tags.map(e => r(e).top)), tagsBottom: Math.max(...tags.map(e => r(e).bottom)), tagCount: tags.length, more: !!document.querySelector('.kc-case-tags-more'), leadTop: r(lead).top, switchDisplay: sw && getComputedStyle(sw).display, dockLang: !!document.querySelector('.kc-case-dock-lang'), W: document.documentElement.clientWidth, tagsRight: Math.max(...tags.map(e => r(e).right)) };
+      return { navBottom: r(nav).bottom, titleLeft: r(title).left, titleRight: r(title).right, descRight: r(desc).right, photoLeft: r(photo).left, photoRight: r(photo).right, photoTop: r(photo).top, photoBottom: r(photo).bottom, photoRatio: r(photo).width / r(photo).height, tagTops: [...new Set(tags.map(e => Math.round(r(e).top)))], tagsTop: Math.min(...tags.map(e => r(e).top)), tagsRight: Math.max(...tags.map(e => r(e).right)), textBottom: r(text).bottom, leadTop: r(lead).top, img: img && img.currentSrc.split('/').pop(), switchDisplay: sw && getComputedStyle(sw).display, dockLang: !!document.querySelector('.kc-case-dock-lang'), W: document.documentElement.clientWidth, g: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kc-page-gutter-x')) || 32 };
     });
-    check(near(t.titleTop - t.btnBottom, 48, 2), `${at}: Navbar buttons to the title ${(t.titleTop - t.btnBottom).toFixed(1)} (48)`);
-    check(t.titleTop < t.photoTop && t.descTop < t.photoTop && t.photoBottom < t.tagsTop && t.tagsBottom < t.leadTop, `${at}: the order title / photo / tags / lead is broken ${JSON.stringify(t)}`);
-    check(t.tagTops.length === 1, `${at}: the tags stand in ${t.tagTops.length} rows (1)`);
-    check(near(t.tagsTop - t.photoBottom, 24, 2), `${at}: photo to the tags ${(t.tagsTop - t.photoBottom).toFixed(1)} (24)`);
-    check(near(t.leadTop - t.tagsBottom, 64, 2), `${at}: tags to the opening statement ${(t.leadTop - t.tagsBottom).toFixed(1)} (64)`);
-    check(t.switchDisplay === 'none' && t.dockLang, `${at}: the language circle is ${t.switchDisplay} on an upright tablet (none), dock language link ${t.dockLang}`);
-  } else {
+    const g = t.g, colw = (t.W - 2 * g - 11 * 24) / 12, left7 = g + 6 * (colw + 24);
+    check(near(t.tagsTop - t.navBottom, 24, 1.5) && near(t.photoTop - t.navBottom, 24, 1.5), `${at}: Navbar to the first tag ${(t.tagsTop - t.navBottom).toFixed(1)} and to the photo ${(t.photoTop - t.navBottom).toFixed(1)} (24)`);
+    check(near(t.photoLeft, left7, 2) && near(t.photoRight, t.W - g, 2) && near(t.photoRatio, 4 / 5, 0.01), `${at}: the photo ${t.photoLeft.toFixed(1)}-${t.photoRight.toFixed(1)} at ${t.photoRatio.toFixed(3)}, expected columns 7-12 (${left7.toFixed(1)}) at 4:5`);
+    check(/vertical/.test(t.img || ''), `${at}: the cover photo is ${t.img} (the vertical frame)`);
+    check(t.titleRight <= t.photoLeft - 12 && t.descRight <= t.photoLeft - 12 && t.tagsRight <= t.photoLeft - 12, `${at}: the title, description and tags are not in columns 1-6 ${JSON.stringify([t.titleRight, t.descRight, t.tagsRight, t.photoLeft])}`);
+    check(t.tagTops.length <= 3, `${at}: the tags stand in ${t.tagTops.length} rows (at most 3)`);
+    check(near(t.leadTop - Math.max(t.photoBottom, t.textBottom), 48, 2), `${at}: the cover to the opening statement ${(t.leadTop - Math.max(t.photoBottom, t.textBottom)).toFixed(1)} (48)`);
+    if (portrait) check(t.switchDisplay === 'none' && t.dockLang, `${at}: the language circle is ${t.switchDisplay} on an upright tablet (none), dock language link ${t.dockLang}`);
+  }
+  if (!portrait) {
     const sw = await p.evaluate(() => { const e = document.querySelector('.kc-language-switch'); return e && getComputedStyle(e).display; });
     check(sw !== 'none', `${at}: the language circle is hidden here (only an upright tablet hides it)`);
   }

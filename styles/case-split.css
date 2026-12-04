@@ -21,8 +21,8 @@
     --kc-case-columns: 8;
     --kc-split-gutter: var(--kc-page-gutter-x, 32px);
     /* The top of the first photo and of the first tag: the Navbar's real height (published by side.js; 72px until then)
-       plus the page margin less 2px = 2 x margin + 38px on a 1440px window. */
-    --kc-split-top: calc(var(--kc-split-nav, 72px) + var(--kc-split-gutter) - 2px);
+       plus one frame step (24px) = the same distance as on a tablet (task 13, item 21). */
+    --kc-split-top: calc(var(--kc-split-nav, 72px) + var(--kc-case-gap-frame));
     /* The 4 columns and their gutter: a third of the content width plus a gutter. Percent of the page width. */
     --kc-split-side: calc((100% - 2 * var(--kc-split-gutter) + var(--kc-case-column-gap)) / 3);
     scroll-padding-top: 0;
@@ -68,7 +68,7 @@
     height: auto;
     gap: var(--space-3);
     justify-content: flex-start;
-    overflow-y: auto;
+    overflow-y: auto; /* a safety net only: hero.js keeps the column inside its box, so it does not scroll (item 9) */
     scrollbar-width: none;
     /* side.js moves the column up with the Footer. */
     transform: translateY(var(--kc-side-lift, 0px));
@@ -82,8 +82,10 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-desc {
     font-size: var(--kc-case-run-size);
     line-height: var(--kc-case-run-line);
-    max-inline-size: var(--kc-case-run-measure);
   }
+  /* The column shows every chapter link and never scrolls: when it would overflow (a short window, the tags opened with "+N"),
+     hero.js sets data-compact and the description under the title goes; the tags stay. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text[data-compact] .kc-case-hero-desc { display: none; }
   /* The chapter list: plain links, the current one in Ink with a line under it. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-nav { display: block; margin-top: auto; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-subtle); }
@@ -114,11 +116,11 @@
     text-transform: uppercase;
     color: var(--text-muted);
   }
-  /* A short window: no tags, the title 32px, a denser list. */
+  /* A short window: a denser list. The tags stay (one row with "+N", scripts/case/hero.js) and the title keeps its size, the same as
+     the opening statement on the right (task 13, items 8 and 34). If the column still does not fit, hero.js hides the description
+     (data-compact, below). */
   @media (max-height: 760px) {
     :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text { gap: var(--space-2); }
-    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-top { display: none; }
-    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero .kc-case-title { font-size: var(--kc-type-project-tablet); }
     :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link { padding-block: 6px; }
   }
 
@@ -129,24 +131,38 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6,
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero > .kc-case-block--chapter-intro { grid-column: 1 / -1; }
   /* The chapter title and its text one under the other: the steps of the ladder (title 24 intro 64 frame), no trimmed first line. */
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; text-box: normal; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-title); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-intro); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-title); }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; text-box: normal; }
-  /* Running text: 20px (24px from a 1600px window), line 1.5, all 8 columns but at most 48em. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; }
+  /* Running text: 20px (24px from a 1600px window), line 1.5, always the whole 8 columns (no stop at 48em: task 13, item 5). */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text) {
     font-size: var(--kc-case-run-size);
     line-height: var(--kc-case-run-line);
-    max-inline-size: var(--kc-case-run-measure);
+    max-inline-size: none;
   }
+  /* Without text-box support the intro's bottom is cut by its space under the baseline at line 1.5 (Inter: 0.4em, measured; styles/case-content.css). */
+  @supports not (text-box: trim-both cap alphabetic) {
+    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter .kc-case-intro { margin-bottom: -0.4em; }
+  }
+  /* Lists of principles (Type / Année, the identity paragraphs) stand on the 8 PAGE columns: title in 1-4, text in 5-8. The block's own
+     12 tracks (.kc-case-cols) would make "span 4" 4 of 12 inner tracks, narrower than 4 page columns (item 7). */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] :is(.kc-case-principles, .kc-case-principle).kc-case-cols { --n: 8; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 4; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle > .kc-case-text { grid-column: 5 / span 4; }
+  /* The closing item ("Prochaines étapes"): title and text one under the other over the 8 columns, the text at the running size. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle--closing > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle--closing > .kc-case-text { font-size: var(--kc-case-run-size); line-height: var(--kc-case-run-line); }
   /* The title of the cover chapter ("Le projet") one chapter step under the opening statement; the plate of the challenge at the running size. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-callout {
     font-size: var(--kc-case-run-size);
     line-height: var(--kc-case-run-line);
-    max-inline-size: var(--kc-case-run-measure);
   }
+  /* Text beside a photo (4 + 8) and under a label fills its columns here too. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-split[data-cols="4-8"] > .kc-case-copy > .kc-case-text,
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-labelcols > .kc-case-labelcols-col > .kc-case-text { max-inline-size: none; }
   /* The wide key photo takes all 8 columns (its height limit counts the whole width). */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-full[data-wide][data-side] > .kc-case-cell { grid-column: 1 / -1; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-cols[data-wide][data-hcap] { --h0: calc(100cqw / var(--hr)); }

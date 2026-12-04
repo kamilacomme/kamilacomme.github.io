@@ -1,9 +1,10 @@
 /* "Keep exploring" before the Footer of a case page (task 9, 2026-12-03; setting `next` in the case file, markup in
-   scripts/content/case-render.mjs, data from content/projects.json). A heading (Title 32px, phone 24) and two cards: a 4:3 photo
-   with the 4px radius and up to three tag plates on it, the project's name (Title 24px) and its description (running size; task 11). Two cards 6 + 6 on a desktop
-   and a tablet, one column on a phone. The block takes all 12 columns, also in the split layout (it stands outside the chapter
-   container; the fixed column leaves before it, scripts/case/side.js, and the dock hides, scripts/case/dock.js). Distances follow
-   the case ladder: chapter to block 128px (phone 96), card to card the block step, 80px above the Footer. One card = one link,
+   scripts/content/case-render.mjs, data from content/projects.json). A heading (Title 32px, phone 24) and cards: a 4:3 photo
+   with the 4px radius and up to three tag plates on it, the project's name (Title 24px) and its description (Body 16px; task 13).
+   THREE cards (the `next` list of the case file) on a desktop from 1100px, each 4 of the 12 columns; below 1100px (tablet and phone) the
+   third card is not shown: two cards 6 + 6 on a tablet, one column on a phone. The block takes all 12 columns, also in the split layout
+   (it stands outside the chapter container; the fixed column leaves before it, scripts/case/side.js, and the dock hides, scripts/case/dock.js).
+   Distances follow the case ladder: chapter step above the block, heading to the cards the title step, card to card the block step, 80px above the Footer. One card = one link,
    like the tickets of the homepage (new tab, noopener, visible focus). Loaded only by pages that have `next`. */
 .kc-case-next {
   box-sizing: border-box;
@@ -13,7 +14,7 @@
 }
 .kc-case-chapters:has(+ .kc-case-next) > .kc-case-chapter:last-child { padding-bottom: 0; }
 .kc-case-next-title {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--kc-case-gap-title);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--kc-type-project-tablet);
@@ -33,6 +34,14 @@
   list-style: none;
 }
 .kc-case-next-list > li { grid-column: span 6; min-width: 0; }
+/* Desktop from 1100px: three cards, 4 + 4 + 4. Below 1100px the third card stays out: three on 4 columns would be about 220px each on a
+   tablet, and two plus one leaves one card alone. */
+@media (min-width: 1100px) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-next-list > li { grid-column: span 4; }
+}
+@media (max-width: 1099px) {
+  .kc-case-next-list > li:nth-child(n + 3) { display: none; }
+}
 :root[data-kc-profile="mobile"] .kc-case-next-list { grid-template-columns: minmax(0, 1fr); column-gap: var(--space-2); }
 :root[data-kc-profile="mobile"] .kc-case-next-list > li { grid-column: 1; }
 .kc-case-next-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); }
@@ -58,7 +67,7 @@
 .kc-case-next-name { text-wrap: balance; hyphens: manual; }
 /* Task 11 (Kamila, 2026-12-03): up to three tags lie on the photo at the top left, 16px in (phone 8px), in a row that wraps: a white plate,
    radius 4px, Label 12px in capitals, Ink (the plate of the before/after labels). Under the photo: the name and the description at the
-   running size of the case texts (--kc-case-run-size). The old line of tags under the name is gone. */
+   running size of the case texts (Body 16, task 13: the name is 24, so the running size 20 / 24 left no difference of size). The old line of tags under the name is gone. */
 .kc-case-next-tags {
   position: absolute;
   top: var(--space-2);
@@ -74,11 +83,10 @@
 .kc-case-next-desc {
   display: block;
   margin-top: var(--space-1);
-  max-inline-size: var(--kc-case-run-measure);
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--kc-case-run-size);
-  line-height: var(--kc-case-run-line);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   color: var(--text-muted);
   text-wrap: pretty;
   hyphens: manual;

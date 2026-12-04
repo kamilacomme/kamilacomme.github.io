@@ -277,7 +277,12 @@ function checkField(kind, value, where, report, ctx) {
         const at = `${where}[${i}]`;
         if (!isObject(item)) return report.add(at, 'must be an object');
         if (spec.kind === 'facts') { checkLocalized(item.label, `${at}.label`, report); checkLocalized(item.value, `${at}.value`, report); }
-        if (spec.kind === 'principles') { checkLocalized(item.title, `${at}.title`, report); checkLocalized(item.text, `${at}.text`, report); }
+        if (spec.kind === 'principles') {
+          checkLocalized(item.title, `${at}.title`, report); checkLocalized(item.text, `${at}.text`, report);
+          // `closing` (task 13): the last item of the list is a closing line of its own ("Prochaines étapes"), set like a chapter title, no hairline above.
+          for (const key of Object.keys(item)) if (!['title', 'text', 'closing'].includes(key)) report.add(at, `unknown field "${key}" in an item`);
+          if (item.closing !== undefined && (item.closing !== true || i !== value.length - 1)) report.add(`${at}.closing`, 'must be true on the last item of the list, or be left out');
+        }
         if (spec.kind === 'swatches') {
           if (!(typeof item.hex === 'string' && HEX.test(item.hex)) && item.placeholder !== true) report.add(`${at}.hex`, 'must be #rrggbb');
           checkLocalized(item.name, `${at}.name`, report);
@@ -314,8 +319,8 @@ export function validateCaseFormat(data, { id } = {}) {
   if (id !== undefined && data.id !== id) report.add('id', `must equal the index id "${id}"`);
   if (typeof data.id !== 'string' || !KEBAB.test(data.id)) report.add('id', 'must be latin kebab-case');
   // The block "keep exploring" before the Footer: two other projects of the portfolio by id (content/projects.json; existence is checked by content:check).
-  if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length === 2 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && data.next[0] !== data.next[1])) {
-    report.add('next', 'must be a list of two different project ids, e.g. ["tour-de-parole", "napoli"]');
+  if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length >= 2 && data.next.length <= 3 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && new Set(data.next).size === data.next.length)) {
+    report.add('next', 'must be a list of two or three different project ids, e.g. ["tour-de-parole", "napoli", "inside-out"]');
   }
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
@@ -344,6 +349,8 @@ export function validateCaseFormat(data, { id } = {}) {
       for (const key of Object.keys(block)) {
         // `frame` (a carousel width in columns) was removed in task 20: say why instead of "unknown field".
         if (block.type === 'carousel' && key === 'frame') report.add(`${where}.frame`, '"frame" was removed (task 20): carousel frames share one height and keep their own proportions, so there is no width in columns to set; delete the field');
+        // `follows` (task 13, docs/case-format.md): the block belongs to the block above it and stands one group step from it, not a block step.
+        else if (key === 'follows') { if (block.follows !== true) report.add(`${where}.follows`, 'must be true or be left out'); else if (b === 0) report.add(`${where}.follows`, 'the first block of a chapter has no block above it'); }
         else if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
       }
       for (const [field, rawKind] of Object.entries(fields)) {

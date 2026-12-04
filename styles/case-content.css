@@ -42,6 +42,17 @@
 :root[data-kc-profile="tablet"] .kc-case-chapter-title { font-size: var(--kc-type-project-tablet); }
 :root[data-kc-profile="mobile"] .kc-case-chapter-title { font-size: var(--kc-type-project-mobile); }
 
+/* Optical spacing (task 13, item 29): the chapter titles and intros are trimmed at BOTH ends, to the cap height above and to the
+   baseline below, so a spacing token is the distance between the letters (title to intro 24, intro to list 48), not the box gap
+   plus the half-leading. Without text-box support (before Safari 18.2, Chrome 133, Firefox 154) the bottom is cut by a negative
+   margin in em worked out from the font metrics: Figtree at line 1.2 has 0.25em under the baseline; Inter at line 1.6 has
+   0.475em (0.4em at the running line 1.5 of the split layout, styles/case-split.css), measured in Chromium with text-box: trim-end. */
+.kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-bottom: -0.25em; }
+.kc-case-intro { margin-bottom: -0.475em; }
+@supports (text-box: trim-both cap alphabetic) {
+  .kc-case-chapter-title:not(.kc-case-visually-hidden), .kc-case-intro { margin-bottom: 0; text-box: trim-both cap alphabetic; }
+}
+
 /* ---------- Where the text of a chapter stands (task of 2026-12-01, variant C) ----------
    The chapter is a container; the two standalone texts of a chapter (chapter-intro, text-6) sit on the page grid:
    - phone (profile): all 4 columns, under the title;
@@ -55,6 +66,12 @@
    "The Support Rule"). A lone short text joins the paragraphs of its chapter or becomes a caption. */
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 8; }
+/* A window of 500-703px (container under 40rem, not the phone profile): titles and texts of the chapters take all 12 columns, not 8
+   (task 13, item 3). From 40rem the rules below take over. */
+@container kc-chapter (max-width: 39.99rem) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / -1; }
+}
 @container kc-chapter (min-width: 40rem) {
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title { grid-column: 1 / span 6; }
   /* Only the text of the title group (right after the title, or after its intro) stands beside the title. A text that
@@ -96,8 +113,9 @@
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: -0.25em; }
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: -0.437em; }
   @supports (text-box: trim-start cap alphabetic) {
-    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; text-box: trim-start cap alphabetic; }
-    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; text-box: trim-start cap alphabetic; }
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: 0; text-box: trim-both cap alphabetic; }
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) .kc-case-intro:first-child { margin-top: 0; text-box: trim-both cap alphabetic; }
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) .kc-case-text:first-child { margin-top: 0; text-box: trim-start cap alphabetic; }
   }
 }
 
@@ -110,11 +128,27 @@
 /* A cover chapter that goes on with a text of its own (Jane's "Le projet", task 11): its title follows the opening statement one chapter step below. */
 :root .kc-case-chapter--hero > .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
 
+/* 704-1099, cover chapter: "Le projet" and its text are one pair on one line (item 4, P11). The title carries a chapter step of margin above it
+   (it follows the opening statement); the text gets the same step so that it does not stand far above its title. */
+@media (max-width: 1099px) {
+  @container kc-chapter (min-width: 40rem) {
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-chapter); }
+  }
+}
+
+/* Photo blocks one after another inside a chapter: the gap is the frame step (24, phone 16), like the gap inside a row (Kamila 2026-12-03).
+   Text, subheadings, lists, the palette, the quotation and the anatomy keep the block step. */
+.kc-case-chapter > :is(.kc-case-block--image-pair, .kc-case-block--image-full, .kc-case-block--image-row-3, .kc-case-block--sequence)
+  + :is(.kc-case-block--image-pair, .kc-case-block--image-full, .kc-case-block--image-row-3, .kc-case-block--sequence) { margin-top: var(--kc-case-gap-frame); }
+/* A block that belongs to the block above it (data `follows: true`; the four photos that illustrate the four steps) stands one group step away, not a block step. */
+.kc-case-chapter > .kc-case-block.kc-case-block--follows { margin-top: var(--kc-case-gap-intro); }
+
 /* The last chapter ends 80px above the Footer. */
 .kc-case-chapters > .kc-case-chapter:last-child { padding-bottom: var(--space-10); }
 
-/* First chapter with a hero-reveal: starts under the fixed Navbar; its title is for assistive technology only. */
-.kc-case-chapter--hero { padding-top: var(--space-10); }
+/* First chapter with a hero-reveal: starts one frame step under the real bottom of the Navbar (24 on a tablet and a desktop, 16 on a phone;
+   --kc-split-nav is published by scripts/case/side.js, 72px until then); its title is for assistive technology only. */
+.kc-case-chapter--hero { padding-top: calc(var(--kc-split-nav, 72px) + var(--kc-case-gap-frame)); }
 .kc-case-visually-hidden {
   position: absolute;
   width: 1px;

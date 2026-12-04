@@ -3,7 +3,8 @@
   "id": "jane",
   "next": [
     "tour-de-parole",
-    "napoli"
+    "napoli",
+    "inside-out"
   ],
   "approval": {
     "en": true,
@@ -655,6 +656,7 @@
         },
         {
           "type": "sequence",
+          "follows": true,
           "caption": {
             "en": "One face, one outfit and the same jewellery across the whole series.",
             "fr": "Un visage, une tenue et des bijoux identiques sur toute la série."
@@ -1209,9 +1211,10 @@
               }
             },
             {
+              "closing": true,
               "title": {
-                "en": "What’s next",
-                "fr": "Et ensuite"
+                "en": "Next steps",
+                "fr": "Prochaines étapes"
               },
               "text": {
                 "en": "Prototype the bag to check its volumes and the comfort of the straps, then develop the next two pieces of the collection.",

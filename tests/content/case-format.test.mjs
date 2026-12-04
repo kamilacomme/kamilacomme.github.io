@@ -1010,21 +1010,22 @@ test('two-columns list with a title: a heading and cards whose titles are h4; th
 test('Jane: the outcome is six rows "name | text" and no cards or tables of the earlier version', () => {
   const blocks = jane.chapters.find(c => c.id === 'outcome').blocks;
   const rows = blocks.find(b => b.type === 'principles-list');
-  assert.deepEqual(rows.items.map(i => i.title.fr), ['Identité', 'Produit', 'Image', 'Packaging', 'Compétences', 'Et ensuite']);
-  assert.deepEqual(rows.items.map(i => i.title.en), ['Identity', 'Product', 'Image', 'Packaging', 'Skills', 'What’s next']);
+  assert.deepEqual(rows.items.map(i => i.title.fr), ['Identité', 'Produit', 'Image', 'Packaging', 'Compétences', 'Prochaines étapes']);
+  assert.deepEqual(rows.items.map(i => i.title.en), ['Identity', 'Product', 'Image', 'Packaging', 'Skills', 'Next steps']);
+  assert.deepEqual(rows.items.map(i => i.closing === true), [false, false, false, false, false, true], 'task 13: only the last item is the closing line');
   assert.ok(!blocks.some(b => b.type === 'title-table' || b.type === 'two-columns'));
 });
 
 // Task 9 (2026-12-03): "keep exploring" before the Footer and the logo link.
-test('next: two project ids, validated and found in content/projects.json', async () => {
+test('next: two or three project ids, validated and found in content/projects.json', async () => {
   const { nextErrors, loadProjects } = await import('../../scripts/content/case-data.mjs');
   const projects = await loadProjects();
-  assert.deepEqual(jane.next, ['tour-de-parole', 'napoli']);
+  assert.deepEqual(jane.next, ['tour-de-parole', 'napoli', 'inside-out']);
   assert.deepEqual(validateCaseFormat(jane, { id: 'jane' }), []);
   assert.deepEqual(nextErrors(jane, projects), []);
-  for (const bad of [['napoli'], ['napoli', 'napoli'], ['napoli', 'tour-de-parole', 'pilates'], 'napoli', [1, 2], ['Napoli', 'x y']]) {
+  for (const bad of [['napoli'], ['napoli', 'napoli'], ['napoli', 'tour-de-parole', 'pilates', 'celimax'], 'napoli', [1, 2], ['Napoli', 'x y']]) {
     const broken = clone(jane); broken.next = bad;
-    assert.ok(validateCaseFormat(broken, { id: 'jane' }).some(e => e.includes('next: must be a list of two different project ids')), JSON.stringify(bad));
+    assert.ok(validateCaseFormat(broken, { id: 'jane' }).some(e => e.includes('next: must be a list of two or three different project ids')), JSON.stringify(bad));
   }
   const unknown = clone(jane); unknown.next = ['tour-de-parole', 'no-such-project'];
   assert.equal(validateCaseFormat(unknown, { id: 'jane' }).length, 0, 'the shape is fine');
@@ -1161,4 +1162,21 @@ test('task 11: the cards of "keep exploring" have their own fields in content/pr
   const broken = structuredClone(projects);
   delete broken.find(p => p.id === 'napoli').locales.en.caseNext.description;
   assert.ok(nextErrors(jane, broken).some(e => e.includes('napoli') && e.includes('caseNext')));
+});
+
+// Task 13 (2026-12-04): `follows` and `closing`.
+test('task 13: `follows` and `closing` are checked; Jane uses both', () => {
+  const bad = clone(jane);
+  const chapter = bad.chapters.find(c => c.id === 'designing-with-ai');
+  const seq = chapter.blocks.find(b => b.type === 'sequence');
+  assert.equal(seq.follows, true);
+  assert.deepEqual(validateCaseFormat(bad, { id: 'jane' }), []);
+  seq.follows = false;
+  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('follows: must be true')));
+  seq.follows = true; chapter.blocks[0].follows = true;
+  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('first block of a chapter')));
+  chapter.blocks[0].follows = undefined; delete chapter.blocks[0].follows;
+  const items = bad.chapters.find(c => c.id === 'outcome').blocks.find(b => b.type === 'principles-list').items;
+  items[0].closing = true;
+  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('closing: must be true on the last item')));
 });

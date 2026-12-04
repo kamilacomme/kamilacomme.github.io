@@ -419,11 +419,13 @@ async function buildCasePage({ record, data }, locale) {
   // The "keep exploring" cards: the two projects named by `next`, their title, tags, link, accessible name and photo from content/projects.json.
   const projects = data?.next ? await loadProjects() : [];
   if (data?.next) { const bad = nextErrors(data, projects); if (bad.length) throw new Error(bad.join('\n')); }
+  // The accessible name of a card starts with the visible name (WCAG 2.5.3): "Voir le projet" + the card's own title, e.g. "Voir le projet Napoli caffè".
+  const cardLabel = (label, projectTitle, cardTitle) => label.includes(cardTitle) ? label : (label.endsWith(projectTitle) ? label.slice(0, -projectTitle.length) + cardTitle : `${label} ${cardTitle}`);
   const nextProjects = (data?.next ?? []).map(id => {
     const project = projects.find(item => item.id === id);
     const text = project.locales[locale];
     const card = text.caseNext;
-    return { id, title: card.title, description: card.description, tags: card.tags, href: project.url, label: text.accessibility.card, image: project.presentations.mobile.media.find(item => item.element === 'img').src };
+    return { id, title: card.title, description: card.description, tags: card.tags, href: project.url, label: cardLabel(text.accessibility.card, text.title, card.title), image: project.presentations.mobile.media.find(item => item.element === 'img').src };
   });
   const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;

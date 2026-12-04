@@ -3,7 +3,8 @@
   "id": "example",
   "next": [
     "tour-de-parole",
-    "napoli"
+    "napoli",
+    "inside-out"
   ],
   "approval": {
     "en": false,

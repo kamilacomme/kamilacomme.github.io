@@ -427,6 +427,14 @@
           "accessibility": {
             "card": "Voir le projet Inside out",
             "mediaPreview": "Aperçu animé du projet Inside out"
+          },
+          "caseNext": {
+            "title": "Inside out",
+            "description": "Un motion sur la santé mentale : l’anxiété sociale et le sentiment d’être submergé.",
+            "tags": [
+              "Direction artistique",
+              "Motion design"
+            ]
           }
         },
         "en": {
@@ -451,6 +459,14 @@
           "accessibility": {
             "card": "View the Inside out project",
             "mediaPreview": "Animated preview of the Inside out project"
+          },
+          "caseNext": {
+            "title": "Inside out",
+            "description": "A motion design piece about mental health: social anxiety and feeling overwhelmed.",
+            "tags": [
+              "Art direction",
+              "Motion design"
+            ]
           }
         }
       },

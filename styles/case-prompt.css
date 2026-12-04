@@ -70,3 +70,13 @@
 .kc-case-anat-col[data-kc-fit] > .kc-case-anat-rows { margin-bottom: var(--space-3); }
 /* In the side window the full prompt follows the rows that did not fit. */
 .kc-drawer-body .kc-case-anat-extra { margin-block-start: 0; }
+/* A wide block (chapter container from 60rem = 960px: a tablet of 1045px, a desktop from about 1100px) keeps the height of its own column: the text column is not
+   stretched to the height of the photo, so no hole opens between the table and the "full prompt" row (147px at 1045, 410px at 1965). The row follows the table
+   at the pair step (24, phone 16). Below 60rem the column fills the photo's height as before (item 18). */
+@container kc-chapter (min-width: 60rem) {
+  .kc-case-anat-col[data-kc-fit] { min-block-size: 0; }
+  .kc-case-anat-col[data-kc-fit] > .kc-drawer-row { margin-top: var(--kc-case-gap-frame); }
+  .kc-case-anat-col[data-kc-fit] > .kc-case-anat-rows { margin-bottom: 0; }
+}
+/* The prompt text of an AI episode never ends on a lone word (320 and 393px, item 32). */
+.kc-ai-prompt { text-wrap: pretty; }

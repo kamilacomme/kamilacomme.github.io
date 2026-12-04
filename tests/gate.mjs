@@ -9,5 +9,6 @@ run(['tests/artifact-lock.mjs']);
 run(['tests/verify-lab.cjs']);
 run(['--test','tests/performance/compare.test.mjs']);
 run(['node_modules/@playwright/test/cli.js','test','--config','tests/qa/playwright.config.cjs',...process.argv.slice(2)]);
+run(['tests/case/typography-check.cjs']); // case pages: French punctuation, short words and lone words at line ends, one look and 8px gap for every caption (task 13)
 run(['tests/phase-5/run-responsive-qa.mjs']);
 run(['tests/artifact-lock.mjs']);

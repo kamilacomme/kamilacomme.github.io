@@ -48,7 +48,7 @@ const measure = () => {
   for (const anat of document.querySelectorAll('[data-kc-anat]')) {
     const frame = anat.querySelector('.kc-case-frame'), col = anat.querySelector('[data-kc-anat-col]'), button = col.querySelector('.kc-drawer-row');
     const beside = r(col).left >= r(frame).right - 1;
-    pairs.push({ kind: 'anatomy', beside, frameBottom: r(frame).bottom, colBottom: colBottom(col), buttonBottom: button && shown(button) ? r(button).bottom : null,
+    pairs.push({ kind: 'anatomy', beside, wide: r(anat).width >= 960, frameBottom: r(frame).bottom, colBottom: colBottom(col), buttonBottom: button && shown(button) ? r(button).bottom : null,
       inTable: col.querySelectorAll('[data-kc-anat-rows] [data-kc-anat-row]').length, inPanel: anat.querySelectorAll('[data-kc-anat-extra] [data-kc-anat-row]').length });
   }
   for (const ep of document.querySelectorAll('.kc-ai')) {
@@ -66,8 +66,8 @@ const measure = () => {
 
   // --- Rows "name | text" and the passport
   out.lists = [...document.querySelectorAll('.kc-case-principles')].map(ul => ({
-    chapter: ul.closest('[data-kc-chapter]').dataset.kcChapter, left: r(ul).left, width: r(ul).width,
-    rows: [...ul.children].map(li => { const t = li.querySelector('.kc-case-principle-title'), x = li.querySelector('.kc-case-text'); return { tl: r(t).left, xl: r(x).left, xr: r(x).right, ts: parseFloat(cs(t).fontSize), xs: parseFloat(cs(x).fontSize), xTop: r(x).top, tTop: r(t).top, tBottom: r(t).bottom, top: r(li).top + scrollY, bottom: r(li).bottom + scrollY }; }),
+    chapter: ul.closest('[data-kc-chapter]').dataset.kcChapter, hero: !!ul.closest('.kc-case-chapter--hero'), left: r(ul).left, width: r(ul).width,
+    rows: [...ul.children].map(li => { const t = li.querySelector('.kc-case-principle-title'), x = li.querySelector('.kc-case-text'); return { closing: li.classList.contains('kc-case-principle--closing'), tl: r(t).left, xl: r(x).left, xr: r(x).right, ts: parseFloat(cs(t).fontSize), xs: parseFloat(cs(x).fontSize), xTop: r(x).top, tTop: r(t).top, tBottom: r(t).bottom, top: r(li).top + scrollY, bottom: r(li).bottom + scrollY }; }),
   }));
 
   // --- The plate and the quotation
@@ -87,13 +87,13 @@ const measure = () => {
   out.plate = { text: plate.textContent.replace(/\u00a0/g, ' '), dx: r(plate).left - r(aframe).left, dy: r(plate).top - r(aframe).top, same: look(plate) === look(tag), shared: plate.classList.contains('kc-case-plate') && tag.classList.contains('kc-case-plate'), caption: !!document.querySelector('[data-kc-anat] figcaption'), inside: r(plate).right <= r(aframe).right && r(plate).bottom <= r(aframe).bottom };
   const logos = document.querySelector('.kc-case-logos');
   out.logos = { n: logos.children.length, tops: [...new Set([...logos.children].map(f => Math.round(r(f).top)))].length, caps: [...logos.querySelectorAll('figcaption')].map(c => c.textContent), width: r(logos).width, blocks: document.querySelectorAll('.kc-case-logos').length };
-  const seq = document.querySelector('.kc-case-rowgrid'), seqCap = seq.parentElement.querySelector('.kc-case-text');
+  const seq = document.querySelector('.kc-case-rowgrid'), seqCap = seq.parentElement.querySelector('.kc-case-caption');
   out.seq = { rowW: r(seq).width, capW: r(seqCap).width, capLeft: r(seqCap).left, rowLeft: r(seq).left, n: seq.querySelectorAll('figure').length };
   const light = [...document.querySelectorAll('.kc-case-full figcaption')].find(c => /Portail|portal/i.test(c.textContent));
   out.lightCap = light && { w: r(light).width, fig: r(light.closest('figure')).width };
 
   // --- Keep exploring
-  out.next = [...document.querySelectorAll('.kc-case-next-card')].map(c => {
+  out.next = [...document.querySelectorAll('.kc-case-next-card')].filter(c => c.offsetParent !== null).map(c => {
     const media = c.querySelector('.kc-case-next-media'), tags = [...c.querySelectorAll('.kc-case-next-tag')], name = c.querySelector('.kc-case-next-name'), desc = c.querySelector('.kc-case-next-desc');
     return { n: tags.length, dx: r(tags[0]).left - r(media).left, dy: r(tags[0]).top - r(media).top, size: parseFloat(cs(tags[0]).fontSize), bg: cs(tags[0]).backgroundColor, radius: cs(tags[0]).borderTopLeftRadius, tt: cs(tags[0]).textTransform, inside: tags.every(t => r(t).right <= r(media).right && r(t).bottom <= r(media).bottom),
       descSize: parseFloat(cs(desc).fontSize), descBelow: r(desc).top >= r(name).bottom - 1 && r(name).top >= r(media).bottom - 1, oldLine: [...c.querySelectorAll('.kc-case-next-tags')].some(t => !media.contains(t)) };
@@ -190,7 +190,8 @@ async function page(browser, lang, w, h, errors) {
     for (const pair of m.pairs) {
       if (pair.beside) {
         check(pair.colBottom <= pair.frameBottom + 1, `${at}: ${pair.kind}: the column runs to ${pair.colBottom.toFixed(1)}, below the photo bottom ${pair.frameBottom.toFixed(1)}`);
-        if (pair.kind === 'anatomy') check(pair.buttonBottom !== null && near(pair.buttonBottom, pair.frameBottom, 1.5), `${at}: anatomy: the window row ends at ${pair.buttonBottom}, the photo at ${pair.frameBottom}`);
+        // Below a 60rem block the column stands on the photo's bottom line; from 60rem it keeps its own height (task 13, item 18): no hole under the table.
+        if (pair.kind === 'anatomy') check(pair.buttonBottom !== null && (pair.wide ? pair.buttonBottom <= pair.frameBottom + 1 : near(pair.buttonBottom, pair.frameBottom, 1.5)), `${at}: anatomy: the window row ends at ${pair.buttonBottom}, the photo at ${pair.frameBottom}`);
       } else if (pair.kind === 'anatomy') {
         check(pair.inPanel === 0 && pair.inTable === 6, `${at}: anatomy stacked: ${pair.inTable} rows in the table, ${pair.inPanel} moved (6, 0)`);
       }
@@ -199,9 +200,14 @@ async function page(browser, lang, w, h, errors) {
     check(m.lists.length === 4 && m.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: lists ${m.lists.map(l => `${l.chapter}:${l.rows.length}`)}`);
     for (const l of m.lists) {
       for (const row of l.rows) {
-        check(row.ts === 24 && row.xs === 16, `${at}: ${l.chapter} sizes ${row.ts}/${row.xs} (24/16)`);
+        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a chapter title (40 / 32 / 24) and the running text on a desktop.
+        const chapterTitle = m.profile === 'mobile' ? 24 : m.profile === 'tablet' ? 32 : 40;
+        const wantTs = row.closing ? chapterTitle : (l.hero && l.width < 640 ? 12 : 24);
+        const wantXs = row.closing && m.profile === 'desktop' ? (m.W >= 1600 ? 24 : 20) : 16;
+        check(row.ts === wantTs && row.xs === wantXs, `${at}: ${l.chapter} sizes ${row.ts}/${row.xs} (${wantTs}/${wantXs})`);
         check(near(row.tl, l.left, 1.5), `${at}: ${l.chapter} name at ${row.tl}, block ${l.left}`);
-        if (l.width >= 640) check(near(row.xl, l.left + (l.width + 24) / 2, 2) && near(row.xTop, row.tTop, 6), `${at}: ${l.chapter} text at ${row.xl}, expected the right half from ${(l.left + (l.width + 24) / 2).toFixed(1)}`);
+        if (row.closing) check(near(row.xl, row.tl, 1.5) && row.xTop >= row.tBottom - 1, `${at}: the closing item is not title over text over the whole width`);
+        else if (l.width >= 640) check(near(row.xl, l.left + (l.width + 24) / 2, 2) && near(row.xTop, row.tTop, 6), `${at}: ${l.chapter} text at ${row.xl}, expected the right half from ${(l.left + (l.width + 24) / 2).toFixed(1)}`);
         else check(near(row.xl, row.tl, 1.5) && row.xTop >= row.tBottom - 1, `${at}: ${l.chapter} narrow rows are not one under the other`);
         check(row.xr <= l.left + l.width + 1, `${at}: ${l.chapter} text runs past the block`);
       }
@@ -222,8 +228,8 @@ async function page(browser, lang, w, h, errors) {
     check(m.logos.blocks === 1 && m.logos.n === 3 && m.logos.caps.length === 3 && (m.logos.width >= 640 ? m.logos.tops === 1 : m.logos.tops === 3), `${at}: logos ${JSON.stringify(m.logos)}`);
     check(m.seq.n === 4 && near(m.seq.capW, m.seq.rowW, 2) && near(m.seq.capLeft, m.seq.rowLeft, 1.5) && m.lightCap && near(m.lightCap.w, m.lightCap.fig, 2), `${at}: the caption under the four photos ${JSON.stringify([m.seq, m.lightCap])}`);
     // Keep exploring
-    const off = phone ? 8 : 16, run = w >= 1600 ? 24 : 20;
-    check(m.next.length === 2 && m.next.every(c => c.n === 3 && near(c.dx, off, 1) && near(c.dy, off, 1) && c.size === 12 && c.bg === 'rgb(255, 255, 255)' && c.radius === '4px' && c.tt === 'uppercase' && c.inside && c.descSize === run && c.descBelow && !c.oldLine), `${at}: keep exploring ${JSON.stringify(m.next)} (offset ${off}, description ${run}px)`);
+    const off = phone ? 8 : 16, run = 16; // task 13: the description of a card is Body 16 on every width
+    check(m.next.length === (m.W >= 1100 && m.profile !== 'mobile' ? 3 : 2) && m.next.every(c => c.n >= 2 && near(c.dx, off, 1) && near(c.dy, off, 1) && c.size === 12 && c.bg === 'rgb(255, 255, 255)' && c.radius === '4px' && c.tt === 'uppercase' && c.inside && c.descSize === run && c.descBelow && !c.oldLine), `${at}: keep exploring ${JSON.stringify(m.next)} (offset ${off}, description ${run}px)`);
     // Typography
     check(m.hanging.length === 0, `${at}: short words at the end of a line: ${m.hanging.slice(0, 4).join(' || ')}`);
     check(m.widows.length === 0, `${at}: a lone word on the last line: ${m.widows.slice(0, 3).join(' || ')}`);

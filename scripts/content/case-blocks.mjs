@@ -176,9 +176,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
 
   const noHang = tieShortWords;
   /** Body text: one paragraph per blank line; a skeleton while it is a placeholder. Short words are tied to the next one. */
-  function paragraphs(value, className, skeletonClass, transform = tieShortWords) {
+  function paragraphs(value, className, skeletonClass, transform = tieShortWords, tag = 'p') {
     const t = pick(value, locale);
-    if (t) return t.text.split(/\n{2,}/).map(part => `<p class="${className}"${langAttr(t)}>${esc(transform(part))}</p>`).join('');
+    if (t) return t.text.split(/\n{2,}/).map(part => `<${tag} class="${className}"${langAttr(t)}>${esc(transform(part))}</${tag}>`).join('');
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   /**
@@ -246,7 +246,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return out;
   }
   /** Same hint for every frame of a row of n frames without authored spans (see styles/case-blocks.css). */
-  const rowSizes = n => `(min-width: 800px) ${pct(1, perRowFor(n))}, (min-width: 500px) ${n === 1 ? '100vw' : '50vw'}, 100vw`;
+  const rowSizes = n => (n === 4 ? `(min-width: 800px) ${pct(1, perRowFor(n))}, 50vw` : `(min-width: 800px) ${pct(1, perRowFor(n))}, (min-width: 500px) ${n === 1 ? '100vw' : '50vw'}, 100vw`);
   const withText = (body, value, span, transform) => {
     const copy = paragraphs(value, 'kc-case-text', 'kc-case-text', transform);
     return copy ? `<div class="kc-case-stack kc-case-cols"${span !== undefined ? ` style="${spanVars(span, 'tsp')}"` : ''}>${body}${copy}</div>` : body;
@@ -271,9 +271,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       if (image.placeholder || names.some(n => !info(n))) {
         media = `<div class="kc-case-hero-media kc-case-ph" style="${focusStyle(image)}" aria-hidden="true" data-placeholder data-kc-hero-media></div>`;
       } else if (image.art) {
-        // Art direction by window width: the vertical frame (4:5) on a phone, the horizontal one everywhere else.
+        // Art direction by window width: the vertical frame (4:5) on a phone and on a tablet window of 600-1099px (the right half of the 6 + 6 cover),
+        // the horizontal one everywhere else.
         media = `<div class="kc-case-hero-media kc-case-hero-media--tall" style="${focusStyle(image)}" data-kc-hero-media><picture>`
           + `<source media="(max-width: 599px)" srcset="${srcsetOf(image.art.vertical)}" sizes="100vw" width="${info(image.art.vertical).width}" height="${info(image.art.vertical).height}">`
+          + `<source media="(min-width: 600px) and (max-width: 1099px)" srcset="${srcsetOf(image.art.vertical)}" sizes="50vw" width="${info(image.art.vertical).width}" height="${info(image.art.vertical).height}">`
           + `${imgTag(image, image.art.horizontal, { eager: true, sizes: SIZES_HERO })}</picture></div>`;
       } else {
         media = `<div class="kc-case-hero-media" style="${focusStyle(image)}" data-kc-hero-media>${imgTag(image, image.src, { eager: true, sizes: SIZES_HERO })}</div>`;
@@ -441,8 +443,15 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const probe = block.images.map(image => dimsOf(image, mainName(image)));
       const flags = rowFlags(block.images, probe);
       const rows = rowStyles(block.images, probe);
-      const cells = block.images.map((image, i) => figure(image, sizesOf(image, rowSizes(block.images.length)), '', { cap: flags.uneq, style: rows?.[i] ?? '' }));
-      return withText(gridRow(block.images, cells.map(c => c.html).join(''), cells.map(c => c.dims)), block.caption, block.span);
+      // Four frames without authored spans stand two by two in a narrow container (under 30rem, styles/case-blocks.css): the frames of a
+      // row share one HEIGHT, so each cell's width is its share of the row, --k = r / (r + r of its neighbour), r = width / height.
+      const shares = block.images.length === 4 && rows === null && !flags.attrs && probe.every(Boolean)
+        ? probe.map((d, i) => { const o = probe[i ^ 1]; return `--k:${((d[0] / d[1]) / (d[0] / d[1] + o[0] / o[1])).toFixed(4)};`; }) : [];
+      const cells = block.images.map((image, i) => figure(image, sizesOf(image, rowSizes(block.images.length)), '', { cap: flags.uneq, style: `${rows?.[i] ?? ''}${shares[i] ?? ''}` }));
+      const row = gridRow(block.images, cells.map(c => c.html).join(''), cells.map(c => c.dims));
+      // The caption of the row is a figcaption like every other caption (8px under the frames, item 33), not a paragraph of body text.
+      const shared = text(block.caption, 'figcaption', 'kc-case-caption', 'kc-case-caption');
+      return shared ? `<figure class="kc-case-stack kc-case-stack--caption kc-case-cols"${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}>${row}${shared}</figure>` : row;
     },
 
     'detail-grid'(block) {
@@ -467,8 +476,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'principles-list'(block) {
-      const items = block.items.map(item => `<li class="kc-case-principle kc-case-cols">${text(item.title, 'h3', 'kc-case-principle-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`);
-      return `<ul class="kc-case-principles kc-case-cols">${items.join('')}</ul>`;
+      // A list of name / text pairs is a description list (dl > div > dt + dd), not a run of headings: the outline stays H1, H2 of the chapters, H3 of the subheadings (item 27).
+      // `closing: true` on the last item: a line of its own set like a chapter title (styles/case-blocks.css, ".kc-case-principle--closing").
+      const items = block.items.map(item => `<div class="kc-case-principle kc-case-cols${item.closing === true ? ' kc-case-principle--closing' : ''}">${text(item.title, 'dt', 'kc-case-principle-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text', tieShortWords, 'dd')}</div>`);
+      return `<dl class="kc-case-principles kc-case-cols">${items.join('')}</dl>`;
     },
 
     'carousel'(block) {

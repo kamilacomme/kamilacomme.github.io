@@ -55,7 +55,8 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
     const render = (block, extra, attrs = '') => {
       const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : extra) ?? '';
-      return `<div class="kc-case-block kc-case-block--${block.type}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
+      // `follows: true` (docs/case-format.md): the block belongs to the block above it and stands one group step away, not a block step.
+      return `<div class="kc-case-block kc-case-block--${block.type}${block.follows === true ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
     // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
     // with one limit for all their frames.
@@ -138,7 +139,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
     // Task 11: up to three tags on the photo (top left, white plates), under it the name and the description of the card
     // (the fields `caseNext` of content/projects.json; the homepage keeps its own description and tags).
-    + nextProjects.map(card => `<li><a class="kc-case-next-card" tabindex="0" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
+    + nextProjects.map(card => `<li><a class="kc-case-next-card" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
       + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">`
       + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-plate kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
       + `<span class="kc-case-next-name">${escapeText(tieShortWords(card.title))}</span>${card.description ? `<span class="kc-case-next-desc">${escapeText(tieShortWords(card.description))}</span>` : ''}</a></li>`).join('')

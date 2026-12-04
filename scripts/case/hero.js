@@ -1,8 +1,9 @@
 /* Cover of a case page (block "hero-reveal", styles/case-blocks.css) and the cards of "keep exploring". Three small behaviours, all optional:
-   1. Discipline tags: at most two rows show; the rest hide behind a "+N" chip. Pressing it shows every tag for good (no way
+   1. Discipline tags: at most two rows show (three on a tablet of 600-1099px, one in a desktop window under 761px high); the rest hide behind a "+N" chip. Pressing it shows every tag for good (no way
       back), takes the button away and moves focus to the list (tabindex="-1") so it is not lost. The count is worked out again
       when the width of the list changes and when the fonts are loaded; an opened list stays open. Without this script every
-      tag shows.
+      tag shows. In the split layout the same script keeps the fixed left column inside its box: when it would overflow (a short window,
+      the tags opened) it sets data-compact on the column and CSS hides the description under the title; the chapter links always stay.
    2. "Scroll" cursor: a white circle that follows a mouse or trackpad over the photo while the page is not scrolled (up to 40px);
       a click scrolls down by the window height minus 160px. Never for touch or pen, never for keyboard users (the photo is not
       focusable and carries no role).
@@ -10,11 +11,12 @@
 (function () {
   'use strict';
   var MAX_ROWS = 2;
-  // A tablet held upright shows the tags in one row under the photo (styles/case-blocks.css); everywhere else two rows.
+  // A tablet window of 600-1099px has room for three rows (the tags stand in the left half of the 6 + 6 cover); a short desktop window
+  // (under 761px high) folds to one row with "+N" instead of dropping the tags; everywhere else two rows.
   function maxRows() {
-    var root = document.documentElement;
-    var upright = window.matchMedia && window.matchMedia('(min-width: 600px) and (max-width: 1099px) and (orientation: portrait)').matches;
-    return upright && root.getAttribute('data-kc-profile') === 'tablet' ? 1 : MAX_ROWS;
+    if (window.innerWidth >= 600 && window.innerWidth <= 1099) return 3;
+    if (window.innerWidth >= 1100 && window.innerHeight <= 760) return 1;
+    return MAX_ROWS;
   }
 
   function initTags(list) {
@@ -35,7 +37,21 @@
       if (old) old.remove();
       items.forEach(function (li) { li.hidden = false; });
     }
+    // The fixed left column of the split layout shows all chapter links and never scrolls: when it would overflow, the description goes.
+    function fitColumn() {
+      var col = list.closest && list.closest('.kc-case-hero-text');
+      if (!col) return;
+      col.removeAttribute('data-compact');
+      var root = document.documentElement;
+      if (root.getAttribute('data-kc-layout') !== 'split' || root.getAttribute('data-kc-profile') !== 'desktop' || window.innerWidth < 1100) return;
+      if (col.scrollHeight > col.clientHeight + 1) col.setAttribute('data-compact', '');
+    }
     function fit() {
+      fitTags();
+      fitColumn();
+    }
+    window.addEventListener('resize', fitColumn);
+    function fitTags() {
       width = list.clientWidth;
       shownRows = maxRows();
       clear();
@@ -61,6 +77,7 @@
         clear();
         list.setAttribute('tabindex', '-1');
         list.focus();
+        fitColumn();
       });
     }
     fit();

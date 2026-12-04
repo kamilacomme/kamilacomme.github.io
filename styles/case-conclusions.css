@@ -62,6 +62,16 @@
 @container (max-width: 29.99rem) {
   .kc-case-card { padding-top: var(--space-2); }
 }
+/* Lines only BETWEEN rows (Kamila, 2026-12-04, for every block): the cards of the first row have no line above them. One column: the
+   first card; from 40rem the first 3 (3 per row) or the first 2 (2 per row); from 73.5rem the first 4 of a 4-per-row grid. */
+.kc-case-cardgrid > .kc-case-card:first-child { border-top: 0; padding-top: 0; }
+@container (min-width: 40rem) {
+  .kc-case-cardgrid[data-per="3"] > .kc-case-card:nth-child(-n+3),
+  .kc-case-cardgrid[data-per="2"] > .kc-case-card:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+}
+@container (min-width: 73.5rem) {
+  .kc-case-cardgrid[data-per="4"] > .kc-case-card:nth-child(-n+4) { border-top: 0; padding-top: 0; }
+}
 
 /* ---------- columns-3, two-columns "list", numbered-rows "columns-3", cards-photo: a grid of cards ----------
    Under 40rem one column (30-40rem: columns 1-8; a phone: all 4 columns), the cards 32px apart; from 40rem 3 per row
@@ -106,7 +116,8 @@
   padding: var(--space-3) 0;
   border-top: 1px solid var(--border-subtle);
 }
-.kc-case-nrows:not([data-layout]) > .kc-case-nrow:last-child { border-bottom: 1px solid var(--border-subtle); }
+.kc-case-nrows:not([data-layout]) > .kc-case-nrow:first-child { border-top: 0; padding-top: 0; }
+.kc-case-nrows:not([data-layout]) > .kc-case-nrow:last-child { padding-bottom: 0; }
 .kc-case-nrows[data-compact] > .kc-case-nrow { padding: var(--space-2) 0; }
 @container (max-width: 29.99rem) {
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow { padding: var(--space-2) 0; }
@@ -179,7 +190,8 @@
   padding: var(--space-2) 0;
   border-top: 1px solid var(--border-subtle);
 }
-.kc-case-table-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+.kc-case-table-row:first-child { border-top: 0; padding-top: 0; }
+.kc-case-table-row:last-child { padding-bottom: 0; }
 .kc-case-table-name, .kc-case-table-value {
   margin: 0;
   font-family: var(--font-body);
@@ -229,7 +241,8 @@
   padding: var(--space-3) 0;
   border-top: 1px solid var(--border-subtle);
 }
-.kc-case-compare-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+.kc-case-compare-row:first-child { border-top: 0; padding-top: 0; }
+.kc-case-compare-row:last-child { padding-bottom: 0; }
 .kc-case-compare[data-compact] .kc-case-compare-row { padding: var(--space-2) 0; }
 .kc-case-compare-row > .kc-case-item-title + .kc-case-text { margin-top: var(--space-2); }
 .kc-case-compare[data-compact] .kc-case-item-title {

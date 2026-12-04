@@ -109,3 +109,21 @@
 }
 .kc-compare-range[hidden] { display: none; }
 .kc-compare-range:focus-visible + .kc-compare-stage { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* Wide slider (data-ratio="16:9", Greenly case 2026-12-04; the 3:4 slider of the AI episodes is unchanged): a horizontal frame, as wide as the
+   block it stands in (8 columns on a desktop, 12 on a tablet, 4 on a phone).
+   Tone, written by the page builder from the measured brightness of the photos (assets/cases/<id>/images.json): the plate of a layer is grey
+   on a light photo (white on a dark one); when both photos are light the handle is grey and the line darker; a light edge gets a 1px outline. */
+.kc-compare[data-ratio="16:9"] { inline-size: 100%; }
+.kc-compare[data-ratio="16:9"] .kc-compare-layer,
+.kc-compare[data-ratio="16:9"][data-kc-compare-ready] .kc-compare-stage { aspect-ratio: 16 / 9; }
+.kc-compare-layer[data-tone="light"] .kc-compare-tag { background: var(--neutral-200); }
+/* Test (Kamila, 2026-12-04): on a 16:9 slider the labels are black with white text, so that they stay readable on a photo full of information. */
+.kc-compare[data-ratio="16:9"] .kc-compare-tag,
+.kc-compare[data-ratio="16:9"] .kc-compare-layer[data-tone="light"] .kc-compare-tag { background: var(--black, #000); color: var(--white); }
+/* Test (Kamila, 2026-12-04): on two light photos the handle (round arrows) is black like the labels; only the dividing line is dark grey (--neutral-800). */
+.kc-compare[data-tone="light"] .kc-compare-handle { background: var(--black, #000); color: var(--white); }
+.kc-compare[data-tone="light"] .kc-compare-line { background: var(--neutral-800); }
+.kc-compare[data-edge="light"] .kc-compare-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid var(--neutral-400); border-radius: var(--radius); pointer-events: none; }
+.kc-case-slider { margin: 0; }
+.kc-case-slider > .kc-case-caption { margin-top: var(--kc-case-gap-caption); }

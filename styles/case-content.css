@@ -61,11 +61,19 @@
    - from 40rem (a window of about 704px, an iPad portrait): the title in columns 1-6 and the text on its right, columns 7-12;
    - from 73.5rem (1176px, a window of about 1240px): columns 7-10 (4 columns; task 7, 2026-12-02), the 11th and 12th stay empty (they limit the line length); a text without a title at its left stands in columns 1-4.
    Photos, tiles and rows of frames keep all 12 columns. The authored `span` of these two blocks does not apply.
-   RULE: a short small text never stands alone between blocks or at the right with nothing at its left. Every text
-   has a support at its left (the chapter title or subtitle) or is the caption under its own block (DESIGN.md,
-   "The Support Rule"). A lone short text joins the paragraphs of its chapter or becomes a caption. */
+   RULE ("The Pair Rule", DESIGN.md; replaces "The Support Rule", Kamila 2026-12-04): a short text never stands alone at the LEFT. A heading with a
+   description is a pair: on a tablet (container from 40rem) the heading at the left (columns 1-6) and the description at the right (7-12), the tops of
+   the letters level; on a desktop and in a narrow container the stack (heading, 24, description). A lone text stands at the right (7-12; 7-10 from
+   73.5rem), as the rules below place it, or is the caption under its own block. */
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 8; }
+/* The pair "subheading + text" on a tablet (The Pair Rule above). The margin-top of the description is the heading's (the block step): both stand in
+   one grid row, so the tops of the letters are level. */
+@container kc-chapter (min-width: 40rem) {
+  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading:has(+ .kc-case-block--text-6) { grid-column: 1 / span 6; }
+  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading + .kc-case-block--text-6 { grid-column: 7 / span 6; margin-top: var(--kc-case-gap-block); }
+  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--text-6 { grid-column: 7 / span 6; }
+}
 /* A window of 500-703px (container under 40rem, not the phone profile): titles and texts of the chapters take all 12 columns, not 8
    (task 13, item 3). From 40rem the rules below take over. */
 @container kc-chapter (max-width: 39.99rem) {

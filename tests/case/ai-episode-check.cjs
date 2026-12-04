@@ -1,13 +1,13 @@
 // Behaviour QA of the AI-episode block and its three reusable blocks (tasks 22 and 22.1): before/after slider,
 // accordion, side window, chapter dock anchors. Geometry is checked by tests/case/blocks-check.cjs (ai-episode-geometry.cjs).
-// Usage: start `npm run test:serve`, then `[CASE_ID=jane] node tests/case/ai-episode-check.cjs [report.json]`.
+// Usage: start `npm run test:serve`, then `[CASE_ID=example] node tests/case/ai-episode-check.cjs [report.json]`.
 // Uses CHROME_PATH (default: macOS Google Chrome) and BASE_URL (default http://127.0.0.1:8000). Chromium only: real
 // devices, Safari and screen readers are not covered. The assertion of the heroine's long prompt is about Jane's
 // content; on another page it runs only where the page has what it needs.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const CASE_ID = process.env.CASE_ID || 'jane';
+const CASE_ID = process.env.CASE_ID || 'example';
 const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const url = lang => `${BASE}${lang === 'fr' ? '' : '/en'}/cases/${CASE_ID}/`;
 // [width, height, profile]: 'mouse', 'phone' or 'tablet' (touch).

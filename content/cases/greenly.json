@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "id": "greenly",
+  "approval": {
+    "en": false,
+    "fr": false
+  },
+  "meta": {
+    "pageTitle": {
+      "fr": "Workflow IA pour Google Slides (Greenly) — Kamila Comme",
+      "en": "AI workflow for Google Slides (Greenly) — Kamila Comme"
+    },
+    "title": {
+      "fr": "Workflow IA pour Google Slides",
+      "en": "AI workflow for Google Slides"
+    }
+  },
+  "chapters": [
+    {
+      "id": "reveal",
+      "title": {
+        "fr": "Le projet"
+      },
+      "blocks": [
+        {
+          "type": "hero-reveal",
+          "title": {
+            "fr": "Workflow IA pour\nGoogle Slides"
+          },
+          "subtitle": {
+            "fr": "Du Google Slides hétérogène à un workflow Claude documenté."
+          },
+          "tags": [
+            {
+              "fr": "Workflow IA"
+            },
+            {
+              "fr": "Design system"
+            },
+            {
+              "fr": "Claude Design"
+            },
+            {
+              "fr": "Google Slides"
+            },
+            {
+              "fr": "Apps Script"
+            }
+          ],
+          "facts": [
+            {
+              "label": {
+                "fr": "Rôle"
+              },
+              "value": {
+                "fr": "Brand Designer en alternance chez Greenly"
+              }
+            }
+          ],
+          "image": {
+            "art": {
+              "horizontal": "greenly-reveal-photo-cover-horizontal",
+              "vertical": "greenly-reveal-photo-cover-vertical"
+            },
+            "alt": {
+              "fr": "Couverture du projet Greenly : slides du workflow sur un fond vert clair."
+            }
+          }
+        },
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Une présentation simple de 20 slides : environ 6 h à la main, 1 h à 1 h 30 avec le workflow. J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires."
+          }
+        },
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Projet de clôture de mon alternance de Brand Designer chez Greenly (septembre 2024 – août 2026) : en 2 à 3 semaines, construire un système que d’autres, y compris des non-designers, puissent reprendre."
+          }
+        },
+        {
+          "type": "columns-3",
+          "items": [
+            {
+              "title": {
+                "fr": "Ce qui entre"
+              },
+              "text": {
+                "fr": "Une ancienne présentation ou un contenu brut, le design system et un prompt de départ qui cadre la demande."
+              }
+            },
+            {
+              "title": {
+                "fr": "Ce qui se passe"
+              },
+              "text": {
+                "fr": "Claude Design applique les règles et les blocs, puis je contrôle, je corrige et je place les photos."
+              }
+            },
+            {
+              "title": {
+                "fr": "Ce qui est livré"
+              },
+              "text": {
+                "fr": "Une présentation Google Slides à la charte, dont on peut modifier le texte sans toucher au design."
+              }
+            }
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Une slide, avant et après"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Une même slide avant et après passage dans le workflow : le contenu reste identique, seule la mise en forme change."
+          }
+        },
+        {
+          "type": "image-pair",
+          "images": [
+            {
+              "src": "greenly-reveal-photo-governance-before-slide",
+              "alt": {
+                "fr": "Slide « Une gouvernance de projet efficace » avant : deux colonnes de puces sur fond blanc."
+              },
+              "caption": {
+                "fr": "Avant"
+              }
+            },
+            {
+              "src": "greenly-reveal-photo-governance-after-slide",
+              "alt": {
+                "fr": "Slide « Une gouvernance de projet efficace » après : deux colonnes numérotées, l’une claire, l’autre vert foncé."
+              },
+              "caption": {
+                "fr": "Après"
+              }
+            }
+          ],
+          "follows": true,
+          "slider": true
+        },
+        {
+          "type": "chapter-menu"
+        }
+      ]
+    },
+    {
+      "id": "probleme",
+      "title": {
+        "fr": "Le problème"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Des années de présentations s’étaient accumulées dans Google Slides, mêlant anciennes et nouvelles directions graphiques. On m’a confié des présentations anciennes, longues et toujours importantes, à mettre à jour rapidement. Faites à la main, ces mises à jour sont lentes et répétitives."
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Refondre"
+              },
+              "text": {
+                "fr": "Reprendre une présentation existante pour l’aligner sur la charte."
+              }
+            },
+            {
+              "title": {
+                "fr": "Créer"
+              },
+              "text": {
+                "fr": "Construire une présentation à partir de zéro, avec les mêmes règles."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": {
+            "fr": "Le vrai enjeu"
+          },
+          "text": {
+            "fr": "obtenir non pas un beau deck une fois, mais un système précis que d’autres, y compris des non-designers, puissent reprendre."
+          },
+          "follows": true
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Premiers tests"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Trois étapes pour comprendre où Claude était utile et où il ne suffisait pas."
+          }
+        },
+        {
+          "type": "numbered-rows",
+          "items": [
+            {
+              "title": {
+                "fr": "Dans le chat, avec des artefacts"
+              },
+              "text": {
+                "fr": "Utile pour réfléchir, mais la qualité n’était pas suffisante pour produire de vraies présentations."
+              }
+            },
+            {
+              "title": {
+                "fr": "Dans Claude Design"
+              },
+              "text": {
+                "fr": "Avec le design system existant, le résultat était nettement meilleur que dans le chat avec des artefacts."
+              }
+            },
+            {
+              "title": {
+                "fr": "Un premier cas réel"
+              },
+              "text": {
+                "fr": "Une ancienne présentation, le design system et une demande simple : la mettre à jour selon les guidelines."
+              }
+            }
+          ],
+          "follows": true
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Le résultat était prometteur, mais pas livrable : tailles de texte mélangées, titres qui changeaient de place, slides trop vides ou trop pleines."
+          },
+          "follows": true
+        },
+        {
+          "type": "callout",
+          "label": {
+            "fr": "Ce qui manquait"
+          },
+          "text": {
+            "fr": "le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire."
+          },
+          "follows": true
+        }
+      ]
+    },
+    {
+      "id": "blocs",
+      "title": {
+        "fr": "Règles et blocs"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Six règles écrites pour que Claude compose chaque slide de la même façon. Ces règles ont ensuite servi à construire les blocs récurrents, de la couverture à la clôture."
+          }
+        },
+        {
+          "type": "columns-3",
+          "items": [
+            {
+              "title": {
+                "fr": "Hiérarchie fermée"
+              },
+              "text": {
+                "fr": "Quatre tailles (42, 24, 20 et 18 pt), deux graisses et un titre toujours placé au même endroit de la slide."
+              }
+            },
+            {
+              "title": {
+                "fr": "Palette et icônes"
+              },
+              "text": {
+                "fr": "Une palette fermée et des icônes pleines issues d’un seul jeu, sans exception d’une slide à l’autre."
+              }
+            },
+            {
+              "title": {
+                "fr": "Pas de décor inutile"
+              },
+              "text": {
+                "fr": "Les filets décoratifs sont supprimés de toutes les slides, la mise en page ne garde que l’essentiel."
+              }
+            },
+            {
+              "title": {
+                "fr": "Contenu avant gabarit"
+              },
+              "text": {
+                "fr": "Une slide trop dense est découpée par idée sans réduire la police, une slide trop vide reçoit une photo horizontale."
+              }
+            },
+            {
+              "title": {
+                "fr": "Texte source intact"
+              },
+              "text": {
+                "fr": "Le texte d’origine n’est ni reformulé, ni complété, ni coupé : seule la mise en page change."
+              }
+            },
+            {
+              "title": {
+                "fr": "Colonnes alignées"
+              },
+              "text": {
+                "fr": "Sur les slides comparatives, les lignes des deux colonnes sont au même niveau pour que l’œil ne saute pas."
+              }
+            }
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Les blocs récurrents"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "J’ai repéré les slides qui reviennent d’une présentation à l’autre (couverture, présentation de l’entreprise, sommaire, 2, 3 ou 4 points, tableaux, planning, clôture) et je les ai designées avec leur composition et leurs photos. Pour une nouvelle présentation, il reste surtout à changer le texte."
+          }
+        },
+        {
+          "type": "sequence",
+          "span": 12,
+          "images": [
+            {
+              "src": "greenly-blocs-photo-cover",
+              "alt": {
+                "fr": "Bloc récurrent « Couverture » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Couverture"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-contents",
+              "alt": {
+                "fr": "Bloc récurrent « Sommaire » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Sommaire"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-chapter",
+              "alt": {
+                "fr": "Bloc récurrent « Chapitre » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Chapitre"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-two-columns",
+              "alt": {
+                "fr": "Bloc récurrent « Deux colonnes » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Deux colonnes"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-three-cards",
+              "alt": {
+                "fr": "Bloc récurrent « Trois cartes » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Trois cartes"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-four-cards",
+              "alt": {
+                "fr": "Bloc récurrent « Quatre cartes » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Quatre cartes"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-grid-of-six",
+              "alt": {
+                "fr": "Bloc récurrent « Grille de six » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Grille de six"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-table",
+              "alt": {
+                "fr": "Bloc récurrent « Tableau » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Tableau"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-planning",
+              "alt": {
+                "fr": "Bloc récurrent « Planning » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Planning"
+              }
+            },
+            {
+              "src": "greenly-blocs-photo-closing",
+              "alt": {
+                "fr": "Bloc récurrent « Clôture » de la présentation Greenly."
+              },
+              "span": 6,
+              "caption": {
+                "fr": "Clôture"
+              }
+            }
+          ],
+          "follows": true
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": {
+        "fr": "Le workflow"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Du design system à l’export : six étapes, avec une revue humaine au milieu. Claude produit, je relis chaque slide et je corrige avant l’export."
+          }
+        },
+        {
+          "type": "track",
+          "grid": true,
+          "stages": [
+            {
+              "title": {
+                "fr": "Design system"
+              },
+              "text": {
+                "fr": "La base vient de ma manager et c’est moi qui l’ai complétée pour couvrir les besoins des présentations."
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "fr": "Règles écrites (skill)"
+              },
+              "text": {
+                "fr": "Des règles écrites pour les decks, qui disent comment composer une slide et pas seulement quelles sont les couleurs de la marque."
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "fr": "Prompt de départ"
+              },
+              "text": {
+                "fr": "Un prompt pour une refonte ou pour un nouveau deck, qui demande d’abord un inventaire des slides avant toute production."
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "fr": "Production et revue"
+              },
+              "text": {
+                "fr": "Claude Design produit, je relis chaque slide et je corrige, puis chaque erreur récurrente devient une nouvelle règle."
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "fr": "Photos et vérification"
+              },
+              "text": {
+                "fr": "Je place les photos à la main puis je fais une dernière vérification de l’ensemble avant l’export."
+              },
+              "done": true
+            },
+            {
+              "title": {
+                "fr": "Export Google Slides"
+              },
+              "text": {
+                "fr": "La présentation sort en Google Slides, avec un script de correction pour les icônes et la graisse des polices."
+              },
+              "done": true
+            }
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Extrait des règles"
+          }
+        },
+        {
+          "type": "code-box",
+          "code": "Type : 4 tailles, rien d’autre (42 / 24 / 20 / 18 pt)\nGraisse : 2 seulement, via la famille de police, jamais le bouton « gras »\nContenu trop long : découper la slide, ne jamais réduire la police\nTexte source : repris tel quel, sans reformulation"
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Exemple de prompt de refonte"
+          }
+        },
+        {
+          "type": "code-box",
+          "label": {
+            "fr": "Prompt de refonte"
+          },
+          "note": {
+            "fr": "Réécrit pour ce dossier à partir des règles du système."
+          },
+          "code": "Contexte : refonte d’une présentation existante avec le design system joint.\n\nAvant de produire :\n1. Inventorie les slides et associe chacune à un bloc existant.\n2. Signale les slides sans bloc adapté et celles à découper. Attends ma validation.\n\nRègles :\n- Texte source repris tel quel, placeholders compris. Rien d’ajouté, rien de supprimé.\n- 4 tailles et 2 graisses uniquement. Titre toujours à la même position.\n- Trop de texte : découpe par idée, ne réduis jamais la police.\n- Slide trop vide : réserve un emplacement photo horizontal.\n- Graphiques : reproduis toutes les séries, zones, axes et légendes de l’original.\n\nAvant de livrer, liste : texte coupé, éléments qui débordent, graphiques à comparer\nà la source, photos à placer, points dont tu n’es pas sûr."
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "title": {
+        "fr": "Protéger le design"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "La version Google Slides livrée reposait sur un master template où seul le texte se modifie. Exemple du bloc « 3 cartes » : en vert, ce qui se modifie ; en bleu, ce qui se choisit dans le jeu validé ; en rouge, ce qui reste verrouillé."
+          }
+        },
+        {
+          "type": "image-full",
+          "follows": true,
+          "image": {
+            "src": "greenly-protection-photo-editable-zones",
+            "alt": {
+              "fr": "Le bloc « 3 cartes » annoté : textes modifiables en vert, icônes au choix en bleu, pied de page et logo verrouillés en rouge."
+            },
+            "span": 12
+          }
+        },
+        {
+          "type": "title-table",
+          "title": {
+            "fr": "Libre, au choix ou verrouillé"
+          },
+          "rows": [
+            {
+              "name": {
+                "fr": "Titre, sous-titre"
+              },
+              "value": {
+                "fr": "Modifiable"
+              }
+            },
+            {
+              "name": {
+                "fr": "Étiquette, titre, corps"
+              },
+              "value": {
+                "fr": "Modifiable"
+              }
+            },
+            {
+              "name": {
+                "fr": "Icône"
+              },
+              "value": {
+                "fr": "Au choix"
+              }
+            },
+            {
+              "name": {
+                "fr": "Grille, marges, couleurs"
+              },
+              "value": {
+                "fr": "Verrouillé"
+              }
+            },
+            {
+              "name": {
+                "fr": "Pied de page, logo"
+              },
+              "value": {
+                "fr": "Verrouillé"
+              }
+            }
+          ],
+          "follows": true
+        },
+        {
+          "type": "callout",
+          "label": {
+            "fr": "Prochaine itération (proposition)"
+          },
+          "text": {
+            "fr": "dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas."
+          },
+          "follows": true
+        }
+      ]
+    },
+    {
+      "id": "qui-fait-quoi",
+      "title": {
+        "fr": "Qui fait quoi"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Claude exécute et propose, je contrôle et je décide. Chaque tâche a un responsable clair, et la décision finale reste toujours humaine."
+          }
+        },
+        {
+          "type": "two-columns",
+          "mode": "compare",
+          "plates": true,
+          "groups": [
+            {
+              "label": {
+                "fr": "Confié à Claude"
+              },
+              "items": [
+                {
+                  "title": {
+                    "fr": "Typographie et palette"
+                  },
+                  "text": {
+                    "fr": "Claude applique les quatre tailles, les deux graisses et la palette fermée à chaque slide qu’il produit."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Recomposition dans les blocs"
+                  },
+                  "text": {
+                    "fr": "Claude recompose les contenus dans les blocs existants au lieu d’inventer une mise en page à chaque fois."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Proposition de découpage"
+                  },
+                  "text": {
+                    "fr": "Claude propose comment découper les slides trop denses, par idée et sans réduire la taille du texte."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Tableaux et graphiques"
+                  },
+                  "text": {
+                    "fr": "Claude reconstruit les tableaux et les graphiques de l’ancienne présentation dans la nouvelle charte."
+                  }
+                }
+              ],
+              "tone": "neutral"
+            },
+            {
+              "label": {
+                "fr": "Contrôle humain"
+              },
+              "items": [
+                {
+                  "title": {
+                    "fr": "Vérification visuelle"
+                  },
+                  "text": {
+                    "fr": "Je vérifie visuellement chaque slide produite, une par une, avant de la considérer comme prête."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Choix des photos"
+                  },
+                  "text": {
+                    "fr": "Je choisis et je place les photos moi-même, faute d’une solution qui ne consomme pas trop de tokens."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Validation du découpage"
+                  },
+                  "text": {
+                    "fr": "Je valide le découpage proposé et je m’assure que le sens du contenu reste intact après coup."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Comparaison avec l’original"
+                  },
+                  "text": {
+                    "fr": "Je compare chaque tableau et chaque graphique reconstruit avec sa source avant de le valider."
+                  }
+                }
+              ],
+              "tone": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocages",
+      "title": {
+        "fr": "Blocages et solutions"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Ce qui a coincé, ce que j’ai changé dans les règles, et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège."
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "La hiérarchie bougeait"
+              },
+              "text": {
+                "fr": "Tailles mélangées, titres plus ou moins hauts. Réponse : des tailles fermées et une position fixe du titre, écrites comme règles plutôt que corrigées à la main à chaque fois."
+              }
+            },
+            {
+              "title": {
+                "fr": "Trop vide ou trop plein"
+              },
+              "text": {
+                "fr": "Réponse : découpage par idée pour les slides longues, photo horizontale pour les slides aérées."
+              }
+            }
+          ]
+        },
+        {
+          "type": "image-pair",
+          "images": [
+            {
+              "src": "greenly-blocages-photo-dense-table-before",
+              "alt": {
+                "fr": "Un tableau dense de 20 lignes sur une seule slide, avant refonte."
+              },
+              "caption": {
+                "fr": "Avant"
+              }
+            },
+            {
+              "src": "greenly-blocages-photo-dense-table-after",
+              "alt": {
+                "fr": "Le même tableau découpé en quatre slides lisibles."
+              },
+              "caption": {
+                "fr": "Après : un tableau dense devenu 4 slides lisibles"
+              }
+            }
+          ],
+          "follows": true,
+          "slider": true
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Les slides à deux colonnes"
+              },
+              "text": {
+                "fr": "Elles ont demandé trois passes : les deux colonnes se construisaient comme deux piles indépendantes. Réponse : une grille partagée, des lignes de hauteur égale, des numéros alignés sur la première ligne."
+              }
+            },
+            {
+              "title": {
+                "fr": "Un automatisme qui touche au contenu"
+              },
+              "text": {
+                "fr": "Une correction automatique a modifié un placeholder. Leçon : après chaque modification en masse, je compare le texte à la source."
+              }
+            },
+            {
+              "title": {
+                "fr": "Un graphique « propre » mais faux"
+              },
+              "text": {
+                "fr": "Sur la trajectoire Net Zéro, la première reconstruction simplifiait les courbes et supprimait des zones : harmonieux, mais inexact. Règle : tout graphique reconstruit est comparé à sa source avant validation."
+              }
+            }
+          ]
+        },
+        {
+          "type": "image-pair",
+          "images": [
+            {
+              "src": "greenly-blocages-photo-trajectory-before",
+              "alt": {
+                "fr": "Slide « S’engager en faveur d’une trajectoire Net Zéro » d’origine : courbes, zones et liste des réglementations."
+              },
+              "caption": {
+                "fr": "Avant"
+              }
+            },
+            {
+              "src": "greenly-blocages-photo-trajectory-after",
+              "alt": {
+                "fr": "La même slide refaite : toutes les courbes et les zones, sur fond vert foncé."
+              },
+              "caption": {
+                "fr": "Après"
+              }
+            }
+          ],
+          "follows": true,
+          "slider": true
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Les photos"
+              },
+              "text": {
+                "fr": "J’ai essayé de faire chercher des images sur Unsplash, puis d’utiliser les photos de Greenly. Cette seconde piste consommait trop de tokens. Choix retenu : des placeholders, puis un placement manuel. La question reste ouverte."
+              }
+            },
+            {
+              "title": {
+                "fr": "L’export vers Google Slides"
+              },
+              "text": {
+                "fr": "Les icônes absentes de Google Slides sont intégrées en PNG. Les icônes et les ligatures altérées sont à contrôler après chaque export. Le semi-bold altéré est corrigé par un script Apps Script écrit avec Claude."
+              }
+            },
+            {
+              "title": {
+                "fr": "Les limites d’utilisation de Claude"
+              },
+              "text": {
+                "fr": "Elles ont fortement pesé sur le rythme. Mon organisation : des rôles différents pour Haiku, Sonnet et Opus selon la tâche, une documentation de suivi pour ne rien perdre, de nouveaux chats pour garder un contexte léger, et l’attente de la réinitialisation quand c’était nécessaire."
+              }
+            }
+          ]
+        },
+        {
+          "type": "code-box",
+          "label": {
+            "fr": "Extrait du script d’export"
+          },
+          "note": {
+            "fr": "Le style appliqué pour retrouver le semi-bold."
+          },
+          "code": "style: {\n  fontFamily: 'Inter',\n  weightedFontFamily: { fontFamily: 'Inter', weight: 600 },\n  bold: false,\n}",
+          "follows": true
+        }
+      ]
+    },
+    {
+      "id": "resultats",
+      "title": {
+        "fr": "Résultats"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Un gain de temps estimé sur une présentation simple, et des chiffres mesurés sur le deck de référence (le kick-off)."
+          }
+        },
+        {
+          "type": "stat-bars",
+          "title": {
+            "fr": "Présentation simple de 20 slides"
+          },
+          "bars": [
+            {
+              "label": {
+                "fr": "À la main"
+              },
+              "value": {
+                "fr": "environ 6 h"
+              },
+              "max": 360
+            },
+            {
+              "label": {
+                "fr": "Avec le workflow"
+              },
+              "value": {
+                "fr": "1 h à 1 h 30"
+              },
+              "min": 60,
+              "max": 90
+            }
+          ]
+        },
+        {
+          "type": "stat-grid",
+          "title": {
+            "fr": "Deck de référence"
+          },
+          "items": [
+            {
+              "value": {
+                "fr": "48 → 60+"
+              },
+              "label": {
+                "fr": "Slides"
+              }
+            },
+            {
+              "value": {
+                "fr": "52"
+              },
+              "label": {
+                "fr": "Sous-titres harmonisés"
+              }
+            },
+            {
+              "value": {
+                "fr": "12"
+              },
+              "label": {
+                "fr": "Filets supprimés"
+              }
+            },
+            {
+              "value": {
+                "fr": "72"
+              },
+              "label": {
+                "fr": "Icônes sur un jeu cohérent"
+              }
+            },
+            {
+              "value": {
+                "fr": "10"
+              },
+              "label": {
+                "fr": "Slides au contenu coupé, résolues"
+              }
+            }
+          ],
+          "text": {
+            "fr": "La version finale a été transmise à ma manager et au responsable marketing, qui ont dit vouloir l’utiliser. Je n’ai pas de visibilité sur l’usage depuis mon départ."
+          },
+          "photo": {
+            "src": "greenly-resultats-photo-small-case",
+            "alt": {
+              "fr": "Deux logos côte à côte, l’un noir sur fond rose, l’autre orange sur fond blanc, sur un fond rose clair."
+            }
+          }
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Transmission"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "J’ai conservé mes tests dans Claude Design, partagé l’accès au projet et rédigé une page Notion pour l’équipe : le mode d’emploi pour une refonte et pour une création, le prompt de chaque cas, les blocs prêts à l’emploi, les limites connues (icônes, photos, graisse), le prompt du script de correction et les recommandations d’export."
+          }
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "title": {
+        "fr": "Limites et suite"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "text": {
+            "fr": "Ce que le workflow ne fait pas encore, et ce que je proposerais ensuite. Les limites sont connues, et chaque piste est une étape concrète à tester."
+          }
+        },
+        {
+          "type": "two-columns",
+          "mode": "compare",
+          "plates": true,
+          "groups": [
+            {
+              "label": {
+                "fr": "Limite"
+              },
+              "items": [
+                {
+                  "title": {
+                    "fr": "Photos ajoutées à la main"
+                  },
+                  "text": {
+                    "fr": "Les photos sont choisies et placées à la main, ce qui ralentit chaque nouvelle présentation."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Verrouillage absent de Claude"
+                  },
+                  "text": {
+                    "fr": "Le verrouillage existe dans le master template de Google Slides, mais il n’est pas encore appliqué dans Claude."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Petit échantillon de test"
+                  },
+                  "text": {
+                    "fr": "La cohérence entre présentations a été testée sur un petit échantillon seulement, sans grille de contrôle commune."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Temps estimé, non mesuré"
+                  },
+                  "text": {
+                    "fr": "Le gain de temps repose sur mon estimation et n’a jamais été chronométré sur une vraie présentation."
+                  }
+                }
+              ],
+              "tone": "pink"
+            },
+            {
+              "label": {
+                "fr": "Prochaine étape"
+              },
+              "items": [
+                {
+                  "title": {
+                    "fr": "Une photothèque légère"
+                  },
+                  "text": {
+                    "fr": "Une photothèque indexée par thème, où Claude choisirait les photos à partir de leur description."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Un tableau pour chaque bloc"
+                  },
+                  "text": {
+                    "fr": "Appliquer le tableau modifiable et verrouillé à chaque bloc, pour protéger le design dans Claude aussi."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Un lot avec grille de contrôle"
+                  },
+                  "text": {
+                    "fr": "Tester un lot de présentations avec une grille de contrôle commune pour mesurer la cohérence."
+                  }
+                },
+                {
+                  "title": {
+                    "fr": "Chronométrer dès le premier lot"
+                  },
+                  "text": {
+                    "fr": "Mesurer le temps réel dès le premier lot de présentations pour remplacer l’estimation par un chiffre."
+                  }
+                }
+              ],
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Autres initiatives avec Claude"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "D’autres usages de Claude testés en dehors de ce workflow, pour automatiser des tâches répétitives de design."
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Graphiques dans Google Docs"
+              },
+              "text": {
+                "fr": "Des documents ne contenaient que du texte et des captures de graphiques. J’ai amélioré la mise en forme (couverture, séparateurs, numéros de chapitre) et créé un modèle réutilisable. J’ai ensuite proposé un skill : d’abord lui apprendre nos types de graphiques, puis lui faire repérer dans un document les chiffres à visualiser. Les erreurs concernaient surtout le design, par exemple les annotations de parts trop étroites. La vérification des chiffres restait visuelle : c’est le premier point que je renforcerais. Une personne d’une autre équipe l’a utilisé."
+              }
+            },
+            {
+              "title": {
+                "fr": "La roadmap design"
+              },
+              "text": {
+                "fr": "De ma propre initiative, j’ai refait la roadmap design avec Claude. Elle a été utilisée par l’équipe design et d’autres équipes."
+              }
+            }
+          ],
+          "follows": true
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Comment je peux automatiser vos processus"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Si votre équipe produit régulièrement des présentations, des supports ou des déclinaisons, je peux documenter vos règles de marque, en faire des blocs réutilisables et mettre en place un workflow IA qui garde le contrôle humain là où il compte."
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Rapports et études"
+              },
+              "text": {
+                "fr": "Un contenu validé en entrée, des déclinaisons (deck, visuels sociaux, one-pager) en sortie."
+              }
+            },
+            {
+              "title": {
+                "fr": "Chiffres"
+              },
+              "text": {
+                "fr": "Repris tels quels, contrôlés face à la source."
+              }
+            },
+            {
+              "title": {
+                "fr": "Données sensibles"
+              },
+              "text": {
+                "fr": "Définir dès le départ ce qui peut ou non être transmis à un outil d’IA."
+              }
+            },
+            {
+              "title": {
+                "fr": "Adoption"
+              },
+              "text": {
+                "fr": "Chaque workflow documenté pour que l’équipe puisse le reprendre."
+              }
+            },
+            {
+              "title": {
+                "fr": "Validation créative et réglementaire"
+              },
+              "text": {
+                "fr": "Toujours humaine."
+              }
+            }
+          ],
+          "follows": true
+        }
+      ]
+    }
+  ],
+  "numbering": "chapters",
+  "next": [
+    "tour-de-parole",
+    "trouve-ta-jane",
+    "inside-out"
+  ]
+}

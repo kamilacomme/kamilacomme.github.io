@@ -27,9 +27,24 @@ export async function loadDock() {
 /** "split" or "dock" (content/cases.json, `layout` of the case; default split). */
 export const layoutOf = record => record.layout ?? DEFAULT_CASE_LAYOUT;
 
-/** The projects of the portfolio the "next" setting of a case may name (content/projects.json). */
+/**
+ * The projects of the portfolio the "next" setting of a case may name (content/projects.json), then the cases that have a card of
+ * their own (`caseNext` of their record in content/cases.json: a case page that is not in the project list of the homepage, so adding it
+ * here has no effect on the homepage). Such an entry has the shape of a project: id, internal route, image and the card text per locale;
+ * a locale without text of its own shows the French card (the English text of the card is not written yet).
+ */
 export async function loadProjects() {
-  return JSON.parse(await readFile(path.join(root, 'content/projects.json'), 'utf8')).projects;
+  const projects = JSON.parse(await readFile(path.join(root, 'content/projects.json'), 'utf8')).projects;
+  const index = JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8'));
+  const cards = index.cases.filter(record => record.caseNext).map(({ id, caseNext }) => {
+    const locales = {};
+    for (const locale of ['fr', 'en']) {
+      const text = caseNext.locales[locale] ?? caseNext.locales.fr;
+      locales[locale] = { title: text.title, accessibility: { card: text.label }, caseNext: { title: text.title, description: text.description, tags: text.tags } };
+    }
+    return { id: caseNext.id, caseId: id, internal: true, image: caseNext.image, locales };
+  });
+  return [...projects, ...cards];
 }
 
 /** Errors of the "next" setting of a case: every id must be a project of the portfolio. */

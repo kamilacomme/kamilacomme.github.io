@@ -8,15 +8,15 @@
 const ARROWS = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h14M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg>';
 
 /**
- * Before/after slider: one 3:4 frame, "before" left of the line, "after" right of it.
+ * Before/after slider: one 3:4 frame (`ratio: "16:9"` makes it a horizontal frame; Greenly, 2026-12-04), "before" left of the line, "after" right of it.
  * `before` and `after` are the finished contents of each layer (an <img> or a placeholder), `labels` the two visible
  * words, `name` the accessible name of the range input, `style` extra custom properties of the root (--cmp-cap, the
  * focus points).
  */
-export function compareMarkup({ before, after, labels, name, style = '', esc, attr }) {
-  const layer = (key, side) => `<div class="kc-compare-layer kc-compare-layer--${key}"${side.style ? ` style="${side.style}"` : ''}>${side.html}`
+export function compareMarkup({ before, after, labels, name, style = '', ratio, rootAttrs = '', esc, attr }) {
+  const layer = (key, side) => `<div class="kc-compare-layer kc-compare-layer--${key}"${side.attrs ?? ''}${side.style ? ` style="${side.style}"` : ''}>${side.html}`
     + `<p class="kc-compare-tag"${side.lang ? ` lang="${side.lang}"` : ''}>${esc(labels[key])}</p></div>`;
-  return `<div class="kc-compare"${style ? ` style="${style}"` : ''} data-kc-compare>`
+  return `<div class="kc-compare"${ratio ? ` data-ratio="${ratio}"` : ''}${rootAttrs}${style ? ` style="${style}"` : ''} data-kc-compare>`
     + `<input type="range" class="kc-compare-range" min="0" max="100" step="1" value="50" aria-label="${attr(name)}" data-kc-compare-range hidden>`
     + `<div class="kc-compare-stage" data-kc-compare-stage>${layer('before', before)}${layer('after', after)}`
     + `<span class="kc-compare-line" aria-hidden="true" data-kc-compare-line hidden><span class="kc-compare-handle">${ARROWS}</span></span>`

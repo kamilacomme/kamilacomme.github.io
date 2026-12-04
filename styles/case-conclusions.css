@@ -73,6 +73,13 @@
   .kc-case-cardgrid[data-per="4"] > .kc-case-card:nth-child(-n+4) { border-top: 0; padding-top: 0; }
 }
 
+/* columns-3 and numbered-rows "columns-3" ("Ce qui entre / Ce qui se passe / Ce qui est livré"): the exception to the rule above (Kamila, 2026-12-04, as in
+   the lab): the line above the three items stays on the first row too, at every width and on every page that has the block. */
+.kc-case-cardgrid[data-per="3"] > .kc-case-card:nth-child(n) { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+@container (max-width: 29.99rem) {
+  .kc-case-cardgrid[data-per="3"] > .kc-case-card:nth-child(n) { padding-top: var(--space-2); }
+}
+
 /* ---------- columns-3, two-columns "list", numbered-rows "columns-3", cards-photo: a grid of cards ----------
    Under 40rem one column (30-40rem: columns 1-8; a phone: all 4 columns), the cards 32px apart; from 40rem 3 per row
    (columns 1-4, 5-8, 9-12), 2 per row (6 + 6) or, for cards-photo, 2 x 2 up to 73.5rem and 4 per row (3 columns each)
@@ -348,4 +355,158 @@
   .kc-case-track[data-h][data-rows="2"] .kc-case-stage:nth-child(4n) .kc-case-stage-mark::after { display: none; }
   .kc-case-track[data-h] .kc-case-stage-body { padding-bottom: 0; margin-top: var(--space-3); }
   .kc-case-track[data-h] .kc-case-stage-body > .kc-case-item-title { margin-top: 0; text-box: none; }
+}
+
+/* ---------- two-columns "compare" as two plates (Greenly case, 2026-12-04; `plates: true`, `tone` of each group) ----------
+   The two groups are two plates side by side. Each has its heading in a cell of its own above the list, and the cell has the colour of the
+   plate (a group's `tone`: "neutral" = --surface-muted, "blue" = --blue-200, "pink" = --pink-200). The rows of the two lists stay level
+   (subgrid), the hairlines run only between the rows. Titles of one row are kept to the same number of lines in the data. */
+.kc-case-compare--plates .kc-case-compare-group {
+  --kc-plate-line: rgba(0, 0, 0, 0.1);
+  --kc-plate-bg: var(--surface-muted);
+  color: var(--text-default);
+}
+.kc-case-compare--plates .kc-case-compare-group[data-tone="blue"] { --kc-plate-bg: var(--blue-200); }
+.kc-case-compare--plates .kc-case-compare-group[data-tone="pink"] { --kc-plate-bg: var(--pink-200); }
+.kc-case-compare--plates .kc-case-group-label {
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius);
+  background: var(--kc-plate-bg);
+  color: var(--text-default);
+  /* The heading of a plate (Qui fait quoi, Limites; Kamila 2026-12-04, measured in the lab): Figtree 700, 32px, line 38.4px. */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+:root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { font-size: var(--kc-type-project-mobile); }
+.kc-case-compare--plates .kc-case-compare-list {
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--kc-plate-bg);
+}
+.kc-case-compare--plates .kc-case-compare-row { border-top-color: var(--kc-plate-line); }
+.kc-case-compare--plates .kc-case-item-title { color: var(--text-default); font-size: 20px; line-height: 1.3; } /* one step under the plate's heading, the size of the running text */
+.kc-case-compare--plates .kc-case-text { color: var(--text-default); }
+:root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { padding: var(--space-2) var(--space-3); }
+:root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-compare-list { padding: var(--space-3); }
+@container (max-width: 39.99rem) {
+  .kc-case-compare--plates { row-gap: var(--space-3); }
+}
+@container (min-width: 40rem) {
+  .kc-case-compare--plates { column-gap: var(--space-3); }
+}
+
+/* ---------- track in a grid, and its scroll progress (Greenly case; `grid: true`) ----------
+   The stages in two columns, each with its dot and line on top (the "horizontal" look of the 4- and 8-stage track), from 40rem; under it the
+   vertical track as usual. The progress is scripts/case/track.js (below). */
+@container (min-width: 40rem) {
+  .kc-case-track[data-grid] > .kc-case-group-label { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--kc-case-gap-title); margin-top: 0; text-box: none; }
+  .kc-case-track[data-grid] > .kc-case-stages {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: var(--space-6);
+  }
+  .kc-case-track[data-grid] > .kc-case-stages:only-child { grid-row: 1; }
+  .kc-case-track[data-grid] .kc-case-stage { display: flex; flex-direction: column; }
+  .kc-case-track[data-grid] .kc-case-stage-mark { flex-direction: row; align-self: auto; align-items: center; block-size: var(--kc-stage-dot); }
+  .kc-case-track[data-grid] .kc-case-stage-dot { margin-top: 0; }
+  .kc-case-track[data-grid] .kc-case-stage-mark::after { flex: 1; inline-size: auto; block-size: 1px; margin-block: 0; margin-inline: var(--space-1); transform-origin: left center; }
+  /* the line goes on in the right column too (as in the lab); only the last stage has none (rule above) */
+  .kc-case-track[data-grid] .kc-case-stage-body { padding-bottom: 0; margin-top: var(--space-3); }
+  .kc-case-track[data-grid] .kc-case-stage-body > .kc-case-item-title { margin-top: 0; text-box: none; }
+}
+/* The progress (scripts/case/track.js sets --p on each line and `data-on` on each stage; as in the lab, Kamila 2026-12-04): the line of a stage fills with Ink
+   from left to right (from top to bottom in the vertical track), the dot fills and the text goes from soft to Ink as the progress reaches the stage. */
+.kc-case-track[data-grid] { --kc-line: var(--neutral-500); --kc-dir: to bottom; }
+@container (min-width: 40rem) { .kc-case-track[data-grid] { --kc-dir: to right; } }
+.kc-case-track[data-grid] .kc-case-stage-mark::after {
+  background: linear-gradient(var(--kc-dir), var(--text-default) calc(var(--p, 0) * 100%), var(--kc-line) calc(var(--p, 0) * 100%));
+}
+.kc-case-track[data-grid] .kc-case-stage-dot { transition: background-color .25s, border-color .25s; }
+.kc-case-track[data-grid] .kc-case-stage-dot[data-done="true"] { background: var(--surface-page); }
+.kc-case-track[data-grid] .kc-case-stage[data-on] .kc-case-stage-dot { background: var(--text-default); border-color: var(--text-default); }
+.kc-case-track[data-grid] .kc-case-stage-body { opacity: .5; transition: opacity .25s; }
+.kc-case-track[data-grid] .kc-case-stage[data-on] .kc-case-stage-body { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .kc-case-track[data-grid] .kc-case-stage-body { opacity: 1; } }
+
+/* ---------- stat-bars and stat-grid (Greenly case): a time compared in bars, and a grid of big figures ----------
+   The title is one step under a chapter title (Title 32, phone 24). A bar: the name (Slate) at the left, the figure (Title 24) at the right, the
+   bar under them on a --surface-muted track, 48px high; the first bar is --blue-300, the second --pink-600, solid up to the low
+   end of a range and --pink-300 up to its high end (Kamila 2026-12-04: colour only in the bars; the figure cells are neutral). Figures: plates on --surface-muted, the figure at Title 40 and its name under it. */
+.kc-case-stat { row-gap: var(--kc-case-gap-title); }
+.kc-case-stat-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-tablet);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-wrap: balance;
+}
+:root[data-kc-profile="mobile"] .kc-case-stat-title { font-size: var(--kc-type-project-mobile); }
+.kc-case-stat > .kc-case-bars, .kc-case-stat > .kc-case-figures { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+.kc-case-bars { display: grid; row-gap: var(--space-4); margin-top: var(--space-1); }
+.kc-case-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: var(--space-1); column-gap: var(--space-3); }
+.kc-case-bar-label, .kc-case-bar-value { margin: 0; }
+.kc-case-bar-label { font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); letter-spacing: var(--body-track); color: var(--text-muted); }
+.kc-case-bar-value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-mobile);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  text-align: right;
+}
+.kc-case-bar-track { grid-column: 1 / -1; grid-row: 2; position: relative; block-size: var(--space-6); border-radius: var(--radius); background: var(--surface-muted); overflow: hidden; }
+.kc-case-bar-fill { position: absolute; inset: 0 auto 0 0; inline-size: var(--to); border-radius: var(--radius); transform-origin: left center; }
+.kc-case-bar[data-tone="base"] .kc-case-bar-fill { background: var(--blue-300); }
+.kc-case-bar[data-tone="accent"] .kc-case-bar-fill {
+  background: linear-gradient(90deg, var(--pink-600) calc(var(--r) * 100%), var(--pink-300) calc(var(--r) * 100%));
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kc-case-bar-fill { animation: kc-bar-grow linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+  }
+}
+@keyframes kc-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.kc-case-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-1); }
+.kc-case-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  min-block-size: 10rem;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+}
+.kc-case-figure-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--kc-type-project-desktop);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
+  color: var(--text-default);
+  white-space: nowrap;
+}
+:root[data-kc-profile="tablet"] .kc-case-figure-value { font-size: var(--kc-type-project-tablet); }
+:root[data-kc-profile="mobile"] .kc-case-figure-value { font-size: var(--kc-type-project-mobile); }
+.kc-case-figure-label { margin: 0; font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); letter-spacing: var(--body-track); color: var(--text-default); }
+@container (max-width: 39.99rem) {
+  .kc-case-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .kc-case-figure { min-block-size: 8rem; padding: var(--space-2); }
 }

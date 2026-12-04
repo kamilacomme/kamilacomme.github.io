@@ -53,3 +53,8 @@
      Navbar pill (--kc-nav-pill-bg of styles/static-nav.css, local to .kc-static-nav); it is not a palette primitive. */
   --kc-case-toc-current-bg: #f8f7f8;
 }
+:root {
+  /* Weight of the titles of the items (principles-list, the card and row titles of the conclusion blocks): Inter SemiBold (Kamila 2026-12-04).
+     The type tokens have no weight between --fw-body (400) and --fw-display (700); recorded in DESIGN.md. */
+  --fw-semibold: 600;
+}

@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "quality": 80,
+  "images": {
+    "greenly-blocages-photo-dense-table-after": {
+      "width": 1931,
+      "height": 1090,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1931
+      ],
+      "top": 0.91,
+      "mid": 0.92,
+      "edge": true
+    },
+    "greenly-blocages-photo-dense-table-before": {
+      "width": 960,
+      "height": 540,
+      "widths": [
+        640,
+        960
+      ],
+      "top": 0.94,
+      "mid": 0.84,
+      "edge": true
+    },
+    "greenly-blocages-photo-trajectory-after": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1920
+      ],
+      "top": 0.15,
+      "mid": 0.2
+    },
+    "greenly-blocages-photo-trajectory-before": {
+      "width": 960,
+      "height": 540,
+      "widths": [
+        640,
+        960
+      ],
+      "top": 0.95,
+      "mid": 0.84,
+      "edge": true
+    },
+    "greenly-blocs-photo-chapter": {
+      "width": 761,
+      "height": 429,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.1,
+      "mid": 0.1
+    },
+    "greenly-blocs-photo-closing": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.1,
+      "mid": 0.12
+    },
+    "greenly-blocs-photo-contents": {
+      "width": 761,
+      "height": 428,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.85,
+      "mid": 0.87,
+      "edge": true
+    },
+    "greenly-blocs-photo-cover": {
+      "width": 761,
+      "height": 428,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.1,
+      "mid": 0.1
+    },
+    "greenly-blocs-photo-four-cards": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.96,
+      "mid": 0.96,
+      "edge": true
+    },
+    "greenly-blocs-photo-grid-of-six": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.14,
+      "mid": 0.16
+    },
+    "greenly-blocs-photo-planning": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.95,
+      "mid": 0.89,
+      "edge": true
+    },
+    "greenly-blocs-photo-table": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.93,
+      "mid": 0.93,
+      "edge": true
+    },
+    "greenly-blocs-photo-three-cards": {
+      "width": 761,
+      "height": 427,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.97,
+      "mid": 0.95,
+      "edge": true
+    },
+    "greenly-blocs-photo-two-columns": {
+      "width": 761,
+      "height": 429,
+      "widths": [
+        640,
+        761
+      ],
+      "top": 0.88,
+      "mid": 0.68,
+      "edge": true
+    },
+    "greenly-protection-photo-editable-zones": {
+      "width": 1920,
+      "height": 1200,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1920
+      ],
+      "top": 0.94,
+      "mid": 0.93,
+      "edge": true
+    },
+    "greenly-resultats-photo-small-case": {
+      "width": 1043,
+      "height": 644,
+      "widths": [
+        640,
+        1024
+      ],
+      "top": 0.93,
+      "mid": 0.94,
+      "edge": true
+    },
+    "greenly-reveal-photo-cover-horizontal": {
+      "width": 1877,
+      "height": 1230,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1877
+      ],
+      "top": 0.83,
+      "mid": 0.91
+    },
+    "greenly-reveal-photo-cover-vertical": {
+      "width": 1500,
+      "height": 1877,
+      "widths": [
+        640,
+        1024,
+        1500
+      ],
+      "top": 0.79,
+      "mid": 0.79
+    },
+    "greenly-reveal-photo-governance-after-slide": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1920
+      ],
+      "top": 0.92,
+      "mid": 0.93,
+      "edge": true
+    },
+    "greenly-reveal-photo-governance-before-slide": {
+      "width": 960,
+      "height": 540,
+      "widths": [
+        640,
+        960
+      ],
+      "top": 0.94,
+      "mid": 0.95,
+      "edge": true
+    }
+  }
+}

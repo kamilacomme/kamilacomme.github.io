@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "note": "Source frames of the Greenly case (slide reconstructions from the Claude Design project). Sources are read only.",
+ "sourceFolder": "~/Downloads/AI files and projects (do not delete)/Cases and Jane/Greenly AI case (CoinShares)/visuels",
+ "unused": {},
+ "images": {
+  "greenly-blocs-photo-cover": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.0238,
+    "y": 0.0641,
+    "w": 0.464,
+    "h": 0.1634
+   }
+  },
+  "greenly-blocs-photo-contents": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.5122,
+    "y": 0.0641,
+    "w": 0.464,
+    "h": 0.1634
+   }
+  },
+  "greenly-blocs-photo-chapter": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.0238,
+    "y": 0.2538,
+    "w": 0.464,
+    "h": 0.1637
+   }
+  },
+  "greenly-blocs-photo-two-columns": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.5122,
+    "y": 0.2538,
+    "w": 0.464,
+    "h": 0.1637
+   }
+  },
+  "greenly-blocs-photo-three-cards": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.0238,
+    "y": 0.4447,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-blocs-photo-four-cards": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.5122,
+    "y": 0.4447,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-blocs-photo-grid-of-six": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.0238,
+    "y": 0.6344,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-blocs-photo-table": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.5122,
+    "y": 0.6344,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-blocs-photo-planning": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.0238,
+    "y": 0.8244,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-blocs-photo-closing": {
+   "file": "planche-blocs.png",
+   "crop": {
+    "x": 0.5122,
+    "y": 0.8244,
+    "w": 0.464,
+    "h": 0.163
+   }
+  },
+  "greenly-reveal-photo-governance-before-slide": {
+   "file": "avant-apres-gouvernance.png",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0984,
+    "w": 0.4948,
+    "h": 0.8852
+   }
+  },
+  "greenly-reveal-photo-governance-after-slide": "B — Серые карточки@1x.png",
+  "greenly-protection-photo-editable-zones": "bloc-zones-modifiables.png",
+  "greenly-blocages-photo-dense-table-before": {
+   "file": "avant-apres-tableau.png",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0517,
+    "w": 0.3299,
+    "h": 0.4655
+   }
+  },
+  "greenly-blocages-photo-dense-table-after": {
+   "file": "avant-apres-tableau.png",
+   "crop": {
+    "x": 0.3364,
+    "y": 0.0517,
+    "w": 0.6636,
+    "h": 0.9397
+   }
+  },
+  "greenly-blocages-photo-trajectory-before": {
+   "file": "avant-apres-trajectoire-corrige.png",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0867,
+    "w": 0.331,
+    "h": 0.9
+   }
+  },
+  "greenly-blocages-photo-trajectory-after": "replace slide.png",
+  "greenly-reveal-photo-cover-horizontal": "горизонтальная обложка.jpg",
+  "greenly-reveal-photo-cover-vertical": "вертикальная обложка.jpg",
+  "greenly-resultats-photo-small-case": "small case.jpg"
+ }
+}

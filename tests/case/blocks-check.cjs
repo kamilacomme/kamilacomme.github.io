@@ -29,7 +29,7 @@ const { probeCarousels, checkCarousel } = require('./carousel-geometry.cjs');
 const { probeEpisodes, checkEpisodes, layoutOf } = require('./ai-episode-geometry.cjs');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const CASE_ID = process.env.CASE_ID || 'jane';
+const CASE_ID = process.env.CASE_ID || 'example';
 // Windows of task 22 for the AI episodes; the last two as a touch iPad.
 // [width, height, touch, layout the first episode of a page with two or more must take (task 22.1)].
 const EPISODE_WINDOWS = [[1440, 800, false, 'A'], [1280, 720, false, 'B'], [1180, 745], [1144, 700], [1100, 700], [820, 1100], [704, 1000], [703, 900], [393, 660], [360, 640], [320, 640], [1180, 820, true], [820, 1180, true],

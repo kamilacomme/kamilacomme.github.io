@@ -2,7 +2,10 @@
   "schemaVersion": 1,
   "dock": {
     "projectsLink": false,
-    "projectsHref": { "fr": "", "en": "" },
+    "projectsHref": {
+      "fr": "",
+      "en": ""
+    },
     "navMode": "hide"
   },
   "cases": [
@@ -27,13 +30,37 @@
       "purpose": "Case study “Trouve ta Jane”. Draft: content is filled in the content chat; noindex until Kamila decides to publish.",
       "file": "cases/jane.json",
       "status": "draft",
-      "robots": "noindex, nofollow"
+      "robots": "noindex, nofollow",
+      "caseNext": {
+        "id": "trouve-ta-jane",
+        "image": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+        "locales": {
+          "fr": {
+            "title": "Trouve ta Jane",
+            "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
+            "tags": [
+              "Identité de marque",
+              "Design produit",
+              "Direction artistique"
+            ],
+            "label": "Voir le projet Trouve ta Jane"
+          }
+        }
+      }
     },
     {
       "id": "example",
       "purpose": "Example page with every case block on real frames, for block prototypes. Draft: not linked from the site, not in the project list, noindex.",
       "file": "cases/example.json",
       "layout": "dock",
+      "status": "draft",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "id": "greenly",
+      "purpose": "Case study “Workflow IA pour les présentations” (Greenly), sent to a recruiter. Draft: noindex, not linked from the site, not in the project list.",
+      "file": "cases/greenly.json",
+      "layout": "split",
       "status": "draft",
       "robots": "noindex, nofollow"
     }

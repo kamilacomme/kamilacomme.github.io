@@ -99,12 +99,16 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
 
   const skeleton = (className, extra = '') => `<div class="kc-case-ph ${className}"${extra} aria-hidden="true" data-placeholder></div>`;
   /** A text element, or a skeleton when the text is still a placeholder; nothing when absent. */
-  function text(value, tag, className, skeletonClass) {
+  function text(value, tag, className, skeletonClass, prefix = '') {
     const t = pick(value, locale);
-    if (t) return `<${tag} class="${className}"${langAttr(t)}>${esc(tieShortWords(t.text))}</${tag}>`;
+    if (t) return `<${tag} class="${className}"${langAttr(t)}>${prefix ? `${esc(prefix)} ` : ''}${esc(tieShortWords(t.text))}</${tag}>`;
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   const caption = value => text(value, 'figcaption', 'kc-case-caption', 'kc-case-caption');
+  // A cover title may hold a line break ("\n"): the lines are spans that read as one title; a desktop shows them on separate lines (styles/case-greenly.css).
+  const titleLines = value => (value.includes('\n')
+    ? value.split('\n').map(line => `<span class="kc-case-title-line">${esc(tieShortWords(line.trim()))}</span>`).join(' ')
+    : esc(tieShortWords(value)));
 
   const focusStyle = image => {
     const f = ({ x, y }) => `${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%`;
@@ -130,7 +134,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
   function imgTag(image, name, { eager = false, sizes }) {
     const entry = info(name);
     const alt = pick(image.alt, locale);
-    return `<img src="${fallbackSrc(name)}" srcset="${srcsetOf(name)}" sizes="${sizes}" width="${entry.width}" height="${entry.height}"`
+    // A photo whose edges are nearly white would vanish on the white page: the manifest says so (`edge`, scripts/content/build-case-images.mjs) and the stylesheet outlines it.
+    return `<img src="${fallbackSrc(name)}" srcset="${srcsetOf(name)}" sizes="${sizes}" width="${entry.width}" height="${entry.height}"${entry.edge ? ' data-edge="light"' : ''}`
       + ` alt="${alt ? attr(alt.text) : ''}"${alt?.lang ? ` lang="${alt.lang}"` : ''}`
       + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }
@@ -193,15 +198,17 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return limits.length ? Math.floor(Math.min(...limits) * MAX_STRETCH) : null;
   }
   /** One side of the before/after slider. */
-  function compareSide(image) {
+  function compareSide(image, { wide = false } = {}) {
     const entry = info(image.src);
     // A photo wider than 3:4 is drawn wider than its frame (cover), and `sizes` asks for that width.
     const over = entry?.width ? Math.max(1, entry.width / entry.height / EPISODE_RATIO) : 1;
     const vw = part => `${Math.round(part * over)}vw`;
+    const sizes = wide ? '(min-width: 1100px) 62vw, 100vw' : `(min-width: 1130px) ${vw(37)}, (min-width: 704px) ${vw(52)}, ${vw(100)}`;
     const html = !entry || image.placeholder
       ? `<div class="kc-case-ph kc-compare-ph" aria-hidden="true" data-placeholder></div>`
-      : imgTag(image, image.src, { sizes: `(min-width: 1130px) ${vw(37)}, (min-width: 704px) ${vw(52)}, ${vw(100)}` });
-    return { html, style: focusStyle(image) };
+      : imgTag(image, image.src, { sizes });
+    // Wide slider: the plate of a layer is grey on a light photo (white on a dark one); numbers come from the manifest (build-case-images.mjs).
+    return { html, style: focusStyle(image), attrs: entry?.top > 0.75 ? ' data-tone="light"' : '' };
   }
   /**
    * Flags of a row of frames for the stylesheet. With authored spans: `data-authored`; when the widths differ the
@@ -292,13 +299,29 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const descHtml = desc ? `<p class="kc-case-hero-desc"${langAttr(desc)}>${esc(tieShortWords(desc.text))}</p>` : '';
       return `<div class="kc-case-hero${back ? ' kc-case-hero--back' : ''}" data-kc-hero><div class="kc-case-hero-text">`
         + `<div class="kc-case-hero-top">${back}${tagList}</div>`
-        + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? esc(tieShortWords(title.text)) : ''}</h1>${descHtml}</div>`
+        + `<div class="kc-case-hero-name"><h1 class="kc-case-title"${title ? langAttr(title) : ''}>${title ? titleLines(title.text) : ''}</h1>${descHtml}</div>`
         // The chapter list of the fixed column (layout "split", scripts/content/case-render.mjs): inside the text so the
         // column is one element; hidden everywhere but the desktop split (styles/case-split.css).
         + `${extra.sideNav ?? ''}</div>\n${media}</div>`;
     },
 
     'image-pair'(block) {
+      // `slider: true` (Greenly, 2026-12-04): the pair is one before/after slider, 16:9, 8 columns on a desktop, 12 on a tablet, 4 on a phone.
+      if (block.slider) {
+        const [before, after] = block.images;
+        const sides = [before, after].map(image => compareSide(image, { wide: true }));
+        const mids = [before, after].map(image => info(image.src)?.mid).filter(value => typeof value === 'number');
+        const light = mids.length > 0 && mids.reduce((a, b) => a + b, 0) / mids.length > 0.75;
+        const edge = [before, after].some(image => info(image.src)?.edge);
+        const compare = compareMarkup({
+          before: sides[0], after: sides[1], labels: ui, name: `${ui.before} / ${ui.after}`, ratio: '16:9',
+          rootAttrs: `${light ? ' data-tone="light"' : ''}${edge ? ' data-edge="light"' : ''}`, esc, attr,
+        });
+        // The caption under the slider: the pair's own, else the caption of the "after" frame when it says more than the label.
+        const afterText = pick(after.caption, locale)?.text;
+        const own = block.caption ?? (afterText && afterText.trim() !== ui.after ? after.caption : undefined);
+        return `<figure class="kc-case-slider kc-case-cols">${compare}${text(own, 'figcaption', 'kc-case-caption')}</figure>`;
+      }
       const probe = block.images.map(image => dimsOf(image, mainName(image)));
       const flags = rowFlags(block.images, probe);
       const cells = block.images.map(image => figure(image, sizesOf(image, block.mobile === 'pair' ? '50vw' : '(min-width: 500px) 50vw, 100vw'), '', { cap: flags.uneq }));
@@ -536,8 +559,14 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         + `${label ? `<strong class="kc-case-callout-label">${esc(tieShortWords(label.text))}${colon}</strong> ` : ''}${body ? esc(tieShortWords(body.text)) : ''}</p></div>`;
     },
 
-    'subheading'(block) {
-      return `<div class="kc-case-subhead-wrap kc-case-cols">${text(block.title, 'h3', 'kc-case-subhead')}</div>`;
+    'subheading'(block, meta, { num } = {}) {
+      return `<div class="kc-case-subhead-wrap kc-case-cols">${text(block.title, 'h3', 'kc-case-subhead', undefined, num)}</div>`;
+    },
+
+    'code-box'(block) {
+      // An excerpt of rules, a prompt or code, word for word: a plate (--surface-muted) with an optional label and note above the text.
+      const label = text(block.label, 'p', 'kc-case-code-label'), note = text(block.note, 'p', 'kc-case-code-note');
+      return `<figure class="kc-case-code kc-case-cols"><div class="kc-case-code-plate">${label}${note}<pre class="kc-case-code-pre" tabindex="0"><code>${esc(block.code)}</code></pre></div></figure>`;
     },
 
     'quote'(block) {
@@ -582,10 +611,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       return `<ul class="kc-case-cardgrid kc-case-cols" data-per="3" data-n="${block.items.length}">${items.join('')}</ul>`;
     },
 
-    'title-table'(block) {
+    'title-table'(block, meta, { num } = {}) {
       const mode = tableMode(block.rows, block.stacked);
       const rows = block.rows.map(row => `<div class="kc-case-table-row">${text(row.name, 'dt', 'kc-case-table-name')}${text(row.value, 'dd', 'kc-case-table-value')}</div>`);
-      return `<div class="kc-case-ttable kc-case-cols" ${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title')}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
+      return `<div class="kc-case-ttable kc-case-cols" ${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title', undefined, num)}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
     },
 
     'numbered-rows'(block) {
@@ -603,9 +632,10 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         // Two groups with their own labels: the source reads the left group, then the right one. From 40rem the rows of
         // the two lie side by side (a subgrid), under it the groups stack.
         const n = block.groups[0].items.length;
-        const group = g => `<section class="kc-case-compare-group">${text(g.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-compare-list">`
+        // `tone` of a group (Greenly, 2026-12-04): the colour of its plate (label cell and list): "neutral", "blue" or "pink".
+        const group = g => `<section class="kc-case-compare-group"${g.tone ? ` data-tone="${g.tone}"` : ''}>${text(g.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-compare-list">`
           + `${g.items.map(item => `<li class="kc-case-compare-row">${text(item.title, 'h4', 'kc-case-item-title')}${paragraphs(item.text, 'kc-case-text', 'kc-case-text')}</li>`).join('')}</ol></section>`;
-        return `<div class="kc-case-compare kc-case-cols" style="--rows:${n};"${block.compact ? ' data-compact' : ''}>${block.groups.map(group).join('')}</div>`;
+        return `<div class="kc-case-compare${block.plates ? ' kc-case-compare--plates' : ''} kc-case-cols" style="--rows:${n};"${block.compact ? ' data-compact' : ''}>${block.groups.map(group).join('')}</div>`;
       }
       // With a `title` the cards stand under a heading of their own (h3) and their titles are h4.
       const level = block.title ? 'h4' : 'h3';
@@ -623,6 +653,27 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       return `<ul class="kc-case-cardgrid kc-case-photocards kc-case-cols" data-per="4" data-n="${block.items.length}"${framed ? ' data-frames' : ''}>${items.join('')}</ul>`;
     },
 
+    'stat-bars'(block, meta, { num } = {}) {
+      // Bars of one unit side by side (a time before and after): the bar is as long as value/max of the longest; a range (min..max) is solid
+      // up to min and lighter up to max. The text is the table of the figures: the bars are decoration (aria-hidden).
+      const top = Math.max(...block.bars.map(bar => bar.max));
+      const pct = n => `${(100 * n / top).toFixed(2)}%`;
+      const rows = block.bars.map((bar, i) => `<li class="kc-case-bar" data-tone="${i === 0 ? 'base' : 'accent'}">${text(bar.label, 'p', 'kc-case-bar-label')}`
+        + `<span class="kc-case-bar-track" aria-hidden="true"><i class="kc-case-bar-fill" style="--to:${pct(bar.max)};--r:${((bar.min ?? bar.max) / bar.max).toFixed(3)}"></i></span>`
+        + `${text(bar.value, 'p', 'kc-case-bar-value')}</li>`).join('');
+      return `<div class="kc-case-stat kc-case-cols">${text(block.title, 'h3', 'kc-case-stat-title', undefined, num)}${paragraphs(block.text, 'kc-case-text kc-case-stat-desc', 'kc-case-text')}<ul class="kc-case-bars">${rows}</ul></div>`;
+    },
+
+    'stat-grid'(block, meta, { num } = {}) {
+      const cells = block.items.map(item => `<li class="kc-case-figure">${text(item.value, 'p', 'kc-case-figure-value')}${text(item.label, 'p', 'kc-case-figure-label')}</li>`);
+      // `photo`: one more cell with a photo that closes the last row of the grid (an odd count leaves a hole); a placeholder shows a quiet plate.
+      if (block.photo) {
+        const shown = block.photo.src && !block.photo.placeholder && info(block.photo.src);
+        cells.push(`<li class="kc-case-figure kc-case-figure--photo"${shown ? '' : ' aria-hidden="true"'}>${shown ? imgTag(block.photo, block.photo.src, { sizes: '(min-width: 1100px) 20vw, 50vw' }) : ''}</li>`);
+      }
+      return `<div class="kc-case-stat kc-case-cols">${text(block.title, 'h3', 'kc-case-stat-title', undefined, num)}${paragraphs(block.text, 'kc-case-text kc-case-stat-desc', 'kc-case-text')}<ul class="kc-case-figures" data-n="${cells.length}">${cells.join('')}</ul></div>`;
+    },
+
     'track'(block) {
       // A mark per stage (a dot and the line to the next one) and its body. Done = filled dot, not done = empty dot; the
       // state is also written for assistive technology. The view comes from the number of stages (trackLayout).
@@ -630,7 +681,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const items = block.stages.map(stage => `<li class="kc-case-stage"><span class="kc-case-stage-mark"><span class="kc-case-stage-dot" data-done="${stage.done}"></span>`
         + `<span class="kc-case-visually-hidden">${esc(stage.done ? ui.stageDone : ui.stageOpen)}. </span></span>`
         + `<div class="kc-case-stage-body">${text(stage.title, 'h4', 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
-      return `<div class="kc-case-track kc-case-cols" data-n="${block.stages.length}"${view.horizontal ? ` data-h data-rows="${view.rows}"` : ''}>`
+      return `<div class="kc-case-track kc-case-cols" data-n="${block.stages.length}"${view.horizontal ? ` data-h data-rows="${view.rows}"` : ''}${block.grid ? ' data-grid' : ''}>`
         + `${text(block.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-stages">${items.join('')}</ol></div>`;
     },
   };

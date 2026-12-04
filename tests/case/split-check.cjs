@@ -250,7 +250,10 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
     check(n.cards.every((c, i) => near(c.top, n.cards[0].top, 1) && near(c.right - c.left, each, 2) && (i === 0 || near(c.left - n.cards[i - 1].right, gap, 1.5))), `${at}: cards are not ${wantCards === 3 ? '4 + 4 + 4' : '6 + 6'} (${JSON.stringify(n.cards.map(c => [c.left, c.right]))}, each ${each})`);
   }
   // Ladder: chapter step above the block (192, phone 128), heading to cards the title step (24, phone 16), 80 above the Footer.
-  check(near(n.titleBox.top - n.lastBottom, phone ? 128 : 192, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${phone ? 128 : 192})`);
+  // Kamila 2026-12-04: on a desktop the last block is one block step (96) from "keep exploring"; a tablet and a phone keep the chapter step.
+  const desktop = await p.evaluate(() => document.documentElement.dataset.kcProfile === 'desktop');
+  const stepNext = phone ? 128 : desktop ? 96 : 192;
+  check(near(n.titleBox.top - n.lastBottom, stepNext, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${stepNext})`);
   check(near(n.cards[0].top - n.titleBox.bottom, phone ? 16 : 24, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (${phone ? 16 : 24})`);
   check(near(n.footerTop - Math.max(...n.cards.map(c => c.bottom)), 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - Math.max(...n.cards.map(c => c.bottom))).toFixed(1)} (80)`);
   if (split && w >= 1100) {
@@ -382,8 +385,15 @@ async function desktopChecks(browser, lang, [w, h]) {
   await nextChecks(p, at, w, lang, { split: true });
   const lifted = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(); return { colBottom: col.bottom }; });
   await scrollToEl(p, '[data-kc-next]', -Math.round(h * 0.4));
-  const lift = await p.evaluate(() => { const col = document.querySelector('.kc-case-hero-text').getBoundingClientRect(), n = document.querySelector('[data-kc-next]').getBoundingClientRect(); return { colBottom: col.bottom, nextTop: n.top, g: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kc-page-gutter-x')) || 32 }; });
-  check(lift.colBottom <= lift.nextTop - lift.g + 2.5, `${at}: the column (bottom ${lift.colBottom}) is not above "keep exploring" (top ${lift.nextTop})`);
+  // Kamila 2026-12-04 (scripts/case/side.js): the column leaves with the content when the bottom of the last block of the last chapter is as high as the
+  // bottom of the last row of the contents list; the two bottoms are then the same line.
+  const lift = await p.evaluate(() => {
+    const chapters = document.querySelectorAll('[data-kc-chapter]'), last = chapters[chapters.length - 1];
+    const block = [...last.children].reverse().find(e => e.getBoundingClientRect().height > 0 && getComputedStyle(e).display !== 'none');
+    const links = document.querySelectorAll('[data-kc-side-link]');
+    return { blockBottom: block.getBoundingClientRect().bottom, linkBottom: links[links.length - 1].getBoundingClientRect().bottom, lift: parseFloat(document.documentElement.style.getPropertyValue('--kc-side-lift')) || 0 };
+  });
+  check(lift.lift < 0 && Math.abs(lift.blockBottom - lift.linkBottom) <= 2.5, `${at}: the last block (bottom ${lift.blockBottom}) and the last row of the list (bottom ${lift.linkBottom}) are not one line (lift ${lift.lift})`);
   await logoChecks(p, at);
   // The white round cursor: "Scroll" over the cover photo at the top of the page, "Voir le projet" over a card; no underline and no dimming on a card.
   await scrollTo(p, 0);

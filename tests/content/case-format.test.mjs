@@ -20,7 +20,9 @@ const outcomeOf = data => data.chapters.find(ch => ch.id === 'outcome');
 
 test('the example case uses all 28 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
+  // The three types added with the Greenly case are shown on that page (tests/case/greenly-check.cjs), not on the example page.
+  const onGreenlyOnly = ['code-box', 'stat-bars', 'stat-grid'];
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(t => !onGreenlyOnly.includes(t)).sort());
   assert.equal(used.size, 28);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
@@ -135,8 +137,8 @@ test('index: a draft must stay noindex; content:check passes with Jane as a draf
   assert.ok(validateCaseIndexRecord({ id: 'jane', file: 'cases/jane.json', status: 'draft', robots: 'index, follow' }).some(e => e.includes('noindex')));
   const { errors, summary } = await checkCases();
   assert.deepEqual(errors, []);
-  // Two drafts: Jane and the example page (content/cases/example.json).
-  assert.equal(summary.draft, 2);
+  // Three drafts: Jane, the example page (content/cases/example.json) and Greenly.
+  assert.equal(summary.draft, 3);
   assert.equal(summary.publish, 0);
 });
 
@@ -188,7 +190,8 @@ const exampleManifest = (await read('../../assets/cases/example/images.json')).i
 
 test('the example page uses all 28 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
+  const onGreenlyOnly = ['code-box', 'stat-bars', 'stat-grid'];
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(t => !onGreenlyOnly.includes(t)).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
   const record = index.cases.find(c => c.id === 'example');
   assert.equal(record.status, 'draft');
@@ -809,7 +812,7 @@ test('carousel row (task 21.3): never narrower than the grid; a few frames on a 
 });
 
 // ---------- Chapter dock (task 28) ----------
-const dockSetting = (over = {}) => ({ projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@example.com', label: 'Hire', }, lang: { href: '/en/cases/example/', label: 'Switch', text: 'EN' }, ...over });
+const dockSetting = (over = {}) => ({ projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@example.com', label: 'Hire', }, lang: { href: '/en/cases/example/', label: 'Switch', text: 'EN', locale: 'en' }, ...over });
 const renderDock = (locale, dock) => renderCaseContent(example, locale, { escapeText: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), escapeAttribute: s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'), manifest: {}, dock }).html;
 
 test('the dock lists the chapters after the menu marker as plain anchor links with two-digit numbers', () => {
@@ -833,7 +836,7 @@ test('the projects row is not in the HTML when the setting is off, and comes who
 test('the dock reuses the page language link and the Navbar hire link, and carries the Navbar setting', () => {
   const html = renderDock('fr', dockSetting({ navMode: 'down' }));
   assert.match(html, /data-nav-mode="down"/);
-  assert.match(html, /<a class="kc-case-dock-lang" href="\/en\/cases\/example\/" aria-label="Switch" lang="fr" data-kc-language-switch data-kc-switch-to="\/en\/cases\/example\/">/);
+  assert.match(html, /<a class="kc-case-dock-lang" href="\/en\/cases\/example\/" aria-label="Switch" lang="en" data-kc-language-switch data-kc-switch-to="\/en\/cases\/example\/">/);
   assert.match(html, /<a class="kc-case-dock-hire" href="mailto:x@example.com" aria-label="Hire">Me recruter<\/a>/);
 });
 

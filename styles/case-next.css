@@ -13,6 +13,9 @@
   margin-inline: auto;
 }
 .kc-case-chapters:has(+ .kc-case-next) > .kc-case-chapter:last-child { padding-bottom: 0; }
+/* Desktop (Kamila 2026-12-04, every case): the last block is half as far from "keep exploring": one block step (96) instead of the chapter step (192).
+   A tablet and a phone keep the chapter step. */
+:root[data-kc-profile="desktop"] .kc-case-next { padding-top: var(--kc-case-gap-block); }
 .kc-case-next-title {
   margin: 0 0 var(--kc-case-gap-title);
   font-family: var(--font-display);
@@ -69,6 +72,9 @@
    radius 4px, Label 12px in capitals, Ink (the plate of the before/after labels). Under the photo: the name and the description at the
    running size of the case texts (Body 16, task 13: the name is 24, so the running size 20 / 24 left no difference of size). The old line of tags under the name is gone. */
 .kc-case-next-tags {
+  /* One row of tags only (Kamila 2026-12-04): what does not fit is cut. The height is one plate: label line x label size + 2 x half step. */
+  max-block-size: calc(var(--label-line) * var(--kc-type-label) + 2 * var(--space-half));
+  overflow: hidden;
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);

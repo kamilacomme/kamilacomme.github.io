@@ -384,7 +384,8 @@ async function buildCasePage({ record, data }, locale) {
   // Styles and behaviour of the reusable blocks (slider, accordion, side window) only where a block that uses them is
   // on the page.
   // The prompt-anatomy block (task 11) only needs the side window; its stylesheet and script are its own (case-prompt, anatomy).
-  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : has('prompt-anatomy') ? ['drawer'] : [];
+  const hasSlider = !!data?.chapters.some(c => c.blocks.some(block => block.type === 'image-pair' && block.slider));
+  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : has('prompt-anatomy') ? ['drawer'] : hasSlider ? ['compare'] : [];
   const promptModule = has('prompt-anatomy') || has('quote') ? ['prompt'] : [];
   const lead = has('lead') || has('quote') ? ['lead'] : [];
   const dockModule = has('chapter-menu') ? ['dock'] : [];
@@ -392,13 +393,15 @@ async function buildCasePage({ record, data }, locale) {
   const layout = data ? layoutOf(record) : null;
   const splitModule = layout === 'split' ? ['split'] : [];
   const nextModule = data?.next ? ['next'] : [];
+  // The Greenly case (2026-12-04) is mostly text: chapter numbers, an outline on its white slides and the end of the scroll have a stylesheet of its own.
+  const caseModule = data?.id === 'greenly' ? ['greenly'] : [];
   // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
-  const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track'].some(has) ? ['conclusions'] : [];
+  const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track', 'stat-bars', 'stat-grid'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule, ...caseModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...(has('prompt-anatomy') ? ['anatomy'] : []), ...lead, ...dockModule,
+  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...(has('prompt-anatomy') ? ['anatomy'] : []), ...(data?.chapters?.some(ch => ch.blocks.some(b => b.type === 'track' && b.grid)) ? ['track'] : []), ...lead, ...dockModule,
     ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
@@ -424,7 +427,8 @@ async function buildCasePage({ record, data }, locale) {
     const project = projects.find(item => item.id === id);
     const text = project.locales[locale];
     const card = text.caseNext;
-    return { id, title: card.title, description: card.description, tags: card.tags, href: project.url, label: cardLabel(text.accessibility.card, text.title, card.title), image: project.presentations.mobile.media.find(item => item.element === 'img').src };
+    // A case page of the site (a project without a place on the homepage, `caseNext` in content/cases.json) opens in the same tab.
+    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true, href: project.internal ? caseRoute(project.caseId, locale) : project.url, label: cardLabel(text.accessibility.card, text.title, card.title), image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
   });
   const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;

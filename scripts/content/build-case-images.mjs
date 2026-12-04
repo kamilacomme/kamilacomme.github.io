@@ -15,6 +15,7 @@ import path from 'node:path';
 import os from 'node:os';
 import sharp from 'sharp';
 import { root } from './case-data.mjs';
+import { toneOf } from './case-image-tone.mjs';
 import { IMAGE_WIDTHS, imageNames, validateCaseFormat } from './validate-case-data.mjs';
 
 const QUALITY = 80;
@@ -81,7 +82,7 @@ for (const name of used) {
   const meta = await sharp(input).rotate().metadata();
   const width = meta.autoOrient?.width ?? meta.width, height = meta.autoOrient?.height ?? meta.height;
   const widths = widthsFor(width);
-  manifest[name] = { width, height, widths };
+  manifest[name] = { width, height, widths, ...await toneOf(input) };
   for (const w of widths) {
     const out = `${name}-${w}.webp`;
     written.add(out);

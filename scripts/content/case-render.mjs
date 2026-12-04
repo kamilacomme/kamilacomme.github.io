@@ -31,30 +31,39 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const split = layout === 'split';
   const blocks = createBlockRenderer({ caseId: data.id, chapterIds: data.chapters.map(c => c.id), locale, manifest, escapeText, escapeAttribute });
   const ownsTitle = data.chapters.some(c => c.blocks.some(block => block.type === 'hero-reveal'));
-  const textNode = (value, tag, attrs = '') => {
+  const textNode = (value, tag, attrs = '', prefix = '') => {
     const t = pick(value, locale);
     if (!t) return '';
-    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tieShortWords(t.text))}</${tag}>`;
+    return `<${tag}${attrs}${t.lang ? ` lang="${t.lang}"` : ''}>${prefix}${escapeText(tieShortWords(t.text))}</${tag}>`;
   };
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
 
+  // `numbering: "chapters"` (Greenly, 2026-12-04): the cover's chapter is chapter 01 like the others, the number stands in the headings
+  // ("01. Le projet", "1.1 Une slide…") and in the contents list, which has no "00". Without it the cover is "00" and headings have no number.
+  const numbered = data.numbering === 'chapters';
   const numberOf = i => String(i).padStart(2, '0');
+  const chapterNo = i => numberOf(numbered ? i + 1 : i);
+  const NUMBERED_HEADINGS = ['subheading', 'title-table', 'stat-bars', 'stat-grid'];
   // The chapter list of the fixed column: plain links to every chapter, the cover's chapter first ("00").
   const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-labelledby="kc-case-side-title" data-kc-side-nav>`
     + `<p class="kc-case-side-title" id="kc-case-side-title">${escapeText(ui.contents)}</p><ol class="kc-case-side-list">`
     + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
       `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
-      + `<span class="kc-case-side-num" aria-hidden="true">${numberOf(i)}</span><span class="kc-case-side-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('')
+      + `<span class="kc-case-side-num" aria-hidden="true">${chapterNo(i)}</span><span class="kc-case-side-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('')
     + `</ol></nav>`;
 
   let groups = 0;
   const chapter = c => {
     const anchor = chapterAnchor(c.id);
+    const index = data.chapters.indexOf(c);
+    let sub = 0;
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
     const render = (block, extra, attrs = '') => {
-      const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : extra) ?? '';
+      // Numbered cases: a heading of the block is "<chapter>.<n>" (the order of subheadings, table titles and figure titles in the chapter).
+      const num = numbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
+      const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : { ...extra, num }) ?? '';
       // `follows: true` (docs/case-format.md): the block belongs to the block above it and stands one group step away, not a block step.
       return `<div class="kc-case-block kc-case-block--${block.type}${block.follows === true ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
@@ -98,7 +107,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     // with a text of its own (a chapter-intro after the opening statement: Jane's "Le projet", task 11) shows its title
     // like any chapter, right before that text.
     const body = hero && shown.some(block => block.type === 'chapter-intro');
-    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`);
+    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, numbered ? `${chapterNo(index)}. ` : '');
     // Heading order: the hero block carries the page h1, so the hero chapter's h2 follows it.
     if (hero) parts.splice(body ? shown.findIndex(block => block.type === 'chapter-intro') : 1, 0, title);
     const content = parts.join('\n');
@@ -113,7 +122,8 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     if (!dock) return ''; // a caller without the dock setting (a unit test of other blocks) gets no dock
     const chapters = listed.map(c => ({ c, t: pick(c.title, locale) })).filter(({ t }) => t);
     const lang = t => (t.lang ? ` lang="${t.lang}"` : '');
-    const num = i => String(i + 1).padStart(2, '0');
+    // The dock lists the chapters after the menu marker; in a numbered case they keep their number in the whole case.
+    const num = i => String(i + 1 + (numbered ? menuIndex + 1 : 0)).padStart(2, '0');
     const items = chapters.map(({ c, t }, i) => `<li><a class="kc-case-dock-link" href="#${chapterAnchor(c.id)}" data-kc-dock-link="${escapeAttribute(c.id)}"${lang(t)}>`
       + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('');
     const first = chapters[0];
@@ -139,7 +149,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
     // Task 11: up to three tags on the photo (top left, white plates), under it the name and the description of the card
     // (the fields `caseNext` of content/projects.json; the homepage keeps its own description and tags).
-    + nextProjects.map(card => `<li><a class="kc-case-next-card" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
+    + nextProjects.map(card => `<li><a class="kc-case-next-card" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}"${card.internal ? '' : ' target="_blank" rel="noopener noreferrer"'} tabindex="0" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
       + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">`
       + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-plate kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
       + `<span class="kc-case-next-name">${escapeText(tieShortWords(card.title))}</span>${card.description ? `<span class="kc-case-next-desc">${escapeText(tieShortWords(card.description))}</span>` : ''}</a></li>`).join('')

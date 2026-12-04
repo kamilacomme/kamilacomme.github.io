@@ -29,7 +29,7 @@ export const BLOCK_TYPES = {
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
   'image-full': { image: 'I', ratioMobile: 'ratio?', side: 'side?' },
-  'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?' },
+  'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?', slider: 'flag?' },
   // `caption` (task 11): one caption for the whole row, like the caption of an image-pair.
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?', caption: 'L?' },
   // `align: "end"` (task 19): the text stands at the bottom of the frame (docs/case-format.md, "text-image").
@@ -54,13 +54,21 @@ export const BLOCK_TYPES = {
   'columns-3': { items: { kind: 'cards', counts: [3, 6] } },
   'title-table': { title: 'L', rows: 'rows', stacked: 'flag?' },
   'numbered-rows': { items: { kind: 'cards', min: 2, max: 8 }, layout: 'rowlayout?', compact: 'flag?' },
-  'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?' },
+  'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?', plates: 'flag?' },
   'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
-  'track': { label: 'L', stages: 'stages' },
+  // `label` is optional; `grid` (Greenly case, 2026-12-04) lays the stages out in two columns with the dots on top, under the label.
+  'track': { label: 'L?', stages: 'stages', grid: 'flag?' },
+  // Greenly case (2026-12-04): two bars side by side (a time compared: {label, value, max, min?} in the same unit) and a grid of
+  // big figures ({value, label}).
+  // `text` stands in a pair with the title (Greenly 8.2); `photo` (stat-grid) closes the last row of the grid with a photo cell.
+  'stat-bars': { title: 'L', text: 'L?', bars: 'bars' },
+  'stat-grid': { title: 'L', text: 'L?', items: 'stats', photo: 'I?' },
   // Task 11 (docs/case-format.md, "Task 11 blocks"): a plate with a short label and a sentence (the challenge of a project),
   // a heading inside a chapter, a large quotation with its source above it, and a frame beside the anatomy of a prompt.
   'callout': { label: 'L', text: 'L' },
   'subheading': { title: 'L' },
+  // Greenly case (2026-12-04): a plate with a short label, an optional note and an excerpt of rules, a prompt or code, shown word for word.
+  'code-box': { label: 'L?', note: 'L?', code: 'string' },
   // `text` is the English excerpt of a prompt: a plain string, shown word for word with lang="en" in both versions.
   'quote': { source: 'L?', text: 'string' },
   // `plate`: a short label lying on the photo at its top left (the plate of the card tags), instead of a caption under it.
@@ -212,13 +220,36 @@ function checkField(kind, value, where, report, ctx) {
         if (typeof stage.done !== 'boolean') report.add(`${at}.done`, 'must be true or false');
       });
     }
+    case 'bars': {
+      if (!Array.isArray(value) || value.length < 2 || value.length > 4) return report.add(where, 'must be 2 to 4 bars [{"label", "value", "max", "min"?}]');
+      return value.forEach((bar, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(bar)) return report.add(at, 'must be an object {"label", "value", "max", "min"?}');
+        for (const key of Object.keys(bar)) if (!['label', 'value', 'max', 'min'].includes(key)) report.add(at, `unknown field "${key}" in a bar`);
+        checkLocalized(bar.label, `${at}.label`, report);
+        checkLocalized(bar.value, `${at}.value`, report);
+        if (typeof bar.max !== 'number' || !(bar.max > 0)) report.add(`${at}.max`, 'must be a number above 0 (the length of the bar, in the unit shared by all bars)');
+        if (bar.min !== undefined && (typeof bar.min !== 'number' || !(bar.min > 0) || bar.min >= bar.max)) report.add(`${at}.min`, 'must be a number above 0 and under max (the solid part of a range)');
+      });
+    }
+    case 'stats': {
+      if (!Array.isArray(value) || value.length < 2 || value.length > 6) return report.add(where, 'must be 2 to 6 figures [{"value", "label"}]');
+      return value.forEach((item, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(item)) return report.add(at, 'must be an object {"value", "label"}');
+        for (const key of Object.keys(item)) if (!['value', 'label'].includes(key)) report.add(at, `unknown field "${key}" in a figure`);
+        checkLocalized(item.value, `${at}.value`, report);
+        checkLocalized(item.label, `${at}.label`, report);
+      });
+    }
     case 'groups': {
       // compare: two groups, each {label, items}, with the same number of items (the cells of a row lie side by side).
       if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be exactly two groups [{"label", "items"}, {"label", "items"}]');
       value.forEach((group, i) => {
         const at = `${where}[${i}]`;
         if (!isObject(group)) return report.add(at, 'must be an object {"label", "items"}');
-        for (const key of Object.keys(group)) if (!['label', 'items'].includes(key)) report.add(at, `unknown field "${key}" in a group`);
+        for (const key of Object.keys(group)) if (!['label', 'items', 'tone'].includes(key)) report.add(at, `unknown field "${key}" in a group`);
+        if (group.tone !== undefined && !['neutral', 'blue', 'pink'].includes(group.tone)) report.add(`${at}.tone`, 'must be "neutral", "blue" or "pink" (the colour of the plate) or be left out');
         checkLocalized(group.label, `${at}.label`, report);
         checkField({ kind: 'cards', counts: COMPARE_COUNTS }, group.items, `${at}.items`, report, ctx);
       });
@@ -322,6 +353,8 @@ export function validateCaseFormat(data, { id } = {}) {
   if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length >= 2 && data.next.length <= 3 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && new Set(data.next).size === data.next.length)) {
     report.add('next', 'must be a list of two or three different project ids, e.g. ["tour-de-parole", "napoli", "inside-out"]');
   }
+  // `numbering: "chapters"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
+  if (data.numbering !== undefined && data.numbering !== 'chapters') report.add('numbering', 'must be "chapters" or be left out');
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
     for (const locale of LOCALES) if (typeof data.approval[locale] !== 'boolean') report.add(`approval.${locale}`, 'must be true or false');
@@ -369,6 +402,7 @@ export function validateCaseFormat(data, { id } = {}) {
         if (block.compact !== undefined) report.add(`${where}.compact`, 'the compact view is only for the full-width rows (no layout)');
       }
       if (block.type === 'two-columns') {
+        if (block.plates !== undefined && block.mode !== 'compare') report.add(`${where}.plates`, 'plates are only for mode "compare"');
         if (block.title !== undefined && block.mode !== 'list') report.add(`${where}.title`, 'a title is only for mode "list" (mode "compare" has a label on each group)');
         if (block.mode === 'list') {
           if (block.items === undefined) report.add(where, '"items" is required for two-columns with mode "list"');

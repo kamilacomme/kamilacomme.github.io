@@ -65,6 +65,9 @@
 .kc-case-anat-value { margin: 0; text-wrap: pretty; hyphens: manual; }
 .kc-case-anat-name { font-family: var(--font-body); font-size: var(--kc-type-body); line-height: var(--kc-case-caption-line); color: var(--text-muted); }
 .kc-case-anat-value { font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); }
+/* A value is one to three short lines: balanced, so no line is left with one word. WebKit's `pretty` leaves "accent" alone on the last line of
+   "5600 K backlight and a controlled side accent" at 320px (task 14); balance keeps the same number of lines. */
+.kc-case-anat-value { text-wrap: balance; }
 .kc-case-anat-rows + .kc-drawer-row { margin-top: var(--space-3); }
 .kc-case-anat-col[data-kc-fit] > .kc-drawer-row { margin-top: auto; }
 .kc-case-anat-col[data-kc-fit] > .kc-case-anat-rows { margin-bottom: var(--space-3); }

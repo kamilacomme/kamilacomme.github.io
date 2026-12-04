@@ -111,6 +111,11 @@ Checks on the committed site files (macOS, Chrome, development evidence): `conte
 - Checks run: `content:check`, `content:build:check`, `case:publish-check` greenly and jane, 230 hashes, `test:case-format`, `split-check`. Not run: Linux lab, 492 matrix, WebKit.
 - No `sitemap.xml` exists on the site (accepted limitation).
 
+## Case cover on iPad landscape (branch `fix/case-cover-tablet-intro`, 2026-12-04)
+
+- Bug: tablet profile at 1100-1366px, Greenly and Jane cover chapter: the description (chapter-intro) stood 192px above "Le projet" (its margin-top was under `@media (max-width: 1099px)`, the title's was unconditional). Fix `19425a3` in `styles/case-content.css`: the rule follows the profile (tablet at any width; desktop profile only up to 1099px).
+- Audit of the other width conditions near 1099/1100 (file, line, skew): `case-blocks.css` 218 hero 6+6 (max 1099): tablet 1100+ gets the 4+8 landscape hero, coherent, no overlap, different composition from tablet <1100 (design decision for Kamila). `case-next.css` 42/45: tablet 1100+ shows three cards (no skew, cards 329-418px wide). `case-blocks.css` 349/425, `case-greenly.css` 19/80, `case-split.css` 18: already gated by the desktop profile, no skew. Container queries (`kc-chapter`, 40/60/73.5rem) depend on the container, not on the window: no skew. `styles/404.css` 81 already mirrors the profile rule.
+
 ## Task 2 — case format and chapter menu (branch `case-studies/jane-format`, 2026-11-26)
 
 **Status: closed (marked 2026-12-01): the format, the blocks and the chapter menu are in place and the later tasks recorded above build on them (final content `c2e2427`, tasks 01 to 21.3). Not merged or published.** The "Waiting for Kamila" and "Next" lines below are the state of 2026-11-26/27. Plan accepted by Kamila 2026-11-26 with corrections (accepted Jane chapter order, no "Extra generations", draft/publish split, WebP only for frames assigned to chapters with a 15 MB size check before commit, step 0 token inventory).

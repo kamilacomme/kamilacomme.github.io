@@ -136,11 +136,16 @@
 /* A cover chapter that goes on with a text of its own (Jane's "Le projet", task 11): its title follows the opening statement one chapter step below. */
 :root .kc-case-chapter--hero > .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
 
-/* 704-1099, cover chapter: "Le projet" and its text are one pair on one line (item 4, P11). The title carries a chapter step of margin above it
-   (it follows the opening statement); the text gets the same step so that it does not stand far above its title. */
+/* Cover chapter: "Le projet" and its text are one pair on one line (item 4, P11). The title carries a chapter step of margin above it
+   (it follows the opening statement); the text gets the same step so that it does not stand far above its title. The pair is side by side
+   in the tablet profile at ANY width (an iPad in landscape is 1100-1366px) and in the desktop profile from 1080 to 1099px, where the split
+   is not yet on; from 1100px the desktop split stacks the text under the title (case-split.css), so the text keeps its own margin there. */
+@container kc-chapter (min-width: 40rem) {
+  :root[data-kc-profile="tablet"] .kc-case-chapter--hero > .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-chapter); }
+}
 @media (max-width: 1099px) {
   @container kc-chapter (min-width: 40rem) {
-    :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-chapter); }
+    :root[data-kc-profile="desktop"] .kc-case-chapter--hero > .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-chapter); }
   }
 }
 

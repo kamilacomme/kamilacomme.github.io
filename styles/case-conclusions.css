@@ -380,6 +380,7 @@
   background: var(--kc-plate-bg);
 }
 .kc-case-compare--plates .kc-case-compare-row { border-top-color: var(--kc-plate-line); }
+.kc-case-compare--plates :is(.kc-case-text, .kc-case-item-title) { color: var(--text-default);  /* all text on a plate (grey, blue, pink) is Ink; weight tells the title from the text */ }
 .kc-case-compare--plates .kc-case-item-title { color: var(--text-default); line-height: 1.3; } /* the size is the item level (--kc-case-h-item) */
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { padding: var(--space-2) var(--space-3); }
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-compare-list { padding: var(--space-3); }

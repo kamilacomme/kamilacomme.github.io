@@ -78,7 +78,7 @@ const TIED_WORDS = [
 ];
 const HANGING = new RegExp(`(?<=^|[\\s(«“])(${TIED_WORDS.join('|')}|\\p{L}{1,2}) +`, 'giu');
 // A number stays with its unit (50 mm, 5600 K, 20 °).
-const UNIT = /(?<=\d) +(?=(?:mm|cm|km|kg|K|°|%)(?![\p{L}]))/gu;
+const UNIT = /(?<=\d) +(?=(?:mm|cm|km|kg|K|°|%|h|min|s|ms|j|px|pt|Go|Mo|€|\$|£)(?![\p{L}]))/gu;
 export const tieShortWords = str => str.replace(HANGING, '$1\u00A0').replace(UNIT, '\u00A0');
 
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {

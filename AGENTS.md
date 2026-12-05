@@ -116,6 +116,9 @@ Read by every assistant. They override habits, not the safety rules above.
 4. **Tablet is the lowest priority**; desktop and phone come first.
 5. **Tasks from Kamila's chat arrive as text in the chat.** Claude Code cannot see the documents of the Claude project.
 6. **Conditional chain "wider than the field"** (starts only if Kamila decides to widen the fields): desktop 4/8 to 6/6 columns; Sommaire on the left to a black bottom menu with the language; remove the round language button; rework the Navbar; lift the minimum-characters rule. The chain is NOT being executed now.
+7. **Colour on a plate:** all text on a `--surface-muted` plate or any coloured background is `--text-default`; levels differ by weight, not colour (`docs/case-layout-rules.md`, section 3).
+8. **Gap under a heading** is counted from the text under it, so it is the same on every screen (`--kc-case-gap-title` = 24); the text does not scale, so the gap does not.
+9. **Number and unit** are tied by a no-break space (list in `UNIT`, `scripts/content/case-blocks.mjs`); a value at the right of a row never wraps.
 
 ## Known limitations and deferred risks
 

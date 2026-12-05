@@ -1025,7 +1025,7 @@ figure.kc-case-stack { margin: 0; }
   font-size: var(--kc-case-lead-size);
   line-height: var(--kc-case-lead-line);
   letter-spacing: var(--body-track);
-  color: var(--text-muted);
+  color: var(--text-default); /* on a --surface-muted plate all text is Ink (task 5) */
   text-wrap: pretty;
   hyphens: manual;
 }
@@ -1084,7 +1084,7 @@ figure.kc-case-stack { margin: 0; }
 }
 :root[data-kc-profile="mobile"] .kc-case-code-plate { padding: var(--space-2); }
 .kc-case-code-label { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--body-size); line-height: var(--body-line); }
-.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-default); } /* on the --surface-muted plate: Ink */
 .kc-case-code-label + .kc-case-code-pre, .kc-case-code-note + .kc-case-code-pre { margin-top: var(--space-2); }
 .kc-case-code-label + .kc-case-code-note { margin-top: var(--space-1); }
 .kc-case-code-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }

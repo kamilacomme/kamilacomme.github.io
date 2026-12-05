@@ -55,16 +55,19 @@ async function launch() {
 }
 
 // Runs in the page: { role: { min, max, weight, n } } of the elements that take space (hidden ones are skipped).
-const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
+const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
   if (brk) document.querySelectorAll(roles.chapter).forEach(el => { el.style.fontSize = '24px'; });
   if (brk2) document.querySelectorAll('.kc-case-item-title').forEach(el => { el.style.fontWeight = '400'; el.style.fontSize = '16px'; el.style.color = '#666'; });
   if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '20px'; });
   if (brk4) document.querySelectorAll('.kc-case-track > .kc-case-stages .kc-case-item-title').forEach(el => { el.style.fontSize = '16px'; });
+  if (brk6) document.querySelectorAll('.kc-case-bar-value').forEach(el => { el.style.marginRight = '-30px'; });
   if (brk5) document.querySelectorAll('.kc-case-figure').forEach(el => { el.style.minBlockSize = '0'; el.style.blockSize = '110px'; el.querySelectorAll('.kc-case-figure-label').forEach(l => { l.style.fontSize = '20px'; }); });
   const out = {};
   const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
-  const look = el => { const s = getComputedStyle(el); return { size: parseFloat(s.fontSize), weight: +s.fontWeight, lum: lum(s.color) }; };
+  // Task 5: a plate (grey, blue, pink or any filled background) carries Ink text only; weight, not colour, tells the levels apart there.
+  const onPlate = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b && b !== 'transparent' && !/rgba\(.*, 0\)$/.test(b)) return true; } return false; };
+  const look = el => { const s = getComputedStyle(el); return { size: parseFloat(s.fontSize), weight: +s.fontWeight, lum: lum(s.color), plate: onPlate(el) }; };
   // Tiles and cards: nothing of their content leaves their frame.
   out.overflow = [];
   for (const f of document.querySelectorAll('.kc-case-figure, .kc-case-card, .kc-case-compare-row, .kc-case-compare-group, .kc-case-callout, .kc-case-nrow, .kc-case-principle')) {
@@ -79,6 +82,29 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
     const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
     return { text: el.textContent.trim().slice(0, 30), lines: Math.round(el.getBoundingClientRect().height / lh), ws: cs.whiteSpace, nowrap: cs.whiteSpace === 'nowrap' };
   });
+  // Task 5: nothing sticks out of the content column (page margins), and a number never stands apart from its unit.
+  out.bars = [...document.querySelectorAll('.kc-case-bar')].filter(shown).map(b => { const r = b.getBoundingClientRect(), v = b.querySelector('.kc-case-bar-value').getBoundingClientRect(), l = b.querySelector('.kc-case-bar-label').getBoundingClientRect(); return `bar ${r.left | 0}-${r.right | 0} label ${l.left | 0}-${l.right | 0} value ${v.left | 0}-${v.right | 0} vw ${innerWidth} chapter ${[...document.querySelectorAll('.kc-case-chapter')].map(c => c.getBoundingClientRect().right | 0)}`; });
+  out.protrude = [];
+  { const ch = [...document.querySelectorAll('.kc-case-chapter')].filter(shown);
+    if (ch.length) {
+      const limit = Math.max(...ch.map(c => c.getBoundingClientRect().right - parseFloat(getComputedStyle(c).paddingRight)));
+      const skip = el => el.closest('.kc-case-carousel-track, .kc-case-visually-hidden, [hidden], .kc-case-dock, .kc-drawer, nav, pre, code') || getComputedStyle(el).position === 'fixed';
+      for (const el of document.querySelectorAll('.kc-case-chapter *')) {
+        if (!shown(el) || skip(el)) continue;
+        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (!own) continue;
+        const r = el.getBoundingClientRect();
+        if (r.right > limit + 0.5) out.protrude.push(`${(el.className || el.tagName).toString().split(' ')[0]} "${el.textContent.trim().slice(0, 24)}" ${(r.right - limit).toFixed(1)}px past the margin`);
+      }
+    }
+    const walker = document.createTreeWalker(document.querySelector('.kc-case') || document.body, NodeFilter.SHOW_TEXT);
+    out.looseUnits = [];
+    for (let n; (n = walker.nextNode());) {
+      if (n.parentElement.closest('pre, code, script, style')) continue;
+      const m = n.textContent.match(/\d \s?(?:h|min|s|ms|j|px|pt|Go|Mo|€|\$|£|mm|cm|km|kg|K|°|%)(?![\p{L}])/u);
+      if (m) out.looseUnits.push(n.textContent.slice(Math.max(0, m.index - 6), m.index + 10));
+    }
+  }
   // Lead text: size, weight and colour of every paragraph, and the token itself.
   out.profile = document.documentElement.dataset.kcProfile;
   out.leadToken = getComputedStyle(document.documentElement).getPropertyValue('--kc-case-lead-size').trim();
@@ -86,6 +112,8 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
   const leadSel = roles.intro.replace('.kc-case-hero-desc, ', document.documentElement.dataset.kcLayout === 'split' && out.profile === 'desktop' ? '.kc-case-hero-desc, ' : '');
   out.leads = [...document.querySelectorAll(leadSel)].filter(shown).map(look);
   out.mutedLum = (() => { const p = document.createElement('i'); p.style.color = 'var(--text-muted)'; document.body.append(p); const l = lum(getComputedStyle(p).color); p.remove(); return l; })();
+  out.inkLum = (() => { const p = document.createElement('i'); p.style.color = 'var(--text-default)'; document.body.append(p); const l = lum(getComputedStyle(p).color); p.remove(); return l; })();
+  out.platedText = [...document.querySelectorAll('.kc-case-chapter :is(.kc-case-text, .kc-case-intro, .kc-case-callout, .kc-case-code-note)')].filter(shown).filter(el => onPlate(el) && !el.closest('.kc-case-frame, .kc-case-figure-wrap')).filter(el => Math.abs(lum(getComputedStyle(el).color) - out.inkLum) > 0.01).map(el => `${(el.className || el.tagName).toString().split(' ')[0]} "${el.textContent.trim().slice(0, 20)}"`);
   out.bodyLook = (() => { const t = [...document.querySelectorAll('.kc-case-chapter .kc-case-text')].filter(el => !el.closest('.kc-case-text6, .kc-case-principle--closing')).filter(shown)[0]; return t ? look(t) : null; })();
   out.groups = [...document.querySelectorAll('.kc-case-group-label, .kc-case-cardset-title')].filter(shown).map(look);
   // Every item title with a text, by structure: a group name in the same block above it = compact, none = open.
@@ -136,7 +164,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
         const page = await browser.newPage({ viewport: { width, height } });
         await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
-        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5' });
+        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5', brk6: process.env.BREAK === '6' });
         await page.close();
         const label = `${id}${prefix ? ' en' : ' fr'} @${width}`;
         rows.push({ label, m });
@@ -154,7 +182,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
         if (m.chapter && m.sub) step(m.chapter.min, m.sub.max, 'chapter -> subheading');
         if (m.sub && m.item) step(m.sub.min, m.item.max, 'subheading -> item title');
         // (c) an item title as large as the text: told apart by weight and a darker colour
-        for (const it of m.itemLooks) if (it.text && it.size <= it.text.size + 0.01) {
+        for (const it of m.itemLooks) if (it.text && it.size <= it.text.size + 0.01 && !it.plate) {
           ck(it.weight >= 600 && it.weight > it.text.weight, `item title ${it.size}px weight ${it.weight} must be bolder than its text (${it.text.weight}) when it is as large as the text`);
           ck(it.lum < it.text.lum, `item title ${it.size}px must be darker than its text (colour ${it.lum.toFixed(0)} against ${it.text.lum.toFixed(0)})`);
         }
@@ -164,7 +192,8 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
           const sizes = new Set(m.leads.map(x => x.size));
           ck(sizes.size === 1 && [...sizes][0] === parseFloat(m.leadToken), `lead text sizes ${[...sizes].join('/')} must all be the token ${m.leadToken}`);
           ck(m.leads.every(x => x.weight === 400), `lead text must be weight 400`);
-          ck(m.leads.every(x => Math.abs(x.lum - m.mutedLum) < 0.01), `lead text must be the muted text colour`);
+          ck(m.leads.every(x => x.plate || Math.abs(x.lum - m.mutedLum) < 0.01), `lead text must be the muted text colour`);
+          ck(m.leads.every(x => !x.plate || Math.abs(x.lum - m.inkLum) < 0.01), `lead text on a plate must be Ink (--text-default)`);
           if (m.bodyLook) ck(m.leads.every(x => x.size === m.bodyLook.size), `lead text ${[...sizes].join('/')} must equal the running text ${m.bodyLook.size}`);
         }
         // (g) phone ladder
@@ -176,6 +205,11 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
         }
         // (i) a value at the right never breaks onto a second line on a phone (the label at the left wraps instead)
         if (m.profile === 'mobile') for (const v of m.rightValues) ck(v.lines <= 1 && v.nowrap, `value "${v.text}" breaks on a phone (${v.lines} lines, white-space ${v.ws})`);
+        ck(m.platedText.length === 0, `text on a plate is not Ink: ${m.platedText.slice(0, 3).join('; ')}`);
+        if (process.env.DEBUG_BARS && m.bars.length) console.log(id, prefix, width, m.bars.join(' | '));
+        // (j) nothing sticks out of the page margins; (k) a number and its unit are tied by a no-break space
+        ck(m.protrude.length === 0, `text sticks out of the content column: ${m.protrude.slice(0, 3).join('; ')}`);
+        ck(m.looseUnits.length === 0, `number and unit not tied: ${m.looseUnits.slice(0, 3).join(' | ')}`);
         // (h) nothing leaves its tile or card
         ck(m.overflow.length === 0, `text leaves its tile/card: ${m.overflow.slice(0, 3).join('; ')}`);
         // (e) group names: 24 / 20 / 20, weight 600

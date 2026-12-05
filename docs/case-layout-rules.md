@@ -28,6 +28,9 @@ An item title with a text and no group name above it in the same block is an **o
 - One structure = one size. No block sets the size of its own heading.
 - Tiles and cards grow with their text (`min-block-size`, never a fixed height); nothing leaves its frame at 360, 390, 414 and 820 px.
 - No new fonts or colours: weights and colours are the existing tokens.
+- Colour on a plate: all text on a `--surface-muted` plate (callout, code plate, the plates of compare, and any other coloured background) is `--text-default`. The levels there differ by weight (titles 600, text 400), not by colour. `--text-muted` stays for text on the white page.
+- The gap under a heading is counted from the text under it, so it is the same on every screen: `--kc-case-gap-title` = `--space-3` (24) on desktop, tablet and phone. The text does not scale, so the gap does not either.
+- A number and its unit stay together: a no-break space after the number for `mm cm km kg K ° % h min s ms j px pt Go Mo € $ £` (`UNIT` in `scripts/content/case-blocks.mjs`); no general "number + any word" rule (the chains get too long for a phone). A value at the right of a row never wraps; its label at the left shrinks and wraps.
 
 ## 4. Screen priority
 

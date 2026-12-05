@@ -57,7 +57,6 @@
 }
 :root[data-kc-profile="mobile"] {
   /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */
-  --kc-case-gap-title: var(--space-2);
   --kc-case-gap-frame: var(--space-2);
   --kc-case-gap-intro: var(--space-4);
   --kc-case-gap-block: var(--space-8);

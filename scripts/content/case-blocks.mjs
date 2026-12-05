@@ -678,9 +678,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // A mark per stage (a dot and the line to the next one) and its body. Done = filled dot, not done = empty dot; the
       // state is also written for assistive technology. The view comes from the number of stages (trackLayout).
       const view = trackLayout(block.stages);
+      // The stage titles are h4 under the block's own label (h3); a track without a label has none above it, so they are h3 (no skipped level).
+      const level = block.label ? 'h4' : 'h3';
       const items = block.stages.map(stage => `<li class="kc-case-stage"><span class="kc-case-stage-mark"><span class="kc-case-stage-dot" data-done="${stage.done}"></span>`
         + `<span class="kc-case-visually-hidden">${esc(stage.done ? ui.stageDone : ui.stageOpen)}. </span></span>`
-        + `<div class="kc-case-stage-body">${text(stage.title, 'h4', 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
+        + `<div class="kc-case-stage-body">${text(stage.title, level, 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
       return `<div class="kc-case-track kc-case-cols" data-n="${block.stages.length}"${view.horizontal ? ` data-h data-rows="${view.rows}"` : ''}${block.grid ? ' data-grid' : ''}>`
         + `${text(block.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-stages">${items.join('')}</ol></div>`;
     },

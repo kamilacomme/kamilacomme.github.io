@@ -34,6 +34,7 @@ An item title with a text and no group name above it in the same block is an **o
 - Every block of a case page takes its sizes from the case tokens (`--kc-case-*`). The role is chosen by meaning (a section of the page = chapter, a sub-item of a section = subheading, a name inside a block = group), the numbers come from the system. The homepage tokens (`--kc-type-heading-*`, `--kc-type-project-*`) stay only on the cover and its big phrase (`.kc-case-title`, `.kc-case-lead`) until there is one base; `tests/case/hierarchy-check.cjs` turns red on any other use. "Keep exploring": title = chapter level (40 / 32 / 32), card name = subheading (32 / 24 / 24), description 16. The title of the side window = subheading.
 - Code and prompt plates and the side window: text is 16 like the rest of the scale (no 14px). Verbatim prompts are never changed (no no-break spaces inside); the number-and-unit check skips them.
 - Every visible text on a case page has a role from `docs/case-typography-roles.md`; a new block first gets its role in the table; a text without a role does not pass `tests/case/roles-check.cjs`. One size and one role means one line height (16px text: `--body-line` 1.6, no separate lead line).
+- Reports of checks: every report of checks shows the real exit code of the test itself and its pass numbers; chains such as `| tail` that hide the exit code are forbidden (example: split-check was red and it was not visible).
 
 ## 4. Screen priority
 

@@ -220,13 +220,15 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   const n = await p.evaluate(nextBlock);
   const phone = w < 500;
   check(n.isH2 && /^(Continuer à explorer\.|Continue exploring\.)$/.test(n.title) && n.title === (lang === 'fr' ? 'Continuer à explorer.' : 'Continue exploring.'), `${at}: next heading "${n.title}"`);
-  check(n.titleSize === (phone ? 24 : 32), `${at}: next heading ${n.titleSize}px (${phone ? 24 : 32})`);
+  // Task 6 + Kamila 2026-12-05: the heading is the chapter level 40 / 32 / 32, the card name the subheading level 32 / 24 / 24.
+  const deskProfile = await p.evaluate(() => document.documentElement.dataset.kcProfile === 'desktop');
+  check(n.titleSize === (deskProfile ? 40 : 32), `${at}: next heading ${n.titleSize}px (${deskProfile ? 40 : 32})`);
   // Task 13: three cards on a desktop (from 1100px, not a phone), two below 1100px (the third is not shown).
   const wantCards = w >= 1100 && !phone ? 3 : 2;
   check(n.cards.length === wantCards && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/(www\.behance\.net|www\.youtube\.com)\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
   check(n.cards.every(c => near(c.mediaW / c.mediaH, 4 / 3, 0.01) && c.radius === '4px' && c.imgFit === 'cover'), `${at}: next photos are not 4:3 with radius 4 ${JSON.stringify(n.cards.map(c => [c.mediaW, c.mediaH, c.radius]))}`);
   const run = 16; // task 13: the description is Body 16 on every width
-  check(n.cards.every(c => c.nameSize === 24 && c.name), `${at}: next name sizes ${JSON.stringify(n.cards.map(c => c.nameSize))}`);
+  check(n.cards.every(c => c.nameSize === (deskProfile ? 32 : 24) && c.name), `${at}: next name sizes ${JSON.stringify(n.cards.map(c => c.nameSize))}`);
   // Task 11: three tag plates on the photo (top left, 16px in, phone 8; white, radius 4, Label 12 in capitals, Ink), the description under the name at Body 16.
   const off = phone ? 8 : 16;
   check(n.cards.every(c => c.tags.length >= 2 && c.tags.every(t => t.inMedia && t.size === 12 && t.bg === 'rgb(255, 255, 255)' && t.radius === '4px' && t.tt === 'uppercase' && contrast(t.color, t.bg) >= 4.5)), `${at}: next tags ${JSON.stringify(n.cards.map(c => c.tags.map(t => [t.text, t.size, t.bg, t.radius, t.tt])))}`);
@@ -249,12 +251,12 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
     const each = (n.sec.right - n.sec.left - 2 * n.g - (wantCards - 1) * gap) / wantCards;
     check(n.cards.every((c, i) => near(c.top, n.cards[0].top, 1) && near(c.right - c.left, each, 2) && (i === 0 || near(c.left - n.cards[i - 1].right, gap, 1.5))), `${at}: cards are not ${wantCards === 3 ? '4 + 4 + 4' : '6 + 6'} (${JSON.stringify(n.cards.map(c => [c.left, c.right]))}, each ${each})`);
   }
-  // Ladder: chapter step above the block (192, phone 128), heading to cards the title step (24, phone 16), 80 above the Footer.
+  // Ladder: chapter step above the block (192, phone 128), heading to cards the title step (24 on every screen), 80 above the Footer.
   // Kamila 2026-12-04: on a desktop the last block is one block step (96) from "keep exploring"; a tablet and a phone keep the chapter step.
   const desktop = await p.evaluate(() => document.documentElement.dataset.kcProfile === 'desktop');
   const stepNext = phone ? 128 : desktop ? 96 : 192;
   check(near(n.titleBox.top - n.lastBottom, stepNext, 1.5), `${at}: last chapter to "keep exploring" ${(n.titleBox.top - n.lastBottom).toFixed(1)} (${stepNext})`);
-  check(near(n.cards[0].top - n.titleBox.bottom, phone ? 16 : 24, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (${phone ? 16 : 24})`);
+  check(near(n.cards[0].top - n.titleBox.bottom, 24, 1.5), `${at}: heading to cards ${(n.cards[0].top - n.titleBox.bottom).toFixed(1)} (24 on every screen: --kc-case-gap-title)`);
   check(near(n.footerTop - Math.max(...n.cards.map(c => c.bottom)), 80, 1.5), `${at}: cards to the Footer ${(n.footerTop - Math.max(...n.cards.map(c => c.bottom))).toFixed(1)} (80)`);
   if (split && w >= 1100) {
     check(near(n.sec.left, 0, 1) && near(n.cards[0].left, n.g, 1.5) && near(n.cards.at(-1).right, n.W - n.g, 1.5), `${at}: in the split layout the block is not 12 columns wide (${n.cards[0].left}-${n.cards.at(-1).right}, margin ${n.g})`);

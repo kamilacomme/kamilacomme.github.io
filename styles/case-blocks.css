@@ -466,7 +466,7 @@
    thirds). */
 .kc-ai-step + .kc-ai-step { margin-block-start: var(--space-4); }
 .kc-ai-prompt {
-  /* Inter 14 on a muted surface; line breaks of the prompt are kept. */
+  /* Inter 16 (text role) on a muted surface; line breaks of the prompt are kept. */
   margin: 0;
   box-sizing: border-box;
   max-inline-size: 40rem;
@@ -475,8 +475,8 @@
   background: var(--surface-muted);
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--kc-type-body);
-  line-height: var(--kc-case-caption-line);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   letter-spacing: var(--body-track);
   color: var(--text-default);
   white-space: pre-wrap;

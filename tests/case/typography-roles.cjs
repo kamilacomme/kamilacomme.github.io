@@ -16,9 +16,7 @@ const ROLES = {
   caption:   { size: [14, 14, 14], weight: 400, lh: [1.5], colors: [MUTED] },           // --kc-case-caption-line, for 14px
   // Role "interface 14" (Kamila 2026-12-05): Sommaire list, tabs of the AI episode, chapter dock, back link. One size, one line.
   ui14:      { size: [14, 14, 14], weight: [400, 500, 600], lh: [1.3], colors: [INK, MUTED, WHITE] },
-  // Open decision of Kamila: kept at its present value (so that a drift is still caught) and printed on every run.
-  'pending-ai-prompt': { size: [14, 14, 14], weight: 400, lh: [1.5], colors: [INK], pending: 'prompt text in the AI episode step (side window) 14px at line 1.5, found by the test' },
-  'pending-ai-tab-num': { size: [12, 12, 12], weight: 500, lh: [1.3], colors: [INK, MUTED], pending: 'tab number of the AI episode 12px/500 at line 1.3' },
+  // (No open decisions at the moment: a role with `pending: '...'` keeps a present value and is printed on every run.)
 };
 // First matching selector wins; an optional third item limits the entry to one profile (mobile / tablet / desktop). Shared shell (Navbar, language switch, Footer #contact, the scroll cursor) has its own owners and is skipped.
 const SKIP = ['.kc-responsive-nav', '.kc-language-switch', '#contact', '.kc-case-cursor', '.kc-case-visually-hidden', '.kc-drawer-close', '.kc-case-dock-arrow', 'dialog:not([open])'];
@@ -32,11 +30,9 @@ const DICTIONARY = [
   ['.kc-case-group-label', 'group'],
   ['.kc-case-item-title, .kc-case-bar-value, .kc-case-principle-title', 'item'],
   ['.kc-case-callout-label, .kc-case-code-label', 'text-strong'],
-  ['.kc-case-text, .kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-next-desc, .kc-case-bar-label, .kc-case-figure-label, .kc-case-anat-value, .kc-case-swatch-role, .kc-case-table-name, .kc-case-table-value, .kc-case-nrow-num, .kc-case-code-note, .kc-case-code-pre code, .kc-acc-row, .kc-acc-row span, .kc-case-stat-desc', 'text'],
-  ['.kc-case-label, .kc-case-plate, .kc-case-side-title, .kc-case-dock-title, .kc-case-dock-lang, .kc-case-dock-lang span, .kc-case-quote-source, .kc-compare-tag, .kc-case-tags li, .kc-case-tags button', 'label'],
-  ['.kc-ai-prompt', 'pending-ai-prompt'],
+  ['.kc-case-text, .kc-ai-prompt, .kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-next-desc, .kc-case-bar-label, .kc-case-figure-label, .kc-case-anat-value, .kc-case-swatch-role, .kc-case-table-name, .kc-case-table-value, .kc-case-nrow-num, .kc-case-code-note, .kc-case-code-pre code, .kc-acc-row, .kc-acc-row span, .kc-case-stat-desc', 'text'],
+  ['.kc-case-label, .kc-case-plate, .kc-case-side-title, .kc-case-ai-tab-num, .kc-case-dock-title, .kc-case-dock-lang, .kc-case-dock-lang span, .kc-case-quote-source, .kc-compare-tag, .kc-case-tags li, .kc-case-tags button', 'label'],
   ['.kc-case-caption, .kc-case-pair-caption, .kc-case-swatch-name, .kc-case-swatch-code, .kc-case-anat-name', 'caption'],
-  ['.kc-case-ai-tab-num', 'pending-ai-tab-num'],
   ['.kc-case-side-name, .kc-case-side-num, .kc-case-ai-tab span, .kc-case-hero-back, .kc-case-dock-bar *, .kc-case-dock-sheet *', 'ui14'],
 ];
 module.exports = { ROLES, DICTIONARY, SKIP, INK, MUTED, WHITE };

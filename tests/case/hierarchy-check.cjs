@@ -55,7 +55,7 @@ async function launch() {
 }
 
 // Runs in the page: { role: { min, max, weight, n } } of the elements that take space (hidden ones are skipped).
-const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
+const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6, brk7 }) => {
   if (brk) document.querySelectorAll(roles.chapter).forEach(el => { el.style.fontSize = '24px'; });
   if (brk2) document.querySelectorAll('.kc-case-item-title').forEach(el => { el.style.fontWeight = '400'; el.style.fontSize = '16px'; el.style.color = '#666'; });
   if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '20px'; });
@@ -84,6 +84,17 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
   });
   // Task 5: nothing sticks out of the content column (page margins), and a number never stands apart from its unit.
   out.bars = [...document.querySelectorAll('.kc-case-bar')].filter(shown).map(b => { const r = b.getBoundingClientRect(), v = b.querySelector('.kc-case-bar-value').getBoundingClientRect(), l = b.querySelector('.kc-case-bar-label').getBoundingClientRect(); return `bar ${r.left | 0}-${r.right | 0} label ${l.left | 0}-${l.right | 0} value ${v.left | 0}-${v.right | 0} vw ${innerWidth} chapter ${[...document.querySelectorAll('.kc-case-chapter')].map(c => c.getBoundingClientRect().right | 0)}`; });
+  // Task 6: in a block the heading is larger than the text under it (pairs, outermost first).
+  out.pairs = [];
+  { const PAIRS = [['.kc-case-next-title', '.kc-case-next-name'], ['.kc-case-next-name', '.kc-case-next-desc'], ['.kc-drawer-title', '.kc-drawer-body .kc-case-text, .kc-drawer-body p, .kc-drawer-body li']];
+    const sz = el => { const c = getComputedStyle(el); return { size: parseFloat(c.fontSize), weight: +c.fontWeight, lum: lum(c.color) }; };
+    if (brk7) document.querySelectorAll('.kc-case-next-title').forEach(el => { el.style.fontSize = getComputedStyle(document.querySelector('.kc-case-next-name') || el).fontSize; });
+    for (const [a, b] of PAIRS) {
+      const A = document.querySelector(a), B = document.querySelector(b);
+      if (A && B) out.pairs.push({ a, b, A: sz(A), B: sz(B) });
+    }
+  }
+  out.names = [...document.querySelectorAll('.kc-case-next-name')].filter(shown).map(e => { const c = getComputedStyle(e); return `${e.textContent.trim().slice(0, 28)}:${Math.round(e.getBoundingClientRect().height / parseFloat(c.lineHeight))}l${e.scrollWidth > e.clientWidth + 1 ? ' CLIPPED' : ''}`; });
   out.protrude = [];
   { const ch = [...document.querySelectorAll('.kc-case-chapter')].filter(shown);
     if (ch.length) {
@@ -155,6 +166,16 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
   return out;
 };
 
+// Task 6: the blocks of a case page take their sizes from the case tokens (--kc-case-*). The tokens of the homepage (--kc-type-heading-*,
+// --kc-type-project-*) are allowed only for the cover and its big phrase (.kc-case-title, .kc-case-lead; case-lead.css) until there is one base.
+for (const f of fs.readdirSync(path.join(__dirname, '../../styles')).filter(n => /^case.*\.css$/.test(n) && n !== 'case-lead.css')) {
+  fs.readFileSync(path.join(__dirname, '../../styles', f), 'utf8').split('\n').forEach((line, i, all) => {
+    if (!/font-size:\s*var\(--kc-type-(heading|project)-/.test(line)) return;
+    const ctx = all.slice(Math.max(0, i - 8), i + 1).join(' ');
+    if (!/\.kc-case-title|\.kc-case-lead\b/.test(ctx)) failures.push(`styles/${f}:${i + 1} uses a homepage token for a case block: ${line.trim().slice(0, 90)}`);
+  });
+}
+
 (async () => {
   const server = await startServer();
   const browser = await launch();
@@ -164,7 +185,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
         const page = await browser.newPage({ viewport: { width, height } });
         await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
-        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5', brk6: process.env.BREAK === '6' });
+        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5', brk6: process.env.BREAK === '6', brk7: process.env.BREAK === '7' });
         await page.close();
         const label = `${id}${prefix ? ' en' : ' fr'} @${width}`;
         rows.push({ label, m });
@@ -206,7 +227,14 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6 }) => {
         // (i) a value at the right never breaks onto a second line on a phone (the label at the left wraps instead)
         if (m.profile === 'mobile') for (const v of m.rightValues) ck(v.lines <= 1 && v.nowrap, `value "${v.text}" breaks on a phone (${v.lines} lines, white-space ${v.ws})`);
         ck(m.platedText.length === 0, `text on a plate is not Ink: ${m.platedText.slice(0, 3).join('; ')}`);
+        if (process.env.DEBUG_BARS) console.log(id, prefix, width, m.pairs.map(q => q.a + ' ' + q.A.size + '/' + q.B.size).join(' ; '), m.names.join(' | '));
         if (process.env.DEBUG_BARS && m.bars.length) console.log(id, prefix, width, m.bars.join(' | '));
+        // (l) block heading > the text under it, by at least ~20% (equal only at weight 600+ and a darker colour)
+        for (const q of m.pairs) {
+          const drop = (q.A.size - q.B.size) / q.A.size;
+          const allowed = q.A.size === q.B.size && q.A.weight >= 600 && q.A.lum < q.B.lum;
+          ck(allowed || drop >= 0.16, `${q.a} ${q.A.size}px is not larger enough than ${q.b} ${q.B.size}px (step ${(drop * 100).toFixed(1)}%)`);
+        }
         // (j) nothing sticks out of the page margins; (k) a number and its unit are tied by a no-break space
         ck(m.protrude.length === 0, `text sticks out of the content column: ${m.protrude.slice(0, 3).join('; ')}`);
         ck(m.looseUnits.length === 0, `number and unit not tied: ${m.looseUnits.slice(0, 3).join(' | ')}`);

@@ -119,6 +119,12 @@ Read by every assistant. They override habits, not the safety rules above.
 7. **Colour on a plate:** all text on a `--surface-muted` plate or any coloured background is `--text-default`; levels differ by weight, not colour (`docs/case-layout-rules.md`, section 3).
 8. **Gap under a heading** is counted from the text under it, so it is the same on every screen (`--kc-case-gap-title` = 24); the text does not scale, so the gap does not.
 9. **Number and unit** are tied by a no-break space (list in `UNIT`, `scripts/content/case-blocks.mjs`); a value at the right of a row never wraps.
+10. **Role first, then numbers.** Choose the role of a block by meaning, then take the numbers from the system, then check on screen. Never fit the role to the old numbers.
+11. **Case tokens only.** Every block of a case page takes its sizes from `--kc-case-*`. The homepage tokens (`--kc-type-heading-*`, `--kc-type-project-*`) only on the cover and its phrase, until there is one base (`docs/case-layout-rules.md`, section 3).
+12. **New or changed block:** a "was -> now" table for phone, tablet and desktop, and the test "the heading is larger than the text under it" on every screen.
+13. **One stable proposal.** If the earlier one was wrong, first say exactly what was wrong.
+14. **Kamila is a visual person.** When mentioning a block or "before/after", show a picture on real texts and styles; name elements as they look on the page, not by names from the code.
+15. **Never claim "unused / not connected" about code without checking the built pages** `cases/*/index.html`.
 
 ## Known limitations and deferred risks
 

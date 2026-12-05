@@ -692,3 +692,5 @@ The Phase 2 branch `phase-2/css-js-extraction` and original Phase 0–1 baseline
 Commit of the second part (Greenly and the shared files): `9099420`.
 
 **Heading hierarchy, task 4 (2026-12-05, Kamila: phone scale variant B; commit `62c5d09`, branch `case-studies/heading-hierarchy`, not merged; tests NOT run by her order).** Phone chapter/subheading/group 28/22/22 -> 32/24/20 in `styles/case-tokens.css`; `.kc-case-bar-value` is `white-space: nowrap`; `tests/case/hierarchy-check.cjs` expects 32/24/20/16 and checks right-hand values do not wrap; `docs/case-layout-rules.md` updated.
+
+**Heading hierarchy, task 5 (2026-12-05 19:10, Kamila; commit `a30463d`, branch `case-studies/heading-hierarchy`, not merged).** `UNIT` in `case-blocks.mjs` also ties h, min, s, ms, j, px, pt, Go, Mo, EUR, USD, GBP; Ink on plates (callout, code note, compare plates); `--kc-case-gap-title` is 24 on every screen (phone override removed); `hierarchy-check.cjs` checks margins, loose units, Ink on plates (BREAK=6 proves the margin check). Open: example page lead word "at the two rock-contact" is 1.9px past the margin at 360 (tie chain from before this task).

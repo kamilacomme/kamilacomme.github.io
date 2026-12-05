@@ -96,8 +96,8 @@
     padding: var(--space-1) 12px;
     border-bottom: 1px solid var(--border-subtle);
     font-family: var(--font-body);
-    font-size: var(--kc-type-body);
-    line-height: 1.3;
+    font-size: var(--kc-case-ui-size);
+    line-height: var(--kc-case-ui-line);
     color: var(--text-muted);
     text-decoration: none;
   }
@@ -111,7 +111,7 @@
     padding-inline: 12px;
     font-family: var(--font-body);
     font-size: var(--label-size);
-    line-height: 18px;
+    line-height: var(--label-line);
     letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--text-muted);
@@ -190,9 +190,9 @@
     border-bottom: 1px solid var(--border-subtle);
     background: none;
     font-family: var(--font-body);
-    font-size: var(--kc-type-body);
+    font-size: var(--kc-case-ui-size);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: var(--kc-case-ui-line);
     text-align: start;
     color: var(--text-muted);
     cursor: pointer;

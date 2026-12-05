@@ -131,7 +131,7 @@ Read by every assistant. They override habits, not the safety rules above.
 
 Current accepted/deferred items, verified at publication:
 
-- One base of site styles (the homepage tokens on the cover and its phrase, the 14px texts outside the scale: captions, Sommaire list, AI tabs, chapter dock) is deferred; the roles table `docs/case-typography-roles.md` lists them as caption / pending roles.
+- One base of site styles (the homepage tokens on the cover and its phrase, the 14px texts outside the scale: captions, Sommaire list, AI tabs, chapter dock) is a mandatory task, ranked above the "wider than the field" chain (`docs/shared-style-base-task.md`); the roles table `docs/case-typography-roles.md` lists them as caption / pending roles.
 - The fixed 44×44 language switcher can overlap content at exceptionally short heights; accepted without a correction.
 - A duplicate document fetch in generated `support.js` remains deferred because its source package is absent and editor/preview behavior could not be validated safely.
 - Final controlled Lighthouse median budgets passed, but one English mobile LCP sample exceeded its median ceiling. This is lab data, not field performance.

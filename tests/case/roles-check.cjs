@@ -41,7 +41,7 @@ const collect = ({ dictionary, skip, brk }) => {
   if (brk === '2') { const t = document.querySelector('main .kc-case-text'); if (t) { t.classList.remove('kc-case-text'); t.classList.add('kc-case-forgotten'); } }
   const out = [];
   const seen = new Set();
-  const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (!n.textContent.trim()) continue;
     const el = n.parentElement;
@@ -70,6 +70,13 @@ const collect = ({ dictionary, skip, brk }) => {
       const res = await page.goto(`${server.base}/${lang}cases/${id}/`, { waitUntil: 'load' });
       if (!res || !res.ok()) continue;
       await page.waitForTimeout(300);
+      // Reveal what is hidden until used: the chapter dock and its list, then the side window ("Keep exploring" opener).
+      await page.evaluate(() => window.scrollTo(0, Math.round(document.documentElement.scrollHeight * 0.4)));
+      await page.waitForTimeout(250);
+      const dockBtn = page.locator('[data-kc-dock-open]:visible').first();
+      if (await dockBtn.count()) { await dockBtn.click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(250); }
+      const drawerBtn = page.locator('.kc-drawer-open:visible, [data-kc-drawer-open]:visible').first();
+      if (await drawerBtn.count()) { await drawerBtn.click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(450); }
       const { profile, items } = await page.evaluate(collect, { dictionary: DICTIONARY, skip: SKIP, brk: BREAK });
       const idx = PROFILE[profile];
       const groups = {};

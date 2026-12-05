@@ -9,7 +9,7 @@
 //   the shared gutter and the 1584px ceiling does not apply; the top of the cover photo is the top of the first tag (the title at a
 //   height of 760 or less); the photo is 100svh - top - 128 high; the opening statement is 64px under it and its first line is on the
 //   first screen; the spacing ladder (title 24 intro, intro 64 frame, block 96 block, chapter 128 chapter, also after the six
-//   learnings); lead 40px, lead text 16px (one token at every width) at line 1.5 and at most 48em; the Navbar is white and on top in every
+//   learnings); lead 40px, lead text 16px (one token at every width) at line 1.6 (--body-line) and at most 48em; the Navbar is white and on top in every
 //   place (also over the Footer, pill readable); no bottom dock; the chapter links are real anchors with aria-current and a visible
 //   focus; the AI episodes are four tabs under 1600 (ARIA roles, arrows, Home / End) and a 2 x 2 grid from 1600, switching with the
 //   width without a reload; Problem and Method are text; six learnings 2 x 3 without numbers; the outcome tables 4 + 4 columns;
@@ -314,7 +314,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(firstLine.bottom <= firstLine.H, `${at}: the first line of the opening statement ends at ${firstLine.bottom} below the window (${firstLine.H})`);
   check(m.titleSize === 40 && m.lead.size === 40, `${at}: page title ${m.titleSize}px, lead ${m.lead.size}px (both 40 at every height, task 13 item 34)`);
   const run = 16; // task 3 (2026-12-05): one lead token, 16 (the body size) at every width
-  check(m.descSize === run && near(m.descLine / m.descSize, 1.5, 0.01), `${at}: description ${m.descSize}px / ${(m.descLine / m.descSize).toFixed(2)} (${run}px / 1.5)`);
+  check(m.descSize === run && near(m.descLine / m.descSize, 1.6, 0.01), `${at}: description ${m.descSize}px / ${(m.descLine / m.descSize).toFixed(2)} (${run}px / 1.6)`);
   check(m.sideVisible, `${at}: the chapter list is hidden`);
   check(m.nav.top === 0 && /rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(m.nav.bg), `${at}: Navbar top ${m.nav.top}, background ${m.nav.bg}`);
   check(!m.dockShown && m.dockDisplay === 'none', `${at}: the dock is there (display ${m.dockDisplay})`);
@@ -325,7 +325,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(b.outside.length === 0, `${at}: content outside the 8 columns: ${b.outside.slice(0, 4).join('; ')}`);
   check(b.wide && near(b.wide.width, b.eight, 2) && near(b.wide.left, b.left, 1.5), `${at}: wide photo ${JSON.stringify(b.wide)}, expected width ${b.eight.toFixed(1)}`);
   for (const key of ['intro']) for (const s of b.sizes[key]) {
-    check(s.size === run && near(s.line, 1.5, 0.01), `${at}: ${key} ${s.size}px / ${s.line.toFixed(2)} (${run}px / 1.5)`);
+    check(s.size === run && near(s.line, 1.6, 0.01), `${at}: ${key} ${s.size}px / ${s.line.toFixed(2)} (${run}px / 1.6)`);
     check(near(s.width, b.eight, 2), `${at}: ${key} is ${s.width.toFixed(0)}px wide, not the 8 columns (${b.eight.toFixed(0)}; no 48em stop since task 13)`);
   }
   check(b.sizes.intro.length > 0, `${at}: no chapter intro found`);
@@ -362,7 +362,7 @@ async function desktopChecks(browser, lang, [w, h]) {
       overflow: col.scrollHeight - col.clientHeight, navTop: r(nav).top, above: Math.max(r(desc).bottom, r(h1).bottom, tags && getComputedStyle(tags).display !== 'none' ? r(tags).bottom : 0), listBottom: r(list).bottom, colBottom: r(col).bottom };
   });
   check(toc.text === (lang === 'fr' ? 'Sommaire' : 'Contents') && toc.tag === 'P' && toc.labelledBy && toc.navLabel === null, `${at}: the list name ${JSON.stringify([toc.text, toc.tag, toc.labelledBy, toc.navLabel])}`);
-  check(toc.size === '12px' && toc.line === '18px' && toc.upper === 'uppercase' && near(parseFloat(toc.track), 0.48, 0.02) && toc.mb === '8px' && toc.pl === '12px' && toc.pr === '12px', `${at}: the list name style ${JSON.stringify([toc.size, toc.line, toc.upper, toc.track, toc.mb, toc.pl, toc.pr])}`);
+  check(toc.size === '12px' && near(parseFloat(toc.line), 20.04, 0.05) && toc.upper === 'uppercase' && near(parseFloat(toc.track), 0.48, 0.02) && toc.mb === '8px' && toc.pl === '12px' && toc.pr === '12px', `${at}: the list name style ${JSON.stringify([toc.size, toc.line, toc.upper, toc.track, toc.mb, toc.pl, toc.pr])}`);
   check(toc.linkPl === '12px' && toc.linkPr === '12px' && near(toc.linkW, toc.listW, 1), `${at}: rows ${toc.linkPl}/${toc.linkPr} in, width ${toc.linkW} of ${toc.listW}`);
   check(contrast(toc.color, 'rgb(255, 255, 255)') >= 4.5, `${at}: the list name colour ${toc.color}`);
   check(toc.navHeadings === 0 && toc.h1s === 1, `${at}: the list name is a heading (${toc.navHeadings}) or h1 count changed (${toc.h1s})`);

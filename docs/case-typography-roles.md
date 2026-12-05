@@ -18,13 +18,16 @@ Sizes are desktop / tablet / phone (profile in `<html data-kc-profile>`). Ink = 
 | label | 12 / 12 / 12 | 400, capitals | 1.67 (`--label-line`) | Ink, Muted or white | `--label-size` | tags, plates, column labels, quote source |
 | caption | 14 / 14 / 14 | 400 | 1.5 (`--kc-case-caption-line`, for 14px) | Muted | `--kc-case-caption-line` | captions, swatch name and code |
 
-Open decisions of Kamila (kept at their present value by the test and printed on every run; each is a visible change if replaced):
+| interface 14 | 14 / 14 / 14 | 400, 500 or 600 | 1.3 (`--kc-case-ui-line`, 18.2px) | Ink, Muted or white | `--kc-case-ui-size`, `--kc-case-ui-line` | the Sommaire list (desktop), tabs of the AI episode, the chapter dock bar, list and its hire button, the back link |
+
+Decision of Kamila (2026-12-05): the small interface texts are one role with one line, 1.3. The passport label of the cover on a phone is a normal label (12 / `--label-line`); so is the "Sommaire" title and the "EN" button of the dock. Icon buttons and the close cross of the side window (`.kc-drawer-close`, the dock arrow) are icons, not text, and are outside the check.
+
+Open (kept at its present value by the test and printed on every run; replacing any is a visible change):
 
 | Pending role | Now | Would be |
 | --- | --- | --- |
-| passport label of the cover, phone only (`.kc-case-chapter--hero .kc-case-principle-title`) | 12px, line 18px (1.5) | label 1.67 (20px) |
-| side contents list "Sommaire" (`.kc-case-side-*`, desktop) | 14px, line 1.3 | 16 / 1.6 (text) |
-| tab of the AI episode (`.kc-case-ai-tab`) | 14px/500, line 1.3; number 12px/500 | 16 / 1.6 or 12 / 1.67 |
+| tab number of the AI episode (`.kc-case-ai-tab-num`) | 12px/500, line 1.3 | label 12 / 1.67 or interface 14 |
+| prompt text in the AI episode step, side window (`.kc-ai-prompt`) | 14px, line 1.5, Ink | text 16 / 1.6 (found by the test on 2026-12-05) |
 
-Outside the table by design: the shared Navbar, the language switch, the Footer (`#contact`), the scroll cursor, the chapter dock, dialogs (own owners, see `AGENTS.md`).
+Outside the table by design: the shared Navbar, the language switch, the Footer (`#contact`), the scroll cursor, dialogs (own owners, see `AGENTS.md`).
 Rules: all text on a coloured plate is Ink and levels differ by weight (`docs/case-layout-rules.md`, section 3); the heading is larger than the text under it.

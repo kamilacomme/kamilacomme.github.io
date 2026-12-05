@@ -31,6 +31,12 @@
   --kc-case-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 :root {
+  /* Role "interface 14" (Kamila 2026-12-05): the small interface texts of a case page - the Sommaire list, the tabs of the AI episode, the chapter
+     dock and the back link. One size, one line (18px at 14px). Table: docs/case-typography-roles.md. */
+  --kc-case-ui-size: 0.875rem;
+  --kc-case-ui-line: 1.3;
+}
+:root {
   /* Heading hierarchy of the case pages (task of 2026-12-05, Kamila; docs/case-layout-rules.md): chapter > subheading >
      item title > running text (16), on every screen. One level = one token = one place in the code: no block sets the size of its own
      heading. The chapter takes the values of --kc-type-project-*; weights 700 / 700 / 600 (--fw-semibold). The big figure

@@ -153,7 +153,8 @@
   min-height: 44px;
   margin-top: -12px;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--kc-case-ui-size);
+  line-height: var(--kc-case-ui-line);
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -804,7 +805,7 @@ figure.kc-case-stack { margin: 0; }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-principle-title {
     margin: 0 0 var(--space-1);
-    font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: 18px;
+    font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: var(--label-line);
     letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-muted);
   }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-text { margin: 0; font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); }

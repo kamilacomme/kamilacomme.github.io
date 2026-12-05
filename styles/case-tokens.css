@@ -38,7 +38,7 @@
   --kc-case-h-chapter: 40px;
   --kc-case-h-sub: 32px;
   --kc-case-h-item: 20px;  /* open item (2026-12-05, task 3): the title of one item with a text and no group name above it; 20 / 20 / 16 */
-  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 22 (phone: the subheading), weight 600 */
+  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 20, weight 600 */
   /* Compact item (2026-12-05): the title of an item inside a named block (compare, track, cardset) is the size of the text, 16, told
      apart by its weight (600) and its colour; the same on every screen. */
   --kc-case-h-item-compact: 16px;
@@ -50,9 +50,9 @@
   --kc-case-h-group: 20px;
 }
 :root[data-kc-profile="mobile"] {
-  --kc-case-h-chapter: 28px;  /* phone ladder 28 / 22 / 22 / 16 (task 3 edition 3, Kamila 2026-12-05) */
-  --kc-case-h-sub: 22px;
-  --kc-case-h-group: var(--kc-case-h-sub);
+  --kc-case-h-chapter: 32px;  /* phone ladder 32 / 24 / 20 / 16 (task 4, variant B like the tablet, Kamila 2026-12-05) */
+  --kc-case-h-sub: 24px;
+  --kc-case-h-group: 20px;
   --kc-case-h-item: 16px;  /* the item is told apart from the text by weight 600 and the Ink colour */
 }
 :root[data-kc-profile="mobile"] {

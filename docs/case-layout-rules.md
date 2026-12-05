@@ -6,9 +6,9 @@ Decisions of Kamila. Earlier versions (v1.0-v1.5) lived outside the repository (
 
 | Role | Size | Weight / colour | Token |
 | --- | --- | --- | --- |
-| Chapter title | 40 / 32 / 28 | 700, text-default | `--kc-case-h-chapter` |
-| Subheading | 32 / 24 / 22 | 700, text-default | `--kc-case-h-sub` |
-| Group name (compare group, track label, cardset title) | 24 / 20 / 22 | 600, text-default | `--kc-case-h-group` (phone = the subheading) |
+| Chapter title | 40 / 32 / 32 | 700, text-default | `--kc-case-h-chapter` |
+| Subheading | 32 / 24 / 24 | 700, text-default | `--kc-case-h-sub` |
+| Group name (compare group, track label, cardset title) | 24 / 20 / 20 | 600, text-default | `--kc-case-h-group` |
 | Open item (title of one item with a text, no group name above it) | 20 / 20 / 16 | 600, text-default | `--kc-case-h-item` |
 | Compact item (title under a group name) | 16 / 16 / 16 | 600, text-default | `--kc-case-h-item-compact` |
 | Lead text (chapter intro, `text-6`, callout, description in the fixed column, "Prochaines étapes" in the split layout) | 16 / 16 / 16 | 400, text-muted | `--kc-case-lead-size`, line 1.5 |
@@ -23,7 +23,7 @@ An item title with a text and no group name above it in the same block is an **o
 ## 3. Invariants
 
 - Chapter > subheading > item >= text, on every screen. A title is never smaller than its own text (equal only at weight 600 and a darker colour).
-- The step between neighbouring sizes is at least about 20% (phone: 28 > 22 > 16 is 21% and 27%).
+- The step between neighbouring sizes is at least about 20% (phone: 32 > 24 is 25%, 24 > 20 is 16.7% like the tablet and accepted, 20 > 16 is 20%).
 - Lead text is not larger than the subheading.
 - One structure = one size. No block sets the size of its own heading.
 - Tiles and cards grow with their text (`min-block-size`, never a fixed height); nothing leaves its frame at 360, 390, 414 and 820 px.

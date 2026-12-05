@@ -353,8 +353,9 @@ export function validateCaseFormat(data, { id } = {}) {
   if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length >= 2 && data.next.length <= 3 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && new Set(data.next).size === data.next.length)) {
     report.add('next', 'must be a list of two or three different project ids, e.g. ["tour-de-parole", "napoli", "inside-out"]');
   }
-  // `numbering: "chapters"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
-  if (data.numbering !== undefined && data.numbering !== 'chapters') report.add('numbering', 'must be "chapters" or be left out');
+  // `numbering: "all"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
+  // `numbering: "chapters"`: only the chapters are numbered ("01" in a muted element before the title). Left out: no numbers, the cover is "00" (Jane).
+  if (data.numbering !== undefined && data.numbering !== 'all' && data.numbering !== 'chapters') report.add('numbering', 'must be "all", "chapters" or be left out');
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
     for (const locale of LOCALES) if (typeof data.approval[locale] !== 'boolean') report.add(`approval.${locale}`, 'must be true or false');

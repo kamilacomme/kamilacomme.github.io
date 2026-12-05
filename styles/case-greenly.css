@@ -43,8 +43,6 @@
 /* ---------- Headings ----------
    Titles inside a chapter are one step under the chapter title (32, phone 24). Cut to the cap height above and the baseline below, so that
    a spacing token is the visible distance (heading to its text 24, heading to what it heads 48). */
-.kc-case-subhead, .kc-case-ttable-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-subhead, :root[data-kc-profile="mobile"] .kc-case-ttable-title { font-size: var(--kc-type-project-mobile); }
 @supports (text-box: trim-both cap alphabetic) {
   .kc-case-subhead, .kc-case-stat-title, .kc-case-ttable-title { text-box: trim-both cap alphabetic; }
   .kc-case-block--subheading + .kc-case-block--text-6 .kc-case-text:first-child,

@@ -175,7 +175,6 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-fit] .kc-case-table-value { text-align: right; }
 
   /* ---------- AI episodes: four tabs below 1600px, a 2 x 2 grid from it ---------- */
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai-title { font-size: var(--kc-type-project-mobile); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

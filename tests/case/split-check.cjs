@@ -495,7 +495,7 @@ async function aiChecks(browser, lang) {
   check(lefts.length === 2 && tops.length === 2, `${at} 1600: the episodes are not 2 x 2 (${lefts.length} columns, ${tops.length} rows)`);
   check(s.rects.every(r => near(r.w, s.rects[0].w, 1)) && near(s.rects[0].h, s.rects[1].h, 2) && near(s.rects[2].h, s.rects[3].h, 2), `${at} 1600: the 2 x 2 cells are not equal ${JSON.stringify(s.rects)}`);
   const t1 = await p.evaluate(() => [...document.querySelectorAll('.kc-ai-title')].map(e => ({ size: parseFloat(getComputedStyle(e).fontSize), shown: e.getBoundingClientRect().width > 2 })));
-  check(t1.every(t => t.size === 24 && t.shown), `${at} 1600: episode titles ${JSON.stringify(t1)} (24, shown)`);
+  check(t1.every(t => t.size === 32 && t.shown), `${at} 1600: episode titles ${JSON.stringify(t1)} (32, shown: the subheading level since 2026-12-05)`);
   const stacked = await p.evaluate(() => { const a = document.querySelector('[data-kc-ai-panel]'); return a.querySelector('.kc-ai-copy').getBoundingClientRect().top >= a.querySelector('.kc-ai-media').getBoundingClientRect().bottom - 1; });
   check(stacked, `${at} 1600: in the 2 x 2 grid the text is not under its frame`);
   await p.setViewportSize({ width: 1599, height: 900 }); await settle(p);
@@ -552,7 +552,7 @@ async function conclusionChecks(browser, lang) {
   for (const l of c.lists) {
     check(l.rows.every((row, i) => near(row.tl, c.left8, 1.5) && (near(row.xl, c.fifth, 2) || (l.closing && i === l.rows.length - 1 && near(row.xl, c.left8, 1.5))) && row.xr <= c.right + 1), `${at}: ${l.chapter} rows start at ${l.rows.map(row => [row.tl, row.xl])}, expected ${c.left8} and column 5 of 8 at ${c.fifth.toFixed(1)}`);
     // The closing item of "Bilan" (task 13): its title is set like a chapter title (40) and its text at the running size (20).
-    check(l.rows.every((row, i) => (l.closing && i === l.rows.length - 1) ? row.ts === 40 && row.xs === 20 : row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16; the closing row 40, 20)`);
+    check(l.rows.every((row, i) => (l.closing && i === l.rows.length - 1) ? row.ts === 32 && row.xs === 20 : row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16; the closing row 32, 20: the subheading level since 2026-12-05)`);
     check(l.rows.every((row, i) => i === 0 || row.top >= l.rows[i - 1].bottom - 1), `${at}: ${l.chapter} rows overlap or are not read from top to bottom`);
   }
   check(JSON.stringify(c.lists[0].rows.map(row => row.title)) === JSON.stringify(names.reveal), `${at}: passport ${c.lists[0].rows.map(row => row.title)}`);

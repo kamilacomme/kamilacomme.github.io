@@ -200,9 +200,10 @@ async function page(browser, lang, w, h, errors) {
     check(m.lists.length === 4 && m.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: lists ${m.lists.map(l => `${l.chapter}:${l.rows.length}`)}`);
     for (const l of m.lists) {
       for (const row of l.rows) {
-        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a chapter title (40 / 32 / 24) and the running text on a desktop.
-        const chapterTitle = m.profile === 'mobile' ? 24 : m.profile === 'tablet' ? 32 : 40;
-        const wantTs = row.closing ? chapterTitle : (l.hero && l.width < 640 ? 12 : 24);
+        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a subheading (32 / 24 / 20, hierarchy of 2026-12-05) and the running text on a desktop; the other titles are item titles (24 / 20 / 18).
+        const subTitle = m.profile === 'mobile' ? 20 : m.profile === 'tablet' ? 24 : 32;
+        const itemTitle = m.profile === 'mobile' ? 18 : m.profile === 'tablet' ? 20 : 24;
+        const wantTs = row.closing ? subTitle : (l.hero && l.width < 640 ? 12 : itemTitle);
         const wantXs = row.closing && m.profile === 'desktop' ? (m.W >= 1600 ? 24 : 20) : 16;
         check(row.ts === wantTs && row.xs === wantXs, `${at}: ${l.chapter} sizes ${row.ts}/${row.xs} (${wantTs}/${wantXs})`);
         check(near(row.tl, l.left, 1.5), `${at}: ${l.chapter} name at ${row.tl}, block ${l.left}`);

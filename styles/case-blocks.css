@@ -379,14 +379,12 @@
   max-inline-size: 28ch;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: -0.03em;
   color: var(--text-default);
   text-wrap: pretty;
 }
-:root[data-kc-profile="tablet"] .kc-ai-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-ai-title { font-size: var(--kc-type-project-mobile); }
 .kc-ai-notes { display: flex; flex-direction: column; gap: var(--space-3); }
 .kc-ai-notes:has(> [data-kc-acc-folds]) { gap: 0; }
 /* Folding rows (C): the prompt row closes the list and shows that it opens a window. */
@@ -813,7 +811,7 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: -0.03em;
   color: var(--text-default);
@@ -833,13 +831,11 @@ figure.kc-case-stack { margin: 0; }
 .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
 }
-:root[data-kc-profile="tablet"] .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title { font-size: var(--kc-type-project-mobile); }
 
 /* Vector frames (logos shown inside frames): whole, on a quiet surface. */
 .kc-case-frame--svg img { object-fit: contain; padding: var(--space-4); box-sizing: border-box; }
@@ -1038,15 +1034,13 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: balance;
   hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-subhead { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-subhead { font-size: var(--kc-type-project-mobile); }
 
 /* ---------- Typography of every text of a case (task 11) ----------
    No syllable hyphenation anywhere; running text, captions, rows and table cells avoid a lone last word (pretty); headings and

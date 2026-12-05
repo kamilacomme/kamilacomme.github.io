@@ -32,15 +32,16 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-chapter);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-chapter-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-chapter-title { font-size: var(--kc-type-project-mobile); }
+
+/* The chapter number of `numbering: "chapters"`: a muted element before the name, on the same line, the size and figures of the title. */
+.kc-case-chapter-num { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-inline-end: 0.25em; }
 
 /* Optical spacing (task 13, item 29): the chapter titles and intros are trimmed at BOTH ends, to the cap height above and to the
    baseline below, so a spacing token is the distance between the letters (title to intro 24, intro to list 48), not the box gap

@@ -39,9 +39,12 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
 
-  // `numbering: "chapters"` (Greenly, 2026-12-04): the cover's chapter is chapter 01 like the others, the number stands in the headings
-  // ("01. Le projet", "1.1 Une slide…") and in the contents list, which has no "00". Without it the cover is "00" and headings have no number.
-  const numbered = data.numbering === 'chapters';
+  // `numbering` (docs/case-format.md): without it the cover is "00" and headings have no number (Jane). With "all" or "chapters" the cover's
+  // chapter is chapter 01 like the others and the contents list has no "00". "all": the number stands in the headings ("01. Le projet",
+  // "1.1 Une slide…", Greenly, 2026-12-04). "chapters": only the chapter titles are numbered, in a muted element of their own, and the
+  // subheadings have no number (2026-12-05).
+  const numbered = data.numbering === 'all' || data.numbering === 'chapters';
+  const subNumbered = data.numbering === 'all';
   const numberOf = i => String(i).padStart(2, '0');
   const chapterNo = i => numberOf(numbered ? i + 1 : i);
   const NUMBERED_HEADINGS = ['subheading', 'title-table', 'stat-bars', 'stat-grid'];
@@ -62,7 +65,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
     const render = (block, extra, attrs = '') => {
       // Numbered cases: a heading of the block is "<chapter>.<n>" (the order of subheadings, table titles and figure titles in the chapter).
-      const num = numbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
+      const num = subNumbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
       const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : { ...extra, num }) ?? '';
       // `follows: true` (docs/case-format.md): the block belongs to the block above it and stands one group step away, not a block step.
       return `<div class="kc-case-block kc-case-block--${block.type}${block.follows === true ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
@@ -107,7 +110,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     // with a text of its own (a chapter-intro after the opening statement: Jane's "Le projet", task 11) shows its title
     // like any chapter, right before that text.
     const body = hero && shown.some(block => block.type === 'chapter-intro');
-    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, numbered ? `${chapterNo(index)}. ` : '');
+    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, !numbered ? '' : subNumbered ? `${chapterNo(index)}. ` : `<span class="kc-case-chapter-num" aria-hidden="true">${chapterNo(index)}</span> `);
     // Heading order: the hero block carries the page h1, so the hero chapter's h2 follows it.
     if (hero) parts.splice(body ? shown.findIndex(block => block.type === 'chapter-intro') : 1, 0, title);
     const content = parts.join('\n');

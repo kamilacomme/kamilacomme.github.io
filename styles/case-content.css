@@ -47,7 +47,7 @@
    baseline below, so a spacing token is the distance between the letters (title to intro 24, intro to list 48), not the box gap
    plus the half-leading. Without text-box support (before Safari 18.2, Chrome 133, Firefox 154) the bottom is cut by a negative
    margin in em worked out from the font metrics: Figtree at line 1.2 has 0.25em under the baseline; Inter at line 1.6 has
-   0.475em (0.4em at the running line 1.5 of the split layout, styles/case-split.css), measured in Chromium with text-box: trim-end. */
+   0.475em (the one line of all 16px text on every layout), measured in Chromium with text-box: trim-end. */
 .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-bottom: -0.25em; }
 .kc-case-intro { margin-bottom: -0.475em; }
 @supports (text-box: trim-both cap alphabetic) {

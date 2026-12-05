@@ -81,7 +81,7 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-name { gap: var(--space-2); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-desc {
     font-size: var(--kc-case-lead-size);
-    line-height: var(--kc-case-lead-line);
+    line-height: var(--body-line);
   }
   /* The column shows every chapter link and never scrolls: when it would overflow (a short window, the tags opened with "+N"),
      hero.js sets data-compact and the description under the title goes; the tags stay. */
@@ -136,15 +136,11 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-intro); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-title); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: 0; }
-  /* Lead text: --kc-case-lead-size (20px), line 1.5, always the whole 8 columns (no stop at 48em: task 13, item 5). */
+  /* Lead text: --kc-case-lead-size (16px), line --body-line, always the whole 8 columns (no stop at 48em: task 13, item 5). */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text) {
     font-size: var(--kc-case-lead-size);
-    line-height: var(--kc-case-lead-line);
+    line-height: var(--body-line);
     max-inline-size: none;
-  }
-  /* Without text-box support the intro's bottom is cut by its space under the baseline at line 1.5 (Inter: 0.4em, measured; styles/case-content.css). */
-  @supports not (text-box: trim-both cap alphabetic) {
-    :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter .kc-case-intro { margin-bottom: -0.4em; }
   }
   /* Lists of principles (Type / Année, the identity paragraphs) stand on the 8 PAGE columns: title in 1-4, text in 5-8. The block's own
      12 tracks (.kc-case-cols) would make "span 4" 4 of 12 inner tracks, narrower than 4 page columns (item 7). */
@@ -153,12 +149,12 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle > .kc-case-text { grid-column: 5 / span 4; }
   /* The closing item ("Prochaines étapes"): title and text one under the other over the 8 columns, the text at the running size. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle--closing > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle--closing > .kc-case-text { font-size: var(--kc-case-lead-size); line-height: var(--kc-case-lead-line); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle--closing > .kc-case-text { font-size: var(--kc-case-lead-size); line-height: var(--body-line); }
   /* The title of the cover chapter ("Le projet") one chapter step under the opening statement; the plate of the challenge at the running size. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-block--lead + .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: var(--kc-case-gap-chapter); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-callout {
     font-size: var(--kc-case-lead-size);
-    line-height: var(--kc-case-lead-line);
+    line-height: var(--body-line);
   }
   /* Text beside a photo (4 + 8) and under a label fills its columns here too. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-split[data-cols="4-8"] > .kc-case-copy > .kc-case-text,

@@ -110,7 +110,7 @@ Work must not pile up uncommitted. On a task branch (now `case-studies/jane-form
 
 Read by every assistant. They override habits, not the safety rules above.
 
-1. **No full runs between stages.** Do not run the full `npm test` or the 492-point matrix between stages. Between stages run only the quick checks of what changed (`hierarchy-check`, `content:check`, `content:build:check`, the affected page checks). The full run happens once, after Kamila approves and says "вливай в main".
+1. **No full runs between stages.** Do not run the full `npm test` or the 492-point matrix between stages. Between stages run only the quick checks of what changed (`hierarchy-check`, `roles-check`, `content:check`, `content:build:check`, the affected page checks). The full run happens once, after Kamila approves and says "вливай в main".
 2. **No screenshot folders for decisions.** Kamila compares before/after herself in the browser. To compare variants, make one summary sheet on our real content, quick and cheap.
 3. **At least 250 characters** (with spaces) in the description and the lead text of a chapter (temporary; see `docs/case-layout-rules.md`, section 5).
 4. **Tablet is the lowest priority**; desktop and phone come first.
@@ -125,11 +125,13 @@ Read by every assistant. They override habits, not the safety rules above.
 13. **One stable proposal.** If the earlier one was wrong, first say exactly what was wrong.
 14. **Kamila is a visual person.** When mentioning a block or "before/after", show a picture on real texts and styles; name elements as they look on the page, not by names from the code.
 15. **Never claim "unused / not connected" about code without checking the built pages** `cases/*/index.html`.
+16. **Every visible text has a role.** Each visible text on a case page has a role from `docs/case-typography-roles.md`; a new block first gets its role in the table; text without a role does not pass `tests/case/roles-check.cjs`. One size and one role = one line height.
 
 ## Known limitations and deferred risks
 
 Current accepted/deferred items, verified at publication:
 
+- One base of site styles (the homepage tokens on the cover and its phrase, the 14px texts outside the scale: captions, Sommaire list, AI tabs, chapter dock) is deferred; the roles table `docs/case-typography-roles.md` lists them as caption / pending roles.
 - The fixed 44×44 language switcher can overlap content at exceptionally short heights; accepted without a correction.
 - A duplicate document fetch in generated `support.js` remains deferred because its source package is absent and editor/preview behavior could not be validated safely.
 - Final controlled Lighthouse median budgets passed, but one English mobile LCP sample exceeded its median ceiling. This is lab data, not field performance.

@@ -370,7 +370,7 @@
   font-family: var(--font-display);
   font-weight: var(--fw-semibold);
   font-size: var(--kc-case-h-group);
-  line-height: 1.2;
+  line-height: var(--heading-line);
   letter-spacing: normal;
 }
 .kc-case-compare--plates .kc-case-compare-list {
@@ -381,7 +381,7 @@
 }
 .kc-case-compare--plates .kc-case-compare-row { border-top-color: var(--kc-plate-line); }
 .kc-case-compare--plates :is(.kc-case-text, .kc-case-item-title) { color: var(--text-default);  /* all text on a plate (grey, blue, pink) is Ink; weight tells the title from the text */ }
-.kc-case-compare--plates .kc-case-item-title { color: var(--text-default); line-height: 1.3; } /* the size is the item level (--kc-case-h-item) */
+.kc-case-compare--plates .kc-case-item-title { color: var(--text-default); line-height: var(--heading-line); } /* the size is the item level (--kc-case-h-item) */
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { padding: var(--space-2) var(--space-3); }
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-compare-list { padding: var(--space-3); }
 @container (max-width: 39.99rem) {
@@ -452,7 +452,7 @@
   grid-column: 2;
   grid-row: 1;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
+  font-weight: var(--fw-semibold);
   font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
@@ -487,7 +487,6 @@
   border-radius: var(--radius);
   background: var(--surface-muted);
 }
-:root[data-kc-profile="mobile"] .kc-case-bar-value { font-size: var(--kc-case-h-sub); }
 .kc-case-figure-value {
   margin: 0;
   font-family: var(--font-display);

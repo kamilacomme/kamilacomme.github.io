@@ -33,6 +33,7 @@ An item title with a text and no group name above it in the same block is an **o
 - A number and its unit stay together: a no-break space after the number for `mm cm km kg K ° % h min s ms j px pt Go Mo € $ £` (`UNIT` in `scripts/content/case-blocks.mjs`); no general "number + any word" rule (the chains get too long for a phone). A value at the right of a row never wraps; its label at the left shrinks and wraps.
 - Every block of a case page takes its sizes from the case tokens (`--kc-case-*`). The role is chosen by meaning (a section of the page = chapter, a sub-item of a section = subheading, a name inside a block = group), the numbers come from the system. The homepage tokens (`--kc-type-heading-*`, `--kc-type-project-*`) stay only on the cover and its big phrase (`.kc-case-title`, `.kc-case-lead`) until there is one base; `tests/case/hierarchy-check.cjs` turns red on any other use. "Keep exploring": title = chapter level (40 / 32 / 32), card name = subheading (32 / 24 / 24), description 16. The title of the side window = subheading.
 - Code and prompt plates and the side window: text is 16 like the rest of the scale (no 14px). Verbatim prompts are never changed (no no-break spaces inside); the number-and-unit check skips them.
+- Every visible text on a case page has a role from `docs/case-typography-roles.md`; a new block first gets its role in the table; a text without a role does not pass `tests/case/roles-check.cjs`. One size and one role means one line height (16px text: `--body-line` 1.6, no separate lead line).
 
 ## 4. Screen priority
 

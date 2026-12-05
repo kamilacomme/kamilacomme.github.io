@@ -64,10 +64,9 @@
 }
 :root {
   /* Lead text (task 3, Kamila 2026-12-05): the chapter intros, text-6, the callout, the description in the fixed column and the closing
-     text of the split layout are ONE size on every screen and width: 16px (the body level), weight 400, text-muted, line 1.5; no growth
+     text of the split layout are ONE size on every screen and width: 16px (the body level), weight 400, text-muted, line --body-line (1.6, one line for all 16px text); no growth
      from 1600. Kamila chose 16 over 20 by comparison. */
   --kc-case-lead-size: 16px;
-  --kc-case-lead-line: 1.5;
 }
 :root {
   /* Background of the current chapter in the split layout's contents list (task 10, Kamila 2026-12-03). The same value as the

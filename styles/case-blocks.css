@@ -1072,7 +1072,7 @@ figure.kc-case-stack { margin: 0; }
 :root[data-kc-profile="mobile"] .kc-case-frame-plate { top: var(--space-1); left: var(--space-1); max-inline-size: calc(100% - 2 * var(--space-1)); }
 
 /* ---------- Greenly case (2026-12-04): code-box ----------
-   A plate like the callout with an excerpt of rules, a prompt or code: monospace 14px, lines wrap (no sideways scroll), label 600, note in Slate. */
+   A plate like the callout with an excerpt of rules, a prompt or code: monospace 16px (the body size, task 8), lines wrap (no sideways scroll), label 600, note in Slate. */
 .kc-case-code { margin: 0; } /* a <figure>: without this the browser's 40px side margins pull the plate in from the 8 columns */
 .kc-case-code > .kc-case-code-plate { grid-column: 1 / -1; }
 .kc-case-code-plate {
@@ -1084,10 +1084,10 @@ figure.kc-case-stack { margin: 0; }
 }
 :root[data-kc-profile="mobile"] .kc-case-code-plate { padding: var(--space-2); }
 .kc-case-code-label { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--body-size); line-height: var(--body-line); }
-.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-default); } /* on the --surface-muted plate: Ink */
+.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: var(--body-size); line-height: 1.5; color: var(--text-default); } /* on the --surface-muted plate: Ink */
 .kc-case-code-label + .kc-case-code-pre, .kc-case-code-note + .kc-case-code-pre { margin-top: var(--space-2); }
 .kc-case-code-label + .kc-case-code-note { margin-top: var(--space-1); }
-.kc-case-code-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kc-case-code-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--body-size); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .kc-case-code-pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 /* ---------- Titles of the items: Inter SemiBold (Kamila 2026-12-04, every case) ----------

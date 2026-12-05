@@ -668,8 +668,16 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const cells = block.items.map(item => `<li class="kc-case-figure">${text(item.value, 'p', 'kc-case-figure-value')}${text(item.label, 'p', 'kc-case-figure-label')}</li>`);
       // `photo`: one more cell with a photo that closes the last row of the grid (an odd count leaves a hole); a placeholder shows a quiet plate.
       if (block.photo) {
-        const shown = block.photo.src && !block.photo.placeholder && info(block.photo.src);
-        cells.push(`<li class="kc-case-figure kc-case-figure--photo"${shown ? '' : ' aria-hidden="true"'}>${shown ? imgTag(block.photo, block.photo.src, { sizes: '(min-width: 1100px) 20vw, 50vw' }) : ''}</li>`);
+        const hName = block.photo.art ? block.photo.art.horizontal : block.photo.src;
+        const shown = hName && !block.photo.placeholder && info(hName);
+        // Art direction (task 7, 2026-12-05): `art.vertical` is a portrait version for the narrow, two-column grid (container under 40rem, a phone). Two images with
+        // their own alt text (the vertical one names the order top to bottom); CSS shows one. Until the vertical file exists the horizontal one stays everywhere.
+        const vertical = shown && block.photo.art?.vertical && info(block.photo.art.vertical) ? block.photo.art.vertical : null;
+        const tile = shown ? (vertical
+          ? imgTag(block.photo, hName, { sizes: '(min-width: 1100px) 20vw, 50vw' }).replace('<img ', '<img class="kc-case-photo-h" ')
+            + imgTag({ alt: block.photo.altVertical ?? block.photo.alt }, vertical, { sizes: '50vw' }).replace('<img ', '<img class="kc-case-photo-v" ')
+          : imgTag(block.photo, hName, { sizes: '(min-width: 1100px) 20vw, 50vw' })) : '';
+        cells.push(`<li class="kc-case-figure kc-case-figure--photo"${shown ? '' : ' aria-hidden="true"'}>${tile}</li>`);
       }
       return `<div class="kc-case-stat kc-case-cols">${text(block.title, 'h3', 'kc-case-stat-title', undefined, num)}${paragraphs(block.text, 'kc-case-text kc-case-stat-desc', 'kc-case-text')}<ul class="kc-case-figures" data-n="${cells.length}">${cells.join('')}</ul></div>`;
     },

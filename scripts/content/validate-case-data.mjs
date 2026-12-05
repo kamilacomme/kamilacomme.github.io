@@ -80,7 +80,7 @@ export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
 // One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
 
-const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible']);
+const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible', 'altVertical']);
 // Widths in columns of the 12-column grid; "bleed" (full-bleed) only for the frame of an image-full.
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
 // 10 is the wide key frame (task 7, 2026-12-02): only the frame of an image-full, with `side` on the block.
@@ -112,6 +112,7 @@ function checkLocalized(value, where, report) {
 function checkImage(image, where, report, ctx) {
   if (!isObject(image)) return report.add(where, 'must be an image object');
   for (const key of Object.keys(image)) if (!IMAGE_FIELDS.has(key)) report.add(where, `unknown image field "${key}"`);
+  if (image.altVertical !== undefined) { if (!image.art) report.add(`${where}.altVertical`, 'needs an art-directed pair ("art")'); else checkLocalized(image.altVertical, `${where}.altVertical`, report); }
   if (image.placeholder !== undefined && typeof image.placeholder !== 'boolean') report.add(where, 'placeholder must be true or false');
   // A placeholder image may have no file name yet; any name given must follow the rule.
   const names = image.art ? [image.art.horizontal, image.art.vertical] : [image.src];

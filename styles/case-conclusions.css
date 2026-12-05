@@ -445,6 +445,7 @@
 .kc-case-stat > .kc-case-bars, .kc-case-stat > .kc-case-figures { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
 .kc-case-bars { display: grid; row-gap: var(--space-4); margin-top: var(--space-1); }
 .kc-case-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: var(--space-1); column-gap: var(--space-3); }
+.kc-case-bar { min-inline-size: 0; max-inline-size: 100%; }
 .kc-case-bar-label, .kc-case-bar-value { margin: 0; }
 .kc-case-bar-label { font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); letter-spacing: var(--body-track); color: var(--text-muted); }
 .kc-case-bar-value {
@@ -457,6 +458,9 @@
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-align: right;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  justify-self: end;
   white-space: nowrap;  /* the value never breaks ("environ 6 h"); the label at the left shrinks and wraps instead */
 }
 .kc-case-bar-track { grid-column: 1 / -1; grid-row: 2; position: relative; block-size: var(--space-6); border-radius: var(--radius); background: var(--surface-muted); overflow: hidden; }

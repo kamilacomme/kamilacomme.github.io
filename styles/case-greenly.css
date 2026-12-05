@@ -71,6 +71,11 @@
 .kc-case-figures > .kc-case-figure { background: var(--surface-muted); }
 .kc-case-figures > .kc-case-figure--photo { position: relative; display: block; overflow: hidden; padding: 0; min-block-size: 8rem; background: var(--neutral-400); }
 .kc-case-figure--photo > img { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* Portrait version (data `photo.art.vertical`): on a phone (profile mobile, window under 500px, the tile is under about 230px wide, narrower than the horizontal photo
+   needs); from 500px the tile is wide enough for the horizontal photo, which stays. */
+.kc-case-figure--photo > .kc-case-photo-v { display: none; }
+:root[data-kc-profile="mobile"] .kc-case-figure--photo > .kc-case-photo-v { display: block; }
+:root[data-kc-profile="mobile"] .kc-case-figure--photo > .kc-case-photo-h { display: none; }
 
 /* ---------- The end of the scroll ----------
    The last block ends one page margin above "keep exploring" or the Footer, so that as the Footer comes up its bottom meets the bottom line of

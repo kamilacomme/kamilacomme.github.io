@@ -27,3 +27,5 @@
 
 /* A hyphenated word (au-delà) is never broken at its hyphen: each word, with the short words tied to it, stays on one line. */
 .kc-case-lead-word { white-space: nowrap; }
+/* On a phone a tied chain may be wider than the column ("at the two rock-contact" at 360): it may wrap, at a hyphen or anywhere; while it fits it stays on one line. */
+:root[data-kc-profile="mobile"] .kc-case-lead-word { display: inline-block; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; vertical-align: baseline; } /* atomic: one line while it fits, wraps only when wider than the column */

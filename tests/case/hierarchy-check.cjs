@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 
 const REPORT = process.argv.includes('--report');
 const CASES = (process.env.CASES || 'greenly,jane,example').split(',');
-const SIZES = [[1440, 900], [1180, 900], [1024, 800], [820, 1100], [414, 896], [390, 844], [360, 800]];
+const SIZES = [[1440, 900], [1180, 900], [1024, 800], [820, 1100], [414, 896], [390, 844], [360, 800], [350, 800]];
 const ROLES = {
   chapter: '.kc-case-chapter-title',
   sub: '.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-ai-title, .kc-case-principle--closing > .kc-case-principle-title',
@@ -60,7 +60,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6, brk7 }) => {
   if (brk2) document.querySelectorAll('.kc-case-item-title').forEach(el => { el.style.fontWeight = '400'; el.style.fontSize = '16px'; el.style.color = '#666'; });
   if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '20px'; });
   if (brk4) document.querySelectorAll('.kc-case-track > .kc-case-stages .kc-case-item-title').forEach(el => { el.style.fontSize = '16px'; });
-  if (brk6) document.querySelectorAll('.kc-case-bar-value').forEach(el => { el.style.marginRight = '-30px'; });
+  if (brk6) document.querySelectorAll('.kc-case-bar-value, .kc-case-figure-value').forEach(el => { el.style.marginRight = '-30px'; });
   if (brk5) document.querySelectorAll('.kc-case-figure').forEach(el => { el.style.minBlockSize = '0'; el.style.blockSize = '110px'; el.querySelectorAll('.kc-case-figure-label').forEach(l => { l.style.fontSize = '20px'; }); });
   const out = {};
   const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
@@ -104,14 +104,15 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6, brk7 }) => {
         if (!shown(el) || skip(el)) continue;
         const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
         if (!own) continue;
-        const r = el.getBoundingClientRect();
+        const rg = document.createRange(); rg.selectNodeContents(el);
+        const r = { right: Math.max(el.getBoundingClientRect().right, rg.getBoundingClientRect().right) };
         if (r.right > limit + 0.5) out.protrude.push(`${(el.className || el.tagName).toString().split(' ')[0]} "${el.textContent.trim().slice(0, 24)}" ${(r.right - limit).toFixed(1)}px past the margin`);
       }
     }
     const walker = document.createTreeWalker(document.querySelector('.kc-case') || document.body, NodeFilter.SHOW_TEXT);
     out.looseUnits = [];
     for (let n; (n = walker.nextNode());) {
-      if (n.parentElement.closest('pre, code, script, style')) continue;
+      if (n.parentElement.closest('pre, code, script, style, .kc-ai-prompt, .kc-case-quote-text, .kc-case-code')) continue;
       const m = n.textContent.match(/\d \s?(?:h|min|s|ms|j|px|pt|Go|Mo|€|\$|£|mm|cm|km|kg|K|°|%)(?![\p{L}])/u);
       if (m) out.looseUnits.push(n.textContent.slice(Math.max(0, m.index - 6), m.index + 10));
     }

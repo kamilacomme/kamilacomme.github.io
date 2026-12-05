@@ -19,16 +19,18 @@
   text-wrap: pretty;
   hyphens: manual;
 }
-/* The heading of a group: the subheading level (hierarchy of 2026-12-05; it was Body 16 Ink, smaller than the items under it). */
+/* The name of a block (a group of a compare block, a track, the title of a cardset): the item level on a desktop and a tablet (24 / 20), the subheading level
+   on a phone (20), weight 600; the titles of its items are compact (16/600) under it (hierarchy of 2026-12-05). */
 .kc-case-group-label {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--kc-case-h-sub);
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
 }
+:root[data-kc-profile="mobile"] .kc-case-group-label { font-size: var(--kc-case-h-sub); }
 .kc-case-cardgrid, .kc-case-nrows, .kc-case-stages, .kc-case-compare-list, .kc-case-table {
   margin: 0;
   padding: 0;
@@ -43,13 +45,16 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-case-h-sub);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
+:root[data-kc-profile="mobile"] .kc-case-cardset-title { font-size: var(--kc-case-h-sub); }
+/* The titles of the items inside a named block: compact (16/600, Ink). */
+.kc-case-cardset .kc-case-item-title, .kc-case-compare-row > .kc-case-item-title, .kc-case-stage-body > .kc-case-item-title { font-size: var(--kc-case-h-item-compact); }
 
 /* A card: a line above, 24px (phone 16) to the title, 16px from the title to the text. */
 .kc-case-card {
@@ -284,7 +289,7 @@
   border-radius: 50%;
   background: var(--surface-page);
   /* The dot is centred on the cap height of the title (Figtree cap height 0.7em). */
-  margin-top: calc((0.7 * var(--kc-case-h-item) - var(--kc-stage-dot)) / 2);
+  margin-top: calc((0.7 * var(--kc-case-h-item-compact) - var(--kc-stage-dot)) / 2);
 }
 .kc-case-stage-dot[data-done="true"] { background: var(--text-default); }
 .kc-case-stage-mark::after {
@@ -314,7 +319,7 @@
     .kc-case-track > .kc-case-group-label { text-box: trim-start cap alphabetic; }
   }
   @supports not (text-box: trim-start cap alphabetic) {
-    .kc-case-track > .kc-case-group-label { margin-top: -0.437em; }
+    .kc-case-track > .kc-case-group-label { margin-top: -0.25em; }
   }
 }
 @container (min-width: 73.5rem) {
@@ -359,8 +364,8 @@
   color: var(--text-default);
   /* The heading of a plate (Qui fait quoi, Limites; Kamila 2026-12-04, measured in the lab): Figtree 700, 32px, line 38.4px. */
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--kc-case-h-sub);
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-item);
   line-height: 1.2;
   letter-spacing: normal;
 }
@@ -372,7 +377,6 @@
 }
 .kc-case-compare--plates .kc-case-compare-row { border-top-color: var(--kc-plate-line); }
 .kc-case-compare--plates .kc-case-item-title { color: var(--text-default); line-height: 1.3; } /* the size is the item level (--kc-case-h-item) */
-.kc-case-compare--plates .kc-case-text { color: var(--text-default); }
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { padding: var(--space-2) var(--space-3); }
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-compare-list { padding: var(--space-3); }
 @container (max-width: 39.99rem) {
@@ -473,6 +477,7 @@
   border-radius: var(--radius);
   background: var(--surface-muted);
 }
+:root[data-kc-profile="mobile"] .kc-case-bar-value { font-size: var(--kc-case-h-sub); }
 .kc-case-figure-value {
   margin: 0;
   font-family: var(--font-display);

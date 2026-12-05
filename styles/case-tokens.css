@@ -38,6 +38,9 @@
   --kc-case-h-chapter: 40px;
   --kc-case-h-sub: 32px;
   --kc-case-h-item: 24px;
+  /* Compact item (2026-12-05): the title of an item inside a named block (compare, track, cardset) is the size of the text, 16, told
+     apart by its weight (600) and its colour; the same on every screen. */
+  --kc-case-h-item-compact: 16px;
 }
 :root[data-kc-profile="tablet"] {
   --kc-case-h-chapter: 32px;
@@ -47,7 +50,7 @@
 :root[data-kc-profile="mobile"] {
   --kc-case-h-chapter: 24px;
   --kc-case-h-sub: 20px;
-  --kc-case-h-item: 18px;
+  --kc-case-h-item: 16px;  /* 2026-12-05: 20 / 18 read as one level on a phone; 24 / 20 / 16 (the item is told apart from the text by weight 600 and the Ink colour) */
 }
 :root[data-kc-profile="mobile"] {
   /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */

@@ -4,7 +4,7 @@
 //      instead of the repository's (used while the shared-file changes wait for Kamila's decision; unset once they are in the repository).
 //
 // Measured, not judged by eye, on 1440, 1280, 1100 (split), 820 (tablet) and 390 (phone), FR:
-//   no horizontal scroll, no console errors; numbers in the headings ("01. Le projet", "1.1 …"), the contents list without "00";
+//   no horizontal scroll, no console errors; numbers only on the chapters ("01" in a muted aria-hidden element before the title; `numbering: "chapters"`, 2026-12-05), none on the subheadings, the contents list without "00";
 //   desktop: the cover title in two lines, title and description at most min(90%, 24rem), the grey panel ends on the right edge of the 4th
 //   column and stands still until the last block meets the contents list, then goes up with the column (the bottoms meet to the pixel);
 //   "keep exploring" 96px under the last block (192 on a tablet and a phone), three cards (two below 1100), tags in one row, before the Footer;
@@ -81,9 +81,8 @@ const measure = () => {
     rows.push({ tag, profile: m.profile });
     check(!m.hscroll, `${tag}: horizontal scroll`);
     // numbers
-    check(m.chapterTitles.length === 9 && m.chapterTitles.every((t, i) => t.startsWith(`${String(i + 1).padStart(2, '0')}. `)), `${tag}: chapter titles are not "01. …" to "09. …": ${m.chapterTitles.join(' | ')}`);
-    check(m.subheads.every(t => /^\d\.\d /.test(t)), `${tag}: a heading without "n.m": ${m.subheads.join(' | ')}`);
-    check(m.subheads[0].startsWith('1.1 ') && m.subheads.filter(t => t.startsWith('8.')).length === 3, `${tag}: numbering of the subheadings`);
+    check(m.chapterTitles.length === 9 && m.chapterTitles.every((t, i) => t.startsWith(`${String(i + 1).padStart(2, '0')} `)), `${tag}: chapter titles are not "01 …" to "09 …": ${m.chapterTitles.join(' | ')}`);
+    check(m.subheads.length > 0 && m.subheads.every(t => !/^\d\.\d /.test(t)), `${tag}: a subheading with a number "n.m": ${m.subheads.join(' | ')}`);
     if (desktop) check(m.sideNums.join(',') === '01,02,03,04,05,06,07,08,09', `${tag}: contents list numbers ${m.sideNums.join(',')}`);
     // the description of the cover
     check(m.descText === 'Du Google Slides hétérogène à un workflow Claude documenté.'.replace(/ (\S{1,2}) /g, (x, a) => ` ${a} `) || m.descText.replace(/ /g, ' ') === 'Du Google Slides hétérogène à un workflow Claude documenté.', `${tag}: hero description "${m.descText}"`);

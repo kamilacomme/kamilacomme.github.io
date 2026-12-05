@@ -104,7 +104,7 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-num { flex: none; inline-size: 2ch; font-variant-numeric: tabular-nums; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:hover { color: var(--text-default); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { color: var(--text-default); font-weight: 600; background-color: var(--kc-case-toc-current-bg); }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   /* "Sommaire" / "Contents": a visible name of the list (not a heading), 12px in like the rows. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-title {
     margin: 0 0 var(--space-1);
@@ -200,7 +200,7 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab-num { font-size: var(--label-size); font-weight: var(--fw-body); line-height: var(--label-line); font-variant-numeric: tabular-nums; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab:hover { color: var(--text-default); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab[aria-selected="true"] { color: var(--text-default); box-shadow: inset 0 -2px 0 currentColor; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   /* In tabs the tab names the episode: its title stays for assistive technology only. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai[data-kc-ai-mode="tabs"] .kc-ai-title {
     position: absolute;

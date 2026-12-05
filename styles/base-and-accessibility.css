@@ -4,7 +4,12 @@
     body { margin: 0; background: #08080a; overflow-x: hidden; font-family: 'Inter', sans-serif; }
     a { color: inherit; text-decoration: none; }
     a:hover { opacity: 0.7; }
-    a:focus-visible, [tabindex]:focus-visible { outline: 2px solid #fdb4f5; outline-offset: 3px; border-radius: 4px; }
+    /* Keyboard focus ring (Kamila 2026-12-05): Ink on light surfaces (16:1), white on dark ones; pink (#FDB4F5) was 1.6:1 on white. One pair of
+       tokens for the whole site; styles/*.css use them and nothing else for :focus-visible (tests/case/focus-ring-check.mjs). The homepage is a dark
+       page (body #08080a), so outside a case page the ring is the white one. */
+    :root { --focus-ring: var(--text-default, #222022); --focus-ring-on-dark: var(--white, #fff); }
+    :root:not(:has(main.kc-case)) { --focus-ring: var(--focus-ring-on-dark); }
+    a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
     [data-sheet] :focus { outline: 2px solid #7c4ff6; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }

@@ -497,7 +497,7 @@ async function aiChecks(browser, lang) {
   check(lefts.length === 2 && tops.length === 2, `${at} 1600: the episodes are not 2 x 2 (${lefts.length} columns, ${tops.length} rows)`);
   check(s.rects.every(r => near(r.w, s.rects[0].w, 1)) && near(s.rects[0].h, s.rects[1].h, 2) && near(s.rects[2].h, s.rects[3].h, 2), `${at} 1600: the 2 x 2 cells are not equal ${JSON.stringify(s.rects)}`);
   const t1 = await p.evaluate(() => [...document.querySelectorAll('.kc-ai-title')].map(e => ({ size: parseFloat(getComputedStyle(e).fontSize), shown: e.getBoundingClientRect().width > 2 })));
-  check(t1.every(t => t.size === 32 && t.shown), `${at} 1600: episode titles ${JSON.stringify(t1)} (32, shown: the subheading level since 2026-12-05)`);
+  check(t1.every(t => t.size === 24 && t.shown), `${at} 1600: episode titles ${JSON.stringify(t1)} (24, shown: the group level since task 10, 2026-12-05)`);
   const stacked = await p.evaluate(() => { const a = document.querySelector('[data-kc-ai-panel]'); return a.querySelector('.kc-ai-copy').getBoundingClientRect().top >= a.querySelector('.kc-ai-media').getBoundingClientRect().bottom - 1; });
   check(stacked, `${at} 1600: in the 2 x 2 grid the text is not under its frame`);
   await p.setViewportSize({ width: 1599, height: 900 }); await settle(p);

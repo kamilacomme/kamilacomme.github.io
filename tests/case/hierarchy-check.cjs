@@ -25,7 +25,7 @@ const CASES = (process.env.CASES || 'greenly,jane,example').split(',');
 const SIZES = [[1440, 900], [1180, 900], [1024, 800], [820, 1100], [414, 896], [390, 844], [360, 800], [350, 800]];
 const ROLES = {
   chapter: '.kc-case-chapter-title',
-  sub: '.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-ai-title, .kc-case-principle--closing > .kc-case-principle-title',
+  sub: '.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-case-principle--closing > .kc-case-principle-title',
   // the passport labels of the cover (12/400 capitals, like Jane) are labels, not item titles
   // regular item titles; the compact ones of the named blocks (compare, track, cardset) are checked with their block
   item: '.kc-case-item-title:not(.kc-case-compare-row > *):not(.kc-case-stage-body > *):not(.kc-case-cardset *), .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:not(.kc-case-principle--closing) > .kc-case-principle-title',
@@ -127,7 +127,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4, brk5, brk6, brk7 }) => {
   out.inkLum = (() => { const p = document.createElement('i'); p.style.color = 'var(--text-default)'; document.body.append(p); const l = lum(getComputedStyle(p).color); p.remove(); return l; })();
   out.platedText = [...document.querySelectorAll('.kc-case-chapter :is(.kc-case-text, .kc-case-intro, .kc-case-callout, .kc-case-code-note)')].filter(shown).filter(el => onPlate(el) && !el.closest('.kc-case-frame, .kc-case-figure-wrap')).filter(el => Math.abs(lum(getComputedStyle(el).color) - out.inkLum) > 0.01).map(el => `${(el.className || el.tagName).toString().split(' ')[0]} "${el.textContent.trim().slice(0, 20)}"`);
   out.bodyLook = (() => { const t = [...document.querySelectorAll('.kc-case-chapter .kc-case-text')].filter(el => !el.closest('.kc-case-text6, .kc-case-principle--closing')).filter(shown)[0]; return t ? look(t) : null; })();
-  out.groups = [...document.querySelectorAll('.kc-case-group-label, .kc-case-cardset-title')].filter(shown).map(look);
+  out.groups = [...document.querySelectorAll('.kc-case-group-label, .kc-case-cardset-title, .kc-ai-title')].filter(shown).map(look);
   // Every item title with a text, by structure: a group name in the same block above it = compact, none = open.
   out.itemsByStructure = [...document.querySelectorAll('.kc-case-item-title, .kc-case-principle-title')].filter(shown).filter(el => !el.closest('.kc-case-chapter--hero, .kc-case-principle--closing')).filter(el => el.nextElementSibling && el.nextElementSibling.classList.contains('kc-case-text')).map(el => {
     const block = el.closest('.kc-case-track, .kc-case-cardset, .kc-case-compare-group, .kc-case-compare');

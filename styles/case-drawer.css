@@ -61,7 +61,9 @@
   background: var(--surface-muted);
 }
 .kc-drawer-close:focus-visible { outline: none; }
-.kc-drawer-close:focus-visible span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.kc-drawer-close:focus-visible span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* Opened by a touch or a click (scripts/case/drawer.js sets data-kc-pointer until the first key press): the focus is on the cross but no ring is drawn. */
+.kc-drawer[data-kc-pointer] .kc-drawer-close:focus-visible span { outline: none; }
 
 /* The window (script running). */
 .kc-drawer[data-kc-drawer-ready] {
@@ -94,7 +96,8 @@
   padding: var(--space-3);
   padding-block-end: max(var(--space-3), env(safe-area-inset-bottom));
 }
-.kc-drawer[data-kc-drawer-ready] .kc-drawer-body:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; }
+.kc-drawer[data-kc-drawer-ready] .kc-drawer-body:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+.kc-drawer[data-kc-pointer] .kc-drawer-body:focus-visible { outline: none; }
 :root[data-kc-profile="mobile"] .kc-drawer[data-kc-drawer-ready] .kc-drawer-head { padding-inline: var(--space-2) var(--space-1); }
 :root[data-kc-profile="mobile"] .kc-drawer[data-kc-drawer-ready] .kc-drawer-body { padding-inline: var(--space-2); }
 

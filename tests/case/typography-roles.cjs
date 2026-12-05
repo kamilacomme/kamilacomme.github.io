@@ -25,9 +25,9 @@ const DICTIONARY = [
   ['.kc-case-title, .kc-case-title-line', 'cover-title'],
   ['.kc-case-lead-word', 'cover-phrase'],
   ['.kc-case-chapter-title, .kc-case-chapter-num, .kc-case-next-title', 'chapter'],
-  ['.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-ai-title, .kc-case-next-name, .kc-drawer-title, .kc-drawer-title span, .kc-case-principle--closing > .kc-case-principle-title', 'sub'],
+  ['.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-case-next-name, .kc-drawer-title, .kc-drawer-title span, .kc-case-principle--closing > .kc-case-principle-title', 'sub'],
   ['.kc-case-figure-value', 'figure'],
-  ['.kc-case-group-label', 'group'],
+  ['.kc-case-group-label, .kc-ai-title', 'group'],
   ['.kc-case-item-title, .kc-case-bar-value, .kc-case-principle-title', 'item'],
   ['.kc-case-callout-label, .kc-case-code-label', 'text-strong'],
   ['.kc-case-text, .kc-ai-prompt, .kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-next-desc, .kc-case-bar-label, .kc-case-figure-label, .kc-case-anat-value, .kc-case-swatch-role, .kc-case-table-name, .kc-case-table-value, .kc-case-nrow-num, .kc-case-code-note, .kc-case-code-pre code, .kc-acc-row, .kc-acc-row span, .kc-case-stat-desc', 'text'],
@@ -35,4 +35,9 @@ const DICTIONARY = [
   ['.kc-case-caption, .kc-case-pair-caption, .kc-case-swatch-name, .kc-case-swatch-code, .kc-case-anat-name', 'caption'],
   ['.kc-case-side-name, .kc-case-side-num, .kc-case-ai-tab span, .kc-case-hero-back, .kc-case-dock-bar *, .kc-case-dock-sheet *', 'ui14'],
 ];
-module.exports = { ROLES, DICTIONARY, SKIP, INK, MUTED, WHITE };
+// Level of a heading role in the structure of a page (tests/case/headings-order-check.cjs): chapter 1 > subheading 2 > group 3 > item 4 > label 5 (a 12px label set as a heading element).
+// The cover title is above the structure and takes no part in it.
+const LEVEL = { chapter: 1, sub: 2, group: 3, item: 4, label: 5 };
+// Elements the structure test treats as headings (any h1-h4 and the heading classes).
+const HEADINGS = 'h1, h2, h3, h4, .kc-case-chapter-title, .kc-case-subhead, .kc-case-group-label, .kc-case-item-title, .kc-case-principle-title, .kc-ai-title, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-case-next-title, .kc-case-next-name, .kc-drawer-title';
+module.exports = { LEVEL, HEADINGS, ROLES, DICTIONARY, SKIP, INK, MUTED, WHITE };

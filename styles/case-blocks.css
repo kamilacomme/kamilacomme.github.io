@@ -206,7 +206,7 @@
 }
 .kc-case-tags-more button::before { content: ""; position: absolute; inset: -12px -8px; }
 .kc-case-tags-more button:hover { background: var(--surface-muted); color: var(--text-default); }
-.kc-case-tags-more button:focus-visible { outline: 2px solid #fdb4f5; outline-offset: 3px; }
+.kc-case-tags-more button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 @media (max-width: 1279px) {
   .kc-case-tags { gap: 6px; }
   .kc-case-tags li { padding: 5px 7px; }
@@ -374,31 +374,27 @@
 .kc-case-episodes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-case-gap-block) var(--gutter-wide); }
 .kc-ai { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter-wide); row-gap: var(--kc-case-gap-frame); }
 .kc-ai-media { min-width: 0; }
-.kc-ai-copy { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.kc-ai-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 .kc-ai-title {
   margin: 0;
   max-inline-size: 28ch;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--kc-case-h-sub);
+  font-weight: var(--fw-semibold);  /* group level: the episode is a part of the subheading above it */
+  font-size: var(--kc-case-h-group);
   line-height: var(--heading-line);
   letter-spacing: -0.03em;
   color: var(--text-default);
   text-wrap: pretty;
 }
-.kc-ai-notes { display: flex; flex-direction: column; gap: var(--space-3); }
-.kc-ai-notes:has(> [data-kc-acc-folds]) { gap: 0; }
-/* Folding rows (C): the prompt row closes the list and shows that it opens a window. */
-.kc-ai-notes > .kc-acc-item[data-kc-acc-folds]:has(> .kc-acc-panel[hidden]) + .kc-drawer-row { border-block-start: 0; }
-.kc-ai .kc-drawer-row .kc-acc-sign::before { content: "→"; }
+/* Problem and Method stand open as text (label over text) on every screen (task 10, Kamila 2026-12-05); the Prompt row under them is the same row everywhere. */
+.kc-ai-notes { --kc-accordion: text; display: flex; flex-direction: column; flex: 1 0 auto; gap: var(--space-2); }
+.kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); } /* 24 between Problem and Method */
+.kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }                          /* at least 16 under Method */
+.kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
 @container (min-width: 40rem) {
   .kc-ai { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .kc-ai-media { grid-column: 1 / span 6; }
-  .kc-ai-copy { grid-column: 7 / span 6; gap: var(--space-3); }
-  .kc-ai-notes { --kc-accordion: text; flex: 1 0 auto; gap: var(--space-2); }
-  .kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); } /* 24 between Problem and Method */
-  .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }                          /* at least 16 under Method */
-  .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
+  .kc-ai-copy { grid-column: 7 / span 6; }
 }
 @container kc-episodes (min-width: 83.5rem) {
   .kc-case-episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--kc-case-gap-frame); }
@@ -442,7 +438,7 @@
       position: relative; /* offsets of the episodes are measured from the row */
     }
     :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid::-webkit-scrollbar { display: none; }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
     :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid > .kc-case-block {
       flex: none;
       inline-size: var(--epi-w);
@@ -466,14 +462,15 @@
    thirds). */
 .kc-ai-step + .kc-ai-step { margin-block-start: var(--space-4); }
 .kc-ai-prompt {
-  /* Inter 16 (text role) on a muted surface; line breaks of the prompt are kept. */
+  /* One look for every prompt (Kamila 2026-12-05): the code plate of Greenly - monospace 16 / 1.6, Ink, on --surface-muted, padding 24 (phone 16);
+     line breaks are kept. */
   margin: 0;
   box-sizing: border-box;
   max-inline-size: 40rem;
-  padding: var(--space-2);
+  padding: var(--space-3);
   border-radius: var(--radius);
   background: var(--surface-muted);
-  font-family: var(--font-body);
+  font-family: var(--kc-case-prompt-font);
   font-weight: var(--fw-body);
   font-size: var(--body-size);
   line-height: var(--body-line);
@@ -482,6 +479,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+:root[data-kc-profile="mobile"] .kc-ai-prompt { padding: var(--space-2); }
 .kc-ai-refs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -963,7 +961,7 @@ figure.kc-case-stack { margin: 0; }
   .kc-case-carousel-button:hover { background: var(--text-muted); color: var(--white); }
 }
 .kc-case-carousel-button:active { background: var(--text-default); color: var(--white); }
-.kc-case-carousel-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-case-carousel-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 /* At an edge of the row: stays focusable (aria-disabled), a pale line on the quiet fill, no hover or press. */
 .kc-case-carousel-button[aria-disabled="true"],
 .kc-case-carousel-button[aria-disabled="true"]:hover,
@@ -986,7 +984,7 @@ figure.kc-case-stack { margin: 0; }
   position: relative; /* offsets of the frames are measured from the row */
 }
 .kc-case-carousel-track::-webkit-scrollbar { display: none; }
-.kc-case-carousel-track:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-case-carousel-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .kc-case-carousel-item {
   flex: none;
   inline-size: calc(var(--car-h) * var(--r)); /* --r is the item's own w / h */
@@ -1088,8 +1086,8 @@ figure.kc-case-stack { margin: 0; }
 .kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); } /* on the --surface-muted plate: Ink */
 .kc-case-code-label + .kc-case-code-pre, .kc-case-code-note + .kc-case-code-pre { margin-top: var(--space-2); }
 .kc-case-code-label + .kc-case-code-note { margin-top: var(--space-1); }
-.kc-case-code-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--body-size); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.kc-case-code-pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.kc-case-code-pre { margin: 0; font-family: var(--kc-case-prompt-font); font-size: var(--body-size); line-height: var(--body-line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kc-case-code-pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 
 /* ---------- Titles of the items: Inter SemiBold (Kamila 2026-12-04, every case) ----------
    "Refondre", "Créer", the card and row titles: Figtree Bold like the headings above them looked too alike; now Inter 600 at the

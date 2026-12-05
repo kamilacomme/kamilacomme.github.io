@@ -94,7 +94,7 @@
 /* A phone has no "Me recruter" in the dock (it stays in the Navbar at the top and in the Footer). */
 @media (max-width: 599px) { .kc-case-dock-hire { display: none; } }
 /* The bar clips its children, so the focus ring sits inside them. */
-.kc-case-dock-bar :is(button, a):focus-visible { outline: 2px solid #fdb4f5; outline-offset: -2px; }
+.kc-case-dock-bar :is(button, a):focus-visible { outline: 2px solid var(--focus-ring-on-dark); outline-offset: -2px; }
 .kc-case-dock-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.2); }
 .kc-case-dock-progress i { display: block; height: 100%; background: var(--white); transform-origin: 0 50%; transform: scaleX(var(--kc-dock-progress, 0)); }
 
@@ -144,7 +144,7 @@
 .kc-case-dock-link[aria-current] { font-weight: 600; }
 .kc-case-dock-link[aria-current] .kc-case-dock-num { color: var(--text-default); }
 .kc-case-dock-link:focus-visible,
-.kc-case-dock-more a:focus-visible { outline: 2px solid #fdb4f5; outline-offset: -2px; }
+.kc-case-dock-more a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 /* The optional row (setting "projectsLink" in content/cases.json) */
 .kc-case-dock-more { display: flex; justify-content: space-between; gap: var(--space-2); border-top: 1px solid var(--border-subtle); }
 .kc-case-dock-more a {

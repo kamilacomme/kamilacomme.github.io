@@ -34,7 +34,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .kc-acc-row[hidden] { display: none; }
-.kc-acc-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.kc-acc-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .kc-acc-sign { flex: none; font-weight: var(--fw-body); }
 .kc-acc-sign::before { content: "+"; }
 .kc-acc-row[aria-expanded="true"] .kc-acc-sign::before { content: "−"; }

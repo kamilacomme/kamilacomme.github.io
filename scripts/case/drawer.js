@@ -26,14 +26,17 @@
       if (body.scrollHeight > body.clientHeight + 1) body.setAttribute("tabindex", "0");
       else body.removeAttribute("tabindex");
     };
-    opener.addEventListener("click", () => {
+    opener.addEventListener("click", (event) => {
       if (dialog.open) return;
+      // event.detail is 0 for Enter / Space, more for a touch or a click: only the keyboard gets the focus ring.
+      dialog.toggleAttribute("data-kc-pointer", event.detail !== 0);
       root.classList.add("kc-drawer-lock");
       dialog.showModal();
       body.scrollTop = 0;
       reach();
       close.focus();
     });
+    dialog.addEventListener("keydown", () => dialog.removeAttribute("data-kc-pointer"));
     close.addEventListener("click", () => dialog.close());
     // The shade belongs to the dialog element: a press that starts and ends outside the sheet closes the window.
     const outside = (event) => {

@@ -31,6 +31,10 @@
   --kc-case-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 :root {
+  /* The look of every prompt (the code block of Greenly, the prompts of the AI episodes): one monospace stack. */
+  --kc-case-prompt-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root {
   /* Role "interface 14" (Kamila 2026-12-05): the small interface texts of a case page - the Sommaire list, the tabs of the AI episode, the chapter
      dock and the back link. One size, one line (18px at 14px). Table: docs/case-typography-roles.md. */
   --kc-case-ui-size: 0.875rem;

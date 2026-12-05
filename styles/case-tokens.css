@@ -31,14 +31,14 @@
   --kc-case-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 :root {
-  /* Heading hierarchy of the case pages (task of 2026-12-05, Kamila; claude/case-layout-rules.md section 4a): chapter > subheading >
+  /* Heading hierarchy of the case pages (task of 2026-12-05, Kamila; docs/case-layout-rules.md): chapter > subheading >
      item title > running text (16), on every screen. One level = one token = one place in the code: no block sets the size of its own
      heading. The chapter takes the values of --kc-type-project-*; weights 700 / 700 / 600 (--fw-semibold). The big figure
      (.kc-case-figure-value) and the intro text are not larger than the subheading. */
   --kc-case-h-chapter: 40px;
   --kc-case-h-sub: 32px;
   --kc-case-h-item: 20px;  /* open item (2026-12-05, task 3): the title of one item with a text and no group name above it; 20 / 20 / 16 */
-  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 20, weight 600 */
+  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 22 (phone: the subheading), weight 600 */
   /* Compact item (2026-12-05): the title of an item inside a named block (compare, track, cardset) is the size of the text, 16, told
      apart by its weight (600) and its colour; the same on every screen. */
   --kc-case-h-item-compact: 16px;
@@ -50,10 +50,10 @@
   --kc-case-h-group: 20px;
 }
 :root[data-kc-profile="mobile"] {
-  --kc-case-h-chapter: 24px;
-  --kc-case-h-sub: 20px;
-  --kc-case-h-group: 20px;
-  --kc-case-h-item: 16px;  /* 2026-12-05: 20 / 18 read as one level on a phone; 24 / 20 / 16 (the item is told apart from the text by weight 600 and the Ink colour) */
+  --kc-case-h-chapter: 28px;  /* phone ladder 28 / 22 / 22 / 16 (task 3 edition 3, Kamila 2026-12-05) */
+  --kc-case-h-sub: 22px;
+  --kc-case-h-group: var(--kc-case-h-sub);
+  --kc-case-h-item: 16px;  /* the item is told apart from the text by weight 600 and the Ink colour */
 }
 :root[data-kc-profile="mobile"] {
   /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */
@@ -64,10 +64,10 @@
   --kc-case-gap-chapter: var(--space-16);
 }
 :root {
-  /* Lead text (task 3, Kamila 2026-12-05): the chapter intros, text-6, the callout and the description in the fixed column are ONE size on
-     every screen and width: 20px, weight 400, text-muted, line 1.5. A TEMPORARY choice: Kamila compares it with 16 everywhere and decides
-     from screenshots. The scale has no level between Body 16 and Title 40 (DESIGN.md, "Case running text"). */
-  --kc-case-lead-size: 20px;
+  /* Lead text (task 3, Kamila 2026-12-05): the chapter intros, text-6, the callout, the description in the fixed column and the closing
+     text of the split layout are ONE size on every screen and width: 16px (the body level), weight 400, text-muted, line 1.5; no growth
+     from 1600. Kamila chose 16 over 20 by comparison. */
+  --kc-case-lead-size: 16px;
   --kc-case-lead-line: 1.5;
 }
 :root {

@@ -8,11 +8,12 @@
 // item and the text; the name is larger than the item title, the item title is not smaller than the text; (b) the step between neighbouring
 // sizes is at least 16% (Kamila's rule says about 25% with a 20% tolerance and names 24 -> 20 as fitting, 16.7%; 20 -> 18 and 18 -> 16 fail); (c) an item title as large as the text (16) is told apart by weight
 // (600 against 400) and by a darker colour than the text.
-// Task 3 (2026-12-05): (d) lead text (chapter intro, text-6, callout, the description in the fixed column) is ONE size from the token
-// --kc-case-lead-size on every screen (20, weight 400, muted colour), at least 20% larger than the running text; (e) group names are
-// 24 / 20 / 20 (desktop / tablet / phone) at weight 600 (--kc-case-h-group); (f) open items (an item title with a text and no group name
-// above it) are 20 / 20 / 16 and compact items (a group name above them) 16 on every screen - one structure, one size, whatever the
-// block is called. BREAK=1, 2, 3 and 4 prove that (a)-(f) catch a violation (see below).
+// Task 3, edition 3 (2026-12-05): (d) lead text (chapter intro, text-6, callout, the description in the fixed column) is ONE size from the token
+// --kc-case-lead-size on every screen: 16, weight 400, muted colour, equal to the running text and never larger than the subheading;
+// (e) group names are 24 / 20 / 22 (desktop / tablet / phone = the subheading) at weight 600 (--kc-case-h-group); (f) open items (an item title
+// with a text and no group name above it) are 20 / 20 / 16 and compact items (a group name above them) 16 on every screen - one structure,
+// one size, whatever the block is called; (g) phone ladder chapter 28 > subheading 22 > item 16 >= text, steps of at least 20%; (h) no tile or
+// card lets its text out of its frame (360, 390, 414, 820). BREAK=1..5 prove that the checks catch a violation (see below).
 // BREAK=1 forces the chapter title to the subheading size before measuring, to prove that the check catches a violation.
 const pw = require('playwright');
 const fs = require('fs');
@@ -21,7 +22,7 @@ const { spawn } = require('child_process');
 
 const REPORT = process.argv.includes('--report');
 const CASES = (process.env.CASES || 'greenly,jane,example').split(',');
-const SIZES = [[1440, 900], [1180, 900], [1024, 800], [820, 1100], [390, 844]];
+const SIZES = [[1440, 900], [1180, 900], [1024, 800], [820, 1100], [414, 896], [390, 844], [360, 800]];
 const ROLES = {
   chapter: '.kc-case-chapter-title',
   sub: '.kc-case-subhead, .kc-case-ttable-title, .kc-case-stat-title, .kc-case-anat-title, .kc-ai-title, .kc-case-principle--closing > .kc-case-principle-title',
@@ -54,15 +55,25 @@ async function launch() {
 }
 
 // Runs in the page: { role: { min, max, weight, n } } of the elements that take space (hidden ones are skipped).
-const measure = ({ roles, brk, brk2, brk3, brk4 }) => {
+const measure = ({ roles, brk, brk2, brk3, brk4, brk5 }) => {
   if (brk) document.querySelectorAll(roles.chapter).forEach(el => { el.style.fontSize = '24px'; });
   if (brk2) document.querySelectorAll('.kc-case-item-title').forEach(el => { el.style.fontWeight = '400'; el.style.fontSize = '16px'; el.style.color = '#666'; });
-  if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '16px'; });
+  if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '20px'; });
   if (brk4) document.querySelectorAll('.kc-case-track > .kc-case-stages .kc-case-item-title').forEach(el => { el.style.fontSize = '16px'; });
+  if (brk5) document.querySelectorAll('.kc-case-figure').forEach(el => { el.style.minBlockSize = '0'; el.style.blockSize = '110px'; el.querySelectorAll('.kc-case-figure-label').forEach(l => { l.style.fontSize = '20px'; }); });
   const out = {};
   const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
   const look = el => { const s = getComputedStyle(el); return { size: parseFloat(s.fontSize), weight: +s.fontWeight, lum: lum(s.color) }; };
+  // Tiles and cards: nothing of their content leaves their frame.
+  out.overflow = [];
+  for (const f of document.querySelectorAll('.kc-case-figure, .kc-case-card, .kc-case-compare-row, .kc-case-compare-group, .kc-case-callout, .kc-case-nrow, .kc-case-principle')) {
+    const R = f.getBoundingClientRect(); if (!R.width || !R.height) continue;
+    for (const c of f.querySelectorAll('*')) {
+      const r = c.getBoundingClientRect(); if (!r.width || !r.height) continue;
+      if (r.bottom > R.bottom + 0.5 || r.right > R.right + 0.5 || r.left < R.left - 0.5) out.overflow.push(`${f.className.split(' ')[0]} > ${c.className || c.tagName}: ${(r.bottom - R.bottom).toFixed(1)}px below, ${(r.right - R.right).toFixed(1)}px right`);
+    }
+  }
   // Lead text: size, weight and colour of every paragraph, and the token itself.
   out.profile = document.documentElement.dataset.kcProfile;
   out.leadToken = getComputedStyle(document.documentElement).getPropertyValue('--kc-case-lead-size').trim();
@@ -120,7 +131,7 @@ const measure = ({ roles, brk, brk2, brk3, brk4 }) => {
         const page = await browser.newPage({ viewport: { width, height } });
         await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
-        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4' });
+        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5' });
         await page.close();
         const label = `${id}${prefix ? ' en' : ' fr'} @${width}`;
         rows.push({ label, m });
@@ -144,15 +155,24 @@ const measure = ({ roles, brk, brk2, brk3, brk4 }) => {
         }
         // (d) lead text: one token, one look, on every screen
         if (m.leads.length) {
-          ck(m.leadToken === '20px', `the lead token is ${m.leadToken}, expected 20px`);
+          ck(m.leadToken === '16px', `the lead token is ${m.leadToken}, expected 16px`);
           const sizes = new Set(m.leads.map(x => x.size));
           ck(sizes.size === 1 && [...sizes][0] === parseFloat(m.leadToken), `lead text sizes ${[...sizes].join('/')} must all be the token ${m.leadToken}`);
           ck(m.leads.every(x => x.weight === 400), `lead text must be weight 400`);
           ck(m.leads.every(x => Math.abs(x.lum - m.mutedLum) < 0.01), `lead text must be the muted text colour`);
-          if (m.bodyLook) ck(m.leads.every(x => x.size >= m.bodyLook.size * 1.2 - 0.01), `lead text ${Math.min(...m.leads.map(x => x.size))} must be at least 20% larger than the running text ${m.bodyLook.size}`);
+          if (m.bodyLook) ck(m.leads.every(x => x.size === m.bodyLook.size), `lead text ${[...sizes].join('/')} must equal the running text ${m.bodyLook.size}`);
         }
+        // (g) phone ladder
+        if (m.profile === 'mobile') {
+          if (m.chapter) ck(m.chapter.min === 28 && m.chapter.max === 28, `phone chapter ${m.chapter.min}-${m.chapter.max} must be 28`);
+          if (m.sub) ck(m.sub.min === 22 && m.sub.max === 22, `phone subheading ${m.sub.min}-${m.sub.max} must be 22`);
+          if (m.chapter && m.sub) ck((m.chapter.min - m.sub.max) / m.chapter.min >= 0.2, `phone step chapter -> subheading is under 20%`);
+          if (m.sub && m.item) ck((m.sub.min - m.item.max) / m.sub.min >= 0.2, `phone step subheading -> item is under 20%`);
+        }
+        // (h) nothing leaves its tile or card
+        ck(m.overflow.length === 0, `text leaves its tile/card: ${m.overflow.slice(0, 3).join('; ')}`);
         // (e) group names: 24 / 20 / 20, weight 600
-        const groupSize = m.profile === 'desktop' ? 24 : 20;
+        const groupSize = m.profile === 'desktop' ? 24 : m.profile === 'tablet' ? 20 : 22;
         for (const g of m.groups) ck(g.size === groupSize && g.weight === 600, `group name ${g.size}/${g.weight} must be ${groupSize}/600 on ${m.profile}`);
         // (f) one structure, one size: open items 20 / 20 / 16, compact items 16, principles (open items too) as open items
         const openSize = m.profile === 'mobile' ? 16 : 20;

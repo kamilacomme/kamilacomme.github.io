@@ -106,6 +106,17 @@ Work must not pile up uncommitted. On a task branch (now `case-studies/jane-form
 5. **Every session report ends with one line:** "uncommitted files N, unpushed commits N".
 6. **Source of truth** is the project files and git, not chat memory. A new session starts by reading `AGENTS.md` and `docs/PROJECT-STATUS.md`.
 
+## Kamila's rules
+
+Read by every assistant. They override habits, not the safety rules above.
+
+1. **No full runs between stages.** Do not run the full `npm test` or the 492-point matrix between stages. Between stages run only the quick checks of what changed (`hierarchy-check`, `content:check`, `content:build:check`, the affected page checks). The full run happens once, after Kamila approves and says "вливай в main".
+2. **No screenshot folders for decisions.** Kamila compares before/after herself in the browser. To compare variants, make one summary sheet on our real content, quick and cheap.
+3. **At least 250 characters** (with spaces) in the description and the lead text of a chapter (temporary; see `docs/case-layout-rules.md`, section 5).
+4. **Tablet is the lowest priority**; desktop and phone come first.
+5. **Tasks from Kamila's chat arrive as text in the chat.** Claude Code cannot see the documents of the Claude project.
+6. **Conditional chain "wider than the field"** (starts only if Kamila decides to widen the fields): desktop 4/8 to 6/6 columns; Sommaire on the left to a black bottom menu with the language; remove the round language button; rework the Navbar; lift the minimum-characters rule. The chain is NOT being executed now.
+
 ## Known limitations and deferred risks
 
 Current accepted/deferred items, verified at publication:

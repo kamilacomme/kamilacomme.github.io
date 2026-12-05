@@ -166,7 +166,7 @@ A restrained neutral palette with one pink accent and two rarely used supporting
 
 Tokens kept on the shelf: not used by any page and not linked.
 - **Display** (Figtree 700, 88px = `--display-size` 5.5rem, 1.1, −0.03em): used neither on the homepage nor on a case page. It stays in the shared token file of the design system (`_ds/…/tokens/typography.css`, not edited) and is left out of the hierarchy above.
-- **Chapter intro 24** (`--kc-case-type-intro` 24px, 20px on a phone; `--kc-case-intro-line` 1.4): the idea of larger chapter text (Kamila's note, 2026-12-01). Lives in `styles/reserve/case-type-intro.css`, which no page links.
+- **Chapter intro 24** (`--kc-case-type-intro` 24px, 20px on a phone; `--kc-case-intro-line` 1.4): the idea of larger chapter text (Kamila's note, 2026-12-01). The reserve file `styles/reserve/case-type-intro.css` was deleted on 2026-12-05.
 
 ## Layout
 
@@ -229,7 +229,7 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 ### Case split layout
 - **Setting:** `layout` of the case in `content/cases.json`, `split` (default) or `dock`. `dock` is the page with the chapter dock below; `split` is the desktop layout from a 1100px window in the desktop profile (a tablet, a phone and anything narrower keep the dock page). Details: `docs/case-format.md`, "Layout".
 - **Split:** a fixed column of 4 of the 12 columns at the page margin (cover tags, page title 40px (the same at every height), description, chapter list; no hire button) and the chapters in the other 8. The 1584px ceiling (`--layout-max`) does not apply: the page follows the window. The Navbar is always on top and white. The top of the cover photo is the top of the first tag (Navbar bottom + 24px); the photo is `100svh - top - 128px` high, the opening statement is 64px under it and 40px.
-- **Case lead text (temporary exception to the scale; task 3, 2026-12-05):** chapter intros, `text-6`, the callout and the description in the column are ONE size on every screen and width: 20px, weight 400, `text-muted`, line 1.5 (no 24 from 1600). Tokens `--kc-case-lead-size`, `--kc-case-lead-line` (`styles/case-tokens.css`); Kamila compares it with 16 everywhere and chooses. Group names (`--kc-case-h-group`) are 24 / 20 / 20, open items (`--kc-case-h-item`) 20 / 20 / 16, compact items 16; Body stays 16px for captions, episode texts, cards and tables.
+- **Case lead text (task 3, 2026-12-05):** chapter intros, `text-6`, the callout and the description in the column are the body size, ONE size on every screen and width: 16px, weight 400, `text-muted`, line 1.5 (no growth from 1600). Tokens `--kc-case-lead-size`, `--kc-case-lead-line` (`styles/case-tokens.css`). Group names (`--kc-case-h-group`) are 24 / 20 / 22, open items (`--kc-case-h-item`) 20 / 20 / 16, compact items 16; phone chapter 28, subheading 22 (`docs/case-layout-rules.md`); Body stays 16px for captions, episode texts, cards and tables.
 - **Chapter list:** a visible name above it ("Sommaire" / "Contents", Label type, Slate; not a heading). The current chapter is weight 600, Ink, on `--kc-case-toc-current-bg` (#f8f7f8, the Navbar pill's value, a case token); rows and the name 12px in, hairline dividers over the full column, hover and focus kept; no line under the current one.
 - **AI episodes in split:** four tabs under 1600px (two columns each), a 2 x 2 grid from 1600px (episode title 24px); Problem and Method as text.
 

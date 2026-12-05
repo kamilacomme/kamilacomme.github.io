@@ -1,0 +1,38 @@
+# Case pages: layout rules (v1.6, 2026-12-05)
+
+Decisions of Kamila. Earlier versions (v1.0-v1.5) lived outside the repository (the Claude project); this file is the copy that coding assistants and the text-writing chat read. The code owner of every size below is `styles/case-tokens.css`; `tests/case/hierarchy-check.cjs` checks them.
+
+## 1. Roles and sizes (desktop / tablet / phone)
+
+| Role | Size | Weight / colour | Token |
+| --- | --- | --- | --- |
+| Chapter title | 40 / 32 / 28 | 700, text-default | `--kc-case-h-chapter` |
+| Subheading | 32 / 24 / 22 | 700, text-default | `--kc-case-h-sub` |
+| Group name (compare group, track label, cardset title) | 24 / 20 / 22 | 600, text-default | `--kc-case-h-group` (phone = the subheading) |
+| Open item (title of one item with a text, no group name above it) | 20 / 20 / 16 | 600, text-default | `--kc-case-h-item` |
+| Compact item (title under a group name) | 16 / 16 / 16 | 600, text-default | `--kc-case-h-item-compact` |
+| Lead text (chapter intro, `text-6`, callout, description in the fixed column, "Prochaines étapes" in the split layout) | 16 / 16 / 16 | 400, text-muted | `--kc-case-lead-size`, line 1.5 |
+| Running text | 16 / 16 / 16 | 400, text-muted | `--body-size` |
+
+Lead text equals the running text: no growth from 1600 px, no exception by screen or width.
+
+## 2. Choosing the role by structure, not by block name
+
+An item title with a text and no group name above it in the same block is an **open item**. An item title with a group name above it is a **compact item**. A track without a label has open-item steps; a track with a label has compact steps. The timeline dot is centred on the cap height of the first line of the stage title, whatever its size.
+
+## 3. Invariants
+
+- Chapter > subheading > item >= text, on every screen. A title is never smaller than its own text (equal only at weight 600 and a darker colour).
+- The step between neighbouring sizes is at least about 20% (phone: 28 > 22 > 16 is 21% and 27%).
+- Lead text is not larger than the subheading.
+- One structure = one size. No block sets the size of its own heading.
+- Tiles and cards grow with their text (`min-block-size`, never a fixed height); nothing leaves its frame at 360, 390, 414 and 820 px.
+- No new fonts or colours: weights and colours are the existing tokens.
+
+## 4. Screen priority
+
+Desktop and phone first. Tablet is the lowest priority: only check that a parent is larger than its child (tablet 24 > 20 is a 16.7% step and is accepted).
+
+## 5. Temporary editing rule (text-writing chat)
+
+The description and the lead text of a chapter (16 px, 6 columns on a desktop) are at least **250 characters with spaces**. The rule is lifted if the "wider than the field" chain (AGENTS.md, "Kamila's rules", item 6) is ever started. It is mandatory for the chat that writes the case texts.

@@ -37,7 +37,8 @@
      (.kc-case-figure-value) and the intro text are not larger than the subheading. */
   --kc-case-h-chapter: 40px;
   --kc-case-h-sub: 32px;
-  --kc-case-h-item: 24px;
+  --kc-case-h-item: 20px;  /* open item (2026-12-05, task 3): the title of one item with a text and no group name above it; 20 / 20 / 16 */
+  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 20, weight 600 */
   /* Compact item (2026-12-05): the title of an item inside a named block (compare, track, cardset) is the size of the text, 16, told
      apart by its weight (600) and its colour; the same on every screen. */
   --kc-case-h-item-compact: 16px;
@@ -46,10 +47,12 @@
   --kc-case-h-chapter: 32px;
   --kc-case-h-sub: 24px;
   --kc-case-h-item: 20px;
+  --kc-case-h-group: 20px;
 }
 :root[data-kc-profile="mobile"] {
   --kc-case-h-chapter: 24px;
   --kc-case-h-sub: 20px;
+  --kc-case-h-group: 20px;
   --kc-case-h-item: 16px;  /* 2026-12-05: 20 / 18 read as one level on a phone; 24 / 20 / 16 (the item is told apart from the text by weight 600 and the Ink colour) */
 }
 :root[data-kc-profile="mobile"] {
@@ -61,14 +64,11 @@
   --kc-case-gap-chapter: var(--space-16);
 }
 :root {
-  /* Running text of the split layout (task 8, Kamila 2026-12-03): the chapter intros, the texts and the description in the fixed
-     column are 20px, 24px from a 1600px window, line 1.5 (task 13: they fill their columns, no 48em stop). A TEMPORARY EXCEPTION to the type scale (DESIGN.md,
-     "Case running text"): the scale has no level between Body 16 and Title 40. Used only by styles/case-split.css. */
-  --kc-case-run-size: 20px;
-  --kc-case-run-line: 1.5;
-}
-@media (min-width: 1600px) {
-  :root { --kc-case-run-size: 24px; }
+  /* Lead text (task 3, Kamila 2026-12-05): the chapter intros, text-6, the callout and the description in the fixed column are ONE size on
+     every screen and width: 20px, weight 400, text-muted, line 1.5. A TEMPORARY choice: Kamila compares it with 16 everywhere and decides
+     from screenshots. The scale has no level between Body 16 and Title 40 (DESIGN.md, "Case running text"). */
+  --kc-case-lead-size: 20px;
+  --kc-case-lead-line: 1.5;
 }
 :root {
   /* Background of the current chapter in the split layout's contents list (task 10, Kamila 2026-12-03). The same value as the

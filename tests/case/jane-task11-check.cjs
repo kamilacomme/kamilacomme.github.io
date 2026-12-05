@@ -200,11 +200,11 @@ async function page(browser, lang, w, h, errors) {
     check(m.lists.length === 4 && m.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: lists ${m.lists.map(l => `${l.chapter}:${l.rows.length}`)}`);
     for (const l of m.lists) {
       for (const row of l.rows) {
-        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a subheading (32 / 24 / 20, hierarchy of 2026-12-05) and the running text on a desktop; the other titles are item titles (24 / 20 / 16).
+        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a subheading (32 / 24 / 20, hierarchy of 2026-12-05) and the running text on a desktop; the other titles are item titles (20 / 20 / 16).
         const subTitle = m.profile === 'mobile' ? 20 : m.profile === 'tablet' ? 24 : 32;
-        const itemTitle = m.profile === 'mobile' ? 16 : m.profile === 'tablet' ? 20 : 24;
+        const itemTitle = m.profile === 'mobile' ? 16 : m.profile === 'tablet' ? 20 : 20; // open item 20 / 20 / 16 (task 3, 2026-12-05)
         const wantTs = row.closing ? subTitle : (l.hero && l.width < 640 ? 12 : itemTitle);
-        const wantXs = row.closing && m.profile === 'desktop' ? (m.W >= 1600 ? 24 : 20) : 16;
+        const wantXs = row.closing && m.profile === 'desktop' ? 20 : 16; // the closing text of the split layout is lead text: one token, 20 at every width (task 3)
         check(row.ts === wantTs && row.xs === wantXs, `${at}: ${l.chapter} sizes ${row.ts}/${row.xs} (${wantTs}/${wantXs})`);
         check(near(row.tl, l.left, 1.5), `${at}: ${l.chapter} name at ${row.tl}, block ${l.left}`);
         if (row.closing) check(near(row.xl, row.tl, 1.5) && row.xTop >= row.tBottom - 1, `${at}: the closing item is not title over text over the whole width`);

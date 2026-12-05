@@ -8,6 +8,11 @@
 // item and the text; the name is larger than the item title, the item title is not smaller than the text; (b) the step between neighbouring
 // sizes is at least 16% (Kamila's rule says about 25% with a 20% tolerance and names 24 -> 20 as fitting, 16.7%; 20 -> 18 and 18 -> 16 fail); (c) an item title as large as the text (16) is told apart by weight
 // (600 against 400) and by a darker colour than the text.
+// Task 3 (2026-12-05): (d) lead text (chapter intro, text-6, callout, the description in the fixed column) is ONE size from the token
+// --kc-case-lead-size on every screen (20, weight 400, muted colour), at least 20% larger than the running text; (e) group names are
+// 24 / 20 / 20 (desktop / tablet / phone) at weight 600 (--kc-case-h-group); (f) open items (an item title with a text and no group name
+// above it) are 20 / 20 / 16 and compact items (a group name above them) 16 on every screen - one structure, one size, whatever the
+// block is called. BREAK=1, 2, 3 and 4 prove that (a)-(f) catch a violation (see below).
 // BREAK=1 forces the chapter title to the subheading size before measuring, to prove that the check catches a violation.
 const pw = require('playwright');
 const fs = require('fs');
@@ -24,7 +29,7 @@ const ROLES = {
   // regular item titles; the compact ones of the named blocks (compare, track, cardset) are checked with their block
   item: '.kc-case-item-title:not(.kc-case-compare-row > *):not(.kc-case-stage-body > *):not(.kc-case-cardset *), .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:not(.kc-case-principle--closing) > .kc-case-principle-title',
   figure: '.kc-case-figure-value',
-  intro: '.kc-case-intro, .kc-case-callout, .kc-case-hero-desc',
+  intro: '.kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-text6 .kc-case-text',
 };
 const failures = [];
 const warnings = [];
@@ -49,13 +54,37 @@ async function launch() {
 }
 
 // Runs in the page: { role: { min, max, weight, n } } of the elements that take space (hidden ones are skipped).
-const measure = ({ roles, brk, brk2 }) => {
+const measure = ({ roles, brk, brk2, brk3, brk4 }) => {
   if (brk) document.querySelectorAll(roles.chapter).forEach(el => { el.style.fontSize = '24px'; });
   if (brk2) document.querySelectorAll('.kc-case-item-title').forEach(el => { el.style.fontWeight = '400'; el.style.fontSize = '16px'; el.style.color = '#666'; });
+  if (brk3) document.querySelectorAll('.kc-case-intro, .kc-case-text6 .kc-case-text').forEach(el => { el.style.fontSize = '16px'; });
+  if (brk4) document.querySelectorAll('.kc-case-track > .kc-case-stages .kc-case-item-title').forEach(el => { el.style.fontSize = '16px'; });
   const out = {};
   const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
   const look = el => { const s = getComputedStyle(el); return { size: parseFloat(s.fontSize), weight: +s.fontWeight, lum: lum(s.color) }; };
+  // Lead text: size, weight and colour of every paragraph, and the token itself.
+  out.profile = document.documentElement.dataset.kcProfile;
+  out.leadToken = getComputedStyle(document.documentElement).getPropertyValue('--kc-case-lead-size').trim();
+  // the description of the cover is lead text only in the fixed column of the split layout (desktop)
+  const leadSel = roles.intro.replace('.kc-case-hero-desc, ', document.documentElement.dataset.kcLayout === 'split' && out.profile === 'desktop' ? '.kc-case-hero-desc, ' : '');
+  out.leads = [...document.querySelectorAll(leadSel)].filter(shown).map(look);
+  out.mutedLum = (() => { const p = document.createElement('i'); p.style.color = 'var(--text-muted)'; document.body.append(p); const l = lum(getComputedStyle(p).color); p.remove(); return l; })();
+  out.bodyLook = (() => { const t = [...document.querySelectorAll('.kc-case-chapter .kc-case-text')].filter(el => !el.closest('.kc-case-text6, .kc-case-principle--closing')).filter(shown)[0]; return t ? look(t) : null; })();
+  out.groups = [...document.querySelectorAll('.kc-case-group-label, .kc-case-cardset-title')].filter(shown).map(look);
+  // Every item title with a text, by structure: a group name in the same block above it = compact, none = open.
+  out.itemsByStructure = [...document.querySelectorAll('.kc-case-item-title, .kc-case-principle-title')].filter(shown).filter(el => !el.closest('.kc-case-chapter--hero, .kc-case-principle--closing')).filter(el => el.nextElementSibling && el.nextElementSibling.classList.contains('kc-case-text')).map(el => {
+    const block = el.closest('.kc-case-track, .kc-case-cardset, .kc-case-compare-group, .kc-case-compare');
+    const named = !!(block && block.querySelector(':scope > .kc-case-group-label, :scope > .kc-case-cardset-title'));
+    const principle = el.classList.contains('kc-case-principle-title');
+    return { ...look(el), named, principle, where: block ? block.className.split(' ')[0] : 'plain' };
+  });
+  // Timeline: in a vertical track the dot is centred on the cap height of the first line of the stage title (any title size).
+  out.dots = [...document.querySelectorAll('.kc-case-stage')].filter(shown).map(st => {
+    const d = st.querySelector('.kc-case-stage-dot').getBoundingClientRect(), t = st.querySelector('.kc-case-item-title'), tr = t.getBoundingClientRect(), sz = parseFloat(getComputedStyle(t).fontSize);
+    if (d.bottom <= tr.top + 1) return null; // horizontal track: the dot and the line stand above the title
+    return Math.abs(d.top + d.height / 2 - (tr.top + 0.35 * sz));
+  }).filter(v => v !== null);
   // Named blocks: the name, the item titles and the texts of the items.
   out.blocks = [...document.querySelectorAll('.kc-case-compare, .kc-case-track, .kc-case-cardset')].map(b => {
     const name = [...b.querySelectorAll('.kc-case-group-label, .kc-case-cardset-title')].filter(shown).map(look);
@@ -91,7 +120,7 @@ const measure = ({ roles, brk, brk2 }) => {
         const page = await browser.newPage({ viewport: { width, height } });
         await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
-        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2' });
+        const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4' });
         await page.close();
         const label = `${id}${prefix ? ' en' : ' fr'} @${width}`;
         rows.push({ label, m });
@@ -113,6 +142,25 @@ const measure = ({ roles, brk, brk2 }) => {
           ck(it.weight >= 600 && it.weight > it.text.weight, `item title ${it.size}px weight ${it.weight} must be bolder than its text (${it.text.weight}) when it is as large as the text`);
           ck(it.lum < it.text.lum, `item title ${it.size}px must be darker than its text (colour ${it.lum.toFixed(0)} against ${it.text.lum.toFixed(0)})`);
         }
+        // (d) lead text: one token, one look, on every screen
+        if (m.leads.length) {
+          ck(m.leadToken === '20px', `the lead token is ${m.leadToken}, expected 20px`);
+          const sizes = new Set(m.leads.map(x => x.size));
+          ck(sizes.size === 1 && [...sizes][0] === parseFloat(m.leadToken), `lead text sizes ${[...sizes].join('/')} must all be the token ${m.leadToken}`);
+          ck(m.leads.every(x => x.weight === 400), `lead text must be weight 400`);
+          ck(m.leads.every(x => Math.abs(x.lum - m.mutedLum) < 0.01), `lead text must be the muted text colour`);
+          if (m.bodyLook) ck(m.leads.every(x => x.size >= m.bodyLook.size * 1.2 - 0.01), `lead text ${Math.min(...m.leads.map(x => x.size))} must be at least 20% larger than the running text ${m.bodyLook.size}`);
+        }
+        // (e) group names: 24 / 20 / 20, weight 600
+        const groupSize = m.profile === 'desktop' ? 24 : 20;
+        for (const g of m.groups) ck(g.size === groupSize && g.weight === 600, `group name ${g.size}/${g.weight} must be ${groupSize}/600 on ${m.profile}`);
+        // (f) one structure, one size: open items 20 / 20 / 16, compact items 16, principles (open items too) as open items
+        const openSize = m.profile === 'mobile' ? 16 : 20;
+        for (const it of m.itemsByStructure) {
+          if (it.named) ck(it.size === 16 && it.weight === 600, `compact item in ${it.where} is ${it.size}/${it.weight}, must be 16/600`);
+          else if (!it.principle || it.where === 'plain') ck(it.size === openSize && it.weight >= 600, `open item in ${it.where} is ${it.size}/${it.weight}, must be ${openSize}/600 or bolder on ${m.profile}`);
+        }
+        ck(m.dots.every(v => v < 0.75), `timeline dot is off the cap-height centre of its title by ${Math.max(0, ...m.dots).toFixed(1)}px (at most 0.75)`);
         // (a) named blocks: at most 3 visible levels; name > item title >= text
         for (const b of m.blocks) {
           const key = x => `${x.size}/${x.weight}`;

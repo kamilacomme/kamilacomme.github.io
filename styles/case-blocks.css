@@ -501,7 +501,7 @@
 figure.kc-case-stack { margin: 0; }
 .kc-case-copy { display: grid; row-gap: var(--space-2); align-content: start; }
 
-/* chapter-intro and text-6: ordinary chapter text, Inter 400 16px (the body level, Slate). Where they stand on the page
+/* chapter-intro and text-6: lead text, Inter 400, --kc-case-lead-size (20px on every screen), text-muted. Where they stand on the page
    grid (beside the title, columns 7-12 or 7-10, or in columns 1-8 / the phone's 4 columns) is decided by the chapter
    (styles/case-content.css, "Where the text of a chapter stands"); inside their block they always take its whole
    width, so the authored `span` does not apply. Short words stay tied to the next one (scripts/content/case-blocks.mjs),
@@ -510,13 +510,15 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
+  font-size: var(--kc-case-lead-size);
+  line-height: var(--kc-case-lead-line);
   letter-spacing: var(--body-track);
   color: var(--text-muted);
   text-wrap: pretty;
   hyphens: manual;
 }
+/* text-6 is lead text too: the same token as the chapter intro, on every screen. */
+.kc-case-text6 .kc-case-text { font-size: var(--kc-case-lead-size); line-height: var(--kc-case-lead-line); }
 .kc-case-intro-wrap { row-gap: var(--space-2); }
 .kc-case-cols > .kc-case-intro { grid-column: 1 / -1; }
 .kc-case-ph.kc-case-intro { height: 7rem; }
@@ -1020,10 +1022,10 @@ figure.kc-case-stack { margin: 0; }
   background: var(--surface-muted);
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
+  font-size: var(--kc-case-lead-size);
+  line-height: var(--kc-case-lead-line);
   letter-spacing: var(--body-track);
-  color: var(--text-default);
+  color: var(--text-muted);
   text-wrap: pretty;
   hyphens: manual;
 }

@@ -9,7 +9,7 @@
 //   the shared gutter and the 1584px ceiling does not apply; the top of the cover photo is the top of the first tag (the title at a
 //   height of 760 or less); the photo is 100svh - top - 128 high; the opening statement is 64px under it and its first line is on the
 //   first screen; the spacing ladder (title 24 intro, intro 64 frame, block 96 block, chapter 128 chapter, also after the six
-//   learnings); lead 40px, running text 20px (24px from 1600) at line 1.5 and at most 48em; the Navbar is white and on top in every
+//   learnings); lead 40px, lead text 20px (one token at every width) at line 1.5 and at most 48em; the Navbar is white and on top in every
 //   place (also over the Footer, pill readable); no bottom dock; the chapter links are real anchors with aria-current and a visible
 //   focus; the AI episodes are four tabs under 1600 (ARIA roles, arrows, Home / End) and a 2 x 2 grid from 1600, switching with the
 //   width without a reload; Problem and Method are text; six learnings 2 x 3 without numbers; the outcome tables 4 + 4 columns;
@@ -313,7 +313,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   const firstLine = await p.evaluate(() => { const e = document.querySelector('.kc-case-lead'); const range = document.createRange(); range.selectNodeContents(e); const rect = range.getClientRects()[0]; return { bottom: rect.bottom, H: innerHeight }; });
   check(firstLine.bottom <= firstLine.H, `${at}: the first line of the opening statement ends at ${firstLine.bottom} below the window (${firstLine.H})`);
   check(m.titleSize === 40 && m.lead.size === 40, `${at}: page title ${m.titleSize}px, lead ${m.lead.size}px (both 40 at every height, task 13 item 34)`);
-  const run = w >= 1600 ? 24 : 20;
+  const run = 20; // task 3 (2026-12-05): one lead token, 20 at every width (no 24 from 1600)
   check(m.descSize === run && near(m.descLine / m.descSize, 1.5, 0.01), `${at}: description ${m.descSize}px / ${(m.descLine / m.descSize).toFixed(2)} (${run}px / 1.5)`);
   check(m.sideVisible, `${at}: the chapter list is hidden`);
   check(m.nav.top === 0 && /rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(m.nav.bg), `${at}: Navbar top ${m.nav.top}, background ${m.nav.bg}`);
@@ -552,7 +552,7 @@ async function conclusionChecks(browser, lang) {
   for (const l of c.lists) {
     check(l.rows.every((row, i) => near(row.tl, c.left8, 1.5) && (near(row.xl, c.fifth, 2) || (l.closing && i === l.rows.length - 1 && near(row.xl, c.left8, 1.5))) && row.xr <= c.right + 1), `${at}: ${l.chapter} rows start at ${l.rows.map(row => [row.tl, row.xl])}, expected ${c.left8} and column 5 of 8 at ${c.fifth.toFixed(1)}`);
     // The closing item of "Bilan" (task 13): its title is set like a chapter title (40) and its text at the running size (20).
-    check(l.rows.every((row, i) => (l.closing && i === l.rows.length - 1) ? row.ts === 32 && row.xs === 20 : row.ts === 24 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (24, 16; the closing row 32, 20: the subheading level since 2026-12-05)`);
+    check(l.rows.every((row, i) => (l.closing && i === l.rows.length - 1) ? row.ts === 32 && row.xs === 20 : row.ts === 20 && row.xs === 16), `${at}: ${l.chapter} row sizes ${l.rows.map(row => [row.ts, row.xs])} (20, 16; the closing row 32, 20: the subheading level since 2026-12-05)`);
     check(l.rows.every((row, i) => i === 0 || row.top >= l.rows[i - 1].bottom - 1), `${at}: ${l.chapter} rows overlap or are not read from top to bottom`);
   }
   check(JSON.stringify(c.lists[0].rows.map(row => row.title)) === JSON.stringify(names.reveal), `${at}: passport ${c.lists[0].rows.map(row => row.title)}`);

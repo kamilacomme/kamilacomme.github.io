@@ -102,7 +102,7 @@
     },
     {
       "id": "motion",
-      "purpose": "Case page “Motion design”: a selection of animations. French only (the English address answers with the 404, decision of 2026-12-04). Task 21; on the branch motion-page, not merged.",
+      "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; on the branch motion-page, not merged.",
       "file": "cases/motion.json",
       "layout": "split",
       "status": "draft",
@@ -120,6 +120,16 @@
               "Animation web"
             ],
             "label": "Voir le projet Motion design"
+          },
+          "en": {
+            "title": "Motion design",
+            "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
+            "tags": [
+              "After Effects",
+              "Interface animation",
+              "Web animation"
+            ],
+            "label": "View the Motion design project"
           }
         }
       }

@@ -332,7 +332,7 @@
 
 /* ---------- Photo layout on a desktop (task 7, Kamila 2026-12-02; docs/case-format.md, "Photo layout") ----------
    Only the desktop profile from a 1100px window; a tablet (an iPad at any size) and a phone keep their layouts.
-   - The wide key frame (image-full with span 10, `side` in the data): 10 columns, 3:2, columns 1-10 (left) or 3-12
+   - The wide key frame (image-full with span 10, `side` in the data): 10 columns, 3:2 (or the block's own `ratio`, e.g. 4:3: the builder writes it as --hr), columns 1-10 (left) or 3-12
      (right). Below the desktop it stays the full width in its own proportions, as span 12 did.
    - The height limit: a wide frame or a row of frames (image-pair, image-row-3) is at most 90% of the window high. The
      width stays, the rest is cropped at the focus point (object-fit: cover). All frames of a row get one height (they

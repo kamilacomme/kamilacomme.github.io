@@ -158,7 +158,7 @@ export const RULES = {
   'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on the 1920 x 1080 window)`,
   'carousel-caption-long': `A carousel frame caption is at most ${CAROUSEL_CAPTION_MAX} characters (either language): two lines under a phone frame`,
   'item-title-length': `An item title is ${ITEM_TITLE[0]}–${ITEM_TITLE[1]} characters (at most two lines at 24px); the titles of a track of 8 in one row ${TRACK_SHORT_TITLE[0]}–${TRACK_SHORT_TITLE[1]}`,
-  'text-by-container': 'The length of a text follows its container (AGENTS.md, "Text length by container"): a case description at the left 60–100 characters, a chapter or subchapter description 250–350 (a little under is fine; the top is soft), a list item of two lines at least (about 130 and more) of near-equal length, a compare pair 90–120, a figure tile caption short, a table line up to 70 on 8 columns',
+  'text-by-container': 'The length of a text follows its container (AGENTS.md, "Text length by container"): a case description at the left 60–100 characters, a chapter or subchapter description 250–350 (a little under is fine; the top is soft), a list item of two lines at least (about 130 and more) of near-equal length, a compare pair 90–120, a figure tile caption short, one table line: the name and the value together are about 70 characters; in the wide view the table runs across the whole right field (the 8 columns of the page), the values at the right edge',
   'face-headroom': 'A frame with a face (`headTop` in its data) keeps at least 5% of the visible height above the head: `focus` and the proportions of the frame must not cut the hair or the forehead',
   'item-text-spread': `The texts of one block run to the same number of lines, within ${ITEM_SPREAD_LINES} (estimated on a 1440px desktop)`,
   'item-text-sentence': 'An item text is ONE full sentence with a capital, no chain through ";"',
@@ -344,6 +344,7 @@ export function layoutIssues(data, manifest = {}) {
           if (image.span === WIDE_SPAN) {
             if (block.side !== nextSide) add('wide-side', f.name, `key frame stands at the ${block.side ?? '?'}, the next one should be at the ${nextSide} (sides alternate, starting at the left)`);
             nextSide = nextSide === 'left' ? 'right' : 'left';
+            faceHeadroom(image, block.ratio ?? '3:2', add, d);
           }
           if (f.portrait) add('vertical-alone', f.name, `vertical frame alone in an image-full (${f.span === 'bleed' ? 'full-bleed' : `${f.span} columns`})`);
           break;

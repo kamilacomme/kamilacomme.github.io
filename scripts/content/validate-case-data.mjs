@@ -28,7 +28,7 @@ export const BLOCK_TYPES = {
   'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
-  'image-full': { image: 'I', ratioMobile: 'ratio?', side: 'side?' },
+  'image-full': { image: 'I', ratio: 'ratio?', ratioMobile: 'ratio?', side: 'side?' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?', slider: 'flag?' },
   // `caption` (task 11): one caption for the whole row, like the caption of an image-pair.
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?', caption: 'L?' },

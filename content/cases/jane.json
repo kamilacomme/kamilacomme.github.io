@@ -193,6 +193,7 @@
         {
           "type": "image-full",
           "side": "left",
+          "ratio": "4:3",
           "image": {
             "src": "jane-campaign-photo-tree-roots-improved",
             "alt": {
@@ -203,7 +204,9 @@
             "focus": {
               "x": 0.5,
               "y": 0.5
-            }
+            },
+            "minVisible": 1,
+            "headTop": 0.17
           }
         },
         {
@@ -1144,7 +1147,8 @@
                 "x": 0.5,
                 "y": 0.7
               },
-              "headTop": 0.17
+              "minVisible": 1,
+            "headTop": 0.17
             },
             {
               "src": "jane-outcome-photo-bag-on-heel",

@@ -403,9 +403,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const [mw, mh] = block.ratioMobile ? block.ratioMobile.split(':').map(Number) : [];
       const over = mw && dims ? Math.max(1, dims[0] / dims[1] / (mw / mh)) : 1;
       const f = figure(block.image, mw ? `(max-width: 543px) ${Math.ceil(over * 100)}vw, ${wide}` : wide);
-      // The wide key frame (span 10, task 7): 3:2 on a desktop, at the left (columns 1-10) or right (3-12) as `side` says.
+      // The wide key frame (span 10, task 7): 3:2 on a desktop (or the block's own `ratio`, task 17), at the left (columns 1-10) or right (3-12) as `side` says.
       const wideKey = block.image.span === 10;
-      const vars = `${mw ? `--r-m:${mw} / ${mh};` : ''}${wideKey ? hcapVars(10, 1.5, [block.image]) : ''}`;
+      const vars = `${mw ? `--r-m:${mw} / ${mh};` : ''}${wideKey ? hcapVars(10, block.ratio ? ratioNumber(block.ratio.replace(':', ' / ')) : 1.5, [block.image]) : ''}`;
       return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}${wideKey ? ` data-wide data-hcap data-side="${block.side}"` : ''}${mw ? ' data-ratio-m' : ''}${vars ? ` style="${vars}"` : ''}>${f.html}</div>`;
     },
 

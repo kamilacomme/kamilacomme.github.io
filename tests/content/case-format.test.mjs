@@ -440,10 +440,11 @@ test('wide key frame (task 7): span 10 needs a side, takes no caption, only an i
   assert.ok(!rules([wide('a', 'left'), wide('b', 'right'), wide('c', 'left')]).includes('wide-side'));
   assert.ok(rules([wide('a', 'right')]).includes('wide-side'), 'the first one stands at the left');
   assert.ok(rules([wide('a', 'left'), wide('b', 'left')]).includes('wide-side'), 'two in a row on one side');
-  // Markup: the side, the 3:2 limit variables and the share that must stay visible.
+  // Markup: the side, the limit variables (3:2 only when the file size is unknown) and the share that must stay visible.
   const render = createBlockRenderer({ caseId: 'x', chapterIds: ['a'], locale: 'en', manifest, escapeText: t => t, escapeAttribute: t => t });
   const html = render['image-full'](wide('a', 'right', { minVisible: 0.86 }));
-  assert.ok(html.includes('data-wide data-hcap data-side="right"') && html.includes('--hk:10;--hr:1.5000;--mv:0.86;'), html);
+  assert.ok(html.includes('data-wide data-hcap data-side="right"') && html.includes('--hk:10;--hr:1.3393;--mv:0.86;'), html); // the file's own 2400 x 1792, not 3:2
+  assert.ok(render['image-full']({ ...wide('a', 'right'), ratio: '3:2' }).includes('--hr:1.5000;'), 'an authored ratio is a deliberate crop');
   assert.ok(html.includes('sizes="(min-width: 1100px) min(83.4vw, 1320px), 100vw"'));
   // A pair with an authored ratio and a minimum share: the proportion of both frames, the limit variables of the row.
   const pair = render['image-pair']({ type: 'image-pair', ratio: '6:5', images: [img('p'), img('q', { minVisible: 0.9 })] });

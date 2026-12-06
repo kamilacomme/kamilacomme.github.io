@@ -8,7 +8,7 @@
 
 import { carouselNumbers, carouselHeight } from './case-carousel.mjs';
 
-/** The wide key frame: 10 columns, 3:2, at the left (columns 1-10) or right (3-12) of the desktop grid. */
+/** The wide key frame: 10 columns, the file's own proportions, at the left (columns 1-10) or right (3-12) of the desktop grid. */
 export const WIDE_SPAN = 10;
 
 /** Blocks without media: a chapter-intro may follow them and still stand beside its title. */
@@ -344,7 +344,7 @@ export function layoutIssues(data, manifest = {}) {
           if (image.span === WIDE_SPAN) {
             if (block.side !== nextSide) add('wide-side', f.name, `key frame stands at the ${block.side ?? '?'}, the next one should be at the ${nextSide} (sides alternate, starting at the left)`);
             nextSide = nextSide === 'left' ? 'right' : 'left';
-            faceHeadroom(image, block.ratio ?? '3:2', add, d);
+            faceHeadroom(image, block.ratio, add, d);
           }
           if (f.portrait) add('vertical-alone', f.name, `vertical frame alone in an image-full (${f.span === 'bleed' ? 'full-bleed' : `${f.span} columns`})`);
           break;

@@ -532,7 +532,7 @@ Task 14 (2026-12-06, Kamila's numbers; replaces the old rule `item-text-length`,
 
 ### `title-table`, wide view (Kamila's variant B, 2026-12-06)
 
-`"layout": "wide"` is a new mode of the same block: from 40rem the title stands alone above, over the whole width, and the table runs in columns 1–8 under it (the default view keeps the title at the left and the table at the right). A line holds up to 70 characters (step **d**, from a 61rem container; **c** from 46rem; **a** and **b** from 40rem). Greenly's "Libre, au choix ou verrouillé" uses it; the default view is unchanged.
+`"layout": "wide"` is a new mode of the same block: from 40rem the title stands alone above, over the whole width, and the table runs under it across the whole container, from its left edge to its right edge (columns 1–12; the default view keeps the title at the left and the table at the right), the values on one line at the right edge. A line holds up to 70 characters (step **d**): S × 8.8px + 24px = 640px = 40rem, so every step is on one line from 40rem. Greenly's "Libre, au choix ou verrouillé" uses it; the default view is unchanged.
 
 ## Photo crops
 
@@ -543,9 +543,10 @@ Rules of the photographers (task 14, 2026-12-06), for `focus`, `ratio`, `minVisi
 3. **The main object (the bag) whole,** at least 5% of margin to the edge; the hand that holds it is never cut.
 4. **More room on the side the model looks to** than behind her.
 5. **A portrait with a face is shown in its own proportions on a desktop** (`minVisible` 1), never squeezed under the 90svh limit; move `focus`, do not zoom.
-6. **Check:** the field `headTop` (0–1: the top of the head as a share of the file's height) on a frame with a face; the rule `face-headroom` of `case:layout-check` reports less than 5% of the visible height above the head. `headTop` is only for the check; it changes nothing on the page.
+6. **Sky or legs: the sky is cut.** When the window is lower than the frame, the crop comes from the top (`focus.y` towards 1, soles of the boots visible with at least 5% to the edge) and, where the 90svh limit crops further, `minVisible` is set so that the head keeps its air (rule 1): `minVisible` = 1 − (`headTop` − 0.05–0.10). Legs, hands and the bag are never the price of a lower window.
+7. **Check:** the field `headTop` (0–1: the top of the head as a share of the file's height) on a frame with a face; the rule `face-headroom` of `case:layout-check` reports less than 5% of the visible height above the head. `headTop` is only for the check; it changes nothing on the page.
 
-Jane after task 14: campaign pair `4:5` (basalt `focus.y` 0.15, `minVisible` 1); "Façons de le porter" pair `3:4` (both `focus.y` 0.15, `minVisible` 1); the Bilan pair is shown whole (boots not cut). `headTop` is filled for these frames only; the other frames with a face still have none.
+Jane after task 14: campaign pair `4:5` (basalt `focus.y` 0.15, `minVisible` 1); "Façons de le porter" pair `3:4` (both `focus.y` 0.15, `minVisible` 1); the Bilan pair is shown whole (boots not cut); the full-width "back-blur" frame (task 16) `focus.y` 1, `headTop` 0.18, no `minVisible` (the frame is 3:2 on every desktop window, below the 90svh limit, so it shows 89% of the file: boots end at 94% of the file, so the soles keep 6.7% to the edge and the head 8% of air). `headTop` is filled for these frames only; the other frames with a face still have none.
 
 ## Words the site never uses
 

@@ -92,7 +92,7 @@
         {
           "type": "lead",
           "text": {
-            "en": "The jungle doesn’t follow rules. Neither does Jane. Trouve ta Jane is an accessories brand exploring femininity beyond fixed definitions. Its first piece is a sculptural bag inspired by vines.",
+            "en": "The jungle doesn’t follow rules. Neither does Jane. Trouve ta Jane is an accessories brand exploring femininity beyond fixed definitions. Its first piece is a sculptural bag inspired by lianas.",
             "fr": "La jungle ne suit pas les règles. Jane non plus. Trouve ta Jane est une marque d’accessoires qui explore la féminité au-delà des définitions figées. Sa première pièce est un sac sculptural inspiré des lianes."
           }
         },
@@ -243,9 +243,10 @@
             },
             "span": 10,
             "focus": {
-              "x": 0.5,
-              "y": 0.5
-            }
+            "x": 0.5,
+            "y": 1
+          },
+          "headTop": 0.18
           }
         }
       ]
@@ -328,7 +329,7 @@
                 "fr": "La typographie"
               },
               "text": {
-                "en": "An elegant serif, a handwritten “ta” and very tight letter spacing. The “ta” breaks the rigour, evokes a curling vine and announces the handles of the bag.",
+                "en": "An elegant serif, a handwritten “ta” and very tight letter spacing. The “ta” breaks the rigour, evokes a curling liana and announces the handles of the bag.",
                 "fr": "Une serif élégante, un « ta » manuscrit et un interlettrage très serré. Le « ta » casse la rigueur de l’ensemble, évoque une liane qui s’enroule et annonce les anses du sac."
               }
             },
@@ -455,7 +456,7 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "Vines twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from a vine to the handle, then to the whole bag.",
+            "en": "Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from the liana to the handle, then to the whole bag.",
             "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques. Les images suivent ce passage de la liane à l’anse, puis au sac complet."
           }
         },
@@ -463,14 +464,14 @@
           "type": "image-row-3",
           "mobile": "pair",
           "caption": {
-            "en": "From vine to handle: worn parallel or intertwined.",
+            "en": "From liana to handle: worn parallel or intertwined.",
             "fr": "De la liane à l’anse : portée parallèle ou entrelacée."
           },
           "images": [
             {
               "src": "jane-nature-to-form-image-vines",
               "alt": {
-                "en": "Twisting wild vines.",
+                "en": "Twisting wild lianas.",
                 "fr": "Lianes sauvages enroulées."
               },
               "span": 3
@@ -1193,7 +1194,7 @@
                 "fr": "Produit"
               },
               "text": {
-                "en": "A sculptural bag born from vines, with tubular handles and asymmetric folds. Four straps and three ways to carry it: shoulder, crossbody, backpack.",
+                "en": "A sculptural bag born from lianas, with tubular handles and asymmetric folds. Four straps and three ways to carry it: shoulder, crossbody, backpack.",
                 "fr": "Un sac sculptural né des lianes, avec ses anses tubulaires et ses plis asymétriques. Quatre anses et trois façons de le porter : épaule, bandoulière, sac à dos."
               }
             },

@@ -57,10 +57,11 @@
   grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
   column-gap: var(--space-2);
   padding-block: var(--space-1);
-  border-top: 1px solid var(--border-subtle);
 }
-.kc-case-anat-rows > .kc-case-anat-row:last-child,
-.kc-case-anat-extra > .kc-case-anat-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+/* Lines only between neighbouring rows (task 16): none above the first row, none under the last. The rows and the extra rows of the
+   window are one list, so the first extra row also gets its line. */
+.kc-case-anat-row + .kc-case-anat-row,
+.kc-case-anat-rows + .kc-case-anat-extra > .kc-case-anat-row:first-child { border-top: 1px solid var(--border-subtle); }
 .kc-case-anat-name,
 .kc-case-anat-value { margin: 0; text-wrap: pretty; hyphens: manual; }
 .kc-case-anat-name { font-family: var(--font-body); font-size: var(--kc-type-body); line-height: var(--kc-case-caption-line); color: var(--text-muted); }

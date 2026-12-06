@@ -88,19 +88,20 @@
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text[data-compact] .kc-case-hero-desc { display: none; }
   /* The chapter list: plain links, the current one in Ink with a line under it. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-nav { display: block; margin-top: auto; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-subtle); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-list { margin: 0; padding: 0; list-style: none; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link {
     display: flex;
     gap: var(--space-2);
     align-items: baseline;
     padding: var(--space-1) 12px;
-    border-bottom: 1px solid var(--border-subtle);
     font-family: var(--font-body);
     font-size: var(--kc-case-ui-size);
     line-height: var(--kc-case-ui-line);
     color: var(--text-muted);
     text-decoration: none;
   }
+  /* Lines only between neighbouring links (task 16): none above the first, none under the last. */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-list > li + li > .kc-case-side-link { border-top: 1px solid var(--border-subtle); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-num { flex: none; inline-size: 2ch; font-variant-numeric: tabular-nums; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link:hover { color: var(--text-default); }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { color: var(--text-default); font-weight: 600; background-color: var(--kc-case-toc-current-bg); }
@@ -166,9 +167,9 @@
   /* ---------- Conclusions ---------- */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable > .kc-case-ttable-title { grid-column: 1 / span 6; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable > .kc-case-table { grid-column: 7 / span 6; }
-  /* The wide view (`layout: "wide"`, 2026-12-06): the title above over the whole width, the table under it in 8 of the 12 columns. */
+  /* The wide view (`layout: "wide"`, 2026-12-06): the title above over the whole width, the table under it over the whole width too (task 16: from the left edge to the right edge of the right field). */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-wide] > .kc-case-ttable-title { grid-column: 1 / -1; grid-row: 1; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / span 8; grid-row: 2; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / -1; grid-row: 2; }
   /* A table row is one line, the name at the left and the value at the right, wrapping when the column is narrow. */
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-fit] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ttable[data-fit] .kc-case-table-value { text-align: right; }

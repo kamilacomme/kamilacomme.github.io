@@ -133,11 +133,11 @@
   grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
   min-height: 44px;
-  border-top: 1px solid var(--border-subtle);
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
+.kc-case-dock-list > li + li > .kc-case-dock-link { border-top: 1px solid var(--border-subtle); } /* lines only between links (task 16) */
 .kc-case-dock-link:hover { background: var(--surface-muted); }
 .kc-case-dock-link .kc-case-dock-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .kc-case-dock-link .kc-case-dock-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

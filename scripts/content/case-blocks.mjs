@@ -585,7 +585,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // 40rem (a phone) the column stands under the frame and every row stays. Without the script everything is on the page.
       n_anatomy += 1;
       const id = `kc-anat-${n_anatomy}`;
-      const f = figure(block.image, '(min-width: 1130px) 33vw, (min-width: 704px) 50vw, 100vw');
+      // 41vw: at 1920 the frame is 780px wide (the page is capped at 1584px), which a 33vw hint (634px) served from a file 640px wide (task 11, 2026-12-06).
+      const f = figure(block.image, '(min-width: 1130px) 41vw, (min-width: 704px) 50vw, 100vw');
       // The label of the photo lies on it at the top left (the same plate as the tags of the "keep exploring" cards).
       const plate = pick(block.plate, locale);
       if (plate) f.html = f.html.replace(/<\/div>(<\/figure>)$/, `<span class="kc-case-plate kc-case-frame-plate"${langAttr(plate)}>${esc(tieShortWords(plate.text))}</span></div>$1`);

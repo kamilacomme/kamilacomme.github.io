@@ -127,6 +127,7 @@ Read by every assistant. They override habits, not the safety rules above.
 15. **Never claim "unused / not connected" about code without checking the built pages** `cases/*/index.html`.
 16. **Every visible text has a role.** Each visible text on a case page has a role from `docs/case-typography-roles.md`; a new block first gets its role in the table; text without a role does not pass `tests/case/roles-check.cjs`. One size and one role = one line height.
 17. **Real exit codes.** Every report of checks shows the real exit code of the test itself and its pass numbers; chains such as `| tail` that hide the exit code are forbidden (example: split-check was red and it was not visible).
+18. **Focus ring and red checks.** The colour of the focus ring is set by the background of its container, not by the page (Ink by default, white inside the dark containers `#contact` and `.kc-case-dock-bar`, a two-tone ring for what floats over changing surfaces: the Navbar and the language circle); a red check never stays without a decision: it is updated or deleted, and the reason is written in `docs/PROJECT-STATUS.md`.
 
 ## Known limitations and deferred risks
 

@@ -200,8 +200,8 @@ async function page(browser, lang, w, h, errors) {
     check(m.lists.length === 4 && m.lists.map(l => l.rows.length).join() === '5,3,4,6', `${at}: lists ${m.lists.map(l => `${l.chapter}:${l.rows.length}`)}`);
     for (const l of m.lists) {
       for (const row of l.rows) {
-        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a subheading (32 / 24 / 20, hierarchy of 2026-12-05) and the running text on a desktop; the other titles are item titles (20 / 20 / 16).
-        const subTitle = m.profile === 'mobile' ? 22 : m.profile === 'tablet' ? 24 : 32;
+        // The cover's list under 40rem (item 2): the label in capitals, 12px, above the value; the closing item (item 19): a subheading (32 / 24 / 24, docs/case-typography-roles.md; task 11 of 2026-12-06 replaces the phone 22 of task 3) and the running text on a desktop; the other titles are item titles (20 / 20 / 16).
+        const subTitle = m.profile === 'desktop' ? 32 : 24;
         const itemTitle = m.profile === 'mobile' ? 16 : m.profile === 'tablet' ? 20 : 20; // open item 20 / 20 / 16 (task 3, 2026-12-05)
         const wantTs = row.closing ? subTitle : (l.hero && l.width < 640 ? 12 : itemTitle);
         const wantXs = 16; // the closing text is lead text: one token, 16 at every width (task 3)

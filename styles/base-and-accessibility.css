@@ -4,11 +4,14 @@
     body { margin: 0; background: #08080a; overflow-x: hidden; font-family: 'Inter', sans-serif; }
     a { color: inherit; text-decoration: none; }
     a:hover { opacity: 0.7; }
-    /* Keyboard focus ring (Kamila 2026-12-05): Ink on light surfaces (16:1), white on dark ones; pink (#FDB4F5) was 1.6:1 on white. One pair of
-       tokens for the whole site; styles/*.css use them and nothing else for :focus-visible (tests/case/focus-ring-check.mjs). The homepage is a dark
-       page (body #08080a), so outside a case page the ring is the white one. */
+    /* Keyboard focus ring (Kamila 2026-12-05, 2026-12-06): the colour follows the background of the container, not the page. Ink (--focus-ring, 16:1) is
+       the rule; white (--focus-ring-on-dark) inside the dark containers listed here: the Footer (#contact, black) and the chapter dock bar (.kc-case-dock-bar).
+       Things that float over a changing background (the Navbar, the language circle) get a two-tone ring: Ink with a white halo (--focus-halo), seen on any
+       surface. Pink (#FDB4F5) was 1.6:1 on white. styles/*.css use these tokens and nothing else for :focus-visible (tests/case/focus-ring-check.mjs,
+       tests/case/focus-contrast-check.cjs). The lime ring of #projets is its own. */
     :root { --focus-ring: var(--text-default, #222022); --focus-ring-on-dark: var(--white, #fff); }
-    :root:not(:has(main.kc-case)) { --focus-ring: var(--focus-ring-on-dark); }
+    :is(#contact, .kc-case-dock-bar) { --focus-ring: var(--focus-ring-on-dark); }
+    .kc-responsive-nav :is(a, button, [tabindex]):focus-visible { outline-color: var(--text-default, #222022); box-shadow: 0 0 0 7px var(--white, #fff); }
     a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
     [data-sheet] :focus { outline: 2px solid #7c4ff6; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {

@@ -138,9 +138,9 @@
         },
         {
           "type": "video",
-          "mode": "inline",
+          "mode": "link",
           "ratio": "16:9",
-          "file": "rise.mp4",
+          "href": "https://youtu.be/YaUHJjFrKf4",
           "poster": {
             "src": "motion-narratif-poster-rise",
             "alt": {
@@ -148,7 +148,7 @@
             }
           },
           "label": {
-            "fr": "Vidéo Rise, typographie cinétique, 40 secondes"
+            "fr": "Regarder Rise sur YouTube, s'ouvre dans un nouvel onglet"
           }
         }
       ]

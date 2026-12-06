@@ -78,24 +78,24 @@
         "image": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
         "locales": {
           "fr": {
-            "title": "Greenly",
+            "title": "Workflow Claude",
             "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
             "tags": [
               "Workflow IA",
               "Design system",
               "Google Slides"
             ],
-            "label": "Voir le projet Greenly"
+            "label": "Voir le projet Workflow Claude"
           },
           "en": {
-            "title": "Greenly",
+            "title": "Workflow Claude",
             "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
             "tags": [
               "AI workflow",
               "Design system",
               "Google Slides"
             ],
-            "label": "View the Greenly project"
+            "label": "View the Workflow Claude project"
           }
         }
       }

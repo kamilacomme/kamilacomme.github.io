@@ -23,7 +23,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // `span` on an image is the width of that frame (SPANS). Defaults and rules: scripts/content/case-layout.mjs.
 export const BLOCK_TYPES = {
   // `tags`: the discipline tags of the cover (task 27); `back`: true shows the "All projects" link (off until the projects page exists).
-  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', tags: 'tags?', back: 'back?', facts: 'facts?' },
+  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', tags: 'tags?', back: 'back?', facts: 'facts?', loop: 'heroloop?' },
   // The opening statement after the cover (Figtree 700 at the Title size, all 12 columns, words appear with the scroll).
   'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
@@ -74,8 +74,9 @@ export const BLOCK_TYPES = {
   // `plate`: a short label lying on the photo at its top left (the plate of the card tags), instead of a caption under it.
   // Task 21 (Motion): a video in the frame of its own proportions, three modes (docs/case-format.md, "video"): `link` (poster and play button that opens
   // the video's page in a new tab), `inline` (a file of the site, played in place with its controls), `loop` (a pair of silent 10 s loops).
-  // link / inline: poster, ratio, label (+ href | file, optional text and `more`); loop: `items` (2 x {file, poster, ratio, label, caption}).
-  'video': { mode: 'videomode', poster: 'I?', ratio: 'ratio?', label: 'L?', href: 'string?', file: 'string?', text: 'L?', more: 'videomore?', caption: 'L?', items: 'videoitems?' },
+  // link / inline: poster, ratio (wide), label (+ href | file); inline pair of tall frames: `items` (2 x {title, text, file, poster, ratio, label});
+  // loop: `items` (2 x {file, poster, ratio, label, caption}). The text of a single video is a subheading and a text-6 above it (task 22).
+  'video': { mode: 'videomode', poster: 'I?', ratio: 'ratio?', label: 'L?', href: 'string?', file: 'string?', caption: 'L?', items: 'videoitems?' },
   'prompt-anatomy': { image: 'I', plate: 'L?', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
 };
 export const TRACK_COUNTS = [3, 4, 6, 8];
@@ -106,6 +107,7 @@ const VIDEO_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
 export function videoFiles(data) {
   const names = [];
   for (const chapter of data?.chapters ?? []) for (const block of chapter.blocks ?? []) {
+    if (block?.type === 'hero-reveal') for (const file of [block.loop?.wide, block.loop?.tall]) if (typeof file === 'string') names.push(file);
     if (block?.type !== 'video') continue;
     if (typeof block.file === 'string') names.push(block.file);
     for (const item of block.items ?? []) if (typeof item?.file === 'string') names.push(item.file);
@@ -326,24 +328,26 @@ function checkField(kind, value, where, report, ctx) {
       return value.forEach((tag, i) => checkLocalized(tag, `${where}[${i}]`, report));
     }
     case 'videomode': if (!VIDEO_MODES.includes(value)) report.add(where, `must be one of ${VIDEO_MODES.join(', ')}`); return;
-    case 'videomore': {
-      if (!isObject(value)) return report.add(where, 'must be {"label": {fr, en}, "href": "https://..."}');
-      checkLocalized(value.label, `${where}.label`, report);
-      if (typeof value.href !== 'string' || !HTTPS.test(value.href)) report.add(`${where}.href`, 'must be an https address');
-      for (const key of Object.keys(value)) if (!['label', 'href'].includes(key)) report.add(where, `unknown field "${key}"`);
+    case 'heroloop': {
+      // Task 22: a short silent loop over the cover photo, one file per frame (wide: desktop, tall 4:5: tablet and phone).
+      if (!isObject(value)) return report.add(where, 'must be {"wide": "<name>.mp4", "tall": "<name>.mp4"}');
+      for (const key of Object.keys(value)) if (!['wide', 'tall'].includes(key)) report.add(where, `unknown field "${key}"`);
+      ['wide', 'tall'].forEach(key => checkVideoFile(value[key], `${where}.${key}`, report));
       return;
     }
     case 'videoitems': {
-      if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be a list of exactly two loops (a pair 4 + 4)');
+      if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be a list of exactly two videos (a pair 4 + 4)');
       return value.forEach((item, i) => {
         const at = `${where}[${i}]`;
         if (!isObject(item)) return report.add(at, 'must be an object');
-        for (const key of Object.keys(item)) if (!['file', 'poster', 'ratio', 'label', 'caption'].includes(key)) report.add(at, `unknown field "${key}" in a loop`);
+        for (const key of Object.keys(item)) if (!['file', 'poster', 'ratio', 'label', 'caption', 'title', 'text'].includes(key)) report.add(at, `unknown field "${key}" in a video pair`);
         checkVideoFile(item.file, `${at}.file`, report);
         checkImage(item.poster, `${at}.poster`, report, ctx);
         if (typeof item.ratio !== 'string' || !RATIO.test(item.ratio)) report.add(`${at}.ratio`, 'must be like "1:1"');
         checkLocalized(item.label, `${at}.label`, report);
         if (item.caption !== undefined) checkLocalized(item.caption, `${at}.caption`, report);
+        if (item.title !== undefined) checkLocalized(item.title, `${at}.title`, report);
+        if (item.text !== undefined) checkLocalized(item.text, `${at}.text`, report);
       });
     }
     case 'back': if (typeof value !== 'boolean') report.add(where, 'must be true (show the "All projects" link) or false'); return;
@@ -468,17 +472,27 @@ export function validateCaseFormat(data, { id } = {}) {
       if (block.type === 'video') {
         const need = (field, ok = true) => { if (ok && block[field] === undefined) report.add(where, `"${field}" is required for a video with mode "${block.mode}"`); };
         const forbid = field => { if (block[field] !== undefined) report.add(`${where}.${field}`, `is not used by a video with mode "${block.mode}"`); };
+        const tallRatio = ratio => { const [w, h] = String(ratio).split(':').map(Number); return h > w; };
         if (block.mode === 'link') {
           ['poster', 'ratio', 'label', 'href'].forEach(f => need(f)); forbid('file'); forbid('items'); forbid('caption');
           if (typeof block.href === 'string' && !HTTPS.test(block.href)) report.add(`${where}.href`, 'must be an https address');
+        } else if (block.mode === 'inline' && block.items !== undefined) {
+          // A pair of tall videos, each with its subheading and description above the frame (task 22): 4 + 4 (6 + 6 on a tablet).
+          ['poster', 'ratio', 'label', 'file', 'href', 'caption'].forEach(forbid);
+          if (Array.isArray(block.items)) block.items.forEach((item, i) => {
+            ['title', 'text'].forEach(f => { if (item?.[f] === undefined) report.add(`${where}.items[${i}]`, `"${f}" is required for a video of a pair with mode "inline"`); });
+            checkVideoFile(item?.file, `${where}.items[${i}].file`, report);
+            if (typeof item?.ratio === 'string' && !tallRatio(item.ratio)) report.add(`${where}.items[${i}].ratio`, 'a pair of inline videos is a pair of tall frames, like "9:16"');
+          });
         } else if (block.mode === 'inline') {
           ['poster', 'ratio', 'label', 'file'].forEach(f => need(f)); forbid('href'); forbid('items'); forbid('caption');
           if (block.file !== undefined) checkVideoFile(block.file, `${where}.file`, report);
         } else if (block.mode === 'loop') {
-          need('items'); ['poster', 'ratio', 'label', 'href', 'file', 'text', 'more'].forEach(forbid);
+          need('items'); ['poster', 'ratio', 'label', 'href', 'file'].forEach(forbid);
+          if (Array.isArray(block.items)) block.items.forEach((item, i) => { ['title', 'text'].forEach(f => { if (item?.[f] !== undefined) report.add(`${where}.items[${i}].${f}`, 'a loop has a caption, no title or text'); }); });
         }
-        if (block.ratio !== undefined && !RATIO.test(block.ratio)) report.add(`${where}.ratio`, 'must be like "16:9" or "9:16"');
-        if (block.more !== undefined && block.text === undefined) report.add(`${where}.more`, 'the link "more" stands under the text: "text" is required');
+        if (block.ratio !== undefined && !RATIO.test(block.ratio)) report.add(`${where}.ratio`, 'must be like "16:9"');
+        if (block.ratio !== undefined && RATIO.test(block.ratio) && tallRatio(block.ratio)) report.add(`${where}.ratio`, 'a single video is wide (its text is the subheading and text-6 above it); tall frames go in a pair with "items"');
       }
       // The bottom of the text meets the bottom of the frame: a caption under the frame would move it.
       if (block.type === 'text-image' && block.align === 'end' && isObject(block.image) && block.image.caption !== undefined) report.add(`${where}.image.caption`, 'a text-image with "align": "end" takes no frame caption (the text stands on the bottom of the frame)');

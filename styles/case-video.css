@@ -1,9 +1,13 @@
-/* video (task 21, Motion; docs/case-format.md "video", docs/case-components.md).
+/* video (task 21, Motion; reworked in task 22; docs/case-format.md "video", docs/case-components.md).
    One block for a video in the frame of its own proportions (`--r`, from the data). The frame takes the radius of every frame (--radius) and the
-   caption the shared caption (.kc-case-caption). The block sits on the shared column grid (.kc-case-cols): a wide frame takes 8 columns, a tall one 4
-   with its text beside it on the frame's bottom edge, a pair of loops 4 + 4. On the split desktop the field is 8 page columns, so the grid there has
-   8 tracks (the same exception as the principles list, styles/case-split.css); on a tablet and in the dock layout it keeps 12 (4 and 8 columns of 12,
-   pair 6 + 6 like image-pair). A phone (container under 30rem) is one column; a tall frame takes the 4 columns like a vertical image-full.
+   caption the shared caption (.kc-case-caption). The block sits on the shared column grid (.kc-case-cols); the field is the whole width of that grid:
+   8 page columns on the split desktop (the grid there has 8 tracks, the same exception as the principles list, styles/case-split.css), 12 on a tablet
+   and in the dock layout, one column on a phone.
+   - A single video (`wide`, 16:9) takes the whole field. Its text is a subheading and a text-6 above it (blocks of their own), never a caption here.
+   - A pair of tall videos (`tallpair`, 9:16, `inline` with sound): 4 + 4 on the split desktop, 6 + 6 on a tablet, one column on a phone; in each cell the
+     subheading and the description stand above the frame; the frame is at most 90svh high (as a photo) and narrows with its proportion kept,
+     at the left edge of the cell.
+   - A pair of loops (`pair`, 1:1): 4 + 4 / 6 + 6, a caption under each frame.
    Tokens only: no size, gap or colour is written here as a number. */
 
 .kc-video-cell { margin: 0; min-width: 0; }
@@ -46,42 +50,28 @@
 .kc-video-link:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
 .kc-video-frame video:focus-visible { outline: 2px solid var(--text-default); outline-offset: -2px; }
 
-/* The link under the text ("Voir le projet complet"): the size and colour of the running text, underlined. */
-.kc-video-more-row { margin: var(--space-2) 0 0; }
-.kc-video-more {
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  letter-spacing: var(--body-track);
-  color: var(--text-default);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* From a 30rem container: a pair (loops, tall videos), 6 + 6 (4 + 4 of the 8 page columns on the split desktop, below). */
+.kc-video[data-shape="wide"] > .kc-video-cell { grid-column: 1 / -1; }
+.kc-video[data-shape="tallpair"] > .kc-vcell {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: var(--kc-case-gap-title);
+  align-content: start;
+  min-width: 0;
+  margin-bottom: var(--kc-case-gap-block);
 }
-.kc-video-more:hover { text-decoration-thickness: 2px; }
-.kc-video-more:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
-.kc-video .kc-case-copy > .kc-case-text { max-inline-size: none; }
-
-/* From a 30rem container: pair of loops, 6 + 6 (4 + 4 of the 8 page columns on the split desktop, below). */
+.kc-video[data-shape="tallpair"] > .kc-vcell:last-child { margin-bottom: 0; }
+/* The description is the text above the frame: from the subheading 24 (--kc-case-gap-title, counted from the text), to the frame 48 / 32 (--kc-case-gap-intro). */
+.kc-video[data-shape="tallpair"] .kc-vcell > .kc-case-subhead { margin: 0; }
+.kc-video[data-shape="tallpair"] .kc-vcell > .kc-case-text { margin: 0 0 calc(var(--kc-case-gap-intro) - var(--kc-case-gap-title)); max-inline-size: none; }
+.kc-video[data-shape="tallpair"] .kc-video-frame { inline-size: min(100%, calc(90svh * var(--rw, 9) / var(--rh, 16))); }
 @container (min-width: 30rem) {
   .kc-video[data-shape="pair"] > .kc-video-cell { grid-column: span 6; }
-}
-/* From a 40rem container: a wide frame 8 columns with its text under it (6 columns); a tall frame 4 columns, its text in the next ones. */
-@container (min-width: 40rem) {
-  .kc-video[data-shape="wide"] > .kc-video-cell { grid-column: 1 / span 8; }
-  .kc-video[data-shape="wide"] > .kc-case-copy { grid-column: 1 / span 6; }
-  .kc-video[data-shape="tall"] > .kc-video-cell { grid-column: 1 / span 4; }
-  .kc-video[data-shape="tall"] > .kc-case-copy { grid-column: 5 / span 6; align-self: end; }
-  /* The baseline of the last line stands on the frame's bottom edge, as in a text-image with "align": "end". */
-  .kc-video[data-shape="tall"] > .kc-case-copy > :last-child { margin-block-end: -0.475em; }
-  @supports (text-box: trim-end cap alphabetic) {
-    .kc-video[data-shape="tall"] > .kc-case-copy > :last-child { margin-block-end: 0; text-box: trim-end cap alphabetic; }
-  }
+  .kc-video[data-shape="tallpair"] > .kc-vcell { grid-column: span 6; margin-bottom: 0; }
 }
 /* Split desktop: the field is 8 page columns. */
 @media (min-width: 1100px) {
   :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video.kc-case-cols { --n: 8; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video[data-shape="pair"] > .kc-video-cell { grid-column: span 4; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video[data-shape="wide"] > .kc-case-copy { grid-column: 1 / span 6; }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video[data-shape="tall"] > .kc-case-copy { grid-column: 5 / span 4; }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video[data-shape="pair"] > .kc-video-cell,
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-video[data-shape="tallpair"] > .kc-vcell { grid-column: span 4; }
 }

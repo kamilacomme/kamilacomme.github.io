@@ -74,6 +74,9 @@
   :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading:has(+ .kc-case-block--text-6) { grid-column: 1 / span 6; align-self: first baseline; }
   :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading + .kc-case-block--text-6 { grid-column: 7 / span 6; margin-top: var(--kc-case-gap-block); align-self: first baseline; }
   :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--text-6 { grid-column: 7 / span 6; }
+  /* Task 22: the first pair "subheading + description" after a chapter title or intro stands one group step under it (48, as on a desktop and a phone),
+     not a block step: the description of the pair carries the block step of its own row, which would double the gap. */
+  :root[data-kc-profile="tablet"] .kc-case-chapter > :is(.kc-case-chapter-title, .kc-case-block--chapter-intro) + .kc-case-block--subheading + .kc-case-block--text-6 { margin-top: var(--kc-case-gap-intro); }
 }
 /* A window of 500-703px (container under 40rem, not the phone profile): titles and texts of the chapters take all 12 columns, not 8
    (task 13, item 3). From 40rem the rules below take over. */

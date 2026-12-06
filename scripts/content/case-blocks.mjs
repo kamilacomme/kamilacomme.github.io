@@ -287,6 +287,12 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       } else {
         media = `<div class="kc-case-hero-media" style="${focusStyle(image)}" data-kc-hero-media>${imgTag(image, image.src, { eager: true, sizes: SIZES_HERO })}</div>`;
       }
+      // Task 22: a short silent loop over the photo (`loop` {wide, tall}); the photo stays the poster and the fallback. scripts/case/hero.js sets
+      // the source of ONE file by window width (wide from 1100px, tall below) and never under prefers-reduced-motion.
+      if (block.loop && /^<div class="kc-case-hero-media[^>]*>/.test(media) && !media.includes('data-placeholder')) {
+        const file = name => `/assets/cases/${caseId}/${name}`;
+        media = media.replace(/<\/div>$/, `<video class="kc-hero-loop" muted loop playsinline autoplay aria-hidden="true" tabindex="-1" data-kc-hero-loop data-wide="${attr(file(block.loop.wide))}" data-tall="${attr(file(block.loop.tall))}"></video></div>`);
+      }
       const title = pick(block.title, locale) ?? pick(meta.title, locale);
       const desc = pick(block.subtitle, locale) ?? pick(block.subtitleShort, locale) ?? pick(block.subtitleLong, locale);
       const tags = (block.tags ?? []).map(tag => pick(tag, locale)).filter(Boolean);
@@ -442,7 +448,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
      * `link`: the poster and a play button, one link that opens the video's page in a new tab (no player on the page).
      * `inline`: a file of the site, the poster, the browser's own controls (`preload="metadata"`, `playsinline`); sound only when the visitor plays it.
      * `loop`: a pair of silent loops (square), played only while in view (scripts/case/video.js); a still poster without the script or with reduced motion.
-     * A wide frame (16:9) takes 8 columns with its text under it; a tall one (9:16) takes 4 with the text beside it, on the frame's bottom edge.
+     * A single video is wide and takes the whole field (8 columns on the split desktop, 12 on a tablet); its text is a subheading and a text-6 above it.
+     * `inline` with `items`: a pair of tall frames (9:16), each with its subheading and description above it, 4 + 4 (6 + 6 on a tablet).
      */
     'video'(block) {
       const play = '<span class="kc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
@@ -455,7 +462,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const src = file => `/assets/cases/${caseId}/${file}`;
       const frameOf = (mode, item, sizes) => {
         const [w, h] = item.ratio.split(':');
-        const style = `--r:${w} / ${h}`;
+        const style = `--r:${w} / ${h};--rw:${w};--rh:${h}`;
         const poster = posterOf(item.poster, sizes);
         if (mode === 'link') {
           return `<a class="kc-video-frame kc-video-link" style="${style}" href="${attr(item.href)}" target="_blank" rel="noopener"${labelOf(item.label)}>${poster.img}${play}</a>`;
@@ -469,13 +476,14 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
         const cells = block.items.map(item => `<figure class="kc-video-cell">${frameOf('loop', item, '(min-width: 1100px) 33vw, (min-width: 500px) 50vw, 100vw')}${caption(item.caption)}</figure>`);
         return `<div class="kc-video kc-case-cols" data-mode="loop" data-shape="pair">${cells.join('')}</div>`;
       }
-      const [w, h] = block.ratio.split(':').map(Number);
-      const tall = h > w;
-      const more = block.more ? `<p class="kc-video-more-row"><a class="kc-video-more" href="${attr(block.more.href)}" target="_blank" rel="noopener noreferrer"${langAttr(pick(block.more.label, locale) ?? {})}>`
-        + `${esc(tieShortWords(pick(block.more.label, locale)?.text ?? ''))}<span class="kc-case-visually-hidden"> (${locale === 'fr' ? 'nouvel onglet' : 'new tab'})</span></a></p>` : '';
-      const copy = block.text ? `<div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}${more}</div>` : '';
-      const sizes = tall ? '(min-width: 1100px) 22vw, (min-width: 500px) 50vw, 100vw' : '(min-width: 1100px) 62vw, 100vw';
-      return `<div class="kc-video kc-case-cols" data-mode="${block.mode}" data-shape="${tall ? 'tall' : 'wide'}"><figure class="kc-video-cell">${frameOf(block.mode, block, sizes)}</figure>${copy}</div>`;
+      if (block.mode === 'inline' && block.items) {
+        // A pair of tall videos (task 22): in each cell the subheading and the description above the frame.
+        const cells = block.items.map(item => `<div class="kc-vcell">${text(item.title, 'h3', 'kc-case-subhead')}${text(item.text, 'p', 'kc-case-text')}`
+          + `${frameOf('inline', item, '(min-width: 1100px) 22vw, (min-width: 500px) 50vw, 100vw')}</div>`);
+        return `<div class="kc-video kc-case-cols" data-mode="inline" data-shape="tallpair">${cells.join('')}</div>`;
+      }
+      const sizes = '(min-width: 1100px) 62vw, 100vw';
+      return `<div class="kc-video kc-case-cols" data-mode="${block.mode}" data-shape="wide"><figure class="kc-video-cell">${frameOf(block.mode, block, sizes)}</figure></div>`;
     },
 
     'logo-showcase'(block) {

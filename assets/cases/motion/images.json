@@ -14,7 +14,7 @@
       "mid": 0.87,
       "edge": true
     },
-    "motion-interface-poster-tour-de-parole": {
+    "motion-mobile-poster-tour-de-parole": {
       "width": 720,
       "height": 1280,
       "widths": [
@@ -68,7 +68,7 @@
       "mid": 0.87,
       "edge": true
     },
-    "motion-promos-poster-surf": {
+    "motion-mobile-poster-surf": {
       "width": 720,
       "height": 1280,
       "widths": [

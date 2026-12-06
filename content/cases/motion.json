@@ -52,6 +52,10 @@
             "alt": {
               "fr": "Image du motion Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé."
             }
+          },
+          "loop": {
+            "wide": "hero-loop-wide.mp4",
+            "tall": "hero-loop-tall.mp4"
           }
         },
         {
@@ -94,6 +98,18 @@
           }
         },
         {
+          "type": "subheading",
+          "title": {
+            "fr": "Inside out"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée sous After Effects pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury."
+          }
+        },
+        {
           "type": "video",
           "mode": "link",
           "ratio": "16:9",
@@ -106,15 +122,18 @@
           },
           "label": {
             "fr": "Regarder Inside out sur YouTube, s'ouvre dans un nouvel onglet"
-          },
+          }
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Rise"
+          }
+        },
+        {
+          "type": "text-6",
           "text": {
-            "fr": "Campagne de sensibilisation à la santé mentale : anxiété sociale et débordement d'émotions. Scénario, visuels et animation créés par moi, en collage. 2e place du jury du concours motion inter-écoles My Digital School."
-          },
-          "more": {
-            "label": {
-              "fr": "Voir le projet complet"
-            },
-            "href": "https://readymag.website/u699831270/4855504/insideout/"
+            "fr": "Typographie cinétique de 40 secondes, réalisée sous After Effects dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti."
           }
         },
         {
@@ -130,49 +149,66 @@
           },
           "label": {
             "fr": "Vidéo Rise, typographie cinétique, 40 secondes"
-          },
-          "text": {
-            "fr": "Typographie cinétique, 40 secondes. Brief imposé de 7 heures : univers visuel, scénario, logo et animation, sous After Effects."
           }
         }
       ]
     },
     {
-      "id": "interface",
+      "id": "mobile",
       "title": {
-        "fr": "Animation d'interface"
+        "fr": "Animation pour mobile"
       },
       "blocks": [
         {
           "type": "chapter-intro",
           "span": 8,
           "text": {
-            "fr": "Animation de l'application Tour de parole, du parcours de l'utilisateur aux transitions entre les écrans. Ici, le mouvement guide l'attention : il montre où l'on se trouve, ce qui change et ce que l'on peut faire ensuite, sans jamais ralentir la lecture de l'interface."
+            "fr": "Deux pièces pensées pour l'écran du téléphone. L'animation de Tour de parole montre le parcours de l'utilisateur et les transitions entre les écrans, pour guider l'attention sans ralentir la lecture ; le promo Surf tient en seize secondes, en plein format vertical, avec du son."
           }
         },
         {
           "type": "video",
           "mode": "inline",
-          "ratio": "9:16",
-          "file": "tour-de-parole-interface.mp4",
-          "poster": {
-            "src": "motion-interface-poster-tour-de-parole",
-            "alt": {
-              "fr": "Image de l'animation de l'interface de l'application Tour de parole."
-            }
-          },
-          "label": {
-            "fr": "Vidéo de l'animation de l'interface de Tour de parole, 1 minute 14"
-          },
-          "text": {
-            "fr": "Animation de l'interface de l'application Tour de parole : parcours, blocs d'exercices et transitions, en 1 min 14."
-          },
-          "more": {
-            "label": {
-              "fr": "Voir le projet complet"
+          "items": [
+            {
+              "title": {
+                "fr": "Tour de parole"
+              },
+              "text": {
+                "fr": "Animation de l'interface de l'application Tour de parole : parcours, blocs d'exercices et transitions, en 1 min 14."
+              },
+              "file": "tour-de-parole-interface.mp4",
+              "ratio": "9:16",
+              "poster": {
+                "src": "motion-mobile-poster-tour-de-parole",
+                "alt": {
+                  "fr": "Image de l'animation de l'interface de l'application Tour de parole."
+                }
+              },
+              "label": {
+                "fr": "Vidéo de l'animation de l'interface de Tour de parole, 1 minute 14"
+              }
             },
-            "href": "https://www.behance.net/gallery/256783201"
-          }
+            {
+              "title": {
+                "fr": "Surf"
+              },
+              "text": {
+                "fr": "Promo en plein format vertical, avec du son, conçue pour le téléphone : une idée, seize secondes."
+              },
+              "file": "surf.mp4",
+              "ratio": "9:16",
+              "poster": {
+                "src": "motion-mobile-poster-surf",
+                "alt": {
+                  "fr": "Image du promo Surf, format vertical."
+                }
+              },
+              "label": {
+                "fr": "Vidéo du promo Surf, format vertical, 16 secondes, avec du son"
+              }
+            }
+          ]
         }
       ]
     },
@@ -182,6 +218,18 @@
         "fr": "Animation web"
       },
       "blocks": [
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Perfectionnisme"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Longread interactif sur Readymag : pourquoi un objet de travers dans une rangée bien alignée nous dérange. Mise en page, design et animations au scroll."
+          }
+        },
         {
           "type": "video",
           "mode": "link",
@@ -195,9 +243,6 @@
           },
           "label": {
             "fr": "Ouvrir le longread Perfectionnisme sur Readymag, s'ouvre dans un nouvel onglet"
-          },
-          "text": {
-            "fr": "Longread interactif sur Readymag : pourquoi un objet de travers dans une rangée bien alignée nous dérange. Mise en page, design et animations au scroll."
           }
         }
       ]
@@ -209,10 +254,22 @@
       },
       "blocks": [
         {
+          "type": "subheading",
+          "title": {
+            "fr": "Gargantua"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Animation du personnage-logo de l'atelier culinaire Gargantua. Illustrations dessinées par moi, animées sous After Effects, 27 secondes."
+          }
+        },
+        {
           "type": "video",
-          "mode": "inline",
+          "mode": "link",
           "ratio": "16:9",
-          "file": "gargantua.mp4",
+          "href": "https://www.youtube.com/watch?v=DgxPri20Ji8",
           "poster": {
             "src": "motion-illustration-poster-gargantua",
             "alt": {
@@ -220,10 +277,7 @@
             }
           },
           "label": {
-            "fr": "Vidéo du personnage-logo animé de l'atelier Gargantua, 27 secondes"
-          },
-          "text": {
-            "fr": "Animation du personnage-logo de l'atelier culinaire Gargantua. Illustrations dessinées par moi, animées sous After Effects, 27 secondes."
+            "fr": "Regarder Gargantua sur YouTube, s'ouvre dans un nouvel onglet"
           }
         }
       ]
@@ -238,25 +292,7 @@
           "type": "chapter-intro",
           "span": 8,
           "text": {
-            "fr": "Trois promos courts pour le mobile : un format vertical avec du son pour Surf, deux boucles carrées de dix secondes pour D-Lab et Mon marché. Chaque pièce tient en une idée et se comprend dès les premières secondes. Les trois sont réalisées sous After Effects."
-          }
-        },
-        {
-          "type": "video",
-          "mode": "inline",
-          "ratio": "9:16",
-          "file": "surf.mp4",
-          "poster": {
-            "src": "motion-promos-poster-surf",
-            "alt": {
-              "fr": "Image du promo Surf, format vertical."
-            }
-          },
-          "label": {
-            "fr": "Vidéo du promo Surf, format vertical, 16 secondes, avec du son"
-          },
-          "text": {
-            "fr": "Promo pour mobile en format vertical, 16 secondes."
+            "fr": "Deux boucles carrées de dix secondes pour D-Lab et Mon marché : un produit, une idée, comprise dès les premières secondes. Les deux tournent en boucle et sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit. Réalisées sous After Effects."
           }
         },
         {
@@ -299,5 +335,10 @@
         }
       ]
     }
+  ],
+  "next": [
+    "trouve-ta-jane",
+    "greenly",
+    "tour-de-parole"
   ]
 }

@@ -158,3 +158,6 @@ Pair table, measured on the built pages (step on a desktop; the phone takes the 
 
 ## Project name (task 23, Kamila 2026-12-07)
 The project Greenly is called Workflow Claude (card title and button label in `caseNext`, cover alt text); the address stays `/cases/greenly/`, the company name Greenly inside the texts is unchanged. Reason: recruiters see the skill of working with Claude at once.
+
+## Cards of "Continuer à explorer" (task 24, Kamila 2026-12-07)
+Greenly (project name Workflow Claude, address /cases/greenly/) has the cover title «Workflow Claude pour Google Slides» and the card tag «Claude» instead of «Workflow IA». Motion design has a card of its own (`caseNext` of the `motion` record in `content/cases.json`, photo of its cover, same tab). `next` of Greenly: motion, tour-de-parole, trouve-ta-jane (Inside out removed); Jane and Motion unchanged.

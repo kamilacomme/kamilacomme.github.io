@@ -63,16 +63,16 @@
    - from 73.5rem (1176px, a window of about 1240px): columns 7-10 (4 columns; task 7, 2026-12-02), the 11th and 12th stay empty (they limit the line length); a text without a title at its left stands in columns 1-4.
    Photos, tiles and rows of frames keep all 12 columns. The authored `span` of these two blocks does not apply.
    RULE ("The Pair Rule", DESIGN.md; replaces "The Support Rule", Kamila 2026-12-04): a short text never stands alone at the LEFT. A heading with a
-   description is a pair: on a tablet (container from 40rem) the heading at the left (columns 1-6) and the description at the right (7-12), the tops of
-   the letters level; on a desktop and in a narrow container the stack (heading, 24, description). A lone text stands at the right (7-12; 7-10 from
+   description is a pair: on a tablet (container from 40rem) the heading at the left (columns 1-6) and the description at the right (7-12), on one first baseline (task 19; it was
+   the tops of the letters); on a desktop and in a narrow container the stack (heading, 24, description). A lone text stands at the right (7-12; 7-10 from
    73.5rem), as the rules below place it, or is the caption under its own block. */
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
 :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / span 8; }
 /* The pair "subheading + text" on a tablet (The Pair Rule above). The margin-top of the description is the heading's (the block step): both stand in
    one grid row, so the tops of the letters are level. */
 @container kc-chapter (min-width: 40rem) {
-  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading:has(+ .kc-case-block--text-6) { grid-column: 1 / span 6; }
-  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading + .kc-case-block--text-6 { grid-column: 7 / span 6; margin-top: var(--kc-case-gap-block); }
+  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading:has(+ .kc-case-block--text-6) { grid-column: 1 / span 6; align-self: first baseline; }
+  :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--subheading + .kc-case-block--text-6 { grid-column: 7 / span 6; margin-top: var(--kc-case-gap-block); align-self: first baseline; }
   :root[data-kc-profile="tablet"] .kc-case-chapter > .kc-case-block--text-6 { grid-column: 7 / span 6; }
 }
 /* A window of 500-703px (container under 40rem, not the phone profile): titles and texts of the chapters take all 12 columns, not 8
@@ -115,10 +115,13 @@
 .kc-case-chapter > .kc-case-block + :is(.kc-case-episodes, .kc-case-ai),
 .kc-case-chapter > :is(.kc-case-episodes, .kc-case-ai) + .kc-case-block { margin-top: var(--kc-case-gap-block); }
 
-/* Two columns (chapter container from 40rem): the text stands beside its title, and the tops of the letters meet on one
-   line (text-box trim; without support a negative margin of the same size in em for Figtree 1.2 and Inter 1.6). */
+/* Two columns (chapter container from 40rem): the text stands beside its title, and their first baselines meet on one
+   line (task 19; text-box trim; without support a negative margin of the same size in em for Figtree 1.2 and Inter 1.6). */
 @container kc-chapter (min-width: 40rem) {
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { margin-top: 0; }
+  /* The first baselines meet (task 19; they were the cap tops): the title and the text beside it share a grid row. */
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden),
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { align-self: first baseline; }
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) { margin-top: -0.25em; }
   :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title:not(.kc-case-visually-hidden) + :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) :is(.kc-case-intro, .kc-case-text):first-child { margin-top: -0.437em; }
   @supports (text-box: trim-start cap alphabetic) {
@@ -156,6 +159,9 @@
   + :is(.kc-case-block--image-pair, .kc-case-block--image-full, .kc-case-block--image-row-3, .kc-case-block--sequence) { margin-top: var(--kc-case-gap-frame); }
 /* A block that belongs to the block above it (data `follows: true`; the four photos that illustrate the four steps) stands one group step away, not a block step. */
 .kc-case-chapter > .kc-case-block.kc-case-block--follows { margin-top: var(--kc-case-gap-intro); }
+/* The bond is also given by the types (task 20): a `text-6` and the block after it are one group; the renderer sets the modifier (scripts/content/case-render.mjs, `bound`),
+   on the wrapper of an AI-episode run too. */
+.kc-case-chapter > :is(.kc-case-episodes, .kc-case-ai).kc-case-block--follows { margin-top: var(--kc-case-gap-intro); }
 
 /* The last chapter ends 80px above the Footer. */
 .kc-case-chapters > .kc-case-chapter:last-child { padding-bottom: var(--space-10); }
@@ -173,3 +179,18 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- Headings ----------
+   Titles inside a chapter are one step under the chapter title (32, phone 24). Cut to the cap height above and the baseline below, so that
+   a spacing token is the visible distance (heading to its text 24, heading to what it heads 48). */
+@supports (text-box: trim-both cap alphabetic) {
+  .kc-case-subhead, .kc-case-stat-title, .kc-case-ttable-title { text-box: trim-both cap alphabetic; }
+  .kc-case-block--subheading + .kc-case-block--text-6 .kc-case-text:first-child,
+  .kc-case-block--subheading + .kc-case-block--principles-list .kc-case-principle:first-child .kc-case-principle-title { text-box: trim-start cap alphabetic; }
+  .kc-case-stat > .kc-case-stat-title + :is(.kc-case-bars, .kc-case-figures) { margin-top: 0; }
+}
+/* A heading without a description stands one group step (--kc-case-gap-intro: 48, phone 32) from what it heads, not the pair step. The block under it already
+   carries the title step (--kc-case-gap-title, styles/case-blocks.css), so the heading adds the rest: the sum is the group step on every profile (task 20). */
+.kc-case-block--subheading:not(:has(+ .kc-case-block--text-6)) { margin-bottom: calc(var(--kc-case-gap-intro) - var(--kc-case-gap-title)); }
+/* 5.1: the heading of a "title + table" is not wider than 90% of its 6 columns. */
+@container kc-chapter (min-width: 40rem) { .kc-case-ttable[data-wide] .kc-case-ttable-title { max-inline-size: 90%; } } /* the wide view only (a variant of the shared block; the default view keeps its title on the grid line) */

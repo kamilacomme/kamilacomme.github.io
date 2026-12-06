@@ -89,13 +89,18 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | `two-columns` | `mode` `"list"` (`items` 2, 4 or 6) or `"compare"` (`groups` exactly two [{`label` L, `items` 2–6 [{`title`, `text`}]}], the same number in both, `compact` true?); see [Conclusion blocks](#conclusion-blocks) |
 | `cards-photo` | `items` exactly 4 [{`title` L, `text` L, `image` I?}] (every card has a frame or none; the frames may be any frame of the page, like the montage; no `span`); see [Conclusion blocks](#conclusion-blocks) |
 | `track` | `label` L, `stages` 3, 4, 6 or 8 [{`title` L, `text` L, `done` true/false}]; see [Conclusion blocks](#conclusion-blocks) |
+| `stat-bars` | `title` L, `text` L?, `bars` [{`label` L, `value` L, `max` number, `min` number?}] in one unit; two bars, the bar is `value` of `max` (a range when `min` is given); see [Greenly transfer](#greenly-transfer-2026-12-04-fields-added-to-the-format) |
+| `stat-grid` | `title` L, `text` L?, `items` [{`value` L, `label` L}], `photo` I? (one more cell that closes the last row); see [Greenly transfer](#greenly-transfer-2026-12-04-fields-added-to-the-format) |
+| `code-box` | `label` L?, `note` L?, `code` string (shown word for word, in `--kc-case-prompt-font`, on a `--surface-muted` plate; scrolls sideways, focusable); `follows` true? attaches it to the block above. Greenly's workflow chapter and the example page |
 | `callout` | `label` L, `text` L; a plate, see [Task 11 blocks](#task-11-blocks) |
 | `subheading` | `title` L; a heading inside a chapter |
 | `quote` | `source` L?, `text` string (the English excerpt of a prompt, word for word, `lang="en"`) |
 | `prompt-anatomy` | `image` I, `title` L, `text` L, `rows` 2–8 [{`name` L, `value` L}], `label` L (the row that opens the window), `prompt` {`title` L, `text` string} |
 | `chapter-menu` | no fields; at most once per case, the last block of its chapter: the chapter dock lists the chapters after it |
 
-## `follows` on a block (task 13)
+## `follows` on a block (task 13, task 20)
+
+Since task 20 the bond comes first from the types: a `text-6` and the block after it (not a `subheading`, `text-6` or `chapter-intro`) are one group without a flag; `follows: false` cuts it. The flag stays for the pairs the types cannot tell (`docs/case-components.md`, "Distance between neighbouring blocks").
 
 Any block except the first of a chapter may carry `follows: true`: it belongs to the block above it (parent and child, for example the four photos that illustrate a list of four steps) and stands one group step away from it (`--kc-case-gap-intro`: 48, phone 32), not the block step (96, phone 64). The renderer adds the modifier `kc-case-block--follows`. Related is closer than unrelated; only the author decides which blocks are related. Spacing ladder (tablet and desktop / phone): caption to picture 8 / 8; pair (title to its content, frame to frame, photo block to photo block, Navbar to the cover) 24 / 16; group 48 / 32; block 96 / 64; chapter 192 / 128 (each step about twice the one before; `styles/case-tokens.css`).
 

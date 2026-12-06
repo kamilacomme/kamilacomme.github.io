@@ -105,7 +105,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   const caption = value => text(value, 'figcaption', 'kc-case-caption', 'kc-case-caption');
-  // A cover title may hold a line break ("\n"): the lines are spans that read as one title; a desktop shows them on separate lines (styles/case-greenly.css).
+  // A cover title may hold a line break ("\n"): the lines are spans that read as one title; a desktop shows them on separate lines (styles/case-split.css).
   const titleLines = value => (value.includes('\n')
     ? value.split('\n').map(line => `<span class="kc-case-title-line">${esc(tieShortWords(line.trim()))}</span>`).join(' ')
     : esc(tieShortWords(value)));

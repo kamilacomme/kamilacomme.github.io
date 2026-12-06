@@ -38,6 +38,10 @@ An item title with a text and no group name above it in the same block is an **o
 - Keyboard focus ring: `--focus-ring` (Ink, 16:1) on light surfaces, `--focus-ring-on-dark` (white) inside dark containers, defined in `styles/base-and-accessibility.css` (`tests/case/focus-contrast-check.cjs`: ring against the container background, at least 3:1, or a two-tone ring); pink (`#fdb4f5`, `--primary`) is never a focus ring (`tests/case/focus-ring-check.mjs`). A modal opened by a touch or a click draws no ring on the focus it moves in; the keyboard does.
 - Structure of headings: `tests/case/headings-order-check.cjs` reads the level column of `docs/case-typography-roles.md`; a group or an item is the child of a heading in its own block.
 
+- Text beside text (task 19, Kamila 2026-12-06; replaces rule R1 "the tops of the letters on one line" of the pair rules of 2026-12-04): the first baselines of the two texts are on one line, a short and a long text alike (`align-items: first baseline`). The cap top stays only where a text stands beside the edge of a photo or a plate. Reason: the baseline is the one measure shared by fonts and sizes; cap tops leave the bottom lines apart (2.4px for 20 and 16).
+- A row with a line: `--kc-case-gap-row` (16, every screen) from the line to the letters above and under it; the name, value and number are cut at both ends (`text-box: trim-both cap alphabetic`). Visible steps: 24 pair < 32 row to row < 48 intro < 96 block.
+- One base: no rule for one case; see `DESIGN.md`, "The One Base Rule", and `docs/case-components.md`.
+
 Desktop and phone first. Tablet is the lowest priority: only check that a parent is larger than its child (tablet 24 > 20 is a 16.7% step and is accepted).
 
 ## 5. Temporary editing rule (text-writing chat)

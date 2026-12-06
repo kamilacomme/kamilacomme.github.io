@@ -21,6 +21,7 @@
   --kc-case-gap-intro: var(--space-6);    /* group: intro to the first block; a block and the block attached to it (`follows`) */
   --kc-case-gap-block: var(--space-12);   /* block to block */
   --kc-case-gap-chapter: calc(var(--space-1) * 24); /* chapter to chapter */
+  --kc-case-gap-row: var(--space-2);      /* a row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below; 16 on every screen (task 19) */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one
@@ -87,4 +88,10 @@
   /* Weight of the titles of the items (principles-list, the card and row titles of the conclusion blocks): Inter SemiBold (Kamila 2026-12-04).
      The type tokens have no weight between --fw-body (400) and --fw-display (700); recorded in DESIGN.md. */
   --fw-semibold: 600;
+}
+/* The panel behind the fixed column of the split layout (task 19, Kamila 2026-12-06): the panel and the plates standing on it (the tags, the current
+   chapter). "White page, grey plates" is the swap of the two values. */
+:root {
+  --kc-case-side-bg: var(--neutral-200);
+  --kc-case-side-plate: var(--white);
 }

@@ -225,3 +225,38 @@
     :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-ai .kc-ai-copy { grid-column: 1 / -1; }
   }
 }
+
+/* Moved from the Greenly stylesheet (task 19, Kamila 2026-12-06: one base for every case). */
+/* ---------- Cover ---------- */
+:root[data-kc-profile="desktop"] .kc-case-title-line { display: block; white-space: nowrap; }
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero .kc-case-title,
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-desc { max-inline-size: min(90%, 24rem); } /* 24rem = the right edge of the third tag on 1280 and wider */
+
+/* ---------- Grey panel behind the fixed column (desktop, split) ----------
+   It ends on the grid line: the right edge of the 4th column (gutter + 4 columns + 3 gaps = gutter + side - gap). The content on its right keeps its place.
+   It leaves with the column (side.js sets --kc-side-lift), so it never covers "keep exploring" or the Footer. */
+@media (min-width: 1100px) {
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] { --kc-split-edge: calc(var(--kc-split-gutter) + var(--kc-split-side) - var(--kc-case-column-gap)); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] body::before {
+    content: "";
+    position: fixed;
+    z-index: 30; /* under the fixed column (40) and the Navbar (500) */
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--kc-split-edge);
+    background: var(--kc-case-side-bg);
+    transform: translateY(var(--kc-side-lift, 0px));
+    pointer-events: none;
+  }
+  /* On the panel stand the plates (tokens --kc-case-side-bg, --kc-case-side-plate in styles/case-tokens.css). */
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text .kc-case-tags > li { background: var(--kc-case-side-plate); }
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { background-color: var(--kc-case-side-plate); }
+}
+
+/* ---------- The end of the scroll ----------
+   The last block ends one page margin above "keep exploring" or the Footer, so that as the Footer comes up its bottom meets the bottom line of
+   the contents list of the fixed column (that column stands one page margin above the window's bottom edge). */
+@media (min-width: 1100px) {
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapters:not(:has(+ .kc-case-next)) > .kc-case-chapter:last-child { padding-bottom: var(--kc-split-gutter); }
+}

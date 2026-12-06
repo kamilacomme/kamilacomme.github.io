@@ -8,7 +8,9 @@
       "widths": [
         640,
         895
-      ]
+      ],
+      "top": 0.13,
+      "mid": 0.51
     },
     "jane-beyond-the-product-photo-bag-in-box": {
       "width": 2400,
@@ -18,7 +20,9 @@
         1024,
         1600,
         2400
-      ]
+      ],
+      "top": 0.32,
+      "mid": 0.21
     },
     "jane-beyond-the-product-photo-dust-bag-and-box": {
       "width": 896,
@@ -26,7 +30,9 @@
       "widths": [
         640,
         896
-      ]
+      ],
+      "top": 0.27,
+      "mid": 0.41
     },
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": {
       "width": 2400,
@@ -36,7 +42,9 @@
         1024,
         1600,
         2400
-      ]
+      ],
+      "top": 0.26,
+      "mid": 0.27
     },
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
       "width": 1200,
@@ -45,7 +53,9 @@
         640,
         1024,
         1200
-      ]
+      ],
+      "top": 0.17,
+      "mid": 0.33
     },
     "jane-campaign-photo-back-blur": {
       "width": 2400,
@@ -55,7 +65,9 @@
         1024,
         1600,
         2400
-      ]
+      ],
+      "top": 0.19,
+      "mid": 0.32
     },
     "jane-campaign-photo-bag-in-roots": {
       "width": 888,
@@ -63,7 +75,9 @@
       "widths": [
         640,
         888
-      ]
+      ],
+      "top": 0.46,
+      "mid": 0.33
     },
     "jane-campaign-photo-proportions-basalt": {
       "width": 1122,
@@ -71,7 +85,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.37,
+      "mid": 0.36
     },
     "jane-campaign-photo-tree-roots-improved": {
       "width": 2400,
@@ -81,7 +97,9 @@
         1024,
         1600,
         2400
-      ]
+      ],
+      "top": 0.1,
+      "mid": 0.35
     },
     "jane-designing-with-ai-error-bag-changed": {
       "width": 928,
@@ -89,7 +107,9 @@
       "widths": [
         640,
         928
-      ]
+      ],
+      "top": 0.38,
+      "mid": 0.34
     },
     "jane-designing-with-ai-error-bag-in-box": {
       "width": 896,
@@ -97,7 +117,9 @@
       "widths": [
         640,
         896
-      ]
+      ],
+      "top": 0.33,
+      "mid": 0.28
     },
     "jane-designing-with-ai-error-basalt-texture": {
       "width": 1919,
@@ -107,14 +129,18 @@
         1024,
         1600,
         1919
-      ]
+      ],
+      "top": 0.29,
+      "mid": 0.3
     },
     "jane-designing-with-ai-error-face-vertical": {
       "width": 574,
       "height": 768,
       "widths": [
         574
-      ]
+      ],
+      "top": 0.07,
+      "mid": 0.15
     },
     "jane-designing-with-ai-photo-light-study-4-schemes": {
       "width": 1448,
@@ -123,7 +149,9 @@
         640,
         1024,
         1448
-      ]
+      ],
+      "top": 0.31,
+      "mid": 0.14
     },
     "jane-designing-with-ai-photo-light-study-c-shadow-cut": {
       "width": 1080,
@@ -131,7 +159,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.08,
+      "mid": 0.17
     },
     "jane-designing-with-ai-ref-hand-with-ring": {
       "width": 852,
@@ -139,7 +169,9 @@
       "widths": [
         640,
         852
-      ]
+      ],
+      "top": 0.74,
+      "mid": 0.57
     },
     "jane-designing-with-ai-ref-model-front-face": {
       "width": 1122,
@@ -147,7 +179,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.54,
+      "mid": 0.43
     },
     "jane-designing-with-ai-ref-model-in-outfit": {
       "width": 1792,
@@ -157,7 +191,9 @@
         1024,
         1600,
         1792
-      ]
+      ],
+      "top": 0.82,
+      "mid": 0.6
     },
     "jane-designing-with-ai-ref-model-side-face": {
       "width": 922,
@@ -165,28 +201,39 @@
       "widths": [
         640,
         922
-      ]
+      ],
+      "top": 0.53,
+      "mid": 0.31
     },
     "jane-designing-with-ai-ref-sketch-folded-front-back": {
       "width": 652,
       "height": 816,
       "widths": [
         640
-      ]
+      ],
+      "top": 0.99,
+      "mid": 0.96,
+      "edge": true
     },
     "jane-designing-with-ai-ref-sketch-folded-side": {
       "width": 652,
       "height": 816,
       "widths": [
         640
-      ]
+      ],
+      "top": 0.99,
+      "mid": 0.94,
+      "edge": true
     },
     "jane-designing-with-ai-ref-sketch-folded-three-quarter": {
       "width": 653,
       "height": 816,
       "widths": [
         640
-      ]
+      ],
+      "top": 0.99,
+      "mid": 0.95,
+      "edge": true
     },
     "jane-designing-with-ai-result-bag-corrected": {
       "width": 888,
@@ -194,7 +241,9 @@
       "widths": [
         640,
         888
-      ]
+      ],
+      "top": 0.46,
+      "mid": 0.33
     },
     "jane-designing-with-ai-result-bag-in-box": {
       "width": 896,
@@ -202,7 +251,9 @@
       "widths": [
         640,
         896
-      ]
+      ],
+      "top": 0.33,
+      "mid": 0.27
     },
     "jane-designing-with-ai-result-basalt-texture": {
       "width": 1919,
@@ -212,14 +263,18 @@
         1024,
         1600,
         1919
-      ]
+      ],
+      "top": 0.25,
+      "mid": 0.27
     },
     "jane-designing-with-ai-result-face-vertical": {
       "width": 574,
       "height": 768,
       "widths": [
         574
-      ]
+      ],
+      "top": 0.07,
+      "mid": 0.14
     },
     "jane-identity-detail-charm": {
       "width": 1145,
@@ -228,7 +283,9 @@
         640,
         1024,
         1145
-      ]
+      ],
+      "top": 0.1,
+      "mid": 0.13
     },
     "jane-identity-detail-inner-patch": {
       "width": 1536,
@@ -237,7 +294,9 @@
         640,
         1024,
         1536
-      ]
+      ],
+      "top": 0.07,
+      "mid": 0.08
     },
     "jane-identity-detail-paper-wax-seal": {
       "width": 895,
@@ -245,7 +304,9 @@
       "widths": [
         640,
         895
-      ]
+      ],
+      "top": 0.83,
+      "mid": 0.57
     },
     "jane-identity-logo-horizontal": {
       "format": "svg"
@@ -262,7 +323,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.26,
+      "mid": 0.39
     },
     "jane-multiple-forms-photo-one-shoulder": {
       "width": 1087,
@@ -270,7 +333,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.36,
+      "mid": 0.35
     },
     "jane-multiple-forms-sketch-three-configurations": {
       "width": 1591,
@@ -279,7 +344,10 @@
         640,
         1024,
         1591
-      ]
+      ],
+      "top": 0.97,
+      "mid": 0.95,
+      "edge": true
     },
     "jane-multiple-forms-sketch-ways-of-wearing": {
       "width": 1672,
@@ -288,7 +356,10 @@
         640,
         1024,
         1600
-      ]
+      ],
+      "top": 0.95,
+      "mid": 0.94,
+      "edge": true
     },
     "jane-nature-to-form-image-final-vines": {
       "width": 1210,
@@ -297,7 +368,9 @@
         640,
         1024,
         1210
-      ]
+      ],
+      "top": 0.06,
+      "mid": 0.13
     },
     "jane-nature-to-form-image-vines": {
       "width": 768,
@@ -305,7 +378,9 @@
       "widths": [
         640,
         768
-      ]
+      ],
+      "top": 0.09,
+      "mid": 0.15
     },
     "jane-nature-to-form-image-vines-bag": {
       "width": 842,
@@ -313,7 +388,9 @@
       "widths": [
         640,
         842
-      ]
+      ],
+      "top": 0.07,
+      "mid": 0.13
     },
     "jane-nature-to-form-sketch-vines-regular-intertwined": {
       "width": 1384,
@@ -322,7 +399,10 @@
         640,
         1024,
         1384
-      ]
+      ],
+      "top": 0.97,
+      "mid": 0.98,
+      "edge": true
     },
     "jane-outcome-photo-bag-on-heel": {
       "width": 1122,
@@ -330,7 +410,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.28,
+      "mid": 0.35
     },
     "jane-outcome-photo-close-face": {
       "width": 2400,
@@ -340,7 +422,9 @@
         1024,
         1600,
         2400
-      ]
+      ],
+      "top": 0.3,
+      "mid": 0.28
     },
     "jane-outcome-photo-close-face-vertical": {
       "width": 1122,
@@ -348,7 +432,9 @@
       "widths": [
         640,
         1024
-      ]
+      ],
+      "top": 0.32,
+      "mid": 0.25
     },
     "jane-outcome-photo-forest-standing": {
       "width": 1178,
@@ -357,7 +443,9 @@
         640,
         1024,
         1178
-      ]
+      ],
+      "top": 0.06,
+      "mid": 0.24
     },
     "jane-reveal-photo-model-behind-bag-horizontal": {
       "width": 1678,
@@ -366,7 +454,9 @@
         640,
         1024,
         1600
-      ]
+      ],
+      "top": 0.33,
+      "mid": 0.28
     },
     "jane-reveal-photo-model-behind-bag-vertical": {
       "width": 896,
@@ -374,7 +464,9 @@
       "widths": [
         640,
         896
-      ]
+      ],
+      "top": 0.33,
+      "mid": 0.32
     }
   }
 }

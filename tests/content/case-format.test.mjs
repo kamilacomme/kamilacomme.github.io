@@ -18,12 +18,11 @@ const allFiles = { assetExists: () => true };
 // The chapter the tests of single blocks append to (the last chapter was the outcome before the conclusion chapter, task 29).
 const outcomeOf = data => data.chapters.find(ch => ch.id === 'outcome');
 
-test('the example case uses all 28 block types and passes both levels', () => {
+test('the example case uses all 31 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
-  // The three types added with the Greenly case are shown on that page (tests/case/greenly-check.cjs), not on the example page.
-  const onGreenlyOnly = ['code-box', 'stat-bars', 'stat-grid'];
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(t => !onGreenlyOnly.includes(t)).sort());
-  assert.equal(used.size, 28);
+  // Task 19: the example page holds every type, including the three of the Greenly case (code-box, stat-bars, stat-grid).
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
+  assert.equal(used.size, 31);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
 });
@@ -119,11 +118,11 @@ test('ai-episode: the page has the slider, the folding texts and the window; con
   assert.equal(chapter.blocks[0].span, 6);
   const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
   const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-beyond-the-product"'));
-  assert.equal((html.match(/class="kc-case-episodes"/g) ?? []).length, 1);
-  assert.ok(!html.includes('kc-case-block--lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
+  assert.equal((html.match(/class="kc-case-episodes[ "]/g) ?? []).length, 1);
+  assert.ok(!html.includes('kc-case-block--lead') && html.indexOf('kc-case-intro') < html.indexOf('class="kc-case-episodes') && html.indexOf('class="kc-case-episodes') < html.indexOf('class="kc-ai"'), 'the group follows the introduction');
   assert.deepEqual([...html.matchAll(/class="kc-ai-title"[^>]*>([^<]*)</g)].map(m => m[1].replace(/\u00a0/g, ' ')),
     ['Sac et anses', 'Matière : le basalte', 'Visage et bijoux', 'Gravité et contact'], 'the order of the rows');
-  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('kc-case-anat') && html.indexOf('kc-case-anat') < html.indexOf('class="kc-case-episodes"') && html.indexOf('class="kc-case-episodes"') < html.indexOf('class="kc-ai"'), 'title, intro, anatomy of a prompt, then the episodes');
+  assert.ok(html.indexOf('kc-case-chapter-title') < html.indexOf('kc-case-intro') && html.indexOf('kc-case-intro') < html.indexOf('kc-case-anat') && html.indexOf('kc-case-anat') < html.indexOf('class="kc-case-episodes') && html.indexOf('class="kc-case-episodes') < html.indexOf('class="kc-ai"'), 'title, intro, anatomy of a prompt, then the episodes');
   assert.equal((html.match(/data-kc-compare>/g) ?? []).length, 4);
   assert.equal((html.match(/<dialog /g) ?? []).length, 5, 'four episodes and the full prompt');
   assert.equal((html.match(/class="kc-ai-prompt" lang="en"/g) ?? []).length, 7, 'one prompt box per step, and the full prompt');
@@ -188,10 +187,9 @@ const index = await read('../../content/cases.json');
 const examplePage = await read('../../content/cases/example.json');
 const exampleManifest = (await read('../../assets/cases/example/images.json')).images;
 
-test('the example page uses all 28 blocks on real frames and stays a noindex draft', () => {
+test('the example page uses all 31 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
-  const onGreenlyOnly = ['code-box', 'stat-bars', 'stat-grid'];
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(t => !onGreenlyOnly.includes(t)).sort());
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
   const record = index.cases.find(c => c.id === 'example');
   assert.equal(record.status, 'draft');
@@ -978,7 +976,7 @@ test('layout: the setting is "split" or "dock", split is the default and needs a
 
 test('layout dock: the page as it was (bottom dock, the episodes in one plain group, no carousel of episodes, no fixed column, no tabs)', () => {
   const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {}, dock: { projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@y.z', label: 'x' }, lang: { href: '/en/cases/jane/', label: 'x', text: 'EN' } }, layout: 'dock' }).html;
-  assert.ok(html.includes('data-kc-dock') && html.includes('class="kc-case-episodes"'));
+  assert.ok(html.includes('data-kc-dock') && html.includes('class="kc-case-episodes'));
   assert.ok(!html.includes('data-kc-carousel') && !html.includes('kc-case-episodes-grid" id='), 'the sideways carousel of episodes was removed (2026-12-06)');
   assert.ok(!html.includes('data-kc-side-nav') && !html.includes('data-kc-ai-tablist') && !html.includes('kc-case-ai"'));
 });
@@ -1115,11 +1113,11 @@ test('task 11: a cover chapter with an intro shows its title after the opening s
   assert.ok(/<h2 class="kc-case-chapter-title kc-case-visually-hidden" id="chapter-reveal-title">/.test(hidden));
 });
 
-test('task 11: the contents list reads 00 Le projet ... 07 Bilan in French and English', () => {
+test('task 11: the contents list reads 01 Le projet ... 08 Bilan in French and English (task 19: the chapters are numbered)', () => {
   for (const [locale, titles] of [['fr', ['Le projet', 'Campagne', 'Logo et couleurs', 'Design du sac', 'Façons de le porter', 'Direction IA', 'Packaging', 'Bilan']], ['en', ['The project', 'Campaign', 'Logo and colours', 'Bag design', 'Ways to carry', 'AI direction', 'Packaging', 'Outcome']]]) {
     const html = renderCaseContent(jane, locale, { escapeText: x => x, escapeAttribute: x => x, manifest: {}, layout: 'split' }).html;
     const items = [...html.matchAll(/<span class="kc-case-side-num" aria-hidden="true">(\d\d)<\/span><span class="kc-case-side-name">([^<]*)<\/span>/g)].map(m => `${m[1]} ${m[2].replace(/ /g, ' ')}`);
-    assert.deepEqual(items, titles.map((t, i) => `0${i} ${t}`));
+    assert.deepEqual(items, titles.map((t, i) => `0${i + 1} ${t}`));
   }
 });
 
@@ -1175,18 +1173,48 @@ test('task 11: the cards of "keep exploring" have their own fields in content/pr
 });
 
 // Task 13 (2026-12-04): `follows` and `closing`.
+// Task 20: a `text-6` and the block after it are one group without a flag (`follows: false` cuts it); the AI-episode wrapper carries the bond too.
+test('task 20: the bond comes from the types: text-6 + next block, except subheading, text-6, chapter-intro', () => {
+  const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  const chapter = html.slice(html.indexOf('id="chapter-designing-with-ai"'), html.indexOf('id="chapter-beyond-the-product"'));
+  assert.ok(/kc-case-block--text-6[^>]*>[\s\S]*?<\/div>\s*<div class="kc-case-block kc-case-block--image-full kc-case-block--follows"/.test(chapter), 'the photo after the text of the light study is in its group');
+  assert.ok(chapter.includes('class="kc-case-episodes kc-case-block--follows"'), 'the AI episodes after a text are in its group');
+  const cut = clone(jane);
+  const c = cut.chapters.find(x => x.id === 'designing-with-ai');
+  const k = c.blocks.findIndex((b, i) => b.type === 'image-full' && c.blocks[i - 1]?.type === 'text-6');
+  c.blocks[k].follows = false;
+  const html2 = renderCaseContent(cut, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
+  assert.ok(html2.split('kc-case-block--image-full kc-case-block--follows').length < html.split('kc-case-block--image-full kc-case-block--follows').length, 'follows: false cuts it');
+});
 test('task 13: `follows` and `closing` are checked; Jane uses both', () => {
   const bad = clone(jane);
   const chapter = bad.chapters.find(c => c.id === 'designing-with-ai');
   const seq = chapter.blocks.find(b => b.type === 'sequence');
   assert.equal(seq.follows, true);
   assert.deepEqual(validateCaseFormat(bad, { id: 'jane' }), []);
-  seq.follows = false;
-  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('follows: must be true')));
+  seq.follows = 'yes';
+  assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('follows: must be true, false')));
+  seq.follows = false; // task 20: false cuts the bond given by the types
+  assert.deepEqual(validateCaseFormat(bad, { id: 'jane' }), []);
   seq.follows = true; chapter.blocks[0].follows = true;
   assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('first block of a chapter')));
   chapter.blocks[0].follows = undefined; delete chapter.blocks[0].follows;
   const items = bad.chapters.find(c => c.id === 'outcome').blocks.find(b => b.type === 'principles-list').items;
   items[0].closing = true;
   assert.ok(validateCaseFormat(bad, { id: 'jane' }).some(e => e.includes('closing: must be true on the last item')));
+});
+
+// Task 19: one catalogue of the blocks (docs/case-components.md). A type of BLOCK_TYPES without a row there fails; so does a row of a type that is gone.
+test('docs/case-components.md has a row for every block type', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const catalogue = await readFile(new URL('../../docs/case-components.md', import.meta.url), 'utf8');
+  const rows = [...catalogue.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]);
+  const missing = Object.keys(BLOCK_TYPES).filter(t => !rows.includes(t));
+  assert.deepEqual(missing, [], `block types without a row in docs/case-components.md: ${missing.join(', ')}`);
+  assert.deepEqual(rows.filter(t => !(t in BLOCK_TYPES)), [], 'rows of block types that no longer exist');
+});
+
+test('a case stylesheet with a selector of a shared block is refused by case:shared-check', async () => {
+  const { selectorsOf } = await import('../../scripts/content/case-shared-check.mjs');
+  assert.deepEqual(selectorsOf('/* c */ .a, .b > .c { x: y } @media (min-width: 1px) { .d { x: y } } @container k (min-width: 1px) { .e .f { x: y } }'), ['.a', '.b > .c', '.d', '.e .f']);
 });

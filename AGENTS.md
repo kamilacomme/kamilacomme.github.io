@@ -106,6 +106,10 @@ Work must not pile up uncommitted. On a task branch (now `case-studies/jane-form
 5. **Every session report ends with one line:** "uncommitted files N, unpushed commits N".
 6. **Source of truth** is the project files and git, not chat memory. A new session starts by reading `AGENTS.md` and `docs/PROJECT-STATUS.md`.
 
+## One base for every case (Kamila, 2026-12-06)
+
+Every case takes its rules, distances, colours, tokens and components from the one shared base (`styles/case-tokens.css`, `case-content.css`, `case-blocks.css`, `case-conclusions.css`, `case-split.css`; catalogue `docs/case-components.md`). A rule is never written for one case. A component that needs variants has them recorded in the shared base and takes them from there. CSS for one case only is allowed for a block that no other case has: `npm run case:shared-check` fails on any other selector in `styles/case-<id>.css`. A change in one project that touches the others is named in the report on a line of its own and waits for Kamila's answer before the edit. A new block gets its row in `docs/case-components.md` (`tests/content/case-format.test.mjs` fails without it).
+
 ## Kamila's rules
 
 Read by every assistant. They override habits, not the safety rules above.
@@ -130,6 +134,8 @@ Read by every assistant. They override habits, not the safety rules above.
 18. **Focus ring and red checks.** The colour of the focus ring is set by the background of its container, not by the page (Ink by default, white inside the dark containers `#contact` and `.kc-case-dock-bar`, a two-tone ring for what floats over changing surfaces: the Navbar and the language circle); a red check never stays without a decision: it is updated or deleted, and the reason is written in `docs/PROJECT-STATUS.md`.
 19. **Tone: a professional, not a student, and nothing untrue.** Never write that a project is a pilot, a trial or an exercise, that there was an *alternance* (apprenticeship), or that something was rebuilt "by reconstruction" or is "approximate"; no marks such as "reworked for this case study". Only facts of the case; a figure or detail that Kamila has not confirmed stays as she gave it. `content:check` fails on the words (`FORBIDDEN_WORDS` in `scripts/content/case-data.mjs`); the same rule is in `docs/case-layout-rules.md`.
 20. **Photo crops, as a photographer does it** (`docs/case-format.md`, "Photo crops"): (1) air above the head, 5–10% of the frame height, never cut the hair or the forehead; (2) never cut at a joint (neck, wrists, knees, ankles), cut in the middle of a segment; (3) the main object (the bag) whole, at least 5% of margin to the edge, the hand that holds it never cut; (4) more room on the side the model looks to than behind her; (5) a portrait with a face is shown in its own proportions on a desktop (`minVisible` 1), never squeezed under the height limit: move `focus`, do not zoom; (6) check: rule `face-headroom` of `case:layout-check` (the field `headTop`, 0–1, in the data of a frame with a face) reports less than 5% above the head.
+
+- `tests/runtime/server.mjs` listens on 0.0.0.0 on purpose: Kamila opens the pages from her phone and other devices on the home Wi-Fi (only she and her husband use it); do not revert it to 127.0.0.1.
 
 ## Known limitations and deferred risks
 

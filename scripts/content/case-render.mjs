@@ -59,21 +59,26 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     let sub = 0;
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
-    const render = (block, extra, attrs = '') => {
+    // Which blocks belong together (task 20, docs/case-components.md "Distance between neighbouring blocks"): a short text (`text-6`) and the block after it
+    // form a group (48, phone 32), unless that block is a subheading, another `text-6` or a `chapter-intro` (those start something of their own).
+    // `follows: true` adds a bond the types cannot tell; `follows: false` cuts the bond the types give.
+    const bound = (prev, block) => block.follows === true || (block.follows !== false && prev?.type === 'text-6' && !['subheading', 'text-6', 'chapter-intro'].includes(block.type));
+    const render = (block, extra, attrs = '', prev = undefined) => {
       // Numbered cases: a heading of the block is "<chapter>.<n>" (the order of subheadings, table titles and figure titles in the chapter).
       const num = subNumbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
       const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : { ...extra, num }) ?? '';
       // `follows: true` (docs/case-format.md): the block belongs to the block above it and stands one group step away, not a block step.
-      return `<div class="kc-case-block kc-case-block--${block.type}${block.follows === true ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
+      return `<div class="kc-case-block kc-case-block--${block.type}${bound(prev, block) ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
     // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
     // with one limit for all their frames.
     const parts = [];
     for (let i = 0; i < shown.length;) {
-      if (shown[i].type !== 'ai-episode') { parts.push(render(shown[i])); i += 1; continue; }
+      if (shown[i].type !== 'ai-episode') { parts.push(render(shown[i], undefined, '', shown[i - 1])); i += 1; continue; }
       let end = i;
       while (shown[end]?.type === 'ai-episode') end += 1;
       const run = shown.slice(i, end);
+      const tied = bound(shown[i - 1], run[0]) ? ' kc-case-block--follows' : ''; // the group wrapper carries the bond of its first episode
       if (split && run.length >= 2) {
         // Layout "split": the episodes are four tabs below 1600px (one episode shown) and a 2 x 2 grid from 1600px
         // (scripts/case/ai-tabs.js, styles/case-split.css). The tab list is hidden and every episode is shown until the
@@ -83,12 +88,12 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
         const tabs = run.map((block, k) => ({ t: pick(block.title, locale), k })).filter(({ t }) => t).map(({ t, k }) =>
           `<button type="button" class="kc-case-ai-tab" role="tab" id="${base}-tab-${k + 1}" aria-controls="${base}-${k + 1}" aria-selected="false" tabindex="-1" data-kc-ai-tab>`
           + `<span class="kc-case-ai-tab-num" aria-hidden="true">${numberOf(k + 1)}</span><span${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tieShortWords(t.text))}</span></button>`).join('');
-        parts.push(`<div class="kc-case-ai" data-kc-ai>`
+        parts.push(`<div class="kc-case-ai${tied}" data-kc-ai>`
           + `<div class="kc-case-ai-tabs" role="tablist" aria-label="${escapeAttribute(words.name)}" data-kc-ai-tablist hidden>${tabs}</div>`
           + `<div class="kc-case-ai-grid">\n${run.map((block, k) => render(block, { run }, ` id="${base}-${k + 1}" data-kc-ai-panel`)).join('\n')}\n</div></div>`);
       } else {
         // The dock layout and the other layouts: one group, one episode per row on a narrow screen, two on a wide one (styles/case-blocks.css).
-        parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
+        parts.push(`<div class="kc-case-episodes${tied}"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       }
       i = end;
     }

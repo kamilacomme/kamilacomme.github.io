@@ -167,7 +167,6 @@
               }
             }
           ],
-          "follows": true,
           "slider": true
         },
         {
@@ -273,8 +272,7 @@
                 "en": "An old presentation, the design system and a simple request: update it according to the guidelines."
               }
             }
-          ],
-          "follows": true
+          ]
         },
         {
           "type": "text-6",
@@ -293,8 +291,7 @@
           "text": {
             "fr": "le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire.",
             "en": "the design system described the brand, but it didn’t say enough about how to compose a slide. That’s what I had to write."
-          },
-          "follows": true
+          }
         }
       ]
     },
@@ -515,8 +512,7 @@
                 "en": "Closing"
               }
             }
-          ],
-          "follows": true
+          ]
         }
       ]
     },
@@ -650,7 +646,6 @@
         },
         {
           "type": "image-full",
-          "follows": true,
           "image": {
             "src": "greenly-protection-photo-editable-zones",
             "alt": {
@@ -1296,8 +1291,7 @@
                 "en": "On my own initiative, I redid the design roadmap with Claude. It was used by the design team and by other teams."
               }
             }
-          ],
-          "follows": true
+          ]
         },
         {
           "type": "subheading",
@@ -1366,8 +1360,7 @@
                 "en": "Creative and regulatory approval always stay human: the AI prepares and proposes, the team decides."
               }
             }
-          ],
-          "follows": true
+          ]
         }
       ]
     }

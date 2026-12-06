@@ -15,9 +15,9 @@ Sizes are desktop / tablet / phone (profile in `<html data-kc-profile>`). Ink = 
 | item | 4 | group (compact) or subheading (open) | 20 / 20 / 16 (open), 16 everywhere (compact) | 600 | 1.2 | Ink | `--kc-case-h-item`, `--kc-case-h-item-compact` | title of an item, the value of a bar (same level) |
 | label (as a heading element) | 5 | item | 12 / 12 / 12 | 400, capitals | 1.67 | Muted | `--label-size` | passport label of the cover, column label |
 | text | – | – | 16 / 16 / 16 | 400 | 1.6 (`--body-line`) | Ink or Muted | `--body-size`, `--kc-case-lead-size` | running text, lead/intro, description, values, code, prompt (Greenly code block and the prompt of an AI episode: one look, monospace on the plate) |
-| text, strong | – | – | 16 / 16 / 16 | 600 | 1.6 | Ink | `--fw-semibold` | "Le défi :", label of a code block |
+| text, strong | – | – | 16 / 16 / 16 | 600 | 1.6 | Ink | `--fw-semibold` | "Le défi :", label of a code block, the name of a colour of `palette-swatches` (task 20) |
 | label | – | – | 12 / 12 / 12 | 400, capitals | 1.67 (`--label-line`) | Ink, Muted or white | `--label-size` | tags, plates, column labels, quote source, notes' label ("Problème", "Méthode") |
-| caption | – | – | 14 / 14 / 14 | 400 | 1.5 (`--kc-case-caption-line`, for 14px) | Muted | `--kc-case-caption-line` | captions, swatch name and code |
+| caption | – | – | 14 / 14 / 14 | 400 | 1.5 (`--kc-case-caption-line`, for 14px) | Muted | `--kc-case-caption-line` | captions, the line "role · code" under a colour |
 | interface 14 | – | – | 14 / 14 / 14 | 400, 500 or 600 | 1.3 (`--kc-case-ui-line`, 18.2px) | Ink, Muted or white | `--kc-case-ui-size`, `--kc-case-ui-line` | the Sommaire list (desktop), tabs of the AI episode, the chapter dock bar, list and its hire button, the back link |
 
 The structure test (`tests/case/headings-order-check.cjs`) reads the "level" column: every heading is smaller than the nearest earlier heading of a smaller level by at least 16% (24 -> 20 is 16.7%), or equal in size with weight 600 and a darker colour; a group or item is a child only of a heading in its own block. A heading with no level in this table is red.

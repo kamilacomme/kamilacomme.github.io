@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jane",
+  "numbering": "chapters",
   "next": [
     "tour-de-parole",
     "napoli",

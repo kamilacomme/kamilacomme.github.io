@@ -5,7 +5,7 @@
 // Checks at 1920, 1440, 1280, 1194, 1024, 834, 768, 430, 393 and 360, French and English:
 //   - no horizontal scroll (the page and every block);
 //   - every item of a grid starts on a column line and ends on one (+-1px; 12 columns, 4 in a container under 30rem);
-//   - items that stand in one row start at the same height; the tops of the number, the title and the text of a row meet (cap height, +-1px);
+//   - items that stand in one row start at the same height; the first baselines of the number, the title and the text of a row meet (+-1px; task 19, they were the cap tops);
 //   - every line of the blocks is 1px --border-subtle (rgb(230, 224, 230)), nothing else draws a line;
 //   - the track is horizontal exactly from a 73.5rem container (and only with 4 or 8 stages), 8 short ones in one row;
 //   - the view of a title-table follows data-fit / data-stacked (each value in one line when it is in one line);
@@ -40,6 +40,8 @@ function measure(types) {
     const content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
     return r.top + parseFloat(cs.paddingTop) + (lh - content) / 2 + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent);
   };
+  // Baseline of the first line of an element (task 19: text beside text stands on one first baseline): a zero-size inline probe at its start.
+  const firstBase = el => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().bottom; s.remove(); return y; };
   document.querySelectorAll('#chapter-conclusion-blocks > .kc-case-block').forEach((block, index) => {
     const type = block.dataset.kcBlock;
     if (!types.includes(type)) return;
@@ -75,7 +77,7 @@ function measure(types) {
       grid.querySelectorAll(':scope > li').forEach((li, i) => {
         item(li, `row ${i + 1}`); lineOf(li, `row ${i + 1}`);
         const num = li.querySelector('.kc-case-nrow-num'), title = li.querySelector('.kc-case-item-title'), text = li.querySelector('.kc-case-text');
-        rec.tops.push({ label: `row ${i + 1}`, num: round(capTop(num)), title: round(capTop(title)), text: round(capTop(text)), numLeft: round(num.getBoundingClientRect().left), titleLeft: round(title.getBoundingClientRect().left), textLeft: round(text.getBoundingClientRect().left), textRight: round(text.getBoundingClientRect().right), numRight: round(num.getBoundingClientRect().right), titleRight: round(title.getBoundingClientRect().right), sideBySide: text.getBoundingClientRect().left >= title.getBoundingClientRect().right });
+        rec.tops.push({ label: `row ${i + 1}`, num: round(firstBase(num)), title: round(firstBase(title)), text: round(firstBase(text)), numLeft: round(num.getBoundingClientRect().left), titleLeft: round(title.getBoundingClientRect().left), textLeft: round(text.getBoundingClientRect().left), textRight: round(text.getBoundingClientRect().right), numRight: round(num.getBoundingClientRect().right), titleRight: round(title.getBoundingClientRect().right), sideBySide: text.getBoundingClientRect().left >= title.getBoundingClientRect().right });
       });
     }
     if (type === 'two-columns' && block.querySelector('.kc-case-compare')) {
@@ -93,7 +95,7 @@ function measure(types) {
       rec.stacked = t.hasAttribute('data-stacked'); rec.fit = t.dataset.fit || null;
       const title = block.querySelector('.kc-case-ttable-title'), table = block.querySelector('.kc-case-table');
       item(table, 'table'); item(title, 'title');
-      rec.titleTop = round(capTop(title)); rec.tableTop = round(table.getBoundingClientRect().top);
+      rec.wideView = t.hasAttribute('data-wide'); rec.titleTop = round(firstBase(title)); rec.tableTop = round(firstBase(table.querySelector('.kc-case-table-name')));
       rec.rows = [...table.querySelectorAll('.kc-case-table-row')].map(row => {
         lineOf(row, 'row');
         const dt = row.querySelector('dt').getBoundingClientRect(), dd = row.querySelector('dd').getBoundingClientRect(), r = row.getBoundingClientRect();
@@ -106,7 +108,7 @@ function measure(types) {
       rec.n = stages.length; rec.h = t.hasAttribute('data-h'); rec.rowsAttr = t.dataset.rows || null;
       rec.stages = stages.map(s => { const r = s.getBoundingClientRect(); return { left: round(r.left), right: round(r.right), top: round(r.top), bottom: round(r.bottom) }; });
       const label = t.querySelector('.kc-case-group-label'), first = stages[0].querySelector('.kc-case-item-title');
-      rec.labelTop = round(capTop(label)); rec.firstTitleTop = round(capTop(first));
+      rec.labelTop = round(firstBase(label)); rec.firstTitleTop = round(firstBase(first));
       rec.labelBox = (({ left, right, top }) => ({ left: round(left), right: round(right), top: round(top) }))(label.getBoundingClientRect());
       rec.ol = (({ left, right }) => ({ left: round(left), right: round(right) }))(t.querySelector('.kc-case-stages').getBoundingClientRect());
       rec.dots = stages.map(s => { const d = s.querySelector('.kc-case-stage-dot'), cs = getComputedStyle(d), r = d.getBoundingClientRect(); return { w: round(r.width), h: round(r.height), done: d.dataset.done, bg: cs.backgroundColor, border: cs.borderTopWidth, borderColor: cs.borderTopColor, left: round(r.left), top: round(r.top) }; });
@@ -151,8 +153,8 @@ function measure(types) {
       if (r.type === 'numbered-rows') {
         for (const t of r.tops) {
           if (r.layout === 'rows') {
-            if (Math.abs(t.num - t.title) > 1) fail(at, `${t.label}: the number top ${t.num} and the title top ${t.title} differ`);
-            if (t.sideBySide && Math.abs(t.title - t.text) > 1) fail(at, `${t.label}: the title top ${t.title} and the text top ${t.text} differ`);
+            if (Math.abs(t.num - t.title) > 1) fail(at, `${t.label}: the number baseline ${t.num} and the title baseline ${t.title} differ`);
+            if (t.sideBySide && Math.abs(t.title - t.text) > 1) fail(at, `${t.label}: the title baseline ${t.title} and the text baseline ${t.text} differ`);
           }
         }
       }
@@ -165,7 +167,7 @@ function measure(types) {
       }
       if (r.type === 'title-table') {
         const wide = r.container >= 640;
-        if (wide && Math.abs(r.titleTop - r.tableTop) > 1) fail(at, `the title top ${r.titleTop} does not meet the table top ${r.tableTop}`);
+        if (wide && !r.wideView && Math.abs(r.titleTop - r.tableTop) > 1) fail(at, `the title baseline ${r.titleTop} does not meet the first row's baseline ${r.tableTop} (task 19)`);
         for (const row of r.rows) {
           if (r.stacked || (r.fit === 'a' && r.container < 640) || (r.fit === 'b' && r.container < 776) || (r.fit === 'c' && !((r.container >= 992 && r.container < 1176) || r.container >= 1192))) {
             if (!row.stackedView) fail(at, 'a table in the stacked view (or under its step) has a row in one line');
@@ -197,7 +199,7 @@ function measure(types) {
           if (!last && (l.display === 'none' || l.bg !== LINE)) fail(at, `stage ${i + 1} line is ${l.display} ${l.bg}`);
         });
         if (!(r.h && wide) && r.container >= 640) {
-          if (Math.abs(r.labelTop - r.firstTitleTop) > 1) fail(at, `the caption top ${r.labelTop} and the first title top ${r.firstTitleTop} differ`);
+          if (Math.abs(r.labelTop - r.firstTitleTop) > 1) fail(at, `the caption baseline ${r.labelTop} and the first title baseline ${r.firstTitleTop} differ`);
         }
         if (r.h && wide && r.labelBox.top >= r.stages[0].top) fail(at, 'the caption is not above the row');
       }

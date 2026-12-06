@@ -387,7 +387,7 @@ export function validateCaseFormat(data, { id } = {}) {
         // `frame` (a carousel width in columns) was removed in task 20: say why instead of "unknown field".
         if (block.type === 'carousel' && key === 'frame') report.add(`${where}.frame`, '"frame" was removed (task 20): carousel frames share one height and keep their own proportions, so there is no width in columns to set; delete the field');
         // `follows` (task 13, docs/case-format.md): the block belongs to the block above it and stands one group step from it, not a block step.
-        else if (key === 'follows') { if (block.follows !== true) report.add(`${where}.follows`, 'must be true or be left out'); else if (b === 0) report.add(`${where}.follows`, 'the first block of a chapter has no block above it'); }
+        else if (key === 'follows') { if (typeof block.follows !== 'boolean') report.add(`${where}.follows`, 'must be true, false or be left out'); else if (b === 0) report.add(`${where}.follows`, 'the first block of a chapter has no block above it'); }
         else if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
       }
       for (const [field, rawKind] of Object.entries(fields)) {

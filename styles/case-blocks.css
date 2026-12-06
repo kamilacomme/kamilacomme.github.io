@@ -656,9 +656,9 @@ figure.kc-case-stack { margin: 0; }
 }
 
 /* palette-swatches (Kamila, 2026-12-01): four colours in a row on a desktop and a tablet (3 of 12 columns each, from a 30rem
-   container), two per line on a phone (2 of 4 columns). Under each strip: its role (Inter 400 16px Ink, 16px below the strip;
-   it may take two lines), then one line "name · code" (Inter 400 14px Slate; the no-break spaces keep the dot, the code
-   never breaks). Aim for a name up to about 14 characters and a role up to about 20. No long caption under the palette. */
+   container), two per line on a phone (2 of 4 columns). Under each strip: its name of the colour (role "text, strong", as the label of a code block:
+   Inter 600 16px Ink on every screen; 8px below the strip; it may take two lines), then one line "role · code" (role "caption": Inter 400 14px
+   Slate; the no-break spaces keep the dot, the code never breaks) (task 20, 2026-12-06). Aim for a name up to about 14 characters. No long caption under the palette. */
 .kc-case-swatches {
   row-gap: var(--kc-case-gap-frame);
   margin: 0;
@@ -677,11 +677,10 @@ figure.kc-case-stack { margin: 0; }
 }
 .kc-case-swatch-role {
   margin: var(--space-2) 0 0;
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
+  font-family: var(--font-body);  /* role "text, strong" (as .kc-case-code-label): 16px, 600, Ink on every screen */
+  font-weight: var(--fw-semibold);
   font-size: var(--body-size);
   line-height: var(--body-line);
-  letter-spacing: var(--body-track);
   color: var(--text-default);
   text-wrap: balance;
   hyphens: manual;
@@ -697,22 +696,37 @@ figure.kc-case-stack { margin: 0; }
    "Where the text of a chapter stands"). The block is as wide as its chapter, so its container is the chapter's:
    phone (under 30rem) all 4 columns, stacked; 30-40rem columns 1-8, one under the other; from 40rem (a window of about
    704px) the title in columns 1-6 and the text in 7-12; from 73.5rem (about 1240px) the text in 7-10. The tops of the
-   letters of the title and of the text meet (text-box trim; without support a negative margin in em, Figtree 1.2 and
-   Inter 1.6). Row gaps and text sizes are unchanged. */
+   first baselines of the title and of the text are on one line (`align-items: first baseline`, task 19; the text boxes are cut to the cap height above and the baseline
+   below, so a line to the letters is --kc-case-gap-row on both sides; without support a negative margin in em, Figtree 1.2 and Inter 1.6). Text sizes are unchanged. */
 .kc-case-principles { row-gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
 .kc-case-principle { row-gap: var(--space-2); }
 @container (min-width: 30rem) {
   .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / span 8; }
 }
+/* The cut of the row edges: the title stands at the top of its row (cut above), the last paragraph at the bottom (cut under). Without support a negative margin in em. */
+@supports (text-box: trim-start cap alphabetic) {
+  .kc-case-principle > .kc-case-principle-title { text-box: trim-start cap alphabetic; }
+  .kc-case-principle > .kc-case-text:last-of-type { text-box: trim-end cap alphabetic; }
+}
+@supports not (text-box: trim-start cap alphabetic) {
+  .kc-case-principle > .kc-case-principle-title { margin-top: -0.25em; }
+  .kc-case-principle > .kc-case-text:last-of-type { margin-bottom: -0.475em; }
+}
 @container (min-width: 40rem) {
-  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 6; margin-top: -0.25em; }
+  .kc-case-principle { align-items: first baseline; }
+  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 6; }
   .kc-case-principle > .kc-case-text { grid-column: 7 / span 6; }
-  .kc-case-principle > .kc-case-text:first-of-type { margin-top: -0.437em; }
   /* Grid rows: the title and the first paragraph share a row; later paragraphs run down the right column. */
   .kc-case-principle > .kc-case-text ~ .kc-case-text { margin-top: 0; }
+  /* Side by side the title is alone in its cell: cut under as well, and the first paragraph above. */
   @supports (text-box: trim-start cap alphabetic) {
-    .kc-case-principle > .kc-case-principle-title { margin-top: 0; text-box: trim-start cap alphabetic; }
-    .kc-case-principle > .kc-case-text:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
+    .kc-case-principle > .kc-case-principle-title { text-box: trim-both cap alphabetic; }
+    .kc-case-principle > .kc-case-text:first-of-type { text-box: trim-start cap alphabetic; }
+    .kc-case-principle > .kc-case-text:first-of-type:last-of-type { text-box: trim-both cap alphabetic; }
+  }
+  @supports not (text-box: trim-start cap alphabetic) {
+    .kc-case-principle > .kc-case-principle-title { margin-bottom: -0.25em; }
+    .kc-case-principle > .kc-case-text:first-of-type { margin-top: -0.437em; }
   }
 }
 @container (min-width: 73.5rem) {
@@ -724,34 +738,29 @@ figure.kc-case-stack { margin: 0; }
   :root:not([data-kc-profile="mobile"]) .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
 }
 /* Lists of principles ("Direction IA", "Le nom / La typographie / Le symbole", "Bilan"; items 11 and 20): a hairline ONLY between the rows (none above the first,
-   none under the last); each row has a frame step above and below its line (24 + 24 from 40rem and in a window of 500-703px, 16 + 16 on a phone); the first has no
+   none under the last); each row has --kc-case-gap-row (16, task 19) above and below its line, from the line to the letters; the first has no
    top space and the last no bottom space. So the eye keeps its row, and the rows do not stick together. The cover's list (Type / Année) has its own rule below. */
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principles { row-gap: 0; }
-.kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--kc-case-gap-frame); border-top: 1px solid var(--border-subtle); }
+.kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:last-child { padding-bottom: 0; }
-@container kc-chapter (min-width: 40rem) {
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--space-3); }
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:first-child { padding-top: 0; }
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:last-child { padding-bottom: 0; }
-}
-/* The cover's list from 40rem (Kamila, 2026-12-04): a hairline between the rows too, 24 + 24 around it (the 48 the rows were apart before). */
+/* The cover's list from 40rem (Kamila, 2026-12-04): a hairline between the rows too, --kc-case-gap-row around it. */
 @container kc-chapter (min-width: 40rem) {
   .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-  .kc-case-chapter--hero .kc-case-principle { padding-block: var(--space-3); border-top: 1px solid var(--border-subtle); }
+  .kc-case-chapter--hero .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle:last-child { padding-bottom: 0; }
 }
 /* The split desktop's cover is not a container (case-split.css: container-type normal), so the query above never reaches it; the same hairlines by profile. */
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle { padding-block: var(--space-3); border-top: 1px solid var(--border-subtle); }
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle:last-child { padding-bottom: 0; }
 /* The cover's list (Type / Année / Rôle / Livrables, item 2), the chapter container under 40rem (a window under about 704px, a phone): the label in capitals
    above the value, one column, a hairline between the rows. From 40rem it keeps the two-column rule above. */
 @container kc-chapter (max-width: 39.99rem) {
   .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-  .kc-case-chapter--hero .kc-case-principle { display: block; padding-block: var(--space-2); border-top: 1px solid var(--border-subtle); }
+  .kc-case-chapter--hero .kc-case-principle { display: block; padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-principle-title {
     margin: 0 0 var(--space-1);
@@ -774,12 +783,9 @@ figure.kc-case-stack { margin: 0; }
 
 /* The closing item of a list (data `closing: true`, "Prochaines étapes" / "Next steps"; item 19): a line of its own, no plate, no hairline above, title and text one
    under the other over the whole width. A block step above it, measured from the text above to its title: the previous item carries a frame step of bottom
-   padding (24, phone 16), so the margin is the block step less that; the visible distance is 96, phone 64 (measured). Its title is set like a chapter title ("Bilan"): display font,
+   padding (24, phone 16), so the margin is the block step less the row step (--kc-case-gap-row, task 19); the visible distance is 96, phone 64 (measured). Its title is set like a chapter title ("Bilan"): display font,
    weight, line height and tracking of .kc-case-chapter-title, the size by profile (the same tokens). */
-.kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--kc-case-gap-frame)); border-top: 0; padding-top: 0; row-gap: var(--kc-case-gap-title); }
-@container kc-chapter (min-width: 40rem) {
-  .kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--space-3)); }
-}
+.kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--kc-case-gap-row)); border-top: 0; padding-top: 0; row-gap: var(--kc-case-gap-title); }
 .kc-case-principles > .kc-case-principle--closing > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; margin-top: 0; text-box: normal; }
 .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title {
   font-family: var(--font-display);
@@ -1045,3 +1051,8 @@ figure.kc-case-stack { margin: 0; }
    "Refondre", "Créer", the card and row titles: Figtree Bold like the headings above them looked too alike; now Inter 600 at the
    same size, with the tracking of the body text. `.kc-case` + class wins over the rules of case-conclusions.css. */
 .kc-case :is(.kc-case-principle-title, .kc-case-item-title) { font-family: var(--font-body); font-weight: var(--fw-semibold); letter-spacing: var(--body-track); }
+
+/* ---------- Light photos ----------
+   An outline only for a photo whose edge is nearly white (`data-edge="light"`, measured when the images are built), on the white page: a
+   --neutral-400 outline of 1px. A photo with a coloured edge (the cover) has none (Kamila, 2026-12-04). */
+.kc-case-frame > img[data-edge="light"], .kc-case-hero-media img[data-edge="light"] { outline: 1px solid var(--neutral-400); outline-offset: -1px; }

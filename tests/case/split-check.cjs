@@ -352,7 +352,7 @@ async function desktopChecks(browser, lang, [w, h]) {
   check(cur.length === 1 && cur[0] === 'identity', `${at}: current chapter ${JSON.stringify(cur)}, expected identity`);
   // The chapter list marks the current chapter by weight and colour only: no line under it.
   const curStyle = await p.evaluate(() => { const a = document.querySelector('[data-kc-side-link][aria-current]'); const s = getComputedStyle(a), o = getComputedStyle(document.querySelector('[data-kc-side-link]:not([aria-current])')); return { shadow: s.boxShadow, weight: s.fontWeight, color: s.color, otherWeight: o.fontWeight, bg: s.backgroundColor, ink: getComputedStyle(document.body).getPropertyValue('--text-default') }; });
-  check(curStyle.shadow === 'none' && curStyle.weight === '600' && curStyle.otherWeight !== '600' && curStyle.bg === 'rgb(248, 247, 248)', `${at}: the current chapter is marked by ${JSON.stringify(curStyle)} (weight 600, background #f8f7f8, no line)`);
+  check(curStyle.shadow === 'none' && curStyle.weight === '600' && curStyle.otherWeight !== '600' && curStyle.bg === 'rgb(255, 255, 255)', `${at}: the current chapter is marked by ${JSON.stringify(curStyle)} (weight 600, background white (the plate on the panel, --kc-case-side-plate; task 19), no line)`);
   // The list has a visible name ("Sommaire" / "Contents": a label, not a heading), 12px in, full-width dividers, and fits in the column.
   const toc = await p.evaluate(() => {
     const r = el => el.getBoundingClientRect(), cs = el => getComputedStyle(el);
@@ -374,14 +374,14 @@ async function desktopChecks(browser, lang, [w, h]) {
   const seq = [];
   for (const id of ['identity', 'designing-with-ai', 'campaign', 'reveal']) {
     await scrollToEl(p, id === 'reveal' ? '.kc-case-hero' : `#chapter-${id}`, id === 'reveal' ? -9999 : 120);
-    seq.push(await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link]')].filter(a => getComputedStyle(a).backgroundColor === 'rgb(248, 247, 248)').map(a => a.dataset.kcSideLink + (a.hasAttribute('aria-current') ? '*' : ''))));
+    seq.push(await p.evaluate(() => [...document.querySelectorAll('[data-kc-side-link]')].filter(a => getComputedStyle(a).backgroundColor === 'rgb(255, 255, 255)').map(a => a.dataset.kcSideLink + (a.hasAttribute('aria-current') ? '*' : ''))));
   }
   check(JSON.stringify(seq) === JSON.stringify([['identity*'], ['designing-with-ai*'], ['campaign*'], ['reveal*']]), `${at}: the grey row while scrolling down then up ${JSON.stringify(seq)}`);
   await scrollToEl(p, '#chapter-identity', 120);
   await p.focus('[data-kc-side-link][aria-current]');
   await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab');
   const gf = await p.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { cur: a.hasAttribute('aria-current'), bg: s.backgroundColor, outline: s.outlineStyle, w: parseFloat(s.outlineWidth), color: s.outlineColor }; });
-  check(gf.cur && gf.bg === 'rgb(248, 247, 248)' && gf.outline !== 'none' && gf.w >= 2, `${at}: focus on the grey row ${JSON.stringify(gf)}`);
+  check(gf.cur && gf.bg === 'rgb(255, 255, 255)' && gf.outline !== 'none' && gf.w >= 2, `${at}: focus on the grey row ${JSON.stringify(gf)}`);
   await scrollTo(p, 0);
   // "Keep exploring": all 12 columns, the column leaves before it.
   await nextChecks(p, at, w, lang, { split: true });

@@ -38,4 +38,5 @@ http.createServer((request,response)=>{
   response.writeHead(status,headers);
   if(request.method==='HEAD'){response.end();return;}
   fs.createReadStream(file,{start,end}).pipe(response);
-}).listen(port,'127.0.0.1',()=>console.log(`Portfolio test server: http://127.0.0.1:${port} (${root})`));
+// Listens on 0.0.0.0 on purpose (Kamila, 2026-12-06): she opens the pages from her phone and other devices on the home Wi-Fi (only she and her husband are on it). Do not revert to 127.0.0.1.
+}).listen(port,'0.0.0.0',()=>console.log(`Portfolio test server: http://127.0.0.1:${port} (${root})`));

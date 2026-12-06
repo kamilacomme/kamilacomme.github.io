@@ -42,4 +42,8 @@ Desktop and phone first. Tablet is the lowest priority: only check that a parent
 
 ## 5. Temporary editing rule (text-writing chat)
 
-The description and the lead text of a chapter (16 px, 6 columns on a desktop) are at least **250 characters with spaces**. The rule is lifted if the "wider than the field" chain (AGENTS.md, "Kamila's rules", item 6) is ever started. It is mandatory for the chat that writes the case texts.
+The description of a chapter or subchapter (16 px, 8 columns on a desktop) is **250 (a little under is fine) to 350 characters with spaces** (the top is soft); the case description at the left is 60–100. All numbers by container: `docs/case-format.md`, "Text length by container".
+
+**Tone (Kamila, 2026-12-06):** a professional, not a student, and nothing untrue. Never write that a project is a pilot or a trial or an exercise, that there was an *alternance*, or that something was rebuilt "by reconstruction" or is "approximate". No marks such as "reworked for this case study".
+
+The rule is lifted if the "wider than the field" chain (AGENTS.md, "Kamila's rules", item 6) is ever started. It is mandatory for the chat that writes the case texts.

@@ -35,10 +35,18 @@
             "fr": "Trouve ta Jane"
           },
           "subtitle": {
-            "en": "A brand and a bag, imagined with generative AI.",
-            "fr": "Une marque et un sac, imaginés avec l’IA générative."
+            "en": "An accessories brand and its first bag, imagined from scratch with generative AI.",
+            "fr": "Une marque d’accessoires et son premier sac, imaginés de zéro avec l’IA générative."
           },
           "tags": [
+            {
+              "en": "Generative AI & prompting",
+              "fr": "IA générative & prompting"
+            },
+            {
+              "en": "Art direction",
+              "fr": "Direction artistique"
+            },
             {
               "en": "Brand identity",
               "fr": "Identité de marque"
@@ -46,18 +54,6 @@
             {
               "en": "Product design",
               "fr": "Design produit"
-            },
-            {
-              "en": "Art direction",
-              "fr": "Direction artistique"
-            },
-            {
-              "en": "Generative AI & prompting",
-              "fr": "IA générative & prompting"
-            },
-            {
-              "en": "Packaging",
-              "fr": "Packaging"
             }
           ],
           "facts": [
@@ -67,8 +63,8 @@
                 "fr": "Disciplines"
               },
               "value": {
-                "en": "Brand identity · Product design · Art direction · Generative AI & prompting · Packaging",
-                "fr": "Identité de marque · Design produit · Direction artistique · IA générative & prompting · Packaging"
+                "en": "Generative AI & prompting · Art direction · Brand identity · Product design",
+                "fr": "IA générative & prompting · Direction artistique · Identité de marque · Design produit"
               }
             },
             {
@@ -104,8 +100,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "A personal project led from start to finish: brand concept, identity, bag design, campaign and packaging. Generative AI is the tool, the art direction stays mine.",
-            "fr": "Un projet personnel mené de bout en bout : le concept de marque, l’identité, le design du sac, la campagne et le packaging. L’IA générative est l’outil, la direction artistique reste la mienne."
+            "en": "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept, the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make every decision: the art direction, the framing, the light, the choice of images and the final retouching.",
+            "fr": "Jane est un projet personnel que j’ai mené seule, de l’idée jusqu’au packaging : le concept de la marque, le logo, le sac, la campagne photo et la boîte. J’ai utilisé l’IA générative comme outil, mais c’est moi qui décide de tout : la direction artistique, le cadrage, la lumière, le tri des images et les retouches finales."
           }
         },
         {
@@ -138,8 +134,8 @@
                 "fr": "Année"
               },
               "text": {
-                "en": "November 2026, about 3 weeks",
-                "fr": "Novembre 2026, environ 3 semaines"
+                "en": "November 2026, 3 weeks",
+                "fr": "Novembre 2026, 3 semaines"
               }
             },
             {
@@ -190,8 +186,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "Jane does not pose in nature, she owns it. Mossy roots, black basalt, a grey studio. Every frame has one strong device, never repeated in the next.",
-            "fr": "Jane ne pose pas dans la nature, elle s’en empare. Racines moussues, basalte noir, studio gris. Un parti pris fort par image, jamais répété sur la suivante."
+            "en": "Jane does not pose in nature, she takes it over: mossy roots, black basalt, a grey studio. Every image has one strong idea, decided before I start generating, and I never repeat it in the next one. The bag, the face and the light stay the same from one setting to the next: that is what makes the series coherent.",
+            "fr": "Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente."
           }
         },
         {
@@ -212,7 +208,7 @@
         },
         {
           "type": "image-pair",
-          "ratio": "1:1",
+          "ratio": "4:5",
           "images": [
             {
               "src": "jane-campaign-photo-proportions-basalt",
@@ -222,9 +218,10 @@
               },
               "focus": {
                 "x": 0.5,
-                "y": 0.62
+                "y": 0.15
               },
-              "minVisible": 0.88
+              "minVisible": 1,
+              "headTop": 0.08
             },
             {
               "src": "jane-campaign-photo-bag-in-roots",
@@ -264,8 +261,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "The logo sets the whole language of the brand: nature, connection and movement. It comes in three versions, from the full name to the symbol alone.",
-            "fr": "Le logo pose tout le langage de la marque : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul."
+            "en": "The logo carries three ideas: nature, connection and movement. It comes in three versions, from the full name to the symbol alone. The palette holds in four colours (olive, burgundy, cream, basalt), repeated on the leather, the tissue paper and the hardware, so the brand stays recognisable from one item to the next.",
+            "fr": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre."
           }
         },
         {
@@ -458,8 +455,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "Vines twist and cross without a plan. That became the principle of the bag: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds.",
-            "fr": "Les lianes se tordent et se croisent sans plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques."
+            "en": "Vines twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from a vine to the handle, then to the whole bag.",
+            "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques. Les images suivent ce passage de la liane à l’anse, puis au sac complet."
           }
         },
         {
@@ -530,8 +527,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "Stylish shoulder bags soon tire you, and elegant backpacks are rare. This bag offers four straps and three ways to carry it: shoulder, crossbody, backpack.",
-            "fr": "Les beaux sacs d’épaule fatiguent vite, et les sacs à dos élégants sont rares. Le sac propose quatre anses et trois façons de le porter : épaule, bandoulière, sac à dos."
+            "en": "Stylish shoulder bags soon tire you and elegant backpacks are rare. So I wanted a single bag, stylish and comfortable, for every occasion: it has four straps and can be carried three ways, on the shoulder, crossbody or as a backpack.",
+            "fr": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
           }
         },
         {
@@ -572,8 +569,10 @@
               },
               "focus": {
                 "x": 0.5,
-                "y": 0.3
-              }
+                "y": 0.15
+              },
+              "minVisible": 1,
+              "headTop": 0.1
             },
             {
               "src": "jane-multiple-forms-photo-backpack",
@@ -587,10 +586,13 @@
               },
               "focus": {
                 "x": 0.5,
-                "y": 0.4
-              }
+                "y": 0.15
+              },
+              "minVisible": 1,
+              "headTop": 0.09
             }
-          ]
+          ],
+          "ratio": "3:4"
         }
       ]
     },
@@ -605,8 +607,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "Generating a good image is the easy part. Holding one art direction across a whole series takes a method, the same from the first shot to the last.",
-            "fr": "Générer une belle image est facile. Tenir une direction artistique sur toute une série demande une méthode, la même du premier plan au dernier."
+            "en": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder and takes a method. Mine has four steps: fix the references, decide the image, guide the generator, then correct one element at a time.",
+            "fr": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode. La mienne a quatre étapes : fixer les références, décider de l’image, guider le générateur, puis corriger un seul élément à la fois."
           }
         },
         {
@@ -705,6 +707,13 @@
           }
         },
         {
+          "type": "text-6",
+          "text": {
+            "en": "For the light, I tested four geometries on the same piece: the portal, the crack, the cut-out shadow and the impact. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image.",
+            "fr": "Pour la lumière, j’ai testé quatre géométries sur la même pièce : le portail, la faille, l’ombre découpée et l’impact. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image."
+          }
+        },
+        {
           "type": "image-full",
           "image": {
             "src": "jane-designing-with-ai-photo-light-study-4-schemes",
@@ -741,8 +750,8 @@
             "fr": "Anatomie d’un prompt"
           },
           "text": {
-            "en": "Written for another shot in the series, with the bag suspended between two rocks. Every line protects its construction.",
-            "fr": "Écrit pour un autre plan de la série, avec le sac suspendu entre deux rochers. Chaque ligne protège sa construction."
+            "en": "This is the full prompt of another shot in the series: the bag hanging between two rocks, “Softness under pressure”. Every line has a job: the references fix construction, composition and light, the locks protect the bag, the camera describes the photo and the bans rule out the rest.",
+            "fr": "Voici le prompt complet d’un autre plan de la série : le sac suspendu entre deux rochers, « La douceur sous pression ». Chaque ligne a un rôle : les références fixent construction, composition et lumière, les verrous protègent le sac, la caméra décrit la photo et les interdits écartent le reste."
           },
           "rows": [
             {
@@ -827,6 +836,13 @@
           "title": {
             "en": "Four errors, four corrections",
             "fr": "Quatre erreurs, quatre corrections"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "en": "A series generated by AI never comes out clean the first time. Here are four errors from this series: what went wrong, how I fixed it and the prompt I used. Each time I correct one element only, starting from the validated image, so that I do not break the rest.",
+            "fr": "Une série générée par l’IA ne sort jamais propre du premier coup. Voici quatre erreurs de cette série : ce qui n’allait pas, comment je l’ai corrigé et le prompt utilisé. À chaque fois, je corrige un seul élément à partir de l’image validée, pour ne pas casser le reste."
           }
         },
         {
@@ -1025,8 +1041,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "The unboxing extends the brand: a rigid olive box with a sliding tray, burgundy inside, cream tissue, a dust bag and a wax seal.",
-            "fr": "L’ouverture prolonge la marque : boîte rigide vert olive à tiroir, intérieur bordeaux, papier de soie crème, housse et sceau de cire."
+            "en": "The unboxing is part of the brand: a rigid olive box with a sliding tray, a burgundy inside, cream tissue paper, a dust bag and a wax seal. Jane’s symbol seals the tissue paper: the experience starts as soon as the box is opened, before the bag is even seen.",
+            "fr": "L’unboxing fait partie de la marque : une boîte rigide vert olive à tiroir, un intérieur bordeaux, du papier de soie crème, une housse et un sceau de cire. Le symbole de Jane scelle le papier de soie : l’expérience commence dès l’ouverture de la boîte, avant même de voir le sac."
           }
         },
         {
@@ -1110,8 +1126,8 @@
           "type": "chapter-intro",
           "span": 6,
           "text": {
-            "en": "A complete brand in one world: identity, product, image and packaging speak the same language and can welcome the next pieces.",
-            "fr": "Une marque complète dans un même univers : l’identité, le produit, l’image et le packaging parlent la même langue et peuvent accueillir les prochaines pièces."
+            "en": "A complete brand: identity, product, image and packaging come from the same world and can welcome the next pieces. Out of 90 generations I kept 24 images, and the same face, the same bag and the same light hold across the whole series.",
+            "fr": "Une marque complète : l’identité, le produit, l’image et le packaging viennent du même univers et peuvent accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images, et le même visage, le même sac et la même lumière tiennent sur toute la série."
           }
         },
         {
@@ -1126,7 +1142,8 @@
               "focus": {
                 "x": 0.5,
                 "y": 0.7
-              }
+              },
+              "headTop": 0.17
             },
             {
               "src": "jane-outcome-photo-bag-on-heel",

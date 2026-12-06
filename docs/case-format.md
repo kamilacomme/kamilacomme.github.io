@@ -52,6 +52,7 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 - `span`: optional width in columns of the 12-column grid (`3`, `4`, `6`, `8`, `10`, `12`, `"bleed"`), see [Widths in columns](#widths-in-columns) and [Photo layout](#photo-layout).
 - `alt` is required; `caption` and `crop` are optional. `crop` is a fraction (0–1) of the image: a zoomed fragment with its label. No block draws it since task 22 (`ai-episode` was its only user and refuses it); the validator still checks a crop given to another block's image. A crop not marked yet: `{"placeholder": true}`.
 - `format`: `webp` (default, generated from the source frame) or `svg` (vector art such as logos, copied unchanged from an `.svg` source to `assets/cases/<id>/<name>.svg`).
+- `headTop` 0–1: the top of the head as a share of the file's height, only for a frame with a face; read by the rule `face-headroom` (see "Photo crops"), changes nothing on the page.
 - `ratio` `"width:height"`: real proportions of a frame not delivered yet (`placeholder: true`), so the layout does not change when the file arrives. Jane logos: horizontal `1000:148`, main vertical `918:692`, sign `303:356` (from the PNG versions).
 - `focus` / `focusMobile` `{x, y}` (0–1): the point kept in view when a frame is cropped to its cell (`object-position`); faces must not be cut. Default: centre.
 - `minVisible` (0–1, only in `image-full`, `image-pair`, `image-row-3`): the share of the frame's height that must stay visible under the desktop 90% height limit, see [Photo layout](#photo-layout).
@@ -83,7 +84,7 @@ Applies to every case. Readable text (titles, captions, labels, logo version nam
 | `carousel` | `images` 3–12 I (no `span`, `art` or `crop`; `caption` and `focus` as everywhere), `frame` `3`/`4`/`5`/`6`? (desktop width in columns, default 5), `ratio` `"w:h"`? (one cell for every frame, default the first frame's proportions), `label` L? (name for assistive technology, nothing on screen), `caption` L? (one caption under the row, 6 columns); see [Carousel](#carousel) |
 | `label-columns` | `label` L, `columns` exactly 2 L (left, then right); no `span` or other settings; see [label-columns](#label-columns) |
 | `columns-3` | `items` 3 or 6 [{`title` L, `text` L}]; see [Conclusion blocks](#conclusion-blocks) |
-| `title-table` | `title` L, `rows` 2–8 [{`name` L, `value` L}], `stacked` true?; see [Conclusion blocks](#conclusion-blocks) |
+| `title-table` | `title` L, `rows` 2–8 [{`name` L, `value` L}], `stacked` true?, `layout` `"wide"`? (title above, table in 8 columns); see [Conclusion blocks](#conclusion-blocks) |
 | `numbered-rows` | `items` 2–8 [{`title` L, `text` L}], `compact` true?, `layout` `"columns-3"`? (then 3 or 6 items, no `compact`); see [Conclusion blocks](#conclusion-blocks) |
 | `two-columns` | `mode` `"list"` (`items` 2, 4 or 6) or `"compare"` (`groups` exactly two [{`label` L, `items` 2–6 [{`title`, `text`}]}], the same number in both, `compact` true?); see [Conclusion blocks](#conclusion-blocks) |
 | `cards-photo` | `items` exactly 4 [{`title` L, `text` L, `image` I?}] (every card has a frame or none; the frames may be any frame of the page, like the montage; no `span`); see [Conclusion blocks](#conclusion-blocks) |
@@ -177,11 +178,12 @@ Role of a frame from its name (`<case>-<chapter>-<role>-…`): `sketch`, `scheme
 | `carousel-stretch` | a carousel frame is drawn over 1.15× its largest file on the 1920 × 1080 window (H × w/h; one height for all frames, so a frame is not narrowed: report only) |
 | `carousel-caption-long` | a carousel frame caption over 60 characters (either language): two lines under a phone frame |
 | `item-title-length` | an item title of a conclusion block outside 12–32 characters (a track of 8 in one row: 4–12) |
-| `item-text-length` | an item text outside 90–180 characters (the stages of a track of 8 in one row: 30–45) |
+| `text-by-container` | a text whose length does not fit its container ("Text length by container" below): a case description outside 60–100 (soft top 110), a chapter or subchapter description under 230 or over 400 (target 250–350), a descriptive `principles-list` item under about 130 (reported under 120) or its items more than 2 lines apart, a compare pair outside 90–120, the stages of a track of 8 in one row outside 30–45. Not measured on the example page (demonstration copy) |
+| `face-headroom` | a frame with a face (`headTop` in its data) that keeps less than 5% of its visible height above the head after the pair's `ratio`, `minVisible` and `focus.y` |
 | `item-text-spread` | the texts of one block differ by more than 2 lines on a 1440px desktop (estimated: Inter 16px, glyph 0.52em, the item's columns) |
 | `item-text-sentence` | an item text that is not one full sentence with a capital: a ";", a second sentence or no capital |
 | `table-value-long` | a `title-table` value over 24 characters (the whole table goes to the "value under the name" view) unless `"stacked": true` was set on purpose |
-| `table-sum-long` | the longest name and the longest value of a `title-table` add up to more than 52 characters (the table is always in the "value under the name" view) |
+| `table-sum-long` | the longest name and the longest value of a `title-table` add up to more than 52 characters, or more than 70 in the wide view `layout: "wide"` (the table is always in the "value under the name" view) |
 | `cards-photo-frames` | some cards of a `cards-photo` have a frame and others do not |
 | `columns3-next-to-text6` | a three-column block (`columns-3`, `numbered-rows` with `layout: "columns-3"`) right before or after a 6 + 6 block (`text-6`, `principles-list`, `numbered-rows`, `title-table`, `two-columns`, `image-pair`, `text-image`); neighbours that are fine: `image-full` or other 4 + 4 + 4 blocks (also `label-columns`); a `chapter-intro` beside the chapter title is not counted |
 | `columns3-next-to-columns4` | a three-column block right before or after a four-column block (`cards-photo`) |
@@ -392,7 +394,7 @@ Checked by `content:check` (errors: the number of items and stages) and by `npm 
 
 1. **The number of items fills a row.** Two columns: 2 or 4 (6). Three columns: 3 or 6. Four columns (`cards-photo`): 4. `track`: 3, 4, 6 or 8 (5 and 7 are refused: an odd number breaks the rule of even rows). An odd number only in `numbered-rows` across the full width.
 2. **Item title: 12–32 characters** (at most two lines at 24px; the titles of a track of 8 in one row: 4–12). The name of a group is short, Body 16.
-3. **Item text: ONE full sentence with a capital, 90–180 characters** (at least two lines on a desktop). The texts of one block run to the same number of lines, within two (estimated on a 1440px desktop). Exception: the stages of a track of 8 in one row, 30–45 characters.
+3. **Item text: ONE full sentence with a capital.** The length follows the container ("Text length by container" below); the texts of one block run to the same number of lines, within two (estimated on a 1440px desktop). A pair of cards: 90–120 characters; the stages of a track of 8 in one row: 30–45.
 4. **Table: a value up to 24 characters.** A longer value puts the whole table in the "under the name" view.
 5. **The 24px title only over a text of two lines or more.** A shorter text means the compact view or a table.
 6. **No Label (capitals) for the names of groups and for numbers.**
@@ -402,7 +404,8 @@ Checked by `content:check` (errors: the number of items and stages) and by `npm 
 | Rule id | Rule |
 | --- | --- |
 | error | the number of items or stages (1), the structure of every block |
-| `item-title-length`, `item-text-length`, `item-text-spread`, `item-text-sentence` | rules 2 and 3 |
+| `item-title-length`, `text-by-container`, `item-text-spread`, `item-text-sentence` | rules 2 and 3, and "Text length by container" |
+| `face-headroom` | "Photo crops" |
 | `table-value-long`, `table-sum-long` | rule 4 |
 | `cards-photo-frames` | every card of a `cards-photo` has a frame or none |
 | `columns3-next-to-text6`, `columns3-next-to-columns4` | rule 8 |
@@ -513,6 +516,37 @@ Task "Greenly, transfer of the lab decisions" (lab `artifacts/greenly-lab/`, cop
 - **`next`** may name a case that has a card of its own: `caseNext` of its record in `content/cases.json` ({id, image, locales.fr {title, description, tags 1–3, label}}); it joins the project list only for the "keep exploring" block, so the homepage is untouched. A locale without text shows the French card (English not written yet). A card of the site opens in the same tab.
 - **Rendered flags**: `npm run case:layout-check -- <id> --render` (server running) adds the checks that need a rendered page at 1440, 820 and 390: heading without a description (not before a block of code), paragraphs in a row, an intro of one line, a description of one line beside its heading, titles of a row with different line counts, a hole in a grid, cut tags of the next cards, a card description of one line. Report only. Browser test of the whole page: `node tests/case/greenly-check.cjs`.
 
+## Text length by container
+
+Task 14 (2026-12-06, Kamila's numbers; replaces the old rule `item-text-length`, 90–180, which she never gave). Characters with spaces, the longer of the two languages. More room, more text; comparisons and equal items, near-equal length; little room, little text.
+
+| Container | Characters |
+| --- | --- |
+| Case description at the left (`hero-reveal.subtitle`, 4 columns) | 60–100 |
+| Description of a chapter or subchapter (`chapter-intro`, `text-6` after a `subheading`; 8 columns, 16px) | 250 (a little under is fine) – 350 (the top is soft); reported under 230 or over 400 |
+| List "name at the left, text at the right" (`principles-list`, text in 6 columns) | every item two lines at least (about 130 and more), near-equal length; the whole block about 400–550 (a reading of Kamila's words, to confirm with her; an example maximum per item, not a rule: do not cut where there is more to say) |
+| Pair of cards (`two-columns` compare, "Limites / Suite") | short, about 90–120; the two cards of a row differ by one line at most |
+| Figure tiles (`stat-grid`) | a short caption, the same number of lines in one row |
+| Table "name and value" in one line (`title-table`) | name + value up to 52; in the wide view up to 70 (see below) |
+| One item longer than the norm | allowed if it looks right on screen; Kamila decides (Greenly, "Graphiques dans Google Docs", 561 characters, kept) |
+
+### `title-table`, wide view (Kamila's variant B, 2026-12-06)
+
+`"layout": "wide"` is a new mode of the same block: from 40rem the title stands alone above, over the whole width, and the table runs in columns 1–8 under it (the default view keeps the title at the left and the table at the right). A line holds up to 70 characters (step **d**, from a 61rem container; **c** from 46rem; **a** and **b** from 40rem). Greenly's "Libre, au choix ou verrouillé" uses it; the default view is unchanged.
+
+## Photo crops
+
+Rules of the photographers (task 14, 2026-12-06), for `focus`, `ratio`, `minVisible` and the proportions of a pair:
+
+1. **Air above the head:** 5–10% of the frame height above the crown; never cut the hair or the forehead.
+2. **Never cut at a joint** (neck, wrists, knees, ankles): cut in the middle of a segment.
+3. **The main object (the bag) whole,** at least 5% of margin to the edge; the hand that holds it is never cut.
+4. **More room on the side the model looks to** than behind her.
+5. **A portrait with a face is shown in its own proportions on a desktop** (`minVisible` 1), never squeezed under the 90svh limit; move `focus`, do not zoom.
+6. **Check:** the field `headTop` (0–1: the top of the head as a share of the file's height) on a frame with a face; the rule `face-headroom` of `case:layout-check` reports less than 5% of the visible height above the head. `headTop` is only for the check; it changes nothing on the page.
+
+Jane after task 14: campaign pair `4:5` (basalt `focus.y` 0.15, `minVisible` 1); "Façons de le porter" pair `3:4` (both `focus.y` 0.15, `minVisible` 1); the Bilan pair is shown whole (boots not cut). `headTop` is filled for these frames only; the other frames with a face still have none.
+
 ## Words the site never uses
 
-The words «alternance», «apprentissage», «work-study», «apprenticeship» do not appear anywhere on the site (fr or en, cases, home page, metadata, alt texts). The title and dates stay («Brand Designer chez Greenly (septembre 2024 – août 2026)»). `npm run content:check` fails on any line of `content/*.json` or `content/cases/*.json` that matches (`forbiddenWordErrors` in `scripts/content/case-data.mjs`).
+The words «alternance», «apprentissage», «work-study», «apprenticeship» do not appear anywhere on the site (fr or en, cases, home page, metadata, alt texts); nor do the words of a trial or a guess: reconstruction, reconstitution, "reworked / rewritten for this case study", approximate, pilot, student (tone rule: a professional, not a student, nothing untrue; AGENTS.md, rule 19). The title and dates stay («Brand Designer chez Greenly (septembre 2024 – août 2026)»). `npm run content:check` fails on any line of `content/*.json` or `content/cases/*.json` that matches (`forbiddenWordErrors` in `scripts/content/case-data.mjs`).

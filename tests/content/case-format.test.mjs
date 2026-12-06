@@ -115,7 +115,7 @@ test('ai-episode: exactly one "before" and one "after" image, without crop, art 
 
 test('ai-episode: the page has the slider, the folding texts and the window; consecutive episodes are one group', () => {
   const chapter = jane.chapters.find(c => c.id === 'designing-with-ai');
-  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'principles-list', 'sequence', 'subheading', 'image-full', 'quote', 'prompt-anatomy', 'subheading', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode']);
+  assert.deepEqual(chapter.blocks.map(b => b.type), ['chapter-intro', 'principles-list', 'sequence', 'subheading', 'text-6', 'image-full', 'quote', 'prompt-anatomy', 'subheading', 'text-6', 'ai-episode', 'ai-episode', 'ai-episode', 'ai-episode']);
   assert.equal(chapter.blocks[0].span, 6);
   const rendered = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {} }).html;
   const html = rendered.slice(rendered.indexOf('id="chapter-designing-with-ai"'), rendered.indexOf('id="chapter-beyond-the-product"'));
@@ -411,7 +411,7 @@ test('Jane: the eight chapters of task 11 and the whole page have no layout issu
   for (const c of jane.chapters) for (const b of c.blocks.filter(x => x.type === 'image-pair')) assert.ok(b.images.every(i => i.caption) || b.images.every(i => !i.caption), `${c.id}: captions of a pair`);
   const kit = chapter('designing-with-ai').find(b => b.type === 'sequence');
   assert.equal(kit.span, 12, 'the caption under the four photos of the model runs the whole width');
-  assert.deepEqual(pairs('campaign').map(b => b.ratio), ['1:1']);
+  assert.deepEqual(pairs('campaign').map(b => b.ratio), ['4:5']); // task 14: the head of the basalt frame is not cut
   assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').images.map(i => i.span).join(), '3,3,6');
   assert.equal(chapter('nature-to-form').find(b => b.type === 'image-row-3').caption.fr, 'De la liane à l’anse : portée parallèle ou entrelacée.');
   // The six "what I learned" cards, the summary tables, the carousel of sketches and THE VINE are gone from the page.
@@ -526,7 +526,8 @@ test('lead: one paragraph of real words in spans with ordinary spaces; the palet
 });
 
 test('layout rule intro-after-media: a chapter-intro after a media block is reported, first or after text it is not', () => {
-  const intro = { type: 'chapter-intro', text: { en: 'Text.', fr: 'Texte.' } };
+  const body = 'A chapter description of the right length for its container: two hundred and fifty characters at least, so that the length rule stays quiet here and only the rule under test speaks, whatever the media blocks around it may be doing on the page. ';
+  const intro = { type: 'chapter-intro', text: { en: body + 'Second sentence closes it.', fr: body + 'Une seconde phrase la termine.' } };
   const photo = { type: 'image-full', image: frame('photo', 'wide', {}) };
   assert.deepEqual(rulesOf([intro, photo]), []);
   assert.deepEqual(rulesOf([{ type: 'lead', text: { en: 'A.', fr: 'A.' } }, intro, photo]), []);
@@ -891,7 +892,11 @@ test('conclusion blocks: lengths, one sentence, spread and frames are layout-che
   const rules = (...blocks) => issuesOf(...blocks).map(i => i.rule);
   assert.deepEqual(rules({ type: 'columns-3', items: cards(3) }), []);
   assert.ok(rules({ type: 'columns-3', items: [card('Short', sentence(100)), card(), card()] }).includes('item-title-length'));
-  assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', sentence(40)), card(), card()] }).includes('item-text-length'));
+  // Task 14: the old "item text 90-180" rule is gone; a length is measured only where a container has a number (a compare pair 90-120, a track of 8 in one row 30-45).
+  assert.ok(!rules({ type: 'columns-3', items: [card('A clear title here', sentence(40)), card(), card()] }).includes('text-by-container'));
+  const pair = text => ({ type: 'two-columns', mode: 'compare', groups: [0, 1].map(() => ({ label: L('Group'), items: [{ title: L('A clear title'), text: L(text) }, { title: L('A clear title'), text: L(sentence(100)) }] })) });
+  assert.ok(rules(pair(sentence(40))).includes('text-by-container'), 'a compare card under 90');
+  assert.ok(!rules(pair(sentence(100))).includes('text-by-container'));
   assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', 'Two parts; chained together in one text that is long enough to pass the length rule of the block.'), card(), card()] }).includes('item-text-sentence'));
   assert.ok(rules({ type: 'columns-3', items: [card('A clear title here', 'Two sentences in one text. The second one begins here and the whole is long enough for the length rule.'), card(), card()] }).includes('item-text-sentence'));
   assert.ok(rules({ type: 'cards-photo', items: [card('A clear title here', sentence(90)), card('A clear title here', sentence(240)), card(), card()] }).includes('item-text-spread'), '3 against 7 lines in 3 columns');
@@ -899,10 +904,10 @@ test('conclusion blocks: lengths, one sentence, spread and frames are layout-che
   const frame = { src: 'x-c-photo-wide-aaaaa', alt: L('a') };
   assert.ok(rules({ type: 'cards-photo', items: [{ ...card(), image: frame }, card(), card(), card()] }).includes('cards-photo-frames'));
   assert.ok(!rules({ type: 'cards-photo', items: cards(4) }).includes('cards-photo-frames'));
-  // A track of 8 in one row: short texts (30-45) and short titles; otherwise the usual 90-180.
+  // A track of 8 in one row: short texts (30-45) and short titles; otherwise no length is measured.
   const short = Array.from({ length: 8 }, () => stage(true, sentence(38), 'Frames'));
   assert.deepEqual(rules({ type: 'track', label: L('T'), stages: short }), []);
-  assert.ok(rules({ type: 'track', label: L('T'), stages: [...short.slice(0, 7), stage(true, sentence(100), 'Frames')] }).includes('item-text-length'), 'one long text puts all 8 in two rows: the short ones are too short');
+  assert.ok(rules({ type: 'track', label: L('T'), stages: [...short.slice(0, 7), stage(true, sentence(100), 'Frames')] }).includes('text-by-container') === false, 'task 14: one long text puts all 8 in two rows, and no number of Kamila measures a track in two rows');
 });
 
 test('title-table: the view of the whole table follows the longest value and the sum of the longest name and value (worst language)', () => {

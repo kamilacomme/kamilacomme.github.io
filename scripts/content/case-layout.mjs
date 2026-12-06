@@ -77,13 +77,21 @@ export const DEFAULT_SPANS = {
 // The numbers of the editing rules. Lengths are counted in characters of the longer of the two languages (a missing
 // French text counts as the English one it falls back to).
 export const ITEM_TITLE = [12, 32];
-export const ITEM_TEXT = [90, 180];
+// Lengths by container (characters with spaces, the longer language). A list item is two lines at least; the block is of near-equal items.
+export const ITEM_TEXT = [120, Infinity]; // "about 130 and more": 120 is the reported floor
+export const COMPARE_TEXT = [90, 120];
+export const CHAPTER_TEXT = [250, 350];
+export const CASE_SUBTITLE = [60, 100];
+export const TABLE_ONE_LINE_MAX = 70;
+export const HEADROOM_MIN = 0.05;
 export const TRACK_SHORT_TEXT = [30, 45];
 // A track of 8 in one row has cells of about 126px at the narrowest: its titles are single short words.
 export const TRACK_SHORT_TITLE = [4, 12];
 export const TABLE_VALUE_MAX = 24;
 // A table goes in one line only if (longest name + longest value) fits its column: the steps by that sum.
 export const TABLE_FIT_STEPS = [['a', 32], ['b', 40], ['c', 52]];
+// The wide view (`layout: "wide"`: the title above, the table in 8 columns) has one more step: a line of up to 70 characters (decision of Kamila, 2026-12-06).
+export const TABLE_FIT_STEPS_WIDE = [...TABLE_FIT_STEPS, ['d', 70]];
 export const ITEM_SPREAD_LINES = 2;
 // Columns the text of an item has on the 1440px desktop, by block, for the estimate of its lines (Inter 16px).
 const ITEM_COLUMNS = { 'columns-3': 4, 'numbered-rows': 4, 'two-columns': 4, 'cards-photo': 3, 'track': 4 };
@@ -117,7 +125,7 @@ export function trackLayout(stages) {
   return { horizontal, rows: n === 8 ? (short ? 1 : 2) : horizontal ? 1 : null, short };
 }
 /** How a table is drawn: "stacked" (the value under the name) for the whole table, or the step "a" | "b" | "c" from which it goes in one line. */
-export function tableMode(rows, stacked = false) {
+export function tableMode(rows, stacked = false, wide = false) {
   const list = rows ?? [];
   if (stacked === true) return { stacked: true, reason: 'stacked' };
   if (list.some(row => worstLength(row?.value) > TABLE_VALUE_MAX)) return { stacked: true, reason: 'value' };
@@ -126,7 +134,7 @@ export function tableMode(rows, stacked = false) {
     return Math.max(0, ...list.map(row => pick(row?.name))) + Math.max(0, ...list.map(row => pick(row?.value)));
   });
   const sum = Math.max(...sums);
-  const step = TABLE_FIT_STEPS.find(([, max]) => sum <= max);
+  const step = (wide ? TABLE_FIT_STEPS_WIDE : TABLE_FIT_STEPS).find(([, max]) => sum <= max);
   return step ? { stacked: false, fit: step[0], sum } : { stacked: true, reason: 'sum', sum };
 }
 
@@ -150,7 +158,8 @@ export const RULES = {
   'carousel-stretch': `A carousel frame is never drawn wider than ${CAROUSEL_MAX_STRETCH}x its largest file (checked on the 1920 x 1080 window)`,
   'carousel-caption-long': `A carousel frame caption is at most ${CAROUSEL_CAPTION_MAX} characters (either language): two lines under a phone frame`,
   'item-title-length': `An item title is ${ITEM_TITLE[0]}–${ITEM_TITLE[1]} characters (at most two lines at 24px); the titles of a track of 8 in one row ${TRACK_SHORT_TITLE[0]}–${TRACK_SHORT_TITLE[1]}`,
-  'item-text-length': `An item text is ${ITEM_TEXT[0]}–${ITEM_TEXT[1]} characters (two lines on a desktop at least); the stages of a track of 8 in one row: ${TRACK_SHORT_TEXT[0]}–${TRACK_SHORT_TEXT[1]}`,
+  'text-by-container': 'The length of a text follows its container (AGENTS.md, "Text length by container"): a case description at the left 60–100 characters, a chapter or subchapter description 250–350 (a little under is fine; the top is soft), a list item of two lines at least (about 130 and more) of near-equal length, a compare pair 90–120, a figure tile caption short, a table line up to 70 on 8 columns',
+  'face-headroom': 'A frame with a face (`headTop` in its data) keeps at least 5% of the visible height above the head: `focus` and the proportions of the frame must not cut the hair or the forehead',
   'item-text-spread': `The texts of one block run to the same number of lines, within ${ITEM_SPREAD_LINES} (estimated on a 1440px desktop)`,
   'item-text-sentence': 'An item text is ONE full sentence with a capital, no chain through ";"',
   'table-value-long': `A table value is at most ${TABLE_VALUE_MAX} characters; a longer value puts the WHOLE table in the "value under the name" view (or set "stacked": true on purpose)`,
@@ -183,6 +192,23 @@ export function roleOf(name, caseId, chapterIds) {
 /** Frames per row for a block of n same-size cells (one scheme for sequence, detail-grid, montage, logos). */
 export const perRowFor = n => (n <= MAX_PER_ROW ? n : n <= 6 ? 3 : 4);
 
+/**
+ * Rule face-headroom: the share of the visible height left above the head. `headTop` is the top of the head as a fraction of the file's
+ * height; the visible window is the share v of the height that the frame shows (the frame ratio against the file's; `minVisible` raises it).
+ * focus.y places the window like object-position. Without a frame ratio the file is shown whole.
+ */
+export function faceHeadroom(image, frameRatio, add, dims = image?.dims) {
+  if (typeof image?.headTop !== 'number') return;
+  const [iw, ih] = dims ?? [];
+  const [fw, fh] = typeof frameRatio === 'string' ? frameRatio.split(':').map(Number) : [];
+  if (!iw || !ih) return;
+  let v = fw && fh ? Math.min(1, (iw / ih) / (fw / fh)) : 1;
+  v = Math.max(v, image.minVisible ?? 0);
+  const top = (1 - v) * (image.focus?.y ?? 0.5);
+  const room = (image.headTop - top) / v;
+  if (room < HEADROOM_MIN) add('face-headroom', mainName(image), `the head has ${(Math.max(room, 0) * 100).toFixed(1)}% of the visible height above it (at least ${HEADROOM_MIN * 100}%); lower focus.y or use a taller frame (visible ${(v * 100).toFixed(0)}%, focus.y ${image.focus?.y ?? 0.5})`);
+}
+
 /** The lengths and the sameness of the items of a conclusion block (report only). `add(rule, image, message)` is the issue writer. */
 function conclusionIssues(block, add) {
   const t = block.type;
@@ -190,7 +216,9 @@ function conclusionIssues(block, add) {
   const groups = t === 'two-columns' && block.mode === 'compare' ? (block.groups ?? []).map(g => g?.items ?? []) : [block.items ?? block.stages ?? []];
   const items = groups.flat();
   const shortTrack = t === 'track' && trackLayout(block.stages).short;
-  const [lo, hi] = shortTrack ? TRACK_SHORT_TEXT : ITEM_TEXT;
+  const compare = t === 'two-columns' && block.mode === 'compare';
+  // Only containers that have a number from Kamila are measured: a pair of cards (90–120) and a track of 8 in one row. The other blocks keep the sameness rule below.
+  const [lo, hi] = shortTrack ? TRACK_SHORT_TEXT : compare ? COMPARE_TEXT : [0, Infinity];
   const [tlo, thi] = shortTrack ? TRACK_SHORT_TITLE : ITEM_TITLE;
   const lines = [];
   items.forEach((item, i) => {
@@ -198,7 +226,7 @@ function conclusionIssues(block, add) {
     const tl = worstLength(item?.title);
     if (tl && (tl < tlo || tl > thi)) add('item-title-length', null, `${name}: title of ${tl} characters (${tlo}–${thi})`);
     const x = worstLength(item?.text);
-    if (x && (x < lo || x > hi)) add('item-text-length', null, `${name}: text of ${x} characters (${lo}–${hi})`);
+    if (x && (x < lo || x > hi)) add('text-by-container', null, `${name}: text of ${x} characters (${lo}–${Number.isFinite(hi) ? hi : 'no top'} for this container)`);
     if (texts(item?.text).some(v => v.includes(';') || /[.!?…]\s+\p{Lu}/u.test(v) || !/^\p{Lu}/u.test(v))) add('item-text-sentence', null, `${name}: the text is not one sentence with a capital (a ";", a second sentence, or no capital)`);
     if (cols && texts(item?.text).length) lines.push(Math.max(...texts(item.text).map(v => lineCount(v, cols))));
   });
@@ -208,9 +236,9 @@ function conclusionIssues(block, add) {
     if (framed && framed < items.length) add('cards-photo-frames', null, `${framed} of ${items.length} cards have a frame (all or none)`);
   }
   if (t === 'title-table') {
-    const mode = tableMode(block.rows, block.stacked);
+    const mode = tableMode(block.rows, block.stacked, block.layout === 'wide');
     if (mode.reason === 'value') add('table-value-long', null, `a value is over ${TABLE_VALUE_MAX} characters: the whole table is in the "value under the name" view`);
-    if (mode.reason === 'sum') add('table-sum-long', null, `the longest name and value add up to ${mode.sum} characters (at most ${TABLE_FIT_STEPS.at(-1)[1]} for one line): the table is always in the "value under the name" view`);
+    if (mode.reason === 'sum') add('table-sum-long', null, `the longest name and value add up to ${mode.sum} characters (at most ${(block.layout === 'wide' ? TABLE_FIT_STEPS_WIDE : TABLE_FIT_STEPS).at(-1)[1]} for one line): the table is always in the "value under the name" view`);
   }
 }
 
@@ -262,6 +290,11 @@ export function layoutIssues(data, manifest = {}) {
         }
         const sum = row.reduce((s, f) => s + (typeof f.span === 'number' ? f.span : 12), 0);
         if (sum !== 12) add('row-sum', row.map(f => f.name).join(', '), `${label} widths ${row.map(f => f.span).join(' + ')} = ${sum}, not 12`);
+      };
+      // Chapter and subchapter descriptions (8 columns): 250-350; a little under and over the top are not reported (soft bounds 230 / 400).
+      const descriptionLength = (blk, label) => {
+        const x = worstLength(blk.text);
+        if (x && (x < CHAPTER_TEXT[0] - 20 || x > CHAPTER_TEXT[1] + 50)) add('text-by-container', null, `${label}: ${x} characters (${CHAPTER_TEXT[0]}–${CHAPTER_TEXT[1]}; under ${CHAPTER_TEXT[0] - 20} or over ${CHAPTER_TEXT[1] + 50} is reported)`);
       };
       const checkText = (span, max, label) => {
         if (span > max) add('text-too-wide', null, `${label} is ${span} columns (at most ${max})`);
@@ -318,6 +351,7 @@ export function layoutIssues(data, manifest = {}) {
         case 'image-pair': {
           const row = (block.images ?? []).map(image => frameOf(image, 6));
           row.forEach(checkFrame); checkRow(row, 'pair');
+          (block.images ?? []).forEach(image => faceHeadroom(image, block.ratio, add, dims(image)));
           // On a phone the art-directed frame shows its vertical file, so it counts as vertical there.
           if (block.mobile === 'pair' && (row.length !== 2 || (block.images ?? []).some((image, i) => !image?.art && !row[i].portrait))) {
             add('mobile-pair', row.filter((f, i) => !block.images[i]?.art && !f.portrait).map(f => f.name).join(', ') || null, `mobile: "pair" with ${row.length} frame(s)${row.some((f, i) => !block.images[i]?.art && !f.portrait) ? ', not all vertical' : ''}`);
@@ -353,9 +387,14 @@ export function layoutIssues(data, manifest = {}) {
           if (sum !== 12) add('row-sum', f.name, `text ${text} + image ${f.span} = ${sum}, not 12`);
           break;
         }
-        case 'text-6': checkText(block.span ?? TEXT_MAX, INTRO_MAX, 'text'); break;
+        case 'text-6': {
+          checkText(block.span ?? TEXT_MAX, INTRO_MAX, 'text');
+          if (chapter.blocks[b - 1]?.type === 'subheading') descriptionLength(block, 'subchapter description');
+          break;
+        }
         case 'chapter-intro': {
           checkText(block.span ?? INTRO_MAX, INTRO_MAX, 'chapter intro');
+          descriptionLength(block, 'chapter description');
           const before = (chapter.blocks ?? []).slice(0, b).filter(x => !TEXT_ONLY.includes(x?.type));
           if (before.length) add('intro-after-media', null, `the chapter intro comes after ${before.map(x => x.type).join(', ')}; the title is far above it and nothing stands at its left`);
           break;
@@ -408,10 +447,27 @@ export function layoutIssues(data, manifest = {}) {
           break;
         }
         // label-columns: a fixed 4 + 4 + 4 (= 12, text columns of 4 are within the body text limit): nothing to report.
+        case 'hero-reveal': {
+          const x = worstLength(block.subtitle);
+          if (x && (x < CASE_SUBTITLE[0] || x > CASE_SUBTITLE[1] + 10)) add('text-by-container', null, `case description at the left: ${x} characters (${CASE_SUBTITLE[0]}–${CASE_SUBTITLE[1]})`);
+          break;
+        }
+        case 'principles-list': {
+          // A descriptive list (name at the left, text in 6 columns): every item two lines at least, items of near-equal length. A short key/value list (a passport) is not checked.
+          const items = (block.items ?? []).filter(item => item?.text);
+          const lens = items.map(item => worstLength(item.text));
+          if (items.length > 1 && lens.reduce((a, c) => a + c, 0) / lens.length >= 100) {
+            lens.forEach((x, i) => { if (x < ITEM_TEXT[0]) add('text-by-container', null, `item ${i + 1}: text of ${x} characters (${ITEM_TEXT[0]} and more in this list)`); });
+            const lines = items.map(item => Math.max(...texts(item.text).map(v => lineCount(v, 6))));
+            if (Math.max(...lines) - Math.min(...lines) > ITEM_SPREAD_LINES) add('item-text-spread', null, `texts run to ${Math.min(...lines)}–${Math.max(...lines)} lines in 6 columns (estimated; at most ${ITEM_SPREAD_LINES} apart)`);
+          }
+          break;
+        }
         default: break; // hero-reveal, ai-episode, chapter-menu, principles-list, label-columns: own layout, not checked.
       }
     });
   });
   if (bleeds > MAX_BLEEDS) issues.push({ chapter: null, block: null, type: null, image: null, rule: 'bleed-count', message: `${bleeds} full-bleed frames on the page (at most ${MAX_BLEEDS})` });
-  return issues;
+  // The example page carries short demonstration copy: the length-by-container rule is for the case pages themselves.
+  return data.id === 'example' ? issues.filter(issue => issue.rule !== 'text-by-container') : issues;
 }

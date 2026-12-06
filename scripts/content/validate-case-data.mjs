@@ -52,7 +52,7 @@ export const BLOCK_TYPES = {
   // The conclusion blocks (task 29, docs/case-format.md, "Conclusion blocks"): items are {title, text}; the number of items
   // fills a row (an error), the lengths are reported by case:layout-check (scripts/content/case-layout.mjs).
   'columns-3': { items: { kind: 'cards', counts: [3, 6] } },
-  'title-table': { title: 'L', rows: 'rows', stacked: 'flag?' },
+  'title-table': { title: 'L', rows: 'rows', stacked: 'flag?', layout: 'tablelayout?' },
   'numbered-rows': { items: { kind: 'cards', min: 2, max: 8 }, layout: 'rowlayout?', compact: 'flag?' },
   'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?', plates: 'flag?' },
   'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
@@ -80,7 +80,7 @@ export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
 // One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
 
-const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible', 'altVertical']);
+const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible', 'altVertical', 'headTop']);
 // Widths in columns of the 12-column grid; "bleed" (full-bleed) only for the frame of an image-full.
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
 // 10 is the wide key frame (task 7, 2026-12-02): only the frame of an image-full, with `side` on the block.
@@ -145,6 +145,7 @@ function checkImage(image, where, report, ctx) {
     if (!MIN_VISIBLE_BLOCKS.has(ctx.blockType)) report.add(`${where}.minVisible`, '"minVisible" is only for the frames of an image-full, image-pair or image-row-3');
     else if (typeof image.minVisible !== 'number' || !(image.minVisible > 0 && image.minVisible <= 1)) report.add(`${where}.minVisible`, 'must be a fraction above 0 and at most 1 (the share of the frame\'s height that must stay visible under the 90% height limit)');
   }
+  if (image.headTop !== undefined && (typeof image.headTop !== 'number' || !(image.headTop >= 0 && image.headTop <= 1))) report.add(`${where}.headTop`, 'must be a fraction from 0 to 1: the top of the head as a share of the frame\'s height, counted from the top of the file (only for a frame with a face; used by the face-headroom rule)');
   if (image.scale !== undefined) {
     if (ctx.blockType !== 'logo-showcase') report.add(`${where}.scale`, '"scale" (optical size coefficient, default 1) is only for the logos of a logo-showcase');
     else if (typeof image.scale !== 'number' || !(image.scale >= 0.3 && image.scale <= 1.5)) report.add(`${where}.scale`, 'must be a number from 0.3 to 1.5');
@@ -268,6 +269,7 @@ function checkField(kind, value, where, report, ctx) {
     }
     case 'twomode': if (!['list', 'compare'].includes(value)) report.add(where, 'must be "list" (values are not compared) or "compare" (a parallel register)'); return;
     case 'flag': if (typeof value !== 'boolean') report.add(where, 'must be true or false'); return;
+    case 'tablelayout': if (value !== 'wide') report.add(where, 'must be "wide" (title above, table in 8 columns) or be left out (title at the left, table at the right)'); return;
     case 'rowlayout': if (value !== 'columns-3') report.add(where, 'must be "columns-3" or be left out (numbered rows across the full width)'); return;
     case 'steps': {
       // The prompt in the order it was used. A prompt is the English text sent to the image generator: a plain string,

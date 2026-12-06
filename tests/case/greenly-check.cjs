@@ -85,7 +85,7 @@ const measure = () => {
     check(m.subheads.length > 0 && m.subheads.every(t => !/^\d\.\d /.test(t)), `${tag}: a subheading with a number "n.m": ${m.subheads.join(' | ')}`);
     if (desktop) check(m.sideNums.join(',') === '01,02,03,04,05,06,07,08,09', `${tag}: contents list numbers ${m.sideNums.join(',')}`);
     // the description of the cover
-    check(m.descText === 'Du Google Slides hétérogène à un workflow Claude documenté.'.replace(/ (\S{1,2}) /g, (x, a) => ` ${a} `) || m.descText.replace(/ /g, ' ') === 'Du Google Slides hétérogène à un workflow Claude documenté.', `${tag}: hero description "${m.descText}"`);
+    check(m.descText === 'Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre.'.replace(/ (\S{1,2}) /g, (x, a) => ` ${a} `) || m.descText.replace(/ /g, ' ') === 'Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre.', `${tag}: hero description "${m.descText}"`);
     if (desktop) {
       check(m.titleLines && m.titleLines[1] > m.titleLines[0] + 20, `${tag}: the cover title is not two lines ${JSON.stringify(m.titleLines)}`);
       const limit = Math.min(0.9 * m.heroW.col, 24 * 16);

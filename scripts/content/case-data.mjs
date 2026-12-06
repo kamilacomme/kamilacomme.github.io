@@ -84,7 +84,8 @@ export async function publicationErrors(data) {
 }
 
 /** Words the site never uses (case layout rules §12): found in any string of the content files, fr or en. */
-export const FORBIDDEN_WORDS = /alternan|apprenti|work-study|apprentice/i;
+// Task 14/15 (2026-12-06): also the words that make a project look like a trial, a student exercise or a guess (tone rule, AGENTS.md).
+export const FORBIDDEN_WORDS = /alternan|apprenti|work-study|apprentice|reconstruct|reconstitu|retravaill|réécrit|rewritten for|reworked for|approximati|\bpilot|étudiant|\bstudent/i;
 export async function forbiddenWordErrors() {
   const errors = [];
   for (const dir of ['content', 'content/cases']) {

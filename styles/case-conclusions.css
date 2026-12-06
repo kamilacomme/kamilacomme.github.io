@@ -233,6 +233,30 @@
   .kc-case-ttable[data-fit="c"] .kc-case-table-value { text-align: right; }
 }
 
+/* title-table, wide view (`layout: "wide"`, decision of Kamila 2026-12-06, variant B): from 40rem the title stands alone above, over the whole
+   width, and the table runs in columns 1-8 under it (row-gap = the gap under a heading). One line holds up to 70 characters (step d). Container
+   widths where the sum S fits 8 columns (S x 8.8px + 24px against (2/3) x W - 8px): b and under 40rem, c 46rem, d 61rem. */
+@container (min-width: 40rem) {
+  .kc-case-ttable[data-wide] > .kc-case-ttable-title { grid-column: 1 / -1; grid-row: 1; }
+  .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / span 8; grid-row: 2; }
+  .kc-case-ttable[data-wide][data-fit="a"] .kc-case-table-row,
+  .kc-case-ttable[data-wide][data-fit="b"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-wide][data-fit="a"] .kc-case-table-value,
+  .kc-case-ttable[data-wide][data-fit="b"] .kc-case-table-value { text-align: right; }
+}
+@container (min-width: 46rem) {
+  .kc-case-ttable[data-wide][data-fit="c"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-wide][data-fit="c"] .kc-case-table-value { text-align: right; }
+}
+@container (min-width: 61rem) {
+  .kc-case-ttable[data-wide][data-fit="d"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-wide][data-fit="d"] .kc-case-table-value { text-align: right; }
+}
+/* The 73.5rem rule of the default view (table in 4 of its columns) does not apply to the wide view. */
+@container (min-width: 73.5rem) {
+  .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / span 8; }
+}
+
 /* ---------- two-columns "compare": a parallel register ----------
    Two groups, each with a caption (Body 16 Ink); from 40rem the groups stand in columns 1-6 and 7-12 and the two cells of
    a row lie side by side (the rows are a subgrid, so a taller cell makes both cells of its row taller); under it the left

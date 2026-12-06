@@ -613,9 +613,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'title-table'(block, meta, { num } = {}) {
-      const mode = tableMode(block.rows, block.stacked);
+      const mode = tableMode(block.rows, block.stacked, block.layout === 'wide');
       const rows = block.rows.map(row => `<div class="kc-case-table-row">${text(row.name, 'dt', 'kc-case-table-name')}${text(row.value, 'dd', 'kc-case-table-value')}</div>`);
-      return `<div class="kc-case-ttable kc-case-cols" ${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title', undefined, num)}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
+      return `<div class="kc-case-ttable kc-case-cols" ${block.layout === 'wide' ? 'data-wide ' : ''}${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title', undefined, num)}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
     },
 
     'numbered-rows'(block) {

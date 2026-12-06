@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "note": "Source frames of the Motion case: the posters taken from the videos (web/), the YouTube thumbnail of Inside out and the first screen of the Perfectionnisme longread (source/, captured once at 1920x1080). Sources are read only.",
+  "sourceFolder": "~/Downloads/motion",
+  "unused": {},
+  "images": {
+    "motion-reveal-photo-inside-out-horizontal": "source/inside-out-youtube.jpg",
+    "motion-reveal-photo-inside-out-vertical": {
+      "file": "source/inside-out-youtube.jpg",
+      "crop": {
+        "x": 0.275,
+        "y": 0,
+        "w": 0.45,
+        "h": 1
+      }
+    },
+    "motion-narratif-poster-inside-out": "source/inside-out-youtube.jpg",
+    "motion-narratif-poster-rise": "web/rise-poster.jpg",
+    "motion-interface-poster-tour-de-parole": "web/tour-de-parole-interface-poster.jpg",
+    "motion-web-poster-perfectionnisme": "source/perfectionnisme-first-screen.png",
+    "motion-illustration-poster-gargantua": "web/gargantua-poster.jpg",
+    "motion-promos-poster-surf": "web/surf-poster.jpg",
+    "motion-promos-poster-d-lab": "web/d-lab-poster.jpg",
+    "motion-promos-poster-mon-marche": "web/mon-marche-poster.jpg"
+  }
+}

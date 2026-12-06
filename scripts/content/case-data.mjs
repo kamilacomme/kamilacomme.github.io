@@ -3,7 +3,7 @@
 import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_CASE_LAYOUT, DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock } from './validate-case-data.mjs';
+import { DEFAULT_CASE_LAYOUT, DOCK_DEFAULTS, IMAGE_WIDTHS, caseWarnings, imageNames, validateCaseFormat, validateCaseIndexRecord, validateCasePublication, validateDock, videoFiles } from './validate-case-data.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -80,7 +80,12 @@ export async function assetExists(caseId, name, format = 'webp') {
 export async function publicationErrors(data) {
   const known = new Map();
   if (Array.isArray(data?.chapters)) for (const [name, , format] of imageNames(data)) known.set(name, await assetExists(data.id, name, format));
-  return validateCasePublication(data, { assetExists: (_, name) => known.get(name) === true });
+  const errors = validateCasePublication(data, { assetExists: (_, name) => known.get(name) === true });
+  // The video files a case plays (task 21) are part of the page: each must exist in assets/cases/<id>/.
+  for (const file of Array.isArray(data?.chapters) ? videoFiles(data) : []) {
+    try { await access(path.join(root, 'assets/cases', data.id, file)); } catch { errors.push(`case ${data.id} (publication): video file assets/cases/${data.id}/${file} is missing`); }
+  }
+  return errors;
 }
 
 /** Words the site never uses (case layout rules §12): found in any string of the content files, fr or en. */

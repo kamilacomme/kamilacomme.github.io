@@ -255,6 +255,10 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 - **Buttons:** 44px squares, 4px radius, above the row on the right. Mist with an Ink arrow; Slate on hover, Ink when pressed (white arrow); pink focus ring; a `--neutral-600` arrow at an edge. No border, no shadow.
 - **Motion (the only motion tokens of the case pages, Kamila 2026-11-29):** `--kc-case-motion-duration` 240ms and `--kc-case-motion-ease` `cubic-bezier(0.2, 0, 0, 1)` in `styles/case-tokens.css`, used only for the button state change and the scroll after a button or key press. Instant with reduced motion. No autoplay, no loop.
 
+### Case video (case pages, task 21, Kamila 2026-12-06)
+- **One block, three modes:** `link` (poster, white play disc, one link that opens the video's page in a new tab; no player on the page), `inline` (a file of the site with the browser's controls; sound only when the visitor plays it), `loop` (a pair of silent 10 s squares). The frame keeps the video's own proportions, the radius of every frame and the shared caption. A wide frame is 8 columns with its text under it; a tall one 4 columns with the text beside it on its bottom edge; a pair of loops 4 + 4. A phone is one column.
+- **Motion:** a loop plays only while it is in view and stands still (poster) with `prefers-reduced-motion`. Nothing autoplays with sound, nothing else on the page moves because of the video. Every video has a French `aria-label`; the play disc is the only colour change (Mist on hover, `--kc-case-motion-*`).
+
 ### Before/after slider (case pages)
 - **Frame:** 3:4, 4px radius, two photos cropped at their focus; "before" left of a 2px white line, "after" right; a 44px round white handle with an Ink ↔ arrow.
 - **Labels:** Avant / Après (Before / After), 12px label, Ink on a white plate with a 4px radius, in the top corners.

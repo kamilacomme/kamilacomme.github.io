@@ -72,6 +72,10 @@ export const BLOCK_TYPES = {
   // `text` is the English excerpt of a prompt: a plain string, shown word for word with lang="en" in both versions.
   'quote': { source: 'L?', text: 'string' },
   // `plate`: a short label lying on the photo at its top left (the plate of the card tags), instead of a caption under it.
+  // Task 21 (Motion): a video in the frame of its own proportions, three modes (docs/case-format.md, "video"): `link` (poster and play button that opens
+  // the video's page in a new tab), `inline` (a file of the site, played in place with its controls), `loop` (a pair of silent 10 s loops).
+  // link / inline: poster, ratio, label (+ href | file, optional text and `more`); loop: `items` (2 x {file, poster, ratio, label, caption}).
+  'video': { mode: 'videomode', poster: 'I?', ratio: 'ratio?', label: 'L?', href: 'string?', file: 'string?', text: 'L?', more: 'videomore?', caption: 'L?', items: 'videoitems?' },
   'prompt-anatomy': { image: 'I', plate: 'L?', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
 };
 export const TRACK_COUNTS = [3, 4, 6, 8];
@@ -92,6 +96,25 @@ const MIN_VISIBLE_BLOCKS = new Set(['image-full', 'image-pair', 'image-row-3']);
 const NO_SPAN_BLOCKS = new Set(['hero-reveal', 'ai-episode', 'cards-photo']);
 export const IMAGE_FORMATS = ['webp', 'svg'];
 const RATIO = /^[1-9]\d*:[1-9]\d*$/;
+
+/** The languages a case has a page and texts in: both, or French only (`locales: ["fr"]`). */
+export const localesOf = data => (Array.isArray(data?.locales) ? data.locales : LOCALES);
+export const VIDEO_MODES = ['link', 'inline', 'loop'];
+const HTTPS = /^https:\/\/[^\s]+$/;
+const VIDEO_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+/** Names of the video files a case plays (assets/cases/<id>/<name>.mp4), for the existence check of the publication gate. */
+export function videoFiles(data) {
+  const names = [];
+  for (const chapter of data?.chapters ?? []) for (const block of chapter.blocks ?? []) {
+    if (block?.type !== 'video') continue;
+    if (typeof block.file === 'string') names.push(block.file);
+    for (const item of block.items ?? []) if (typeof item?.file === 'string') names.push(item.file);
+  }
+  return names;
+}
+function checkVideoFile(file, where, report) {
+  if (typeof file !== 'string' || !VIDEO_FILE.test(file)) report.add(where, 'must be the name of an mp4 file in assets/cases/<id>/, lowercase kebab-case, e.g. "rise.mp4"');
+}
 
 class Report {
   constructor(label) { this.label = label; this.errors = []; }
@@ -302,6 +325,27 @@ function checkField(kind, value, where, report, ctx) {
       if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list of {"en": "...", "fr": "..."}');
       return value.forEach((tag, i) => checkLocalized(tag, `${where}[${i}]`, report));
     }
+    case 'videomode': if (!VIDEO_MODES.includes(value)) report.add(where, `must be one of ${VIDEO_MODES.join(', ')}`); return;
+    case 'videomore': {
+      if (!isObject(value)) return report.add(where, 'must be {"label": {fr, en}, "href": "https://..."}');
+      checkLocalized(value.label, `${where}.label`, report);
+      if (typeof value.href !== 'string' || !HTTPS.test(value.href)) report.add(`${where}.href`, 'must be an https address');
+      for (const key of Object.keys(value)) if (!['label', 'href'].includes(key)) report.add(where, `unknown field "${key}"`);
+      return;
+    }
+    case 'videoitems': {
+      if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be a list of exactly two loops (a pair 4 + 4)');
+      return value.forEach((item, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(item)) return report.add(at, 'must be an object');
+        for (const key of Object.keys(item)) if (!['file', 'poster', 'ratio', 'label', 'caption'].includes(key)) report.add(at, `unknown field "${key}" in a loop`);
+        checkVideoFile(item.file, `${at}.file`, report);
+        checkImage(item.poster, `${at}.poster`, report, ctx);
+        if (typeof item.ratio !== 'string' || !RATIO.test(item.ratio)) report.add(`${at}.ratio`, 'must be like "1:1"');
+        checkLocalized(item.label, `${at}.label`, report);
+        if (item.caption !== undefined) checkLocalized(item.caption, `${at}.caption`, report);
+      });
+    }
     case 'back': if (typeof value !== 'boolean') report.add(where, 'must be true (show the "All projects" link) or false'); return;
     case 'align': if (value !== 'end') report.add(where, 'must be "end" (the text stands at the bottom of the frame) or be left out (top)'); return;
     case 'side': if (!['left', 'right'].includes(value)) report.add(where, 'must be "left" or "right"'); return;
@@ -359,10 +403,12 @@ export function validateCaseFormat(data, { id } = {}) {
   // `numbering: "all"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
   // `numbering: "chapters"`: only the chapters are numbered ("01" in a muted element before the title). Left out: no numbers, the cover is "00" (Jane).
   if (data.numbering !== undefined && data.numbering !== 'all' && data.numbering !== 'chapters') report.add('numbering', 'must be "all", "chapters" or be left out');
+  // `locales: ["fr"]` (Motion, task 21): a page in one language only. The other language has no page (its address answers with the 404) and no text to approve.
+  if (data.locales !== undefined && !(Array.isArray(data.locales) && data.locales.length === 1 && data.locales[0] === 'fr')) report.add('locales', 'must be ["fr"] (a French-only page) or be left out (both languages)');
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
     for (const locale of LOCALES) if (typeof data.approval[locale] !== 'boolean') report.add(`approval.${locale}`, 'must be true or false');
-    if (data.approval.fr === true && data.approval.en !== true) report.add('approval', 'English is approved first: fr cannot be approved while en is not');
+    if (data.approval.fr === true && data.approval.en !== true && !data.locales) report.add('approval', 'English is approved first: fr cannot be approved while en is not');
   }
   if (!isObject(data.meta)) report.add('meta', 'must contain pageTitle and title');
   else { checkLocalized(data.meta.pageTitle, 'meta.pageTitle', report); checkLocalized(data.meta.title, 'meta.title', report); }
@@ -376,6 +422,8 @@ export function validateCaseFormat(data, { id } = {}) {
     else if (chapterIds.has(chapter.id)) report.add(`${at}.id`, `duplicate chapter id "${chapter.id}"`);
     chapterIds.add(chapter.id);
     checkLocalized(chapter.title, `${at}.title`, report);
+    // `unnumbered: true` (Motion, task 21): the cover chapter has no number and no place in the contents list; the numbering starts at the next chapter.
+    if (chapter.unnumbered !== undefined && chapter.unnumbered !== true) report.add(`${at}.unnumbered`, 'must be true or be left out');
     if (!Array.isArray(chapter.blocks)) return report.add(`${at}.blocks`, 'must be a list (may be empty in a draft)');
     chapter.blocks.forEach((block, b) => {
       const where = `${at}(${chapter.id}).blocks[${b}]`;
@@ -417,6 +465,21 @@ export function validateCaseFormat(data, { id } = {}) {
           if (block.items !== undefined) report.add(`${where}.items`, 'items are only for mode "list"');
         }
       }
+      if (block.type === 'video') {
+        const need = (field, ok = true) => { if (ok && block[field] === undefined) report.add(where, `"${field}" is required for a video with mode "${block.mode}"`); };
+        const forbid = field => { if (block[field] !== undefined) report.add(`${where}.${field}`, `is not used by a video with mode "${block.mode}"`); };
+        if (block.mode === 'link') {
+          ['poster', 'ratio', 'label', 'href'].forEach(f => need(f)); forbid('file'); forbid('items'); forbid('caption');
+          if (typeof block.href === 'string' && !HTTPS.test(block.href)) report.add(`${where}.href`, 'must be an https address');
+        } else if (block.mode === 'inline') {
+          ['poster', 'ratio', 'label', 'file'].forEach(f => need(f)); forbid('href'); forbid('items'); forbid('caption');
+          if (block.file !== undefined) checkVideoFile(block.file, `${where}.file`, report);
+        } else if (block.mode === 'loop') {
+          need('items'); ['poster', 'ratio', 'label', 'href', 'file', 'text', 'more'].forEach(forbid);
+        }
+        if (block.ratio !== undefined && !RATIO.test(block.ratio)) report.add(`${where}.ratio`, 'must be like "16:9" or "9:16"');
+        if (block.more !== undefined && block.text === undefined) report.add(`${where}.more`, 'the link "more" stands under the text: "text" is required');
+      }
       // The bottom of the text meets the bottom of the frame: a caption under the frame would move it.
       if (block.type === 'text-image' && block.align === 'end' && isObject(block.image) && block.image.caption !== undefined) report.add(`${where}.image.caption`, 'a text-image with "align": "end" takes no frame caption (the text stands on the bottom of the frame)');
     });
@@ -457,13 +520,14 @@ export function validateCasePublication(data, { assetExists } = {}) {
   const report = new Report(`case ${data?.id ?? '?'} (publication)`);
   const structural = validateCaseFormat(data);
   if (structural.length) return structural;
-  for (const locale of LOCALES) if (data.approval[locale] !== true) report.add(`approval.${locale}`, `${locale.toUpperCase()} text is not approved`);
+  const wanted = localesOf(data);
+  for (const locale of wanted) if (data.approval[locale] !== true) report.add(`approval.${locale}`, `${locale.toUpperCase()} text is not approved`);
   walk(data, '', (value, path) => {
     if (path === 'approval') return;
     if (isObject(value) && value.placeholder === true) report.add(path || 'case', 'is a placeholder');
     // Every localized text needs both languages.
     if (isObject(value) && LOCALES.some(locale => locale in value) && !('src' in value) && !('alt' in value)) {
-      for (const locale of LOCALES) if (typeof value[locale] !== 'string' || !value[locale].trim()) report.add(path, `${locale.toUpperCase()} text is missing`);
+      for (const locale of wanted) if (typeof value[locale] !== 'string' || !value[locale].trim()) report.add(path, `${locale.toUpperCase()} text is missing`);
     }
   });
   for (const chapter of data.chapters) if (!chapter.blocks.length) report.add(`chapter ${chapter.id}`, 'has no blocks');

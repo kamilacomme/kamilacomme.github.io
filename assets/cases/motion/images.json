@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "quality": 80,
+  "images": {
+    "motion-illustration-poster-gargantua": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1024,
+        1280
+      ],
+      "top": 0.96,
+      "mid": 0.87,
+      "edge": true
+    },
+    "motion-interface-poster-tour-de-parole": {
+      "width": 720,
+      "height": 1280,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.9,
+      "mid": 0.74,
+      "edge": true
+    },
+    "motion-narratif-poster-inside-out": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1024,
+        1280
+      ],
+      "top": 0.67,
+      "mid": 0.4
+    },
+    "motion-narratif-poster-rise": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1024,
+        1280
+      ],
+      "top": 0.87,
+      "mid": 0.71
+    },
+    "motion-promos-poster-d-lab": {
+      "width": 720,
+      "height": 720,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.84,
+      "mid": 0.83
+    },
+    "motion-promos-poster-mon-marche": {
+      "width": 720,
+      "height": 720,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.94,
+      "mid": 0.87,
+      "edge": true
+    },
+    "motion-promos-poster-surf": {
+      "width": 720,
+      "height": 1280,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.41,
+      "mid": 0.41
+    },
+    "motion-reveal-photo-inside-out-horizontal": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1024,
+        1280
+      ],
+      "top": 0.67,
+      "mid": 0.4
+    },
+    "motion-reveal-photo-inside-out-vertical": {
+      "width": 576,
+      "height": 720,
+      "widths": [
+        576
+      ],
+      "top": 0.48,
+      "mid": 0.44
+    },
+    "motion-web-poster-perfectionnisme": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1920
+      ],
+      "top": 0.47,
+      "mid": 0.68
+    }
+  }
+}

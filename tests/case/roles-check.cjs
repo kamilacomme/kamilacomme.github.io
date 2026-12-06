@@ -67,7 +67,8 @@ const collect = ({ dictionary, skip, brk }) => {
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     for (const id of CASES) for (const lang of ['', 'en/']) {
-      const res = await page.goto(`${server.base}/${lang}cases/${id}/`, { waitUntil: 'load' });
+      // A page in French only has no English route (its address answers with the 404; the browser may report that as a navigation error): nothing to check there.
+      const res = await page.goto(`${server.base}/${lang}cases/${id}/`, { waitUntil: 'load' }).catch(() => null);
       if (!res || !res.ok()) continue;
       await page.waitForTimeout(300);
       // Reveal what is hidden until used: the chapter dock and its list, then the side window ("Keep exploring" opener).

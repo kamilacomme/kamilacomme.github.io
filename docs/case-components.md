@@ -42,6 +42,7 @@ recorded here with its reason. CSS for one case only is allowed for a block that
 | `code-box` | example, greenly | case-blocks | `--kc-case-prompt-font` | F D | optional `label` and `note`; `follows` attaches it to the block above |
 | `quote` | example, jane | case-prompt, case-lead | `--kc-case-lead-size` | F D | source above, quotation as a `lead` |
 | `prompt-anatomy` | example, jane | case-prompt | `--kc-case-gap-row` | F | side window by script when the column does not fit |
+| `video` | motion | case-video, video.js (loop) | `--radius`, `--kc-case-gap-frame`, `--kc-case-gap-caption`, `--kc-case-motion-*`, `--space-2/8` | F D | no other block holds a video, so it is new: `link` (poster and play button, opens the video's page in a new tab; wide 16:9, 8 columns, text under it: a player of another site stays out of the page), `inline` (a file of the site, the browser's own controls, `preload="metadata"`, `playsinline`; wide as `link`, or tall 9:16: 4 columns with the text beside it on the frame's bottom edge like `text-image` `align: "end"`: a tall frame leaves 4 columns free for the text), `loop` (a pair of silent 10 s squares, 4 + 4 like `image-pair`, played only in view, a still poster with reduced motion). Phone: one column (a tall frame takes the 4 columns like a vertical `image-full`). Does not touch jane, greenly or example |
 
 ## Distance between neighbouring blocks (task 20, Kamila 2026-12-06)
 

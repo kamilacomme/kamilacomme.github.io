@@ -30,7 +30,7 @@ const DICTIONARY = [
   ['.kc-case-group-label, .kc-ai-title', 'group'],
   ['.kc-case-item-title, .kc-case-bar-value, .kc-case-principle-title', 'item'],
   ['.kc-case-callout-label, .kc-case-code-label, .kc-case-swatch-role', 'text-strong'],
-  ['.kc-case-text, .kc-ai-prompt, .kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-next-desc, .kc-case-bar-label, .kc-case-figure-label, .kc-case-anat-value, .kc-case-table-name, .kc-case-table-value, .kc-case-nrow-num, .kc-case-code-note, .kc-case-code-pre code, .kc-acc-row, .kc-acc-row span, .kc-case-stat-desc', 'text'],
+  ['.kc-case-text, .kc-video-more, .kc-ai-prompt, .kc-case-intro, .kc-case-callout, .kc-case-hero-desc, .kc-case-next-desc, .kc-case-bar-label, .kc-case-figure-label, .kc-case-anat-value, .kc-case-table-name, .kc-case-table-value, .kc-case-nrow-num, .kc-case-code-note, .kc-case-code-pre code, .kc-acc-row, .kc-acc-row span, .kc-case-stat-desc', 'text'],
   ['.kc-case-label, .kc-case-plate, .kc-case-side-title, .kc-case-ai-tab-num, .kc-case-dock-title, .kc-case-dock-lang, .kc-case-dock-lang span, .kc-case-quote-source, .kc-compare-tag, .kc-case-tags li, .kc-case-tags button', 'label'],
   ['.kc-case-caption, .kc-case-pair-caption, .kc-case-swatch-name, .kc-case-swatch-code, .kc-case-anat-name', 'caption'],
   ['.kc-case-side-name, .kc-case-side-num, .kc-case-ai-tab span, .kc-case-hero-back, .kc-case-dock-bar *, .kc-case-dock-sheet *', 'ui14'],

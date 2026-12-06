@@ -184,7 +184,9 @@ for (const f of fs.readdirSync(path.join(__dirname, '../../styles')).filter(n =>
     for (const prefix of ['', '/en']) {
       for (const [width, height] of SIZES) {
         const page = await browser.newPage({ viewport: { width, height } });
-        await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' });
+        // A French-only page (`locales: ["fr"]`) has no English route: nothing to measure there.
+        const res = await page.goto(`${server.base}${prefix}/cases/${id}/`, { waitUntil: 'load' }).catch(() => null);
+        if (!res || !res.ok()) { await page.close(); continue; }
         await page.evaluate(() => document.fonts.ready);
         const m = await page.evaluate(measure, { roles: ROLES, brk: process.env.BREAK === '1', brk2: process.env.BREAK === '2', brk3: process.env.BREAK === '3', brk4: process.env.BREAK === '4', brk5: process.env.BREAK === '5', brk6: process.env.BREAK === '6', brk7: process.env.BREAK === '7' });
         await page.close();

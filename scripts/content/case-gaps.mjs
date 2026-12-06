@@ -6,7 +6,9 @@ import { chromium } from 'playwright';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['cases/jane', 'cases/greenly', 'cases/example'];
+export const PAGES = ['cases/jane', 'cases/greenly', 'cases/example', 'cases/motion'];
+// A page in French only (`locales: ["fr"]` of the case file) has no English route to measure.
+const FRENCH_ONLY = ['cases/motion'];
 export const WIDTHS = [['phone', 390, 844], ['tablet', 768, 1024], ['desktop', 1440, 900]];
 
 export async function measureGaps({ base = process.env.BASE_URL || 'http://127.0.0.1:8000', pages = PAGES, langs = ['', 'en/'] } = {}) {
@@ -14,6 +16,7 @@ export async function measureGaps({ base = process.env.BASE_URL || 'http://127.0
   const rows = [];
   try {
     for (const lang of langs) for (const page of pages) for (const [profile, w, h] of WIDTHS) {
+      if (lang && FRENCH_ONLY.includes(page)) continue;
       const context = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: profile !== 'desktop', isMobile: profile === 'phone' });
       const p = await context.newPage();
       await p.goto(`${base}/${lang}${page}/`, { waitUntil: 'networkidle' });

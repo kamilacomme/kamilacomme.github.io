@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "id": "motion",
+  "numbering": "chapters",
+  "locales": [
+    "fr"
+  ],
+  "approval": {
+    "en": false,
+    "fr": true
+  },
+  "meta": {
+    "pageTitle": {
+      "fr": "Motion design — Kamila Comme"
+    },
+    "title": {
+      "fr": "Motion design"
+    }
+  },
+  "chapters": [
+    {
+      "id": "reveal",
+      "unnumbered": true,
+      "title": {
+        "fr": "Motion design"
+      },
+      "blocks": [
+        {
+          "type": "hero-reveal",
+          "title": {
+            "fr": "Motion design"
+          },
+          "subtitle": {
+            "fr": "Sélection de mes animations : narration, interface, typographie cinétique et promos courts."
+          },
+          "tags": [
+            {
+              "fr": "Motion design"
+            },
+            {
+              "fr": "Direction créative"
+            },
+            {
+              "fr": "After Effects"
+            }
+          ],
+          "image": {
+            "art": {
+              "horizontal": "motion-reveal-photo-inside-out-horizontal",
+              "vertical": "motion-reveal-photo-inside-out-vertical"
+            },
+            "alt": {
+              "fr": "Image du motion Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé."
+            }
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Type"
+              },
+              "text": {
+                "fr": "Motion design"
+              }
+            },
+            {
+              "title": {
+                "fr": "Rôle"
+              },
+              "text": {
+                "fr": "Motion designer, direction créative"
+              }
+            }
+          ]
+        },
+        {
+          "type": "chapter-menu"
+        }
+      ]
+    },
+    {
+      "id": "narratif",
+      "title": {
+        "fr": "Motion narratif"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Deux pièces où l'animation porte le récit. Inside out est une campagne de sensibilisation à la santé mentale, racontée en collage animé ; Rise est une pièce de typographie cinétique, conçue de l'idée à l'animation finale en une journée de brief. Les deux sont réalisées sous After Effects."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
+          "poster": {
+            "src": "motion-narratif-poster-inside-out",
+            "alt": {
+              "fr": "Image d'Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé."
+            }
+          },
+          "label": {
+            "fr": "Regarder Inside out sur YouTube, s'ouvre dans un nouvel onglet"
+          },
+          "text": {
+            "fr": "Campagne de sensibilisation à la santé mentale : anxiété sociale et débordement d'émotions. Scénario, visuels et animation créés par moi, en collage. 2e place du jury du concours motion inter-écoles My Digital School."
+          },
+          "more": {
+            "label": {
+              "fr": "Voir le projet complet"
+            },
+            "href": "https://readymag.website/u699831270/4855504/insideout/"
+          }
+        },
+        {
+          "type": "video",
+          "mode": "inline",
+          "ratio": "16:9",
+          "file": "rise.mp4",
+          "poster": {
+            "src": "motion-narratif-poster-rise",
+            "alt": {
+              "fr": "Image de Rise, pièce de typographie cinétique."
+            }
+          },
+          "label": {
+            "fr": "Vidéo Rise, typographie cinétique, 40 secondes"
+          },
+          "text": {
+            "fr": "Typographie cinétique, 40 secondes. Brief imposé de 7 heures : univers visuel, scénario, logo et animation, sous After Effects."
+          }
+        }
+      ]
+    },
+    {
+      "id": "interface",
+      "title": {
+        "fr": "Animation d'interface"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Animation de l'application Tour de parole, du parcours de l'utilisateur aux transitions entre les écrans. Ici, le mouvement guide l'attention : il montre où l'on se trouve, ce qui change et ce que l'on peut faire ensuite, sans jamais ralentir la lecture de l'interface."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "inline",
+          "ratio": "9:16",
+          "file": "tour-de-parole-interface.mp4",
+          "poster": {
+            "src": "motion-interface-poster-tour-de-parole",
+            "alt": {
+              "fr": "Image de l'animation de l'interface de l'application Tour de parole."
+            }
+          },
+          "label": {
+            "fr": "Vidéo de l'animation de l'interface de Tour de parole, 1 minute 14"
+          },
+          "text": {
+            "fr": "Animation de l'interface de l'application Tour de parole : parcours, blocs d'exercices et transitions, en 1 min 14."
+          },
+          "more": {
+            "label": {
+              "fr": "Voir le projet complet"
+            },
+            "href": "https://www.behance.net/gallery/256783201"
+          }
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": {
+        "fr": "Animation web"
+      },
+      "blocks": [
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://readymag.website/u1448912666/perfectionism/",
+          "poster": {
+            "src": "motion-web-poster-perfectionnisme",
+            "alt": {
+              "fr": "Premier écran du longread Perfectionnisme : le titre en grandes lettres noires sur fond jaune, entouré de baskets colorées."
+            }
+          },
+          "label": {
+            "fr": "Ouvrir le longread Perfectionnisme sur Readymag, s'ouvre dans un nouvel onglet"
+          },
+          "text": {
+            "fr": "Longread interactif sur Readymag : pourquoi un objet de travers dans une rangée bien alignée nous dérange. Mise en page, design et animations au scroll."
+          }
+        }
+      ]
+    },
+    {
+      "id": "illustration",
+      "title": {
+        "fr": "Illustration animée"
+      },
+      "blocks": [
+        {
+          "type": "video",
+          "mode": "inline",
+          "ratio": "16:9",
+          "file": "gargantua.mp4",
+          "poster": {
+            "src": "motion-illustration-poster-gargantua",
+            "alt": {
+              "fr": "Image de l'animation du personnage-logo de l'atelier culinaire Gargantua."
+            }
+          },
+          "label": {
+            "fr": "Vidéo du personnage-logo animé de l'atelier Gargantua, 27 secondes"
+          },
+          "text": {
+            "fr": "Animation du personnage-logo de l'atelier culinaire Gargantua. Illustrations dessinées par moi, animées sous After Effects, 27 secondes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "promos",
+      "title": {
+        "fr": "Promos courts"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Trois promos courts pour le mobile : un format vertical avec du son pour Surf, deux boucles carrées de dix secondes pour D-Lab et Mon marché. Chaque pièce tient en une idée et se comprend dès les premières secondes. Les trois sont réalisées sous After Effects."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "inline",
+          "ratio": "9:16",
+          "file": "surf.mp4",
+          "poster": {
+            "src": "motion-promos-poster-surf",
+            "alt": {
+              "fr": "Image du promo Surf, format vertical."
+            }
+          },
+          "label": {
+            "fr": "Vidéo du promo Surf, format vertical, 16 secondes, avec du son"
+          },
+          "text": {
+            "fr": "Promo pour mobile en format vertical, 16 secondes."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "loop",
+          "items": [
+            {
+              "file": "d-lab.mp4",
+              "ratio": "1:1",
+              "poster": {
+                "src": "motion-promos-poster-d-lab",
+                "alt": {
+                  "fr": "Image du promo D-Lab."
+                }
+              },
+              "label": {
+                "fr": "Boucle du promo D-Lab, 10 secondes, sans son"
+              },
+              "caption": {
+                "fr": "D-Lab : promo produit, 10 s, After Effects"
+              }
+            },
+            {
+              "file": "mon-marche.mp4",
+              "ratio": "1:1",
+              "poster": {
+                "src": "motion-promos-poster-mon-marche",
+                "alt": {
+                  "fr": "Image du promo Mon marché."
+                }
+              },
+              "label": {
+                "fr": "Boucle du promo Mon marché, 10 secondes, sans son"
+              },
+              "caption": {
+                "fr": "Mon marché : promo produits locaux, 10 s, After Effects"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

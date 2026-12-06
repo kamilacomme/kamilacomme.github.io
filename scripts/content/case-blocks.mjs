@@ -437,6 +437,47 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${quarter ? ' data-cols="4-8"' : ''}${block.align === 'end' ? ' data-align="end"' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
     },
 
+    /**
+     * Task 21 (Motion). A video in a frame of its own proportions (`ratio`), radius and caption by the shared base; docs/case-format.md, "video".
+     * `link`: the poster and a play button, one link that opens the video's page in a new tab (no player on the page).
+     * `inline`: a file of the site, the poster, the browser's own controls (`preload="metadata"`, `playsinline`); sound only when the visitor plays it.
+     * `loop`: a pair of silent loops (square), played only while in view (scripts/case/video.js); a still poster without the script or with reduced motion.
+     * A wide frame (16:9) takes 8 columns with its text under it; a tall one (9:16) takes 4 with the text beside it, on the frame's bottom edge.
+     */
+    'video'(block) {
+      const play = '<span class="kc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
+      const labelOf = value => { const t = pick(value, locale); return t ? ` aria-label="${attr(t.text)}"${langAttr(t)}` : ''; };
+      const posterOf = (image, sizes) => {
+        const name = image.src, entry = info(name);
+        if (!entry || image.placeholder) return { img: skeleton('kc-video-ph'), url: '' };
+        return { img: imgTag({ ...image, alt: undefined }, name, { sizes }), url: fallbackSrc(name) };
+      };
+      const src = file => `/assets/cases/${caseId}/${file}`;
+      const frameOf = (mode, item, sizes) => {
+        const [w, h] = item.ratio.split(':');
+        const style = `--r:${w} / ${h}`;
+        const poster = posterOf(item.poster, sizes);
+        if (mode === 'link') {
+          return `<a class="kc-video-frame kc-video-link" style="${style}" href="${attr(item.href)}" target="_blank" rel="noopener"${labelOf(item.label)}>${poster.img}${play}</a>`;
+        }
+        if (mode === 'inline') {
+          return `<div class="kc-video-frame" style="${style}"><video controls preload="metadata" playsinline${poster.url ? ` poster="${poster.url}"` : ''} src="${src(item.file)}"${labelOf(item.label)}></video></div>`;
+        }
+        return `<div class="kc-video-frame" style="${style}"><video muted loop playsinline preload="none"${poster.url ? ` poster="${poster.url}"` : ''} src="${src(item.file)}"${labelOf(item.label)} data-kc-loop></video></div>`;
+      };
+      if (block.mode === 'loop') {
+        const cells = block.items.map(item => `<figure class="kc-video-cell">${frameOf('loop', item, '(min-width: 1100px) 33vw, (min-width: 500px) 50vw, 100vw')}${caption(item.caption)}</figure>`);
+        return `<div class="kc-video kc-case-cols" data-mode="loop" data-shape="pair">${cells.join('')}</div>`;
+      }
+      const [w, h] = block.ratio.split(':').map(Number);
+      const tall = h > w;
+      const more = block.more ? `<p class="kc-video-more-row"><a class="kc-video-more" href="${attr(block.more.href)}" target="_blank" rel="noopener noreferrer"${langAttr(pick(block.more.label, locale) ?? {})}>`
+        + `${esc(tieShortWords(pick(block.more.label, locale)?.text ?? ''))}<span class="kc-case-visually-hidden"> (${locale === 'fr' ? 'nouvel onglet' : 'new tab'})</span></a></p>` : '';
+      const copy = block.text ? `<div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}${more}</div>` : '';
+      const sizes = tall ? '(min-width: 1100px) 22vw, (min-width: 500px) 50vw, 100vw' : '(min-width: 1100px) 62vw, 100vw';
+      return `<div class="kc-video kc-case-cols" data-mode="${block.mode}" data-shape="${tall ? 'tall' : 'wide'}"><figure class="kc-video-cell">${frameOf(block.mode, block, sizes)}</figure>${copy}</div>`;
+    },
+
     'logo-showcase'(block) {
       const cells = block.images.map(image => {
         const dims = dimsOf(image, image.src);

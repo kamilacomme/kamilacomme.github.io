@@ -16,12 +16,14 @@ const jane = await read('../../content/cases/jane.json');
 const clone = value => structuredClone(value);
 const allFiles = { assetExists: () => true };
 // The chapter the tests of single blocks append to (the last chapter was the outcome before the conclusion chapter, task 29).
+// Task 21 (Kamila: the new block does not touch jane, greenly or example): the `video` block lives on the Motion page only, so the example page need not show it.
+const MOTION_ONLY = ['video'];
 const outcomeOf = data => data.chapters.find(ch => ch.id === 'outcome');
 
 test('the example case uses all 31 block types and passes both levels', () => {
   const used = new Set(example.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
   // Task 19: the example page holds every type, including the three of the Greenly case (code-box, stat-bars, stat-grid).
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(type => !MOTION_ONLY.includes(type)).sort());
   assert.equal(used.size, 31);
   assert.deepEqual(validateCaseFormat(example), []);
   assert.deepEqual(validateCasePublication(example, allFiles), []);
@@ -137,7 +139,8 @@ test('index: a draft must stay noindex; content:check passes with Jane as a draf
   const { errors, summary } = await checkCases();
   assert.deepEqual(errors, []);
   // One draft (the example page, content/cases/example.json); Jane and Greenly are published (2026-12-04, Kamila's decision).
-  assert.equal(summary.draft, 1);
+  // Task 21: the Motion page (content/cases/motion.json) is a second draft: on its branch, not published, noindex.
+  assert.equal(summary.draft, 2);
   assert.equal(summary.publish, 2);
 });
 
@@ -189,7 +192,7 @@ const exampleManifest = (await read('../../assets/cases/example/images.json')).i
 
 test('the example page uses all 31 blocks on real frames and stays a noindex draft', () => {
   const used = new Set(examplePage.chapters.flatMap(chapter => chapter.blocks.map(block => block.type)));
-  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).sort());
+  assert.deepEqual([...used].sort(), Object.keys(BLOCK_TYPES).filter(type => !MOTION_ONLY.includes(type)).sort());
   assert.deepEqual(validateCaseFormat(examplePage, { id: 'example' }), []);
   const record = index.cases.find(c => c.id === 'example');
   assert.equal(record.status, 'draft');

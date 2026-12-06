@@ -54,7 +54,7 @@ const collect = ({ headings, dictionary, skip, brk }) => {
   for (const [w, h] of SIZES) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     for (const id of CASES) for (const lang of ['', 'en/']) {
-      const res = await page.goto(`${server.base}/${lang}cases/${id}/`, { waitUntil: 'load' });
+      const res = await page.goto(`${server.base}/${lang}cases/${id}/`, { waitUntil: 'load' }).catch(() => null); // a French-only page has no English route
       if (!res || !res.ok()) continue;
       await page.waitForTimeout(300); pages += 1;
       const list = await page.evaluate(collect, { headings: HEADINGS, dictionary: DICTIONARY, skip: SKIP, brk: BREAK });

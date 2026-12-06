@@ -106,7 +106,10 @@ async function renderCards(layout, locale) {
     const tags = override.tags ?? localized.tags;
     const fields = {
       id,
-      url: project.url,
+      // A project whose card opens a case page of the site (`internal`, `caseId`) stays in the same tab; the others open in a new one.
+      url: project.internal ? `/cases/${project.caseId}/` : project.url,
+      targetAttr: project.internal ? '' : ' target="_blank"',
+      relAttr: project.internal ? '' : ' rel="noopener noreferrer"',
       title: override.title ?? localized.title,
       description: override.description ?? localized.description,
       cardAccessibleName: localized.accessibility.card ?? '',
@@ -131,7 +134,7 @@ async function renderCards(layout, locale) {
       fields.barcode = barcodeTemplate.replace('{{barcodeTop}}', geometry.barcodeTop);
     }
     for (const [key, value] of Object.entries(fields)) {
-      const escaped = key === 'mediaLayers' || key === 'barcode' ? value
+      const escaped = key === 'mediaLayers' || key === 'barcode' || key === 'targetAttr' || key === 'relAttr' ? value
         : ['title', 'description'].includes(key) || /^tag\d+$/.test(key) ? escapeText(value)
         : escapeAttribute(value);
       template = template.replaceAll(`{{${key}}}`, escaped);
@@ -334,6 +337,7 @@ async function buildPage(templatePath, cardSlots, locale, layoutKind) {
 // They never load the homepage controller; see scripts/static-page/static-page.js.
 const casesData = { cases: await loadCases() };
 const dockSetting = await loadDock();
+const hasLocale = ({ data }, locale) => !Array.isArray(data?.locales) || data.locales.includes(locale);
 const caseRoute = (id, locale) => `${locale === 'fr' ? '' : '/en'}/cases/${id}/`;
 
 async function buildCasePage({ record, data }, locale) {
@@ -398,15 +402,19 @@ async function buildCasePage({ record, data }, locale) {
   const layout = data ? layoutOf(record) : null;
   const splitModule = layout === 'split' ? ['split'] : [];
   const nextModule = data?.next ? ['next'] : [];
+  // The video block (task 21) has a stylesheet of its own; its script only runs the silent loops.
+  const videoModule = has('video') ? ['video'] : [];
+  const hasLoop = !!data?.chapters.some(c => c.blocks.some(block => block.type === 'video' && block.mode === 'loop'));
   // The Greenly case (2026-12-04) is mostly text: chapter numbers, an outline on its white slides and the end of the scroll have a stylesheet of its own.
   const caseModule = data?.id === 'greenly' ? ['greenly'] : [];
   // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
   const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track', 'stat-bars', 'stat-grid'].some(has) ? ['conclusions'] : [];
   html = html.replace('{{caseStyles}}', () => data
     ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...nextModule, ...splitModule, ...caseModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
+      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...videoModule, ...nextModule, ...splitModule, ...caseModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
   // Behavior scripts only where their block is on the page.
   const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...(has('prompt-anatomy') ? ['anatomy'] : []), ...(data?.chapters?.some(ch => ch.blocks.some(b => b.type === 'track' && b.grid)) ? ['track'] : []), ...lead, ...dockModule,
+    ...(hasLoop ? ['video'] : []),
     ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
   html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
   // The grid container for case content. The foundation route shows its column tracks.
@@ -433,7 +441,7 @@ async function buildCasePage({ record, data }, locale) {
     const text = project.locales[locale];
     const card = text.caseNext;
     // A case page of the site (a project without a place on the homepage, `caseNext` in content/cases.json) opens in the same tab.
-    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true, href: project.internal ? caseRoute(project.caseId, locale) : project.url, label: cardLabel(text.accessibility.card, text.title, card.title), image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
+    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true && !project.nextUrl, href: project.nextUrl ?? (project.internal ? caseRoute(project.caseId, locale) : project.url), label: cardLabel(text.accessibility.card, text.title, card.title), image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
   });
   const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;
@@ -457,6 +465,7 @@ for (const locale of requestedLocales) {
   await writeFile(path.join(folder, 'index.html'), page);
   await writeFile(path.join(folder, 'desktop-project-embedded.html'), desktop);
   for (const entry of casesData.cases) {
+    if (!hasLocale(entry, locale)) continue; // a French-only case (`locales: ["fr"]`) has no page in the other language: its address answers with the 404
     const caseFolder = path.join(folder, 'cases', entry.record.id);
     await mkdir(caseFolder, { recursive: true });
     await writeFile(path.join(caseFolder, 'index.html'), await buildCasePage(entry, locale));
@@ -468,7 +477,7 @@ if (checkOnly) {
   const outputs = requestedLocales.flatMap(locale => {
     const folder = locale === 'fr' ? '' : 'en/';
     return [`${folder}index.html`, `${folder}desktop-project-embedded.html`,
-      ...casesData.cases.map(({ record }) => `${folder}cases/${record.id}/index.html`)];
+      ...casesData.cases.filter(entry => hasLocale(entry, locale)).map(({ record }) => `${folder}cases/${record.id}/index.html`)];
   });
   outputs.push('404.html');
   for (const relative of outputs) {

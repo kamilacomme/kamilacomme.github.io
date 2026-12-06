@@ -42,12 +42,14 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const numbered = data.numbering === 'all' || data.numbering === 'chapters';
   const subNumbered = data.numbering === 'all';
   const numberOf = i => String(i).padStart(2, '0');
-  const chapterNo = i => numberOf(numbered ? i + 1 : i);
+  // A chapter marked `unnumbered` (the cover of Motion, task 21) takes no number and stays out of the contents list; the next chapter is 01.
+  const skipped = i => data.chapters[i]?.unnumbered === true;
+  const chapterNo = i => numberOf(numbered ? i + 1 - data.chapters.slice(0, i).filter((_, k) => skipped(k)).length : i);
   const NUMBERED_HEADINGS = ['subheading', 'title-table', 'stat-bars', 'stat-grid'];
   // The chapter list of the fixed column: plain links to every chapter, the cover's chapter first ("00").
   const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-labelledby="kc-case-side-title" data-kc-side-nav>`
     + `<p class="kc-case-side-title" id="kc-case-side-title">${escapeText(ui.contents)}</p><ol class="kc-case-side-list">`
-    + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
+    + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ c, t }) => t && c.unnumbered !== true).map(({ c, t, i }) =>
       `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
       + `<span class="kc-case-side-num" aria-hidden="true">${chapterNo(i)}</span><span class="kc-case-side-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('')
     + `</ol></nav>`;
@@ -101,7 +103,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     // with a text of its own (a chapter-intro after the opening statement: Jane's "Le projet", task 11) shows its title
     // like any chapter, right before that text.
     const body = hero && shown.some(block => block.type === 'chapter-intro');
-    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, !numbered ? '' : subNumbered ? `${chapterNo(index)}. ` : `<span class="kc-case-chapter-num" aria-hidden="true">${chapterNo(index)}</span> `);
+    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, !numbered || c.unnumbered === true ? '' : subNumbered ? `${chapterNo(index)}. ` : `<span class="kc-case-chapter-num" aria-hidden="true">${chapterNo(index)}</span> `);
     // Heading order: the hero block carries the page h1, so the hero chapter's h2 follows it.
     if (hero) parts.splice(body ? shown.findIndex(block => block.type === 'chapter-intro') : 1, 0, title);
     const content = parts.join('\n');
@@ -117,7 +119,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     const chapters = listed.map(c => ({ c, t: pick(c.title, locale) })).filter(({ t }) => t);
     const lang = t => (t.lang ? ` lang="${t.lang}"` : '');
     // The dock lists the chapters after the menu marker; in a numbered case they keep their number in the whole case.
-    const num = i => String(i + 1 + (numbered ? menuIndex + 1 : 0)).padStart(2, '0');
+    const num = i => String(i + 1 + (numbered ? menuIndex + 1 - data.chapters.slice(0, menuIndex + 1).filter(c => c.unnumbered === true).length : 0)).padStart(2, '0');
     const items = chapters.map(({ c, t }, i) => `<li><a class="kc-case-dock-link" href="#${chapterAnchor(c.id)}" data-kc-dock-link="${escapeAttribute(c.id)}"${lang(t)}>`
       + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('');
     const first = chapters[0];

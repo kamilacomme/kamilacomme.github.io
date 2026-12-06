@@ -81,7 +81,7 @@
             "title": "Workflow Claude",
             "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
             "tags": [
-              "Workflow IA",
+              "Claude",
               "Design system",
               "Google Slides"
             ],
@@ -91,7 +91,7 @@
             "title": "Workflow Claude",
             "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
             "tags": [
-              "AI workflow",
+              "Claude",
               "Design system",
               "Google Slides"
             ],
@@ -106,7 +106,23 @@
       "file": "cases/motion.json",
       "layout": "split",
       "status": "draft",
-      "robots": "noindex, nofollow"
+      "robots": "noindex, nofollow",
+      "caseNext": {
+        "id": "motion",
+        "image": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+        "locales": {
+          "fr": {
+            "title": "Motion design",
+            "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
+            "tags": [
+              "After Effects",
+              "Animation d'interface",
+              "Animation web"
+            ],
+            "label": "Voir le projet Motion design"
+          }
+        }
+      }
     }
   ]
 }

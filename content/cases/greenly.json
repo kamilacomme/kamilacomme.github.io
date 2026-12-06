@@ -7,12 +7,12 @@
   },
   "meta": {
     "pageTitle": {
-      "fr": "Workflow IA pour Google Slides (Greenly) — Kamila Comme",
-      "en": "AI workflow for Google Slides (Greenly) — Kamila Comme"
+      "fr": "Workflow Claude pour Google Slides (Greenly) — Kamila Comme",
+      "en": "Workflow Claude for Google Slides (Greenly) — Kamila Comme"
     },
     "title": {
-      "fr": "Workflow IA pour Google Slides",
-      "en": "AI workflow for Google Slides"
+      "fr": "Workflow Claude pour Google Slides",
+      "en": "Workflow Claude for Google Slides"
     }
   },
   "chapters": [
@@ -26,8 +26,8 @@
         {
           "type": "hero-reveal",
           "title": {
-            "fr": "Workflow IA pour\nGoogle Slides",
-            "en": "AI workflow for\nGoogle Slides"
+            "fr": "Workflow Claude pour\nGoogle Slides",
+            "en": "Workflow Claude for\nGoogle Slides"
           },
           "subtitle": {
             "fr": "Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre.",
@@ -1367,8 +1367,8 @@
   ],
   "numbering": "chapters",
   "next": [
+    "motion",
     "tour-de-parole",
-    "trouve-ta-jane",
-    "inside-out"
+    "trouve-ta-jane"
   ]
 }

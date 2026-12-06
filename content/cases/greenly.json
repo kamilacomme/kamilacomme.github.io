@@ -26,8 +26,8 @@
         {
           "type": "hero-reveal",
           "title": {
-            "fr": "Workflow Claude pour\nGoogle Slides",
-            "en": "Workflow Claude for\nGoogle Slides"
+            "fr": "Workflow Claude\npour Google Slides",
+            "en": "Workflow Claude\nfor Google Slides"
           },
           "subtitle": {
             "fr": "Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre.",
@@ -35,8 +35,8 @@
           },
           "tags": [
             {
-              "fr": "Workflow IA",
-              "en": "AI workflow"
+              "fr": "Claude",
+              "en": "Claude"
             },
             {
               "fr": "Design system",

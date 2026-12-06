@@ -970,9 +970,10 @@ test('layout: the setting is "split" or "dock", split is the default and needs a
   assert.equal(index.cases.find(c => c.id === 'example').layout, 'dock', 'the example page stays on the dock layout: the block tests and the dock test need its 12-column page');
 });
 
-test('layout dock: the page as it was (bottom dock, carousel of episodes, no fixed column, no tabs)', () => {
+test('layout dock: the page as it was (bottom dock, the episodes in one plain group, no carousel of episodes, no fixed column, no tabs)', () => {
   const html = renderCaseContent(jane, 'fr', { escapeText: x => x, escapeAttribute: x => x, manifest: {}, dock: { projectsLink: false, projectsHref: { fr: '', en: '' }, navMode: 'hide', hire: { href: 'mailto:x@y.z', label: 'x' }, lang: { href: '/en/cases/jane/', label: 'x', text: 'EN' } }, layout: 'dock' }).html;
-  assert.ok(html.includes('data-kc-dock') && html.includes('data-kc-carousel'));
+  assert.ok(html.includes('data-kc-dock') && html.includes('class="kc-case-episodes"'));
+  assert.ok(!html.includes('data-kc-carousel') && !html.includes('kc-case-episodes-grid" id='), 'the sideways carousel of episodes was removed (2026-12-06)');
   assert.ok(!html.includes('data-kc-side-nav') && !html.includes('data-kc-ai-tablist') && !html.includes('kc-case-ai"'));
 });
 
@@ -991,7 +992,7 @@ test('layout split: one h1, the chapter list inside the fixed column, the AI epi
     assert.equal((html.match(/data-kc-ai-tab>/g) ?? []).length, 4);
     assert.equal((html.match(/data-kc-ai-panel/g) ?? []).length, 4);
     assert.ok(/<div class="kc-case-ai-tabs" role="tablist"[^>]* hidden>/.test(html), 'the tab list is hidden until the script turns it on');
-    assert.ok(!html.includes('data-kc-carousel>') || !html.includes('kc-case-episodes-grid" id="kc-case-episodes'), 'no carousel of episodes in the split layout');
+    assert.ok(!html.includes('data-kc-carousel') && !html.includes('kc-case-episodes-grid" id='), 'no carousel of episodes in the split layout');
   }
 });
 

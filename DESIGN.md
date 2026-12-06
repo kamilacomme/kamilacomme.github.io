@@ -266,7 +266,6 @@ Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes;
 
 ### AI episodes (case pages)
 - Under the chapter title and intro. On a wide screen (from about 1400px) two episodes per row, each a photo of 3 columns and its text of 3; narrower, one per row (photo 6 + text 6), and one column on a phone. Never centred between wide empty fields. In the paired rows every gap is 24px.
-- **Desktop trial (2026-12-02, one commit, `git revert` returns the grid above):** in the desktop profile from a 1100px window the episodes are one row that scrolls sideways, with the controls of the case carousel (two buttons under the row at the right, Arrow / Home / End on the row, a horizontal trackpad wheel; no autoplay). Two episodes stand whole and the third looks out; an episode keeps its own layout (photo, text, slider, Prompt row), only its width is set: (grid − 24px − 80px) / 2, at least 41rem. A drag inside a photo moves only the slider. Tablet and phone are unchanged.
 
 ### Palette (case pages)
 - Four colours in a row on a desktop and a tablet, two per line on a phone. Under each strip, 16px down: the role (Inter 400 16px Ink, may take two lines), then one line "name · code" (Inter 400 14px Slate; no-break spaces around the dot, the code never breaks). No long caption. Guide for new cases: a name up to about 14 characters, a role up to about 20.

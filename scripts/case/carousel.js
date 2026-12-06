@@ -101,9 +101,6 @@
     function update() {
       const scrolls = max() > 1;
       controls.hidden = !scrolls;
-      // A row of AI episodes (data-kc-carousel-tab) is a tab stop only while it scrolls, so a layout where it does not
-      // (a tablet, a phone) keeps its own focus order.
-      if (track.hasAttribute("data-kc-carousel-tab")) { if (scrolls) track.setAttribute("tabindex", "0"); else track.removeAttribute("tabindex"); }
       setDisabled(prev, atStart());
       setDisabled(next, atEnd());
     }

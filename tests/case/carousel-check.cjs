@@ -204,7 +204,7 @@ const probe = () => {
           await p.mouse.move(2, 2);
           await p.focus('[data-kc-carousel-prev]'); await p.keyboard.press('Tab'); await p.waitForTimeout(300);
           const focus = await style('[data-kc-carousel-next]');
-          if (!focus.outline.startsWith('solid 2px rgb(253, 180, 245)')) fail(`focus ring ${focus.outline}`);
+          if (!focus.outline.startsWith('solid 2px rgb(34, 32, 34)')) fail(`focus ring ${focus.outline}`);
         }
         await ctx.close();
       }

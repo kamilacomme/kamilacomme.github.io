@@ -408,54 +408,6 @@
   .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }
   .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
 }
-/* The row of episodes as a carousel, desktop only (task 7e, a trial; one commit, `git revert` returns the grid above).
-   From a 1100px window in the desktop profile the group is one row that scrolls sideways with the behavior of the carousel
-   (scripts/case/carousel.js: buttons, Arrow keys on the row, Home / End, trackpad; no autoplay). An episode is laid out as
-   before: frame + text, the slider, the Prompt row; only its width is set here. Two episodes stand whole and the third
-   looks out by the width of --space-10: width = (the grid - the gutter - --space-10) / 2, at least 41rem (656px, the width where
-   the text of layout A is not taller than its frame, measured in task 22.1). Under about 1480px the grid is narrower than that
-   and the second episode is cut by the edge of the row. The row ends one page margin past the grid (the third episode is seen
-   there). A tablet and a phone keep the grid and the accordions: the markup is the same, the buttons stay hidden. */
-.kc-case-episodes[data-kc-carousel] { position: relative; }
-@media (min-width: 1100px) {
-  /* Like every block it follows its container: a group narrower than one episode (41rem) keeps the stack. */
-  @container kc-episodes (min-width: 41rem) {
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid {
-      --epi-w: max(41rem, calc((100cqi - var(--gutter-wide) - var(--space-10)) / 2));
-      display: flex;
-      gap: var(--gutter-wide);
-      align-items: flex-start;
-      margin-inline-end: calc(-1 * var(--kc-page-gutter-x));
-      padding-inline-end: var(--kc-page-gutter-x);
-      margin-block: calc(-1 * var(--space-1));
-      padding-block: var(--space-1); /* room for the focus rings the row would clip */
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 0 var(--kc-page-gutter-x);
-      scrollbar-width: none;
-      position: relative; /* offsets of the episodes are measured from the row */
-    }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid::-webkit-scrollbar { display: none; }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid > .kc-case-block {
-      flex: none;
-      inline-size: var(--epi-w);
-      margin-top: 0;
-      scroll-snap-align: start;
-    }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid > .kc-case-block:last-child { scroll-snap-align: end; }
-    /* The buttons stand under the row at the right, in the space before the next block, so that no distance of the chapter changes. */
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-carousel-controls {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-start: calc(100% + var(--space-2));
-      margin: 0;
-    }
-  }
-}
-
 .kc-compare-ph { position: absolute; inset: 0; }
 
 /* The prompt window: for each step the prompt, under it its reference frames, three in a row (one alone takes two

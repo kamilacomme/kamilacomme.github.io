@@ -10,12 +10,8 @@ const UI = {
   en: { menu: 'Chapters', next: 'Continue exploring.', view: 'View', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
-// The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
-const EPISODES = {
-  fr: { role: 'carrousel', name: 'Épisodes', prev: 'Épisode précédent', next: 'Épisode suivant', status: 'Épisode {n} sur {m}' },
-  en: { role: 'carousel', name: 'Episodes', prev: 'Previous episode', next: 'Next episode', status: 'Episode {n} of {m}' },
-};
-const ARROW = d => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+// The name of the group of AI episodes (the label of the tab list, for assistive technology).
+const EPISODES = { fr: { name: 'Épisodes' }, en: { name: 'Episodes' } };
 
 export const chapterAnchor = id => `chapter-${id}`;
 
@@ -90,19 +86,9 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
         parts.push(`<div class="kc-case-ai" data-kc-ai>`
           + `<div class="kc-case-ai-tabs" role="tablist" aria-label="${escapeAttribute(words.name)}" data-kc-ai-tablist hidden>${tabs}</div>`
           + `<div class="kc-case-ai-grid">\n${run.map((block, k) => render(block, { run }, ` id="${base}-${k + 1}" data-kc-ai-panel`)).join('\n')}\n</div></div>`);
-      } else if (run.length < 2) {
-        parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       } else {
-        // Two or more episodes: on a desktop one row that scrolls sideways (styles/case-blocks.css, "ai-episode"), by the
-        // behavior of the carousel (scripts/case/carousel.js). In every other layout the markup is the same group as before:
-        // the buttons stay hidden, nothing scrolls, and without the script all episodes are in the page in reading order.
-        const words = EPISODES[locale];
-        const id = `kc-case-episodes-${++groups}`;
-        const button = (key, d) => `<button type="button" class="kc-case-carousel-button" aria-controls="${id}" aria-label="${escapeAttribute(words[key])}" data-kc-carousel-${key}>${ARROW(d)}</button>`;
-        parts.push(`<div class="kc-case-episodes" role="group" aria-roledescription="${words.role}" aria-label="${escapeAttribute(words.name)}" data-kc-carousel>`
-          + `<div class="kc-case-carousel-controls" data-kc-carousel-controls hidden>${button('prev', 'M16 10H4M9 5l-5 5 5 5')}${button('next', 'M4 10h12M11 5l5 5-5 5')}</div>`
-          + `<div class="kc-case-episodes-grid" id="${id}" data-kc-carousel-track data-kc-carousel-tab>\n${run.map(block => render(block, { run }, ' data-kc-carousel-item')).join('\n')}\n</div>`
-          + `<p class="kc-case-visually-hidden" aria-live="polite" aria-atomic="true" data-kc-carousel-status data-template="${escapeAttribute(words.status)}"></p></div>`);
+        // The dock layout and the other layouts: one group, one episode per row on a narrow screen, two on a wide one (styles/case-blocks.css).
+        parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       }
       i = end;
     }

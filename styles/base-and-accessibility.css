@@ -1,5 +1,3 @@
-
-    #projets a[data-i]:focus-visible { outline: 3px solid rgb(202,229,108); outline-offset: 4px; }
     html { scroll-behavior: auto; }
     body { margin: 0; background: #08080a; overflow-x: hidden; font-family: 'Inter', sans-serif; }
     a { color: inherit; text-decoration: none; }
@@ -8,12 +6,12 @@
        the rule; white (--focus-ring-on-dark) inside the dark containers listed here: the Footer (#contact, black) and the chapter dock bar (.kc-case-dock-bar).
        Things that float over a changing background (the Navbar, the language circle) get a two-tone ring: Ink with a white halo (--focus-halo), seen on any
        surface. Pink (#FDB4F5) was 1.6:1 on white. styles/*.css use these tokens and nothing else for :focus-visible (tests/case/focus-ring-check.mjs,
-       tests/case/focus-contrast-check.cjs). The lime ring of #projets is its own. */
+       tests/case/focus-contrast-check.cjs). The lime ring of #projets and the purple ring of the project cards and [data-sheet] were removed (2026-12-06): one ring for the site. */
     :root { --focus-ring: var(--text-default, #222022); --focus-ring-on-dark: var(--white, #fff); }
     :is(#contact, .kc-case-dock-bar) { --focus-ring: var(--focus-ring-on-dark); }
     .kc-responsive-nav :is(a, button, [tabindex]):focus-visible { outline-color: var(--text-default, #222022); box-shadow: 0 0 0 7px var(--white, #fff); }
     a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
-    [data-sheet] :focus { outline: 2px solid #7c4ff6; outline-offset: 3px; }
+    [data-sheet] :focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
     }

@@ -10,7 +10,7 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.css'))) {
   for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     if (!/:focus(-visible)?\b/.test(m[1])) continue;
     rules += 1;
-    if (/#fdb4f5/i.test(m[2]) || /var\(--primary\)/.test(m[2])) bad.push(`${file}: ${m[1].trim().replace(/\s+/g, ' ').slice(-90)}`);
+    if (/#fdb4f5|#7c4ff6|rgb\(202, ?229, ?108\)/i.test(m[2] + m[1]) || /var\(--primary\)/.test(m[2])) bad.push(`${file}: ${m[1].trim().replace(/\s+/g, ' ').slice(-90)}`);
   }
 }
 console.log(`focus-ring-check: ${rules} :focus / :focus-visible rules in styles/*.css`);

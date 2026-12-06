@@ -155,3 +155,6 @@ Pair table, measured on the built pages (step on a desktop; the phone takes the 
 | two-columns → subheading | block | greenly | types |
 | two-columns → track | block | example | types |
 | two-columns → two-columns | block | example | types |
+
+## Project name (task 23, Kamila 2026-12-07)
+The project Greenly is called Workflow Claude (card title and button label in `caseNext`, cover alt text); the address stays `/cases/greenly/`, the company name Greenly inside the texts is unchanged. Reason: recruiters see the skill of working with Claude at once.

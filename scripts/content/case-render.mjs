@@ -142,7 +142,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   // "Keep exploring" (task 9): two other projects before the Footer, outside the chapter container so that in the split layout it
   // takes all 12 columns. One card = one link, like the tickets of the homepage (new tab, noopener, the card's accessible name).
   // Task 27: an optional silent loop over the photo of a card (`video` {webm?, mp4}; scripts/case/hero.js loads it only near the screen). The photo stays the poster and the fallback.
-  const nextVideo = video => !video ? '' : `<video class="kc-case-next-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-kc-next-video${video.webm ? ` data-webm="/${escapeAttribute(video.webm)}"` : ''} data-mp4="/${escapeAttribute(video.mp4)}"></video>`;
+  const nextVideo = video => !video ? '' : `<video class="kc-case-next-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"${video.zoom ? ` style="--kc-next-zoom:${Number(video.zoom)}"` : ''} data-kc-next-video${video.webm ? ` data-webm="/${escapeAttribute(video.webm)}"` : ''} data-mp4="/${escapeAttribute(video.mp4)}"></video>`;
   const next = !nextProjects.length ? '' : `\n<section class="kc-case-next" aria-labelledby="kc-case-next-title" data-kc-next>`
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
     // Task 11: up to three tags on the photo (top left, white plates), under it the name and the description of the card

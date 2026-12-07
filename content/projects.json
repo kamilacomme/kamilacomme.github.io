@@ -401,6 +401,7 @@
         }
       },
       "nextVideo": {
+        "zoom": 1.12,
         "webm": "assets/cases/tour-de-parole/tour-de-parole-card.webm",
         "mp4": "assets/cases/tour-de-parole/tour-de-parole-card.mp4"
       }

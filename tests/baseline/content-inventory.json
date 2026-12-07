@@ -6,34 +6,34 @@
   "exactTextPolicy": "Descriptions are DOM textContent; preserve punctuation, whitespace and U+00A0. Do not normalize them for equality tests.",
   "orders": {
     "desktop": [
-      "pilates",
-      "longread",
+      "jane",
+      "motion-design",
+      "claude",
       "tour-de-parole",
-      "inside-out",
       "celimax",
       "napoli"
     ],
     "tablet-portrait": [
-      "celimax",
-      "inside-out",
-      "napoli",
-      "longread",
+      "jane",
+      "motion-design",
+      "claude",
       "tour-de-parole",
-      "pilates"
+      "celimax",
+      "napoli"
     ],
     "tablet-landscape": [
-      "celimax",
-      "inside-out",
-      "napoli",
-      "longread",
+      "jane",
+      "motion-design",
+      "claude",
       "tour-de-parole",
-      "pilates"
+      "celimax",
+      "napoli"
     ],
     "mobile": [
-      "pilates",
-      "longread",
+      "jane",
+      "motion-design",
+      "claude",
       "tour-de-parole",
-      "inside-out",
       "celimax",
       "napoli"
     ]
@@ -42,66 +42,82 @@
     "desktop": {
       "fr": [
         {
-          "title": "Pilates",
-          "description": "Pilates pour les hommes 28-50 ans, pas la cible habituelle. Construire le corps comme un architecte.",
+          "title": "Trouve ta Jane",
+          "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
           "tags": [
-            "web design",
-            "illustration"
+            "IA générative",
+            "Direction artistique"
           ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
+          "url": "/cases/jane/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "eager"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/pilates.webp"
+            "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp"
           ],
-          "id": "pilates",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 6,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Longread",
-          "description": "Pourquoi un objet légèrement de travers dans une rangée parfaite nous dérange autant ?",
+          "title": "Motion design",
+          "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
           "tags": [
-            "Web design",
-            "readymag animation"
+            "After Effects",
+            "Animation d'interface"
           ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
+          "url": "/cases/motion/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "eager"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/longread.webp"
+            "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp"
           ],
-          "id": "longread",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 7,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "eager"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [
+            "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+          ],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -119,56 +135,15 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p3-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p3-c.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/tdp.webp"
           ],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 8,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "Un motion sur la santé mentale : l'anxiété sociale et le sentiment d'être submergé.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "eager"
-            },
-            {
-              "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
-              "preload": "none"
-            }
-          ],
-          "styleAssets": [
-            "assets/projets/bg/insideout.webp"
-          ],
-          "id": "inside-out",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 9,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "tour-de-parole"
         },
         {
           "title": "Celimax",
@@ -186,25 +161,15 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p6-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p6-c.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/celimax.webp"
           ],
-          "id": "celimax",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 10,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
@@ -222,89 +187,95 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p2-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p2-bg.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/napoli.webp"
           ],
-          "id": "napoli",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 11,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
+          "id": "napoli"
         }
       ],
       "en": [
         {
-          "title": "Pilates",
-          "description": "Pilates for men aged 28–50, beyond the usual audience. Building the body like an architect.",
+          "title": "Trouve ta Jane",
+          "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
           "tags": [
-            "web design",
-            "illustration"
+            "Generative AI",
+            "Art direction"
           ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
+          "url": "/cases/jane/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "eager"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/pilates.webp"
+            "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp"
           ],
-          "id": "pilates",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 6,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Longread",
-          "description": "Why does one slightly misaligned object in a perfect row bother us so much?",
+          "title": "Motion design",
+          "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
           "tags": [
-            "Web design",
-            "readymag animation"
+            "After Effects",
+            "Interface animation"
           ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
+          "url": "/cases/motion/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "eager"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/longread.webp"
+            "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp"
           ],
-          "id": "longread",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 7,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "eager"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [
+            "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+          ],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -322,56 +293,15 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p3-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p3-c.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/tdp.webp"
           ],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 8,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "A motion design piece about mental health: social anxiety and feeling overwhelmed.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "eager"
-            },
-            {
-              "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
-              "preload": "none"
-            }
-          ],
-          "styleAssets": [
-            "assets/projets/bg/insideout.webp"
-          ],
-          "id": "inside-out",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 9,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "tour-de-parole"
         },
         {
           "title": "Celimax",
@@ -389,25 +319,15 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p6-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p6-c.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/celimax.webp"
           ],
-          "id": "celimax",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 10,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
@@ -425,135 +345,91 @@
               "loading": "eager"
             },
             {
-              "element": "img",
-              "src": "assets/projets/opt/p2-b.webp",
-              "loading": "lazy"
-            },
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p2-bg.webp",
-              "loading": "lazy"
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none"
             }
           ],
           "styleAssets": [
             "assets/projets/bg/napoli.webp"
           ],
-          "id": "napoli",
-          "source": {
-            "file": "desktop-project-embedded.html",
-            "line": 11,
-            "selector": ".rail > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
+          "id": "napoli"
         }
       ]
     },
     "tablet-portrait": {
       "fr": [
         {
-          "title": "Celimax",
-          "description": "Un pot de soin repensé en mini tourne-disque, pour Celimax — marque coréenne que j’adore.",
+          "title": "Trouve ta Jane",
+          "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
           "tags": [
-            "branding",
-            "UX/UI"
+            "IA générative",
+            "Direction artistique"
           ],
-          "url": "https://www.behance.net/gallery/255872777/Climax-3D-product-website",
+          "url": "/cases/jane/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
-              "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "Un motion sur la santé mentale : l’anxiété sociale et le sentiment d’être submergé par les émotions.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Napoli",
-          "description": "Un vrai bout d’Italie ouvert à Montreuil — focaccias, pâtisseries italiennes, espresso napolitain.",
+          "title": "Motion design",
+          "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
           "tags": [
-            "full brand identity",
-            "Web design"
+            "After Effects",
+            "Animation d'interface"
           ],
-          "url": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding",
+          "url": "/cases/motion/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
-              "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
-        },
-        {
-          "title": "Longread",
-          "description": "Pourquoi un objet légèrement de travers dans une rangée parfaite nous dérange autant ?",
-          "tags": [
-            "Web design",
-            "readymag animation"
-          ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -569,50 +445,19 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Pilates",
-          "description": "Pilates pour les hommes 28-50 ans, pas la cible habituelle. Construire le corps comme un architecte.",
-          "tags": [
-            "web design",
-            "illustration"
-          ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
-        }
-      ],
-      "en": [
+          "id": "tour-de-parole"
+        },
         {
           "title": "Celimax",
-          "description": "A skincare jar reimagined as a mini record player for Celimax — a Korean brand I love.",
+          "description": "Un pot de soin repensé en mini tourne-disque, pour Celimax — marque coréenne que j’adore.",
           "tags": [
             "branding",
             "UX/UI"
@@ -624,48 +469,19 @@
               "element": "img",
               "src": "assets/projets/opt/p6-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "A motion design piece on mental health: social anxiety and feeling overwhelmed by emotions.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
+              "data-src": "assets/projets/celimax.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
-          "description": "An authentic taste of Italy in Montreuil — focaccia, Italian pastries and Neapolitan espresso.",
+          "description": "Un vrai bout d’Italie ouvert à Montreuil — focaccias, pâtisseries italiennes, espresso napolitain.",
           "tags": [
             "full brand identity",
             "Web design"
@@ -677,44 +493,89 @@
               "element": "img",
               "src": "assets/projets/opt/p2-a.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
-        },
-        {
-          "title": "Longread",
-          "description": "Why does one slightly misaligned object in a perfect row bother us so much?",
-          "tags": [
-            "Web design",
-            "readymag animation"
-          ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/projets/napoli.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "napoli"
+        }
+      ],
+      "en": [
+        {
+          "title": "Trouve ta Jane",
+          "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
+          "tags": [
+            "Generative AI",
+            "Art direction"
+          ],
+          "url": "/cases/jane/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "jane"
+        },
+        {
+          "title": "Motion design",
+          "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
+          "tags": [
+            "After Effects",
+            "Interface animation"
+          ],
+          "url": "/cases/motion/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -730,154 +591,139 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Pilates",
-          "description": "Pilates for men aged 28–50, beyond the usual audience. Building the body like an architect.",
-          "tags": [
-            "web design",
-            "illustration"
-          ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "tour-de-parole"
+        },
+        {
+          "title": "Celimax",
+          "description": "A skincare jar reimagined as a mini record player for Celimax — a Korean brand I love.",
+          "tags": [
+            "branding",
+            "UX/UI"
+          ],
+          "url": "https://www.behance.net/gallery/255872777/Climax-3D-product-website",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/projets/opt/p6-bg.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "celimax"
+        },
+        {
+          "title": "Napoli",
+          "description": "An authentic taste of Italy in Montreuil — focaccia, Italian pastries and Neapolitan espresso.",
+          "tags": [
+            "full brand identity",
+            "Web design"
+          ],
+          "url": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/projets/opt/p2-a.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "napoli"
         }
       ]
     },
     "tablet-landscape": {
       "fr": [
         {
-          "title": "Celimax",
-          "description": "Un pot de soin repensé en mini tourne-disque, pour Celimax — marque coréenne que j’adore.",
+          "title": "Trouve ta Jane",
+          "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
           "tags": [
-            "branding",
-            "UX/UI"
+            "IA générative",
+            "Direction artistique"
           ],
-          "url": "https://www.behance.net/gallery/255872777/Climax-3D-product-website",
+          "url": "/cases/jane/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
-              "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "Un motion sur la santé mentale : l’anxiété sociale et le sentiment d’être submergé par les émotions.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Napoli",
-          "description": "Un vrai bout d’Italie ouvert à Montreuil — focaccias, pâtisseries italiennes, espresso napolitain.",
+          "title": "Motion design",
+          "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
           "tags": [
-            "full brand identity",
-            "Web design"
+            "After Effects",
+            "Animation d'interface"
           ],
-          "url": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding",
+          "url": "/cases/motion/",
           "accessibleName": null,
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
-              "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
-        },
-        {
-          "title": "Longread",
-          "description": "Pourquoi un objet légèrement de travers dans une rangée parfaite nous dérange autant ?",
-          "tags": [
-            "Web design",
-            "readymag animation"
-          ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -893,50 +739,19 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Pilates",
-          "description": "Pilates pour les hommes 28-50 ans, pas la cible habituelle. Construire le corps comme un architecte.",
-          "tags": [
-            "web design",
-            "illustration"
-          ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
-        }
-      ],
-      "en": [
+          "id": "tour-de-parole"
+        },
         {
           "title": "Celimax",
-          "description": "A skincare jar reimagined as a mini record player for Celimax — a Korean brand I love.",
+          "description": "Un pot de soin repensé en mini tourne-disque, pour Celimax — marque coréenne que j’adore.",
           "tags": [
             "branding",
             "UX/UI"
@@ -948,48 +763,19 @@
               "element": "img",
               "src": "assets/projets/opt/p6-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Celimax\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "A motion design piece on mental health: social anxiety and feeling overwhelmed by emotions.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
+              "data-src": "assets/projets/celimax.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
-          "description": "An authentic taste of Italy in Montreuil — focaccia, Italian pastries and Neapolitan espresso.",
+          "description": "Un vrai bout d’Italie ouvert à Montreuil — focaccias, pâtisseries italiennes, espresso napolitain.",
           "tags": [
             "full brand identity",
             "Web design"
@@ -1001,44 +787,89 @@
               "element": "img",
               "src": "assets/projets/opt/p2-a.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Napoli\"))"
-          }
-        },
-        {
-          "title": "Longread",
-          "description": "Why does one slightly misaligned object in a perfect row bother us so much?",
-          "tags": [
-            "Web design",
-            "readymag animation"
-          ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
+              "data-src": "assets/projets/napoli.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "napoli"
+        }
+      ],
+      "en": [
+        {
+          "title": "Trouve ta Jane",
+          "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
+          "tags": [
+            "Generative AI",
+            "Art direction"
+          ],
+          "url": "/cases/jane/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "jane"
+        },
+        {
+          "title": "Motion design",
+          "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
+          "tags": [
+            "After Effects",
+            "Interface animation"
+          ],
+          "url": "/cases/motion/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -1054,108 +885,142 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Pilates",
-          "description": "Pilates for men aged 28–50, beyond the usual audience. Building the body like an architect.",
-          "tags": [
-            "web design",
-            "illustration"
-          ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": null,
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 295,
-            "selector": "#kc-tablet-projets .tickets > .ticket:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "tour-de-parole"
+        },
+        {
+          "title": "Celimax",
+          "description": "A skincare jar reimagined as a mini record player for Celimax — a Korean brand I love.",
+          "tags": [
+            "branding",
+            "UX/UI"
+          ],
+          "url": "https://www.behance.net/gallery/255872777/Climax-3D-product-website",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/projets/opt/p6-bg.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "celimax"
+        },
+        {
+          "title": "Napoli",
+          "description": "An authentic taste of Italy in Montreuil — focaccia, Italian pastries and Neapolitan espresso.",
+          "tags": [
+            "full brand identity",
+            "Web design"
+          ],
+          "url": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding",
+          "accessibleName": null,
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/projets/opt/p2-a.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none"
+            }
+          ],
+          "styleAssets": [],
+          "id": "napoli"
         }
       ]
     },
     "mobile": {
       "fr": [
         {
-          "title": "Pilates",
-          "description": "Pilates pour les hommes 28-50 ans, pas la cible habituelle. Construire le corps comme un architecte.",
+          "title": "Trouve ta Jane",
+          "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
           "tags": [
-            "web design",
-            "illustration"
+            "IA générative",
+            "Direction artistique"
           ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": "Voir le projet Pilates",
+          "url": "/cases/jane/",
+          "accessibleName": "Voir le projet Trouve ta Jane",
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
-              "poster": "assets/projets/opt/p1-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "preload": "none",
+              "poster": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Longread",
-          "description": "Pourquoi un objet légèrement de travers dans une rangée parfaite nous dérange autant ?",
+          "title": "Motion design",
+          "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
           "tags": [
-            "web design",
-            "readymag animation"
+            "After Effects",
+            "Animation d'interface"
           ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": "Voir le projet Longread",
+          "url": "/cases/motion/",
+          "accessibleName": "Voir le projet Motion design",
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
-              "poster": "assets/projets/opt/p4-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
+              "preload": "none",
+              "poster": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": "Voir le projet Workflow Claude",
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none",
+              "poster": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -1171,45 +1036,16 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "Un motion sur la santé mentale : l'anxiété sociale et le sentiment d'être submergé.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": "Voir le projet Inside out",
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
-              "poster": "assets/projets/opt/p5-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p3-bg.webp"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "tour-de-parole"
         },
         {
           "title": "Celimax",
@@ -1225,15 +1061,16 @@
               "element": "img",
               "src": "assets/projets/opt/p6-bg.webp",
               "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p6-bg.webp"
             }
           ],
           "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Celimax\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
@@ -1249,77 +1086,93 @@
               "element": "img",
               "src": "assets/projets/opt/p2-a.webp",
               "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p2-a.webp"
             }
           ],
           "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Napoli\"))"
-          }
+          "id": "napoli"
         }
       ],
       "en": [
         {
-          "title": "Pilates",
-          "description": "Pilates for men aged 28–50, beyond the usual audience. Building the body like an architect.",
+          "title": "Trouve ta Jane",
+          "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
           "tags": [
-            "web design",
-            "illustration"
+            "Generative AI",
+            "Art direction"
           ],
-          "url": "https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men",
-          "accessibleName": "View the Pilates project",
+          "url": "/cases/jane/",
+          "accessibleName": "View the Trouve ta Jane project",
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p1-bg.webp",
+              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/pilates.mp4",
-              "poster": "assets/projets/opt/p1-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "preload": "none",
+              "poster": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp"
             }
           ],
           "styleAssets": [],
-          "id": "pilates",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Pilates\"))"
-          }
+          "id": "jane"
         },
         {
-          "title": "Longread",
-          "description": "Why does one slightly misaligned object in a perfect row bother us so much?",
+          "title": "Motion design",
+          "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
           "tags": [
-            "web design",
-            "readymag animation"
+            "After Effects",
+            "Interface animation"
           ],
-          "url": "https://readymag.website/u1448912666/perfectionism/",
-          "accessibleName": "View the Longread project",
+          "url": "/cases/motion/",
+          "accessibleName": "View the Motion design project",
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p4-bg.webp",
+              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/longread.mp4",
-              "poster": "assets/projets/opt/p4-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/motion/hero-loop-wide.mp4",
+              "preload": "none",
+              "poster": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp"
             }
           ],
           "styleAssets": [],
-          "id": "longread",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Longread\"))"
-          }
+          "id": "motion-design"
+        },
+        {
+          "title": "Workflow Claude",
+          "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
+          "tags": [
+            "Claude",
+            "Design system"
+          ],
+          "url": "/cases/greenly/",
+          "accessibleName": "View the Workflow Claude project",
+          "media": [
+            {
+              "element": "img",
+              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
+              "preload": "none",
+              "poster": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+            }
+          ],
+          "styleAssets": [],
+          "id": "claude"
         },
         {
           "title": "Tour de parole",
@@ -1335,45 +1188,16 @@
               "element": "img",
               "src": "assets/projets/opt/p3-bg.webp",
               "loading": "lazy"
-            }
-          ],
-          "styleAssets": [],
-          "id": "tour-de-parole",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Tour de parole\"))"
-          }
-        },
-        {
-          "title": "Inside out",
-          "description": "A motion design piece about mental health: social anxiety and feeling overwhelmed.",
-          "tags": [
-            "creative direction",
-            "motion design"
-          ],
-          "url": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
-          "accessibleName": "View the Inside out project",
-          "media": [
-            {
-              "element": "img",
-              "src": "assets/projets/opt/p5-bg.webp",
-              "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/projets/inside-out.mp4",
-              "poster": "assets/projets/opt/p5-bg.webp",
-              "preload": "none"
+              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p3-bg.webp"
             }
           ],
           "styleAssets": [],
-          "id": "inside-out",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Inside out\"))"
-          }
+          "id": "tour-de-parole"
         },
         {
           "title": "Celimax",
@@ -1389,15 +1213,16 @@
               "element": "img",
               "src": "assets/projets/opt/p6-bg.webp",
               "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/celimax.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p6-bg.webp"
             }
           ],
           "styleAssets": [],
-          "id": "celimax",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Celimax\"))"
-          }
+          "id": "celimax"
         },
         {
           "title": "Napoli",
@@ -1413,15 +1238,16 @@
               "element": "img",
               "src": "assets/projets/opt/p2-a.webp",
               "loading": "lazy"
+            },
+            {
+              "element": "video",
+              "data-src": "assets/projets/napoli.mp4",
+              "preload": "none",
+              "poster": "assets/projets/opt/p2-a.webp"
             }
           ],
           "styleAssets": [],
-          "id": "napoli",
-          "source": {
-            "file": "index.html",
-            "line": 332,
-            "selector": "#kc-mobile-projets .project:has(h2:text-is(\"Napoli\"))"
-          }
+          "id": "napoli"
         }
       ]
     }
@@ -1477,23 +1303,7 @@
       "detail": "Tablet order is different from desktop/mobile; tablet categories and some punctuation differ from desktop. These are intentional baseline variants until separately approved."
     }
   ],
-  "mobileImageSequences": {
-    "tour-de-parole": [
-      "assets/projets/opt/p3-bg.webp",
-      "assets/projets/opt/p3-b.webp",
-      "assets/projets/opt/p3-c.webp"
-    ],
-    "celimax": [
-      "assets/projets/opt/p6-bg.webp",
-      "assets/projets/opt/p6-b.webp",
-      "assets/projets/opt/p6-c.webp"
-    ],
-    "napoli": [
-      "assets/projets/opt/p2-a.webp",
-      "assets/projets/opt/p2-b.webp",
-      "assets/projets/opt/p2-bg.webp"
-    ]
-  },
+  "mobileImageSequences": {},
   "runtimeDependencies": {
     "react": {
       "url": "https://unpkg.com/react@18.3.1/umd/react.production.min.js",

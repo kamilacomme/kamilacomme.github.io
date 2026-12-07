@@ -139,9 +139,9 @@ test('index: a draft must stay noindex; content:check passes with Jane as a draf
   const { errors, summary } = await checkCases();
   assert.deepEqual(errors, []);
   // One draft (the example page, content/cases/example.json); Jane and Greenly are published (2026-12-04, Kamila's decision).
-  // Task 21: the Motion page (content/cases/motion.json) is a second draft: on its branch, not published, noindex.
-  assert.equal(summary.draft, 2);
-  assert.equal(summary.publish, 2);
+  // Task 29: the Motion page is published (merged into main); the example page is the only draft.
+  assert.equal(summary.draft, 1);
+  assert.equal(summary.publish, 3);
 });
 
 test('focus points, pending crops and montage repeats', () => {

@@ -1,9 +1,10 @@
 import { readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { checkCases } from './case-data.mjs';
+import { checkCases, loadCaseCardTags } from './case-data.mjs';
 
 const data = JSON.parse(await readFile(new URL('../../content/projects.json', import.meta.url), 'utf8'));
+const caseCardTags = await loadCaseCardTags();
 const about = JSON.parse(await readFile(new URL('../../content/about.json', import.meta.url), 'utf8'));
 const baseline = JSON.parse(await readFile(new URL('../../tests/baseline/content-inventory.json', import.meta.url), 'utf8'));
 const aboutBaseline = JSON.parse(await readFile(new URL('../../tests/phase-4/about-content-baseline.json', import.meta.url), 'utf8'));
@@ -73,7 +74,7 @@ for (const layout of layouts) for (const locale of locales) {
       id: project.id,
       title: override.title ?? localized.title,
       description: override.description ?? localized.description,
-      tags: override.tags ?? localized.tags,
+      tags: (override.tags ?? caseCardTags.get(project.caseId)?.[locale] ?? localized.tags).slice(0, 2),
       url: project.url,
       accessibleName: override.accessibleName ?? localized.accessibleName,
       media: project.presentations[layout].media,

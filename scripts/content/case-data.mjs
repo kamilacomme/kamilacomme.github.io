@@ -47,6 +47,15 @@ export async function loadProjects() {
   return [...projects, ...cards];
 }
 
+/**
+ * The tags of a homepage card that opens a case of the site (`caseId`): the same three tags the case shows in "Continuer à explorer"
+ * (`caseNext` in content/cases.json), so they are written once. A locale without text of its own shows the French tags.
+ */
+export async function loadCaseCardTags() {
+  const index = JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8'));
+  return new Map(index.cases.filter(record => record.caseNext).map(({ id, caseNext }) => [id, { fr: caseNext.locales.fr.tags, en: (caseNext.locales.en ?? caseNext.locales.fr).tags }]));
+}
+
 /** Errors of the "next" setting of a case: every id must be a project of the portfolio. */
 export function nextErrors(data, projects) {
   const known = new Set(projects.map(project => project.id));

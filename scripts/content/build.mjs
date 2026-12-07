@@ -4,7 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { layoutOf, loadCases, loadDock, loadProjects, nextErrors } from './case-data.mjs';
+import { layoutOf, loadCaseCardTags, loadCases, loadDock, loadProjects, nextErrors } from './case-data.mjs';
 import { renderCaseContent } from './case-render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -24,6 +24,7 @@ const ui = JSON.parse(await readFile(path.join(root, 'content/ui.en.json'), 'utf
 const site = JSON.parse(await readFile(path.join(root, 'content/site.en.json'), 'utf8'));
 const projects = new Map(projectsData.projects.map(project => [project.id, project]));
 const canonicalOrder = projectsData.canonicalOrder;
+const caseCardTags = await loadCaseCardTags();
 const layeredTicketCSS = await readFile(path.join(root, 'styles/layered-ticket.css'), 'utf8');
 
 const escapeText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -103,7 +104,8 @@ async function renderCards(layout, locale) {
     const presentationKey = layout === 'tablet' ? 'tablet-portrait' : layout;
     const presentation = project.presentations[presentationKey];
     const ticketPresentation = layout === 'tablet' ? project.presentations.desktop : presentation;
-    const tags = override.tags ?? localized.tags;
+    // The homepage ticket shows the first two tags (they come by importance); the third one is only for "Continuer à explorer" in the cases.
+    const tags = (override.tags ?? caseCardTags.get(project.caseId)?.[locale] ?? localized.tags).slice(0, 2);
     const fields = {
       id,
       // A project whose card opens a case page of the site (`internal`, `caseId`) stays in the same tab; the others open in a new one.
@@ -121,7 +123,7 @@ async function renderCards(layout, locale) {
       mediaLayers: renderMedia(presentation.media, layout),
       sequence: (presentation.sequenceByLocale?.[locale] ?? []).join(' '),
     };
-    for (let index = 0; index < tags.length; index++) fields[`tag${index}`] = tags[index];
+    fields.tagSpans = tags.map(tag => `<span>${escapeText(tag)}</span>`).join('');
     const templateName = layout === 'mobile' ? 'mobile' : 'layered-ticket';
     let template = await readFile(path.join(root, 'templates/cards', `${templateName}.html`), 'utf8');
     if (layout === 'mobile') {
@@ -135,7 +137,7 @@ async function renderCards(layout, locale) {
       fields.barcode = barcodeTemplate.replace('{{barcodeTop}}', geometry.barcodeTop);
     }
     for (const [key, value] of Object.entries(fields)) {
-      const escaped = key === 'mediaLayers' || key === 'barcode' || key === 'targetAttr' || key === 'relAttr' ? value
+      const escaped = key === 'mediaLayers' || key === 'tagSpans' || key === 'barcode' || key === 'targetAttr' || key === 'relAttr' ? value
         : ['title', 'description'].includes(key) || /^tag\d+$/.test(key) ? escapeText(value)
         : escapeAttribute(value);
       template = template.replaceAll(`{{${key}}}`, escaped);

@@ -756,3 +756,5 @@ Commit of the second part (Greenly and the shared files): `9099420`.
 **Task 29 (posters), 2026-12-07.** Motion posters of Tour de parole (frame at 63.4 s of `interface animation motion.mp4`) and Surf (3.95 s of `motion surf.mov`) replaced by the frames Kamila chose; sources in `~/Downloads/motion/source/` (`tour-de-parole-interface-frame.png`, `surf-frame.png`), listed in `content/cases/motion.sources.json`, converted by `npm run case:images -- motion`. Same file names, no markup change.
 
 **Task 29 (posters 2), 2026-12-07.** Posters of Rise (4.88 s of `motion rise.mp4`) and Gargantua (16.5 s of `motion gargantua.mp4`) replaced by the frames Kamila chose (screenshots at 00.05 and 00.16); 1920x1080 sources (`source/rise-frame.png`, `source/gargantua-frame.png`), so the widths are now 640/1024/1600/1920 and the Motion pages (FR, EN) carry the new srcset; the two 1280 files are gone with the old names.
+
+**Task 29 (tall loop), 2026-12-07.** `hero-loop-tall.mp4` replaced by `hero-loop-tall-v2` (name kept), `hero-loop-tall.webm` added; the Motion cover now lists both loops as pairs (`"tall": "hero-loop-tall"`). Frame 720x900 shows in the 4:5 cover without crop.

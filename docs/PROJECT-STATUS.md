@@ -758,3 +758,5 @@ Commit of the second part (Greenly and the shared files): `9099420`.
 **Task 29 (posters 2), 2026-12-07.** Posters of Rise (4.88 s of `motion rise.mp4`) and Gargantua (16.5 s of `motion gargantua.mp4`) replaced by the frames Kamila chose (screenshots at 00.05 and 00.16); 1920x1080 sources (`source/rise-frame.png`, `source/gargantua-frame.png`), so the widths are now 640/1024/1600/1920 and the Motion pages (FR, EN) carry the new srcset; the two 1280 files are gone with the old names.
 
 **Task 29 (tall loop), 2026-12-07.** `hero-loop-tall.mp4` replaced by `hero-loop-tall-v2` (name kept), `hero-loop-tall.webm` added; the Motion cover now lists both loops as pairs (`"tall": "hero-loop-tall"`). Frame 720x900 shows in the 4:5 cover without crop.
+
+**Task 29 (fresh loops), 2026-12-07.** `hero-loop-wide`, `hero-loop-tall` and `motion-card-loop` re-copied from the newest files in `~/Downloads/motion/web/` (wide and card differed by checksum; tall had the same size, webm rebuilt anyway), webm rebuilt (VP9, no audio, 0.5-0.8 MB). First frame of every loop, mp4 and webm: the flower bud opening.

@@ -3,16 +3,26 @@
   "quality": 80,
   "images": {
     "motion-illustration-poster-gargantua": {
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "widths": [
         640,
         1024,
-        1280
+        1600,
+        1920
       ],
-      "top": 0.96,
-      "mid": 0.87,
-      "edge": true
+      "top": 0.91,
+      "mid": 0.97
+    },
+    "motion-mobile-poster-surf": {
+      "width": 720,
+      "height": 1280,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.41,
+      "mid": 0.48
     },
     "motion-mobile-poster-tour-de-parole": {
       "width": 720,
@@ -21,8 +31,8 @@
         640,
         720
       ],
-      "top": 0.9,
-      "mid": 0.74,
+      "top": 0.86,
+      "mid": 0.87,
       "edge": true
     },
     "motion-narratif-poster-inside-out": {
@@ -37,15 +47,16 @@
       "mid": 0.4
     },
     "motion-narratif-poster-rise": {
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "widths": [
         640,
         1024,
-        1280
+        1600,
+        1920
       ],
-      "top": 0.87,
-      "mid": 0.71
+      "top": 0.44,
+      "mid": 0.55
     },
     "motion-promos-poster-d-lab": {
       "width": 720,
@@ -67,16 +78,6 @@
       "top": 0.94,
       "mid": 0.87,
       "edge": true
-    },
-    "motion-mobile-poster-surf": {
-      "width": 720,
-      "height": 1280,
-      "widths": [
-        640,
-        720
-      ],
-      "top": 0.41,
-      "mid": 0.41
     },
     "motion-reveal-photo-inside-out-horizontal": {
       "width": 1280,

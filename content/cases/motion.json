@@ -60,8 +60,8 @@
             }
           },
           "loop": {
-            "wide": "hero-loop-wide.mp4",
-            "tall": "hero-loop-tall.mp4"
+            "wide": "hero-loop-wide",
+            "tall": "hero-loop-tall"
           }
         },
         {

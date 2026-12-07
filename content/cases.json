@@ -141,7 +141,8 @@
           }
         },
         "video": {
-          "mp4": "assets/cases/motion/hero-loop-wide.mp4"
+          "webm": "assets/cases/motion/motion-card-loop.webm",
+          "mp4": "assets/cases/motion/motion-card-loop.mp4"
         }
       }
     }

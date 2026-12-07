@@ -371,12 +371,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
@@ -517,12 +517,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
@@ -665,12 +665,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
@@ -811,12 +811,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
@@ -1627,19 +1627,6 @@
       "staticReferenceFound": true
     },
     {
-      "path": "assets/projets/bg/celimax.webp",
-      "bytes": 75180,
-      "sha256": "ff2312bb320fc690f445f6d98e35edce3d090963cec6d95ed839b5145456ad9d",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 10,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
       "path": "assets/projets/bg/insideout.webp",
       "bytes": 42934,
       "sha256": "abdda7c8cee3f897f634e4d5ced38f1007a6e685d8aef90f9b84cb5b4b32e4f9",
@@ -1653,19 +1640,6 @@
       "staticReferenceFound": true
     },
     {
-      "path": "assets/projets/bg/longread.webp",
-      "bytes": 148198,
-      "sha256": "35077dc5fe541498faaae22a776aefc4cac7d162d7a15816563a2372ee891f19",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 7,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
       "path": "assets/projets/bg/napoli.webp",
       "bytes": 72228,
       "sha256": "bee5f30d7445b4deb1d40b865c264954741671a24560b18a595ea885f3785395",
@@ -1673,32 +1647,6 @@
         {
           "file": "desktop-project-embedded.html",
           "line": 11,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/bg/pilates.webp",
-      "bytes": 231660,
-      "sha256": "6cd4ef165318ee2ccdbaf686e179a1b69669de7216d8750139400e95b354fe0e",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 6,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/bg/tdp.webp",
-      "bytes": 60554,
-      "sha256": "a7738f78e689466d0342299c409c7c4db030eb402d53252f238cbbd26b3760a8",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 8,
           "kind": "literal"
         }
       ],
@@ -1771,29 +1719,6 @@
       "staticReferenceFound": true
     },
     {
-      "path": "assets/projets/opt/p1-bg.webp",
-      "bytes": 57418,
-      "sha256": "ec70ec6f3549c173ea7ca08fb4132de991c30d362ee9a0a39376158f0305f1d7",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 6,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 295,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 332,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
       "path": "assets/projets/opt/p2-a.webp",
       "bytes": 39180,
       "sha256": "3cf4ff20ba6ac69dfd0e8a5748feb68d56571503fe0e5f4e0abe38d5d624fbea",
@@ -1816,60 +1741,6 @@
         {
           "file": "index.html",
           "line": 2544,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p2-b.webp",
-      "bytes": 43746,
-      "sha256": "0406e118d95566817a4c8c5077e0258b96e822f92dad20f93ccf7cb55091cd7d",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 11,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2544,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p2-bg.webp",
-      "bytes": 35068,
-      "sha256": "b6c72a162913d4330cc7e5cf52173edcd5b6bad8f262ddb51f289cbb016cae4d",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 11,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2544,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p3-b.webp",
-      "bytes": 40534,
-      "sha256": "0d595c59eb06cdfd2ea0ccfc06a5a8ecca8a807c274f7f58baab02bef1b85eec",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 8,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2542,
           "kind": "mobile-image-sequence-base-plus-filename"
         }
       ],
@@ -1904,47 +1775,6 @@
       "staticReferenceFound": true
     },
     {
-      "path": "assets/projets/opt/p3-c.webp",
-      "bytes": 75066,
-      "sha256": "22f417a1e05bd560dddcb912c9afef6f02fb01aea636272131df6d451f164089",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 8,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2542,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p4-bg.webp",
-      "bytes": 58462,
-      "sha256": "9fe864be36af1ff8e916560b79923e458d9e4fff4711deb1000b8f17f817c0d0",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 7,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 295,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 332,
-          "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
       "path": "assets/projets/opt/p5-bg.webp",
       "bytes": 20530,
       "sha256": "7836e3b54f53a8d0e09da56614c968236e30ecc3846fcfde8744ace6b63bcddb",
@@ -1963,70 +1793,6 @@
           "file": "index.html",
           "line": 332,
           "kind": "literal"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p6-b.webp",
-      "bytes": 153632,
-      "sha256": "e5a26de346afd3843a90f78bec4d42716ec36a2744d3da934bd9bc97c4c820ca",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 10,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2543,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p6-bg.webp",
-      "bytes": 84882,
-      "sha256": "7e82511dec0aa63cb5a259c011960b8a10c30645fac0b670df151fee1738236c",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 10,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 295,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 332,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2543,
-          "kind": "mobile-image-sequence-base-plus-filename"
-        }
-      ],
-      "staticReferenceFound": true
-    },
-    {
-      "path": "assets/projets/opt/p6-c.webp",
-      "bytes": 112246,
-      "sha256": "593c695ade97f283e83823cfa92ca24811ef2a7246072a476362a03249d76fb0",
-      "referencedBy": [
-        {
-          "file": "desktop-project-embedded.html",
-          "line": 10,
-          "kind": "literal"
-        },
-        {
-          "file": "index.html",
-          "line": 2543,
-          "kind": "mobile-image-sequence-base-plus-filename"
         }
       ],
       "staticReferenceFound": true

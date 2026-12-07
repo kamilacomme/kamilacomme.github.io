@@ -74,12 +74,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],
@@ -89,12 +89,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none"
             }
           ],

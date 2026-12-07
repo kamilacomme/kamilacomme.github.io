@@ -3,16 +3,16 @@
   "quality": 80,
   "images": {
     "motion-illustration-poster-gargantua": {
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "widths": [
         640,
         1024,
-        1280
+        1600,
+        1920
       ],
-      "top": 0.96,
-      "mid": 0.87,
-      "edge": true
+      "top": 0.91,
+      "mid": 0.97
     },
     "motion-mobile-poster-surf": {
       "width": 720,
@@ -47,15 +47,16 @@
       "mid": 0.4
     },
     "motion-narratif-poster-rise": {
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "widths": [
         640,
         1024,
-        1280
+        1600,
+        1920
       ],
-      "top": 0.87,
-      "mid": 0.71
+      "top": 0.44,
+      "mid": 0.55
     },
     "motion-promos-poster-d-lab": {
       "width": 720,

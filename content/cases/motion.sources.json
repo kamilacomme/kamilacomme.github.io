@@ -15,10 +15,10 @@
       }
     },
     "motion-narratif-poster-inside-out": "source/inside-out-youtube.jpg",
-    "motion-narratif-poster-rise": "web/rise-poster.jpg",
+    "motion-narratif-poster-rise": "source/rise-frame.png",
     "motion-mobile-poster-tour-de-parole": "source/tour-de-parole-interface-frame.png",
     "motion-web-poster-perfectionnisme": "source/perfectionnisme-first-screen.png",
-    "motion-illustration-poster-gargantua": "web/gargantua-poster.jpg",
+    "motion-illustration-poster-gargantua": "source/gargantua-frame.png",
     "motion-mobile-poster-surf": "source/surf-frame.png",
     "motion-promos-poster-d-lab": "web/d-lab-poster.jpg",
     "motion-promos-poster-mon-marche": "web/mon-marche-poster.jpg"

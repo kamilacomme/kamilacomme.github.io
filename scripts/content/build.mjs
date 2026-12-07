@@ -441,7 +441,7 @@ async function buildCasePage({ record, data }, locale) {
     const text = project.locales[locale];
     const card = text.caseNext;
     // A case page of the site (a project without a place on the homepage, `caseNext` in content/cases.json) opens in the same tab.
-    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true && !project.nextUrl, href: project.nextUrl ?? (project.internal ? caseRoute(project.caseId, locale) : project.url), label: cardLabel(text.accessibility.card, text.title, card.title), image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
+    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true && !project.nextUrl, href: project.nextUrl ?? (project.internal ? caseRoute(project.caseId, locale) : project.url), label: cardLabel(text.accessibility.card, text.title, card.title), video: project.nextVideo, image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
   });
   const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
   const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;

@@ -88,6 +88,10 @@
               "horizontal": "jane-reveal-photo-model-behind-bag-horizontal",
               "vertical": "jane-reveal-photo-model-behind-bag-vertical"
             }
+          },
+          "loop": {
+            "wide": "jane-hero-wide",
+            "tall": "jane-hero-tall"
           }
         },
         {

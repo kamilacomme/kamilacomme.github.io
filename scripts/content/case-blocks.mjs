@@ -291,7 +291,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // the source of ONE file by window width (wide from 1100px, tall below) and never under prefers-reduced-motion.
       if (block.loop && /^<div class="kc-case-hero-media[^>]*>/.test(media) && !media.includes('data-placeholder')) {
         const file = name => `/assets/cases/${caseId}/${name}`;
-        media = media.replace(/<\/div>$/, `<video class="kc-hero-loop" muted loop playsinline autoplay aria-hidden="true" tabindex="-1" data-kc-hero-loop data-wide="${attr(file(block.loop.wide))}" data-tall="${attr(file(block.loop.tall))}"></video></div>`);
+        // A name with ".mp4" is one mp4 (Motion); a bare name is a pair, <name>.webm first and <name>.mp4 after it (task 27).
+        const loopAttrs = (key, name) => name.endsWith('.mp4') ? `data-${key}="${attr(file(name))}"` : `data-${key}="${attr(file(`${name}.mp4`))}" data-${key}-webm="${attr(file(`${name}.webm`))}"`;
+        media = media.replace(/<\/div>$/, `<video class="kc-hero-loop" muted loop playsinline autoplay aria-hidden="true" tabindex="-1" data-kc-hero-loop ${loopAttrs('wide', block.loop.wide)} ${loopAttrs('tall', block.loop.tall)}></video></div>`);
       }
       const title = pick(block.title, locale) ?? pick(meta.title, locale);
       const desc = pick(block.subtitle, locale) ?? pick(block.subtitleShort, locale) ?? pick(block.subtitleLong, locale);

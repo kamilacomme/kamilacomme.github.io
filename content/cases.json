@@ -55,6 +55,10 @@
             ],
             "label": "View the Trouve ta Jane project"
           }
+        },
+        "video": {
+          "webm": "assets/cases/jane/jane-hero-wide.webm",
+          "mp4": "assets/cases/jane/jane-hero-wide.mp4"
         }
       }
     },
@@ -97,6 +101,10 @@
             ],
             "label": "View the Workflow Claude project"
           }
+        },
+        "video": {
+          "webm": "assets/cases/greenly/greenly-card.webm",
+          "mp4": "assets/cases/greenly/greenly-card.mp4"
         }
       }
     },
@@ -131,6 +139,9 @@
             ],
             "label": "View the Motion design project"
           }
+        },
+        "video": {
+          "mp4": "assets/cases/motion/hero-loop-wide.mp4"
         }
       }
     }

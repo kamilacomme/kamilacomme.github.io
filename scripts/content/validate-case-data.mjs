@@ -107,7 +107,8 @@ const VIDEO_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
 export function videoFiles(data) {
   const names = [];
   for (const chapter of data?.chapters ?? []) for (const block of chapter.blocks ?? []) {
-    if (block?.type === 'hero-reveal') for (const file of [block.loop?.wide, block.loop?.tall]) if (typeof file === 'string') names.push(file);
+    // A cover loop named without an extension (task 27) is a pair: <name>.webm and <name>.mp4.
+    if (block?.type === 'hero-reveal') for (const file of [block.loop?.wide, block.loop?.tall]) if (typeof file === 'string') names.push(...(file.endsWith('.mp4') ? [file] : [`${file}.webm`, `${file}.mp4`]));
     if (block?.type !== 'video') continue;
     if (typeof block.file === 'string') names.push(block.file);
     for (const item of block.items ?? []) if (typeof item?.file === 'string') names.push(item.file);
@@ -330,9 +331,10 @@ function checkField(kind, value, where, report, ctx) {
     case 'videomode': if (!VIDEO_MODES.includes(value)) report.add(where, `must be one of ${VIDEO_MODES.join(', ')}`); return;
     case 'heroloop': {
       // Task 22: a short silent loop over the cover photo, one file per frame (wide: desktop, tall 4:5: tablet and phone).
-      if (!isObject(value)) return report.add(where, 'must be {"wide": "<name>.mp4", "tall": "<name>.mp4"}');
+      if (!isObject(value)) return report.add(where, 'must be {"wide": "<name>[.mp4]", "tall": "<name>[.mp4]"}');
       for (const key of Object.keys(value)) if (!['wide', 'tall'].includes(key)) report.add(where, `unknown field "${key}"`);
-      ['wide', 'tall'].forEach(key => checkVideoFile(value[key], `${where}.${key}`, report));
+      // "<name>.mp4": one mp4 (Motion). "<name>" without an extension: a pair <name>.webm + <name>.mp4 (webm first, task 27).
+      ['wide', 'tall'].forEach(key => checkVideoFile(typeof value[key] === 'string' && !value[key].endsWith('.mp4') ? `${value[key]}.mp4` : value[key], `${where}.${key}`, report));
       return;
     }
     case 'videoitems': {

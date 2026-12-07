@@ -131,21 +131,62 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (still.matches) { video.remove(); return; }
     var wide = window.matchMedia('(min-width: 1100px)');
+    // One file loads, by the window width: <source> webm first (when the browser plays it), then mp4. A bare "data-wide" is a single mp4.
     function load() {
-      var src = video.getAttribute(wide.matches ? 'data-wide' : 'data-tall');
-      if (video.getAttribute('src') === src) return;
-      video.setAttribute('src', src);
+      var key = wide.matches ? 'wide' : 'tall';
+      var mp4 = video.getAttribute('data-' + key);
+      var webm = video.getAttribute('data-' + key + '-webm');
+      if (video.getAttribute('data-kc-loaded') === mp4) return;
+      video.setAttribute('data-kc-loaded', mp4);
+      while (video.firstChild) video.removeChild(video.firstChild);
+      if (!webm) { video.setAttribute('src', mp4); } else {
+        video.removeAttribute('src');
+        [[webm, 'video/webm'], [mp4, 'video/mp4']].forEach(function (pair) {
+          var source = document.createElement('source');
+          source.src = pair[0]; source.type = pair[1];
+          video.appendChild(source);
+        });
+        video.load();
+      }
       var started = video.play();
       if (started && typeof started.catch === 'function') started.catch(function () {});
     }
     video.muted = true;
-    video.addEventListener('error', function () { video.remove(); });
+    video.addEventListener('error', function () { video.remove(); }, true);
     load();
     if (typeof wide.addEventListener === 'function') wide.addEventListener('change', load);
     if (typeof still.addEventListener === 'function') still.addEventListener('change', function () { if (still.matches) video.pause(); else video.play().catch(function () {}); });
   }
   var heroLoop = document.querySelector('video[data-kc-hero-loop]');
   if (heroLoop) initHeroLoop(heroLoop);
+
+  // The loop in a card of "keep exploring" (task 27): no source until the card is near the screen, paused when it leaves; with prefers-reduced-motion the photo stays.
+  function initCardVideo(video) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (still.matches || typeof IntersectionObserver !== 'function') { video.remove(); return; }
+    var ready = false;
+    video.muted = true;
+    video.addEventListener('error', function () { video.remove(); }, true);
+    function attach() {
+      ready = true;
+      var webm = video.getAttribute('data-webm');
+      [[webm, 'video/webm'], [video.getAttribute('data-mp4'), 'video/mp4']].forEach(function (pair) {
+        if (!pair[0]) return;
+        var source = document.createElement('source');
+        source.src = pair[0]; source.type = pair[1];
+        video.appendChild(source);
+      });
+      video.load();
+    }
+    function play() { var p = video.play(); if (p && typeof p.catch === 'function') p.catch(function () {}); }
+    var near = false;
+    new IntersectionObserver(function (entries) {
+      near = entries[entries.length - 1].isIntersecting;
+      if (near && !still.matches) { if (!ready) attach(); play(); } else video.pause();
+    }, { rootMargin: '200px 0px' }).observe(video);
+    if (typeof still.addEventListener === 'function') still.addEventListener('change', function () { if (still.matches) video.pause(); else if (near) play(); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-kc-next-video]'), initCardVideo);
 
   // "Keep exploring" cards (every layout, also a page without a cover).
   Array.prototype.forEach.call(document.querySelectorAll('[data-kc-next-card]'), function (card) { initCursor(card, { top: false }); });

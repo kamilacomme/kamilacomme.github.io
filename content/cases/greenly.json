@@ -76,6 +76,10 @@
               "fr": "Couverture du projet Workflow Claude : slides du workflow sur un fond vert clair.",
               "en": "Workflow Claude project cover: workflow slides on a light green background."
             }
+          },
+          "loop": {
+            "wide": "greenly-hero-wide",
+            "tall": "greenly-hero-tall"
           }
         },
         {

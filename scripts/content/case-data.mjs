@@ -42,7 +42,7 @@ export async function loadProjects() {
       const text = caseNext.locales[locale] ?? caseNext.locales.fr;
       locales[locale] = { title: text.title, accessibility: { card: text.label }, caseNext: { title: text.title, description: text.description, tags: text.tags } };
     }
-    return { id: caseNext.id, caseId: id, internal: true, image: caseNext.image, locales };
+    return { id: caseNext.id, caseId: id, internal: true, image: caseNext.image, nextVideo: caseNext.video, locales };
   });
   return [...projects, ...cards];
 }

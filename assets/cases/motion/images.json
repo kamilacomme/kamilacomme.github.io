@@ -14,6 +14,16 @@
       "mid": 0.87,
       "edge": true
     },
+    "motion-mobile-poster-surf": {
+      "width": 720,
+      "height": 1280,
+      "widths": [
+        640,
+        720
+      ],
+      "top": 0.41,
+      "mid": 0.48
+    },
     "motion-mobile-poster-tour-de-parole": {
       "width": 720,
       "height": 1280,
@@ -21,8 +31,8 @@
         640,
         720
       ],
-      "top": 0.9,
-      "mid": 0.74,
+      "top": 0.86,
+      "mid": 0.87,
       "edge": true
     },
     "motion-narratif-poster-inside-out": {
@@ -67,16 +77,6 @@
       "top": 0.94,
       "mid": 0.87,
       "edge": true
-    },
-    "motion-mobile-poster-surf": {
-      "width": 720,
-      "height": 1280,
-      "widths": [
-        640,
-        720
-      ],
-      "top": 0.41,
-      "mid": 0.41
     },
     "motion-reveal-photo-inside-out-horizontal": {
       "width": 1280,

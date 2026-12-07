@@ -7,25 +7,28 @@ const data = JSON.parse(await readFile(new URL('../../content/projects.json', im
 const about = JSON.parse(await readFile(new URL('../../content/about.json', import.meta.url), 'utf8'));
 const baseline = JSON.parse(await readFile(new URL('../../tests/baseline/content-inventory.json', import.meta.url), 'utf8'));
 const aboutBaseline = JSON.parse(await readFile(new URL('../../tests/phase-4/about-content-baseline.json', import.meta.url), 'utf8'));
-const expectedOrder = ['pilates', 'longread', 'tour-de-parole', 'inside-out', 'celimax', 'napoli'];
+const expectedOrder = ['jane', 'motion-design', 'claude', 'tour-de-parole', 'celimax', 'napoli']; // task 28: the six cards of the homepage
 const layouts = Object.keys(baseline.layouts);
 const locales = ['fr', 'en'];
-const ids = data.projects.map(({ id }) => id);
+// Task 28: a project that is not on the homepage may stay in the data when a case still names it in `next` (the draft case "example").
+const offHomepage = ['inside-out'];
+const ids = data.projects.map(({ id }) => id).filter(id => !offHomepage.includes(id));
 const aboutOrder = ['education', 'employer', 'readymag', 'behance', 'languages'];
 
 assert.equal(data.schemaVersion, 1, 'Unsupported project data schema');
 assert.deepEqual(data.canonicalOrder, expectedOrder, 'Canonical project order changed');
-assert.deepEqual(ids.sort(), [...expectedOrder].sort(), 'Project IDs must be exactly the six canonical IDs');
+assert.deepEqual(ids.sort(), [...expectedOrder].sort(), 'Project IDs must be exactly the six canonical IDs (task 28 order)');
 assert.equal(new Set(ids).size, expectedOrder.length, 'Project IDs must be unique');
 
-const byId = new Map(data.projects.map(project => [project.id, project]));
+const homeProjects = data.projects.filter(project => !offHomepage.includes(project.id));
+const byId = new Map(homeProjects.map(project => [project.id, project]));
 for (const asset of baseline.assetFiles) {
   const path = new URL(`../../${asset.path}`, import.meta.url);
   const [bytes, info] = await Promise.all([readFile(path), stat(path)]);
   assert.equal(info.size, asset.bytes, `${asset.path}: file size differs from frozen inventory`);
   assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256, `${asset.path}: SHA-256 differs from frozen inventory`);
 }
-for (const project of data.projects) {
+for (const project of homeProjects) {
   assert.ok(project.url, `${project.id}: URL is required`);
   assert.deepEqual(Object.keys(project.presentations).sort(), [...layouts].sort(), `${project.id}: presentation layouts are incomplete`);
   assert.deepEqual(Object.keys(project.locales).sort(), [...locales].sort(), `${project.id}: localized content is incomplete`);
@@ -82,7 +85,7 @@ for (const layout of layouts) for (const locale of locales) {
   }
 }
 
-for (const project of data.projects) {
+for (const project of homeProjects) {
   const baseSequence = baseline.mobileImageSequences[project.id] ?? [];
   assert.deepEqual(project.presentations.mobile.sequenceByLocale.fr ?? [], baseSequence, `${project.id}/fr: mobile image sequence differs from frozen inventory`);
   assert.deepEqual(project.presentations.mobile.sequenceByLocale.en ?? [], baseSequence.length ? [...baseSequence, ...baseSequence.slice(1)] : [], `${project.id}/en: existing localized sequence behavior changed`);

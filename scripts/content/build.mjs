@@ -107,8 +107,9 @@ async function renderCards(layout, locale) {
     const fields = {
       id,
       // A project whose card opens a case page of the site (`internal`, `caseId`) stays in the same tab; the others open in a new one.
-      url: project.internal ? `/cases/${project.caseId}/` : project.url,
-      targetAttr: project.internal ? '' : ' target="_blank"',
+      url: project.internal ? `${locale === 'fr' ? '' : '/en'}/cases/${project.caseId}/` : project.url,
+      // The desktop cards live in an iframe: an internal link must leave it (`_top`).
+      targetAttr: project.internal ? (layout === 'desktop' ? ' target="_top"' : '') : ' target="_blank"',
       relAttr: project.internal ? '' : ' rel="noopener noreferrer"',
       title: override.title ?? localized.title,
       description: override.description ?? localized.description,

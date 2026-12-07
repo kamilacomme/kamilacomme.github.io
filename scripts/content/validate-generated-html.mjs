@@ -120,7 +120,7 @@ export function validateTicketCSS(css, label = 'ticket CSS') {
     ['--ticket-outer-radius', '8px'],
     ['--ticket-panel-radius', '4px'],
     ['--ticket-media-radius', '4px'],
-    ['--ticket-panel-background', '#f2eef2'],
+    ['--ticket-panel-background', '#fff'], // task 28: white plate on desktop and tablet (was #f2eef2)
   ];
   for (const [name, value] of variables) {
     const declarations = [...css.matchAll(new RegExp(`${name}\\s*:\\s*([^;]+)`, 'gi'))];

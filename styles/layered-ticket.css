@@ -3,7 +3,7 @@
   --ticket-outer-radius: 8px;
   --ticket-panel-radius: 4px;
   --ticket-media-radius: 4px;
-  --ticket-panel-background: #f2eef2;
+  --ticket-panel-background: #fff;
   width: 1142px;
   height: 393.453px;
   flex: none;
@@ -103,6 +103,8 @@
   border-radius: inherit;
 }
 .ticket-image .media-layer.active { opacity: 1; }
+/* The still frame never fades out: the video fades in over it, so the ticket background cannot show through the crossfade. */
+.ticket-image img.media-layer:first-child { opacity: 1; }
 .ticket:focus-visible { outline: 4px solid var(--focus-ring, #222022); outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) {
   .ticket-image .media-layer { transition: none; }

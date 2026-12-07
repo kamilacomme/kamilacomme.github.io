@@ -115,7 +115,7 @@
             }
           ],
           "styleAssets": [
-            "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+            "assets/projets/bg/claude-wide.webp"
           ],
           "id": "claude"
         },
@@ -273,7 +273,7 @@
             }
           ],
           "styleAssets": [
-            "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+            "assets/projets/bg/claude-wide.webp"
           ],
           "id": "claude"
         },
@@ -959,14 +959,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none",
-              "poster": "assets/projets/card-jane-tall.webp"
+              "poster": "assets/projets/card-jane-wide.webp"
             }
           ],
           "styleAssets": [],
@@ -1111,14 +1111,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none",
-              "poster": "assets/projets/card-jane-tall.webp"
+              "poster": "assets/projets/card-jane-wide.webp"
             }
           ],
           "styleAssets": [],

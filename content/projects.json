@@ -104,14 +104,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/card-jane-tall.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/jane/jane-hero-tall.mp4",
+              "data-src": "assets/cases/jane/jane-hero-wide.mp4",
               "preload": "none",
-              "poster": "assets/projets/card-jane-tall.webp"
+              "poster": "assets/projets/card-jane-wide.webp"
             }
           ],
           "styleAssets": [],
@@ -122,7 +122,7 @@
           },
           "geometry": {
             "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 451",
+            "visual": "height:auto;aspect-ratio:360.879 / 245",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
@@ -244,13 +244,13 @@
             "en": []
           },
           "geometry": {
-            "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 203",
+            "card": "width:min(266px, 100%);height:auto",
+            "visual": "height:auto;aspect-ratio:266 / 157",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
             "barcodeTop": "auto",
-            "barcodeProfile": "wide"
+            "barcodeProfile": "narrow"
           }
         }
       }
@@ -313,7 +313,7 @@
             }
           ],
           "styleAssets": [
-            "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+            "assets/projets/bg/claude-wide.webp"
           ]
         },
         "tablet-portrait": {
@@ -368,7 +368,7 @@
           },
           "geometry": {
             "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 237",
+            "visual": "height:auto;aspect-ratio:360.879 / 245",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
@@ -507,13 +507,13 @@
             "en": []
           },
           "geometry": {
-            "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 192.5",
+            "card": "width:min(266px, 100%);height:auto",
+            "visual": "height:auto;aspect-ratio:266 / 157",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
             "barcodeTop": "auto",
-            "barcodeProfile": "wide"
+            "barcodeProfile": "narrow"
           }
         }
       },
@@ -660,7 +660,7 @@
           },
           "geometry": {
             "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 203",
+            "visual": "height:auto;aspect-ratio:360.879 / 245",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
@@ -833,13 +833,13 @@
             "en": []
           },
           "geometry": {
-            "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 203",
+            "card": "width:min(266px, 100%);height:auto",
+            "visual": "height:auto;aspect-ratio:266 / 157",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
             "barcodeTop": "auto",
-            "barcodeProfile": "wide"
+            "barcodeProfile": "narrow"
           }
         }
       }

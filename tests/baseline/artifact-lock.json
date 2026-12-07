@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "originalCommit": "d8a37314ed7d2265f3f949c9e048b5e2beadfc20",
   "files": {
-    "tests/baseline/content-inventory.json": "9a5677064f6406dc67404a01753a9fe020a42d97c76f4121775a7a6a1b5e4478",
+    "tests/baseline/content-inventory.json": "8846fda982e1b4aae0741fe98f2b5c14e1d221e0ee46ff44d94bd9bce5aa6ef6",
     "tests/baseline/performance/en-desktop-1.html": "7c91543063dcebef466e37820f59763d1cde69d53add93edaaecfa8fc4d64deb",
     "tests/baseline/performance/en-desktop-1.json": "042320b06f6c8ad768d43f072b77ec58caf7a085bae546d33c33b1480303063e",
     "tests/baseline/performance/en-desktop-2.html": "b199b6a0673c01d2335da617f8dc32a803b9197f65365c704f428582af58063a",

@@ -57,7 +57,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "src": "assets/projets/card-jane-wide.webp",
               "loading": "eager"
             },
             {
@@ -74,7 +74,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "src": "assets/projets/card-jane-tall.webp",
               "loading": "lazy"
             },
             {
@@ -89,7 +89,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "src": "assets/projets/card-jane-tall.webp",
               "loading": "lazy"
             },
             {
@@ -104,14 +104,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
+              "src": "assets/projets/card-jane-tall.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
               "data-src": "assets/cases/jane/jane-hero-tall.mp4",
               "preload": "none",
-              "poster": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp"
+              "poster": "assets/projets/card-jane-tall.webp"
             }
           ],
           "styleAssets": [],
@@ -180,7 +180,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "src": "assets/projets/card-motion-design.webp",
               "loading": "eager"
             },
             {
@@ -197,7 +197,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "src": "assets/projets/card-motion-design.webp",
               "loading": "lazy"
             },
             {
@@ -212,7 +212,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "src": "assets/projets/card-motion-design.webp",
               "loading": "lazy"
             },
             {
@@ -227,14 +227,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+              "src": "assets/projets/card-motion-design.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
               "data-src": "assets/cases/motion/hero-loop-wide.mp4",
               "preload": "none",
-              "poster": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp"
+              "poster": "assets/projets/card-motion-design.webp"
             }
           ],
           "styleAssets": [],
@@ -303,7 +303,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "src": "assets/projets/card-claude.webp",
               "loading": "eager"
             },
             {
@@ -320,7 +320,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "src": "assets/projets/card-claude.webp",
               "loading": "lazy"
             },
             {
@@ -335,7 +335,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "src": "assets/projets/card-claude.webp",
               "loading": "lazy"
             },
             {
@@ -350,14 +350,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+              "src": "assets/projets/card-claude.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
               "data-src": "assets/cases/greenly/greenly-hero-wide.mp4",
               "preload": "none",
-              "poster": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp"
+              "poster": "assets/projets/card-claude.webp"
             }
           ],
           "styleAssets": [],
@@ -381,6 +381,7 @@
     {
       "id": "tour-de-parole",
       "url": "https://www.behance.net/gallery/256783201/Tour-de-parole-Negotiation-school-for-GenZ",
+      "image": "assets/projets/opt/p3-bg.webp",
       "locales": {
         "fr": {
           "title": "Tour de parole",
@@ -442,29 +443,29 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p3-bg.webp",
+              "src": "assets/projets/card-tour-de-parole.webp",
               "loading": "eager"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "data-src": "assets/projets/tour-de-parole.mp4",
               "preload": "none"
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/tdp.webp"
+            "assets/projets/bg/tdp-wide.webp"
           ]
         },
         "tablet-portrait": {
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p3-bg.webp",
+              "src": "assets/projets/card-tour-de-parole.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "data-src": "assets/projets/tour-de-parole.mp4",
               "preload": "none"
             }
           ],
@@ -474,12 +475,12 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p3-bg.webp",
+              "src": "assets/projets/card-tour-de-parole.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "data-src": "assets/projets/tour-de-parole.mp4",
               "preload": "none"
             }
           ],
@@ -489,14 +490,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p3-bg.webp",
+              "src": "assets/projets/card-tour-de-parole.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
-              "data-src": "assets/cases/tour-de-parole/tour-de-parole-card.mp4",
+              "data-src": "assets/projets/tour-de-parole.mp4",
               "preload": "none",
-              "poster": "assets/projets/opt/p3-bg.webp"
+              "poster": "assets/projets/card-tour-de-parole.webp"
             }
           ],
           "styleAssets": [],
@@ -507,7 +508,7 @@
           },
           "geometry": {
             "card": "width:min(360.879px, 100%);height:auto",
-            "visual": "height:auto;aspect-ratio:360.879 / 241",
+            "visual": "height:auto;aspect-ratio:360.879 / 192.5",
             "title": "position:relative;left:auto;top:auto;width:100%;margin:24px 0 8px",
             "description": "position:relative;left:auto;top:auto;width:100%;height:auto;margin:0",
             "categories": "position:relative;left:auto;top:auto;margin-top:24px",
@@ -594,7 +595,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
+              "src": "assets/projets/card-celimax.webp",
               "loading": "eager"
             },
             {
@@ -604,14 +605,14 @@
             }
           ],
           "styleAssets": [
-            "assets/projets/bg/celimax.webp"
+            "assets/projets/bg/celimax-wide.webp"
           ]
         },
         "tablet-portrait": {
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
+              "src": "assets/projets/card-celimax.webp",
               "loading": "lazy"
             },
             {
@@ -626,7 +627,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
+              "src": "assets/projets/card-celimax.webp",
               "loading": "lazy"
             },
             {
@@ -641,14 +642,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p6-bg.webp",
+              "src": "assets/projets/card-celimax.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
               "data-src": "assets/projets/celimax.mp4",
               "preload": "none",
-              "poster": "assets/projets/opt/p6-bg.webp"
+              "poster": "assets/projets/card-celimax.webp"
             }
           ],
           "styleAssets": [],
@@ -672,6 +673,7 @@
     {
       "id": "napoli",
       "url": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding",
+      "image": "assets/projets/opt/p2-a.webp",
       "locales": {
         "fr": {
           "title": "Napoli",
@@ -767,7 +769,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
+              "src": "assets/projets/card-napoli.webp",
               "loading": "eager"
             },
             {
@@ -784,7 +786,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
+              "src": "assets/projets/card-napoli.webp",
               "loading": "lazy"
             },
             {
@@ -799,7 +801,7 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
+              "src": "assets/projets/card-napoli.webp",
               "loading": "lazy"
             },
             {
@@ -814,14 +816,14 @@
           "media": [
             {
               "element": "img",
-              "src": "assets/projets/opt/p2-a.webp",
+              "src": "assets/projets/card-napoli.webp",
               "loading": "lazy"
             },
             {
               "element": "video",
               "data-src": "assets/projets/napoli.mp4",
               "preload": "none",
-              "poster": "assets/projets/opt/p2-a.webp"
+              "poster": "assets/projets/card-napoli.webp"
             }
           ],
           "styleAssets": [],

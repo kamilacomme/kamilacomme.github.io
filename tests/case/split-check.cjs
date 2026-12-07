@@ -225,7 +225,7 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   check(n.titleSize === (deskProfile ? 40 : 32), `${at}: next heading ${n.titleSize}px (${deskProfile ? 40 : 32})`);
   // Task 13: three cards on a desktop (from 1100px, not a phone), two below 1100px (the third is not shown).
   const wantCards = w >= 1100 && !phone ? 3 : 2;
-  check(n.cards.length === wantCards && n.cards.every(c => c.tag === 'A' && c.links === 0 && c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/(www\.behance\.net|www\.youtube\.com)\//.test(c.href) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
+  check(n.cards.length === wantCards && n.cards.every(c => c.tag === 'A' && c.links === 0 && (/^\/(en\/)?cases\/[a-z-]+\/$/.test(c.href) ? c.target !== '_blank' : (c.target === '_blank' && /noopener/.test(c.rel) && /^https:\/\/(www\.behance\.net|www\.youtube\.com)\//.test(c.href))) && c.label && c.alt === ''), `${at}: next cards are not single links like the tickets ${JSON.stringify(n.cards.map(c => [c.tag, c.links, c.target, c.rel, c.href, c.label]))}`);
   check(n.cards.every(c => near(c.mediaW / c.mediaH, 4 / 3, 0.01) && c.radius === '4px' && c.imgFit === 'cover'), `${at}: next photos are not 4:3 with radius 4 ${JSON.stringify(n.cards.map(c => [c.mediaW, c.mediaH, c.radius]))}`);
   const run = 16; // task 13: the description is Body 16 on every width
   check(n.cards.every(c => c.nameSize === (deskProfile ? 32 : 24) && c.name), `${at}: next name sizes ${JSON.stringify(n.cards.map(c => c.nameSize))}`);
@@ -237,9 +237,9 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   check(n.cards.every(c => c.desc && c.desc.size === run && c.desc.top >= c.desc.nameBottom - 1), `${at}: next description ${JSON.stringify(n.cards.map(c => c.desc && [c.desc.size, c.desc.top - c.desc.nameBottom]))} (${run}px under the name)`);
   const fr = lang === 'fr';
   const want = [
+    [fr ? ['Claude', 'Design system', 'Google Slides'] : ['Claude', 'Design system', 'Google Slides'], 'Workflow Claude', fr ? 'Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.' : 'A documented Claude workflow to redesign or build Google Slides presentations.'],
+    [fr ? ['After Effects', 'Animation d\'interface', 'Animation web'] : ['After Effects', 'Interface animation', 'Web animation'], 'Motion design', fr ? 'Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.' : 'Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.'],
     [fr ? ['UX/UI design', 'Identité complète', 'Design produit'] : ['UX/UI design', 'Full identity', 'Product design'], 'Tour de parole', fr ? 'Une école en ligne qui apprend aux jeunes à négocier un salaire, un tarif ou un entretien, de manière ludique.' : 'An online school that teaches young people to negotiate salaries, rates and interviews through play.'],
-    [fr ? ['Identité de marque', 'Web design', 'Design graphique'] : ['Brand identity', 'Web design', 'Graphic design'], 'Napoli caffè', fr ? 'Un vrai bout d’Italie ouvert à Montreuil, entre focaccias, pâtisseries italiennes et espresso napolitain.' : 'An authentic taste of Italy in Montreuil: focaccia, Italian pastries and Neapolitan espresso.'],
-    [fr ? ['Motion design', 'Direction créative', 'Storyboard'] : ['Motion design', 'Creative direction', 'Storyboard'], 'Inside out', fr ? 'Un motion sur la santé mentale : l’anxiété sociale et le sentiment d’être submergé.' : 'A motion design piece about mental health: social anxiety and feeling overwhelmed.'],
   ];
   const norm = x => x.replace(/\s+/g, ' ').trim();
   check(n.cards.every((c, i) => JSON.stringify(c.tags.map(t => norm(t.text))) === JSON.stringify(want[i][0]) && norm(c.name.replace(/\u00a0/g, ' ')) === want[i][1] && norm(c.desc.text) === want[i][2]), `${at}: next data ${JSON.stringify(n.cards.map(c => [c.name, c.tags.map(t => t.text), c.desc && c.desc.text]))}`);

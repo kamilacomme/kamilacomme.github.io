@@ -1031,7 +1031,7 @@ test('Jane: the outcome is six rows "name | text" and no cards or tables of the 
 test('next: two or three project ids, validated and found in content/projects.json', async () => {
   const { nextErrors, loadProjects } = await import('../../scripts/content/case-data.mjs');
   const projects = await loadProjects();
-  assert.deepEqual(jane.next, ['tour-de-parole', 'napoli', 'inside-out']);
+  assert.deepEqual(jane.next, ['greenly', 'motion', 'tour-de-parole']);
   assert.deepEqual(validateCaseFormat(jane, { id: 'jane' }), []);
   assert.deepEqual(nextErrors(jane, projects), []);
   for (const bad of [['napoli'], ['napoli', 'napoli'], ['napoli', 'tour-de-parole', 'pilates', 'celimax'], 'napoli', [1, 2], ['Napoli', 'x y']]) {
@@ -1171,8 +1171,8 @@ test('task 11: the cards of "keep exploring" have their own fields in content/pr
     assert.ok(card.title && card.description && card.tags.length === 3, `${id}/${locale}`);
   }
   const broken = structuredClone(projects);
-  delete broken.find(p => p.id === 'napoli').locales.en.caseNext.description;
-  assert.ok(nextErrors(jane, broken).some(e => e.includes('napoli') && e.includes('caseNext')));
+  delete broken.find(p => p.id === 'tour-de-parole').locales.en.caseNext.description;
+  assert.ok(nextErrors(jane, broken).some(e => e.includes('tour-de-parole') && e.includes('caseNext')));
 });
 
 // Task 13 (2026-12-04): `follows` and `closing`.

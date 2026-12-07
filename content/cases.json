@@ -39,9 +39,9 @@
             "title": "Trouve ta Jane",
             "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
             "tags": [
-              "Identité de marque",
-              "Design produit",
-              "Direction artistique"
+              "IA générative",
+              "Direction artistique",
+              "Identité de marque"
             ],
             "label": "Voir le projet Trouve ta Jane"
           },
@@ -49,12 +49,16 @@
             "title": "Trouve ta Jane",
             "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
             "tags": [
-              "Brand identity",
-              "Product design",
-              "Art direction"
+              "Generative AI",
+              "Art direction",
+              "Brand identity"
             ],
             "label": "View the Trouve ta Jane project"
           }
+        },
+        "video": {
+          "webm": "assets/cases/jane/jane-hero-wide.webm",
+          "mp4": "assets/cases/jane/jane-hero-wide.mp4"
         }
       }
     },
@@ -72,7 +76,74 @@
       "file": "cases/greenly.json",
       "layout": "split",
       "status": "publish",
-      "robots": "index, follow"
+      "robots": "index, follow",
+      "caseNext": {
+        "id": "greenly",
+        "image": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
+        "locales": {
+          "fr": {
+            "title": "Workflow Claude",
+            "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
+            "tags": [
+              "Claude",
+              "Design system",
+              "Google Slides"
+            ],
+            "label": "Voir le projet Workflow Claude"
+          },
+          "en": {
+            "title": "Workflow Claude",
+            "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
+            "tags": [
+              "Claude",
+              "Design system",
+              "Google Slides"
+            ],
+            "label": "View the Workflow Claude project"
+          }
+        },
+        "video": {
+          "webm": "assets/cases/greenly/greenly-card.webm",
+          "mp4": "assets/cases/greenly/greenly-card.mp4"
+        }
+      }
+    },
+    {
+      "id": "motion",
+      "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; published in task 27.",
+      "file": "cases/motion.json",
+      "layout": "split",
+      "status": "publish",
+      "robots": "index, follow",
+      "caseNext": {
+        "id": "motion",
+        "image": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
+        "locales": {
+          "fr": {
+            "title": "Motion design",
+            "description": "Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.",
+            "tags": [
+              "After Effects",
+              "Animation d'interface",
+              "Animation web"
+            ],
+            "label": "Voir le projet Motion design"
+          },
+          "en": {
+            "title": "Motion design",
+            "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
+            "tags": [
+              "After Effects",
+              "Interface animation",
+              "Web animation"
+            ],
+            "label": "View the Motion design project"
+          }
+        },
+        "video": {
+          "mp4": "assets/cases/motion/hero-loop-wide.mp4"
+        }
+      }
     }
   ]
 }

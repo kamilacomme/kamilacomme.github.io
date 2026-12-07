@@ -41,7 +41,7 @@
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
@@ -56,11 +56,13 @@
   display: grid;
   grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
   column-gap: var(--space-2);
-  padding-block: var(--space-1);
-  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--kc-case-gap-row);
+  align-items: first baseline;
 }
-.kc-case-anat-rows > .kc-case-anat-row:last-child,
-.kc-case-anat-extra > .kc-case-anat-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+/* Lines only between neighbouring rows (task 16): none above the first row, none under the last. The rows and the extra rows of the
+   window are one list, so the first extra row also gets its line. */
+.kc-case-anat-row + .kc-case-anat-row,
+.kc-case-anat-rows + .kc-case-anat-extra > .kc-case-anat-row:first-child { border-top: 1px solid var(--border-subtle); }
 .kc-case-anat-name,
 .kc-case-anat-value { margin: 0; text-wrap: pretty; hyphens: manual; }
 .kc-case-anat-name { font-family: var(--font-body); font-size: var(--kc-type-body); line-height: var(--kc-case-caption-line); color: var(--text-muted); }
@@ -68,6 +70,13 @@
 /* A value is one to three short lines: balanced, so no line is left with one word. WebKit's `pretty` leaves "accent" alone on the last line of
    "5600 K backlight and a controlled side accent" at 320px (task 14); balance keeps the same number of lines. */
 .kc-case-anat-value { text-wrap: balance; }
+/* The name and the value of a row: cut to the cap height and the baseline, so the line is --kc-case-gap-row from the letters on both sides (task 19); the first and the last row have no space at the outer edge. */
+@supports (text-box: trim-both cap alphabetic) {
+  .kc-case-anat-name, .kc-case-anat-value { text-box: trim-both cap alphabetic; }
+}
+@supports not (text-box: trim-both cap alphabetic) {
+  .kc-case-anat-name, .kc-case-anat-value { margin-block: -0.437em -0.475em; }
+}
 .kc-case-anat-rows + .kc-drawer-row { margin-top: var(--space-3); }
 .kc-case-anat-col[data-kc-fit] > .kc-drawer-row { margin-top: auto; }
 .kc-case-anat-col[data-kc-fit] > .kc-case-anat-rows { margin-bottom: var(--space-3); }

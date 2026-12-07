@@ -116,23 +116,16 @@ const WORDS = { fr: { name: 'Avant / Après', before: 'Avant', after: 'Après', 
     step('accordion');
     const rows = () => page.evaluate(() => [...document.querySelectorAll('.kc-ai [data-kc-acc-item]')].map(item => { const b = item.querySelector('button'); return { fold: !!b, open: b?.getAttribute('aria-expanded') === 'true', shown: !item.querySelector('[data-kc-acc-panel]').hidden, h: b?.getBoundingClientRect().height ?? null }; }));
     let state = await rows();
-    if (layout === 'C') {
-      ok(state.every(r => r.fold && !r.open && !r.shown && r.h >= 44), `rows at start ${JSON.stringify(state.slice(0, 2))}`);
-      const button = page.locator('.kc-ai [data-kc-acc-head] button');
-      await button.nth(0).click(); await button.nth(1).focus(); await page.keyboard.press('Enter');
-      state = await rows(); ok(state[0].open && state[0].shown && state[1].open && state[1].shown && !state.slice(2).some(r => r.open), `click and Enter, rows independent ${JSON.stringify(state.slice(0, 3))}`);
-      await page.keyboard.press('Enter'); state = await rows(); ok(state[0].shown && !state[1].shown, 'Enter closes its own row only');
-    } else {
-      ok(state.every(r => !r.fold && r.shown), 'side by side every text must stand open');
-    }
-    // Change the width C ↔ B and back: the rows follow, the open one stays open.
+    // Task 10 (Kamila 2026-12-05): Problem and Method stand open as text on every screen, a phone included; there are no folding rows in the episode.
+    ok(state.every(r => !r.fold && r.shown), `every text must stand open at ${w}px ${JSON.stringify(state.slice(0, 2))}`);
+    // Change the width: the texts stay open.
     const other = layout === 'C' ? [900, h] : [600, h];
     await page.setViewportSize({ width: other[0], height: other[1] }); await page.waitForTimeout(250); await frames(page);
     state = await rows();
-    ok(layout === 'C' ? state.every(r => !r.fold && r.shown) : state.every(r => r.fold && !r.shown), `after ${other[0]}px: ${JSON.stringify(state.slice(0, 2))}`);
+    ok(state.every(r => !r.fold && r.shown), `after ${other[0]}px: ${JSON.stringify(state.slice(0, 2))}`);
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(250); await frames(page);
     state = await rows();
-    ok(layout === 'C' ? state[0].fold && state[0].shown && !state[1].shown : state.every(r => !r.fold && r.shown), `back at ${w}px: ${JSON.stringify(state.slice(0, 2))}`);
+    ok(state.every(r => !r.fold && r.shown), `back at ${w}px: ${JSON.stringify(state.slice(0, 2))}`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok(overflow <= 0, `overflow after the width changes ${overflow}px`);
 

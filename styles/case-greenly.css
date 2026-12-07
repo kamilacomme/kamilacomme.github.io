@@ -1,60 +1,7 @@
-/* Greenly case (2026-12-04, Kamila's review in the lab "greenly-lab-04-12"): the stylesheet of the one case that is mostly text. Loaded only by
-   that page (scripts/content/build.mjs). Whatever should apply to every case is in the shared files (case-next.css, case-compare.css,
-   case-blocks.css, scripts/case/side.js); what is here is a decision about this page, or a rule of the shared files that Kamila has not yet
-   moved there (marked "to move").
-   - The numbers are part of the headings ("01. Le projet", "1.1 Une slide…": `numbering` in the case file, scripts/content/case-render.mjs).
-   - Cover: the title is two lines on a desktop, the title and the description do not run to the edge of the column.
-   - A grey panel behind the fixed column (the grid line after the 4th column): on grey stands white (the tags, the current chapter).
-   - Pairs "heading + description", the lone text on the right (moved: "The Pair Rule" in styles/case-content.css and DESIGN.md).
-   - An outline on light photos (the edge is measured when the images are built: assets/cases/<id>/images.json, `edge`). */
-
-/* ---------- Cover ---------- */
-:root[data-kc-profile="desktop"] .kc-case-title-line { display: block; white-space: nowrap; }
-:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero .kc-case-title,
-:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-desc { max-inline-size: min(90%, 24rem); } /* 24rem = the right edge of the third tag on 1280 and wider */
-
-/* ---------- Grey panel behind the fixed column (desktop, split) ----------
-   It ends on the grid line: the right edge of the 4th column (gutter + 4 columns + 3 gaps = gutter + side - gap). The content on its right keeps its place.
-   It leaves with the column (side.js sets --kc-side-lift), so it never covers "keep exploring" or the Footer. */
-@media (min-width: 1100px) {
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] { --kc-split-edge: calc(var(--kc-split-gutter) + var(--kc-split-side) - var(--kc-case-column-gap)); }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] body::before {
-    content: "";
-    position: fixed;
-    z-index: 30; /* under the fixed column (40) and the Navbar (500) */
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--kc-split-edge);
-    background: var(--neutral-200);
-    transform: translateY(var(--kc-side-lift, 0px));
-    pointer-events: none;
-  }
-  /* On grey stands white. */
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text .kc-case-tags > li { background: var(--white); }
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-side-link[aria-current] { background-color: var(--white); }
-}
-
-/* ---------- Light photos ----------
-   An outline only for a photo whose edge is nearly white (`data-edge="light"`, measured when the images are built), on the white page: a
-   --neutral-400 outline of 1px. A photo with a coloured edge (the cover) has none (Kamila, 2026-12-04). */
-.kc-case-frame > img[data-edge="light"], .kc-case-hero-media img[data-edge="light"] { outline: 1px solid var(--neutral-400); outline-offset: -1px; }
-
-/* ---------- Headings ----------
-   Titles inside a chapter are one step under the chapter title (32, phone 24). Cut to the cap height above and the baseline below, so that
-   a spacing token is the visible distance (heading to its text 24, heading to what it heads 48). */
-.kc-case-subhead, .kc-case-ttable-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-subhead, :root[data-kc-profile="mobile"] .kc-case-ttable-title { font-size: var(--kc-type-project-mobile); }
-@supports (text-box: trim-both cap alphabetic) {
-  .kc-case-subhead, .kc-case-stat-title, .kc-case-ttable-title { text-box: trim-both cap alphabetic; }
-  .kc-case-block--subheading + .kc-case-block--text-6 .kc-case-text:first-child,
-  .kc-case-block--subheading + .kc-case-block--principles-list .kc-case-principle:first-child .kc-case-principle-title { text-box: trim-start cap alphabetic; }
-  .kc-case-stat > .kc-case-stat-title + :is(.kc-case-bars, .kc-case-figures) { margin-top: 0; }
-}
-/* A heading without a description stands as far from what it heads as a pair does: 48 (the intro step), not 24. */
-.kc-case-block--subheading:not(:has(+ .kc-case-block--text-6)) { margin-bottom: calc(var(--kc-case-gap-intro) - var(--kc-case-gap-frame)); }
-/* 5.1: the heading of a "title + table" is not wider than 90% of its 6 columns. */
-@container kc-chapter (min-width: 40rem) { .kc-case-ttable-title { max-inline-size: 90%; } }
+/* Greenly case: blocks that no other case has (stat-bars, stat-grid, code-box and the figure grid of "Deck de référence"). Loaded only by that page
+   (scripts/content/build.mjs). Everything that applies to more than one case is in the shared files (task 19, Kamila 2026-12-06: one base for
+   every case; check: npm run case:shared-check). Moved to the shared files: the cover column, the panel behind it, the outline of light photos,
+   the trimmed headings, the end of the scroll. */
 
 /* ---------- "Deck de référence" (the pair rule itself moved to styles/case-content.css and DESIGN.md, "The Pair Rule") ----------
    Tablet, chapter container from 40rem: the description is part of the block and stands at the right of the title. A desktop and a narrow container keep the stack. */
@@ -62,6 +9,7 @@
   /* 8.2 "Deck de référence": the description is part of the block and stands at the right of the title, the figures on the next row */
   :root[data-kc-profile="tablet"] .kc-case-stat > .kc-case-stat-title { grid-column: 1 / span 6; grid-row: 1; }
   :root[data-kc-profile="tablet"] .kc-case-stat > .kc-case-stat-desc { grid-column: 7 / span 6; grid-row: 1; margin: 0; }
+  :root[data-kc-profile="tablet"] .kc-case-stat { align-items: first baseline; } /* the heading and its description on one first baseline (task 19) */
   :root[data-kc-profile="tablet"] .kc-case-stat > .kc-case-stat-desc ~ :is(.kc-case-figures, .kc-case-bars) { grid-row: 2; margin-top: 0; } /* 24 between the rows: the block's row-gap */
 }
 .kc-case-stat > .kc-case-stat-desc { text-box: trim-start cap alphabetic; }
@@ -73,10 +21,8 @@
 .kc-case-figures > .kc-case-figure { background: var(--surface-muted); }
 .kc-case-figures > .kc-case-figure--photo { position: relative; display: block; overflow: hidden; padding: 0; min-block-size: 8rem; background: var(--neutral-400); }
 .kc-case-figure--photo > img { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-
-/* ---------- The end of the scroll ----------
-   The last block ends one page margin above "keep exploring" or the Footer, so that as the Footer comes up its bottom meets the bottom line of
-   the contents list of the fixed column (that column stands one page margin above the window's bottom edge). */
-@media (min-width: 1100px) {
-  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapters:not(:has(+ .kc-case-next)) > .kc-case-chapter:last-child { padding-bottom: var(--kc-split-gutter); }
-}
+/* Portrait version (data `photo.art.vertical`): on a phone (profile mobile, window under 500px, the tile is under about 230px wide, narrower than the horizontal photo
+   needs); from 500px the tile is wide enough for the horizontal photo, which stays. */
+.kc-case-figure--photo > .kc-case-photo-v { display: none; }
+:root[data-kc-profile="mobile"] .kc-case-figure--photo > .kc-case-photo-v { display: block; }
+:root[data-kc-profile="mobile"] .kc-case-figure--photo > .kc-case-photo-h { display: none; }

@@ -10,12 +10,8 @@ const UI = {
   en: { menu: 'Chapters', next: 'Continue exploring.', view: 'View', contents: 'Contents', projects: 'All projects', top: 'Back to top', hire: 'Hire me' },
 };
 
-// The row of AI episodes on a desktop is a carousel (task 7e): the words for assistive technology (nothing is shown on screen).
-const EPISODES = {
-  fr: { role: 'carrousel', name: 'Épisodes', prev: 'Épisode précédent', next: 'Épisode suivant', status: 'Épisode {n} sur {m}' },
-  en: { role: 'carousel', name: 'Episodes', prev: 'Previous episode', next: 'Next episode', status: 'Episode {n} of {m}' },
-};
-const ARROW = d => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+// The name of the group of AI episodes (the label of the tab list, for assistive technology).
+const EPISODES = { fr: { name: 'Épisodes' }, en: { name: 'Episodes' } };
 
 export const chapterAnchor = id => `chapter-${id}`;
 
@@ -39,16 +35,21 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
   const menuIndex = data.chapters.findIndex(chapter => chapter.blocks.some(block => block.type === 'chapter-menu'));
   const listed = menuIndex >= 0 ? data.chapters.slice(menuIndex + 1) : [];
 
-  // `numbering: "chapters"` (Greenly, 2026-12-04): the cover's chapter is chapter 01 like the others, the number stands in the headings
-  // ("01. Le projet", "1.1 Une slide…") and in the contents list, which has no "00". Without it the cover is "00" and headings have no number.
-  const numbered = data.numbering === 'chapters';
+  // `numbering` (docs/case-format.md): without it the cover is "00" and headings have no number (Jane). With "all" or "chapters" the cover's
+  // chapter is chapter 01 like the others and the contents list has no "00". "all": the number stands in the headings ("01. Le projet",
+  // "1.1 Une slide…", Greenly, 2026-12-04). "chapters": only the chapter titles are numbered, in a muted element of their own, and the
+  // subheadings have no number (2026-12-05).
+  const numbered = data.numbering === 'all' || data.numbering === 'chapters';
+  const subNumbered = data.numbering === 'all';
   const numberOf = i => String(i).padStart(2, '0');
-  const chapterNo = i => numberOf(numbered ? i + 1 : i);
+  // A chapter marked `unnumbered` (the cover of Motion, task 21) takes no number and stays out of the contents list; the next chapter is 01.
+  const skipped = i => data.chapters[i]?.unnumbered === true;
+  const chapterNo = i => numberOf(numbered ? i + 1 - data.chapters.slice(0, i).filter((_, k) => skipped(k)).length : i);
   const NUMBERED_HEADINGS = ['subheading', 'title-table', 'stat-bars', 'stat-grid'];
   // The chapter list of the fixed column: plain links to every chapter, the cover's chapter first ("00").
   const sideNav = !split ? '' : `<nav class="kc-case-side-nav" aria-labelledby="kc-case-side-title" data-kc-side-nav>`
     + `<p class="kc-case-side-title" id="kc-case-side-title">${escapeText(ui.contents)}</p><ol class="kc-case-side-list">`
-    + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ t }) => t).map(({ c, t, i }) =>
+    + data.chapters.map((c, i) => ({ c, t: pick(c.title, locale), i })).filter(({ c, t }) => t && c.unnumbered !== true).map(({ c, t, i }) =>
       `<li><a class="kc-case-side-link" href="#${chapterAnchor(c.id)}" data-kc-side-link="${escapeAttribute(c.id)}"${t.lang ? ` lang="${t.lang}"` : ''}>`
       + `<span class="kc-case-side-num" aria-hidden="true">${chapterNo(i)}</span><span class="kc-case-side-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('')
     + `</ol></nav>`;
@@ -60,21 +61,26 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     let sub = 0;
     const hero = c.blocks.some(block => block.type === 'hero-reveal');
     const shown = c.blocks.filter(block => block.type !== 'chapter-menu');
-    const render = (block, extra, attrs = '') => {
+    // Which blocks belong together (task 20, docs/case-components.md "Distance between neighbouring blocks"): a short text (`text-6`) and the block after it
+    // form a group (48, phone 32), unless that block is a subheading, another `text-6` or a `chapter-intro` (those start something of their own).
+    // `follows: true` adds a bond the types cannot tell; `follows: false` cuts the bond the types give.
+    const bound = (prev, block) => block.follows === true || (block.follows !== false && prev?.type === 'text-6' && !['subheading', 'text-6', 'chapter-intro'].includes(block.type));
+    const render = (block, extra, attrs = '', prev = undefined) => {
       // Numbered cases: a heading of the block is "<chapter>.<n>" (the order of subheadings, table titles and figure titles in the chapter).
-      const num = numbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
+      const num = subNumbered && NUMBERED_HEADINGS.includes(block.type) ? `${index + 1}.${++sub}` : undefined;
       const inner = blocks[block.type]?.(block, data.meta, block.type === 'hero-reveal' ? { sideNav } : { ...extra, num }) ?? '';
       // `follows: true` (docs/case-format.md): the block belongs to the block above it and stands one group step away, not a block step.
-      return `<div class="kc-case-block kc-case-block--${block.type}${block.follows === true ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
+      return `<div class="kc-case-block kc-case-block--${block.type}${bound(prev, block) ? ' kc-case-block--follows' : ''}" data-kc-block="${block.type}"${attrs}>${inner}</div>`;
     };
     // Consecutive AI episodes stand in one group, two per row on a wide screen (styles/case-blocks.css, "ai-episode"),
     // with one limit for all their frames.
     const parts = [];
     for (let i = 0; i < shown.length;) {
-      if (shown[i].type !== 'ai-episode') { parts.push(render(shown[i])); i += 1; continue; }
+      if (shown[i].type !== 'ai-episode') { parts.push(render(shown[i], undefined, '', shown[i - 1])); i += 1; continue; }
       let end = i;
       while (shown[end]?.type === 'ai-episode') end += 1;
       const run = shown.slice(i, end);
+      const tied = bound(shown[i - 1], run[0]) ? ' kc-case-block--follows' : ''; // the group wrapper carries the bond of its first episode
       if (split && run.length >= 2) {
         // Layout "split": the episodes are four tabs below 1600px (one episode shown) and a 2 x 2 grid from 1600px
         // (scripts/case/ai-tabs.js, styles/case-split.css). The tab list is hidden and every episode is shown until the
@@ -84,22 +90,12 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
         const tabs = run.map((block, k) => ({ t: pick(block.title, locale), k })).filter(({ t }) => t).map(({ t, k }) =>
           `<button type="button" class="kc-case-ai-tab" role="tab" id="${base}-tab-${k + 1}" aria-controls="${base}-${k + 1}" aria-selected="false" tabindex="-1" data-kc-ai-tab>`
           + `<span class="kc-case-ai-tab-num" aria-hidden="true">${numberOf(k + 1)}</span><span${t.lang ? ` lang="${t.lang}"` : ''}>${escapeText(tieShortWords(t.text))}</span></button>`).join('');
-        parts.push(`<div class="kc-case-ai" data-kc-ai>`
+        parts.push(`<div class="kc-case-ai${tied}" data-kc-ai>`
           + `<div class="kc-case-ai-tabs" role="tablist" aria-label="${escapeAttribute(words.name)}" data-kc-ai-tablist hidden>${tabs}</div>`
           + `<div class="kc-case-ai-grid">\n${run.map((block, k) => render(block, { run }, ` id="${base}-${k + 1}" data-kc-ai-panel`)).join('\n')}\n</div></div>`);
-      } else if (run.length < 2) {
-        parts.push(`<div class="kc-case-episodes"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       } else {
-        // Two or more episodes: on a desktop one row that scrolls sideways (styles/case-blocks.css, "ai-episode"), by the
-        // behavior of the carousel (scripts/case/carousel.js). In every other layout the markup is the same group as before:
-        // the buttons stay hidden, nothing scrolls, and without the script all episodes are in the page in reading order.
-        const words = EPISODES[locale];
-        const id = `kc-case-episodes-${++groups}`;
-        const button = (key, d) => `<button type="button" class="kc-case-carousel-button" aria-controls="${id}" aria-label="${escapeAttribute(words[key])}" data-kc-carousel-${key}>${ARROW(d)}</button>`;
-        parts.push(`<div class="kc-case-episodes" role="group" aria-roledescription="${words.role}" aria-label="${escapeAttribute(words.name)}" data-kc-carousel>`
-          + `<div class="kc-case-carousel-controls" data-kc-carousel-controls hidden>${button('prev', 'M16 10H4M9 5l-5 5 5 5')}${button('next', 'M4 10h12M11 5l5 5-5 5')}</div>`
-          + `<div class="kc-case-episodes-grid" id="${id}" data-kc-carousel-track data-kc-carousel-tab>\n${run.map(block => render(block, { run }, ' data-kc-carousel-item')).join('\n')}\n</div>`
-          + `<p class="kc-case-visually-hidden" aria-live="polite" aria-atomic="true" data-kc-carousel-status data-template="${escapeAttribute(words.status)}"></p></div>`);
+        // The dock layout and the other layouts: one group, one episode per row on a narrow screen, two on a wide one (styles/case-blocks.css).
+        parts.push(`<div class="kc-case-episodes${tied}"><div class="kc-case-episodes-grid">\n${run.map(block => render(block, { run })).join('\n')}\n</div></div>`);
       }
       i = end;
     }
@@ -107,7 +103,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     // with a text of its own (a chapter-intro after the opening statement: Jane's "Le projet", task 11) shows its title
     // like any chapter, right before that text.
     const body = hero && shown.some(block => block.type === 'chapter-intro');
-    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, numbered ? `${chapterNo(index)}. ` : '');
+    const title = textNode(c.title, 'h2', ` class="kc-case-chapter-title${hero && !body ? ' kc-case-visually-hidden' : ''}" id="${anchor}-title"`, !numbered || c.unnumbered === true ? '' : subNumbered ? `${chapterNo(index)}. ` : `<span class="kc-case-chapter-num" aria-hidden="true">${chapterNo(index)}</span> `);
     // Heading order: the hero block carries the page h1, so the hero chapter's h2 follows it.
     if (hero) parts.splice(body ? shown.findIndex(block => block.type === 'chapter-intro') : 1, 0, title);
     const content = parts.join('\n');
@@ -123,7 +119,7 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
     const chapters = listed.map(c => ({ c, t: pick(c.title, locale) })).filter(({ t }) => t);
     const lang = t => (t.lang ? ` lang="${t.lang}"` : '');
     // The dock lists the chapters after the menu marker; in a numbered case they keep their number in the whole case.
-    const num = i => String(i + 1 + (numbered ? menuIndex + 1 : 0)).padStart(2, '0');
+    const num = i => String(i + 1 + (numbered ? menuIndex + 1 - data.chapters.slice(0, menuIndex + 1).filter(c => c.unnumbered === true).length : 0)).padStart(2, '0');
     const items = chapters.map(({ c, t }, i) => `<li><a class="kc-case-dock-link" href="#${chapterAnchor(c.id)}" data-kc-dock-link="${escapeAttribute(c.id)}"${lang(t)}>`
       + `<span class="kc-case-dock-num">${num(i)}</span><span class="kc-case-dock-name">${escapeText(tieShortWords(t.text))}</span></a></li>`).join('');
     const first = chapters[0];
@@ -145,12 +141,14 @@ export function renderCaseContent(data, locale, { escapeText, escapeAttribute, m
 
   // "Keep exploring" (task 9): two other projects before the Footer, outside the chapter container so that in the split layout it
   // takes all 12 columns. One card = one link, like the tickets of the homepage (new tab, noopener, the card's accessible name).
+  // Task 27: an optional silent loop over the photo of a card (`video` {webm?, mp4}; scripts/case/hero.js loads it only near the screen). The photo stays the poster and the fallback.
+  const nextVideo = video => !video ? '' : `<video class="kc-case-next-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"${video.zoom ? ` style="--kc-next-zoom:${Number(video.zoom)}"` : ''} data-kc-next-video${video.webm ? ` data-webm="/${escapeAttribute(video.webm)}"` : ''} data-mp4="/${escapeAttribute(video.mp4)}"></video>`;
   const next = !nextProjects.length ? '' : `\n<section class="kc-case-next" aria-labelledby="kc-case-next-title" data-kc-next>`
     + `<h2 class="kc-case-next-title" id="kc-case-next-title">${escapeText(ui.next)}</h2><ul class="kc-case-next-list">`
     // Task 11: up to three tags on the photo (top left, white plates), under it the name and the description of the card
     // (the fields `caseNext` of content/projects.json; the homepage keeps its own description and tags).
     + nextProjects.map(card => `<li><a class="kc-case-next-card" data-cursor-label="${escapeAttribute(ui.view)}" href="${escapeAttribute(card.href)}"${card.internal ? '' : ' target="_blank" rel="noopener noreferrer"'} tabindex="0" aria-label="${escapeAttribute(card.label)}" data-kc-next-card="${escapeAttribute(card.id)}">`
-      + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">`
+      + `<span class="kc-case-next-media"><img src="/${escapeAttribute(card.image.replace(/^\/+/, ''))}" alt="" loading="lazy" decoding="async">${nextVideo(card.video)}`
       + `<span class="kc-case-next-tags" aria-hidden="true">${card.tags.map(tag => `<span class="kc-case-plate kc-case-next-tag">${escapeText(tieShortWords(tag))}</span>`).join('')}</span></span>`
       + `<span class="kc-case-next-name">${escapeText(tieShortWords(card.title))}</span>${card.description ? `<span class="kc-case-next-desc">${escapeText(tieShortWords(card.description))}</span>` : ''}</a></li>`).join('')
     + `</ul></section>`;

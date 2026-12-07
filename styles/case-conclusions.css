@@ -12,21 +12,22 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
-/* The caption of a group: Body 16 Ink (not the Label level). */
+/* The name of a block (a group of a compare block, a track, the title of a cardset): the item level on a desktop and a tablet (24 / 20), the subheading level
+   on a phone (20), weight 600; the titles of its items are compact (16/600) under it (hierarchy of 2026-12-05). */
 .kc-case-group-label {
   margin: 0;
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  letter-spacing: var(--body-track);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-group);
+  line-height: var(--heading-line);
+  letter-spacing: var(--display-track);
   color: var(--text-default);
 }
 .kc-case-cardgrid, .kc-case-nrows, .kc-case-stages, .kc-case-compare-list, .kc-case-table {
@@ -42,15 +43,20 @@
 .kc-case-cardset-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-tablet);
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-group);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
-:root[data-kc-profile="mobile"] .kc-case-cardset-title { font-size: var(--kc-type-project-mobile); }
+/* The titles of the items inside a named block: compact (16/600, Ink). */
+/* The rule is structural (task 3): an item title is compact only when a group name stands above its items in the same block; an item title
+   with a text and no group name above it is an open item (--kc-case-h-item). A compare block always names its groups. */
+.kc-case-cardset:has(> .kc-case-cardset-title) .kc-case-item-title,
+.kc-case-compare-row > .kc-case-item-title,
+.kc-case-track:has(> .kc-case-group-label) .kc-case-stage-body > .kc-case-item-title { font-size: var(--kc-case-h-item-compact); }
 
 /* A card: a line above, 24px (phone 16) to the title, 16px from the title to the text. */
 .kc-case-card {
@@ -115,20 +121,17 @@
 .kc-case-card > .kc-case-nrow-num { margin-bottom: var(--space-1); }
 
 /* ---------- numbered-rows: one row per item ----------
-   A line above each row and under the last; 24px (compact and phone: 16px) above and below. The number in column 1, the
+   A line above each row; --kc-case-gap-row (16, task 19) above and below it, from the line to the letters. The number in column 1, the
    title in columns 2-6 and the text in 7-12 (from 73.5rem 7-10); under 40rem the title and the text stand one under the
    other (8px apart) in columns 2-4 of a phone / 2-9. */
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow {
   row-gap: var(--space-1);
-  padding: var(--space-3) 0;
+  padding: var(--kc-case-gap-row) 0;
   border-top: 1px solid var(--border-subtle);
+  align-items: first baseline; /* the number, the title and (from 40rem) the text stand on one first baseline */
 }
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow:first-child { border-top: 0; padding-top: 0; }
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow:last-child { padding-bottom: 0; }
-.kc-case-nrows[data-compact] > .kc-case-nrow { padding: var(--space-2) 0; }
-@container (max-width: 29.99rem) {
-  .kc-case-nrows:not([data-layout]) > .kc-case-nrow { padding: var(--space-2) 0; }
-}
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-nrow-num { grid-column: 1; grid-row: 1 / span 2; }
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-item-title { grid-column: 2 / -1; grid-row: 1; }
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 2 / -1; grid-row: 2; }
@@ -144,35 +147,31 @@
 @container (min-width: 73.5rem) {
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 7 / span 4; }
 }
-/* The compact view: the title is Body 16 Ink (a secondary item). */
-.kc-case-nrows[data-compact] .kc-case-item-title {
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  letter-spacing: var(--body-track);
-}
-/* The tops of the letters meet: the number and the title always (they stand in one row), the text from 40rem. Where the
-   browser has no text-box trim, a negative margin in em does the same (Figtree 1.2: -0.25em, Inter 1.6: -0.437em). */
+/* The compact view keeps the item level of the title (hierarchy of 2026-12-05; it used to be Body 16 regular). */
+/* The first baselines meet (task 19): the number and the title always (they stand in one row), the text from 40rem. The boxes are cut to the cap height above
+   and the baseline below (the number and the title above only while the text stands under them), so the line is --kc-case-gap-row from the letters on both sides.
+   Where the browser has no text-box trim, a negative margin in em does the same (Figtree 1.2: 0.25em, Inter 1.6: 0.437em above, 0.475em under). */
 @supports (text-box: trim-start cap alphabetic) {
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > :is(.kc-case-nrow-num, .kc-case-item-title) { text-box: trim-start cap alphabetic; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { text-box: trim-end cap alphabetic; }
   @container (min-width: 40rem) {
-    .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { text-box: trim-start cap alphabetic; }
+    .kc-case-nrows:not([data-layout]) > .kc-case-nrow > :is(.kc-case-nrow-num, .kc-case-item-title, .kc-case-text) { text-box: trim-both cap alphabetic; }
   }
 }
 @supports not (text-box: trim-start cap alphabetic) {
-  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-nrow-num,
-  .kc-case-nrows[data-compact] > .kc-case-nrow > .kc-case-item-title { margin-top: -0.437em; }
-  .kc-case-nrows:not([data-layout]):not([data-compact]) > .kc-case-nrow > .kc-case-item-title { margin-top: -0.25em; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-nrow-num { margin-top: -0.437em; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-item-title { margin-top: -0.25em; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { margin-bottom: -0.475em; }
   @container (min-width: 40rem) {
     .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { margin-top: -0.437em; }
+    .kc-case-nrows:not([data-layout]) > .kc-case-nrow > :is(.kc-case-nrow-num, .kc-case-item-title) { margin-bottom: -0.475em; }
   }
 }
 
 /* ---------- title-table: a title and a table ----------
    Under 40rem the title above, the table under it. From 40rem the title (Title level, like a chapter title) in columns 1-6
-   and the table in 7-12 (from 73.5rem 7-10); the top of the title meets the line above the first row. A row: a line above,
-   16px above and below, the last row also a line under it. The table is in ONE of two views, chosen for the whole table
+   and the table in 7-12 (from 73.5rem 7-10); the first baseline of the title meets the first baseline of the first row (task 19). A row: a line above,
+   --kc-case-gap-row above and below; no line above the first row, none under the last. The table is in ONE of two views, chosen for the whole table
    when the page is built (scripts/content/case-layout.mjs, tableMode):
    - "stacked" (data-stacked): the name (Slate) with the value (Ink) under it, at the left. Always on a phone, and for the
      whole table when a value is over 24 characters, or the longest name and value together are over 52, or "stacked": true;
@@ -184,17 +183,15 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
   hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-ttable-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-ttable-title { font-size: var(--kc-type-project-mobile); }
 .kc-case-table-row {
-  padding: var(--space-2) 0;
+  padding: var(--kc-case-gap-row) 0;
   border-top: 1px solid var(--border-subtle);
 }
 .kc-case-table-row:first-child { border-top: 0; padding-top: 0; }
@@ -212,13 +209,25 @@
 @container (min-width: 40rem) {
   .kc-case-ttable > .kc-case-ttable-title { grid-column: 1 / span 6; grid-row: 1; }
   .kc-case-ttable > .kc-case-table { grid-column: 7 / span 6; grid-row: 1; }
+  .kc-case-ttable:not([data-wide]) { align-items: first baseline; }
   @supports (text-box: trim-start cap alphabetic) {
-    .kc-case-ttable > .kc-case-ttable-title { text-box: trim-start cap alphabetic; }
+    .kc-case-ttable > .kc-case-ttable-title { text-box: trim-both cap alphabetic; }
   }
   @supports not (text-box: trim-start cap alphabetic) {
-    .kc-case-ttable > .kc-case-ttable-title { margin-top: -0.25em; }
+    .kc-case-ttable > .kc-case-ttable-title { margin-block: -0.25em; }
   }
 }
+/* A row of the table: the name and the value are cut to the cap height and the baseline (the stacked view: the name above, the value under it; the line
+   view: both, on one baseline), so the line is --kc-case-gap-row from the letters on both sides. The value of a stacked row stands one step (8) under its name. */
+@supports (text-box: trim-start cap alphabetic) {
+  .kc-case-table-name { text-box: trim-start cap alphabetic; }
+  .kc-case-table-value { text-box: trim-end cap alphabetic; }
+}
+@supports not (text-box: trim-start cap alphabetic) {
+  .kc-case-table-name { margin-top: -0.437em; }
+  .kc-case-table-value { margin-bottom: -0.475em; }
+}
+.kc-case-table-name + .kc-case-table-value { margin-top: var(--space-1); }
 @container (min-width: 73.5rem) {
   .kc-case-ttable > .kc-case-table { grid-column: 7 / span 4; }
 }
@@ -227,41 +236,53 @@
 @container (min-width: 40rem) {
   .kc-case-ttable[data-fit="a"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="a"] .kc-case-table-value { text-align: right; }
+  @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="a"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 @container (min-width: 48.5rem) {
   .kc-case-ttable[data-fit="b"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="b"] .kc-case-table-value { text-align: right; }
+  @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="b"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 @container ((min-width: 62rem) and (max-width: 73.49rem)) or (min-width: 93.5rem) {
   .kc-case-ttable[data-fit="c"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="c"] .kc-case-table-value { text-align: right; }
+  @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="c"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
+}
+
+/* title-table, wide view (`layout: "wide"`, decision of Kamila 2026-12-06, variant B): from 40rem the title stands alone above, over the whole width,
+   and the table runs under it (row-gap = the gap under a heading). Rule: one table line: the name and the value together are about 70 characters; in the wide view the table runs across the whole right field (the 8 columns of the page), the values at the right edge.
+   Step d: S x 8.8px + 24px = 640px = 40rem, so every step is one line from 40rem. */
+@container (min-width: 40rem) {
+  .kc-case-ttable[data-wide] > .kc-case-ttable-title { grid-column: 1 / -1; grid-row: 1; }
+  .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / -1; grid-row: 2; }
+  .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-value { text-align: right; }
+  @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 
 /* ---------- two-columns "compare": a parallel register ----------
    Two groups, each with a caption (Body 16 Ink); from 40rem the groups stand in columns 1-6 and 7-12 and the two cells of
    a row lie side by side (the rows are a subgrid, so a taller cell makes both cells of its row taller); under it the left
-   group then the right one, each with its own caption. A row: a line above, 24px (compact: 16px) above and below, the last
+   group then the right one, each with its own caption. A row: a line above, --kc-case-gap-row (16, task 19) above and below, the last
    row also a line under it. Compact: the title is Body 16 Ink. */
 .kc-case-compare { row-gap: var(--space-5); }
 .kc-case-compare-group > .kc-case-group-label { padding-bottom: var(--kc-case-gap-title); }
 .kc-case-compare-row {
-  padding: var(--space-3) 0;
+  padding: var(--kc-case-gap-row) 0;
   border-top: 1px solid var(--border-subtle);
 }
 .kc-case-compare-row:first-child { border-top: 0; padding-top: 0; }
 .kc-case-compare-row:last-child { padding-bottom: 0; }
-.kc-case-compare[data-compact] .kc-case-compare-row { padding: var(--space-2) 0; }
 .kc-case-compare-row > .kc-case-item-title + .kc-case-text { margin-top: var(--space-2); }
-.kc-case-compare[data-compact] .kc-case-item-title {
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  letter-spacing: var(--body-track);
-}
 .kc-case-compare[data-compact] .kc-case-compare-row > .kc-case-item-title + .kc-case-text { margin-top: var(--space-1); }
-@container (max-width: 29.99rem) {
-  .kc-case-compare-row { padding: var(--space-2) 0; }
+/* The cut of a row's edges (task 19): the title above, the last text under; the two cells of a row stand on one first baseline from 40rem. */
+@supports (text-box: trim-start cap alphabetic) {
+  .kc-case-compare-row > .kc-case-item-title:first-child { text-box: trim-start cap alphabetic; }
+  .kc-case-compare-row > .kc-case-text:last-child { text-box: trim-end cap alphabetic; }
+}
+@supports not (text-box: trim-start cap alphabetic) {
+  .kc-case-compare-row > .kc-case-item-title:first-child { margin-top: -0.25em; }
+  .kc-case-compare-row > .kc-case-text:last-child { margin-bottom: -0.475em; }
 }
 @container (min-width: 40rem) {
   .kc-case-compare { row-gap: 0; grid-template-rows: auto repeat(var(--rows), auto); }
@@ -285,7 +306,8 @@
    first title. Horizontal (data-h: 4 or 8 stages, only from 73.5rem): the caption above the row, each stage 3 columns
    (8 stages: 8 equal columns when every text is short, else two rows of 4, 48px apart); a row: dot + line, 24px, title,
    8px, text. */
-.kc-case-track { --kc-stage-dot: var(--space-2); }
+.kc-case-track { --kc-stage-dot: var(--space-2); --kc-stage-title: var(--kc-case-h-item); }
+.kc-case-track:has(> .kc-case-group-label) { --kc-stage-title: var(--kc-case-h-item-compact); }
 .kc-case-track > .kc-case-group-label { margin-bottom: var(--kc-case-gap-title); }
 .kc-case-stage {
   display: grid;
@@ -301,8 +323,9 @@
   border: 1px solid var(--text-default);
   border-radius: 50%;
   background: var(--surface-page);
-  /* The dot is centred on the cap height of the title (Figtree cap height 0.7em). */
-  margin-top: calc((0.7 * var(--kc-type-project-mobile) - var(--kc-stage-dot)) / 2);
+  /* The dot is centred on the cap height of the first line of the title (Figtree cap height 0.7em); --kc-stage-title is the size of
+     the stage title: compact under a block name, open item without one. */
+  margin-top: calc((0.7 * var(--kc-stage-title) - var(--kc-stage-dot)) / 2);
 }
 .kc-case-stage-dot[data-done="true"] { background: var(--text-default); }
 .kc-case-stage-mark::after {
@@ -313,7 +336,7 @@
   background: var(--border-subtle);
 }
 .kc-case-stage:last-child .kc-case-stage-mark::after { display: none; }
-.kc-case-stage-body { padding-bottom: var(--space-4); }
+.kc-case-stage-body { padding-bottom: var(--space-4); align-self: first baseline; } /* the stage's first baseline is its title's (not the dot's), so the caption beside the track meets it (task 19) */
 .kc-case-stage:last-child .kc-case-stage-body { padding-bottom: 0; }
 .kc-case-stage-body > .kc-case-item-title + .kc-case-text { margin-top: var(--space-1); }
 @supports (text-box: trim-start cap alphabetic) {
@@ -328,11 +351,12 @@
 @container (min-width: 40rem) {
   .kc-case-track > .kc-case-group-label { grid-column: 1 / span 6; grid-row: 1; margin-bottom: 0; }
   .kc-case-track > .kc-case-stages { grid-column: 7 / span 6; grid-row: 1; }
+  .kc-case-track { align-items: first baseline; } /* the caption and the first stage title on one first baseline (task 19) */
   @supports (text-box: trim-start cap alphabetic) {
-    .kc-case-track > .kc-case-group-label { text-box: trim-start cap alphabetic; }
+    .kc-case-track > .kc-case-group-label { text-box: trim-both cap alphabetic; }
   }
   @supports not (text-box: trim-start cap alphabetic) {
-    .kc-case-track > .kc-case-group-label { margin-top: -0.437em; }
+    .kc-case-track > .kc-case-group-label { margin-top: -0.25em; }
   }
 }
 @container (min-width: 73.5rem) {
@@ -377,12 +401,11 @@
   color: var(--text-default);
   /* The heading of a plate (Qui fait quoi, Limites; Kamila 2026-12-04, measured in the lab): Figtree 700, 32px, line 38.4px. */
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 1.2;
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-group);
+  line-height: var(--heading-line);
   letter-spacing: normal;
 }
-:root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { font-size: var(--kc-type-project-mobile); }
 .kc-case-compare--plates .kc-case-compare-list {
   box-sizing: border-box;
   padding: var(--space-4);
@@ -390,8 +413,8 @@
   background: var(--kc-plate-bg);
 }
 .kc-case-compare--plates .kc-case-compare-row { border-top-color: var(--kc-plate-line); }
-.kc-case-compare--plates .kc-case-item-title { color: var(--text-default); font-size: 20px; line-height: 1.3; } /* one step under the plate's heading, the size of the running text */
-.kc-case-compare--plates .kc-case-text { color: var(--text-default); }
+.kc-case-compare--plates :is(.kc-case-text, .kc-case-item-title) { color: var(--text-default);  /* all text on a plate (grey, blue, pink) is Ink; weight tells the title from the text */ }
+.kc-case-compare--plates .kc-case-item-title { color: var(--text-default); line-height: var(--heading-line); } /* the size is the item level (--kc-case-h-item) */
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-group-label { padding: var(--space-2) var(--space-3); }
 :root[data-kc-profile="mobile"] .kc-case-compare--plates .kc-case-compare-list { padding: var(--space-3); }
 @container (max-width: 39.99rem) {
@@ -446,28 +469,32 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-tablet);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: balance;
 }
-:root[data-kc-profile="mobile"] .kc-case-stat-title { font-size: var(--kc-type-project-mobile); }
 .kc-case-stat > .kc-case-bars, .kc-case-stat > .kc-case-figures { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
 .kc-case-bars { display: grid; row-gap: var(--space-4); margin-top: var(--space-1); }
 .kc-case-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: var(--space-1); column-gap: var(--space-3); }
+.kc-case-bar { min-inline-size: 0; max-inline-size: 100%; }
 .kc-case-bar-label, .kc-case-bar-value { margin: 0; }
 .kc-case-bar-label { font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); letter-spacing: var(--body-track); color: var(--text-muted); }
 .kc-case-bar-value {
   grid-column: 2;
   grid-row: 1;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-weight: var(--fw-semibold);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-align: right;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  justify-self: end;
+  white-space: nowrap;  /* the value never breaks ("environ 6 h"); the label at the left shrinks and wraps instead */
 }
 .kc-case-bar-track { grid-column: 1 / -1; grid-row: 2; position: relative; block-size: var(--space-6); border-radius: var(--radius); background: var(--surface-muted); overflow: hidden; }
 .kc-case-bar-fill { position: absolute; inset: 0 auto 0 0; inline-size: var(--to); border-radius: var(--radius); transform-origin: left center; }
@@ -497,14 +524,12 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   white-space: nowrap;
 }
-:root[data-kc-profile="tablet"] .kc-case-figure-value { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-figure-value { font-size: var(--kc-type-project-mobile); }
 .kc-case-figure-label { margin: 0; font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); letter-spacing: var(--body-track); color: var(--text-default); }
 @container (max-width: 39.99rem) {
   .kc-case-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }

@@ -78,7 +78,7 @@ const TIED_WORDS = [
 ];
 const HANGING = new RegExp(`(?<=^|[\\s(«“])(${TIED_WORDS.join('|')}|\\p{L}{1,2}) +`, 'giu');
 // A number stays with its unit (50 mm, 5600 K, 20 °).
-const UNIT = /(?<=\d) +(?=(?:mm|cm|km|kg|K|°|%)(?![\p{L}]))/gu;
+const UNIT = /(?<=\d) +(?=(?:mm|cm|km|kg|K|°|%|h|min|s|ms|j|px|pt|Go|Mo|€|\$|£)(?![\p{L}]))/gu;
 export const tieShortWords = str => str.replace(HANGING, '$1\u00A0').replace(UNIT, '\u00A0');
 
 export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest = {}, escapeText, escapeAttribute }) {
@@ -105,7 +105,7 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     return value?.placeholder ? skeleton(skeletonClass ?? className) : '';
   }
   const caption = value => text(value, 'figcaption', 'kc-case-caption', 'kc-case-caption');
-  // A cover title may hold a line break ("\n"): the lines are spans that read as one title; a desktop shows them on separate lines (styles/case-greenly.css).
+  // A cover title may hold a line break ("\n"): the lines are spans that read as one title; a desktop shows them on separate lines (styles/case-split.css).
   const titleLines = value => (value.includes('\n')
     ? value.split('\n').map(line => `<span class="kc-case-title-line">${esc(tieShortWords(line.trim()))}</span>`).join(' ')
     : esc(tieShortWords(value)));
@@ -287,6 +287,14 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       } else {
         media = `<div class="kc-case-hero-media" style="${focusStyle(image)}" data-kc-hero-media>${imgTag(image, image.src, { eager: true, sizes: SIZES_HERO })}</div>`;
       }
+      // Task 22: a short silent loop over the photo (`loop` {wide, tall}); the photo stays the poster and the fallback. scripts/case/hero.js sets
+      // the source of ONE file by window width (wide from 1100px, tall below) and never under prefers-reduced-motion.
+      if (block.loop && /^<div class="kc-case-hero-media[^>]*>/.test(media) && !media.includes('data-placeholder')) {
+        const file = name => `/assets/cases/${caseId}/${name}`;
+        // A name with ".mp4" is one mp4 (Motion); a bare name is a pair, <name>.webm first and <name>.mp4 after it (task 27).
+        const loopAttrs = (key, name) => name.endsWith('.mp4') ? `data-${key}="${attr(file(name))}"` : `data-${key}="${attr(file(`${name}.mp4`))}" data-${key}-webm="${attr(file(`${name}.webm`))}"`;
+        media = media.replace(/<\/div>$/, `<video class="kc-hero-loop" muted loop playsinline autoplay aria-hidden="true" tabindex="-1" data-kc-hero-loop ${loopAttrs('wide', block.loop.wide)} ${loopAttrs('tall', block.loop.tall)}></video></div>`);
+      }
       const title = pick(block.title, locale) ?? pick(meta.title, locale);
       const desc = pick(block.subtitle, locale) ?? pick(block.subtitleShort, locale) ?? pick(block.subtitleLong, locale);
       const tags = (block.tags ?? []).map(tag => pick(tag, locale)).filter(Boolean);
@@ -403,9 +411,12 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const [mw, mh] = block.ratioMobile ? block.ratioMobile.split(':').map(Number) : [];
       const over = mw && dims ? Math.max(1, dims[0] / dims[1] / (mw / mh)) : 1;
       const f = figure(block.image, mw ? `(max-width: 543px) ${Math.ceil(over * 100)}vw, ${wide}` : wide);
-      // The wide key frame (span 10, task 7): 3:2 on a desktop, at the left (columns 1-10) or right (3-12) as `side` says.
+      // The wide key frame (span 10, task 7): on a desktop the file's own proportions, nothing cropped (task 18; or the block's own `ratio`
+      // for a deliberate crop), at the left (columns 1-10) or right (3-12) as `side` says. 3:2 only when the file's size is unknown.
       const wideKey = block.image.span === 10;
-      const vars = `${mw ? `--r-m:${mw} / ${mh};` : ''}${wideKey ? hcapVars(10, 1.5, [block.image]) : ''}`;
+      const wideDims = dimsOf(block.image, mainName(block.image));
+      const wideRatio = block.ratio ? ratioNumber(block.ratio.replace(':', ' / ')) : wideDims ? wideDims[0] / wideDims[1] : 1.5;
+      const vars = `${mw ? `--r-m:${mw} / ${mh};` : ''}${wideKey ? hcapVars(10, wideRatio, [block.image]) : ''}`;
       return `<div class="kc-case-full kc-case-cols" data-orient="${portrait ? 'portrait' : 'landscape'}" data-fit="${fit}"${aux ? ' data-aux' : ''}${wideKey ? ` data-wide data-hcap data-side="${block.side}"` : ''}${mw ? ' data-ratio-m' : ''}${vars ? ` style="${vars}"` : ''}>${f.html}</div>`;
     },
 
@@ -432,6 +443,49 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const quarter = block.span === 4 && block.image.span === 8;
       const f = figure(block.image, quarter ? '(min-width: 1130px) 67vw, (min-width: 704px) 50vw, 100vw' : sizesOf(block.image, '(min-width: 704px) 50vw, 100vw'));
       return `<div class="kc-case-split kc-case-cols" data-side="${block.side}"${quarter ? ' data-cols="4-8"' : ''}${block.align === 'end' ? ' data-align="end"' : ''}${block.span !== undefined ? ` style="${spanVars(block.span, 'tsp')}"` : ''}><div class="kc-case-copy">${paragraphs(block.text, 'kc-case-text', 'kc-case-text')}</div>${f.html}</div>`;
+    },
+
+    /**
+     * Task 21 (Motion). A video in a frame of its own proportions (`ratio`), radius and caption by the shared base; docs/case-format.md, "video".
+     * `link`: the poster and a play button, one link that opens the video's page in a new tab (no player on the page).
+     * `inline`: a file of the site, the poster, the browser's own controls (`preload="metadata"`, `playsinline`); sound only when the visitor plays it.
+     * `loop`: a pair of silent loops (square), played only while in view (scripts/case/video.js); a still poster without the script or with reduced motion.
+     * A single video is wide and takes the whole field (8 columns on the split desktop, 12 on a tablet); its text is a subheading and a text-6 above it.
+     * `inline` with `items`: a pair of tall frames (9:16), each with its subheading and description above it, 4 + 4 (6 + 6 on a tablet).
+     */
+    'video'(block) {
+      const play = '<span class="kc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
+      const labelOf = value => { const t = pick(value, locale); return t ? ` aria-label="${attr(t.text)}"${langAttr(t)}` : ''; };
+      const posterOf = (image, sizes) => {
+        const name = image.src, entry = info(name);
+        if (!entry || image.placeholder) return { img: skeleton('kc-video-ph'), url: '' };
+        return { img: imgTag({ ...image, alt: undefined }, name, { sizes }), url: fallbackSrc(name) };
+      };
+      const src = file => `/assets/cases/${caseId}/${file}`;
+      const frameOf = (mode, item, sizes) => {
+        const [w, h] = item.ratio.split(':');
+        const style = `--r:${w} / ${h};--rw:${w};--rh:${h}`;
+        const poster = posterOf(item.poster, sizes);
+        if (mode === 'link') {
+          return `<a class="kc-video-frame kc-video-link" style="${style}" href="${attr(item.href)}" target="_blank" rel="noopener"${labelOf(item.label)}>${poster.img}${play}</a>`;
+        }
+        if (mode === 'inline') {
+          return `<div class="kc-video-frame" style="${style}"><video controls preload="metadata" playsinline${poster.url ? ` poster="${poster.url}"` : ''} src="${src(item.file)}"${labelOf(item.label)}></video></div>`;
+        }
+        return `<div class="kc-video-frame" style="${style}"><video muted loop playsinline preload="none"${poster.url ? ` poster="${poster.url}"` : ''} src="${src(item.file)}"${labelOf(item.label)} data-kc-loop></video></div>`;
+      };
+      if (block.mode === 'loop') {
+        const cells = block.items.map(item => `<figure class="kc-video-cell">${frameOf('loop', item, '(min-width: 1100px) 33vw, (min-width: 500px) 50vw, 100vw')}${caption(item.caption)}</figure>`);
+        return `<div class="kc-video kc-case-cols" data-mode="loop" data-shape="pair">${cells.join('')}</div>`;
+      }
+      if (block.mode === 'inline' && block.items) {
+        // A pair of tall videos (task 22): in each cell the subheading and the description above the frame.
+        const cells = block.items.map(item => `<div class="kc-vcell">${text(item.title, 'h3', 'kc-case-subhead')}${text(item.text, 'p', 'kc-case-text')}`
+          + `${frameOf('inline', item, '(min-width: 1100px) 22vw, (min-width: 500px) 50vw, 100vw')}</div>`);
+        return `<div class="kc-video kc-case-cols" data-mode="inline" data-shape="tallpair">${cells.join('')}</div>`;
+      }
+      const sizes = '(min-width: 1100px) 62vw, 100vw';
+      return `<div class="kc-video kc-case-cols" data-mode="${block.mode}" data-shape="wide"><figure class="kc-video-cell">${frameOf(block.mode, block, sizes)}</figure></div>`;
     },
 
     'logo-showcase'(block) {
@@ -585,7 +639,8 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // 40rem (a phone) the column stands under the frame and every row stays. Without the script everything is on the page.
       n_anatomy += 1;
       const id = `kc-anat-${n_anatomy}`;
-      const f = figure(block.image, '(min-width: 1130px) 33vw, (min-width: 704px) 50vw, 100vw');
+      // 41vw: at 1920 the frame is 780px wide (the page is capped at 1584px), which a 33vw hint (634px) served from a file 640px wide (task 11, 2026-12-06).
+      const f = figure(block.image, '(min-width: 1130px) 41vw, (min-width: 704px) 50vw, 100vw');
       // The label of the photo lies on it at the top left (the same plate as the tags of the "keep exploring" cards).
       const plate = pick(block.plate, locale);
       if (plate) f.html = f.html.replace(/<\/div>(<\/figure>)$/, `<span class="kc-case-plate kc-case-frame-plate"${langAttr(plate)}>${esc(tieShortWords(plate.text))}</span></div>$1`);
@@ -612,9 +667,9 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
     },
 
     'title-table'(block, meta, { num } = {}) {
-      const mode = tableMode(block.rows, block.stacked);
+      const mode = tableMode(block.rows, block.stacked, block.layout === 'wide');
       const rows = block.rows.map(row => `<div class="kc-case-table-row">${text(row.name, 'dt', 'kc-case-table-name')}${text(row.value, 'dd', 'kc-case-table-value')}</div>`);
-      return `<div class="kc-case-ttable kc-case-cols" ${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title', undefined, num)}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
+      return `<div class="kc-case-ttable kc-case-cols" ${block.layout === 'wide' ? 'data-wide ' : ''}${mode.stacked ? 'data-stacked' : `data-fit="${mode.fit}"`}>${text(block.title, 'h3', 'kc-case-ttable-title', undefined, num)}<dl class="kc-case-table">${rows.join('')}</dl></div>`;
     },
 
     'numbered-rows'(block) {
@@ -668,8 +723,16 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       const cells = block.items.map(item => `<li class="kc-case-figure">${text(item.value, 'p', 'kc-case-figure-value')}${text(item.label, 'p', 'kc-case-figure-label')}</li>`);
       // `photo`: one more cell with a photo that closes the last row of the grid (an odd count leaves a hole); a placeholder shows a quiet plate.
       if (block.photo) {
-        const shown = block.photo.src && !block.photo.placeholder && info(block.photo.src);
-        cells.push(`<li class="kc-case-figure kc-case-figure--photo"${shown ? '' : ' aria-hidden="true"'}>${shown ? imgTag(block.photo, block.photo.src, { sizes: '(min-width: 1100px) 20vw, 50vw' }) : ''}</li>`);
+        const hName = block.photo.art ? block.photo.art.horizontal : block.photo.src;
+        const shown = hName && !block.photo.placeholder && info(hName);
+        // Art direction (task 7, 2026-12-05): `art.vertical` is a portrait version for the narrow, two-column grid (container under 40rem, a phone). Two images with
+        // their own alt text (the vertical one names the order top to bottom); CSS shows one. Until the vertical file exists the horizontal one stays everywhere.
+        const vertical = shown && block.photo.art?.vertical && info(block.photo.art.vertical) ? block.photo.art.vertical : null;
+        const tile = shown ? (vertical
+          ? imgTag(block.photo, hName, { sizes: '(min-width: 1100px) 20vw, 50vw' }).replace('<img ', '<img class="kc-case-photo-h" ')
+            + imgTag({ alt: block.photo.altVertical ?? block.photo.alt }, vertical, { sizes: '50vw' }).replace('<img ', '<img class="kc-case-photo-v" ')
+          : imgTag(block.photo, hName, { sizes: '(min-width: 1100px) 20vw, 50vw' })) : '';
+        cells.push(`<li class="kc-case-figure kc-case-figure--photo"${shown ? '' : ' aria-hidden="true"'}>${tile}</li>`);
       }
       return `<div class="kc-case-stat kc-case-cols">${text(block.title, 'h3', 'kc-case-stat-title', undefined, num)}${paragraphs(block.text, 'kc-case-text kc-case-stat-desc', 'kc-case-text')}<ul class="kc-case-figures" data-n="${cells.length}">${cells.join('')}</ul></div>`;
     },
@@ -678,9 +741,11 @@ export function createBlockRenderer({ caseId, chapterIds = [], locale, manifest 
       // A mark per stage (a dot and the line to the next one) and its body. Done = filled dot, not done = empty dot; the
       // state is also written for assistive technology. The view comes from the number of stages (trackLayout).
       const view = trackLayout(block.stages);
+      // The stage titles are h4 under the block's own label (h3); a track without a label has none above it, so they are h3 (no skipped level).
+      const level = block.label ? 'h4' : 'h3';
       const items = block.stages.map(stage => `<li class="kc-case-stage"><span class="kc-case-stage-mark"><span class="kc-case-stage-dot" data-done="${stage.done}"></span>`
         + `<span class="kc-case-visually-hidden">${esc(stage.done ? ui.stageDone : ui.stageOpen)}. </span></span>`
-        + `<div class="kc-case-stage-body">${text(stage.title, 'h4', 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
+        + `<div class="kc-case-stage-body">${text(stage.title, level, 'kc-case-item-title')}${paragraphs(stage.text, 'kc-case-text', 'kc-case-text')}</div></li>`);
       return `<div class="kc-case-track kc-case-cols" data-n="${block.stages.length}"${view.horizontal ? ` data-h data-rows="${view.rows}"` : ''}${block.grid ? ' data-grid' : ''}>`
         + `${text(block.label, 'h3', 'kc-case-group-label')}<ol class="kc-case-stages">${items.join('')}</ol></div>`;
     },

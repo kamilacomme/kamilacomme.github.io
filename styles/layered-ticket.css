@@ -103,7 +103,7 @@
   border-radius: inherit;
 }
 .ticket-image .media-layer.active { opacity: 1; }
-.ticket:focus-visible { outline: 4px solid #7c4ff6; outline-offset: -4px; }
+.ticket:focus-visible { outline: 4px solid var(--focus-ring, #222022); outline-offset: -4px; }
 @media (prefers-reduced-motion: reduce) {
   .ticket-image .media-layer { transition: none; }
 }

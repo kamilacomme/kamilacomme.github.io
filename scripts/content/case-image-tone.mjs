@@ -1,5 +1,5 @@
 // Brightness of a case image, written to assets/cases/<id>/images.json (used by the page builder; Greenly case, 2026-12-04).
-//   edge  true when the ring of the picture is nearly white (> 0.9): on the white page it gets a 1px outline (styles/case-greenly.css).
+//   edge  true when the ring of the picture is nearly white (> 0.9): on the white page it gets a 1px outline (styles/case-blocks.css).
 //   top   brightness of the top rows (0..1): over 0.75 the plate "Avant"/"Après" on it is grey instead of white.
 //   mid   brightness of the middle columns: over 0.75 (on average over a pair) the slider's handle is grey and its line darker.
 // The numbers are measured on a 24 x 24 copy, as the lab did (luma of the sRGB values, Rec. 709 weights).

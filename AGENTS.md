@@ -106,10 +106,42 @@ Work must not pile up uncommitted. On a task branch (now `case-studies/jane-form
 5. **Every session report ends with one line:** "uncommitted files N, unpushed commits N".
 6. **Source of truth** is the project files and git, not chat memory. A new session starts by reading `AGENTS.md` and `docs/PROJECT-STATUS.md`.
 
+## One base for every case (Kamila, 2026-12-06)
+
+Every case takes its rules, distances, colours, tokens and components from the one shared base (`styles/case-tokens.css`, `case-content.css`, `case-blocks.css`, `case-conclusions.css`, `case-split.css`; catalogue `docs/case-components.md`). A rule is never written for one case. A component that needs variants has them recorded in the shared base and takes them from there. CSS for one case only is allowed for a block that no other case has: `npm run case:shared-check` fails on any other selector in `styles/case-<id>.css`. A change in one project that touches the others is named in the report on a line of its own and waits for Kamila's answer before the edit. A new block gets its row in `docs/case-components.md` (`tests/content/case-format.test.mjs` fails without it).
+
+## Kamila's rules
+
+Read by every assistant. They override habits, not the safety rules above.
+
+1. **No full runs between stages.** Do not run the full `npm test` or the 492-point matrix between stages. Between stages run only the quick checks of what changed (`hierarchy-check`, `roles-check`, `content:check`, `content:build:check`, the affected page checks). The full run happens once, after Kamila approves and says "вливай в main".
+2. **No screenshot folders for decisions.** Kamila compares before/after herself in the browser. To compare variants, make one summary sheet on our real content, quick and cheap.
+3. **Text length follows its container** (characters with spaces; `case:layout-check`, rule `text-by-container`; details in `docs/case-format.md`, "Text length by container"): the case description at the left 60–100; the description of a chapter or subchapter (8 columns) 250 (a little under is fine) to 350 (the top is soft); a list "name at the left, text at the right" (6 columns) every item two lines at least (about 130 and more) and of near-equal length, a whole block of about 400–550 (a reading of Kamila's words, to confirm with her); a pair of cards ("Limites / Suite") about 90–120, the two of a row within one line; figure tiles: a short caption, the same number of lines in a row; one table line: the name and the value together are about 70 characters; in the wide view the table runs across the whole right field (the 8 columns of the page), the values at the right edge. More room, more text; comparisons and equal items, equal length; little room, little text. One item longer than the norm is allowed if it looks right on screen: Kamila decides (example: Greenly, "Graphiques dans Google Docs", 561 characters, kept).
+4. **Tablet is the lowest priority**; desktop and phone come first.
+5. **Tasks from Kamila's chat arrive as text in the chat.** Claude Code cannot see the documents of the Claude project.
+6. **Conditional chain "wider than the field"** (starts only if Kamila decides to widen the fields): desktop 4/8 to 6/6 columns; Sommaire on the left to a black bottom menu with the language; remove the round language button; rework the Navbar; lift the minimum-characters rule. The chain is NOT being executed now.
+7. **Colour on a plate:** all text on a `--surface-muted` plate or any coloured background is `--text-default`; levels differ by weight, not colour (`docs/case-layout-rules.md`, section 3).
+8. **Gap under a heading** is counted from the text under it, so it is the same on every screen (`--kc-case-gap-title` = 24); the text does not scale, so the gap does not.
+9. **Number and unit** are tied by a no-break space (list in `UNIT`, `scripts/content/case-blocks.mjs`); a value at the right of a row never wraps.
+10. **Role first, then numbers.** Choose the role of a block by meaning, then take the numbers from the system, then check on screen. Never fit the role to the old numbers.
+11. **Case tokens only.** Every block of a case page takes its sizes from `--kc-case-*`. The homepage tokens (`--kc-type-heading-*`, `--kc-type-project-*`) only on the cover and its phrase, until there is one base (`docs/case-layout-rules.md`, section 3).
+12. **New or changed block:** a "was -> now" table for phone, tablet and desktop, and the test "the heading is larger than the text under it" on every screen.
+13. **One stable proposal.** If the earlier one was wrong, first say exactly what was wrong.
+14. **Kamila is a visual person.** When mentioning a block or "before/after", show a picture on real texts and styles; name elements as they look on the page, not by names from the code.
+15. **Never claim "unused / not connected" about code without checking the built pages** `cases/*/index.html`.
+16. **Every visible text has a role.** Each visible text on a case page has a role from `docs/case-typography-roles.md`; a new block first gets its role in the table; text without a role does not pass `tests/case/roles-check.cjs`. One size and one role = one line height.
+17. **Real exit codes.** Every report of checks shows the real exit code of the test itself and its pass numbers; chains such as `| tail` that hide the exit code are forbidden (example: split-check was red and it was not visible).
+18. **Focus ring and red checks.** The colour of the focus ring is set by the background of its container, not by the page (Ink by default, white inside the dark containers `#contact` and `.kc-case-dock-bar`, a two-tone ring for what floats over changing surfaces: the Navbar and the language circle); a red check never stays without a decision: it is updated or deleted, and the reason is written in `docs/PROJECT-STATUS.md`.
+19. **Tone: a professional, not a student, and nothing untrue.** Never write that a project is a pilot, a trial or an exercise, that there was an *alternance* (apprenticeship), or that something was rebuilt "by reconstruction" or is "approximate"; no marks such as "reworked for this case study". Only facts of the case; a figure or detail that Kamila has not confirmed stays as she gave it. `content:check` fails on the words (`FORBIDDEN_WORDS` in `scripts/content/case-data.mjs`); the same rule is in `docs/case-layout-rules.md`.
+20. **Photo crops, as a photographer does it** (`docs/case-format.md`, "Photo crops"): (1) air above the head, 5–10% of the frame height, never cut the hair or the forehead; (2) never cut at a joint (neck, wrists, knees, ankles), cut in the middle of a segment; (3) the main object (the bag) whole, at least 5% of margin to the edge, the hand that holds it never cut; (4) more room on the side the model looks to than behind her; (5) a portrait with a face is shown in its own proportions on a desktop (`minVisible` 1), never squeezed under the height limit: move `focus`, do not zoom; (6) check: rule `face-headroom` of `case:layout-check` (the field `headTop`, 0–1, in the data of a frame with a face) reports less than 5% above the head.
+
+- `tests/runtime/server.mjs` listens on 0.0.0.0 on purpose: Kamila opens the pages from her phone and other devices on the home Wi-Fi (only she and her husband use it); do not revert it to 127.0.0.1.
+
 ## Known limitations and deferred risks
 
 Current accepted/deferred items, verified at publication:
 
+- One base of site styles (the homepage tokens on the cover and its phrase, the 14px texts outside the scale: captions, Sommaire list, AI tabs, chapter dock) is a mandatory task, ranked above the "wider than the field" chain (`docs/shared-style-base-task.md`); the roles table `docs/case-typography-roles.md` lists them as caption / pending roles.
 - The fixed 44×44 language switcher can overlap content at exceptionally short heights; accepted without a correction.
 - A duplicate document fetch in generated `support.js` remains deferred because its source package is absent and editor/preview behavior could not be validated safely.
 - Final controlled Lighthouse median budgets passed, but one English mobile LCP sample exceeded its median ceiling. This is lab data, not field performance.

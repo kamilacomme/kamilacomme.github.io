@@ -34,7 +34,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .kc-acc-row[hidden] { display: none; }
-.kc-acc-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.kc-acc-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .kc-acc-sign { flex: none; font-weight: var(--fw-body); }
 .kc-acc-sign::before { content: "+"; }
 .kc-acc-row[aria-expanded="true"] .kc-acc-sign::before { content: "−"; }
@@ -43,8 +43,6 @@
 .kc-acc-item[data-kc-acc-folds] { row-gap: 0; }
 .kc-acc-item[data-kc-acc-folds] > .kc-acc-head { text-transform: none; letter-spacing: normal; }
 .kc-acc-item[data-kc-acc-folds] > .kc-acc-panel { padding-block: var(--space-2) var(--space-3); }
-.kc-acc-item[data-kc-acc-folds] + .kc-acc-item[data-kc-acc-folds] .kc-acc-row { border-block-start: 0; }
-.kc-acc-item[data-kc-acc-folds]:has(> .kc-acc-panel:not([hidden])) + .kc-acc-item[data-kc-acc-folds] .kc-acc-row { border-block-start: 1px solid var(--border-subtle); }
-/* An open row and its text are one: the line is under the text, not between them. */
-.kc-acc-item[data-kc-acc-folds] .kc-acc-row[aria-expanded="true"] { border-block-end-color: transparent; }
-.kc-acc-item[data-kc-acc-folds]:last-child > .kc-acc-panel:not([hidden]) { border-block-end: 1px solid var(--border-subtle); }
+/* Lines only between neighbouring rows (task 16): none above the first, none under the last, open or closed. */
+.kc-acc-item[data-kc-acc-folds] .kc-acc-row { border-block: 0; }
+.kc-acc-item[data-kc-acc-folds] + .kc-acc-item[data-kc-acc-folds] .kc-acc-row { border-block-start: 1px solid var(--border-subtle); }

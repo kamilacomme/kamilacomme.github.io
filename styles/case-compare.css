@@ -108,7 +108,7 @@
   pointer-events: none;
 }
 .kc-compare-range[hidden] { display: none; }
-.kc-compare-range:focus-visible + .kc-compare-stage { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-compare-range:focus-visible + .kc-compare-stage { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 /* Wide slider (data-ratio="16:9", Greenly case 2026-12-04; the 3:4 slider of the AI episodes is unchanged): a horizontal frame, as wide as the
    block it stands in (8 columns on a desktop, 12 on a tablet, 4 on a phone).

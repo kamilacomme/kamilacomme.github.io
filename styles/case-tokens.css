@@ -21,6 +21,7 @@
   --kc-case-gap-intro: var(--space-6);    /* group: intro to the first block; a block and the block attached to it (`follows`) */
   --kc-case-gap-block: var(--space-12);   /* block to block */
   --kc-case-gap-chapter: calc(var(--space-1) * 24); /* chapter to chapter */
+  --kc-case-gap-row: var(--space-2);      /* a row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below; 16 on every screen (task 19) */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one
@@ -30,23 +31,53 @@
   --kc-case-motion-duration: 240ms;
   --kc-case-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
+:root {
+  /* The look of every prompt (the code block of Greenly, the prompts of the AI episodes): one monospace stack. */
+  --kc-case-prompt-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root {
+  /* Role "interface 14" (Kamila 2026-12-05): the small interface texts of a case page - the Sommaire list, the tabs of the AI episode, the chapter
+     dock and the back link. One size, one line (18px at 14px). Table: docs/case-typography-roles.md. */
+  --kc-case-ui-size: 0.875rem;
+  --kc-case-ui-line: 1.3;
+}
+:root {
+  /* Heading hierarchy of the case pages (task of 2026-12-05, Kamila; docs/case-layout-rules.md): chapter > subheading >
+     item title > running text (16), on every screen. One level = one token = one place in the code: no block sets the size of its own
+     heading. The chapter takes the values of --kc-type-project-*; weights 700 / 700 / 600 (--fw-semibold). The big figure
+     (.kc-case-figure-value) and the intro text are not larger than the subheading. */
+  --kc-case-h-chapter: 40px;
+  --kc-case-h-sub: 32px;
+  --kc-case-h-item: 20px;  /* open item (2026-12-05, task 3): the title of one item with a text and no group name above it; 20 / 20 / 16 */
+  --kc-case-h-group: 24px; /* the name of a group (compare group, track label, cardset title): 24 / 20 / 20, weight 600 */
+  /* Compact item (2026-12-05): the title of an item inside a named block (compare, track, cardset) is the size of the text, 16, told
+     apart by its weight (600) and its colour; the same on every screen. */
+  --kc-case-h-item-compact: 16px;
+}
+:root[data-kc-profile="tablet"] {
+  --kc-case-h-chapter: 32px;
+  --kc-case-h-sub: 24px;
+  --kc-case-h-item: 20px;
+  --kc-case-h-group: 20px;
+}
+:root[data-kc-profile="mobile"] {
+  --kc-case-h-chapter: 32px;  /* phone ladder 32 / 24 / 20 / 16 (task 4, variant B like the tablet, Kamila 2026-12-05) */
+  --kc-case-h-sub: 24px;
+  --kc-case-h-group: 20px;
+  --kc-case-h-item: 16px;  /* the item is told apart from the text by weight 600 and the Ink colour */
+}
 :root[data-kc-profile="mobile"] {
   /* The same ladder on a phone; the caption stays 8px, the frame step is the 16px mobile gutter. */
-  --kc-case-gap-title: var(--space-2);
   --kc-case-gap-frame: var(--space-2);
   --kc-case-gap-intro: var(--space-4);
   --kc-case-gap-block: var(--space-8);
   --kc-case-gap-chapter: var(--space-16);
 }
 :root {
-  /* Running text of the split layout (task 8, Kamila 2026-12-03): the chapter intros, the texts and the description in the fixed
-     column are 20px, 24px from a 1600px window, line 1.5 (task 13: they fill their columns, no 48em stop). A TEMPORARY EXCEPTION to the type scale (DESIGN.md,
-     "Case running text"): the scale has no level between Body 16 and Title 40. Used only by styles/case-split.css. */
-  --kc-case-run-size: 20px;
-  --kc-case-run-line: 1.5;
-}
-@media (min-width: 1600px) {
-  :root { --kc-case-run-size: 24px; }
+  /* Lead text (task 3, Kamila 2026-12-05): the chapter intros, text-6, the callout, the description in the fixed column and the closing
+     text of the split layout are ONE size on every screen and width: 16px (the body level), weight 400, text-muted, line --body-line (1.6, one line for all 16px text); no growth
+     from 1600. Kamila chose 16 over 20 by comparison. */
+  --kc-case-lead-size: 16px;
 }
 :root {
   /* Background of the current chapter in the split layout's contents list (task 10, Kamila 2026-12-03). The same value as the
@@ -57,4 +88,10 @@
   /* Weight of the titles of the items (principles-list, the card and row titles of the conclusion blocks): Inter SemiBold (Kamila 2026-12-04).
      The type tokens have no weight between --fw-body (400) and --fw-display (700); recorded in DESIGN.md. */
   --fw-semibold: 600;
+}
+/* The panel behind the fixed column of the split layout (task 19, Kamila 2026-12-06): the panel and the plates standing on it (the tags, the current
+   chapter). "White page, grey plates" is the swap of the two values. */
+:root {
+  --kc-case-side-bg: var(--neutral-200);
+  --kc-case-side-plate: var(--white);
 }

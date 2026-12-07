@@ -23,12 +23,12 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // `span` on an image is the width of that frame (SPANS). Defaults and rules: scripts/content/case-layout.mjs.
 export const BLOCK_TYPES = {
   // `tags`: the discipline tags of the cover (task 27); `back`: true shows the "All projects" link (off until the projects page exists).
-  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', tags: 'tags?', back: 'back?', facts: 'facts?' },
+  'hero-reveal': { title: 'L', subtitle: 'L?', subtitleLong: 'L?', subtitleShort: 'L?', image: 'I', tags: 'tags?', back: 'back?', facts: 'facts?', loop: 'heroloop?' },
   // The opening statement after the cover (Figtree 700 at the Title size, all 12 columns, words appear with the scroll).
   'lead': { text: 'L' },
   'chapter-intro': { text: 'L', span: 'span?' },
   'text-6': { text: 'L', span: 'span?' },
-  'image-full': { image: 'I', ratioMobile: 'ratio?', side: 'side?' },
+  'image-full': { image: 'I', ratio: 'ratio?', ratioMobile: 'ratio?', side: 'side?' },
   'image-pair': { images: { kind: 'I[]', min: 2, max: 2 }, caption: 'L?', mobile: 'mobile?', ratio: 'ratio?', slider: 'flag?' },
   // `caption` (task 11): one caption for the whole row, like the caption of an image-pair.
   'image-row-3': { images: { kind: 'I[]', min: 3, max: 3 }, mobile: 'mobile?', caption: 'L?' },
@@ -52,7 +52,7 @@ export const BLOCK_TYPES = {
   // The conclusion blocks (task 29, docs/case-format.md, "Conclusion blocks"): items are {title, text}; the number of items
   // fills a row (an error), the lengths are reported by case:layout-check (scripts/content/case-layout.mjs).
   'columns-3': { items: { kind: 'cards', counts: [3, 6] } },
-  'title-table': { title: 'L', rows: 'rows', stacked: 'flag?' },
+  'title-table': { title: 'L', rows: 'rows', stacked: 'flag?', layout: 'tablelayout?' },
   'numbered-rows': { items: { kind: 'cards', min: 2, max: 8 }, layout: 'rowlayout?', compact: 'flag?' },
   'two-columns': { mode: 'twomode', title: 'L?', items: { kind: 'cards', counts: [2, 4, 6], optional: true }, groups: { kind: 'groups', optional: true }, compact: 'flag?', plates: 'flag?' },
   'cards-photo': { items: { kind: 'cards', counts: [4], image: true } },
@@ -72,6 +72,11 @@ export const BLOCK_TYPES = {
   // `text` is the English excerpt of a prompt: a plain string, shown word for word with lang="en" in both versions.
   'quote': { source: 'L?', text: 'string' },
   // `plate`: a short label lying on the photo at its top left (the plate of the card tags), instead of a caption under it.
+  // Task 21 (Motion): a video in the frame of its own proportions, three modes (docs/case-format.md, "video"): `link` (poster and play button that opens
+  // the video's page in a new tab), `inline` (a file of the site, played in place with its controls), `loop` (a pair of silent 10 s loops).
+  // link / inline: poster, ratio (wide), label (+ href | file); inline pair of tall frames: `items` (2 x {title, text, file, poster, ratio, label});
+  // loop: `items` (2 x {file, poster, ratio, label, caption}). The text of a single video is a subheading and a text-6 above it (task 22).
+  'video': { mode: 'videomode', poster: 'I?', ratio: 'ratio?', label: 'L?', href: 'string?', file: 'string?', caption: 'L?', items: 'videoitems?' },
   'prompt-anatomy': { image: 'I', plate: 'L?', title: 'L', text: 'L', rows: 'rows', label: 'L', prompt: 'promptwindow' },
 };
 export const TRACK_COUNTS = [3, 4, 6, 8];
@@ -80,7 +85,7 @@ export const COMPARE_COUNTS = [2, 3, 4, 5, 6];
 // One carousel has one frame height and one phone cell for every frame: its images take no span, art pair or zoomed crop.
 const CAROUSEL_IMAGE_EXCLUDED = ['span', 'art', 'crop'];
 
-const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible']);
+const IMAGE_FIELDS = new Set(['src', 'format', 'ratio', 'alt', 'caption', 'crop', 'art', 'focus', 'focusMobile', 'placeholder', 'span', 'scale', 'minVisible', 'altVertical', 'headTop']);
 // Widths in columns of the 12-column grid; "bleed" (full-bleed) only for the frame of an image-full.
 export const TEXT_SPANS = [3, 4, 6, 8, 12];
 // 10 is the wide key frame (task 7, 2026-12-02): only the frame of an image-full, with `side` on the block.
@@ -92,6 +97,27 @@ const MIN_VISIBLE_BLOCKS = new Set(['image-full', 'image-pair', 'image-row-3']);
 const NO_SPAN_BLOCKS = new Set(['hero-reveal', 'ai-episode', 'cards-photo']);
 export const IMAGE_FORMATS = ['webp', 'svg'];
 const RATIO = /^[1-9]\d*:[1-9]\d*$/;
+
+/** The languages a case has a page and texts in: both, or French only (`locales: ["fr"]`). */
+export const localesOf = data => (Array.isArray(data?.locales) ? data.locales : LOCALES);
+export const VIDEO_MODES = ['link', 'inline', 'loop'];
+const HTTPS = /^https:\/\/[^\s]+$/;
+const VIDEO_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+/** Names of the video files a case plays (assets/cases/<id>/<name>.mp4), for the existence check of the publication gate. */
+export function videoFiles(data) {
+  const names = [];
+  for (const chapter of data?.chapters ?? []) for (const block of chapter.blocks ?? []) {
+    // A cover loop named without an extension (task 27) is a pair: <name>.webm and <name>.mp4.
+    if (block?.type === 'hero-reveal') for (const file of [block.loop?.wide, block.loop?.tall]) if (typeof file === 'string') names.push(...(file.endsWith('.mp4') ? [file] : [`${file}.webm`, `${file}.mp4`]));
+    if (block?.type !== 'video') continue;
+    if (typeof block.file === 'string') names.push(block.file);
+    for (const item of block.items ?? []) if (typeof item?.file === 'string') names.push(item.file);
+  }
+  return names;
+}
+function checkVideoFile(file, where, report) {
+  if (typeof file !== 'string' || !VIDEO_FILE.test(file)) report.add(where, 'must be the name of an mp4 file in assets/cases/<id>/, lowercase kebab-case, e.g. "rise.mp4"');
+}
 
 class Report {
   constructor(label) { this.label = label; this.errors = []; }
@@ -112,6 +138,7 @@ function checkLocalized(value, where, report) {
 function checkImage(image, where, report, ctx) {
   if (!isObject(image)) return report.add(where, 'must be an image object');
   for (const key of Object.keys(image)) if (!IMAGE_FIELDS.has(key)) report.add(where, `unknown image field "${key}"`);
+  if (image.altVertical !== undefined) { if (!image.art) report.add(`${where}.altVertical`, 'needs an art-directed pair ("art")'); else checkLocalized(image.altVertical, `${where}.altVertical`, report); }
   if (image.placeholder !== undefined && typeof image.placeholder !== 'boolean') report.add(where, 'placeholder must be true or false');
   // A placeholder image may have no file name yet; any name given must follow the rule.
   const names = image.art ? [image.art.horizontal, image.art.vertical] : [image.src];
@@ -144,6 +171,7 @@ function checkImage(image, where, report, ctx) {
     if (!MIN_VISIBLE_BLOCKS.has(ctx.blockType)) report.add(`${where}.minVisible`, '"minVisible" is only for the frames of an image-full, image-pair or image-row-3');
     else if (typeof image.minVisible !== 'number' || !(image.minVisible > 0 && image.minVisible <= 1)) report.add(`${where}.minVisible`, 'must be a fraction above 0 and at most 1 (the share of the frame\'s height that must stay visible under the 90% height limit)');
   }
+  if (image.headTop !== undefined && (typeof image.headTop !== 'number' || !(image.headTop >= 0 && image.headTop <= 1))) report.add(`${where}.headTop`, 'must be a fraction from 0 to 1: the top of the head as a share of the frame\'s height, counted from the top of the file (only for a frame with a face; used by the face-headroom rule)');
   if (image.scale !== undefined) {
     if (ctx.blockType !== 'logo-showcase') report.add(`${where}.scale`, '"scale" (optical size coefficient, default 1) is only for the logos of a logo-showcase');
     else if (typeof image.scale !== 'number' || !(image.scale >= 0.3 && image.scale <= 1.5)) report.add(`${where}.scale`, 'must be a number from 0.3 to 1.5');
@@ -267,6 +295,7 @@ function checkField(kind, value, where, report, ctx) {
     }
     case 'twomode': if (!['list', 'compare'].includes(value)) report.add(where, 'must be "list" (values are not compared) or "compare" (a parallel register)'); return;
     case 'flag': if (typeof value !== 'boolean') report.add(where, 'must be true or false'); return;
+    case 'tablelayout': if (value !== 'wide') report.add(where, 'must be "wide" (title above, table in 8 columns) or be left out (title at the left, table at the right)'); return;
     case 'rowlayout': if (value !== 'columns-3') report.add(where, 'must be "columns-3" or be left out (numbered rows across the full width)'); return;
     case 'steps': {
       // The prompt in the order it was used. A prompt is the English text sent to the image generator: a plain string,
@@ -298,6 +327,30 @@ function checkField(kind, value, where, report, ctx) {
     case 'tags': {
       if (!Array.isArray(value) || !value.length) return report.add(where, 'must be a non-empty list of {"en": "...", "fr": "..."}');
       return value.forEach((tag, i) => checkLocalized(tag, `${where}[${i}]`, report));
+    }
+    case 'videomode': if (!VIDEO_MODES.includes(value)) report.add(where, `must be one of ${VIDEO_MODES.join(', ')}`); return;
+    case 'heroloop': {
+      // Task 22: a short silent loop over the cover photo, one file per frame (wide: desktop, tall 4:5: tablet and phone).
+      if (!isObject(value)) return report.add(where, 'must be {"wide": "<name>[.mp4]", "tall": "<name>[.mp4]"}');
+      for (const key of Object.keys(value)) if (!['wide', 'tall'].includes(key)) report.add(where, `unknown field "${key}"`);
+      // "<name>.mp4": one mp4 (Motion). "<name>" without an extension: a pair <name>.webm + <name>.mp4 (webm first, task 27).
+      ['wide', 'tall'].forEach(key => checkVideoFile(typeof value[key] === 'string' && !value[key].endsWith('.mp4') ? `${value[key]}.mp4` : value[key], `${where}.${key}`, report));
+      return;
+    }
+    case 'videoitems': {
+      if (!Array.isArray(value) || value.length !== 2) return report.add(where, 'must be a list of exactly two videos (a pair 4 + 4)');
+      return value.forEach((item, i) => {
+        const at = `${where}[${i}]`;
+        if (!isObject(item)) return report.add(at, 'must be an object');
+        for (const key of Object.keys(item)) if (!['file', 'poster', 'ratio', 'label', 'caption', 'title', 'text'].includes(key)) report.add(at, `unknown field "${key}" in a video pair`);
+        checkVideoFile(item.file, `${at}.file`, report);
+        checkImage(item.poster, `${at}.poster`, report, ctx);
+        if (typeof item.ratio !== 'string' || !RATIO.test(item.ratio)) report.add(`${at}.ratio`, 'must be like "1:1"');
+        checkLocalized(item.label, `${at}.label`, report);
+        if (item.caption !== undefined) checkLocalized(item.caption, `${at}.caption`, report);
+        if (item.title !== undefined) checkLocalized(item.title, `${at}.title`, report);
+        if (item.text !== undefined) checkLocalized(item.text, `${at}.text`, report);
+      });
     }
     case 'back': if (typeof value !== 'boolean') report.add(where, 'must be true (show the "All projects" link) or false'); return;
     case 'align': if (value !== 'end') report.add(where, 'must be "end" (the text stands at the bottom of the frame) or be left out (top)'); return;
@@ -353,12 +406,15 @@ export function validateCaseFormat(data, { id } = {}) {
   if (data.next !== undefined && !(Array.isArray(data.next) && data.next.length >= 2 && data.next.length <= 3 && data.next.every(x => typeof x === 'string' && KEBAB.test(x)) && new Set(data.next).size === data.next.length)) {
     report.add('next', 'must be a list of two or three different project ids, e.g. ["tour-de-parole", "napoli", "inside-out"]');
   }
-  // `numbering: "chapters"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
-  if (data.numbering !== undefined && data.numbering !== 'chapters') report.add('numbering', 'must be "chapters" or be left out');
+  // `numbering: "all"` (Greenly): the chapters and their subheadings are numbered in the headings ("01. Le projet", "1.1 ...") and the contents list has no "00".
+  // `numbering: "chapters"`: only the chapters are numbered ("01" in a muted element before the title). Left out: no numbers, the cover is "00" (Jane).
+  if (data.numbering !== undefined && data.numbering !== 'all' && data.numbering !== 'chapters') report.add('numbering', 'must be "all", "chapters" or be left out');
+  // `locales: ["fr"]` (Motion, task 21): a page in one language only. The other language has no page (its address answers with the 404) and no text to approve.
+  if (data.locales !== undefined && !(Array.isArray(data.locales) && data.locales.length === 1 && data.locales[0] === 'fr')) report.add('locales', 'must be ["fr"] (a French-only page) or be left out (both languages)');
   if (!isObject(data.approval)) report.add('approval', 'must be {"en": false, "fr": false}');
   else {
     for (const locale of LOCALES) if (typeof data.approval[locale] !== 'boolean') report.add(`approval.${locale}`, 'must be true or false');
-    if (data.approval.fr === true && data.approval.en !== true) report.add('approval', 'English is approved first: fr cannot be approved while en is not');
+    if (data.approval.fr === true && data.approval.en !== true && !data.locales) report.add('approval', 'English is approved first: fr cannot be approved while en is not');
   }
   if (!isObject(data.meta)) report.add('meta', 'must contain pageTitle and title');
   else { checkLocalized(data.meta.pageTitle, 'meta.pageTitle', report); checkLocalized(data.meta.title, 'meta.title', report); }
@@ -372,6 +428,8 @@ export function validateCaseFormat(data, { id } = {}) {
     else if (chapterIds.has(chapter.id)) report.add(`${at}.id`, `duplicate chapter id "${chapter.id}"`);
     chapterIds.add(chapter.id);
     checkLocalized(chapter.title, `${at}.title`, report);
+    // `unnumbered: true` (Motion, task 21): the cover chapter has no number and no place in the contents list; the numbering starts at the next chapter.
+    if (chapter.unnumbered !== undefined && chapter.unnumbered !== true) report.add(`${at}.unnumbered`, 'must be true or be left out');
     if (!Array.isArray(chapter.blocks)) return report.add(`${at}.blocks`, 'must be a list (may be empty in a draft)');
     chapter.blocks.forEach((block, b) => {
       const where = `${at}(${chapter.id}).blocks[${b}]`;
@@ -383,7 +441,7 @@ export function validateCaseFormat(data, { id } = {}) {
         // `frame` (a carousel width in columns) was removed in task 20: say why instead of "unknown field".
         if (block.type === 'carousel' && key === 'frame') report.add(`${where}.frame`, '"frame" was removed (task 20): carousel frames share one height and keep their own proportions, so there is no width in columns to set; delete the field');
         // `follows` (task 13, docs/case-format.md): the block belongs to the block above it and stands one group step from it, not a block step.
-        else if (key === 'follows') { if (block.follows !== true) report.add(`${where}.follows`, 'must be true or be left out'); else if (b === 0) report.add(`${where}.follows`, 'the first block of a chapter has no block above it'); }
+        else if (key === 'follows') { if (typeof block.follows !== 'boolean') report.add(`${where}.follows`, 'must be true, false or be left out'); else if (b === 0) report.add(`${where}.follows`, 'the first block of a chapter has no block above it'); }
         else if (key !== 'type' && key !== 'placeholder' && !(key in fields)) report.add(where, `unknown field "${key}" for ${block.type}`);
       }
       for (const [field, rawKind] of Object.entries(fields)) {
@@ -412,6 +470,31 @@ export function validateCaseFormat(data, { id } = {}) {
           if (block.groups === undefined) report.add(where, '"groups" is required for two-columns with mode "compare"');
           if (block.items !== undefined) report.add(`${where}.items`, 'items are only for mode "list"');
         }
+      }
+      if (block.type === 'video') {
+        const need = (field, ok = true) => { if (ok && block[field] === undefined) report.add(where, `"${field}" is required for a video with mode "${block.mode}"`); };
+        const forbid = field => { if (block[field] !== undefined) report.add(`${where}.${field}`, `is not used by a video with mode "${block.mode}"`); };
+        const tallRatio = ratio => { const [w, h] = String(ratio).split(':').map(Number); return h > w; };
+        if (block.mode === 'link') {
+          ['poster', 'ratio', 'label', 'href'].forEach(f => need(f)); forbid('file'); forbid('items'); forbid('caption');
+          if (typeof block.href === 'string' && !HTTPS.test(block.href)) report.add(`${where}.href`, 'must be an https address');
+        } else if (block.mode === 'inline' && block.items !== undefined) {
+          // A pair of tall videos, each with its subheading and description above the frame (task 22): 4 + 4 (6 + 6 on a tablet).
+          ['poster', 'ratio', 'label', 'file', 'href', 'caption'].forEach(forbid);
+          if (Array.isArray(block.items)) block.items.forEach((item, i) => {
+            ['title', 'text'].forEach(f => { if (item?.[f] === undefined) report.add(`${where}.items[${i}]`, `"${f}" is required for a video of a pair with mode "inline"`); });
+            checkVideoFile(item?.file, `${where}.items[${i}].file`, report);
+            if (typeof item?.ratio === 'string' && !tallRatio(item.ratio)) report.add(`${where}.items[${i}].ratio`, 'a pair of inline videos is a pair of tall frames, like "9:16"');
+          });
+        } else if (block.mode === 'inline') {
+          ['poster', 'ratio', 'label', 'file'].forEach(f => need(f)); forbid('href'); forbid('items'); forbid('caption');
+          if (block.file !== undefined) checkVideoFile(block.file, `${where}.file`, report);
+        } else if (block.mode === 'loop') {
+          need('items'); ['poster', 'ratio', 'label', 'href', 'file'].forEach(forbid);
+          if (Array.isArray(block.items)) block.items.forEach((item, i) => { ['title', 'text'].forEach(f => { if (item?.[f] !== undefined) report.add(`${where}.items[${i}].${f}`, 'a loop has a caption, no title or text'); }); });
+        }
+        if (block.ratio !== undefined && !RATIO.test(block.ratio)) report.add(`${where}.ratio`, 'must be like "16:9"');
+        if (block.ratio !== undefined && RATIO.test(block.ratio) && tallRatio(block.ratio)) report.add(`${where}.ratio`, 'a single video is wide (its text is the subheading and text-6 above it); tall frames go in a pair with "items"');
       }
       // The bottom of the text meets the bottom of the frame: a caption under the frame would move it.
       if (block.type === 'text-image' && block.align === 'end' && isObject(block.image) && block.image.caption !== undefined) report.add(`${where}.image.caption`, 'a text-image with "align": "end" takes no frame caption (the text stands on the bottom of the frame)');
@@ -453,13 +536,14 @@ export function validateCasePublication(data, { assetExists } = {}) {
   const report = new Report(`case ${data?.id ?? '?'} (publication)`);
   const structural = validateCaseFormat(data);
   if (structural.length) return structural;
-  for (const locale of LOCALES) if (data.approval[locale] !== true) report.add(`approval.${locale}`, `${locale.toUpperCase()} text is not approved`);
+  const wanted = localesOf(data);
+  for (const locale of wanted) if (data.approval[locale] !== true) report.add(`approval.${locale}`, `${locale.toUpperCase()} text is not approved`);
   walk(data, '', (value, path) => {
     if (path === 'approval') return;
     if (isObject(value) && value.placeholder === true) report.add(path || 'case', 'is a placeholder');
     // Every localized text needs both languages.
     if (isObject(value) && LOCALES.some(locale => locale in value) && !('src' in value) && !('alt' in value)) {
-      for (const locale of LOCALES) if (typeof value[locale] !== 'string' || !value[locale].trim()) report.add(path, `${locale.toUpperCase()} text is missing`);
+      for (const locale of wanted) if (typeof value[locale] !== 'string' || !value[locale].trim()) report.add(path, `${locale.toUpperCase()} text is missing`);
     }
   });
   for (const chapter of data.chapters) if (!chapter.blocks.length) report.add(`chapter ${chapter.id}`, 'has no blocks');

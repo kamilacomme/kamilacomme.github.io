@@ -1525,6 +1525,113 @@
             "en": "Placeholder text. A text of six columns right after a three-column block: the layout check reports this pair on purpose, as an example of bad neighbours.",
             "fr": "Placeholder text. A text of six columns right after a three-column block: the layout check reports this pair on purpose, as an example of bad neighbours."
           }
+        },
+        {
+          "type": "code-box",
+          "label": {
+            "fr": "Extrait du script d’export",
+            "en": "Excerpt of the export script"
+          },
+          "note": {
+            "fr": "Le style appliqué pour retrouver le semi-bold.",
+            "en": "The style applied to get the semi-bold back."
+          },
+          "code": "style: {\n  fontFamily: 'Inter',\n  weightedFontFamily: { fontFamily: 'Inter', weight: 600 },\n  bold: false,\n}"
+        },
+        {
+          "type": "stat-bars",
+          "title": {
+            "fr": "Présentation simple de 20 slides",
+            "en": "Simple 20-slide presentation"
+          },
+          "bars": [
+            {
+              "label": {
+                "fr": "À la main",
+                "en": "Manually"
+              },
+              "value": {
+                "fr": "6 h",
+                "en": "6 h"
+              },
+              "max": 360
+            },
+            {
+              "label": {
+                "fr": "Avec le workflow",
+                "en": "With the workflow"
+              },
+              "value": {
+                "fr": "1 h à 1 h 30",
+                "en": "1 h to 1 h 30"
+              },
+              "min": 60,
+              "max": 90
+            }
+          ]
+        },
+        {
+          "type": "stat-grid",
+          "title": {
+            "fr": "Deck de référence",
+            "en": "The reference deck"
+          },
+          "items": [
+            {
+              "value": {
+                "fr": "48 → 60+",
+                "en": "48 → 60+"
+              },
+              "label": {
+                "fr": "Slides",
+                "en": "Slides"
+              }
+            },
+            {
+              "value": {
+                "fr": "52",
+                "en": "52"
+              },
+              "label": {
+                "fr": "Sous-titres harmonisés",
+                "en": "Subtitles harmonised"
+              }
+            },
+            {
+              "value": {
+                "fr": "12",
+                "en": "12"
+              },
+              "label": {
+                "fr": "Filets supprimés",
+                "en": "Lines removed"
+              }
+            },
+            {
+              "value": {
+                "fr": "72",
+                "en": "72"
+              },
+              "label": {
+                "fr": "Icônes sur un jeu cohérent",
+                "en": "Icons on a consistent set"
+              }
+            },
+            {
+              "value": {
+                "fr": "10",
+                "en": "10"
+              },
+              "label": {
+                "fr": "Slides au contenu coupé, résolues",
+                "en": "Slides with cut-off content, fixed"
+              }
+            }
+          ],
+          "text": {
+            "fr": "La version finale a été remise à ma manager et au responsable marketing, qui ont confirmé vouloir l’utiliser. Le workflow ne repose plus sur moi : les règles, les blocs et les prompts sont documentés et accessibles à toute l’équipe, avec le détail de chaque étape et des limites connues.",
+            "en": "The final version was handed to my manager and to the head of marketing, who confirmed they wanted to use it. The workflow no longer depends on me: the rules, the blocks and the prompts are documented and available to the whole team, with the detail of every step and the known limits."
+          }
         }
       ]
     }

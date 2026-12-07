@@ -91,7 +91,7 @@ const probe = () => {
   });
   out.grids = [];
   for (const [sel, kind] of [['.kc-case-trio', 'trio'], ['.kc-case-rowgrid', 'rowgrid'], ['.kc-case-logos', 'logos'], ['.kc-case-swatches', 'swatches'], ['.kc-case-principle', 'principle'], ['.kc-case-split', 'split']]) {
-    document.querySelectorAll(sel).forEach(el => { const cells = kind === 'principle' || kind === 'split' ? [] : sizes(el); out.grids.push({ kind, n: +el.dataset.n || cells.length, mobilePair: el.dataset.mobile === 'pair', container: blockOf(el), authored: el.hasAttribute('data-authored'), uneq: el.hasAttribute('data-uneq'), cells, perLine: lineCount(cells) }); });
+    document.querySelectorAll(sel).forEach(el => { const cells = kind === 'principle' || kind === 'split' ? [] : sizes(el); out.grids.push({ kind, n: +el.dataset.n || cells.length, mobilePair: el.dataset.mobile === 'pair', twoByTwo: el.matches('.kc-case-block--sequence .kc-case-rowgrid[data-n="4"]'), container: blockOf(el), authored: el.hasAttribute('data-authored'), uneq: el.hasAttribute('data-uneq'), cells, perLine: lineCount(cells) }); });
   }
   // A frame must never be wider than its cell (an explicit height next to a fixed aspect ratio would push it out).
   out.frameOverflow = [...document.querySelectorAll('.kc-case-cols .kc-case-cell')].filter(vis).flatMap(cell => {
@@ -104,7 +104,7 @@ const probe = () => {
   out.items = [...document.querySelectorAll('.kc-case-cols > :not(.kc-case-cols)')].filter(vis).map(el => {
     const b = el.getBoundingClientRect();
     return { block: el.closest('.kc-case-block').dataset.kcBlock, // numbered-rows (task 29) is the other documented exception to "phone = one column": the number in column 1, the title and the text in columns 2-4 (tests/case/conclusions-check.cjs measures it).
-    mobilePair: !!el.closest('.kc-case-pair[data-mobile]') || !!el.closest('.kc-case-nrows:not([data-layout])') || el.matches('.kc-case-trio[data-mobile] > :nth-child(-n + 2), .kc-case-swatch'), cls: String(el.className).split(' ')[0].replace('kc-case-', ''), left: b.left, right: b.right, capped: getComputedStyle(el).getPropertyValue('--cap').trim() !== '' };
+    twoByTwo: !!el.closest('.kc-case-block--sequence .kc-case-rowgrid[data-n="4"]'), mobilePair: !!el.closest('.kc-case-pair[data-mobile]') || !!el.closest('.kc-case-nrows:not([data-layout])') || el.matches('.kc-case-trio[data-mobile] > :nth-child(-n + 2), .kc-case-swatch'), cls: String(el.className).split(' ')[0].replace('kc-case-', ''), left: b.left, right: b.right, capped: getComputedStyle(el).getPropertyValue('--cap').trim() !== '' };
   });
   out.splits = [...document.querySelectorAll('.kc-case-split')].map(el => {
     const copy = el.querySelector('.kc-case-copy').getBoundingClientRect(), fig = el.querySelector('.kc-case-cell').getBoundingClientRect();
@@ -268,8 +268,8 @@ const probe = () => {
         if (m.hero.y < m.navBottom - 0.5) fail(where, `hero top ${m.hero.y} under the Navbar (${m.navBottom})`);
         // Task 27: the cover no longer fills the first screen (text column + photo; its size is checked by tests/case/hero-check.cjs).
         if (!m.hero.loaded) fail(where, 'hero image not loaded');
-        // Art direction follows the window width since task 27: the vertical frame on a phone (under 600px), else the horizontal one.
-        if ((m.clientWidth < 600) !== /vertical/.test(m.hero.src)) fail(where, `hero frame ${m.hero.src.split('/').pop()} does not match a ${m.clientWidth < 600 ? 'phone (vertical)' : 'wide (horizontal)'} window`);
+        // Art direction (task 13 item 4, 2026-12-04): the vertical 4:5 frame under 1100px (phone, tablet), the horizontal one from 1100.
+        if ((m.clientWidth < 1100) !== /vertical/.test(m.hero.src)) fail(where, `hero frame ${m.hero.src.split('/').pop()} does not match a ${m.clientWidth < 1100 ? 'narrow (vertical)' : 'wide (horizontal)'} window`);
       }
       if (m.h1.length !== 1 || !m.h1[0]) fail(where, `h1 ${JSON.stringify(m.h1)}`);
       // Frames per line by container tier (styles/case-blocks.css); an authored `span` sets its own widths from 480px,
@@ -299,10 +299,13 @@ const probe = () => {
         if (g.perLine > 4) fail(where, `${g.kind} has more than four frames in a line`);
         // A phone is one column, with two exceptions of 2026-12-01 (Kamila): the swatches stand two per line, and a
         // row of three marked mobile: "pair" keeps its first two frames side by side (the third takes the full width).
-        const phoneLine = g.kind === 'swatches' || g.mobilePair ? 2 : 1;
+        const phoneLine = g.kind === 'swatches' || g.mobilePair || g.twoByTwo ? 2 : 1;
         // (principles and splits are not counted by cells: perLine is 0 for them, as before.)
         if (c < 480 && g.cells.length && g.perLine !== phoneLine) fail(where, `${g.kind} (${g.n}) in ${c}px has ${g.perLine} per line, expected ${phoneLine} on a phone`);
         if (g.mobilePair && c < 480) { sameSize(where, `${g.kind} mobile pair ${c}px`, g.cells.slice(0, 2)); continue; }
+        // Task 13 items 1 and 14 (Kamila 2026-12-04): the four frames of a sequence stand two by two under 30rem; the frames of one row have ONE height and
+        // their own widths (no crop), so the cells are not alike in size, only in height per row.
+        if (g.twoByTwo && c < 480) { if (g.authored) continue; /* authored spans (the example page on purpose): no shared height, only the line count above */ const rows = new Map(); for (const cell of g.cells.filter(Boolean)) { const key = Math.round(cell.y ?? 0); (rows.get(key) || rows.set(key, []).get(key)).push(cell); } if (g.cells.some(cell => cell && cell.y === undefined)) { /* no row positions in the probe: only the line count is checked above */ } else for (const line of rows.values()) if (line.some(cell => Math.abs(cell.h - line[0].h) > 1.5)) fail(where, `${g.kind} ${c}px two by two: the frames of a row have different heights`); continue; }
         if (!g.authored || c < 480) {
           // Three logos never leave one alone: one column under 640px, one row from there (tasks 13 and 14).
           const logoLine = g.n === 3 ? (c >= 640 ? 3 : 1) : rowLine(g.n, c);
@@ -353,7 +356,7 @@ const probe = () => {
           if (!it.capped && !near(it.right, ends)) fail(where, `${it.block} ${it.cls}: right edge ${it.right.toFixed(1)}px is not on a grid line`);
           // A phone: every frame and text column runs from the left page margin to the right one (16px), except the
           // two frames of an explicit mobile: "pair" (a frame held back by the 1.15x rule stays on the left margin).
-          if (m.clientWidth < 500 && !it.mobilePair) {
+          if (m.clientWidth < 500 && !it.mobilePair && !it.twoByTwo) {
             if (Math.abs(it.left - m.margin) > 1) fail(where, `${it.block} ${it.cls}: left edge ${it.left.toFixed(1)}px is not the page margin (${m.margin}px)`);
             if (!it.capped && Math.abs(it.right - (m.clientWidth - m.margin)) > 1) fail(where, `${it.block} ${it.cls}: right edge ${it.right.toFixed(1)}px is not the page margin (${m.clientWidth - m.margin}px)`);
           }
@@ -382,13 +385,13 @@ const probe = () => {
     if (wide.grids.some(g => g.kind === 'trio' && !g.authored) && !wide.grids.some(g => g.kind === 'trio' && g.perLine === 3)) fail(where, 'the full-width page does not show a three-column row');
     if (wide.splits.length && !wide.splits.some(x => !x.stacked)) fail(where, 'the full-width page does not show a side-by-side split');
     if (!narrow.pairs.every(x => x.perLine === (x.mobilePair ? 2 : 1))) fail(where, 'pairs in a 340px column are not one column (two only for mobile: pair)');
-    // In the narrow column the AI episodes take layout C: the text under the frame, Problem and Method folded.
+    // In the narrow column the AI episodes take layout C: the text under the frame (Problem and Method stand open on every screen since task 10).
     const stacked = await p.evaluate(probeEpisodes);
-    if (stacked.some(c => c.episodes.some(e => e.copy.y < e.frame.bottom - .5 || e.items.some(i => !i.folds) || e.frame.w > c.wrap + 1))) fail(where, 'ai-episode in a 340px column did not stack into layout C');
+    if (stacked.some(c => c.episodes.some(e => e.copy.y < e.frame.bottom - .5 || e.frame.w > c.wrap + 1))) fail(where, 'ai-episode in a 340px column did not stack into layout C');
     if (!narrow.splits.every(x => x.stacked)) fail(where, 'split did not follow the 340px column');
     for (const g of narrow.grids) {
       if (g.container >= 480) continue;
-      const phoneLine = g.kind === 'swatches' || g.mobilePair ? 2 : 1;
+      const phoneLine = g.kind === 'swatches' || g.mobilePair || g.twoByTwo ? 2 : 1;
       if (g.cells.length && g.perLine !== phoneLine) fail(where, `${g.kind} (${g.n}) in the 340px column has ${g.perLine} per line, expected ${phoneLine}`);
     }
     checkCarousels(where, narrow, { screenEdge: false });

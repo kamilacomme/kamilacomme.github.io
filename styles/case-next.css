@@ -1,6 +1,7 @@
 /* "Keep exploring" before the Footer of a case page (task 9, 2026-12-03; setting `next` in the case file, markup in
-   scripts/content/case-render.mjs, data from content/projects.json). A heading (Title 32px, phone 24) and cards: a 4:3 photo
-   with the 4px radius and up to three tag plates on it, the project's name (Title 24px) and its description (Body 16px; task 13).
+   scripts/content/case-render.mjs, data from content/projects.json). A heading at the chapter level (--kc-case-h-chapter: 40 / 32 / 32) and cards: a 4:3 photo
+   with the 4px radius and up to three tag plates on it, the project's name at the subheading level (--kc-case-h-sub: 32 / 24 / 24) and its description (Body 16px; task 13).
+   Sizes come from the case tokens, never from the tokens of the homepage (task 6, 2026-12-05).
    THREE cards (the `next` list of the case file) on a desktop from 1100px, each 4 of the 12 columns; below 1100px (tablet and phone) the
    third card is not shown: two cards 6 + 6 on a tablet, one column on a phone. The block takes all 12 columns, also in the split layout
    (it stands outside the chapter container; the fixed column leaves before it, scripts/case/side.js, and the dock hides, scripts/case/dock.js).
@@ -20,13 +21,12 @@
   margin: 0 0 var(--kc-case-gap-title);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-tablet);
+  font-size: var(--kc-case-h-chapter);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: pretty;
 }
-:root[data-kc-profile="mobile"] .kc-case-next-title { font-size: var(--kc-type-project-mobile); }
 .kc-case-next-list {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -62,7 +62,7 @@
   margin-top: var(--space-2);
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
@@ -100,3 +100,5 @@
 /* No hover effect on the text or the photo (the global dimming of links, base-and-accessibility.css, is cancelled here): over a card a mouse shows the white round cursor of the cover with "Voir" / "View" (scripts/case/hero.js). */
 .kc-case-next-card:hover { opacity: 1; }
 .kc-case-next-card:focus-visible { outline: 2px solid var(--text-default); outline-offset: 4px; }
+/* Optional silent loop over the photo of a card (task 27). The photo underneath stays the poster and the fallback; the video fills the same frame. */
+.kc-case-next-media .kc-case-next-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--kc-next-zoom, 1)); transform-origin: 50% 100%; }

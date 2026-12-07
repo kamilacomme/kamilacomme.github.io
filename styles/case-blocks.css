@@ -116,6 +116,8 @@
 }
 .kc-case-hero-top { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .kc-case-hero-name { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The loop over the cover photo (task 22, hero `loop`; scripts/case/hero.js): the photo is its poster and fallback; the video fills the same frame. */
+.kc-hero-loop { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }
 .kc-case-hero-media {
   position: relative;
   grid-column: 5 / span 8;
@@ -153,7 +155,8 @@
   min-height: 44px;
   margin-top: -12px;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: var(--kc-case-ui-size);
+  line-height: var(--kc-case-ui-line);
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -179,7 +182,7 @@
   font-family: var(--font-body);
   font-weight: var(--fw-body);
   font-size: var(--label-size);
-  line-height: 20px;
+  line-height: var(--label-line);
   letter-spacing: var(--label-track);
   text-transform: uppercase;
   white-space: nowrap;
@@ -199,13 +202,13 @@
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
-  line-height: 20px;
+  line-height: var(--label-line);
   color: inherit;
   cursor: pointer;
 }
 .kc-case-tags-more button::before { content: ""; position: absolute; inset: -12px -8px; }
 .kc-case-tags-more button:hover { background: var(--surface-muted); color: var(--text-default); }
-.kc-case-tags-more button:focus-visible { outline: 2px solid #fdb4f5; outline-offset: 3px; }
+.kc-case-tags-more button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 @media (max-width: 1279px) {
   .kc-case-tags { gap: 6px; }
   .kc-case-tags li { padding: 5px 7px; }
@@ -256,7 +259,7 @@
   justify-content: center;
   padding: 0 var(--space-1);
   text-align: center;
-  line-height: 1.2;
+  line-height: var(--heading-line);
   white-space: nowrap;
   border-radius: 50%;
   background: var(--white);
@@ -331,7 +334,7 @@
 
 /* ---------- Photo layout on a desktop (task 7, Kamila 2026-12-02; docs/case-format.md, "Photo layout") ----------
    Only the desktop profile from a 1100px window; a tablet (an iPad at any size) and a phone keep their layouts.
-   - The wide key frame (image-full with span 10, `side` in the data): 10 columns, 3:2, columns 1-10 (left) or 3-12
+   - The wide key frame (image-full with span 10, `side` in the data): 10 columns, the file's own proportions (or the block's own `ratio` for a deliberate crop; the builder writes it as --hr), columns 1-10 (left) or 3-12
      (right). Below the desktop it stays the full width in its own proportions, as span 12 did.
    - The height limit: a wide frame or a row of frames (image-pair, image-row-3) is at most 90% of the window high. The
      width stays, the rest is cropped at the focus point (object-fit: cover). All frames of a row get one height (they
@@ -349,7 +352,7 @@
 @media (min-width: 1100px) {
   :root[data-kc-profile="desktop"] .kc-case-full[data-wide][data-side="left"] > .kc-case-cell { grid-column: 1 / span 10; }
   :root[data-kc-profile="desktop"] .kc-case-full[data-wide][data-side="right"] > .kc-case-cell { grid-column: 3 / span 10; }
-  :root[data-kc-profile="desktop"] .kc-case-full[data-wide] .kc-case-frame { aspect-ratio: 3 / 2; }
+  :root[data-kc-profile="desktop"] .kc-case-full[data-wide] .kc-case-frame { aspect-ratio: var(--hr); }
   :root[data-kc-profile="desktop"] .kc-case-cols[data-hcap] {
     --h0: calc((var(--hk) * (100cqw - 11 * var(--g)) / 12 + (var(--hk) - 1) * var(--g)) / var(--hr));
   }
@@ -373,33 +376,27 @@
 .kc-case-episodes-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-case-gap-block) var(--gutter-wide); }
 .kc-ai { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter-wide); row-gap: var(--kc-case-gap-frame); }
 .kc-ai-media { min-width: 0; }
-.kc-ai-copy { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.kc-ai-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 .kc-ai-title {
   margin: 0;
   max-inline-size: 28ch;
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-weight: var(--fw-semibold);  /* group level: the episode is a part of the subheading above it */
+  font-size: var(--kc-case-h-group);
   line-height: var(--heading-line);
   letter-spacing: -0.03em;
   color: var(--text-default);
   text-wrap: pretty;
 }
-:root[data-kc-profile="tablet"] .kc-ai-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-ai-title { font-size: var(--kc-type-project-mobile); }
-.kc-ai-notes { display: flex; flex-direction: column; gap: var(--space-3); }
-.kc-ai-notes:has(> [data-kc-acc-folds]) { gap: 0; }
-/* Folding rows (C): the prompt row closes the list and shows that it opens a window. */
-.kc-ai-notes > .kc-acc-item[data-kc-acc-folds]:has(> .kc-acc-panel[hidden]) + .kc-drawer-row { border-block-start: 0; }
-.kc-ai .kc-drawer-row .kc-acc-sign::before { content: "→"; }
+/* Problem and Method stand open as text (label over text) on every screen (task 10, Kamila 2026-12-05); the Prompt row under them is the same row everywhere. */
+.kc-ai-notes { --kc-accordion: text; display: flex; flex-direction: column; flex: 1 0 auto; gap: var(--space-2); }
+.kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); } /* 24 between Problem and Method */
+.kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }                          /* at least 16 under Method */
+.kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
 @container (min-width: 40rem) {
   .kc-ai { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .kc-ai-media { grid-column: 1 / span 6; }
-  .kc-ai-copy { grid-column: 7 / span 6; gap: var(--space-3); }
-  .kc-ai-notes { --kc-accordion: text; flex: 1 0 auto; gap: var(--space-2); }
-  .kc-ai-notes > .kc-acc-item + .kc-acc-item { margin-block-start: var(--space-1); } /* 24 between Problem and Method */
-  .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }                          /* at least 16 under Method */
-  .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
+  .kc-ai-copy { grid-column: 7 / span 6; }
 }
 @container kc-episodes (min-width: 83.5rem) {
   .kc-case-episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--kc-case-gap-frame); }
@@ -413,76 +410,30 @@
   .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai-notes > .kc-drawer-row { margin-block-start: auto; }
   .kc-case-episodes-grid > :not(:last-child:nth-child(odd)) .kc-ai .kc-ai-notes > .kc-drawer-row .kc-acc-sign::before { content: "+"; }
 }
-/* The row of episodes as a carousel, desktop only (task 7e, a trial; one commit, `git revert` returns the grid above).
-   From a 1100px window in the desktop profile the group is one row that scrolls sideways with the behavior of the carousel
-   (scripts/case/carousel.js: buttons, Arrow keys on the row, Home / End, trackpad; no autoplay). An episode is laid out as
-   before: frame + text, the slider, the Prompt row; only its width is set here. Two episodes stand whole and the third
-   looks out by the width of --space-10: width = (the grid - the gutter - --space-10) / 2, at least 41rem (656px, the width where
-   the text of layout A is not taller than its frame, measured in task 22.1). Under about 1480px the grid is narrower than that
-   and the second episode is cut by the edge of the row. The row ends one page margin past the grid (the third episode is seen
-   there). A tablet and a phone keep the grid and the accordions: the markup is the same, the buttons stay hidden. */
-.kc-case-episodes[data-kc-carousel] { position: relative; }
-@media (min-width: 1100px) {
-  /* Like every block it follows its container: a group narrower than one episode (41rem) keeps the stack. */
-  @container kc-episodes (min-width: 41rem) {
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid {
-      --epi-w: max(41rem, calc((100cqi - var(--gutter-wide) - var(--space-10)) / 2));
-      display: flex;
-      gap: var(--gutter-wide);
-      align-items: flex-start;
-      margin-inline-end: calc(-1 * var(--kc-page-gutter-x));
-      padding-inline-end: var(--kc-page-gutter-x);
-      margin-block: calc(-1 * var(--space-1));
-      padding-block: var(--space-1); /* room for the focus rings the row would clip */
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 0 var(--kc-page-gutter-x);
-      scrollbar-width: none;
-      position: relative; /* offsets of the episodes are measured from the row */
-    }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid::-webkit-scrollbar { display: none; }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid > .kc-case-block {
-      flex: none;
-      inline-size: var(--epi-w);
-      margin-top: 0;
-      scroll-snap-align: start;
-    }
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-episodes-grid > .kc-case-block:last-child { scroll-snap-align: end; }
-    /* The buttons stand under the row at the right, in the space before the next block, so that no distance of the chapter changes. */
-    :root[data-kc-profile="desktop"] .kc-case-episodes[data-kc-carousel] > .kc-case-carousel-controls {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-start: calc(100% + var(--space-2));
-      margin: 0;
-    }
-  }
-}
-
 .kc-compare-ph { position: absolute; inset: 0; }
 
 /* The prompt window: for each step the prompt, under it its reference frames, three in a row (one alone takes two
    thirds). */
 .kc-ai-step + .kc-ai-step { margin-block-start: var(--space-4); }
 .kc-ai-prompt {
-  /* Inter 14 on a muted surface; line breaks of the prompt are kept. */
+  /* One look for every prompt (Kamila 2026-12-05): the code plate of Greenly - monospace 16 / 1.6, Ink, on --surface-muted, padding 24 (phone 16);
+     line breaks are kept. */
   margin: 0;
   box-sizing: border-box;
   max-inline-size: 40rem;
-  padding: var(--space-2);
+  padding: var(--space-3);
   border-radius: var(--radius);
   background: var(--surface-muted);
-  font-family: var(--font-body);
+  font-family: var(--kc-case-prompt-font);
   font-weight: var(--fw-body);
-  font-size: var(--kc-type-body);
-  line-height: var(--kc-case-caption-line);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   letter-spacing: var(--body-track);
   color: var(--text-default);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+:root[data-kc-profile="mobile"] .kc-ai-prompt { padding: var(--space-2); }
 .kc-ai-refs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -503,7 +454,7 @@
 figure.kc-case-stack { margin: 0; }
 .kc-case-copy { display: grid; row-gap: var(--space-2); align-content: start; }
 
-/* chapter-intro and text-6: ordinary chapter text, Inter 400 16px (the body level, Slate). Where they stand on the page
+/* chapter-intro and text-6: lead text, Inter 400, --kc-case-lead-size (16px on every screen, decision of Kamila "16 instead of 20"), text-muted. Where they stand on the page
    grid (beside the title, columns 7-12 or 7-10, or in columns 1-8 / the phone's 4 columns) is decided by the chapter
    (styles/case-content.css, "Where the text of a chapter stands"); inside their block they always take its whole
    width, so the authored `span` does not apply. Short words stay tied to the next one (scripts/content/case-blocks.mjs),
@@ -512,13 +463,15 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--body-size);
+  font-size: var(--kc-case-lead-size);
   line-height: var(--body-line);
   letter-spacing: var(--body-track);
   color: var(--text-muted);
   text-wrap: pretty;
   hyphens: manual;
 }
+/* text-6 is lead text too: the same token as the chapter intro, on every screen. */
+.kc-case-text6 .kc-case-text { font-size: var(--kc-case-lead-size); line-height: var(--body-line); }
 .kc-case-intro-wrap { row-gap: var(--space-2); }
 .kc-case-cols > .kc-case-intro { grid-column: 1 / -1; }
 .kc-case-ph.kc-case-intro { height: 7rem; }
@@ -705,9 +658,9 @@ figure.kc-case-stack { margin: 0; }
 }
 
 /* palette-swatches (Kamila, 2026-12-01): four colours in a row on a desktop and a tablet (3 of 12 columns each, from a 30rem
-   container), two per line on a phone (2 of 4 columns). Under each strip: its role (Inter 400 16px Ink, 16px below the strip;
-   it may take two lines), then one line "name · code" (Inter 400 14px Slate; the no-break spaces keep the dot, the code
-   never breaks). Aim for a name up to about 14 characters and a role up to about 20. No long caption under the palette. */
+   container), two per line on a phone (2 of 4 columns). Under each strip: its name of the colour (role "text, strong", as the label of a code block:
+   Inter 600 16px Ink on every screen; 8px below the strip; it may take two lines), then one line "role · code" (role "caption": Inter 400 14px
+   Slate; the no-break spaces keep the dot, the code never breaks) (task 20, 2026-12-06). Aim for a name up to about 14 characters. No long caption under the palette. */
 .kc-case-swatches {
   row-gap: var(--kc-case-gap-frame);
   margin: 0;
@@ -726,11 +679,10 @@ figure.kc-case-stack { margin: 0; }
 }
 .kc-case-swatch-role {
   margin: var(--space-2) 0 0;
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
+  font-family: var(--font-body);  /* role "text, strong" (as .kc-case-code-label): 16px, 600, Ink on every screen */
+  font-weight: var(--fw-semibold);
   font-size: var(--body-size);
   line-height: var(--body-line);
-  letter-spacing: var(--body-track);
   color: var(--text-default);
   text-wrap: balance;
   hyphens: manual;
@@ -746,22 +698,37 @@ figure.kc-case-stack { margin: 0; }
    "Where the text of a chapter stands"). The block is as wide as its chapter, so its container is the chapter's:
    phone (under 30rem) all 4 columns, stacked; 30-40rem columns 1-8, one under the other; from 40rem (a window of about
    704px) the title in columns 1-6 and the text in 7-12; from 73.5rem (about 1240px) the text in 7-10. The tops of the
-   letters of the title and of the text meet (text-box trim; without support a negative margin in em, Figtree 1.2 and
-   Inter 1.6). Row gaps and text sizes are unchanged. */
+   first baselines of the title and of the text are on one line (`align-items: first baseline`, task 19; the text boxes are cut to the cap height above and the baseline
+   below, so a line to the letters is --kc-case-gap-row on both sides; without support a negative margin in em, Figtree 1.2 and Inter 1.6). Text sizes are unchanged. */
 .kc-case-principles { row-gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
 .kc-case-principle { row-gap: var(--space-2); }
 @container (min-width: 30rem) {
   .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / span 8; }
 }
+/* The cut of the row edges: the title stands at the top of its row (cut above), the last paragraph at the bottom (cut under). Without support a negative margin in em. */
+@supports (text-box: trim-start cap alphabetic) {
+  .kc-case-principle > .kc-case-principle-title { text-box: trim-start cap alphabetic; }
+  .kc-case-principle > .kc-case-text:last-of-type { text-box: trim-end cap alphabetic; }
+}
+@supports not (text-box: trim-start cap alphabetic) {
+  .kc-case-principle > .kc-case-principle-title { margin-top: -0.25em; }
+  .kc-case-principle > .kc-case-text:last-of-type { margin-bottom: -0.475em; }
+}
 @container (min-width: 40rem) {
-  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 6; margin-top: -0.25em; }
+  .kc-case-principle { align-items: first baseline; }
+  .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 6; }
   .kc-case-principle > .kc-case-text { grid-column: 7 / span 6; }
-  .kc-case-principle > .kc-case-text:first-of-type { margin-top: -0.437em; }
   /* Grid rows: the title and the first paragraph share a row; later paragraphs run down the right column. */
   .kc-case-principle > .kc-case-text ~ .kc-case-text { margin-top: 0; }
+  /* Side by side the title is alone in its cell: cut under as well, and the first paragraph above. */
   @supports (text-box: trim-start cap alphabetic) {
-    .kc-case-principle > .kc-case-principle-title { margin-top: 0; text-box: trim-start cap alphabetic; }
-    .kc-case-principle > .kc-case-text:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
+    .kc-case-principle > .kc-case-principle-title { text-box: trim-both cap alphabetic; }
+    .kc-case-principle > .kc-case-text:first-of-type { text-box: trim-start cap alphabetic; }
+    .kc-case-principle > .kc-case-text:first-of-type:last-of-type { text-box: trim-both cap alphabetic; }
+  }
+  @supports not (text-box: trim-start cap alphabetic) {
+    .kc-case-principle > .kc-case-principle-title { margin-bottom: -0.25em; }
+    .kc-case-principle > .kc-case-text:first-of-type { margin-top: -0.437em; }
   }
 }
 @container (min-width: 73.5rem) {
@@ -773,38 +740,33 @@ figure.kc-case-stack { margin: 0; }
   :root:not([data-kc-profile="mobile"]) .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
 }
 /* Lists of principles ("Direction IA", "Le nom / La typographie / Le symbole", "Bilan"; items 11 and 20): a hairline ONLY between the rows (none above the first,
-   none under the last); each row has a frame step above and below its line (24 + 24 from 40rem and in a window of 500-703px, 16 + 16 on a phone); the first has no
+   none under the last); each row has --kc-case-gap-row (16, task 19) above and below its line, from the line to the letters; the first has no
    top space and the last no bottom space. So the eye keeps its row, and the rows do not stick together. The cover's list (Type / Année) has its own rule below. */
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principles { row-gap: 0; }
-.kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--kc-case-gap-frame); border-top: 1px solid var(--border-subtle); }
+.kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:last-child { padding-bottom: 0; }
-@container kc-chapter (min-width: 40rem) {
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--space-3); }
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:first-child { padding-top: 0; }
-  .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle:last-child { padding-bottom: 0; }
-}
-/* The cover's list from 40rem (Kamila, 2026-12-04): a hairline between the rows too, 24 + 24 around it (the 48 the rows were apart before). */
+/* The cover's list from 40rem (Kamila, 2026-12-04): a hairline between the rows too, --kc-case-gap-row around it. */
 @container kc-chapter (min-width: 40rem) {
   .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-  .kc-case-chapter--hero .kc-case-principle { padding-block: var(--space-3); border-top: 1px solid var(--border-subtle); }
+  .kc-case-chapter--hero .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle:last-child { padding-bottom: 0; }
 }
 /* The split desktop's cover is not a container (case-split.css: container-type normal), so the query above never reaches it; the same hairlines by profile. */
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle { padding-block: var(--space-3); border-top: 1px solid var(--border-subtle); }
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
 :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-chapter--hero .kc-case-principle:last-child { padding-bottom: 0; }
 /* The cover's list (Type / Année / Rôle / Livrables, item 2), the chapter container under 40rem (a window under about 704px, a phone): the label in capitals
    above the value, one column, a hairline between the rows. From 40rem it keeps the two-column rule above. */
 @container kc-chapter (max-width: 39.99rem) {
   .kc-case-chapter--hero .kc-case-principles { row-gap: 0; }
-  .kc-case-chapter--hero .kc-case-principle { display: block; padding-block: var(--space-2); border-top: 1px solid var(--border-subtle); }
+  .kc-case-chapter--hero .kc-case-principle { display: block; padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-principle-title {
     margin: 0 0 var(--space-1);
-    font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: 18px;
+    font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: var(--label-line);
     letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-muted);
   }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-text { margin: 0; font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); }
@@ -813,7 +775,7 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-mobile);
+  font-size: var(--kc-case-h-item);
   line-height: var(--heading-line);
   letter-spacing: -0.03em;
   color: var(--text-default);
@@ -823,23 +785,18 @@ figure.kc-case-stack { margin: 0; }
 
 /* The closing item of a list (data `closing: true`, "Prochaines étapes" / "Next steps"; item 19): a line of its own, no plate, no hairline above, title and text one
    under the other over the whole width. A block step above it, measured from the text above to its title: the previous item carries a frame step of bottom
-   padding (24, phone 16), so the margin is the block step less that; the visible distance is 96, phone 64 (measured). Its title is set like a chapter title ("Bilan"): display font,
+   padding (24, phone 16), so the margin is the block step less the row step (--kc-case-gap-row, task 19); the visible distance is 96, phone 64 (measured). Its title is set like a chapter title ("Bilan"): display font,
    weight, line height and tracking of .kc-case-chapter-title, the size by profile (the same tokens). */
-.kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--kc-case-gap-frame)); border-top: 0; padding-top: 0; row-gap: var(--kc-case-gap-title); }
-@container kc-chapter (min-width: 40rem) {
-  .kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--space-3)); }
-}
+.kc-case-principles > .kc-case-principle--closing { margin-top: calc(var(--kc-case-gap-block) - var(--kc-case-gap-row)); border-top: 0; padding-top: 0; row-gap: var(--kc-case-gap-title); }
 .kc-case-principles > .kc-case-principle--closing > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; margin-top: 0; text-box: normal; }
 .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
 }
-:root[data-kc-profile="tablet"] .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-principles > .kc-case-principle--closing > .kc-case-principle-title { font-size: var(--kc-type-project-mobile); }
 
 /* Vector frames (logos shown inside frames): whole, on a quiet surface. */
 .kc-case-frame--svg img { object-fit: contain; padding: var(--space-4); box-sizing: border-box; }
@@ -964,7 +921,7 @@ figure.kc-case-stack { margin: 0; }
   .kc-case-carousel-button:hover { background: var(--text-muted); color: var(--white); }
 }
 .kc-case-carousel-button:active { background: var(--text-default); color: var(--white); }
-.kc-case-carousel-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-case-carousel-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 /* At an edge of the row: stays focusable (aria-disabled), a pale line on the quiet fill, no hover or press. */
 .kc-case-carousel-button[aria-disabled="true"],
 .kc-case-carousel-button[aria-disabled="true"]:hover,
@@ -987,7 +944,7 @@ figure.kc-case-stack { margin: 0; }
   position: relative; /* offsets of the frames are measured from the row */
 }
 .kc-case-carousel-track::-webkit-scrollbar { display: none; }
-.kc-case-carousel-track:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.kc-case-carousel-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .kc-case-carousel-item {
   flex: none;
   inline-size: calc(var(--car-h) * var(--r)); /* --r is the item's own w / h */
@@ -1024,10 +981,10 @@ figure.kc-case-stack { margin: 0; }
   background: var(--surface-muted);
   font-family: var(--font-body);
   font-weight: var(--fw-body);
-  font-size: var(--body-size);
+  font-size: var(--kc-case-lead-size);
   line-height: var(--body-line);
   letter-spacing: var(--body-track);
-  color: var(--text-default);
+  color: var(--text-default); /* on a --surface-muted plate all text is Ink (task 5) */
   text-wrap: pretty;
   hyphens: manual;
 }
@@ -1038,15 +995,13 @@ figure.kc-case-stack { margin: 0; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--kc-type-project-desktop);
+  font-size: var(--kc-case-h-sub);
   line-height: var(--heading-line);
   letter-spacing: var(--display-track);
   color: var(--text-default);
   text-wrap: balance;
   hyphens: manual;
 }
-:root[data-kc-profile="tablet"] .kc-case-subhead { font-size: var(--kc-type-project-tablet); }
-:root[data-kc-profile="mobile"] .kc-case-subhead { font-size: var(--kc-type-project-mobile); }
 
 /* ---------- Typography of every text of a case (task 11) ----------
    No syllable hyphenation anywhere; running text, captions, rows and table cells avoid a lone last word (pretty); headings and
@@ -1076,7 +1031,7 @@ figure.kc-case-stack { margin: 0; }
 :root[data-kc-profile="mobile"] .kc-case-frame-plate { top: var(--space-1); left: var(--space-1); max-inline-size: calc(100% - 2 * var(--space-1)); }
 
 /* ---------- Greenly case (2026-12-04): code-box ----------
-   A plate like the callout with an excerpt of rules, a prompt or code: monospace 14px, lines wrap (no sideways scroll), label 600, note in Slate. */
+   A plate like the callout with an excerpt of rules, a prompt or code: monospace 16px (the body size, task 8), lines wrap (no sideways scroll), label 600, note in Slate. */
 .kc-case-code { margin: 0; } /* a <figure>: without this the browser's 40px side margins pull the plate in from the 8 columns */
 .kc-case-code > .kc-case-code-plate { grid-column: 1 / -1; }
 .kc-case-code-plate {
@@ -1088,13 +1043,18 @@ figure.kc-case-stack { margin: 0; }
 }
 :root[data-kc-profile="mobile"] .kc-case-code-plate { padding: var(--space-2); }
 .kc-case-code-label { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--body-size); line-height: var(--body-line); }
-.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.kc-case-code-note { margin: 0; font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); } /* on the --surface-muted plate: Ink */
 .kc-case-code-label + .kc-case-code-pre, .kc-case-code-note + .kc-case-code-pre { margin-top: var(--space-2); }
 .kc-case-code-label + .kc-case-code-note { margin-top: var(--space-1); }
-.kc-case-code-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.kc-case-code-pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.kc-case-code-pre { margin: 0; font-family: var(--kc-case-prompt-font); font-size: var(--body-size); line-height: var(--body-line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kc-case-code-pre:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 
 /* ---------- Titles of the items: Inter SemiBold (Kamila 2026-12-04, every case) ----------
    "Refondre", "Créer", the card and row titles: Figtree Bold like the headings above them looked too alike; now Inter 600 at the
    same size, with the tracking of the body text. `.kc-case` + class wins over the rules of case-conclusions.css. */
 .kc-case :is(.kc-case-principle-title, .kc-case-item-title) { font-family: var(--font-body); font-weight: var(--fw-semibold); letter-spacing: var(--body-track); }
+
+/* ---------- Light photos ----------
+   An outline only for a photo whose edge is nearly white (`data-edge="light"`, measured when the images are built), on the white page: a
+   --neutral-400 outline of 1px. A photo with a coloured edge (the cover) has none (Kamila, 2026-12-04). */
+.kc-case-frame > img[data-edge="light"], .kc-case-hero-media img[data-edge="light"] { outline: 1px solid var(--neutral-400); outline-offset: -1px; }

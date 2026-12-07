@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "motion",
+  "numbering": "chapters",
+  "approval": {
+    "en": true,
+    "fr": true
+  },
+  "meta": {
+    "pageTitle": {
+      "fr": "Motion design — Kamila Comme",
+      "en": "Motion design — Kamila Comme"
+    },
+    "title": {
+      "fr": "Motion design",
+      "en": "Motion design"
+    }
+  },
+  "chapters": [
+    {
+      "id": "reveal",
+      "unnumbered": true,
+      "title": {
+        "fr": "Motion design",
+        "en": "Motion design"
+      },
+      "blocks": [
+        {
+          "type": "hero-reveal",
+          "title": {
+            "fr": "Motion design",
+            "en": "Motion design"
+          },
+          "subtitle": {
+            "fr": "Sélection de mes animations : narration, interface, typographie cinétique et promos courts.",
+            "en": "A selection of my animations: narrative, interface, kinetic typography and short promos."
+          },
+          "tags": [
+            {
+              "fr": "Motion design",
+              "en": "Motion design"
+            },
+            {
+              "fr": "Direction créative",
+              "en": "Creative direction"
+            },
+            {
+              "fr": "After Effects",
+              "en": "After Effects"
+            }
+          ],
+          "image": {
+            "art": {
+              "horizontal": "motion-reveal-photo-inside-out-horizontal",
+              "vertical": "motion-reveal-photo-inside-out-vertical"
+            },
+            "alt": {
+              "fr": "Image du motion Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé.",
+              "en": "Image from the motion piece Inside out: a collage face with cut-out eyes and lips on a background of crumpled paper."
+            }
+          },
+          "loop": {
+            "wide": "hero-loop-wide.mp4",
+            "tall": "hero-loop-tall.mp4"
+          }
+        },
+        {
+          "type": "principles-list",
+          "items": [
+            {
+              "title": {
+                "fr": "Type",
+                "en": "Type"
+              },
+              "text": {
+                "fr": "Motion design",
+                "en": "Motion design"
+              }
+            },
+            {
+              "title": {
+                "fr": "Rôle",
+                "en": "Role"
+              },
+              "text": {
+                "fr": "Motion designer, direction créative",
+                "en": "Motion designer, creative direction"
+              }
+            }
+          ]
+        },
+        {
+          "type": "chapter-menu"
+        }
+      ]
+    },
+    {
+      "id": "narratif",
+      "title": {
+        "fr": "Motion narratif",
+        "en": "Narrative motion"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Deux pièces où l'animation porte le récit. Inside out est une campagne de sensibilisation à la santé mentale, racontée en collage animé ; Rise est une pièce de typographie cinétique, conçue de l'idée à l'animation finale en une journée de brief. Les deux sont réalisées sous After Effects.",
+            "en": "Two pieces where animation carries the story. Inside out is an awareness campaign about mental health, told as an animated collage; Rise is a kinetic typography piece, conceived from the idea to the final animation within a one-day brief. Both were made in After Effects."
+          }
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Inside out",
+            "en": "Inside out"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée sous After Effects pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury.",
+            "en": "Awareness campaign about mental health, focusing on social anxiety and overflowing emotions. Script, art direction and animation are all mine, done as a collage: cut-out eyes and lips, crumpled paper. Made in After Effects for a motion contest between My Digital School network schools, where it won the jury's 2nd place."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://www.youtube.com/watch?v=NG0HM9ApyP8",
+          "poster": {
+            "src": "motion-narratif-poster-inside-out",
+            "alt": {
+              "fr": "Image d'Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé.",
+              "en": "Image of Inside out: a collage face with cut-out eyes and lips on a background of crumpled paper."
+            }
+          },
+          "label": {
+            "fr": "Regarder Inside out sur YouTube, s'ouvre dans un nouvel onglet",
+            "en": "Watch Inside out on YouTube, opens in a new tab"
+          }
+        },
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Rise",
+            "en": "Rise"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Typographie cinétique de 40 secondes, réalisée sous After Effects dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti.",
+            "en": "A 40-second kinetic typography piece, made in After Effects for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://youtu.be/YaUHJjFrKf4",
+          "poster": {
+            "src": "motion-narratif-poster-rise",
+            "alt": {
+              "fr": "Image de Rise, pièce de typographie cinétique.",
+              "en": "Image of Rise, a kinetic typography piece."
+            }
+          },
+          "label": {
+            "fr": "Regarder Rise sur YouTube, s'ouvre dans un nouvel onglet",
+            "en": "Watch Rise on YouTube, opens in a new tab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": {
+        "fr": "Animation pour mobile",
+        "en": "Mobile animation"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Deux pièces pensées pour l'écran du téléphone. L'animation de Tour de parole montre le parcours de l'utilisateur et les transitions entre les écrans, pour guider l'attention sans ralentir la lecture ; le promo Surf tient en seize secondes, en plein format vertical, avec du son.",
+            "en": "Two pieces designed for the phone screen. The Tour de parole animation shows the user journey and the transitions between screens, guiding attention without slowing down reading; the Surf promo runs sixteen seconds, in full vertical format, with sound."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "inline",
+          "items": [
+            {
+              "title": {
+                "fr": "Tour de parole",
+                "en": "Tour de parole"
+              },
+              "text": {
+                "fr": "Animation de l'interface de l'application Tour de parole : parcours, blocs d'exercices et transitions, en 1 min 14.",
+                "en": "Animation of the Tour de parole app interface: user journey, exercise blocks and transitions, in 1 min 14 s."
+              },
+              "file": "tour-de-parole-interface.mp4",
+              "ratio": "9:16",
+              "poster": {
+                "src": "motion-mobile-poster-tour-de-parole",
+                "alt": {
+                  "fr": "Image de l'animation de l'interface de l'application Tour de parole.",
+                  "en": "Image of the Tour de parole app interface animation."
+                }
+              },
+              "label": {
+                "fr": "Vidéo de l'animation de l'interface de Tour de parole, 1 minute 14",
+                "en": "Video of the Tour de parole interface animation, 1 minute 14 seconds"
+              }
+            },
+            {
+              "title": {
+                "fr": "Surf",
+                "en": "Surf"
+              },
+              "text": {
+                "fr": "Promo en plein format vertical, avec du son, conçue pour le téléphone : une idée, seize secondes.",
+                "en": "Promo in full vertical format, with sound, designed for the phone: one idea, sixteen seconds."
+              },
+              "file": "surf.mp4",
+              "ratio": "9:16",
+              "poster": {
+                "src": "motion-mobile-poster-surf",
+                "alt": {
+                  "fr": "Image du promo Surf, format vertical.",
+                  "en": "Image of the Surf promo, vertical format."
+                }
+              },
+              "label": {
+                "fr": "Vidéo du promo Surf, format vertical, 16 secondes, avec du son",
+                "en": "Video of the Surf promo, vertical format, 16 seconds, with sound"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": {
+        "fr": "Animation web",
+        "en": "Web animation"
+      },
+      "blocks": [
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Perfectionnisme",
+            "en": "Perfectionism"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Longread interactif sur Readymag, né d'un moment vu sur TikTok : un objet de travers dans une rangée parfaitement alignée. Mise en page responsive, animations au scroll, mini-test interactif, photos générées sous Midjourney et retouchées sous Photoshop pour un effet avant/après au toucher.",
+            "en": "Interactive longread on Readymag, born from a moment seen on TikTok: one object askew in a perfectly aligned row. Responsive layout, scroll animations, an interactive mini-test, and photos generated in Midjourney and retouched in Photoshop for a before/after effect on touch."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://readymag.website/u1448912666/perfectionism/",
+          "poster": {
+            "src": "motion-web-poster-perfectionnisme",
+            "alt": {
+              "fr": "Premier écran du longread Perfectionnisme : le titre en grandes lettres noires sur fond jaune, entouré de baskets colorées.",
+              "en": "First screen of the Perfectionism longread: the title in large black letters on a yellow background, surrounded by colourful sneakers."
+            }
+          },
+          "label": {
+            "fr": "Ouvrir le longread Perfectionnisme sur Readymag, s'ouvre dans un nouvel onglet",
+            "en": "Open the Perfectionism longread on Readymag, opens in a new tab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "illustration",
+      "title": {
+        "fr": "Illustration animée",
+        "en": "Animated illustration"
+      },
+      "blocks": [
+        {
+          "type": "subheading",
+          "title": {
+            "fr": "Gargantua",
+            "en": "Gargantua"
+          }
+        },
+        {
+          "type": "text-6",
+          "text": {
+            "fr": "Animation de 27 secondes pour l'Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage-logo, dessiné d'abord en croquis puis à la main, change d'accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation sous After Effects, de ma main.",
+            "en": "27-second animation for Atelier Gargantua, which brings together cooking and ceramics in Paris. The logo character, drawn first as sketches and then by hand, changes accessories according to the activity: workshop, bistro, shop. Storyboard, illustrations and animation in After Effects, all by me."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "link",
+          "ratio": "16:9",
+          "href": "https://www.youtube.com/watch?v=DgxPri20Ji8",
+          "poster": {
+            "src": "motion-illustration-poster-gargantua",
+            "alt": {
+              "fr": "Image de l'animation du personnage-logo de l'atelier culinaire Gargantua.",
+              "en": "Image of the animation of the logo character of the Gargantua cooking workshop."
+            }
+          },
+          "label": {
+            "fr": "Regarder Gargantua sur YouTube, s'ouvre dans un nouvel onglet",
+            "en": "Watch Gargantua on YouTube, opens in a new tab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "promos",
+      "title": {
+        "fr": "Promos courts",
+        "en": "Short promos"
+      },
+      "blocks": [
+        {
+          "type": "chapter-intro",
+          "span": 8,
+          "text": {
+            "fr": "Deux boucles carrées de dix secondes pour D-Lab et Mon marché : un produit, une idée, comprise dès les premières secondes. Les deux tournent en boucle et sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit. Réalisées sous After Effects.",
+            "en": "Two square ten-second loops for D-Lab and Mon marché: one product, one idea, understood within the first seconds. Both loop without sound, so they read at a glance in a feed or on a product page. Made in After Effects."
+          }
+        },
+        {
+          "type": "video",
+          "mode": "loop",
+          "items": [
+            {
+              "file": "d-lab.mp4",
+              "ratio": "1:1",
+              "poster": {
+                "src": "motion-promos-poster-d-lab",
+                "alt": {
+                  "fr": "Image du promo D-Lab.",
+                  "en": "Image of the D-Lab promo."
+                }
+              },
+              "label": {
+                "fr": "Boucle du promo D-Lab, 10 secondes, sans son",
+                "en": "Loop of the D-Lab promo, 10 seconds, no sound"
+              },
+              "caption": {
+                "fr": "D-Lab : promo produit, 10 s, After Effects",
+                "en": "D-Lab: product promo, 10 s, After Effects"
+              }
+            },
+            {
+              "file": "mon-marche.mp4",
+              "ratio": "1:1",
+              "poster": {
+                "src": "motion-promos-poster-mon-marche",
+                "alt": {
+                  "fr": "Image du promo Mon marché.",
+                  "en": "Image of the Mon marché promo."
+                }
+              },
+              "label": {
+                "fr": "Boucle du promo Mon marché, 10 secondes, sans son",
+                "en": "Loop of the Mon marché promo, 10 seconds, no sound"
+              },
+              "caption": {
+                "fr": "Mon marché : promo produits locaux, 10 s, After Effects",
+                "en": "Mon marché: local products promo, 10 s, After Effects"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next": [
+    "trouve-ta-jane",
+    "greenly",
+    "tour-de-parole"
+  ]
+}

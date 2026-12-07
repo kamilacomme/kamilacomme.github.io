@@ -48,7 +48,8 @@ const probeEpisodes = () => [...document.querySelectorAll('.kc-case-chapter:has(
 });
 
 // Chapter titles are the Title level (40 / 32 / 24) and chapter text is 16px everywhere (task of 2026-12-01).
-const SIZE = { desktop: { title: 40, intro: 16, episode: 40 }, tablet: { title: 32, intro: 16, episode: 32 }, mobile: { title: 24, intro: 16, episode: 24 } };
+// Chapter 40 / 32 / 32 (--kc-case-h-chapter); the title of an episode is the group level 24 / 20 / 20 (task 10, 2026-12-05; docs/case-typography-roles.md).
+const SIZE = { desktop: { title: 40, intro: 16, episode: 24 }, tablet: { title: 32, intro: 16, episode: 20 }, mobile: { title: 32, intro: 16, episode: 20 } };
 
 /** The layout of episode i of a group measured by probeEpisodes(). */
 const layoutOf = (m, i) => {
@@ -62,7 +63,8 @@ function checkEpisodes(chapters, fail) {
   const near = (a, b, t = 1) => Math.abs(a - b) <= t;
   for (const m of chapters) {
     const phone = m.profile === 'mobile';
-    const step = { title: phone ? 16 : 24, intro: phone ? 40 : 64, block: phone ? 64 : 96, row: 24 };
+    // The doubling ladder of the case pages (task 13, 2026-12-04): title to intro 24, intro to the first block 48 (phone 32), block to block 96 (phone 64).
+    const step = { title: 24, intro: phone ? 32 : 48, block: phone ? 64 : 96, row: 24 };
     // Grid lines of the page (4 columns, 16px under 500px; else 12 columns, 24px).
     const spec = m.clientWidth < 500 ? { n: 4, g: 16 } : { n: 12, g: 24 };
     const col = (m.clientWidth - 2 * m.margin - (spec.n - 1) * spec.g) / spec.n;
@@ -101,15 +103,15 @@ function checkEpisodes(chapters, fail) {
       const model = m.episodes.find((x, k) => layoutOf(m, k) === layout).frame;
       if (!near(f.w, model.w) || !near(f.h, model.h)) fail(`${layout} ${at}: frame ${f.w.toFixed(1)}×${f.h.toFixed(1)} differs from the first (${model.w.toFixed(1)}×${model.h.toFixed(1)})`);
       if (e.fonts.title.size !== sizes.episode) fail(`${at}: title ${e.fonts.title.size}px, expected ${sizes.episode}`);
-      const folds = layout === 'C';
+      const folds = false; // task 10 (2026-12-05): Problem and Method stand open as text on every screen, a phone included
       if (e.items.some(item => item.folds !== folds)) fail(`${layout} ${at}: Problem and Method must ${folds ? 'fold' : 'stand open as text'}`);
       // Rows are Inter 400 16px Ink since 2026-12-02 (task 24.2; they were 500).
-      if (e.fonts.head.size !== (folds ? 16 : 12) || (folds && e.fonts.head.weight !== '400') || e.fonts.head.family !== 'Inter') fail(`${layout} ${at}: row or label type ${JSON.stringify(e.fonts.head)}`);
+      if (e.fonts.head.size !== 12 || e.fonts.head.family !== 'Inter') fail(`${layout} ${at}: row or label type ${JSON.stringify(e.fonts.head)}`);
       if (e.row && (e.fonts.row.size !== 16 || e.fonts.row.weight !== '400' || e.row.h < 44)) fail(`${layout} ${at}: prompt row ${e.fonts.row.size}px/${e.fonts.row.weight}, ${e.row.h.toFixed(1)}px high`);
       if (e.items.some(item => item.folds && item.head.h < 44)) fail(`${layout} ${at}: a folding row is under 44px`);
       const panel = e.items.find(item => item.panel);
       if (panel && e.fonts.text.size !== 16) fail(`${at}: body text ${e.fonts.text.size}px`);
-      if (e.row && e.sign !== (folds ? '→' : '+')) fail(`${layout} ${at}: prompt row sign "${e.sign}"`);
+      if (e.row && e.sign !== '+') fail(`${layout} ${at}: prompt row sign "${e.sign}"`);
       if (layout === 'R') {
         const grid = m.clientWidth - 2 * m.margin, want = Math.max(R_MIN, (grid - R_GAP - R_PEEK) / 2);
         if (!near(e.box.w, want)) fail(`R ${at}: ${e.box.w.toFixed(1)}px wide, expected ${want.toFixed(1)}px (max(656, (grid - 24 - 80) / 2))`);

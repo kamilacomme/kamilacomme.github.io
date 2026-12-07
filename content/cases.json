@@ -110,11 +110,11 @@
     },
     {
       "id": "motion",
-      "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; on the branch motion-page, not merged.",
+      "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; published in task 27.",
       "file": "cases/motion.json",
       "layout": "split",
-      "status": "draft",
-      "robots": "noindex, nofollow",
+      "status": "publish",
+      "robots": "index, follow",
       "caseNext": {
         "id": "motion",
         "image": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",

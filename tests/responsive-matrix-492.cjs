@@ -11,7 +11,7 @@ const measure = () => {
   const r = (el) => el ? el.getBoundingClientRect() : null;
   const f = (n) => n == null ? '' : Math.round(n * 100) / 100;
   const nav = document.querySelector('.kc-responsive-nav');
-  const logo = r(nav?.querySelector(':scope > span'));
+  const logo = r(nav?.querySelector(':scope > span, :scope > a.kc-case-logo-link > span')); // case pages: the logo is a link to the homepage (task 9a, 2026-12-03)
   const hire = r(nav?.querySelector('[data-kc-nav-hire]'));
   const pillEl = nav?.querySelector('[data-kc-nav-availability]');
   const pill = !!pillEl && getComputedStyle(pillEl).display !== 'none' && pillEl.getBoundingClientRect().width > 0;

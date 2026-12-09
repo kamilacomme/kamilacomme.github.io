@@ -27,7 +27,7 @@ test('shared ticket radii and rendered media clipping', async ({ page, context }
   });
   expect(values.outer).toMatchObject({ radius: '8px', overflow: 'hidden' });
   expect(values.outer.rect.width).toBeGreaterThan(0);
-  expect(values.panel).toMatchObject({ radius: '4px', overflow: 'hidden', background: 'rgb(242, 238, 242)' });
+  expect(values.panel).toMatchObject({ radius: '4px', overflow: 'hidden', background: 'rgb(255, 255, 255)' });
   expect(values.panel.rect.width).toBeGreaterThan(0);
   expect(values.image).toMatchObject({ radius: '4px', overflow: 'hidden' });
   expect(values.image.rect.width).toBeGreaterThan(0);

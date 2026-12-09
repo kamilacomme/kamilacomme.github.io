@@ -102,9 +102,9 @@ test('portrait layered cards fill 32px gutters with readable bilingual type', as
     expect(result.logo.letterSpacing).toBe('-0.4px');
     expect(result.cards.map((card) => card.id)).toEqual(order);
     for (const card of result.cards) {
-      expect(card.href).toMatch(/^https:\/\//);
+      expect(require('../qa/helpers.cjs').isDestination(card.href)).toBe(true);
       expect(card.imageSource).toBeTruthy();
-      expect(card.poster).toContain('/assets/projets/bg/');
+      expect(card.poster).toMatch(/\/assets\/(projets\/bg|cases\/(jane|motion))\//);
       expect(card.outer.rect.left).toBe(32);
       expect(card.outer.rect.width).toBe(viewport.expectedCardWidth);
       expect(card.outer.rect.height).toBe(310);

@@ -8,7 +8,7 @@
     "visual.spec.cjs": "56d9dc255985763ba7646c64a7df3b418c7b7d603bd2d422ed03402687317522",
     "playwright.config.cjs": "f8c63c4ca1ff4e5920075f30208c23277b518a78d12d5c0bafa1319ee45622bf",
     "runtimeManifest": "df90c5da59dcd37e458c55c96de0a1c6594dc93f25e74258db733347c1d0b3e3",
-    "server": "6a59a4f13366674425f421b9ea7f72e2d5132741caef554ab574c1eb248b22fa"
+    "server": "696a6b80494298a3d0481e09aea8c8efe5a4eaca51a224633ce3831ed7044447"
   },
   "originalCommit": "d8a37314ed7d2265f3f949c9e048b5e2beadfc20",
   "browserVersion": "154.0.8037.57",

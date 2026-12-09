@@ -24,7 +24,7 @@ Jane, Motion design, Workflow Claude: title, description, the first two tags and
 
 ## Frozen baseline
 Changed on purpose (Kamila's tasks 28): `tests/baseline/content-inventory.json` (orders, layouts, media, mobile sequences, `assetFiles`) and its single entry in `tests/baseline/artifact-lock.json`. There is no generator for the new state (`tests/inventory/generate.cjs` reads the original export and would produce the old six cards): after changing card data, regenerate the `layouts` rows of the inventory from `content/projects.json`, then update that one lock hash, then run `content:check` and `test:baseline-integrity`. The other 229 lock hashes are untouched.
-Stale for the full gate and to be reviewed before the next full run: `npm run test:inventory`, the project captures in `tests/qa/references`, the 492-point matrix, phase-4/5 specs that name Pilates, Longread or Inside out.
+Task 34 (2026-12-09) updated the `tests/qa` and `tests/phase-5` specs to these six cards. Still stale: `npm run test:inventory` and the project captures in `tests/qa/references` (opt-in comparison). Phase-4 specs that name Pilates, Longread or Inside out are not part of the gate.
 
 ## Deleted on 2026-12-07 (files named by no built page)
 `assets/projets/bg/{celimax,longread,pilates,tdp}.webp`, `assets/projets/opt/{p1-bg,p2-b,p2-bg,p3-b,p3-c,p4-bg,p6-b,p6-bg,p6-c}.webp`. Kept: `opt/p2-a.webp`, `opt/p3-bg.webp`, `opt/p5-bg.webp`, `bg/insideout.webp` (case cards, Inside out record), `assets/projets/{pilates,longread,inside-out}.mp4` (still named in the `ext-resource-dependency` metas of `templates/page.html` and in the resource map of `portfolio-controller.js`; remove them together with those lines, not alone).

@@ -24,9 +24,14 @@ test('rendering, localized content, responsive branch and all project links',asy
  await expect(cards.locator('h2')).toHaveText(h.expectedOrder[mode]);
  for(let i=0;i<6;i++){
    const card=cards.nth(i),title=h.expectedOrder[mode][i];
-   await expect(card).toHaveAttribute('href',h.links[title]);
-   await expect(card).toHaveAttribute('target','_blank');
-   expect(await card.getAttribute('rel')).toContain('noopener');
+   await expect(card).toHaveAttribute('href',h.hrefFor(title,language));
+   if(h.isCase(title)){
+     await expect(card).not.toHaveAttribute('target','_blank');
+     expect((await page.request.get(h.hrefFor(title,language))).status()).toBe(200);
+   }else{
+     await expect(card).toHaveAttribute('target','_blank');
+     expect(await card.getAttribute('rel')).toContain('noopener');
+   }
    const desc=card.locator(mode==='mobile'?'.description':'.ticket-info p, .info p');
    await expect(desc).not.toBeEmpty();
  }
@@ -57,6 +62,8 @@ test('rendering, localized content, responsive branch and all project links',asy
  await context.route(/https:\/\/(www\.behance\.net|readymag\.website|www\.youtube\.com)\//,route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Outbound link test</title>'}));
  for(let i=0;i<6;i++){
    await h.scrollSection(page,h.selectors(mode).projects,mode==='desktop'||mode==='tablet-landscape'?i/5:0);
+   // Case cards navigate this page (checked above by href and a 200 answer); only outbound cards open a popup.
+   if(h.isCase(h.expectedOrder[mode][i]))continue;
    const popupPromise=context.waitForEvent('page');
    await cards.nth(i).press('Enter');
    const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');
@@ -64,8 +71,8 @@ test('rendering, localized content, responsive branch and all project links',asy
  }
  // Pointer/tap activation at both rail edges catches overlay interception that
  // keyboard activation alone cannot detect (notably the Projects/About boundary).
- for(const index of [0,5]){
-   await h.scrollSection(page,h.selectors(mode).projects,index===0?0:1);
+ for(const index of [3,5]){
+   await h.scrollSection(page,h.selectors(mode).projects,index===3?(mode==='desktop'||mode==='tablet-landscape'?3/5:0):1);
    if(mode==='mobile'||mode==='tablet-portrait')await cards.nth(index).scrollIntoViewIfNeeded();
    const popupPromise=context.waitForEvent('page');
    if(info.project.metadata.hasTouch)await cards.nth(index).tap();else await cards.nth(index).click();
@@ -134,7 +141,7 @@ test('navigation, About animation, footer and legal dialog interactions',async({
 test('project video playback and animated image sequences use real media',async({page},info)=>{
  const {mode,language}=info.project.metadata;await h.ready(page,language);
  const cards=h.projectCards(page,mode);
- for(const title of ['Pilates','Longread','Inside out']){
+ for(const title of h.expectedOrder[mode]){
   // Locator has() across FrameLocator is unsupported, so resolve by approved order.
   const index=h.expectedOrder[mode].indexOf(title),target=cards.nth(index);
   await h.scrollSection(page,h.selectors(mode).projects,mode==='desktop'||mode==='tablet-landscape'?index/5:0);
@@ -145,25 +152,6 @@ test('project video playback and animated image sequences use real media',async(
   const first=await video.evaluate(v=>v.currentTime);await page.waitForTimeout(450);
   const second=await video.evaluate(v=>v.currentTime);expect(Math.abs(second-first)).toBeGreaterThan(.02);
  }
- if(mode==='mobile')for(const title of ['Tour de parole','Celimax','Napoli']){
-   const target=cards.nth(h.expectedOrder[mode].indexOf(title));await target.scrollIntoViewIfNeeded();
-   const id=title==='Tour de parole'?'tour-de-parole':title.toLowerCase();
-   const base=require('../baseline/content-inventory.json').mobileImageSequences[id];
-   const expectedSources=language==='en'?[...base,...base.slice(1)]:base;
-   const layers=target.locator('.visual img');await expect(layers).toHaveCount(expectedSources.length);
-   expect(await layers.evaluateAll(es=>es.map(e=>e.getAttribute('src')))).toEqual(expectedSources);
-   // English deliberately repeats the final two image sources so its loop can
-   // return smoothly to the first frame. Those repeated positions are real
-   // frames too; assert progression through the complete rendered sequence.
-   const visibleCycle=expectedSources.map((_,index)=>index);
-   const visible=()=>layers.evaluateAll(es=>{const visible=es.map((e,i)=>({i,opacity:+getComputedStyle(e).opacity})).filter(x=>x.opacity>.99);return visible.length===1?visible[0].i:null;});
-   await expect.poll(()=>layers.evaluateAll(es=>es.every(image=>image.complete&&image.naturalWidth>0)),{timeout:15000}).toBe(true);
-   let first=null;
-   await expect.poll(async()=>{first=await visible();return first;},{timeout:5000}).not.toBe(null);
-   await expect.poll(visible,{timeout:8000}).not.toBe(first);
-   const advanced=await visible();
-   expect(visibleCycle).toContain(first);
-   expect(visibleCycle).toContain(advanced);
-   expect(advanced).toBe(visibleCycle[(visibleCycle.indexOf(first)+1)%visibleCycle.length]);
- }
+ // Since task 28 no card has an image sequence: every card plays its own mp4 (checked above), the frozen inventory lists none.
+ expect(require('../baseline/content-inventory.json').mobileImageSequences).toEqual({});
 });

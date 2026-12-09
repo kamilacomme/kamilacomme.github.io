@@ -456,7 +456,7 @@
 .kc-case-track[data-grid] .kc-case-stage-dot { transition: background-color .25s, border-color .25s; }
 .kc-case-track[data-grid] .kc-case-stage-dot[data-done="true"] { background: var(--surface-page); }
 .kc-case-track[data-grid] .kc-case-stage[data-on] .kc-case-stage-dot { background: var(--text-default); border-color: var(--text-default); }
-.kc-case-track[data-grid] .kc-case-stage-body { opacity: .5; transition: opacity .25s; }
+.kc-case-track[data-grid] .kc-case-stage-body { opacity: .82; transition: opacity .25s; } /* .82 is the least that keeps the text 4.5:1 on white (Ink 34,32,34 and text 92,87,92 composited; task 34) */
 .kc-case-track[data-grid] .kc-case-stage[data-on] .kc-case-stage-body { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .kc-case-track[data-grid] .kc-case-stage-body { opacity: 1; } }
 

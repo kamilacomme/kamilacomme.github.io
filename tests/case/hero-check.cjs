@@ -2,11 +2,13 @@
 // Usage: start `npm run test:serve`, then `node tests/case/hero-check.cjs [report.json]`.
 // Env: BASE_URL (default http://127.0.0.1:8000), BROWSER=chromium|webkit (default chromium),
 //      CHROME_PATH (chromium only; default macOS Google Chrome).
-// Checks at 11 sizes: no horizontal scroll; tag rows <= 2 before opening; "+N" only when needed; the title size by width
-// (56 / 48 / 32); text columns land on whole page-grid columns (hero text 4 of 12 from 1100, 6 + 6 from 600, full width
-// below); title and description are not narrower than their columns; photo shape; no console errors. Then behaviour:
-// "+N" opens everything and moves focus to the list and stays open after a resize; the Scroll cursor shows over the photo
-// only (not over text, tags, or after a scroll) and a click scrolls to innerHeight - 160; no cursor for touch.
+// Checks at 11 sizes: no horizontal scroll; tag rows (2; 3 on 600-1099px; 1 in a desktop window under 761px high); "+N" only when
+// needed; the title size by width (40 in the desktop split column, 56 in the dock layout / 48 / 32); text beside the photo from
+// 600px, photo 4:5 on a tablet and a phone, a phone column inside the 16px margins; no console errors. Then behaviour: "+N" opens
+// everything, moves focus to the list and stays open after a resize; the Scroll cursor shows over the photo only (not over text,
+// tags, or after a scroll) and a click scrolls to innerHeight - 160; no cursor for touch. Task 34 (2026-12-09): the cover geometry
+// (12-column positions, 3:2 tablet photo, 56px desktop title) was removed from here: the cover is now the split column / 6 + 6 /
+// one column of docs/case-format.md, checked by split-check.cjs.
 const pw = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
@@ -36,6 +38,7 @@ const probe = () => {
   const more = tags.querySelector('.kc-case-tags-more button');
   const lh = el => parseFloat(getComputedStyle(el).lineHeight);
   return {
+    layout: document.documentElement.getAttribute('data-kc-layout'),
     hscroll: document.documentElement.scrollWidth > innerWidth,
     titleSize: parseFloat(getComputedStyle(title).fontSize),
     titleLines: Math.round(r(title).height / lh(title)),
@@ -47,7 +50,7 @@ const probe = () => {
     descWidth: Math.round(r(desc).width), titleWidth: Math.round(r(title).width),
     // text-wrap must not leave a narrow column: the widest line of the description reaches most of its box
     descLines: Math.round(r(desc).height / lh(desc)),
-    mediaH: Math.round(r(media).height), mediaW: Math.round(r(media).width),
+    mediaH: Math.round(r(media).height), mediaW: Math.round(r(media).width), mediaLeft: Math.round(r(media).left), textRight: Math.round(r(text).right), textWidth: Math.round(r(text).width),
     textTop: Math.round(r(text).top), textBottom: Math.round(r(text).bottom), mediaTop: Math.round(r(media).top), mediaBottom: Math.round(r(media).bottom),
     nextTop: Math.round(r([...hero.closest('.kc-case-block').parentElement.children].find(el => el.classList.contains('kc-case-block') && el !== hero.closest('.kc-case-block'))).top),
     innerHeight,
@@ -73,32 +76,23 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
       const p = await page.evaluate(probe);
       rows.push({ at, ...p });
       check(!p.hscroll, `${at}: horizontal scroll`);
-      check(p.tagRows <= 2, `${at}: ${p.tagRows} tag rows before opening`);
+      const maxRows = w >= 1100 ? (h < 761 ? 1 : 2) : w >= 600 ? 3 : 2;
+      check(p.tagRows <= maxRows, `${at}: ${p.tagRows} tag rows before opening (at most ${maxRows})`);
       check((p.more === null) === (p.hiddenCount === 0), `${at}: "+N" (${p.more}) does not match the hidden tags (${p.hiddenCount})`);
       if (p.more) check(p.more === `+${p.hiddenCount}`, `${at}: "+N" says ${p.more}, ${p.hiddenCount} hidden`);
       check(p.firstTagLeft === 0, `${at}: the first tag is not at the left edge of its columns (${p.firstTagLeft})`);
-      const expectTitle = w >= 1100 ? 56 : w >= 600 ? 48 : 32;
+      const expectTitle = w >= 1100 ? (p.layout === 'split' ? 40 : 56) : w >= 600 ? 48 : 32;
       check(p.titleSize === expectTitle, `${at}: title is ${p.titleSize}px, expected ${expectTitle}`);
-      for (const k of ['tagsGrid', 'titleGrid', 'descGrid', 'mediaGrid', ...(w >= 1100 || w < 600 ? ['textGrid'] : [])]) { whole(p[k].span, `${k} width`, at); }
+      // Cover geometry is owned by tests/case/split-check.cjs (split column, 6 + 6 tablet, phone). Here only what the cover must keep
+      // everywhere: text and photo side by side from 600px (text left of the photo, photo 4:5 on a tablet), one column below with a 4:5 photo.
       if (w >= 1100) {
-        check(near(p.textGrid.span, 4) && near(p.textGrid.start, 0), `${at}: text is not columns 1-4`);
-        check(near(p.mediaGrid.span, 8) && near(p.mediaGrid.start, 4), `${at}: photo is not columns 5-12`);
-        check(near(p.tagsGrid.span, 4) || p.tagsGrid.span <= 4.05, `${at}: tags wider than the text columns`);
-        check(near(p.textTop, p.mediaTop, 1) && near(p.textBottom, p.mediaBottom, 1), `${at}: text column does not span the photo height`);
-        const expectH = Math.min(780, Math.max(460, h - 192));
-        check(near(p.mediaH, expectH, 1), `${at}: photo is ${p.mediaH}px high, expected ${expectH}`);
-        check(p.nextTop < h, `${at}: no part of the next block is visible under the photo`);
+        check(p.textRight <= p.mediaLeft + 1, `${at}: the text column overlaps the photo`);
+        check(p.mediaW >= 400, `${at}: photo is only ${p.mediaW}px wide`);
       } else if (w >= 600) {
-        check(near(p.titleGrid.span, 6) && near(p.titleGrid.start, 0), `${at}: title is not columns 1-6`);
-        check(near(p.descGrid.span, 6) && near(p.descGrid.start, 6), `${at}: description is not columns 7-12`);
-        // An upright tablet (task 9) shows the tags in ONE row of all 12 columns under the photo (checked by tests/case/split-check.cjs);
-        // a tablet held sideways keeps them in columns 7-12 above it.
-        const upright = h > w && w < 1100;
-        check(upright ? near(p.tagsGrid.span, 12) && near(p.tagsGrid.start, 0) : near(p.tagsGrid.span, 6) && near(p.tagsGrid.start, 6), `${at}: tags are not in ${upright ? 'all 12 columns (upright tablet)' : 'columns 7-12'}`);
-        check(near(p.mediaGrid.span, 12), `${at}: photo is not 12 columns`);
-        check(near(p.mediaW / p.mediaH, 1.5, 0.02), `${at}: photo is not 3:2`);
+        check(p.textRight <= p.mediaLeft + 1, `${at}: the text overlaps the photo`);
+        check(near(p.mediaW / p.mediaH, 0.8, 0.02), `${at}: tablet photo is not 4:5 (${(p.mediaW / p.mediaH).toFixed(2)})`);
       } else {
-        check(near(p.titleGrid.span, 12) && near(p.descGrid.span, 12) && near(p.mediaGrid.span, 12), `${at}: phone text and photo do not use the whole width`);
+        check(near(p.mediaW, w - 32, 1) && near(p.textWidth, w - 32, 1), `${at}: phone text (${p.textWidth}) and photo (${p.mediaW}) do not use the width inside the 16px margins`);
         check(near(p.mediaW / p.mediaH, 0.8, 0.02), `${at}: phone photo is not 4:5 (${(p.mediaW / p.mediaH).toFixed(2)})`);
       }
       check(errors.length === 0, `${at}: console errors: ${errors.join(' | ')}`);
@@ -129,7 +123,7 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
     const page = await ctx.newPage();
     await page.goto(`${BASE}/cases/jane/`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    const state = () => page.evaluate(() => { const c = document.querySelector('.kc-case-cursor'); return c ? { on: c.hasAttribute('data-on'), opacity: getComputedStyle(c).opacity, size: [c.offsetWidth, c.offsetHeight], text: c.textContent, radius: getComputedStyle(c).borderRadius } : null; });
+    const state = () => page.evaluate(() => { const c = [...document.querySelectorAll('.kc-case-cursor')].find(x => x.textContent === 'Scroll'); return c ? { on: c.hasAttribute('data-on'), opacity: getComputedStyle(c).opacity, size: [c.offsetWidth, c.offsetHeight], text: c.textContent, radius: getComputedStyle(c).borderRadius } : null; });
     const box = await page.locator('[data-kc-hero-media]').boundingBox();
     const text = await page.locator('.kc-case-hero-name').boundingBox();
     const tag = await page.locator('.kc-case-tags li').first().boundingBox();
@@ -138,7 +132,7 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
       await page.waitForTimeout(250);
       let s = await state();
       check(s && s.on && s.opacity === '1' && s.size.join() === '80,80' && s.text === 'Scroll', `${at}: cursor not shown over the photo (${JSON.stringify(s)})`);
-      const pos = await page.evaluate(() => { const b = document.querySelector('.kc-case-cursor').getBoundingClientRect(); return [b.left, b.top]; });
+      const pos = await page.evaluate(() => { const b = [...document.querySelectorAll('.kc-case-cursor')].find(x => x.textContent === 'Scroll').getBoundingClientRect(); return [b.left, b.top]; });
       check(near(pos[0], box.x + 120 + 12, 1) && near(pos[1], box.y + 120 + 12, 1), `${at}: cursor is not 12px right and below the pointer (${pos})`);
       await page.mouse.move(text.x + 10, text.y + 10); await page.waitForTimeout(250);
       s = await state(); check(s && !s.on && s.opacity === '0', `${at}: cursor still shown over the text`);
@@ -159,7 +153,7 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
     const tctx = await browser.newContext({ viewport: { width: 834, height: 1194 }, hasTouch: true, isMobile: true });
     const tp = await tctx.newPage();
     await tp.goto(`${BASE}/cases/jane/`, { waitUntil: 'load' });
-    const has = await tp.evaluate(() => !!document.querySelector('.kc-case-cursor'));
+    const has = await tp.evaluate(() => [...document.querySelectorAll('.kc-case-cursor')].some(x => x.textContent === 'Scroll'));
     check(!has, `${BROWSER} touch: the Scroll cursor exists on a touch device`);
     await tctx.close();
   }
@@ -167,7 +161,7 @@ const whole = (n, label, at) => check(near(n, Math.round(n), 0.06), `${at}: ${la
 
   const out = process.argv[2];
   if (out) fs.writeFileSync(out, JSON.stringify({ browser: BROWSER, rows, failures }, null, 1));
-  if (!process.env.QUIET) for (const r of rows) console.log(r.at, `tags ${r.tagRows} rows${r.more ? ' ' + r.more : ''} | title ${r.titleSize}px/${r.titleLines}l | text ${r.textGrid.span.toFixed(2)}c tags ${r.tagsGrid.span.toFixed(2)}c desc ${r.descGrid.span.toFixed(2)}c photo ${r.mediaGrid.span.toFixed(2)}c ${r.mediaW}x${r.mediaH}`);
+  if (!process.env.QUIET) for (const r of rows) console.log(r.at, `tags ${r.tagRows} rows${r.more ? ' ' + r.more : ''} | title ${r.titleSize}px/${r.titleLines}l | photo ${r.mediaW}x${r.mediaH}`);
   console.log(failures.length ? `FAILED ${failures.length}:\n- ${failures.join('\n- ')}` : `OK: cover checks passed (${BROWSER}, ${rows.length} pages)`);
   process.exit(failures.length ? 1 : 0);
 })();

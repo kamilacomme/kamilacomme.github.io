@@ -32,7 +32,7 @@
             "en": "Motion design"
           },
           "subtitle": {
-            "fr": "Sélection de mes animations : narration, interface, typographie cinétique et promos courts.",
+            "fr": "Sélection de mes animations : narration, interface, typographie cinétique et promos courtes.",
             "en": "A selection of my animations: narrative, interface, kinetic typography and short promos."
           },
           "tags": [
@@ -325,7 +325,7 @@
     {
       "id": "promos",
       "title": {
-        "fr": "Promos courts",
+        "fr": "Promos courtes",
         "en": "Short promos"
       },
       "blocks": [

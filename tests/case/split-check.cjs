@@ -238,7 +238,7 @@ async function nextChecks(p, at, w, lang, { split = false } = {}) {
   const fr = lang === 'fr';
   const want = [
     [fr ? ['Claude', 'Design system', 'Google Slides'] : ['Claude', 'Design system', 'Google Slides'], 'Workflow Claude', fr ? 'Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.' : 'A documented Claude workflow to redesign or build Google Slides presentations.'],
-    [fr ? ['After Effects', 'Animation d\'interface', 'Animation web'] : ['After Effects', 'Interface animation', 'Web animation'], 'Motion design', fr ? 'Animations narratives, mobiles et web, illustration animée et promos courts, sous After Effects.' : 'Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.'],
+    [fr ? ['After Effects', 'Animation d\'interface', 'Animation web'] : ['After Effects', 'Interface animation', 'Web animation'], 'Motion design', fr ? 'Animations narratives, mobiles et web, illustration animée et promos courtes, sous After Effects.' : 'Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.'],
     [fr ? ['UX/UI design', 'Identité complète', 'Design produit'] : ['UX/UI design', 'Full identity', 'Product design'], 'Tour de parole', fr ? 'Une école en ligne qui apprend aux jeunes à négocier un salaire, un tarif ou un entretien, de manière ludique.' : 'An online school that teaches young people to negotiate salaries, rates and interviews through play.'],
   ];
   const norm = x => x.replace(/\s+/g, ' ').trim();

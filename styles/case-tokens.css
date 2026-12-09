@@ -21,7 +21,11 @@
   --kc-case-gap-intro: var(--space-6);    /* group: intro to the first block; a block and the block attached to it (`follows`) */
   --kc-case-gap-block: var(--space-12);   /* block to block */
   --kc-case-gap-chapter: calc(var(--space-1) * 24); /* chapter to chapter */
-  --kc-case-gap-row: var(--space-2);      /* a row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below; 16 on every screen (task 19) */
+  /* A row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below. The layout of
+     the row decides (task 33b): one floor (name and value side by side) 16; two floors (the title over its text) 24, with 16 between the two. */
+  --kc-case-gap-row: var(--space-2);
+  --kc-case-gap-row-stacked: var(--space-3);
+  --kc-case-gap-list: var(--space-4);     /* a block heading to the table or the list with lines under it: 32 */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one

@@ -145,14 +145,16 @@
       "edge": true
     },
     "greenly-blocs-photo-two-columns": {
-      "width": 761,
-      "height": 429,
+      "width": 1920,
+      "height": 1080,
       "widths": [
         640,
-        761
+        1024,
+        1600,
+        1920
       ],
-      "top": 0.88,
-      "mid": 0.68,
+      "top": 0.92,
+      "mid": 0.93,
       "edge": true
     },
     "greenly-protection-photo-editable-zones": {

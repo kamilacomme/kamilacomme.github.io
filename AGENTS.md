@@ -157,3 +157,13 @@ Use the current summary in `docs/PROJECT-STATUS.md` for present status. Older ph
 Build future project/case-study pages from the canonical content model and shared design tokens in `_ds/dsystem-023fcb25-9065-4256-8e64-9674caa319f6/tokens/`. Reuse `templates/partials/navbar.html` and the existing typography, color and spacing tokens; keep page-specific layout and content ownership clear. A case study may add components, styles and interactions when the feature genuinely needs them. Avoid unnecessary copies of shared components and competing owners; do not mistake that guidance for a ban on legitimate new page behavior. Add a route/template to the deterministic generator when static localized output is required, and validate both locale routes.
 
 Do not load `portfolio-controller.js`, `support.js` page runtime, project media controllers or Footer WebGL solely to obtain the shared Navbar on a simple page. The 404 page is the current example: it uses the shared Navbar markup and isolated page styles without initializing homepage animation systems. Add only the runtime and styles a new page actually needs.
+
+## Working principles from Kamila (standing, added 07.12.2026)
+
+These apply to every assistant working in this repository. Kamila asked that they be written down so she does not have to repeat them.
+
+1. **Do not treat the existing system as given or final.** A rule, component, file format or decision is not right just because it exists. A system that is still being built is not ideal; it may be improved, rewritten or replaced. Her earlier site was built on a wrong base and the errors snowballed, so challenge early.
+2. **Challenge with research, not opinion.** When something looks wrong or improvable, propose the change and back it with how the industry and others do it, relevant standards (for example the W3C Design Tokens spec) and what fits her case. Others can be wrong too and standards differ: say how reliable the source is. Say what was and was not verified.
+3. **Write down her standing instructions** (here, in `docs/`, in the Claude project docs and memory) so that all assistants see them.
+4. **Run the needed measurements and audits yourself** (read-only first) instead of asking her to check.
+5. **Direction of the site** (07.12.2026): case pages are calm and clean with a clear text hierarchy; the homepage is creative (Awwwards level) but systematic, not hand-placed chaos. One shared base of tokens for all pages: a rule used by two or more pages lives in the shared base and changes everywhere at once; a rule only the homepage needs is marked as homepage-only. Screen priority: 1440, 1920 and iPhone (11 and newer); tablets and very large screens are low priority. Roadmap and open questions: `docs/roadmap.md`.

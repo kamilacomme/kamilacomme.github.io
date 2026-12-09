@@ -121,12 +121,12 @@
 .kc-case-card > .kc-case-nrow-num { margin-bottom: var(--space-1); }
 
 /* ---------- numbered-rows: one row per item ----------
-   A line above each row; --kc-case-gap-row (24, task 33) above and below it, from the line to the letters. The number in column 1, the
+   A line above each row; 24 above and below it while the title stands over the text, 16 side by side (task 33b), from the line to the letters. The number in column 1, the
    title in columns 2-6 and the text in 7-12 (from 73.5rem 7-10); under 40rem the title and the text stand one under the
    other (16px apart, letters to letters) in columns 2-4 of a phone / 2-9. */
 .kc-case-nrows:not([data-layout]) > .kc-case-nrow {
   row-gap: var(--space-2);
-  padding: var(--kc-case-gap-row) 0;
+  padding: var(--kc-row-pad, var(--kc-case-gap-row-stacked)) 0;
   border-top: 1px solid var(--border-subtle);
   align-items: first baseline; /* the number, the title and (from 40rem) the text stand on one first baseline */
 }
@@ -139,7 +139,7 @@
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > :is(.kc-case-item-title, .kc-case-text) { grid-column: 2 / span 8; }
 }
 @container (min-width: 40rem) {
-  .kc-case-nrows:not([data-layout]) > .kc-case-nrow { row-gap: 0; }
+  .kc-case-nrows:not([data-layout]) > .kc-case-nrow { row-gap: 0; --kc-row-pad: var(--kc-case-gap-row); }
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-nrow-num { grid-row: 1; }
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-item-title { grid-column: 2 / span 5; }
   .kc-case-nrows:not([data-layout]) > .kc-case-nrow > .kc-case-text { grid-column: 7 / span 6; grid-row: 1; }
@@ -170,14 +170,14 @@
 /* ---------- title-table: a title and a table ----------
    Under 40rem the title above, the table under it. From 40rem the title (Title level, like a chapter title) in columns 1-6
    and the table in 7-12 (from 73.5rem 7-10); the first baseline of the title meets the first baseline of the first row (task 19). A row: a line above,
-   --kc-case-gap-row above and below; no line above the first row, none under the last. The table is in ONE of two views, chosen for the whole table
+   16 above and below in one line, 24 stacked (task 33b); no line above the first row, none under the last. The table is in ONE of two views, chosen for the whole table
    when the page is built (scripts/content/case-layout.mjs, tableMode):
    - "stacked" (data-stacked): the name (Slate) with the value (Ink) under it, at the left. Always on a phone, and for the
      whole table when a value is over 24 characters, or the longest name and value together are over 52, or "stacked": true;
    - "in one line" (data-fit a / b / c): the name at the left, the value at the right edge. Which step is chosen follows the
      sum of the longest name and the longest value (32 / 40 / 52 characters); each step starts from the container width
      where that sum fits the column in one line (measured: docs/case-format.md, "Table views"). */
-.kc-case-ttable { row-gap: var(--kc-case-gap-title); }
+.kc-case-ttable { row-gap: var(--kc-case-gap-list); }
 .kc-case-ttable-title {
   margin: 0;
   font-family: var(--font-display);
@@ -190,7 +190,7 @@
   hyphens: manual;
 }
 .kc-case-table-row {
-  padding: var(--kc-case-gap-row) 0;
+  padding: var(--kc-row-pad, var(--kc-case-gap-row-stacked)) 0;
   border-top: 1px solid var(--border-subtle);
 }
 .kc-case-table-row:first-child { border-top: 0; padding-top: 0; }
@@ -217,7 +217,7 @@
   }
 }
 /* A row of the table: the name and the value are cut to the cap height and the baseline (the stacked view: the name above, the value under it; the line
-   view: both, on one baseline), so the line is --kc-case-gap-row from the letters on both sides. The value of a stacked row stands 16 under its name, letters to letters (task 33). */
+   view: both, on one baseline), so the line is the row step from the letters on both sides. The value of a stacked row stands 16 under its name, letters to letters (task 33). */
 @supports (text-box: trim-start cap alphabetic) {
   .kc-case-table-name, .kc-case-table-value { text-box: trim-both cap alphabetic; }
 }
@@ -231,28 +231,28 @@
 /* In one line: the thresholds are the container widths where the step's sum of characters fits the column (measured, docs/case-format.md,
    "Table views": S x 8.8px + 24px; the column is 6 columns up to 73.5rem and 4 from it, so step c has two ranges). */
 @container (min-width: 40rem) {
-  .kc-case-ttable[data-fit="a"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-fit="a"] .kc-case-table-row { --kc-row-pad: var(--kc-case-gap-row); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="a"] .kc-case-table-value { text-align: right; }
   @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="a"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 @container (min-width: 48.5rem) {
-  .kc-case-ttable[data-fit="b"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-fit="b"] .kc-case-table-row { --kc-row-pad: var(--kc-case-gap-row); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="b"] .kc-case-table-value { text-align: right; }
   @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="b"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 @container ((min-width: 62rem) and (max-width: 73.49rem)) or (min-width: 93.5rem) {
-  .kc-case-ttable[data-fit="c"] .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-fit="c"] .kc-case-table-row { --kc-row-pad: var(--kc-case-gap-row); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-fit="c"] .kc-case-table-value { text-align: right; }
   @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-fit="c"] .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
 
 /* title-table, wide view (`layout: "wide"`, decision of Kamila 2026-12-06, variant B): from 40rem the title stands alone above, over the whole width,
-   and the table runs under it (row-gap = the gap under a heading). Rule: one table line: the name and the value together are about 70 characters; in the wide view the table runs across the whole right field (the 8 columns of the page), the values at the right edge.
+   and the table runs under it (row-gap = --kc-case-gap-list). Rule: one table line: the name and the value together are about 70 characters; in the wide view the table runs across the whole right field (the 8 columns of the page), the values at the right edge.
    Step d: S x 8.8px + 24px = 640px = 40rem, so every step is one line from 40rem. */
 @container (min-width: 40rem) {
   .kc-case-ttable[data-wide] > .kc-case-ttable-title { grid-column: 1 / -1; grid-row: 1; }
   .kc-case-ttable[data-wide] > .kc-case-table { grid-column: 1 / -1; grid-row: 2; }
-  .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
+  .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-row { --kc-row-pad: var(--kc-case-gap-row); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; }
   .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-value { text-align: right; }
   @supports (text-box: trim-both cap alphabetic) { .kc-case-ttable[data-wide]:not([data-stacked]) .kc-case-table-row > :is(.kc-case-table-name, .kc-case-table-value) { text-box: trim-both cap alphabetic; margin-top: 0; } }
 }
@@ -260,14 +260,15 @@
 /* ---------- two-columns "compare": a parallel register ----------
    Two groups, each with a caption (Body 16 Ink); from 40rem the groups stand in columns 1-6 and 7-12 and the two cells of
    a row lie side by side (the rows are a subgrid, so a taller cell makes both cells of its row taller); under it the left
-   group then the right one, each with its own caption. A row: a line above, --kc-case-gap-row (24, task 33) above and below, the last
+   group then the right one, each with its own caption. A row: a line above, 24 above and below (16 for a row of one floor, task 33b), the last
    row also a line under it. Compact: the title is Body 16 Ink. */
 .kc-case-compare { row-gap: var(--space-5); }
-.kc-case-compare-group > .kc-case-group-label { padding-bottom: var(--kc-case-gap-title); }
+.kc-case-compare-group > .kc-case-group-label { padding-bottom: var(--kc-case-gap-list); }
 .kc-case-compare-row {
-  padding: var(--kc-case-gap-row) 0;
+  padding: var(--kc-row-pad, var(--kc-case-gap-row-stacked)) 0;
   border-top: 1px solid var(--border-subtle);
 }
+.kc-case-compare-row:not(:has(> .kc-case-item-title + .kc-case-text)) { --kc-row-pad: var(--kc-case-gap-row); }
 .kc-case-compare-row:first-child { border-top: 0; padding-top: 0; }
 .kc-case-compare-row:last-child { padding-bottom: 0; }
 .kc-case-compare-row > .kc-case-item-title + .kc-case-text { margin-top: var(--space-2); }

@@ -195,5 +195,7 @@
 /* A heading without a description stands one group step (--kc-case-gap-intro: 48, phone 32) from what it heads, not the pair step. The block under it already
    carries the title step (--kc-case-gap-title, styles/case-blocks.css), so the heading adds the rest: the sum is the group step on every profile (task 20). */
 .kc-case-block--subheading:not(:has(+ .kc-case-block--text-6)) { margin-bottom: calc(var(--kc-case-gap-intro) - var(--kc-case-gap-title)); }
+/* Over a list with lines the heading stands --kc-case-gap-list (32) away (task 33b). */
+.kc-case-block--subheading:is(:has(+ .kc-case-block--principles-list), :has(+ .kc-case-block--numbered-rows > .kc-case-nrows:not([data-layout]))) { margin-bottom: calc(var(--kc-case-gap-list) - var(--kc-case-gap-title)); }
 /* 5.1: the heading of a "title + table" is not wider than 90% of its 6 columns. */
 @container kc-chapter (min-width: 40rem) { .kc-case-ttable[data-wide] .kc-case-ttable-title { max-inline-size: 90%; } } /* the wide view only (a variant of the shared block; the default view keeps its title on the grid line) */

@@ -706,12 +706,16 @@ figure.kc-case-stack { margin: 0; }
   .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / span 8; }
 }
 /* The cut of the row edges: the title stands at the top of its row (cut above), the last paragraph at the bottom (cut under). Without support a negative margin in em. */
+/* Title above the text (task 33): the title is cut under and the first paragraph above, so the visible step between them is the row-gap alone (16). */
 @supports (text-box: trim-start cap alphabetic) {
-  .kc-case-principle > .kc-case-principle-title { text-box: trim-start cap alphabetic; }
+  .kc-case-principle > .kc-case-principle-title { text-box: trim-both cap alphabetic; }
+  .kc-case-principle:not(.kc-case-principle--closing) > .kc-case-text:first-of-type { text-box: trim-start cap alphabetic; }
   .kc-case-principle > .kc-case-text:last-of-type { text-box: trim-end cap alphabetic; }
+  .kc-case-principle:not(.kc-case-principle--closing) > .kc-case-text:first-of-type:last-of-type { text-box: trim-both cap alphabetic; }
 }
 @supports not (text-box: trim-start cap alphabetic) {
-  .kc-case-principle > .kc-case-principle-title { margin-top: -0.25em; }
+  .kc-case-principle > .kc-case-principle-title { margin-block: -0.25em; }
+  .kc-case-principle:not(.kc-case-principle--closing) > .kc-case-text:first-of-type { margin-top: -0.437em; }
   .kc-case-principle > .kc-case-text:last-of-type { margin-bottom: -0.475em; }
 }
 @container (min-width: 40rem) {
@@ -740,7 +744,7 @@ figure.kc-case-stack { margin: 0; }
   :root:not([data-kc-profile="mobile"]) .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
 }
 /* Lists of principles ("Direction IA", "Le nom / La typographie / Le symbole", "Bilan"; items 11 and 20): a hairline ONLY between the rows (none above the first,
-   none under the last); each row has --kc-case-gap-row (16, task 19) above and below its line, from the line to the letters; the first has no
+   none under the last); each row has --kc-case-gap-row (24, task 33) above and below its line, from the line to the letters; the first has no
    top space and the last no bottom space. So the eye keeps its row, and the rows do not stick together. The cover's list (Type / Année) has its own rule below. */
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principles { row-gap: 0; }
 .kc-case-chapter:not(.kc-case-chapter--hero) .kc-case-principle { padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
@@ -765,7 +769,7 @@ figure.kc-case-stack { margin: 0; }
   .kc-case-chapter--hero .kc-case-principle { display: block; padding-block: var(--kc-case-gap-row); border-top: 1px solid var(--border-subtle); }
   .kc-case-chapter--hero .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
   .kc-case-chapter--hero .kc-case-principle > .kc-case-principle-title {
-    margin: 0 0 var(--space-1);
+    margin: 0 0 var(--space-2);
     font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: var(--label-line);
     letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-muted);
   }

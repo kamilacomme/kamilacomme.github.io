@@ -21,7 +21,7 @@
   --kc-case-gap-intro: var(--space-6);    /* group: intro to the first block; a block and the block attached to it (`follows`) */
   --kc-case-gap-block: var(--space-12);   /* block to block */
   --kc-case-gap-chapter: calc(var(--space-1) * 24); /* chapter to chapter */
-  --kc-case-gap-row: var(--space-2);      /* a row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below; 16 on every screen (task 19) */
+  --kc-case-gap-row: var(--space-3);      /* a row with a line (principles, numbered rows, title-table, compare, prompt rows): from the line to the letters, above and below; 24 on every screen (task 33) */
 }
 :root {
   /* Motion of the carousel (task 06, Kamila 2026-11-29): one duration and one

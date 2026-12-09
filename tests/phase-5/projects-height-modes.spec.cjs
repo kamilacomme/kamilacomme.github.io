@@ -155,7 +155,7 @@ test('desktop Projects geometry modes preserve content, media, links and About c
     const before=await state(page,'desktop');
     expect(before.mode,`${entry.id} geometry=${JSON.stringify({navBottom:before.navBottom,cardHeight:before.cardHeight,frameViewport:before.frameViewport,viewport:entry.viewport})}`).toBe(entry.mode);
     expect(before.cardCount).toBe(6);
-    expect(before.cards.every(card=>card.href.startsWith('https://')&&card.media>0)).toBe(true);
+    expect(before.cards.every(card=>qa.isDestination(card.href)&&card.media>0)).toBe(true);
     expect(before.headingFont).toBe('56px');
     if(entry.mode==='normal'){
       expect(before.framePosition).toBe('sticky');
@@ -218,7 +218,7 @@ test('tablet Projects modes preserve approved normal layouts and reflow only whe
     const record=await state(page,'tablet-landscape');
     expect(record.mode,`${entry.id} geometry=${JSON.stringify({mode:record.mode,navBottom:record.navBottom,cardHeight:record.cardHeight,viewportHeight:record.viewportHeight,publishedLayout:record.publishedLayout,position:record.framePosition,landscapeRail:record.landscapeRail})}`).toBe(entry.mode);
     expect(record.cardCount).toBe(6);
-    expect(record.cards.every(card=>card.href.startsWith('https://')&&card.media>0)).toBe(true);
+    expect(record.cards.every(card=>qa.isDestination(card.href)&&card.media>0)).toBe(true);
     expect(record.headingFont).toBe('48px');
     if(entry.mode==='normal'){
       expect(record.navPosition).toBe('fixed');

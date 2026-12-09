@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 const qa = require('../qa/helpers.cjs');
 const projectData = require('../../content/projects.json');
 
-const order = ['pilates', 'longread', 'tour-de-parole', 'inside-out', 'celimax', 'napoli'];
-const titles = { pilates: 'Pilates', longread: 'Longread', 'tour-de-parole': 'Tour de parole', 'inside-out': 'Inside out', celimax: 'Celimax', napoli: 'Napoli' };
+const order = projectData.canonicalOrder;
+const titles = qa.projectTitles;
 const projectRecords = new Map(projectData.projects.map(project => [project.id, project]));
 const viewports = [
   { width: 1440, height: 900 },
@@ -161,7 +161,7 @@ test('desktop Projects keeps target typography and maps its fluid rail at respon
       expect(card.fonts.description).toMatchObject({ css: 14, effective: 14, family: 'Inter, Arial, sans-serif', weight: '400', lineHeight: '21px', letterSpacing: '-0.14px' });
       expect(card.fonts.tags).toMatchObject({ css: 12, effective: 12, family: 'Inter, Arial, sans-serif', weight: '400', lineHeight: '18px', letterSpacing: '0.48px' });
       const record = projectRecords.get(card.id);
-      expect(card.href).toBe(qa.links[titles[card.id]]);
+      expect(card.href).toBe(qa.hrefFor(titles[card.id], language));
       expect(card.mediaSources).toEqual(record.presentations.desktop.media.map(media => media.element === 'video' ? media['data-src'] : media.src));
       expect(card.poster).toContain(record.presentations.desktop.styleAssets[0]);
       expect(card.radii).toEqual({ outer: '8px', panel: '4px', media: '4px' });

@@ -6,7 +6,7 @@ test('mobile editorial projects keep readable type and all six cards in natural 
   test.skip(mode !== 'mobile', 'Mobile Projects run in the mobile browser profile only.');
   await qa.routes(context);
 
-  const expected = qa.expectedOrder.mobile.map(title => title.toLowerCase().replaceAll(' ', '-'));
+  const expected = require('../../content/projects.json').canonicalOrder;
 
   async function openAt(width, height) {
     await page.setViewportSize({ width, height });
@@ -92,10 +92,16 @@ test('mobile editorial projects keep readable type and all six cards in natural 
     expect(state.cards[0].card.top - state.heading.bottom).toBeGreaterThanOrEqual(30);
 
     for (const [index, card] of state.cards.entries()) {
-      expect(card.target).toBe('_blank');
-      expect(card.rel).toContain('noopener');
-      expect(card.href).toContain(qa.links[card.id === 'tour-de-parole' ? 'Tour de parole' :
-        card.id === 'inside-out' ? 'Inside out' : card.id[0].toUpperCase() + card.id.slice(1)]);
+      const title = qa.projectTitles[card.id];
+      if (qa.isCase(title)) {
+        // Task 28: the first three cards open a case page of this site in the same tab.
+        expect(card.target).not.toBe('_blank');
+        expect(card.href).toContain(qa.hrefFor(title, language));
+      } else {
+        expect(card.target).toBe('_blank');
+        expect(card.rel).toContain('noopener');
+        expect(card.href).toContain(qa.links[title]);
+      }
       expect(card.card.left).toBeGreaterThanOrEqual(15);
       expect(card.card.right).toBeLessThanOrEqual(width - 15);
       expect(card.visual.left).toBeGreaterThanOrEqual(card.card.left - 1);
@@ -121,8 +127,8 @@ test('mobile editorial projects keep readable type and all six cards in natural 
       expect(card.barcode.bottom).toBeLessThanOrEqual(card.card.bottom + 1);
       expect(card.poster).toBeTruthy();
       if (card.video) {
-        expect(card.video.dataSrc).toContain('assets/projets/');
-        expect(card.video.poster).toContain('assets/projets/');
+        expect(card.video.dataSrc).toMatch(/assets\/(projets|cases)\//); // Jane and Motion design videos live under assets/cases (task 28)
+        expect(card.video.poster).toMatch(/assets\/(projets|cases)\//);
       }
       if (index < state.cards.length - 1) {
         expect(state.cards[index + 1].card.top).toBeGreaterThanOrEqual(card.card.bottom + 70);

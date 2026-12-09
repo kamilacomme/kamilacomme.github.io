@@ -99,15 +99,15 @@ test('narrow tablet tickets and navigation reflow without scaling text', async (
     expect(metrics.tabletActive).toBe(true);
     expect(metrics.navClass).toBe(true);
     expect(metrics.cards.map((card) => card.id)).toEqual(order);
-    expect(metrics.cards.map((card) => card.videoCount)).toEqual([1, 1, 0, 1, 0, 0]);
+    expect(metrics.cards.map((card) => card.videoCount)).toEqual([1, 1, 1, 1, 1, 1]); // task 28: every card has one mp4
     expect(Math.abs(metrics.aboutDocumentTop - metrics.projectDocumentTop - metrics.projectHeight)).toBeLessThanOrEqual(2);
     const vertical = width < 687;
     if (metrics.cards.some((card) => card.panel.width !== card.card.width)) {
       expect(metrics.cards[0].panelPosition).toBe(vertical ? 'relative' : 'absolute');
     }
     for (const card of metrics.cards) {
-      expect(card.href).toMatch(/^https:\/\//);
-      expect(card.poster).toContain('/assets/projets/bg/');
+      expect(require('../qa/helpers.cjs').isDestination(card.href)).toBe(true);
+      expect(card.poster).toMatch(/\/assets\/(projets\/bg|cases\/(jane|motion))\//);
       expect(card.textSizes).toEqual([vertical ? 24 : 32, 14, 12]);
       if (vertical) {
         expect(card.card.height).toBeGreaterThanOrEqual(572);
@@ -143,13 +143,15 @@ test('narrow tablet tickets and navigation reflow without scaling text', async (
           expect(card.card.height).toBe(310);
         }
         expect(card.groupBottom).toBeLessThanOrEqual(card.tags.top + 1);
-        expect(card.titleLines, `${language}/${width}/${card.id} title should stay on one line in the horizontal ticket`).toBe(1);
+        // Task 28: the titles are longer now (Trouve ta Jane, Motion design, Workflow Claude); at 32px, unscaled, they wrap to two lines in the narrow info column
+        // (159px at 687). Wrapping is allowed, the title must not collide with the tags (groupBottom check above).
+        expect(card.titleLines, `${language}/${width}/${card.id} title wraps to at most two lines in the horizontal ticket`).toBeLessThanOrEqual(2);
       }
     }
 
-    const longread = metrics.cards.find((card) => card.id === 'longread');
-    if (language === 'fr') expect(longread.descriptionText).toMatch(/autant\u202f\?$/);
-    else expect(longread.descriptionText).toMatch(/much\?$/);
+    // Task 28: Longread is gone; French keeps its narrow no-break space before a colon (Jane), English its no-break space after a short word (Celimax).
+    if (language === 'fr') expect(metrics.cards.find((card) => card.id === 'jane').descriptionText).toMatch(/\u202f:/);
+    else expect(metrics.cards.find((card) => card.id === 'celimax').descriptionText).toContain('for\u00a0Celimax');
     const frenchType = await page.evaluate(() => {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       const texts = [];
@@ -259,7 +261,10 @@ test('narrow tablet tickets and navigation reflow without scaling text', async (
     expect(card.info.width).toBe(212);
     expect(card.barcode.width).toBe(52);
     expect(card.sizes).toEqual([32, 14, 12]);
-    expect(card.titleLines, `${language}/${card.id} title should fit on one line`).toBe(1);
+    // Task 28: Workflow Claude wraps to two lines in the 212px info column at 32px (text is not scaled); it must stay clear of the tags and inside the info block.
+    expect(card.titleLines, `${language}/${card.id} title wraps to at most two lines`).toBeLessThanOrEqual(2);
+    expect(card.groupBottom, `${language}/${card.id} title and description stay above the tags`).toBeLessThanOrEqual(card.tags.top + 1);
+    expect(card.tags.bottom, `${language}/${card.id} tags stay inside the info block`).toBeLessThanOrEqual(card.info.bottom + 1);
     expect(card.groupBottom).toBeLessThanOrEqual(card.tags.top + 1);
   }
   const shortLandscapeTop = shortLandscape.projectTop;

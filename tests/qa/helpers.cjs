@@ -2,9 +2,17 @@ const { expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const ORIGIN_COMMIT='d8a37314ed7d2265f3f949c9e048b5e2beadfc20';
-const canonicalOrder=['Pilates','Longread','Tour de parole','Inside out','Celimax','Napoli'];
+// Task 28 (2026-12-07): the six homepage cards are Jane, Motion design, Workflow Claude, Tour de parole, Celimax, Napoli (docs/homepage-cards.md).
+const canonicalOrder=['Trouve ta Jane','Motion design','Workflow Claude','Tour de parole','Celimax','Napoli'];
 const expectedOrder={desktop:canonicalOrder,mobile:canonicalOrder,'tablet-portrait':canonicalOrder,'tablet-landscape':canonicalOrder};
-const links={Pilates:'https://www.behance.net/gallery/254535151/Reform-pilates-studio-for-men',Longread:'https://readymag.website/u1448912666/perfectionism/','Tour de parole':'https://www.behance.net/gallery/256783201/Tour-de-parole-Negotiation-school-for-GenZ','Inside out':'https://www.youtube.com/watch?v=NG0HM9ApyP8',Celimax:'https://www.behance.net/gallery/255872777/Climax-3D-product-website',Napoli:'https://www.behance.net/gallery/257282669/Napoli-caffe-branding'};
+const links={'Tour de parole':'https://www.behance.net/gallery/256783201/Tour-de-parole-Negotiation-school-for-GenZ',Celimax:'https://www.behance.net/gallery/255872777/Climax-3D-product-website',Napoli:'https://www.behance.net/gallery/257282669/Napoli-caffe-branding'};
+// The first three cards open a case page of this site in the same tab (no target, no popup); the other three open Behance in a new tab.
+const caseLinks={'Trouve ta Jane':'/cases/jane/','Motion design':'/cases/motion/','Workflow Claude':'/cases/greenly/'};
+const hrefFor=(title,language)=>caseLinks[title]?(language==='en'?'/en':'')+caseLinks[title]:links[title];
+// A card destination is an outbound https link or one of the case pages (absolute or a path).
+const isDestination=href=>/^https:\/\//.test(href||'')||/\/cases\/(jane|motion|greenly)\/$/.test(href||'');
+const projectTitles={jane:'Trouve ta Jane','motion-design':'Motion design',claude:'Workflow Claude','tour-de-parole':'Tour de parole',celimax:'Celimax',napoli:'Napoli'};
+const isCase=title=>Object.prototype.hasOwnProperty.call(caseLinks,title);
 async function routes(context){
   // Network fixture is test-only, preserves the original request URL and SRI bytes.
   const fixture = require('../runtime/replay.cjs');
@@ -75,4 +83,4 @@ async function saveManifest(page,testInfo,records){
  const file=testInfo.outputPath('capture-manifest.json');await fs.writeFile(file,JSON.stringify(metadata,null,2));await testInfo.attach('capture-manifest',{path:file,contentType:'application/json'});
  if(process.env.UPDATE_BASELINE==='1') {const dir=path.join(__dirname,'references',testInfo.project.name);await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,'capture-manifest.json'),JSON.stringify(metadata,null,2));}
 }
-module.exports={ORIGIN_COMMIT,expectedOrder,links,routes,ready,waitForCurtain,waitForCurtainIfNear,selectors,projectScope,projectCards,documentBox,scrollTo,scrollSection,seed,freezeMedia,prepareVisualCapture,capture,saveManifest};
+module.exports={ORIGIN_COMMIT,expectedOrder,links,caseLinks,hrefFor,isCase,isDestination,projectTitles,routes,ready,waitForCurtain,waitForCurtainIfNear,selectors,projectScope,projectCards,documentBox,scrollTo,scrollSection,seed,freezeMedia,prepareVisualCapture,capture,saveManifest};

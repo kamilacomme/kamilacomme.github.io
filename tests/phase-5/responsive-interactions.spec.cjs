@@ -87,8 +87,8 @@ test('all six projects can be brought fully into view and the next About section
   }
 
   const final = await snapshotRail(page, mode);
-  const actualLinks = final.cards.map(card => card.href);
-  const expectedLinks = Object.values(qa.links);
+  const expectedLinks = qa.expectedOrder.desktop.map(title => qa.hrefFor(title, language));
+  const actualLinks = final.cards.map(card => card.href.replace(/^https?:\/\/[^/]+(?=\/(en\/)?cases\/)/, ''));
   const missing = expectedLinks.filter(href => !actualLinks.includes(href));
   const unreachable = expectedLinks.map((href, index) => ({ index, href, reached: reached.has(index) })).filter(item => !item.reached);
   const beforeAbout = await page.locator(projectSection).evaluate(el => {
@@ -210,7 +210,7 @@ test('extreme-short desktop Projects exposes every ticket through natural docume
     for (let index = 0; index < 6; index += 1) {
       const card = cards.nth(index);
       const href = await card.getAttribute('href');
-      expect(href).toBe(Object.values(qa.links)[index]);
+      expect(href).toBe(qa.hrefFor(qa.expectedOrder.desktop[index], language));
       expect(await card.locator('.media-layer').count()).toBeGreaterThan(0);
       await card.focus();
       expect(await card.evaluate(el => el===el.ownerDocument.activeElement)).toBe(true);

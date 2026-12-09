@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const qa = require('../qa/helpers.cjs');
 
-const idOrder = ['pilates', 'longread', 'tour-de-parole', 'inside-out', 'celimax', 'napoli'];
+const idOrder = require('../../content/projects.json').canonicalOrder;
 
 test('tablet shared layered tickets match Figma geometry and adapt the section rail', async ({ page, context }, info) => {
   const { mode, language, viewport } = info.project.metadata;
@@ -88,8 +88,8 @@ test('tablet shared layered tickets match Figma geometry and adapt the section r
 
   for (const card of result.cards) {
     expect(card.structure, card.id).toBe(true);
-    expect(card.href, card.id).toMatch(/^https:\/\//);
-    expect(card.poster, card.id).toContain('/assets/projets/bg/');
+    expect(qa.isDestination(card.href), card.id).toBe(true);
+    expect(card.poster, card.id).toMatch(/\/assets\/(projets\/bg|cases\/(jane|motion))\//);
     expect(card.type).toMatchObject({ title: 32, description: 14, tags: 12, scale: 1 });
     const { card: outer, panel, image, info, group, title, description, tags, barcode } = card.boxes;
     expect(outer.width).toBe(770);

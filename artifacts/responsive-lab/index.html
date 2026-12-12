@@ -99,6 +99,7 @@
     <div class="seg" role="group" aria-label="Кейс"><button data-case="jane" aria-pressed="true">Jane</button><button data-case="greenly" aria-pressed="false">Workflow Claude</button><button data-case="motion" aria-pressed="false">Motion</button><button data-case="home" aria-pressed="false">Главная (навбар)</button></div>
     <label class="chk">Док <select id="v-dock"><option value="w6">6 колонок, тёмный</option><option value="w8">8 колонок, тёмный</option><option value="light">8 колонок, светлый</option><option value="pill">A: метка (12-12)</option><option value="v6" selected>6: линия + язычок (новый)</option></select></label>
     <label class="chk">Навбар <select id="v-nav"><option value="old">старый</option><option value="new" selected>новый: пилюля</option></select></label>
+    <label class="chk">Движение <select id="v-motion"><option value="off">как сейчас</option><option value="a">A: тихий</option><option value="b" selected>B: фото появляются</option><option value="c">C: заметный</option><option value="none">без движения (reduce motion)</option></select></label>
     <label class="chk">Телефон <select id="v-phone"><option value="a">A: без «Projets»</option><option value="b">B: лого «KC°»</option><option value="c">C: без «Me recruter»</option></select></label>
     <button id="hideui" class="btn" title="Клавиша H">Скрыть панель <kbd>H</kbd></button>
     <label class="chk"><input id="fit" type="checkbox" checked> влезать в окно</label>
@@ -321,6 +322,14 @@
   var DT = ':root[data-kc-layout="dock"]:is([data-kc-profile="desktop"],[data-kc-profile="tablet"]) ';
   var TBA = 'html:root:root:root:root:root:root[data-kc-layout="dock"][data-kc-profile="tablet"] ';
   var TBS = TBA + '.kc-case-chapter.kc-case-chapter.kc-case-chapter > ';
+  /* 12-12: горизонтальный iPad шире 1079, но профиль планшетный — без этого там включалось старое правило сайта «заголовок слева, описание справа» */
+  var TABWIDE = '@media (min-width: 1080px) {' +
+      TBS + '.kc-case-block--stat-grid .kc-case-stat-title, ' + TBS + '.kc-case-block--stat-grid .kc-case-stat-desc { grid-column: 1 / -1 !important; }' +
+      TBA + '.kc-case-chapter.kc-case-chapter.kc-case-chapter .kc-case-stat > .kc-case-stat-title { grid-column: 1 / -1 !important; }' +
+      TBS + '.kc-case-block--stat-grid .kc-case-stat-desc { margin-top: 16px !important; }' +
+      TBS + '.kc-case-block--stat-grid .kc-case-stat-title { grid-row: 1 !important; }' + TBS + '.kc-case-block--stat-grid .kc-case-stat-desc { grid-row: 2 !important; }' +
+      TBS + '.kc-case-block--stat-grid .kc-case-figures { grid-row: 3 !important; grid-column: 1 / -1 !important; }' +
+    '}';
   var TABBP = '@media (min-width: 500px) and (max-width: 1079px) {' +
       TBA + '.kc-case-swatch-code { display: inline !important; white-space: nowrap !important; }' +
       TBA + '.kc-case-anat > .kc-case-anat-col { grid-row: 1 !important; grid-column: 3 / span 8 !important; }' +
@@ -365,7 +374,7 @@
       TBS + '.kc-case-ai { grid-column: 2 / span 10 !important; }' +
       TBA + '.kc-case-block--track .kc-case-stages { grid-column: 2 / span 10 !important; }' +
       '' +
-      TBS + ':is(.kc-case-block--stat-bars, .kc-case-block--numbered-rows, .kc-case-block--title-table, .kc-case-block--stat-grid, .kc-case-block--columns-3, .kc-case-block--principles-list) { grid-column: 2 / span 10 !important; }' +
+      TBS + ':is(.kc-case-block--stat-bars, .kc-case-block--numbered-rows, .kc-case-block--title-table, .kc-case-block--stat-grid, .kc-case-block--columns-3, .kc-case-block--principles-list, .kc-case-block--two-columns) { grid-column: 2 / span 10 !important; }' + /* 12-12: таблица пар на 500–629 стояла в 8 колонках при тексте в 10 */ '' +
       TBA + '.kc-case-anat > .kc-case-anat-col, ' + TBA + '.kc-case-anat > .kc-case-cell { grid-column: 2 / span 10 !important; }' +
     '}' +
     '@media (min-width: 740px) and (max-width: 999px) {' +
@@ -920,7 +929,7 @@
       $('patch').setAttribute('aria-pressed', state.patch);
       if (state.patch) {
         st = d.createElement('style'); st.id = 'lab-vars';
-        st.textContent = TOKV + TOK(LEADFIX + LAB_CSS + CENTER + TONE + TYPE + RHYTHM + HERO_C + CALLOUT + (DOCK[state.dock] || '') + META + panelCss('1 / -1') + NARROW + BILAN + STACKAUTO + TABS + TABS_48 + CMP + C3S8 + ANAT_P4T8  + FINAL + SYS + LANE10 + TABBP) + PHONE + TABSZ;
+        st.textContent = TOKV + TOK(LEADFIX + LAB_CSS + CENTER + TONE + TYPE + RHYTHM + HERO_C + CALLOUT + (DOCK[state.dock] || '') + META + panelCss('1 / -1') + NARROW + BILAN + STACKAUTO + TABS + TABS_48 + CMP + C3S8 + ANAT_P4T8  + FINAL + SYS + LANE10 + TABBP + TABWIDE) + PHONE + TABSZ;
         d.head.appendChild(st);
       }
       labHero(); labAiHead(); try { labPill(d); } catch (e) {} try { labChrome(d); } catch (e) { console.error(e); }
@@ -1186,6 +1195,17 @@
   // init: default height fits the stage
   $('v-dock').value = state.dock;
   state.h = 790; /* окно браузера на MacBook 1440×900 (экран минус меню и панель браузера) — по нему правило 85% */
+  /* labDevice: ?device&case=jane&lang=fr — страница на весь экран, без панели лабы (проверка на iPhone и iPad) */
+  var labQ = new URLSearchParams(location.search);
+  if (labQ.has('device')) {
+    var labSt = document.createElement('style');
+    labSt.textContent = '#fr_{position:fixed!important;left:0;top:0;width:100vw!important;height:100vh!important;height:100dvh!important;transform:none!important;border:0;margin:0;z-index:2147483647;background:#fff}body{overflow:hidden}';
+    document.head.appendChild(labSt);
+    var labFit = function () { state.w = Math.max(MIN, Math.round(window.innerWidth)); state.h = Math.round(window.innerHeight); state.fit = false; };
+    state.case = /^(jane|greenly|motion)$/.test(labQ.get('case')) ? labQ.get('case') : 'jane';
+    state.lang = labQ.get('lang') === 'en' ? 'en' : 'fr';
+    labFit(); addEventListener('resize', function () { labFit(); refresh(); });
+  }
   renderNotes(); refresh(); loadPage();
 })();
 </script>
@@ -1416,5 +1436,6 @@ window.__snap = async function (cs) { var d = await __labOpen(cs); var R = __sna
 window.__diff = async function (cs) { var d = await __labOpen(cs), out = []; var old; try { old = JSON.parse(localStorage.getItem('labSnap:' + cs) || 'null'); } catch (e) {} if (!old) return ['нет снимка: сначала __snap(\'' + cs + '\')'];
   var now = __snapData(d); Object.keys(old).forEach(function (k) { var a = old[k], b = now[k]; if (!b) { out.push('пропал блок ' + k + ' «' + a.t + '»'); return; } var ch = []; if (a.w !== b.w) ch.push('ширина ' + a.w + ' → ' + b.w); if (a.x !== b.x) ch.push('сдвиг ' + a.x + ' → ' + b.x); if (Math.abs(a.h - b.h) > 32) ch.push('высота ' + a.h + ' → ' + b.h); if (JSON.stringify(a.kids) !== JSON.stringify(b.kids)) ch.push('раскладка внутри'); if (ch.length) out.push(k + ' «' + a.t + '»: ' + ch.join(', ')); });
   Object.keys(now).forEach(function (k) { if (!old[k]) out.push('новый блок ' + k + ' «' + now[k].t + '»'); }); return out; };</script>
+<script src="lab-motion.js"></script>
 </body>
 </html>

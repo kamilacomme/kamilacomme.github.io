@@ -11,7 +11,7 @@
   var QUIET = /* A: состояния и наведение */
     '@media (prefers-reduced-motion:no-preference){' +
     '@keyframes lab-in{from{opacity:0}to{opacity:1}}' +
-    '.kc-case-block--ai-episode [role="tabpanel"]{animation:lab-in var(--kc-case-motion-duration,240ms) var(--kc-case-motion-ease,ease) both}' +
+    '.kc-acc-panel,.kc-case-block--ai-episode [role="tabpanel"]{animation:lab-in var(--kc-case-motion-duration,240ms) var(--kc-case-motion-ease,ease) both}' +
     '@media (hover:hover) and (pointer:fine){.kc-case-next-media{overflow:hidden}' +
     '.kc-case-next-media img,.kc-case-next-media video{transition:scale var(--kc-case-motion-reveal) var(--kc-case-motion-ease,ease)}' +
     '.kc-case-next-card:hover .kc-case-next-media :is(img,video),.kc-case-next-card:focus-visible .kc-case-next-media :is(img,video){scale:1.03}}}';

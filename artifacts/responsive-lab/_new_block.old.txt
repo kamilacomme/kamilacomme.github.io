@@ -1,0 +1,95 @@
+  // ---- variants (09.12): case, layout, margins, text columns, passport, summary. Everything is applied inside the iframe only. ----
+  var DATA = {
+    jane: {
+      name: 'Jane',
+      path: { fr: '/cases/jane/', en: '/en/cases/jane/' },
+      summary: {
+        fr: 'Défi : garder le même sac, le même visage et la même lumière sur toute une série d’images. Ce que j’ai fait : l’identité, le sac, la campagne et le packaging, avec l’IA générative comme outil. Résultat : 24 images gardées sur 90 générations, une marque complète.',
+        en: 'Challenge: keep the same bag, face and light across a whole series of images. What I did: the identity, the bag, the campaign and the packaging, with generative AI as a tool. Result: 24 images kept out of 90 generations, a complete brand.'
+      }
+    },
+    greenly: {
+      name: 'Workflow Claude',
+      path: { fr: '/cases/greenly/', en: '/en/cases/greenly/' },
+      passport: {
+        fr: [['Type', 'Projet en entreprise, Greenly'], ['Année', '2026, 2 à 3 semaines (année à confirmer)', 1], ['Rôle', 'Brand Designer'],
+             ['Livrables', 'Workflow Claude, règles écrites, blocs de mise en page, mode d’emploi'], ['Outils', 'Claude Design, Google Slides, Apps Script, Notion']],
+        en: [['Type', 'In-house project, Greenly'], ['Year', '2026, 2 to 3 weeks (year to confirm)', 1], ['Role', 'Brand Designer'],
+             ['Deliverables', 'Claude workflow, written rules, layout blocks, user guide'], ['Tools', 'Claude Design, Google Slides, Apps Script, Notion']]
+      },
+      summary: {
+        fr: 'Défi : des années de Google Slides hétérogènes à remettre à la charte, sans y passer des heures. Ce que j’ai fait : des règles écrites, des blocs réutilisables et un workflow Claude documenté. Résultat : 6 h à la main contre 1 h à 1 h 30 pour une présentation de 20 slides.',
+        en: 'Challenge: years of mixed Google Slides to bring back to the brand, without spending hours on it. What I did: written rules, reusable blocks and a documented Claude workflow. Result: 6 h by hand against 1 h to 1 h 30 for a 20-slide presentation.'
+      }
+    },
+    motion: {
+      name: 'Motion design',
+      path: { fr: '/cases/motion/', en: '/en/cases/motion/' },
+      passport: {
+        fr: [['Type', 'Sélection d’animations'], ['Année', 'à compléter', 1], ['Rôle', 'Motion designer, direction créative'], ['Outils', 'After Effects, Readymag, Midjourney, Photoshop']],
+        en: [['Type', 'Selection of animations'], ['Year', 'to complete', 1], ['Role', 'Motion designer, creative direction'], ['Tools', 'After Effects, Readymag, Midjourney, Photoshop']]
+      },
+      summary: {
+        fr: 'Huit pièces de motion design : récit, interface, web, illustration animée et promos. Scénario, direction visuelle et animation sont les miens ; Inside out a obtenu la 2e place du jury d’un concours entre écoles.',
+        en: 'Eight motion design pieces: story, interface, web, animated illustration and promos. Script, art direction and animation are mine; Inside out won 2nd place from the jury of an inter-school contest.'
+      }
+    }
+  };
+  var VARS_CSS = {
+    margin: function (v) {
+      if (!v) return '';
+      var val = v === 'grow' ? 'calc(32px + (100vw - 40px) / 12)' : v + 'px';
+      return ':root { --kc-page-gutter-x: ' + val + ' !important; }';
+    },
+    text6: ':root[data-kc-layout="dock"]:not([data-kc-profile="mobile"]) .kc-case-chapter-title { grid-column: 1 / span 6 !important; }' +
+           ':root[data-kc-layout="dock"]:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 7 / span 6 !important; }'
+  };
+  var LAB_CSS = '[data-lab-draft] { outline: 1px dashed #e8890c; outline-offset: 2px; } [data-lab="summary"] .kc-case-intro { color: inherit; }';
+
+  function applyVariants() {
+    try {
+      var d = frame.contentDocument; if (!d || !d.head || !d.body) return;
+      var root = d.documentElement, c = DATA[state.case], lang = state.lang;
+      d.querySelectorAll('[data-lab]').forEach(function (e) { e.remove(); });
+      d.querySelectorAll('[data-lab-hid]').forEach(function (e) { e.hidden = false; e.removeAttribute('data-lab-hid'); });
+      var st = d.getElementById('lab-vars'); if (st) st.remove();
+      $('patch').setAttribute('aria-pressed', state.patch);
+      if (state.patch) {
+        st = d.createElement('style'); st.id = 'lab-vars';
+        st.textContent = LAB_CSS + VARS_CSS.margin(state.margin) + (state.text6 ? VARS_CSS.text6 : '');
+        d.head.appendChild(st);
+        var sec = d.querySelector('#chapter-reveal');
+        var orig = sec && sec.querySelector('[data-kc-block="principles-list"]');
+        var pass = null;
+        if (state.passport !== 'site') {
+          if (c.passport) {
+            pass = d.createElement('div'); pass.className = 'kc-case-block kc-case-block--principles-list'; pass.setAttribute('data-kc-block', 'principles-list'); pass.setAttribute('data-lab', 'passport');
+            pass.innerHTML = '<dl class="kc-case-principles kc-case-cols">' + c.passport[lang].map(function (r) {
+              return '<div class="kc-case-principle kc-case-cols"' + (r[2] ? ' data-lab-draft' : '') + '><dt class="kc-case-principle-title">' + r[0] + '</dt><dd class="kc-case-text">' + r[1] + '</dd></div>';
+            }).join('') + '</dl>';
+            if (orig) { orig.hidden = true; orig.setAttribute('data-lab-hid', ''); }
+          } else if (orig) {
+            pass = orig.cloneNode(true); pass.setAttribute('data-lab', 'passport'); orig.hidden = true; orig.setAttribute('data-lab-hid', '');
+          }
+        }
+        var anchor = null;
+        if (pass) {
+          if (state.passport === 'before') {
+            var lead = sec && sec.querySelector('.kc-case-block--lead');
+            if (lead) lead.parentNode.insertBefore(pass, lead);
+            else { var h = sec && sec.querySelector('.kc-case-block--hero-reveal'); if (h) h.parentNode.insertBefore(pass, h.nextSibling); }
+          } else if (sec) { sec.appendChild(pass); }
+          anchor = pass;
+        } else if (orig) { anchor = orig; }
+        if (state.summary && sec) {
+          var s = d.createElement('div'); s.className = 'kc-case-block kc-case-block--chapter-intro'; s.setAttribute('data-kc-block', 'chapter-intro'); s.setAttribute('data-lab', 'summary');
+          s.innerHTML = '<div class="kc-case-cols kc-case-intro-wrap"><p class="kc-case-intro" data-lab-draft></p></div>';
+          s.querySelector('p').textContent = c.summary[lang];
+          if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor.nextSibling); else sec.appendChild(s);
+        }
+      }
+      setTimeout(function () { try { frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} drawGrid(); }, 80);
+    } catch (e) { console.error(e); }
+  }
+  function applyPatches() { applyVariants(); }
+

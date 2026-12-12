@@ -1,0 +1,111 @@
+/* Responsive lab patches: Kamila's fixes of 2026-12-03, applied on top of the live page inside the lab only.
+   Nothing here is in the repository yet. Each block = one item of her list; the Claude Code task is written from this file.
+   Tokens only (--space-N, --kc-case-*), no new values. */
+
+/* [P1] Phone 320-499: the four reference photos of "Direction IA" in 2 columns (they are working frames, not final images).
+   Two per row at ONE height: the frames of a row share a height, so each cell's width follows its own proportion
+   (--k = its share of the row, set by the lab from the frame's --r; in the repository it is data of the block). */
+@media (max-width: 499px) {
+  #chapter-designing-with-ai .kc-case-rowgrid[data-n="4"] { display: flex; flex-wrap: wrap; column-gap: var(--kc-case-gap-frame); row-gap: var(--kc-case-gap-frame); }
+  #chapter-designing-with-ai .kc-case-rowgrid[data-n="4"] > .kc-case-cell { grid-column: auto; inline-size: calc((100% - var(--kc-case-gap-frame)) * var(--k, 0.5)); margin-inline: 0; }
+}
+
+/* [P2] Type / Année / Rôle / Livrables, variant A: label above the value, one column, a hairline between the rows.
+   Where the chapter container is under 40rem (a window under about 704px, phone included). */
+@container kc-chapter (max-width: 39.99rem) {
+  #chapter-reveal .kc-case-principles { row-gap: 0; }
+  #chapter-reveal .kc-case-principle { display: block; padding-block: var(--space-2); border-top: 1px solid var(--border-subtle); }
+  #chapter-reveal .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
+  #chapter-reveal .kc-case-principle > .kc-case-principle-title {
+    margin: 0 0 var(--space-1); text-box: normal;
+    font-family: var(--font-body); font-weight: 400; font-size: var(--label-size); line-height: 18px;
+    letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-muted);
+  }
+  #chapter-reveal .kc-case-principle > .kc-case-text { margin: 0; text-box: normal; font-size: var(--body-size); line-height: var(--body-line); color: var(--text-default); }
+}
+
+/* [P3] A window of 500-703px (container under 40rem, not the phone profile): the chapter titles and texts take all 12 columns, not 8. */
+@container kc-chapter (max-width: 39.99rem) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter-title,
+  :root:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 1 / -1; }
+  :root:not([data-kc-profile="mobile"]) .kc-case-principle > :is(.kc-case-principle-title, .kc-case-text) { grid-column: 1 / -1; }
+}
+
+/* [P4] Cover on a tablet, 600-1099px: 6 + 6. Title, description and tags in columns 1-6, the vertical photo (4:5) in columns 7-12.
+   The vertical frame is swapped in by the lab (a <source> for this range); in the repository it is `art.vertical` of the hero. */
+@media (min-width: 600px) and (max-width: 1099px) {
+  :root[data-kc-profile] .kc-case-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--kc-case-column-gap); row-gap: 0; align-items: stretch; }
+  :root[data-kc-profile] .kc-case-hero-text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); grid-column: 1 / span 6; grid-row: 1; min-width: 0; height: auto; align-self: stretch; }
+  :root[data-kc-profile] .kc-case-hero-top, :root[data-kc-profile] .kc-case-hero-name { display: block; }
+  :root[data-kc-profile] .kc-case-hero .kc-case-title { grid-column: auto; grid-row: auto; margin: 0; text-box: normal; }
+  :root[data-kc-profile] .kc-case-hero-desc { grid-column: auto; grid-row: auto; margin: var(--space-2) 0 0; text-box: normal; }
+  :root[data-kc-profile] .kc-case-tags { grid-column: auto; grid-row: auto; margin: 0; }
+  :root[data-kc-profile] .kc-case-hero-media { grid-column: 7 / span 6; grid-row: 1; min-width: 0; height: auto; aspect-ratio: 4 / 5; margin: 0; align-self: start; overflow: hidden; }
+  :root[data-kc-profile] .kc-case-hero-media picture { display: block; width: 100%; height: 100%; }
+  :root[data-kc-profile] .kc-case-hero-media img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: cover; }
+}
+
+/* [P5] The challenge plate ("Le défi") fills its columns: no 48em stop (it ended at about 9 columns). */
+.kc-case-callout,
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-callout { max-inline-size: none; }
+
+/* [P6] Texts always fill the columns they are given: no 48em stop on running text (split layout, 8 columns),
+   no 35rem stop on the 4-column text next to a photo or under a label. */
+:root[data-kc-layout="split"][data-kc-profile="desktop"] { --kc-case-run-measure: none; }
+.kc-case-split[data-cols="4-8"] > .kc-case-copy > .kc-case-text,
+.kc-case-labelcols > .kc-case-labelcols-col > .kc-case-text { max-inline-size: none; }
+
+/* [P7] The wide key photo ("Jane debout dans la forêt…", last horizontal frame) fills its 8 columns: its --cap (the source width x 1.15,
+   `.kc-case-cell { inline-size: min(100%, var(--cap)) }` in case-blocks.css) is not applied to the wide key frame. Tradeoff: the file is 1556px wide, so it is drawn up to about 1.3x on a wide screen (soft on Retina). */
+.kc-case-full[data-wide] > .kc-case-cell { inline-size: 100%; }
+
+/* [P8] Split layout (desktop from 1100px): the chapters stand in 8 page columns, but a block built on `.kc-case-cols` has its OWN 12 tracks
+   inside that area, so "7 / span 4" is 4 of 12 inner tracks (403px at 1965) and not 4 page columns (616px). Principles-list (Type / Année,
+   the identity paragraphs) on the 8 page columns: title in 1-4, text in 5-8. Other `.kc-case-cols` blocks may have the same fault. */
+:root[data-kc-layout="split"][data-kc-profile="desktop"] :is(.kc-case-principles, .kc-case-principle).kc-case-cols { --n: 8; }
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle > .kc-case-principle-title { grid-column: 1 / span 4; }
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-principle > .kc-case-text { grid-column: 5 / span 4; }
+
+/* [P9] Tags are never dropped for lack of room. Short desktop window (under 760px high, split layout): one row with "+N" in the fixed
+   column instead of nothing (scripts/case/hero.js folds to 1 row there). Tablets 600-1099: three rows (was two); see hero.patched.js. */
+@media (min-width: 1100px) and (max-height: 760px) {
+  :root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-top { display: block; }
+}
+
+/* [P10] "Keep exploring" cards: the description is body text (16), not the running size (20 / 24 from 1600): the name is 24, so the
+   pair had almost no difference of size (the hierarchy needs at least 1.5x). All widths. */
+.kc-case-next-desc { font-size: var(--body-size); line-height: var(--body-line); max-inline-size: none; }
+
+/* [P11] 704-1099, cover chapter: "Le projet" and its text are one pair on one line. The title carries a chapter step of margin above it
+   (it follows the opening statement); the text had none, so it stood far above its title. The same step on the text. */
+@media (max-width: 1099px) {
+  @container kc-chapter (min-width: 40rem) {
+    :root:not([data-kc-profile="mobile"]) .kc-case-chapter--hero > .kc-case-chapter-title:not(.kc-case-visually-hidden) + .kc-case-block--chapter-intro { margin-top: var(--kc-case-gap-chapter); }
+  }
+}
+
+/* [P12] Lists of principles (Direction IA 1-4, Le nom / La typographie / Le symbole, Bilan): from a container of 40rem the title sits left and
+   the text right, with a lot of air and nothing to follow along the row, so the eye loses its row. A hairline between the rows and a tighter
+   step (24 instead of 48) tie each title to its text. The Type / Annee list of the cover keeps its own rules (P2, P8). */
+@container kc-chapter (min-width: 40rem) {
+  .kc-case-chapter:not(#chapter-reveal) .kc-case-principles { row-gap: 0; }
+  .kc-case-chapter:not(#chapter-reveal) .kc-case-principle { padding-block: var(--space-3); border-top: 1px solid var(--border-subtle); }
+  .kc-case-chapter:not(#chapter-reveal) .kc-case-principle:first-child { border-top: 0; padding-top: 0; }
+  .kc-case-chapter:not(#chapter-reveal) .kc-case-principle:last-child { padding-bottom: 0; }
+}
+
+/* [P13] The fixed left column (split layout) shows ALL chapter links and never scrolls. When it would overflow (a short window, or the tags
+   opened with "+N"), the description under the title is hidden; the tags stay (hero.js sets data-compact on the column). */
+:root[data-kc-layout="split"][data-kc-profile="desktop"] .kc-case-hero-text[data-compact] .kc-case-hero-desc { display: none; }
+
+/* [P14] "Keep exploring": THREE cards (Tour de parole, Napoli caffe, Inside out), each on 4 of the 12 columns, the block on the full width
+   (no hole under the fixed column, which has left by then). Desktop from 1100. Below 1100 see [P14b]. The third card is added by the lab. */
+@media (min-width: 1100px) {
+  :root:not([data-kc-profile="mobile"]) .kc-case-next-list > li { grid-column: span 4; }
+}
+
+/* [P14b] "Keep exploring" below 1100 (tablet and phone): the third card is not shown; two cards stay as before (tablet 6 + 6, phone one
+   column). Three cards on 4 columns only on a desktop (a tablet would give about 220px per card, and 2 + 1 leaves one alone). */
+@media (max-width: 1099px) {
+  .kc-case-next-list > li:nth-child(n + 3) { display: none; }
+}

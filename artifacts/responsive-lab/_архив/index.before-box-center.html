@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Лаборатория кейсов</title>
+<style>
+  :root { --ink:#1b1b1d; --mut:#6b6b72; --line:#dcdce0; --bg:#f1f1f3; --acc:#d6224a; --panel:#fff; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 14px/1.4 -apple-system, "Inter", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px 6px; display: grid; gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .title { font-weight: 700; margin-right: 6px; }
+  .num { display: inline-flex; align-items: baseline; gap: 4px; }
+  .num input { width: 72px; font: 700 18px/1 ui-monospace, Menlo, monospace; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; text-align: right; }
+  .num input.h { font-size: 14px; width: 64px; font-weight: 500; }
+  .zone { font-weight: 600; padding: 3px 9px; border-radius: 99px; background: #eceef4; }
+  .zone.mobile { background:#ffe8d6; } .zone.tablet { background:#e0f0e0; } .zone.desktop { background:#dde6ff; }
+  .where { color: var(--mut); }
+  .where b { color: var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 5px 11px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 11px; }
+  .btn[aria-pressed="true"] { background: var(--acc); color: #fff; border-color: var(--acc); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--mut); }
+
+  /* slider */
+  .sl { position: relative; height: 112px; margin: 2px 40px 0; }
+  .bands { position: absolute; left: 9px; right: 9px; top: 9px; height: 10px; border-radius: 5px; overflow: hidden; display: flex; }
+  .bands i { display: block; height: 100%; }
+  .bands .m { background:#ffd9bd; } .bands .t { background:#cfe8cf; } .bands .d { background:#cfdbff; }
+  input[type=range] { position: absolute; left: 0; right: 0; top: 4px; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; height: 20px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; background: transparent; }
+  input[type=range]::-moz-range-track { height: 10px; background: transparent; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 22px; margin-top: -6px; border-radius: 6px; background: var(--ink); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ink); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 18px; border-radius: 6px; background: var(--ink); border: 2px solid #fff; }
+  .tick { position: absolute; transform: translateX(-50%); }
+  .dev { top: 22px; border: 0; background: none; padding: 0; text-align: center; height: 92px; width: 14px; }
+  .dev::before { content: ""; display: block; position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; height: calc(14px + var(--r) * 17px); background: #55555c; }
+  .dev span { position: absolute; left: 50%; transform: translateX(-50%); top: calc(14px + var(--r) * 17px); font-size: 11px; line-height: 16px; white-space: nowrap; background: var(--panel); padding: 0 3px; border-radius: 3px; }
+  .dev span b { font-weight: 700; } .dev span small { color: var(--mut); font-size: 10px; margin-left: 3px; }
+  .dev.on::before { background: var(--acc); width: 4px; margin-left: -2px; }
+  .dev.on span, .dev.on span small { color: var(--acc); }
+  .dev:hover span { z-index: 3; box-shadow: 0 0 0 1px var(--line); }
+  .bp { top: 19px; pointer-events: none; }
+  .bp::before { content: ""; display: block; width: 1px; height: 10px; background: #8a8a92; margin: 0 auto; }
+  .bp.on::before { background: var(--acc); width: 2px; }
+  .legend { color: var(--mut); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 6px; }
+  .legend b.dv::before, .legend b.bpm::before { content:""; display:inline-block; vertical-align:middle; margin-right:5px; background:var(--ink); }
+  .legend b.dv::before { width:3px; height:12px; } .legend b.bpm::before { width:1px; height:12px; background:#8a8a92; }
+
+  /* stage */
+  .main { flex: 1; min-height: 0; display: flex; }
+  .stagewrap { flex: 1; min-width: 0; overflow: auto; padding: 16px; display: flex; justify-content: center; align-items: flex-start; }
+  .stage { position: relative; background: #fff; box-shadow: 0 0 0 1px #c9c9ce, 0 12px 40px rgba(0,0,0,.12); flex: none; }
+  .stage iframe { position: absolute; left: 0; top: 0; border: 0; background: #fff; transform-origin: 0 0; }
+  .ov { position: absolute; left: 0; top: 0; pointer-events: none; display: none; transform-origin: 0 0; }
+  .ov.show { display: block; }
+  .ov .box { position: absolute; top: 0; bottom: 0; display: flex; }
+  .ov .box i { flex: 1 1 0; min-width: 0; background: rgba(255,0,0,.15); }
+  .badge { position: absolute; right: 8px; top: 8px; background: rgba(0,0,0,.72); color: #fff; font: 11px ui-monospace, Menlo, monospace; padding: 3px 7px; border-radius: 5px; display: none; pointer-events: none; }
+  .ov.show ~ .badge { display: block; }
+
+  /* notes */
+  .notes { width: 340px; border-left: 1px solid var(--line); background: var(--panel); display: none; flex-direction: column; min-height: 0; }
+  .notes.open { display: flex; }
+  .notes h2 { font-size: 14px; margin: 0; padding: 12px 14px 6px; }
+  .notes .add { padding: 0 14px 10px; display: grid; gap: 6px; border-bottom: 1px solid var(--line); }
+  .notes textarea { width: 100%; min-height: 64px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  .notes .cur { font-size: 12px; color: var(--mut); }
+  .list { overflow: auto; flex: 1; padding: 8px 14px 14px; }
+  .list h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); margin: 12px 0 6px; }
+  .note { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+  .note .meta { font-size: 11px; color: var(--mut); display: flex; justify-content: space-between; gap: 8px; }
+  .note .go { color: var(--acc); background: none; border: 0; padding: 0; font-size: 11px; text-decoration: underline; }
+  .note .del { background: none; border: 0; color: var(--mut); padding: 0; }
+  .hint { color: var(--mut); font-size: 12px; padding: 0 16px 8px; }
+  kbd { font: 11px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fafafa; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="row">
+    <span class="title">Лаборатория кейсов</span>
+    <span class="num"><input id="w" type="number" min="320" max="2560" value="1440" aria-label="Ширина"> px <span style="color:var(--mut)">×</span>
+      <input id="h" class="h" type="number" min="320" max="3000" aria-label="Высота"> px</span>
+    <span id="zone" class="zone desktop">desktop</span>
+    <span id="where" class="where"></span>
+    <span style="flex:1"></span>
+    <div class="seg" role="group" aria-label="Язык"><button id="fr" aria-pressed="true">FR</button><button id="en" aria-pressed="false">EN</button></div>
+    <button id="grid" class="btn" aria-pressed="false" title="Клавиша G">Сетка <kbd>G</kbd></button>
+    <button id="patch" class="btn" aria-pressed="true" title="Клавиша P: сравнить до / после правок">Правки <kbd>P</kbd></button>
+    <div class="seg" role="group" aria-label="Кейс"><button data-case="jane" aria-pressed="true">Jane</button><button data-case="greenly" aria-pressed="false">Workflow Claude</button><button data-case="motion" aria-pressed="false">Motion</button></div>
+    <label class="chk">Сетка кейса <select id="v-layout"><option value="split">A · split 4+8 (сейчас)</option><option value="dock">B · обычный скролл, 12 кол.</option></select></label>
+    <label class="chk">Поля <select id="v-margin"><option value="">как на сайте</option><option value="120">120 px</option><option value="grow">шире (+1/12 окна)</option><option value="96">96 px</option><option value="64">64 px</option></select></label>
+    <label class="chk" title="Только для варианта B: заголовок главы 6 кол. слева, текст 6 кол. справа"><input id="v-text6" type="checkbox"> текст 6+6</label>
+    <label class="chk">Паспорт <select id="v-passport"><option value="site">как на сайте</option><option value="after">после текста (новые данные)</option><option value="before">перед текстом</option></select></label>
+    <label class="chk"><input id="v-summary" type="checkbox"> резюме 2–3 строки (черновик)</label>
+    <button id="hideui" class="btn" title="Клавиша H">Скрыть панель <kbd>H</kbd></button>
+    <label class="chk"><input id="fit" type="checkbox" checked> влезать в окно</label>
+    <button id="reload" class="btn" title="Перезагрузить страницу в рамке">↻</button>
+    <button id="notesbtn" class="btn primary" aria-pressed="false">Заметки <span id="cnt">0</span></button>
+  </div>
+  <div class="sl" id="sl">
+    <div class="bands" id="bands"></div>
+    <input id="range" type="range" min="320" max="2560" step="1" value="1440" aria-label="Ширина окна">
+  </div>
+</div>
+<div class="legend">
+  <span><b class="dv"></b>реальные экраны (подписаны)</span>
+  <span><b class="bpm"></b>границы из CSS сайта (тонкие, красные при попадании в них ±8 px)</span>
+  <span>Цвет полосы: оранжевый &lt;500 телефон · зелёный 500–1079 планшет · синий ≥1080 десктоп (правило профиля сайта)</span>
+  <span><kbd>←</kbd><kbd>→</kbd> ±1 px, <kbd>Shift</kbd> ±10 px</span>
+</div>
+<div class="main">
+  <div class="stagewrap" id="wrap">
+    <div class="stage" id="stage">
+      <iframe id="fr_" title="Страница кейса Jane"></iframe>
+      <div class="ov" id="ov"></div>
+      <div class="badge" id="badge"></div>
+    </div>
+  </div>
+  <aside class="notes" id="notes" aria-label="Заметки об ошибках">
+    <h2>Что сломано</h2>
+    <div class="add">
+      <div class="cur" id="cur"></div>
+      <textarea id="txt" placeholder="Опиши проблему: что не так и где на странице"></textarea>
+      <div class="row"><button id="addnote" class="btn primary">Добавить на этом размере</button></div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="add" style="border-top:1px solid var(--line);border-bottom:0">
+      <div class="row">
+        <button id="copy" class="btn">Скопировать для Claude Code</button>
+        <button id="clear" class="btn">Очистить</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var MIN = 320, MAX = 2560;
+  // Real screens (CSS px, portrait phones / tablets and common laptop sizes).
+  var DEVICES = [
+    { w: 320,  h: 568,  n: 'iPhone SE 1',     s: '320' },
+    { w: 360,  h: 800,  n: 'Android',          s: '360' },
+    { w: 393,  h: 852,  n: 'iPhone 15/16',     s: '393' },
+    { w: 430,  h: 932,  n: 'iPhone Pro Max',   s: '430' },
+    { w: 744,  h: 1133, n: 'iPad mini',        s: '744' },
+    { w: 768,  h: 1024, n: 'iPad',             s: '768' },
+    { w: 820,  h: 1180, n: 'iPad Air',         s: '820' },
+    { w: 834,  h: 1194, n: 'iPad Pro 11"',     s: '834' },
+    { w: 1024, h: 768,  n: 'iPad гориз.',      s: '1024' },
+    { w: 1180, h: 820,  n: 'iPad Air гориз.',  s: '1180' },
+    { w: 1280, h: 720,  n: 'Ноутбук малый',    s: '1280' },
+    { w: 1366, h: 1024, n: 'iPad Pro 12.9" гор.', s: '1366' },
+    { w: 1440, h: 900,  n: 'MacBook 1440',     s: '1440' },
+    { w: 1512, h: 982,  n: 'MacBook Pro 14"',  s: '1512' },
+    { w: 1728, h: 1117, n: 'MacBook Pro 16"',  s: '1728' },
+    { w: 1920, h: 1080, n: 'Full HD',          s: '1920' },
+    { w: 2560, h: 1440, n: 'QHD',              s: '2560' }
+  ];
+  // Width thresholds found in the site's CSS (viewport width = container + 2 page margins of 32px, rem = 16px).
+  // Not guaranteed to be complete: derived by reading styles/*.css and docs/PROJECT-STATUS.md.
+  var BPS = [
+    { w: 500,  n: 'телефон → планшет (профиль сайта)' },
+    { w: 544,  n: 'контейнер 30rem' },
+    { w: 600,  n: 'dock 8 колонок, hero 6+6, блоки' },
+    { w: 704,  n: 'контейнер 40rem: планшет-портрет, лого рядом' },
+    { w: 864,  n: 'контейнер 50rem: планшет → шире' },
+    { w: 1080, n: 'планшет → десктоп (профиль сайта)' },
+    { w: 1100, n: 'split-раскладка, hero 4+8, лимит высоты кадра' },
+    { w: 1240, n: 'контейнер 73.5rem: текст в 4 колонки, таблицы' },
+    { w: 1280, n: 'dock в 4 колонки' },
+    { w: 1600, n: 'крупный вводный текст 24 px, split' },
+    { w: 1648, n: 'контент упирается в 1584 px, растут поля' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var wI = $('w'), hI = $('h'), rng = $('range'), frame = $('fr_'), stage = $('stage'), wrap = $('wrap'),
+      ov = $('ov'), badge = $('badge');
+  var state = { w: 1440, h: 900, lang: 'fr', grid: false, fit: true, hFollow: true, patch: true, case: 'jane', layout: 'split', margin: '', text6: false, passport: 'site', summary: false };
+  var store = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  var notes = store.get('jane-lab-notes', []);
+
+  function pct(w) { return (w - MIN) / (MAX - MIN); }
+  function pos(w) { var p = pct(w); return 'calc(' + (p * 100) + '% + ' + ((0.5 - p) * 18) + 'px)'; }
+
+  // bands + ticks
+  (function build() {
+    var b = $('bands'), sl = $('sl');
+    var total = MAX - MIN;
+    [[MIN, 500, 'm'], [500, 1080, 't'], [1080, MAX, 'd']].forEach(function (z) {
+      var i = document.createElement('i'); i.className = z[2]; i.style.flex = (z[1] - z[0]) / total; b.appendChild(i);
+    });
+    BPS.forEach(function (bp) {
+      var e = document.createElement('div'); e.className = 'tick bp'; e.style.left = pos(bp.w); e.dataset.w = bp.w; e.title = bp.w + ' px — ' + bp.n; sl.appendChild(e);
+    });
+    DEVICES.forEach(function (d, i) {
+      var e = document.createElement('button'); e.className = 'tick dev'; e.style.setProperty('--r', i % 4); e.style.left = pos(d.w); e.dataset.w = d.w;
+      e.title = d.n + ' ' + d.w + '×' + d.h;
+      e.innerHTML = '<span><b>' + d.s + '</b><small>' + d.n + '</small></span>';
+      e.addEventListener('click', function () { setSize(d.w, d.h); });
+      sl.appendChild(e);
+    });
+  })();
+
+  function nearestDevice(w) { for (var i = 0; i < DEVICES.length; i++) if (DEVICES[i].w === w) return DEVICES[i]; return null; }
+  function describe(w) {
+    var d = nearestDevice(w);
+    if (d) return { real: true, label: d.n + ' ' + d.w, text: 'реальный экран: ' + d.n + ' (' + d.w + ')' };
+    var lo = null, hi = null;
+    DEVICES.forEach(function (x) { if (x.w < w) lo = x; if (x.w > w && !hi) hi = x; });
+    return { real: false, label: 'между экранами', text: 'между экранами: ' + (lo ? lo.w : '…') + ' и ' + (hi ? hi.w : '…') };
+  }
+  function zoneOf(w) { return w < 500 ? 'mobile' : w < 1080 ? 'tablet' : 'desktop'; }
+
+  function innerWidth_() { try { return frame.contentDocument.documentElement.clientWidth || state.w; } catch (e) { return state.w; } }
+
+  function pageGeometry() {
+    // The real gutter and column gap of the page (they are not 32 / 24 at every width), read from the iframe.
+    try {
+      var d = frame.contentDocument, root = d.documentElement;
+      var probe = d.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;padding-left:var(--kc-page-gutter-x,32px);column-gap:var(--kc-case-column-gap,24px)';
+      d.body.appendChild(probe);
+      var cs = d.defaultView.getComputedStyle(probe);
+      var m = parseFloat(cs.paddingLeft), g = parseFloat(cs.columnGap);
+      probe.remove();
+      var split = root.dataset.kcLayout === 'split' && root.dataset.kcProfile === 'desktop';
+      return { cw: root.clientWidth, m: m, g: isNaN(g) ? 24 : g, split: split, profile: root.dataset.kcProfile };
+    } catch (e) { return { cw: state.w, m: state.w < 500 ? 16 : 32, g: state.w < 500 ? 16 : 24, split: false }; }
+  }
+
+  function drawGrid() {
+    var show = state.grid;
+    ov.classList.toggle('show', show);
+    $('grid').setAttribute('aria-pressed', show);
+    if (!show) return;
+    var geo = pageGeometry(), cw = geo.cw, m = geo.m, g = geo.g;
+    var cols = cw < 500 ? 4 : 12;
+    // Content box: the page's own (split layout and the cover follow the window); otherwise at most 1584 + 2 margins, centred.
+    var boxW = geo.split ? cw : Math.min(cw, 1584 + 2 * m);
+    var left = (cw - boxW) / 2;
+    ov.style.width = cw + 'px'; ov.style.height = state.h + 'px';
+    ov.innerHTML = '';
+    var box = document.createElement('div'); box.className = 'box';
+    box.style.left = left + 'px'; box.style.width = boxW + 'px'; box.style.padding = '0 ' + m + 'px'; box.style.gap = g + 'px';
+    for (var i = 0; i < cols; i++) box.appendChild(document.createElement('i'));
+    ov.appendChild(box);
+    var colW = (boxW - 2 * m - (cols - 1) * g) / cols;
+    badge.textContent = cols + ' кол. · колонка ' + colW.toFixed(1) + ' px · поля ' + m.toFixed(1) + ' · гаттер ' + g;
+  }
+
+  // ---- variants (09.12): case, layout, margins, text columns, passport, summary. Everything is applied inside the iframe only. ----
+  var DATA = {
+    jane: {
+      name: 'Jane',
+      path: { fr: '/cases/jane/', en: '/en/cases/jane/' },
+      summary: {
+        fr: 'Défi : garder le même sac, le même visage et la même lumière sur toute une série d’images. Ce que j’ai fait : l’identité, le sac, la campagne et le packaging, avec l’IA générative comme outil. Résultat : 24 images gardées sur 90 générations, une marque complète.',
+        en: 'Challenge: keep the same bag, face and light across a whole series of images. What I did: the identity, the bag, the campaign and the packaging, with generative AI as a tool. Result: 24 images kept out of 90 generations, a complete brand.'
+      }
+    },
+    greenly: {
+      name: 'Workflow Claude',
+      path: { fr: '/cases/greenly/', en: '/en/cases/greenly/' },
+      passport: {
+        fr: [['Type', 'Projet en entreprise, Greenly'], ['Année', '2026, 2 à 3 semaines (année à confirmer)', 1], ['Rôle', 'Brand Designer'],
+             ['Livrables', 'Workflow Claude, règles écrites, blocs de mise en page, mode d’emploi'], ['Outils', 'Claude Design, Google Slides, Apps Script, Notion']],
+        en: [['Type', 'In-house project, Greenly'], ['Year', '2026, 2 to 3 weeks (year to confirm)', 1], ['Role', 'Brand Designer'],
+             ['Deliverables', 'Claude workflow, written rules, layout blocks, user guide'], ['Tools', 'Claude Design, Google Slides, Apps Script, Notion']]
+      },
+      summary: {
+        fr: 'Défi : des années de Google Slides hétérogènes à remettre à la charte, sans y passer des heures. Ce que j’ai fait : des règles écrites, des blocs réutilisables et un workflow Claude documenté. Résultat : 6 h à la main contre 1 h à 1 h 30 pour une présentation de 20 slides.',
+        en: 'Challenge: years of mixed Google Slides to bring back to the brand, without spending hours on it. What I did: written rules, reusable blocks and a documented Claude workflow. Result: 6 h by hand against 1 h to 1 h 30 for a 20-slide presentation.'
+      }
+    },
+    motion: {
+      name: 'Motion design',
+      path: { fr: '/cases/motion/', en: '/en/cases/motion/' },
+      passport: {
+        fr: [['Type', 'Sélection d’animations'], ['Année', 'à compléter', 1], ['Rôle', 'Motion designer, direction créative'], ['Outils', 'After Effects, Readymag, Midjourney, Photoshop']],
+        en: [['Type', 'Selection of animations'], ['Year', 'to complete', 1], ['Role', 'Motion designer, creative direction'], ['Tools', 'After Effects, Readymag, Midjourney, Photoshop']]
+      },
+      summary: {
+        fr: 'Huit pièces de motion design : récit, interface, web, illustration animée et promos. Scénario, direction visuelle et animation sont les miens ; Inside out a obtenu la 2e place du jury d’un concours entre écoles.',
+        en: 'Eight motion design pieces: story, interface, web, animated illustration and promos. Script, art direction and animation are mine; Inside out won 2nd place from the jury of an inter-school contest.'
+      }
+    }
+  };
+  var VARS_CSS = {
+    margin: function (v) {
+      if (!v) return '';
+      var val = v === 'grow' ? 'calc(32px + (100vw - 40px) / 12)' : v + 'px';
+      return ':root { --kc-page-gutter-x: ' + val + ' !important; }';
+    },
+    text6: ':root[data-kc-layout="dock"]:not([data-kc-profile="mobile"]) .kc-case-chapter-title { grid-column: 1 / span 6 !important; }' +
+           ':root[data-kc-layout="dock"]:not([data-kc-profile="mobile"]) .kc-case-chapter > :is(.kc-case-block--chapter-intro, .kc-case-block--text-6) { grid-column: 7 / span 6 !important; }'
+  };
+  var LAB_CSS = '[data-lab-draft] { outline: 1px dashed #e8890c; outline-offset: 2px; } [data-lab="summary"] .kc-case-intro { color: inherit; }';
+
+  function applyVariants() {
+    try {
+      var d = frame.contentDocument; if (!d || !d.head || !d.body) return;
+      var root = d.documentElement, c = DATA[state.case], lang = state.lang;
+      d.querySelectorAll('[data-lab]').forEach(function (e) { e.remove(); });
+      d.querySelectorAll('[data-lab-hid]').forEach(function (e) { e.hidden = false; e.removeAttribute('data-lab-hid'); });
+      var st = d.getElementById('lab-vars'); if (st) st.remove();
+      $('patch').setAttribute('aria-pressed', state.patch);
+      if (state.patch) {
+        st = d.createElement('style'); st.id = 'lab-vars';
+        st.textContent = LAB_CSS + VARS_CSS.margin(state.margin) + (state.text6 ? VARS_CSS.text6 : '');
+        d.head.appendChild(st);
+        var sec = d.querySelector('#chapter-reveal');
+        var orig = sec && sec.querySelector('[data-kc-block="principles-list"]');
+        var pass = null;
+        if (state.passport !== 'site') {
+          if (c.passport) {
+            pass = d.createElement('div'); pass.className = 'kc-case-block kc-case-block--principles-list'; pass.setAttribute('data-kc-block', 'principles-list'); pass.setAttribute('data-lab', 'passport');
+            pass.innerHTML = '<dl class="kc-case-principles kc-case-cols">' + c.passport[lang].map(function (r) {
+              return '<div class="kc-case-principle kc-case-cols"' + (r[2] ? ' data-lab-draft' : '') + '><dt class="kc-case-principle-title">' + r[0] + '</dt><dd class="kc-case-text">' + r[1] + '</dd></div>';
+            }).join('') + '</dl>';
+            if (orig) { orig.hidden = true; orig.setAttribute('data-lab-hid', ''); }
+          } else if (orig) {
+            pass = orig.cloneNode(true); pass.setAttribute('data-lab', 'passport'); orig.hidden = true; orig.setAttribute('data-lab-hid', '');
+          }
+        }
+        var anchor = null;
+        if (pass) {
+          if (state.passport === 'before') {
+            var lead = sec && sec.querySelector('.kc-case-block--lead');
+            if (lead) lead.parentNode.insertBefore(pass, lead);
+            else { var h = sec && sec.querySelector('.kc-case-block--hero-reveal'); if (h) h.parentNode.insertBefore(pass, h.nextSibling); }
+          } else if (sec) { sec.appendChild(pass); }
+          anchor = pass;
+        } else if (orig) { anchor = orig; }
+        if (state.summary && sec) {
+          var s = d.createElement('div'); s.className = 'kc-case-block kc-case-block--chapter-intro'; s.setAttribute('data-kc-block', 'chapter-intro'); s.setAttribute('data-lab', 'summary');
+          s.innerHTML = '<div class="kc-case-cols kc-case-intro-wrap"><p class="kc-case-intro" data-lab-draft></p></div>';
+          s.querySelector('p').textContent = c.summary[lang];
+          if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor.nextSibling); else sec.appendChild(s);
+        }
+      }
+      setTimeout(function () { try { frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} drawGrid(); }, 80);
+    } catch (e) { console.error(e); }
+  }
+  function applyPatches() { applyVariants(); }
+
+  function layout() {
+    var avail = wrap.clientWidth - 32;
+    var scale = state.fit && state.w > avail ? Math.max(.1, avail / state.w) : 1;
+    frame.style.width = state.w + 'px'; frame.style.height = state.h + 'px';
+    frame.style.transform = ov.style.transform = 'scale(' + scale + ')';
+    setTimeout(drawGrid, 120);
+    stage.style.width = state.w * scale + 'px'; stage.style.height = state.h * scale + 'px';
+    badge.style.right = '8px';
+    drawGrid();
+  }
+
+  function refresh() {
+    var d = describe(state.w);
+    wI.value = state.w; rng.value = state.w; hI.value = state.h;
+    var z = zoneOf(state.w);
+    $('zone').className = 'zone ' + z; $('zone').textContent = z === 'mobile' ? 'телефон' : z === 'tablet' ? 'планшет' : 'десктоп';
+    $('where').innerHTML = d.real ? '<b>' + d.text + '</b>' : d.text;
+    document.querySelectorAll('.dev').forEach(function (e) { e.classList.toggle('on', +e.dataset.w === state.w); });
+    document.querySelectorAll('.bp').forEach(function (e) { e.classList.toggle('on', Math.abs(+e.dataset.w - state.w) <= 8); });
+    $('cur').textContent = state.w + '×' + state.h + ' · ' + d.text + ' · ' + state.lang.toUpperCase();
+    layout();
+  }
+
+  function setSize(w, h) {
+    state.w = Math.max(MIN, Math.min(MAX, Math.round(w)));
+    if (h) state.h = h;
+    refresh();
+  }
+
+  // The page is fetched live and put into the frame with hero.js swapped for the lab copy (tags rows). Always the current file of the repository.
+  function loadPage() {
+    var url = DATA[state.case].path[state.lang];
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
+      html = html.replace('data-kc-layout="split"', 'data-kc-layout="' + state.layout + '"');
+      frame.srcdoc = html;
+    });
+  }
+  function setLang(l) {
+    state.lang = l;
+    $('fr').setAttribute('aria-pressed', l === 'fr'); $('en').setAttribute('aria-pressed', l === 'en');
+    loadPage();
+    refresh();
+  }
+
+  rng.addEventListener('input', function () { setSize(+rng.value); });
+  wI.addEventListener('change', function () { setSize(+wI.value || state.w); });
+  hI.addEventListener('change', function () { state.h = Math.max(320, +hI.value || state.h); refresh(); });
+  $('fr').addEventListener('click', function () { setLang('fr'); });
+  $('en').addEventListener('click', function () { setLang('en'); });
+  $('grid').addEventListener('click', function () { state.grid = !state.grid; drawGrid(); });
+  $('patch').addEventListener('click', function () { state.patch = !state.patch; applyPatches(); });
+  document.querySelectorAll('[data-case]').forEach(function (b) { b.addEventListener('click', function () {
+    state.case = b.dataset.case; document.querySelectorAll('[data-case]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); loadPage(); }); });
+  $('v-layout').addEventListener('change', function () { state.layout = this.value; loadPage(); });
+  $('v-margin').addEventListener('change', function () { state.margin = this.value; applyVariants(); });
+  $('v-text6').addEventListener('change', function () { state.text6 = this.checked; applyVariants(); });
+  $('v-passport').addEventListener('change', function () { state.passport = this.value; applyVariants(); });
+  $('v-summary').addEventListener('change', function () { state.summary = this.checked; applyVariants(); });
+  function toggleUI() { var b = document.querySelector('.bar'), h = b.style.display === 'none'; b.style.display = h ? '' : 'none'; document.querySelector('.hint') && 0; layout(); }
+  $('hideui').addEventListener('click', toggleUI);
+  $('fit').addEventListener('change', function () { state.fit = this.checked; layout(); });
+  $('reload').addEventListener('click', function () { loadPage(); });
+  addEventListener('resize', layout);
+
+  function onKey(e) {
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === 'INPUT' && t.type !== 'range'))) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'g' || e.key === 'G') { if (!e.repeat) { state.grid = !state.grid; drawGrid(); } return; }
+    if (e.key === 'h' || e.key === 'H') { if (!e.repeat) toggleUI(); return; }
+    if (e.key === 'p' || e.key === 'P') { if (!e.repeat) { state.patch = !state.patch; applyPatches(); } return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); setSize(state.w + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 10 : 1));
+    }
+  }
+  addEventListener('keydown', onKey);
+  frame.addEventListener('load', function () {
+    try { frame.contentWindow.addEventListener('keydown', onKey); } catch (e) {}
+    applyPatches();
+  });
+
+  // ---- notes ----
+  function save() { store.set('jane-lab-notes', notes); renderNotes(); }
+  function scrollOf() { try { return Math.round(frame.contentWindow.scrollY); } catch (e) { return 0; } }
+  function renderNotes() {
+    $('cnt').textContent = notes.length;
+    var real = notes.filter(function (n) { return n.real; }), btw = notes.filter(function (n) { return !n.real; });
+    var out = '';
+    function group(title, arr) {
+      if (!arr.length) return;
+      out += '<h3>' + title + ' (' + arr.length + ')</h3>';
+      arr.sort(function (a, b) { return a.w - b.w; }).forEach(function (n) {
+        out += '<div class="note"><div class="meta"><span>' + n.w + '×' + n.h + ' · ' + n.lang.toUpperCase() + ' · ' + n.where + '</span><button class="del" data-del="' + n.id + '" title="Удалить">✕</button></div>' +
+          esc(n.text) + '<div class="meta"><button class="go" data-go="' + n.id + '">показать</button><span>скролл ' + n.y + '</span></div></div>';
+      });
+    }
+    group('Реальные экраны — чинить первыми', real);
+    group('Между экранами — во вторую очередь', btw);
+    $('list').innerHTML = out || '<p class="hint" style="padding:12px 0">Пока пусто. Тяни ползунок, найди сломанное место, пиши заметку — она запомнит ширину, язык и место на странице.</p>';
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }).replace(/\n/g, '<br>'); }
+  $('notesbtn').addEventListener('click', function () {
+    var o = $('notes').classList.toggle('open'); this.setAttribute('aria-pressed', o); layout();
+  });
+  $('addnote').addEventListener('click', function () {
+    var t = $('txt').value.trim(); if (!t) return;
+    var d = describe(state.w);
+    notes.push({ id: Date.now(), w: state.w, h: state.h, lang: state.lang, real: d.real, where: d.real ? d.label : d.text, text: t, y: scrollOf() });
+    $('txt').value = ''; save();
+  });
+  $('list').addEventListener('click', function (e) {
+    var g = e.target.getAttribute('data-go'), d = e.target.getAttribute('data-del');
+    if (g) { var n = notes.filter(function (x) { return String(x.id) === g; })[0]; if (!n) return;
+      var go = function () { setSize(n.w, n.h); setTimeout(function () { try { frame.contentWindow.scrollTo(0, n.y); } catch (e) {} }, 150); };
+      if (n.lang !== state.lang) { state.lang = n.lang; frame.addEventListener('load', function once() { frame.removeEventListener('load', once); go(); }); setLang(n.lang); } else go(); }
+    if (d) { notes = notes.filter(function (x) { return String(x.id) !== d; }); save(); }
+  });
+  $('clear').addEventListener('click', function () { if (notes.length && confirm('Удалить все заметки?')) { notes = []; save(); } });
+  $('copy').addEventListener('click', function () {
+    var real = notes.filter(function (n) { return n.real; }).sort(function (a, b) { return a.w - b.w; });
+    var btw = notes.filter(function (n) { return !n.real; }).sort(function (a, b) { return a.w - b.w; });
+    function line(n) { return '- [' + n.w + '×' + n.h + ', ' + n.lang.toUpperCase() + ', ' + n.where + ', скролл ' + n.y + ' px] ' + n.text.replace(/\n/g, ' '); }
+    var md = '# Правки по адаптиву кейса Jane\n\nИсточник: адаптив-лаборатория (iframe реальной страницы, ширина окна = ширина viewport).\n\n' +
+      '## 1. Реальные экраны (приоритет)\n' + (real.map(line).join('\n') || '- нет') + '\n\n' +
+      '## 2. Между экранами (во вторую очередь)\n' + (btw.map(line).join('\n') || '- нет') + '\n';
+    var done = function () { var b = $('copy'), o = b.textContent; b.textContent = 'Скопировано ✓'; setTimeout(function () { b.textContent = o; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(md).then(done, function () { prompt('Скопируй:', md); }); else prompt('Скопируй:', md);
+  });
+
+  // init: default height fits the stage
+  state.h = Math.max(600, Math.round(innerHeight - 260));
+  renderNotes(); refresh(); loadPage();
+})();
+</script>
+</body>
+</html>

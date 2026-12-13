@@ -281,6 +281,6 @@ const VIEWCOUNT = {};
 fs.mkdirSync(path.join(ROOT, 'next/reports'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, `next/reports/${id}-changes.json`), JSON.stringify({ id, replaced: report.replaced, viewFieldsInOldJson: VIEWCOUNT, frameConflicts: report.frameConflicts, notes: report.notes, changes }, null, 1) + '\n');
 fs.mkdirSync(path.join(ROOT, 'next/content/cases'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, `next/content/cases/${id}.json`), JSON.stringify(typed, null, 2) + '\n');
+fs.writeFileSync(path.join(ROOT, `next/content/cases/${id}.json`), JSON.stringify(typed, null, 2).replace(/[\u00a0\u202f\u2007]/g, ' ').replace(/\u2011/g, '-') + '\n'); // typography is set by the build (Kamila 13-12)
 fs.writeFileSync(path.join(ROOT, `next/content/cases/${id}.sources.json`), JSON.stringify(srcOut, null, 2) + '\n');
 console.log(JSON.stringify({ id, replaced: report.replaced, unmatched: report.unmatched, frameConflicts: report.frameConflicts, notes: report.notes }, null, 1));

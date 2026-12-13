@@ -66,6 +66,12 @@ for (const id of ids) {
   for (const k of Object.keys(s.images)) if (!used.has(k)) fail(id, `image ${k} is in sources.json but no block uses it`);
   // lab edits that must be gone / present
   const flat = JSON.stringify(c);
+  // Typography is set by the build (plan, appendix D; Kamila 13-12, answers to 4.3b, point 3): no non-breaking space,
+  // narrow or figure space and no non-breaking hyphen in the data, in any field (texts, prompts, code, sources).
+  for (const [name, raw] of [[`${id}.json`, fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8')], [`${id}.sources.json`, fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.sources.json`), 'utf8')]]) {
+    const hits = raw.match(/[\u00a0\u202f\u2007\u2011]/g);
+    if (hits) fail(id, `${name}: ${hits.length} non-breaking space(s) or hyphen(s) in the data (the build sets typography)`);
+  }
   const hero = c.chapters[0].blocks.find((b) => b.type === 'hero-reveal');
   if (!hero) fail(id, 'no cover');
   else {

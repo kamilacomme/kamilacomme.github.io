@@ -15,6 +15,16 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 - No `approval` field. `sources.json` has no `unused` list.
 - Images are ids; the file, its crop and its measured size live in `<id>.sources.json`.
 
+## Typography of the build (plan, appendix D; Kamila 13-12, answers to 4.3b)
+The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) sets, in FR and EN:
+- a non-breaking space after words of 1–2 letters and after les, des, une, aux, par, sur, qui, que, ces, ses, mes, nos, vos, son, est, pas, un, the, and, but, for (also before a word in bold);
+- number + unit (6 h, 10 s, 40 %); a non-breaking hyphen between letters (rock-contact);
+- the apostrophe ’ (the straight ' stays only in prompts and code);
+- one kind of non-breaking space (U+00A0) before `: ; ? ! »` and after `«` (deviation 11 of `docs/catalog-vs-lab.md`: the lab had U+202F in 13 places of Jane FR);
+- the last word glued to the previous one when both together have at most 26 signs. Ragged lines (< 66 % of the width) are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths for Kamila (deviation 13).
+
+Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen; the quote below 1080 only.
+
 ## Blocks
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |

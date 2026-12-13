@@ -118,7 +118,7 @@
           "type": "chapter-intro",
           "text": {
             "en": "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept, the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make every decision: the art direction, the framing, the light, the choice of images and the final retouching.",
-            "fr": "Jane est un projet personnel que j’ai mené seule, de l’idée jusqu’au packaging : le concept de la marque, le logo, le sac, la campagne photo et la boîte. J’ai utilisé l’IA générative comme outil, mais c’est moi qui décide de tout : la direction artistique, le cadrage, la lumière, le tri des images et les retouches finales."
+            "fr": "Jane est un projet personnel que j’ai mené seule, de l’idée jusqu’au packaging : le concept de la marque, le logo, le sac, la campagne photo et la boîte. J’ai utilisé l’IA générative comme outil, mais c’est moi qui décide de tout : la direction artistique, le cadrage, la lumière, le tri des images et les retouches finales."
           }
         },
         {
@@ -148,7 +148,7 @@
           "type": "chapter-intro",
           "text": {
             "en": "Jane does not pose in nature, she takes it over: mossy roots, black basalt, a grey studio. Every image has one strong idea, decided before I start generating, and I never repeat it in the next one. The bag, the face and the light stay the same from one setting to the next: that is what makes the series coherent.",
-            "fr": "Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente."
+            "fr": "Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente."
           }
         },
         {
@@ -203,7 +203,7 @@
           "type": "chapter-intro",
           "text": {
             "en": "The logo carries three ideas: nature, connection and movement. It comes in three versions, from the full name to the symbol alone. The palette holds in four colours (olive, burgundy, cream, basalt), repeated on the leather, the tissue paper and the hardware, so the brand stays recognisable from one item to the next.",
-            "fr": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre."
+            "fr": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre."
           }
         },
         {
@@ -437,7 +437,7 @@
           "type": "chapter-intro",
           "text": {
             "en": "Stylish shoulder bags soon tire you and elegant backpacks are rare. So I wanted a single bag, stylish and comfortable, for every occasion: it has four straps and can be carried three ways, on the shoulder, crossbody or as a backpack.",
-            "fr": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
+            "fr": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
           }
         },
         {
@@ -710,7 +710,7 @@
           "prompt": {
             "title": {
               "en": "Softness under pressure",
-              "fr": "La douceur sous pression"
+              "fr": "La douceur sous pression"
             },
             "text": "Create a single photorealistic avant-garde luxury handbag campaign photograph.\n\nSHOT P02 — THE MONOLITH.\n\nCONCEPT: SOFTNESS UNDER PRESSURE.\n\nREFERENCE PRIORITY\n\nIMAGE 1 — ABSOLUTE HANDBAG CONSTRUCTION MASTER.\nReproduce the exact sculptural burgundy leather handbag in its compact, folded configuration. Preserve its distinctive diagonal leather folds, original silhouette, tubular leather elements along the sides and front, all attachment points, and the single bottom fastening tab with its metal rivet.\n\nIMAGE 2 — COMPOSITION AND LOCATION MASTER.\nUse the arrangement of the two enormous black basalt rock walls, the diagonal orientation of the handbag, the pale overcast sky visible through the gap, and the camera perspective.\n\nIMAGE 3 — LIGHTING REFERENCE ONLY.\nUse the dramatic backlighting and deep, controlled shadows of the experimental studio photograph. Do not copy its handbag, product placement or rock geometry.\n\nSCENE AND PHYSICAL INTERACTION\n\nThe handbag is suspended in midair between two enormous, irregular, near-black volcanic basalt rock formations.\n\nThe LEFT rock protrudes inward beneath the lower-left portion of the handbag.\n\nThe RIGHT rock presses inward against the upper-right portion of the handbag.\n\nThe handbag is trapped by these two opposing contact points, with no supporting rock beneath its center or bottom.\n\nThe handbag is tilted approximately 20 degrees counterclockwise: its left end is visibly lower than its right end.\n\nMake the physical compression subtle but unmistakable.\n\nThe soft leather yields only at the two rock-contact zones. Create local indentations, slightly tightened folds and believable compression wrinkles exactly where the rocks exert pressure.\n\nThe leather immediately outside these contact zones retains its original volume, sculptural silhouette and natural fullness.\n\nCRITICAL — HANDBAG CONSTRUCTION\n\nThe handbag must remain the exact same product as IMAGE 1.\n\nDo not stretch, flatten, elongate, twist, melt or redesign the handbag.\n\nPreserve the continuous tubular leather elements and their physical attachment points.\n\nThe front leather folds remain sculptural and full.\n\nDo not create additional handles, straps, seams, rivets, fasteners or decorative elements.\n\nDo not allow the rocks to conceal or destroy the recognizable construction of the handbag.\n\nThe visible body remains substantially undeformed, except for subtle local pressure at the two opposite side contact points.\n\nROCK ENVIRONMENT\n\nTwo monumental walls of authentic volcanic basalt frame the photograph vertically on the left and right.\n\nThe basalt is almost black, matte and naturally irregular, with rugged fractured surfaces, rough pores, broken edges and subtle tonal variation.\n\nThe rocks feel massive, cold, dense and physically real.\n\nTheir edges are asymmetric and organically fractured rather than smooth or architectural.\n\nThe center of the image opens onto a luminous pale-grey sky.\n\nNo visible ground, rock pedestal, horizon, vegetation, ocean or artificial structures.\n\nSTUDIO LIGHTING — CRITICAL\n\nPhotograph the scene as a controlled high-fashion studio installation with genuine basalt rocks and a large, neutral-white luminous background behind the narrow opening.\n\nThe studio ambient lights are switched off.\n\nPRIMARY BACKLIGHT:\n\nA broad, neutral daylight-balanced 5600 K source positioned behind the rock gap, producing a luminous pale-grey-to-white background.\n\nThe background source creates restrained rim illumination along the irregular basalt edges and the upper contours of the handbag.\n\nSECONDARY SCULPTING LIGHT:\n\nA small, controlled, neutral-white directional source positioned to camera-left and slightly above the handbag.\n\nThe light is carefully flagged so it illuminates only selected planes of the burgundy leather, especially the raised diagonal folds and portions of the tubular leather elements.\n\nCreate a deliberate transition from illuminated convex folds into deep, rich shadows.\n\nThe narrow source produces directional, moderately crisp highlights that reveal the sculptural form without creating artificial metallic gloss.\n\nSHADOWS AND CONTACT\n\nDeep occlusion shadows must appear exactly where the rocks press into the handbag.\n\nThe illuminated leather must transition gradually into shadow according to its curved geometry.\n\nRock faces remain predominantly dark but retain readable microtexture near the contact points.\n\nDo not illuminate the handbag evenly.\n\nDo not create an artificial glowing outline, blown-out leather highlights or flat digital shadow overlays.\n\nCOLOR AND MATERIAL FIDELITY\n\nHANDBAG:\n\nDeep muted oxblood-burgundy leather with a fine, irregular, natural pebble grain.\n\nSoft satin-matte finish with restrained, physically plausible specular highlights following the leather folds and rounded tubular elements.\n\nThe leather remains flexible, tactile and substantial.\n\nNo crocodile embossing, snakeskin pattern, large repeated geometric grain, lacquered finish or plastic shine.\n\nBASALT:\n\nNear-black charcoal with extremely low reflectivity, subtle surface texture and physically natural roughness.\n\nBACKGROUND:\n\nNeutral luminous cool-grey or off-white, without yellow, green or cyan coloration.\n\nKeep the original burgundy handbag color consistent between shadows and highlights.\n\nCAMERA AND COMPOSITION\n\nVertical 4:5 editorial photograph.\n\nNatural full-frame 50 mm lens perspective.\n\nCamera positioned approximately level with the center of the handbag, looking slightly upward through the rocky gap.\n\nThe handbag is the main subject, occupying approximately the central half of the image width, with the basalt walls forming a powerful irregular frame around it.\n\nPreserve generous negative space within the illuminated gap.\n\nAvoid symmetrical rock placement, centered catalog-style staging or a perfectly horizontal handbag.\n\nUse realistic optical rendering, clear product details, natural depth separation, refined contrast and subtle film-like tonal transitions.\n\nFINAL IMAGE\n\nA highly original, physically believable luxury fashion still life: a recognizable sculptural burgundy handbag caught diagonally between two gigantic black basalt formations, its soft leather gently compressed only at the points of contact, with carefully controlled neutral-white backlighting and expressive directional light revealing its natural folded form.\n\nNo text, watermark, labels, additional products, visible lighting equipment or decorative props."
           },
@@ -756,7 +756,7 @@
           },
           "steps": [
             {
-              "prompt": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
+              "prompt": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-sketch-folded-three-quarter",
@@ -813,7 +813,7 @@
           },
           "steps": [
             {
-              "prompt": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
+              "prompt": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
             }
           ],
           "after": {
@@ -847,7 +847,7 @@
           },
           "steps": [
             {
-              "prompt": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.",
+              "prompt": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-model-front-face",
@@ -859,7 +859,7 @@
               ]
             },
             {
-              "prompt": "Replace the two rings in image 1 with one ring on the ring finger, as in image 2.",
+              "prompt": "Replace the two rings in image 1 with one ring on the ring finger, as in image 2.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-hand-with-ring",
@@ -902,10 +902,10 @@
           },
           "steps": [
             {
-              "prompt": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged."
+              "prompt": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged."
             },
             {
-              "prompt": "Fix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
+              "prompt": "Fix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
             }
           ],
           "after": {
@@ -929,7 +929,7 @@
           "type": "chapter-intro",
           "text": {
             "en": "The unboxing is part of the brand: a rigid olive box with a sliding tray, a burgundy inside, cream tissue paper, a dust bag and a wax seal. Jane’s symbol seals the tissue paper: the experience starts as soon as the box is opened, before the bag is even seen.",
-            "fr": "L’unboxing fait partie de la marque : une boîte rigide vert olive à tiroir, un intérieur bordeaux, du papier de soie crème, une housse et un sceau de cire. Le symbole de Jane scelle le papier de soie : l’expérience commence dès l’ouverture de la boîte, avant même de voir le sac."
+            "fr": "L’unboxing fait partie de la marque : une boîte rigide vert olive à tiroir, un intérieur bordeaux, du papier de soie crème, une housse et un sceau de cire. Le symbole de Jane scelle le papier de soie : l’expérience commence dès l’ouverture de la boîte, avant même de voir le sac."
           }
         },
         {

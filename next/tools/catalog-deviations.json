@@ -1,0 +1,16 @@
+{
+  "_note": "Tokens of «tokens каталог 12-12.json» that the base does not carry, approved by Kamila (13-12, answers to step 4.2: «удалить из базы всё, что не использует ни один из трёх кейсов; для главной вернутся на этапе 6»). tokens-catalog-check.mjs skips exactly these; an entry that is back in tokens.json is an error (stale). Checked in the lab (a74be87, 3 cases, 1440 and 393, computed styles of visible elements): none of them is used by a case, except neutral-700 on the two footer links, and cases have no footer (plan, decision 1).",
+  "removed": {
+    "neutral-300": "home page only (ticket panel)",
+    "neutral-700": "only the footer links «Mentions légales», «Politique de confidentialité»; no footer on cases",
+    "pink-200": "allowed panel, not used in the three cases",
+    "pink-800": "not used in the three cases",
+    "blue-200": "allowed panel, not used in the three cases",
+    "lemon-200": "not used on case panels (Kamila, 10-12)",
+    "surface-panel-pink": "allowed panel, not used in the three cases",
+    "surface-panel-blue": "allowed panel, not used in the three cases",
+    "nav-pill-dark": "home page only",
+    "radius-ticket": "home page only",
+    "space-5": "40 px, not used in the three cases"
+  }
+}

@@ -114,6 +114,9 @@ const primSpace = Object.entries(T.primitive.space).map(([k, t]) => `<li class="
 const primColor = Object.entries(T.primitive.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--${k}"></span><span class="t-item-title">${k}</span><span class="t-caption">${esc(t.value)} · ${esc(t.usage)}</span></li>`).join('\n');
 const roleColor = Object.entries(T.role.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--role-${k}"></span><span class="t-item-title">${k}</span><span class="t-caption">→ ${esc(t.value.replace(/[{}]/g, '').replace('color.', ''))} ${esc(resolve(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
 
+// Radius: one box per role; the case radius carries a real tag.
+const radiusRows = Object.entries(T.role.radius).map(([k, t]) => `    <li class="radius-item"><span class="radius-box radius-box--${k}">${k === 'case' ? `<span class="t-label tag" lang="fr">${fr(hero.tags[0])}</span>` : ''}</span><span class="t-caption"><code>radius-${k}</code> ${esc(px(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
+
 // Breakpoints.
 const bps = Object.entries(T.breakpoints).filter(([k]) => k !== 'note');
 const bpRows = bps.map(([k, b]) => `<li class="bp" data-bp="${px(b.value)}" data-bp-name="${k}"><span class="t-item-title">${px(b.value)} <code>${k}</code></span> <span class="t-body">${esc(b.usage)}</span></li>`).join('\n');
@@ -142,7 +145,7 @@ const html = `<!doctype html>
 <header class="kc-lane-text page-head">
   <p class="t-label">Шаг 4.2 · сводная страница токенов</p>
   <h1 class="t-chapter">Токены базы кейсов</h1>
-  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — сетка (кнопка ниже) и отступы. Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
+  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — отступы, серые колонки — сетка (кнопка ниже). Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
   <p class="t-body now">Окно: <strong data-live-width></strong> px · экран: <strong data-live-screen></strong> · колонок: <strong data-live="--grid-columns"></strong> · поле: <strong data-live-margin></strong> · гаттер: <strong data-live="--grid-gutter"></strong> · полоса текста: <strong data-live-lane></strong> px</p>
   <p class="t-body"><button type="button" class="t-ui toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
 </header>
@@ -192,9 +195,7 @@ ${hero.passport.map((r) => `    <div class="passport-row"><dt class="t-label" la
 <section class="kc-lane-text section" aria-labelledby="h-radius">
   <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
   <ul class="radius-list">
-    <li class="radius-item"><span class="radius-box radius-box--case"><span class="t-label tag" lang="fr">${fr(hero.tags[0])}</span></span><span class="t-caption"><code>radius-case</code> ${px(T.role.radius.case.value)} · ${esc(T.role.radius.case.usage)}</span></li>
-    <li class="radius-item"><span class="radius-box radius-box--ticket"></span><span class="t-caption"><code>radius-ticket</code> ${px(T.role.radius.ticket.value)} · ${esc(T.role.radius.ticket.usage)}</span></li>
-    <li class="radius-item"><span class="radius-box radius-box--round"></span><span class="t-caption"><code>radius-round</code> ${esc(resolve(T.role.radius.round.value))} · ${esc(T.role.radius.round.usage)}</span></li>
+${radiusRows}
   </ul>
 </section>
 
@@ -220,6 +221,7 @@ for (const k of Object.keys(T.role.space)) css.push(`.gap-band--${k} { height: v
 for (const k of Object.keys(T.primitive.space)) css.push(`.scale-bar--${k} { width: var(--p-space-${k}); }`);
 for (const k of Object.keys(T.primitive.color)) css.push(`.swatch-chip--${k} { background: var(--p-color-${k}); }`);
 for (const k of Object.keys(T.role.color)) css.push(`.swatch-chip--role-${k} { background: var(--${k}); }`);
+for (const k of Object.keys(T.role.radius)) css.push(`.radius-box--${k} { border-radius: var(--radius-${k}); }`);
 for (const k of Object.keys(T.role.type)) css.push(`.t-${k} { font: var(--type-${k}); letter-spacing: var(--type-${k}-tracking); text-transform: var(--type-${k}-case); }`);
 for (const f of T.fontFiles.faces) css.push(`.font-sample--${f.family.toLowerCase()}-${f.style} { font-family: var(--p-font-${f.family === 'Figtree' ? 'display' : 'text'}); font-style: ${f.style}; }`);
 const swatches = css.join('\n') + '\n';

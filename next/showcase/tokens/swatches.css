@@ -13,7 +13,6 @@
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }
 .scale-bar--4 { width: var(--p-space-4); }
-.scale-bar--5 { width: var(--p-space-5); }
 .scale-bar--6 { width: var(--p-space-6); }
 .scale-bar--8 { width: var(--p-space-8); }
 .scale-bar--10 { width: var(--p-space-10); }
@@ -23,28 +22,21 @@
 .scale-bar--half { width: var(--p-space-half); }
 .swatch-chip--white { background: var(--p-color-white); }
 .swatch-chip--neutral-200 { background: var(--p-color-neutral-200); }
-.swatch-chip--neutral-300 { background: var(--p-color-neutral-300); }
 .swatch-chip--neutral-400 { background: var(--p-color-neutral-400); }
-.swatch-chip--neutral-700 { background: var(--p-color-neutral-700); }
 .swatch-chip--neutral-800 { background: var(--p-color-neutral-800); }
 .swatch-chip--neutral-900 { background: var(--p-color-neutral-900); }
-.swatch-chip--pink-200 { background: var(--p-color-pink-200); }
 .swatch-chip--pink-500 { background: var(--p-color-pink-500); }
-.swatch-chip--pink-800 { background: var(--p-color-pink-800); }
-.swatch-chip--blue-200 { background: var(--p-color-blue-200); }
-.swatch-chip--lemon-200 { background: var(--p-color-lemon-200); }
 .swatch-chip--role-text-default { background: var(--text-default); }
 .swatch-chip--role-text-muted { background: var(--text-muted); }
 .swatch-chip--role-surface-page { background: var(--surface-page); }
 .swatch-chip--role-surface-panel { background: var(--surface-panel); }
-.swatch-chip--role-surface-panel-pink { background: var(--surface-panel-pink); }
-.swatch-chip--role-surface-panel-blue { background: var(--surface-panel-blue); }
 .swatch-chip--role-line-subtle { background: var(--line-subtle); }
 .swatch-chip--role-line-callout { background: var(--line-callout); }
 .swatch-chip--role-line-active { background: var(--line-active); }
 .swatch-chip--role-action { background: var(--action); }
 .swatch-chip--role-nav-pill-light { background: var(--nav-pill-light); }
-.swatch-chip--role-nav-pill-dark { background: var(--nav-pill-dark); }
+.radius-box--case { border-radius: var(--radius-case); }
+.radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }
 .t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); text-transform: var(--type-display-case); }
 .t-chapter { font: var(--type-chapter); letter-spacing: var(--type-chapter-tracking); text-transform: var(--type-chapter-case); }

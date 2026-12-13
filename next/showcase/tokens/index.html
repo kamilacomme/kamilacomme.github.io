@@ -17,7 +17,7 @@
 <header class="kc-lane-text page-head">
   <p class="t-label">Шаг 4.2 · сводная страница токенов</p>
   <h1 class="t-chapter">Токены базы кейсов</h1>
-  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — сетка (кнопка ниже) и отступы. Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
+  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — отступы, серые колонки — сетка (кнопка ниже). Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
   <p class="t-body now">Окно: <strong data-live-width></strong> px · экран: <strong data-live-screen></strong> · колонок: <strong data-live="--grid-columns"></strong> · поле: <strong data-live-margin></strong> · гаттер: <strong data-live="--grid-gutter"></strong> · полоса текста: <strong data-live-lane></strong> px</p>
   <p class="t-body"><button type="button" class="t-ui toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
 </header>
@@ -161,7 +161,6 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="scale-item"><span class="scale-bar scale-bar--2"></span><span class="t-caption">16 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--3"></span><span class="t-caption">24 · Гаттер.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--4"></span><span class="t-caption">32 · Примитив.</span></li>
-<li class="scale-item"><span class="scale-bar scale-bar--5"></span><span class="t-caption">40 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--6"></span><span class="t-caption">48 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--8"></span><span class="t-caption">64 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--10"></span><span class="t-caption">80 · Примитив.</span></li>
@@ -181,29 +180,20 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-text-muted"></span><span class="t-item-title">text-muted</span><span class="t-caption">→ neutral-800 #5c575c · Текст глав, описание обложки, подписи, метки капсом, номер главы.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-surface-page"></span><span class="t-item-title">surface-page</span><span class="t-caption">→ white #ffffff · Фон страницы кейса.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel"></span><span class="t-item-title">surface-panel</span><span class="t-caption">→ neutral-200 #f6f4f6 · Плашки (code-box, stat-grid, stat-bars, logo-showcase), фон кадров логотипов.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel-pink"></span><span class="t-item-title">surface-panel-pink</span><span class="t-caption">→ pink-200 #ffebfd · Вторая допустимая плашка. Нужна причина в кейсе, иначе серая.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel-blue"></span><span class="t-item-title">surface-panel-blue</span><span class="t-caption">→ blue-200 #e1f5ff · Третья допустимая плашка. Нужна причина в кейсе, иначе серая.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-subtle"></span><span class="t-item-title">line-subtle</span><span class="t-caption">→ neutral-400 #e6e0e6 · Все тонкие линии 1px: строки таблиц, пункты слева/справа, паспорт, вкладки, Prompt.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-callout"></span><span class="t-item-title">line-callout</span><span class="t-caption">→ neutral-800 #5c575c · Линия 2px слева у выноски (callout). Других толстых линий нет.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-active"></span><span class="t-item-title">line-active</span><span class="t-caption">→ neutral-900 #222022 · Активная вкладка эпизода ИИ, 1px.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-action"></span><span class="t-item-title">action</span><span class="t-caption">→ pink-500 #fdb4f5 · Заливка «Me recruter», кольцо фокуса. Текст на нём text-default (10,04:1).</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-light"></span><span class="t-item-title">nav-pill-light</span><span class="t-caption">→ neutral-200 #f6f4f6 · Пилюля навбара над белым фоном, без обводки.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-dark"></span><span class="t-item-title">nav-pill-dark</span><span class="t-caption">→ neutral-900 #222022 · Пилюля навбара над чёрным фоном (главная).</span></li>
   </ul>
   <h3 class="t-subheading sub">Примитивы</h3>
   <ul class="swatches">
 <li class="swatch"><span class="swatch-chip swatch-chip--white"></span><span class="t-item-title">white</span><span class="t-caption">#ffffff · Фон страницы кейса.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-200"></span><span class="t-item-title">neutral-200</span><span class="t-caption">#f6f4f6 · Плашки кейса, пилюля навбара на белом фоне, панель обложки.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--neutral-300"></span><span class="t-item-title">neutral-300</span><span class="t-caption">#f2eef2 · Только главная (панель билета). На кейсах не используется.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-400"></span><span class="t-item-title">neutral-400</span><span class="t-caption">#e6e0e6 · Единственная тонкая серая линия 1px.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--neutral-700"></span><span class="t-item-title">neutral-700</span><span class="t-caption">#9e9a9e · Только линии и заливки, НИКОГДА текст (контраст ниже 4,5:1).</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-800"></span><span class="t-item-title">neutral-800</span><span class="t-caption">#5c575c · Второстепенный текст (7,06:1 на белом), линия выноски 2px.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-900"></span><span class="t-item-title">neutral-900</span><span class="t-caption">#222022 · Основной текст и основной тёмный (16,18:1 на белом).</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--pink-200"></span><span class="t-item-title">pink-200</span><span class="t-caption">#ffebfd · Разрешённая цветная плашка. В трёх кейсах сейчас не используется.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--pink-500"></span><span class="t-item-title">pink-500</span><span class="t-caption">#fdb4f5 · Кнопка «Me recruter» и фокус. Единственный акцент на экране.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--pink-800"></span><span class="t-item-title">pink-800</span><span class="t-caption">#821c78 · Розовый, когда он должен быть текстом (8,80:1).</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--blue-200"></span><span class="t-item-title">blue-200</span><span class="t-caption">#e1f5ff · Разрешённая цветная плашка. В трёх кейсах сейчас не используется.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--lemon-200"></span><span class="t-item-title">lemon-200</span><span class="t-caption">#f8fee7 · На плашках кейсов НЕ используется (решение Камилы 10-12).</span></li>
   </ul>
 </section>
 
@@ -227,7 +217,6 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
   <ul class="radius-list">
     <li class="radius-item"><span class="radius-box radius-box--case"><span class="t-label tag" lang="fr">IA générative</span></span><span class="t-caption"><code>radius-case</code> 4 · Везде на кейсах: фото, плашки, теги, кнопки, пилюля навбара, Sommaire. Других радиусов на кейсах нет.</span></li>
-    <li class="radius-item"><span class="radius-box radius-box--ticket"></span><span class="t-caption"><code>radius-ticket</code> 8 · Только билет проекта на главной.</span></li>
     <li class="radius-item"><span class="radius-box radius-box--round"></span><span class="t-caption"><code>radius-round</code> 50% · Круглые кнопки (play, ползунок до/после).</span></li>
   </ul>
 </section>

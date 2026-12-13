@@ -5,7 +5,8 @@
 //   3. in every CSS of next/ except tokens.css: no number and no colour; numbers and colours live only in tokens.css.
 //      Allowed: a bare 0, numbers inside var(--name) names. Colour keywords allowed: transparent, currentColor, inherit;
 //   4. blocks and layout (next/base/blocks, next/base/layout) use roles only, never primitives (--p-*);
-//   5. no style= attribute and no <style> element in the HTML of next/.
+//   5. no style= attribute and no <style> element in the HTML of next/;
+//   6. no Google Fonts in next/, every url() of a CSS file exists (own woff2).
 // Exit code 0 when clean, 1 with the list of errors.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -74,6 +75,15 @@ for (const file of htmlFiles) {
   const text = fs.readFileSync(file, 'utf8');
   for (const m of text.matchAll(/<[a-z][^>]*\sstyle\s*=/gi)) errors.push(`${rel(file)}:${lineOf(text, m.index)}: style= in the markup`);
   for (const m of text.matchAll(/<style[\s>]/gi)) errors.push(`${rel(file)}:${lineOf(text, m.index)}: <style> element in the markup`);
+}
+
+// 6. Own fonts only: no Google, every url() of a CSS file exists.
+for (const file of [...cssFiles, ...htmlFiles]) {
+  const text = fs.readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/fonts\.(?:googleapis|gstatic)\.com/g)) errors.push(`${rel(file)}:${lineOf(text, m.index)}: Google Fonts (use the own woff2 of next/base/fonts)`);
+  if (file.endsWith('.css')) for (const m of text.matchAll(/url\(\s*["']?([^"')]+)/g)) {
+    if (!/^(data:|https?:)/.test(m[1]) && !fs.existsSync(path.resolve(path.dirname(file), m[1]))) errors.push(`${rel(file)}:${lineOf(text, m.index)}: missing file ${m[1]}`);
+  }
 }
 
 console.log(`css-check: ${cssFiles.length} CSS files (${declarations} declarations outside tokens.css), ${htmlFiles.length} HTML files, tokens.css ${tokensOk ? 'matches tokens.json' : 'DIFFERS'}`);

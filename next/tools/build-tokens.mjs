@@ -86,8 +86,16 @@ export function buildCss(tokens) {
     root.push(`  --type-${k}: var(--type-${k}-style) var(--type-${k}-weight) var(--type-${k}-size)/var(--type-${k}-leading) var(--type-${k}-family);`);
   }
 
+  // Own fonts: one @font-face per file, paths relative to tokens.css.
+  const faces = [];
+  for (const f of tokens.fontFiles.faces) {
+    if (!/^fonts\/[\w-]+\.woff2$/.test(f.file)) fail(`fontFiles: bad file ${f.file}`);
+    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, '  font-display: swap;', `  src: url("${f.file}") format("woff2");`, '}');
+  }
+
   const lines = [
     '/* GENERATED from next/base/tokens.json by next/tools/build-tokens.mjs. Do not edit by hand. */',
+    ...faces,
     ':root {',
     ...root,
     '}',

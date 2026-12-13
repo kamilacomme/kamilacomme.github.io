@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Built page against the lab (a74be87), in a browser (Chrome through Playwright), with reduced motion.
-//   node next/tools/lab-compare.mjs [jane] [--widths 1440,390]
+//   node next/tools/lab-compare.mjs [jane] [--widths 1440,1180t,390]
 // For every text element the new base writes (titles of chapters, intros, texts, subheadings, callouts, quote, list items):
 //   1. text: the visible text equals the lab's (spaces of every kind counted as one space) — must be 0 differences;
 //   2. typography: where the lab and the page put a non-breaking space differently (U+202F of the lab counts as U+00A0,
@@ -21,8 +21,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const { chromium } = createRequire(import.meta.url)(path.join(ROOT, 'node_modules', 'playwright'));
 const args = process.argv.slice(2);
 const wi = args.indexOf('--widths');
-const WIDTHS = wi > -1 ? args[wi + 1].split(',').map(Number) : [1920, 1440, 1366, 1180, 744, 600, 390];
-const TOUCH = new Set([1366, 1180]);
+// A width with «t» is emulated with touch (pointer: coarse), like an iPad; 1180 and 1366 are checked with touch and with a mouse
+// (Kamila 13-12, deviation 16: on 1080–1366 large text is 48 with touch, 56 with a mouse).
+const WIDTHS = wi > -1 ? args[wi + 1].split(',') : ['1920', '1440', '1366t', '1180t', '1366', '1180', '744', '600', '390'];
+const px = (tag) => Number(String(tag).replace(/t$/, ''));
+const touchOf = (tag) => String(tag).endsWith('t');
 const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--widths');
 const HOST = 'http://localhost:8000';
 const BLOCKS = new Set(fs.readdirSync(path.join(ROOT, 'next/base/blocks')));
@@ -76,7 +79,7 @@ for (const id of ids.length ? ids : ['jane']) {
   for (const lang of ['fr', 'en']) {
     const typo = new Map();
     for (const W of WIDTHS) {
-      const ctx = await browser.newContext({ viewport: { width: W, height: W < 500 ? 844 : 900 }, reducedMotion: 'reduce', hasTouch: TOUCH.has(W) });
+      const ctx = await browser.newContext({ viewport: { width: px(W), height: px(W) < 500 ? 844 : 900 }, reducedMotion: 'reduce', hasTouch: touchOf(W) });
       const p = await ctx.newPage();
       await p.goto(`${HOST}/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle' });
       await p.waitForTimeout(2600);
@@ -122,7 +125,7 @@ for (const id of ids.length ? ids : ['jane']) {
       }
       bad += errs.length;
       recTotal += rec.length;
-      console.log(`${id} ${lang} ${W}${TOUCH.has(W) ? ' touch' : ''}: ${n} elements, ${checkedGaps} distances checked, ${errs.length} differences, ${rec.length} recorded`);
+      console.log(`${id} ${lang} ${px(W)}${touchOf(W) ? ' touch' : ' mouse'}: ${n} elements, ${checkedGaps} distances checked, ${errs.length} differences, ${rec.length} recorded`);
       errs.forEach((e) => console.log('   ✗ ' + e));
       rec.forEach((e) => console.log('   · ' + e));
     }

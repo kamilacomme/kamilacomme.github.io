@@ -258,6 +258,13 @@
     --type-display-size: var(--p-size-56);
   }
 }
+/* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
+@media (min-width: 1080px) and (max-width: 1366px) and (pointer: coarse) {
+  :root {
+    --type-cover-size: var(--p-size-48);
+    --type-display-size: var(--p-size-48);
+  }
+}
 
 /* base/layout/grid.css */
 /* Grid of the cases (catalogue 12-12, section 2). Every value comes from tokens.css; the breakpoints switch the roles there.

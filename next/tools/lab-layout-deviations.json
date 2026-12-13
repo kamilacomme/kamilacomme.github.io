@@ -1,5 +1,5 @@
 {
-  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison (1920, 1440, 1366, 1180, 744, 600, 390).",
+  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
   "entries": [
     {
       "n": 14,
@@ -8,8 +8,8 @@
         "en"
       ],
       "widths": [
-        744,
-        600
+        "744",
+        "600"
       ],
       "kinds": [
         "list-title"
@@ -20,6 +20,27 @@
       "why": "13-12, Kamila: short list on 500–1079 in a column without lines, as the catalogue 12-12 says; the lines of the lab there are a mistake of the lab. Distance item ↔ item 32 instead of 16 · line · 16 (33): within the 1 px of the comparison."
     },
     {
+      "n": 15,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366",
+        "1180"
+      ],
+      "kinds": [
+        "quote-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "why": "13-12, Kamila: the quote on ≥1080 with a mouse stays 4 lines (lab 3). In the lab the spaces between the words of the quote are upright bold, 0.5 px narrower than italic; line 2 of our quote is 960.25 px for a lane of 960. Chance of the lab, not reproduced."
+    },
+    {
       "n": 18,
       "case": "jane",
       "langs": [
@@ -27,7 +48,7 @@
         "en"
       ],
       "widths": [
-        744
+        "744"
       ],
       "kinds": [
         "quote-text"

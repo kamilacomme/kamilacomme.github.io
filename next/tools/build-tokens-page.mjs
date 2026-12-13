@@ -35,8 +35,8 @@ const px = (v) => resolve(v).replace(/px$/, '');
 // "56 · 48 · 32" for a value by screen, from desktop down to phone.
 const byScreen = (v) => {
   if (typeof v === 'string') return px(v);
-  const order = ['desktop', 'compact', 'phone', 'base'];
-  const label = {desktop: '≥1080', compact: '≥630', phone: '≥500', base: 'ниже'};
+  const order = ['desktop', 'touch-wide', 'compact', 'phone', 'base'];
+  const label = {desktop: '≥1080', 'touch-wide': '1080–1366 касание', compact: '≥630', phone: '≥500', base: 'ниже'};
   return order.filter((k) => v[k] !== undefined).map((k) => `${label[k]}: ${px(v[k])}`).join(' · ');
 };
 
@@ -122,7 +122,9 @@ const radiusRows = Object.entries(T.role.radius).map(([k, t]) => `    <li class=
 
 // Breakpoints.
 const bps = Object.entries(T.breakpoints).filter(([k]) => k !== 'note');
-const bpRows = bps.map(([k, b]) => `<li class="bp" data-bp="${px(b.value)}" data-bp-name="${k}"><span class="t-item-title">${px(b.value)} <code>${k}</code></span> <span class="t-body">${esc(b.usage)}</span></li>`).join('\n');
+const bpRows = bps.map(([k, b]) => b.value
+  ? `<li class="bp" data-bp="${px(b.value)}" data-bp-name="${k}"><span class="t-item-title">${px(b.value)} <code>${k}</code></span> <span class="t-body">${esc(b.usage)}</span></li>`
+  : `<li class="bp" data-bp-name="${k}"><span class="t-item-title">${px(T.breakpoints[b.from].value)}–${px(b.to)}, ${b.pointer === 'coarse' ? 'касание' : esc(b.pointer)} <code>${k}</code></span> <span class="t-body">${esc(b.usage)}</span></li>`).join('\n');
 
 const fontRows = T.fontFiles.faces.map((f) => {
   const size = fs.statSync(path.join(next, 'base', f.file)).size;

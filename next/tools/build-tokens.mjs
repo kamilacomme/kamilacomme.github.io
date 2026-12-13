@@ -46,6 +46,15 @@ function steps(value, tokens, where) {
   return out;
 }
 
+// A breakpoint is a width from which a value applies ({value}), or a range of widths for one kind of pointer
+// ({from: <breakpoint>, to, pointer}: e.g. 1080–1366 with touch). Ranges come after the widths, so they win.
+export function mediaOf(tokens, bp) {
+  const b = tokens.breakpoints[bp];
+  if (b.value) return `(min-width: ${b.value})`;
+  if (!b.from || !b.to || !b.pointer || !tokens.breakpoints[b.from] || !tokens.breakpoints[b.from].value) fail(`breakpoints.${bp}: needs value, or from (a breakpoint), to and pointer`);
+  return `(min-width: ${tokens.breakpoints[b.from].value}) and (max-width: ${b.to}) and (pointer: ${b.pointer})`;
+}
+
 export function buildCss(tokens) {
   const bpNames = Object.keys(tokens.breakpoints).filter((k) => k !== 'note');
   const root = [];           // declarations of :root
@@ -103,7 +112,7 @@ export function buildCss(tokens) {
   for (const bp of bpNames) {
     if (!media[bp].length) continue;
     lines.push(`/* ${bp}: ${tokens.breakpoints[bp].usage} */`);
-    lines.push(`@media (min-width: ${tokens.breakpoints[bp].value}) {`, '  :root {', ...media[bp], '  }', '}');
+    lines.push(`@media ${mediaOf(tokens, bp)} {`, '  :root {', ...media[bp], '  }', '}');
   }
   return lines.join('\n') + '\n';
 }

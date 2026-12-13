@@ -6,8 +6,7 @@ const K0 = '';      // start of a key word (bold) inside the string while the
 const K1 = '';      // end of a key word
 const NB = ' ';
 const SHORT_RE = new RegExp(`(?<=^|[\\s\\u00a0(\\u00ab\\u2019'${K0}${K1}])(${SHORT}) (?=\\S)`, 'g');
-const HYPHEN_SHORT = 3;   // a hyphen stays unbroken when a part next to it has at most 3 letters
-const LAST_MAX = 26;     // the last word is glued when it and the word before have at most 26 signs together (lab)
+const LAST_MAX = 26;      // the last word is glued when it and the word before have at most 26 signs together (lab)
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bare = (s) => s.replace(/[]/g, '');
@@ -27,9 +26,8 @@ export function typeset(text, { keys = [], raw = false, last = true, keyClass = 
   }
   v = v.replace(SHORT_RE, `$1${NB}`);
   v = v.replace(/(\d) (?=[A-Za-zÀ-ÿ%€])/g, `$1${NB}`);
-  // hyphen between letters: non-breaking only when a part next to it has 1–3 letters (est-ce, e-mail, t-shirt, kick-off);
-  // a long compound may break after its hyphen (rock-contact, contre-jour). Kamila 13-12, deviation 17.
-  v = v.replace(/(\p{L}+)-(?=(\p{L}+))/gu, (m, a, b) => a + (a.length <= HYPHEN_SHORT || b.length <= HYPHEN_SHORT ? '‑' : '-'));
+  // hyphen between letters: always non-breaking (appendix D; Kamila 13-12 kept it after the test of deviation 17: rock- / contact, personnage- / logo)
+  v = v.replace(/(\p{L})-(?=\p{L})/gu, '$1‑');
   if (!raw) v = v.replace(/(\p{L})'(?=\p{L})/gu, '$1’');
   v = v.replace(/ ([:;?!»])/g, `${NB}$1`).replace(/« /g, `«${NB}`);
   if (last) {

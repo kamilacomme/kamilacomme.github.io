@@ -27,13 +27,13 @@
   <p class="t-body intro">12 ролей. Одна роль = один размер и одна высота строки на данном экране. Figtree — крупное и заголовки, Inter — текст, моно — код.</p>
 <article class="row">
   <header class="row-head"><h3 class="row-name">Обложка <code>cover</code></h3>
-  <p class="row-spec">Figtree · размер ≥1080: 56 · ≥630: 48 · ниже: 32 · строка 1.1 · вес 700 · трекинг -0.03em</p>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.1 · вес 700 · трекинг -0.03em</p>
   <p class="row-live">сейчас: <span data-live-type="cover"></span></p></header>
   <div class="row-sample"><p class="t-cover" lang="fr">Trouve ta Jane<br><span class="t-cover-line2">une marque et son sac</span></p></div>
 </article>
 <article class="row">
   <header class="row-head"><h3 class="row-name">Самый крупный <code>display</code></h3>
-  <p class="row-spec">Figtree · размер ≥1080: 56 · ≥630: 48 · ниже: 32 · строка 1.2 · вес 400 курсив · трекинг -0.03em</p>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.2 · вес 400 курсив · трекинг -0.03em</p>
   <p class="row-live">сейчас: <span data-live-type="display"></span></p></header>
   <div class="row-sample"><p class="t-display" lang="fr">J’ai transformé des <strong>années de Google Slides hétérogènes</strong> en un <strong>workflow Claude documenté</strong> : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.</p><p class="t-display t-display--quote" lang="en">Make the physical compression <strong>subtle but unmistakable.</strong> The soft leather yields only at the <strong>two rock-contact zones.</strong></p></div>
 </article>
@@ -238,13 +238,14 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 
 <section class="kc-lane-text section" aria-labelledby="h-grid">
   <h2 class="t-chapter" id="h-grid">6. Сетка и брейкпоинты</h2>
-  <p class="t-body intro">По ширине окна. Тач-планшет до 1366 по ширине ≥1080 получает десктопную раскладку (блок TABWIDE, 12-12). В новой базе раскладка зависит только от ширины окна, поэтому горизонтальный тач-планшет 1180 и 1366 получает десктоп сам, без отдельного правила.</p>
+  <p class="t-body intro">По ширине окна. Тач-планшет до 1366 по ширине ≥1080 получает десктопную раскладку (блок TABWIDE, 12-12). В новой базе раскладка зависит только от ширины окна, поэтому горизонтальный тач-планшет 1180 и 1366 получает десктоп сам, без отдельного правила. Размеры крупного текста на 1080–1366 с касанием — точка touch-wide (решение Камилы 13-12, docs/catalog-vs-lab.md № 16).</p>
   <ul class="bps">
 <li class="bp" data-bp="500" data-bp-name="phone"><span class="t-item-title">500 <code>phone</code></span> <span class="t-body">&lt;500: сетка 4 колонки, поля 16, всё в 1 колонку.</span></li>
 <li class="bp" data-bp="630" data-bp-name="compact"><span class="t-item-title">630 <code>compact</code></span> <span class="t-body">&lt;630: размеры и крупные отступы телефона. 500–629: полоса текста 10 колонок.</span></li>
 <li class="bp" data-bp="740" data-bp-name="two-col"><span class="t-item-title">740 <code>two-col</code></span> <span class="t-body">≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок.</span></li>
 <li class="bp" data-bp="1000" data-bp-name="ai"><span class="t-item-title">1000 <code>ai</code></span> <span class="t-body">≥1000: эпизод ИИ — текст 4 колонки слева, фото справа.</span></li>
 <li class="bp" data-bp="1080" data-bp-name="desktop"><span class="t-item-title">1080 <code>desktop</code></span> <span class="t-body">≥1080: сетка 960 по центру.</span></li>
+<li class="bp" data-bp-name="touch-wide"><span class="t-item-title">1080–1366, касание <code>touch-wide</code></span> <span class="t-body">1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию.</span></li>
   </ul>
   <h3 class="t-subheading sub">Шрифты: свои файлы, без Google</h3>
   <ul class="fonts">

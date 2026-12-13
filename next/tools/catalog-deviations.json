@@ -18,7 +18,8 @@
     "space-9": "72 px. 13-12, decision of Kamila (4.3a, question 1, variant A): the space under the navbar above the cover, as in the lab (72 + gutter).",
     "nav-space": "role, {space.9}. 13-12, same decision: cover starts nav-space + gutter below the top (96 from 500, 88 below), as in the lab.",
     "gap-inner": "role, {space.half} 4 px. 13-12, decision of Kamila (4.3a, question 5, variant A): inside small elements (plates, AI tab number → title, navbar pill).",
-    "gap-inner-x": "role, {space.1} 8 px. 13-12, same decision: sides of plates; navbar pill below 500."
+    "gap-inner-x": "role, {space.1} 8 px. 13-12, same decision: sides of plates; navbar pill below 500.",
+    "bp-touch-wide": "breakpoint 1080–1366 with touch (pointer: coarse). 13-12, decision of Kamila (answers to 4.3b polish, point 2; docs/catalog-vs-lab.md No 16): on the horizontal iPad every large role is 48 (cover and «самый крупный»), with a mouse 56 as in the catalogue and the lab. The lab chooses its tablet profile up to 1366 by touch; TABWIDE of the catalogue is about the layout only."
   },
   "changed": {
     "display-t size": {

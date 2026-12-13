@@ -8,10 +8,10 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 
 ## Rules of the content JSON (`schemaVersion` 2)
 - Every visible text is `{ "fr": "...", "en": "..." }`. Typographic apostrophe `’` in texts; the straight `'` only in code and prompts.
-- No field of appearance: `span`, `ratio`, `ratioMobile`, `focus`, `focusMobile`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`, `plates`, `slider`, `format`.
+- No field of appearance: `follows`, `span`, `ratio`, `ratioMobile`, `focus`, `focusMobile`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`, `plates`, `slider`, `format`.
   The old values of `ratio`, `focus`, `headTop`, `minVisible` moved to `<id>.sources.json`, key `frame` of the image (the intended proportion and focus; the pixel crop is computed in step 4.3).
 - A variant is a word from the table below, never a number.
-- `follows: true` stays: it says "this block belongs to the one above" (a meaning, not a distance); the distance itself comes from the base.
+- No `follows` (Kamila 13-12, step 4.3a, question 7): in the lab it changes no distance (8 of 8 places stand like the same pairs without it). The distance between two blocks comes from the base, by the types of the two blocks (table in `docs/rebuild-step-4.3a-proposals.md`, section 6). `case-json-check.mjs` rejects the field.
 - No `approval` field. `sources.json` has no `unused` list.
 - Images are ids; the file, its crop and its measured size live in `<id>.sources.json`.
 
@@ -22,24 +22,24 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 | `chapter-menu` | none | | | jane, greenly, motion |
 | `lead` | `text`, `keys` (words in bold, the rest light italic) | | `span` removed | greenly |
 | `chapter-intro` | `text` | | `span` removed | jane, greenly, motion |
-| `text` | `text`, `follows` | | was `text-6` | jane, greenly, motion |
+| `text` | `text` | | was `text-6` | jane, greenly, motion |
 | `subheading` | `title` | | | jane, greenly, motion |
-| `callout` | `label`, `text`, `follows` | | | jane, greenly |
+| `callout` | `label`, `text` | | | jane, greenly |
 | `principles-list` | `items` (`title`, `text`) | `process` (three steps in a row of the cover chapter; was `columns-3`), `summary` (four items as a 2×2 grid, Jane "Bilan") | `columns-3` → `principles-list` + `process` | jane, greenly |
 | `numbered-rows` | `items` (`title`, `text`) | | | greenly |
-| `title-table` | `title`, `rows` (`name`, `value`), `follows` | `wide` | `layout: "wide"` | greenly |
+| `title-table` | `title`, `rows` (`name`, `value`) | `wide` | `layout: "wide"` | greenly |
 | `two-columns` | `groups` (`label`, `items` of `title` + `text`) | `compare` (two plates side by side) | `mode`, `plates`, `tone` removed | greenly |
 | `track` | `stages` (`title`, `text`, `done`) | `grid` | `grid: true` | greenly |
 | `stat-bars` | `title`, `bars` (`label`, `value`, `min`, `max`) | | `min`, `max` are data | greenly |
 | `stat-grid` | `title`, `items` (`value`, `label`), `text` | | `photo` removed (as in the lab) | greenly |
-| `code-box` | `code`, `caption`, `follows` | | `label` + `note` → one `caption` | greenly |
+| `code-box` | `code`, `caption` | | `label` + `note` → one `caption` | greenly |
 | `quote` | `source`, `text` (the English prompt), `keys` | | | jane |
 | `prompt-anatomy` | `image`, `title`, `text`, `rows` (`name`, `value`), `label`, `prompt` (`title`, `text`), `plate` | | | jane |
 | `ai-episode` | `title`, `problem`, `before`, `method`, `steps` (`prompt`, `refs`), `after` | | | jane |
 | `image-full` | `image` (`src`, `alt`, `caption`) | | `side`, `span` removed | jane, greenly |
 | `image-pair` | `images` (`src`, `alt`, `caption`) | `slider` (before/after) | `ratio`, `slider` removed | jane, greenly |
 | `image-row-3` | `images`, `caption` | | `mobile`, `span` removed | jane |
-| `sequence` | `images`, `caption`, `follows` | | `span` removed | jane, greenly |
+| `sequence` | `images`, `caption` | | `span` removed | jane, greenly |
 | `logo-showcase` | `images` (`src`, `alt`, `caption`, `shape`: `vertical` / `horizontal` / `symbol`) | | `scale` → the base sizes a logo by its `shape` | jane |
 | `palette-swatches` | `swatches` (`name`, `role`, `hex`) | | `span` removed; the colours are the content (the client's palette) | jane |
 | `video` | `items` or (`href`, `poster`, `label`); items: `title`, `text`, `file`, `poster`, `label`, `caption` | `link` (poster, opens the page), `inline` (a file of the site), `loop` (silent square loops) | `mode` → `variant`; `ratio` follows the variant (16:9, 9:16, 1:1) | motion |

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'greenly', 'motion'];
 
-const VIEW_FIELDS = ['span', 'ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format', 'facts', 'subtitle', 'approval'];
+const VIEW_FIELDS = ['follows', 'span', 'ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format', 'facts', 'subtitle', 'approval'];
 // block types of the new base (next/base/catalog.md) and the variants each may name
 const TYPES = {
   'hero-reveal': [], lead: [], 'chapter-intro': [], text: [], subheading: [], callout: [], 'chapter-menu': [],

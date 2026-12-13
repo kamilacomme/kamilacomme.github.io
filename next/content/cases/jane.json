@@ -549,7 +549,6 @@
         },
         {
           "type": "sequence",
-          "follows": true,
           "caption": {
             "en": "One face, one outfit and the same jewellery across the whole series.",
             "fr": "Un visage, une tenue et des bijoux identiques sur toute la série."

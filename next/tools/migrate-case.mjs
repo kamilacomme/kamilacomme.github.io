@@ -25,8 +25,8 @@ const L = (fr, en) => ({ fr, en });
 const byLang = (o, f) => ({ fr: f(o.fr, 'fr'), en: f(o.en, 'en') });
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-// fields that describe appearance (plan section 1.6): never copied
-const DROP = new Set(['span', 'ratio', 'ratioMobile', 'focus', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format']);
+// fields that describe appearance (plan section 1.6) and `follows` (Kamila 13-12, step 4.3a: the base sets the distance by block types): never copied
+const DROP = new Set(['follows', 'span', 'ratio', 'ratioMobile', 'focus', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format']);
 // strings that must stay as typed (code, prompts, the quoted English prompt)
 const RAW_KEYS = new Set(['code', 'prompt', 'src', 'file', 'href', 'hex', 'id']);
 

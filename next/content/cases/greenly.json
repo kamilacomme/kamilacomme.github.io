@@ -256,8 +256,7 @@
           "text": {
             "fr": "obtenir non pas un beau deck une fois, mais un système précis que d’autres, y compris des non-designers, puissent reprendre.",
             "en": "getting not just one good-looking deck once, but a precise system that others, including non-designers, can pick up."
-          },
-          "follows": true
+          }
         },
         {
           "type": "subheading",
@@ -313,8 +312,7 @@
           "text": {
             "fr": "Le résultat était prometteur, mais pas livrable.",
             "en": "The result was promising, but not deliverable."
-          },
-          "follows": true
+          }
         },
         {
           "type": "callout",
@@ -739,8 +737,7 @@
                 "en": "Locked"
               }
             }
-          ],
-          "follows": true
+          ]
         },
         {
           "type": "callout",
@@ -751,8 +748,7 @@
           "text": {
             "fr": "dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas.",
             "en": "in Claude, define for each block what is free to change and what is not."
-          },
-          "follows": true
+          }
         }
       ]
     },
@@ -939,8 +935,7 @@
                 "en": "After: one dense table turned into 4 readable slides"
               }
             }
-          ],
-          "follows": true
+          ]
         },
         {
           "type": "principles-list",
@@ -1003,8 +998,7 @@
                 "en": "After"
               }
             }
-          ],
-          "follows": true
+          ]
         },
         {
           "type": "principles-list",
@@ -1044,7 +1038,6 @@
         {
           "type": "code-box",
           "code": "style: {\n  fontFamily: 'Inter',\n  weightedFontFamily: { fontFamily: 'Inter', weight: 600 },\n  bold: false,\n}",
-          "follows": true,
           "caption": {
             "fr": "Extrait du script d’export. Le style appliqué pour retrouver le semi-bold.",
             "en": "Excerpt of the export script. The style applied to get the semi-bold back."

@@ -63,6 +63,7 @@ above describes the **old** pages (old generator, old JSON on `main`) and stays 
 | `code-box` `label` + `note` | `caption` | one line under the code plate |
 | `hero-reveal` cover for the card "Continuer à explorer" | the card takes the first line of `title`, `description` (at most 130 signs) and the first three `tags` of the cover | no separate card fields; the passport is required, exactly four rows (`Type`, `Année`, `Rôle`, `Outils`); no `approval` |
 | `logo-showcase` `scale` | `shape` (`vertical`, `horizontal`, `symbol`) | the base sizes a logo by its shape |
+| `follows: true` (8 places) | removed (Kamila 13-12, step 4.3a) | the new base sets the distance by the types of the two blocks; in the lab `follows` changed no distance |
 
 Block types only the `example` page used (`text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo`) are not carried over.
 

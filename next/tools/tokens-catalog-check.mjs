@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+// Compares next/base/tokens.json with the reference «tokens каталог 12-12.json» (folder «Cases and Jane» on the Mac).
+//   node next/tools/tokens-catalog-check.mjs "<path to tokens каталог 12-12.json>"   exit 0 when every value is equal
+import fs from 'node:fs';
+const cat=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const t=JSON.parse(fs.readFileSync('next/base/tokens.json','utf8'));
+const P=t.primitive;
+const res=v=>{const m=/^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v);return m?P[m[1]][m[2]].value:v;};
+const at=(v,bp)=>typeof v==='string'?res(v):res(v[bp]??(bp==='desktop'&&v.compact?v.compact:v.base));
+let ok=0,bad=[];const eq=(a,b,w)=>{if(String(a)===String(b))ok++;else bad.push(`${w}: catalogue ${a} / ours ${b}`)};
+const cmap={};for(const c of cat.color.tokens)cmap[c.name]=c.value;
+for(const [n,v] of Object.entries(cmap)){
+  if(v.startsWith('{')){eq(cmap[v.slice(1,-1)],res(t.role.color[n].value),'colour '+n)}else eq(v,P.color[n].value,'colour '+n)}
+for(const s of cat.spacing.tokens){
+  if(s.name.startsWith('space-')){const k=s.name.slice(6);eq(s.value,P.space[k].value,s.name)}
+  else eq(s.value,at(t.role.space[s.name].value,'desktop'),s.name+' (≥1080)')}
+for(const r of cat.radius.tokens){const k={radius:'case','radius-ticket':'ticket','radius-round':'round'}[r.name];eq(r.value,res(t.role.radius[k].value),r.name)}
+for(const b of cat.breakpoints.tokens){const k=b.name.slice(3);eq(b.value,t.breakpoints[k].value,b.name)}
+eq('960px',res(t.role.grid.width.value.desktop),'grid-content-d');eq('32px',res(t.role.grid.margin.value.phone),'grid-margin-t');eq('16px',res(t.role.grid.margin.value.base),'grid-margin-p');eq('24px',res(t.role.grid.gutter.value.phone),'grid-gutter');
+for(const [fk,fv] of Object.entries(cat.type.families))eq(fv,P.font[fk].value,'family '+fk);
+const roleOf={'cover-d':['cover','desktop'],'cover-t':['cover','compact'],'cover-p':['cover','base'],'display-d':['display','desktop'],'display-t':['display','compact'],'display-p':['display','base'],'chapter':['chapter','compact'],'chapter-p':['chapter','base']};
+for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.name]||[s.name,'compact'];const o=t.role.type[r];
+  eq(s.fontSize,at(o.size,bp),s.name+' size');
+  const lh=typeof s.lineHeight==='number'?String(s.lineHeight):s.lineHeight;eq(lh,at(o.leading,bp),s.name+' line-height');
+  eq(String(s.fontWeight),res(o.weight),s.name+' weight');eq(s.fontStyle||'normal',o.style,s.name+' style');
+  eq(s.letterSpacing||'normal',res(o.tracking),s.name+' tracking');eq(cat.type.families[g.family],res(o.family),s.name+' family');}
+// cover-desc on phone 16/1.5 (catalogue usage text)
+eq('16px',at(t.role.type['cover-desc'].size,'base'),'cover-desc <630 size');
+console.log(`compared ${ok+bad.length}, equal ${ok}, different ${bad.length}`);bad.forEach(b=>console.log('  ✗ '+b));process.exit(bad.length?1:0);

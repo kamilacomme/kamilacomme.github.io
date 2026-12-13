@@ -1,0 +1,7 @@
+/* Page of a case: background, text colour and the body text role. */
+html { background: var(--surface-page); color: var(--text-default); }
+body {
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+}

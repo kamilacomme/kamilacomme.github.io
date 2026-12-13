@@ -1,0 +1,49 @@
+{
+ "_note": "Interface strings of the page (navbar, footer, chapter numbers, next-projects block, buttons). They come from the generator and the site, not from the case JSON; the check ignores them.",
+ "textPatterns": [
+  "^\\d\\d$"
+ ],
+ "classes": [
+  "kc-case-next",
+  "kc-case-cursor"
+ ],
+ "common": [
+  "®",
+  "Kamila Comme",
+  "comme.kamila@gmail.com",
+  "+33 (0) 7 45 67 03 83",
+  "Paris, France"
+ ],
+ "fr": {
+  "common": [
+   "Projets",
+   "EN",
+   "Me recruter",
+   "Avant",
+   "Après",
+   "Problème",
+   "Méthode",
+   "Prompt",
+   "Un CDI ? Écrivez-moi.",
+   "Mentions légales",
+   "Politique de confidentialité",
+   "Fait."
+  ]
+ },
+ "en": {
+  "common": [
+   "Projects",
+   "FR",
+   "Hire me",
+   "Before",
+   "After",
+   "Problem",
+   "Method",
+   "Prompt",
+   "A full-time opportunity? Let’s talk.",
+   "Legal notice",
+   "Privacy policy",
+   "Done."
+  ]
+ }
+}

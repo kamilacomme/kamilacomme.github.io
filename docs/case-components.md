@@ -44,6 +44,27 @@ recorded here with its reason. CSS for one case only is allowed for a block that
 | `prompt-anatomy` | example, jane | case-prompt | `--kc-case-gap-row` | F | side window by script when the column does not fit |
 | `video` | motion | case-video, video.js (loop) | `--radius`, `--kc-case-gap-frame`, `--kc-case-gap-caption`, `--kc-case-gap-title`, `--kc-case-gap-intro`, `--kc-case-motion-*`, `--space-2/8` | F D | no other block holds a video, so it is new. A single video (`link`: poster and play button that opens the video's page in a new tab; `inline`: a file of the site, the browser's controls, `preload="metadata"`, `playsinline`) is wide 16:9 and takes the whole field (8 columns on the split desktop, 12 on a tablet, the content width on a phone); its text is a `subheading` + `text-6` above it (Task 22: the same scheme in every chapter, no caption, no link «Voir le projet complet»). `inline` with `items` is a pair of tall 9:16 videos with sound: 4 + 4 on the split desktop, 6 + 6 on a tablet, one column on a phone; in each cell the subheading and the description above the frame; the frame is at most 90svh high (as a photo), narrows with 9:16 kept, at the left edge of its cell. `loop` is a pair of silent 10 s squares, 4 + 4 / 6 + 6, a caption under each, played only in view (a still poster with reduced motion). Does not touch jane, greenly or example |
 
+## Branch `rebuild/cases`: new names (step 4.1, 2026-12-13)
+
+The new case JSON files in `next/content/cases/` use new block names and carry no field of appearance (plan `docs/rebuild-plan.md`, sections 1.6 and 1.7). The table
+above describes the **old** pages (old generator, old JSON on `main`) and stays as it is until step 4.9в; the catalogue of the new base is `next/base/catalog.md`.
+
+| Old type (this table) | New type in `next/content/cases/` | Note |
+| --- | --- | --- |
+| `text-6` | `text` | left over from the 6-column grid; the block is 8 columns wide |
+| `columns-3` | `principles-list` with `"variant": "process"` | rows "name at the left, text at the right", not columns |
+| `image-pair` with `slider: true` | `image-pair` with `"variant": "slider"` | |
+| `title-table` with `layout: "wide"` | `title-table` with `"variant": "wide"` | |
+| `two-columns` with `mode: "compare"`, `plates`, `tone` | `two-columns` with `"variant": "compare"` | the colour of a plate is decided by the block |
+| `track` with `grid: true` | `track` with `"variant": "grid"` | |
+| `video` with `mode: link / inline / loop` | `video` with `"variant": "link" / "inline" / "loop"` | the ratio follows the variant |
+| Jane "Bilan" list of four items | `principles-list` with `"variant": "summary"` | 2×2 as in the lab; "Prochaines étapes" is a `callout` under it |
+| `hero-reveal` `subtitle`, `facts` | `description`, `passport` (1–4 rows) | `title` + `titleLine2` (second line in italics) |
+| `code-box` `label` + `note` | `caption` | one line under the code plate |
+| `logo-showcase` `scale` | `shape` (`vertical`, `horizontal`, `symbol`) | the base sizes a logo by its shape |
+
+Block types only the `example` page used (`text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo`) are not carried over.
+
 ## Distance between neighbouring blocks (task 20, Kamila 2026-12-06)
 
 The distance is never set by hand when the types of the two neighbours tell it. Three steps (tablet and desktop / phone): **pair** 24 / 16 (photo to photo; a

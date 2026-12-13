@@ -13,6 +13,8 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const old = read(`content/cases/${id}.json`);
 const oldSources = read(`content/cases/${id}.sources.json`);
 const REPL = read('next/tools/lab-replacements.json');
+const changes = []; // every text/structure change, written to next/reports/<id>-changes.json for the step report
+const logC = (what, was, now) => changes.push({ what, was, now }); // was/now: {fr,en} or a string for both
 const report = { replaced: { fr: 0, en: 0 }, unmatched: [], frames: {}, frameConflicts: [], notes: [] };
 
 // ---------- helpers ----------
@@ -29,6 +31,7 @@ const DROP = new Set(['span', 'ratio', 'ratioMobile', 'focus', 'headTop', 'minVi
 const RAW_KEYS = new Set(['code', 'prompt', 'src', 'file', 'href', 'hex', 'id']);
 
 // 1. full-paragraph replacements of the lab (dictionary TEXTS / TEXTS_EN)
+let place = '';
 function replaceLabTexts(node) {
   if (Array.isArray(node)) return node.forEach(replaceLabTexts);
   if (!node || typeof node !== 'object') return;
@@ -36,7 +39,7 @@ function replaceLabTexts(node) {
     for (const lang of LANGS) {
       if (typeof node[lang] !== 'string') continue;
       const hit = (REPL[lang][id] || []).find(([was]) => normKey(was) === normKey(node[lang]));
-      if (hit) { node[lang] = hit[1]; report.replaced[lang]++; hit.used = true; }
+      if (hit) { logC(`абзац лабы (${place})`, { [lang]: node[lang] }, { [lang]: hit[1] }); node[lang] = hit[1]; report.replaced[lang]++; hit.used = true; }
     }
     return;
   }
@@ -138,11 +141,12 @@ if (id === 'jane') {
     if (/^R[oô]le$/i.test(it.title.fr.trim()) && it.text.fr.length > 40) continue;
     passport.push([it.title, it.text]);
   }
+  logC('глава 0: список «Type, Année, Rôle, Livrables, Outils» (заменён паспортом)', { fr: listBlock.items.map((i) => `${i.title.fr} : ${i.text.fr}`).join(' | '), en: listBlock.items.map((i) => `${i.title.en}: ${i.text.en}`).join(' | ') }, '— (паспорт на обложке; строка «Rôle» длиннее 40 знаков не показывается)');
   ch0.blocks = ch0.blocks.filter((b) => b !== listBlock); // the list of chapter 0 is replaced by the passport
 } else {
   passport = PASSPORT;
   const lst = findBlocks((b, ch) => ch.id === 'reveal' && b.type === 'principles-list');
-  if (lst.length) lst[0][0].blocks = lst[0][0].blocks.filter((b) => b !== lst[0][1]); // Motion: the lab hides it
+  if (lst.length) { logC('глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы)', { fr: lst[0][1].items.map((i) => `${i.title.fr} : ${i.text.fr}`).join(' | '), en: lst[0][1].items.map((i) => `${i.title.en}: ${i.text.en}`).join(' | ') }, '—'); lst[0][0].blocks = lst[0][0].blocks.filter((b) => b !== lst[0][1]); } // Motion: the lab hides it
 }
 // the five tags of Greenly stay (decision 7); Jane first tag is shortened
 
@@ -154,13 +158,18 @@ const newCover = (() => {
   c.description = COVER.desc;
   c.tags = cover.tags.map((t, i) => (i === 0 && COVER.tag0 ? COVER.tag0 : t));
   c.passport = passport.map(([label, value]) => ({ label, value }));
+  if (t2) logC('обложка: вторая строка названия (курсив)', cover.title.fr.includes('\n') ? cover.title : '—', t2);
+  logC('обложка: описание под названием', cover.subtitle, COVER.desc);
+  if (COVER.tag0) logC('обложка: первый тег', cover.tags[0], COVER.tag0);
+  c.passport.forEach((r) => logC(`обложка: паспорт, строка «${r.label.fr}»`, id === 'jane' ? { fr: 'строка списка главы 0', en: 'row of the list of chapter 0' } : '—', { fr: `${r.label.fr} : ${r.value.fr}`, en: `${r.label.en}: ${r.value.en}` }));
+  if (cover.facts) logC('обложка: поле facts (в лабе не видно, убрано из JSON)', { fr: cover.facts.map((f) => `${f.label.fr} : ${f.value.fr}`).join(' | '), en: cover.facts.map((f) => `${f.label.en}: ${f.value.en}`).join(' | ') }, '—');
   c.image = cover.image; c.loop = cover.loop;
   return c;
 })();
 
 // ---------- chapter level edits ----------
 // Jane: the big text is removed (its role is the quote)
-if (id === 'jane') chapters[0].blocks = chapters[0].blocks.filter((b) => b.type !== 'lead');
+if (id === 'jane') { const lb = chapters[0].blocks.find((b) => b.type === 'lead'); logC('большой текст (lead) главы 0', lb.text, '— (убран, его роль у цитаты)'); chapters[0].blocks = chapters[0].blocks.filter((b) => b.type !== 'lead'); }
 
 // Greenly: big text moves to the end of "Blocs", first sentence removed, key words bold
 if (id === 'greenly') {
@@ -170,19 +179,25 @@ if (id === 'greenly') {
   const keys = { fr: ['années de Google Slides hétérogènes', 'workflow Claude documenté'], en: ['years of mismatched Google Slides', 'documented Claude workflow'] };
   const blocs = chapters.find((c) => c.id === 'blocs');
   blocs.blocks.push({ type: 'lead', text: byLang(lead.text, (s) => cut(s)), keys: L(keys.fr, keys.en), __old: false });
+  logC('большой текст (lead): из главы «Le projet» в конец главы «Règles et blocs», первая фраза убрана, жирным только ключевые слова', lead.text, byLang(lead.text, (s) => cut(s)));
 }
 // Jane: quote, only key words are bold
 if (id === 'jane') {
   const q = findBlocks((b) => b.type === 'quote')[0][1];
   q.keys = ['subtle but unmistakable.', 'two rock-contact zones.'];
+  logC('цитата: жирным только ключевые слова, остальное курсив', '—', { fr: 'ключевые слова: subtle but unmistakable. · two rock-contact zones. (текст цитаты английский в обоих языках)', en: 'key words: subtle but unmistakable. · two rock-contact zones. (the quote is English in both languages)' });
   // anatomy intro (lab V2.anatDesc)
   const a = findBlocks((b) => b.type === 'prompt-anatomy')[0][1];
+  const aWas = a.text;
   a.text = L('Voici le prompt complet du plan C : le sac suspendu entre deux rochers, « La douceur sous pression ».', 'Here is the full prompt of shot C: the bag hanging between two rocks, “Softness under pressure”.');
+  logC('вступление «Anatomie d’un prompt»', aWas, a.text);
   // Bilan: remove "Compétences", "Prochaines étapes" becomes a callout under the list, list 2x2
   const [chB, list] = findBlocks((b, ch) => ch.id === 'outcome' && b.type === 'principles-list')[0];
   const skill = list.items.find((i) => /^(Compétences|Skills)$/.test(i.title.fr) || /^(Compétences|Skills)$/.test(i.title.en));
   const next = list.items.find((i) => /^(Prochaines étapes|Next steps)$/.test(i.title.fr) || /^(Prochaines étapes|Next steps)$/.test(i.title.en));
   report.notes.push({ jane_outcome_items_before: list.items.map((i) => i.title.fr), closing: list.items.map((i) => i.closing || null) });
+  logC('Bilan: пункт «Compétences» убран', { fr: `${skill.title.fr} : ${skill.text.fr}`, en: `${skill.title.en}: ${skill.text.en}` }, '—');
+  logC('Bilan: пункт «Prochaines étapes» из списка → выноска под списком; список из 4 пунктов (2×2)', { fr: `${next.title.fr} : ${next.text.fr}`, en: `${next.title.en}: ${next.text.en}` }, { fr: `выноска «${next.title.fr} :» ${next.text.fr}`, en: `callout «${next.title.en}:» ${next.text.en}` });
   list.items = list.items.filter((i) => i !== skill && i !== next);
   list.variant = 'summary';
   const idx = chB.blocks.indexOf(list);
@@ -191,7 +206,7 @@ if (id === 'jane') {
 // Greenly: item text, intros of three headings, code captions
 if (id === 'greenly') {
   for (const [, b] of findBlocks((b) => b.type === 'principles-list')) for (const it of b.items) {
-    if (it.title.fr === 'Graphiques dans Google Docs') it.text = L('Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe.', 'A reusable template and a skill that spots the figures to visualise in a document, already used by another team.');
+    if (it.title.fr === 'Graphiques dans Google Docs') { logC('пункт «Graphiques dans Google Docs»', it.text, L('Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe.', 'A reusable template and a skill that spots the figures to visualise in a document, already used by another team.')); } if (it.title.fr === 'Graphiques dans Google Docs') it.text = L('Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe.', 'A reusable template and a skill that spots the figures to visualise in a document, already used by another team.');
   }
   const INTRO = [[['Premiers tests', 'First test runs'], L('J’ai testé en trois étapes pour voir où Claude était utile et où il ne suffisait pas.', 'I tested in three steps to see where Claude was useful and where it was not enough.')],
     [['Autres initiatives', 'Other initiatives'], L('J’ai aussi utilisé Claude en dehors de ce workflow, pour automatiser des tâches de design qui se répètent.', 'I also used Claude outside this workflow, to automate design tasks that keep coming back.')],
@@ -201,22 +216,23 @@ if (id === 'greenly') {
     for (const ch of chapters) {
       ch.blocks.forEach((b, i) => {
         const t = b.type === 'subheading' ? b.title : null;
-        if (t && (names.some((n) => t.fr.includes(n)) || names.some((n) => t.en.includes(n)))) { const nx = ch.blocks[i + 1]; if (nx && (nx.type === 'text-6' || nx.type === 'chapter-intro')) { nx.text = text; done = true; } }
+        if (t && (names.some((n) => t.fr.includes(n)) || names.some((n) => t.en.includes(n)))) { const nx = ch.blocks[i + 1]; if (nx && (nx.type === 'text-6' || nx.type === 'chapter-intro')) { logC(`вступление под заголовком «${names[0]}»`, nx.text, text); nx.text = text; done = true; } }
       });
-      if (!done && (names.some((n) => ch.title.fr.includes(n)) || names.some((n) => ch.title.en.includes(n)))) { const nx = ch.blocks.find((b) => b.type === 'chapter-intro'); if (nx) { nx.text = text; done = true; } }
+      if (!done && (names.some((n) => ch.title.fr.includes(n)) || names.some((n) => ch.title.en.includes(n)))) { const nx = ch.blocks.find((b) => b.type === 'chapter-intro'); if (nx) { logC(`вступление главы «${names[0]}»`, nx.text, text); nx.text = text; done = true; } }
     }
     if (!done) report.unmatched.push({ intro: names[0] });
   }
   for (const [ch, b, i] of findBlocks((b) => b.type === 'code-box')) {
     if (!b.label) continue;
     const prev = ch.blocks[i - 1];
-    if (prev && prev.type === 'subheading') { delete b.label; continue; } // the subheading already names it
+    if (prev && prev.type === 'subheading') { logC('блок кода: метка над кодом убрана (подзаголовок над ним уже называет блок)', b.label, '—'); delete b.label; continue; } // the subheading already names it
     const strip = (s) => s.replace(/[.:]?$/, '');
     b.caption = byLang(b.label, (s, lang) => strip(s) + (b.note ? '. ' + b.note[lang].trim() : ''));
+    logC('блок кода: метка и заметка → одна подпись под плашкой', { fr: `${b.label.fr} / ${b.note ? b.note.fr : ''}`, en: `${b.label.en} / ${b.note ? b.note.en : ''}` }, b.caption);
     delete b.label; delete b.note;
   }
   // photo in the results grid: the lab removes it
-  for (const [, b] of findBlocks((b) => b.type === 'stat-grid')) if (b.photo) { report.notes.push({ removed_photo: b.photo.src, from: 'greenly/resultats/stat-grid' }); delete b.photo; }
+  for (const [, b] of findBlocks((b) => b.type === 'stat-grid')) if (b.photo) { report.notes.push({ removed_photo: b.photo.src, from: 'greenly/resultats/stat-grid' }); logC('сетка результатов: фото убрано (как в лабе)', `файл ${b.photo.src}`, '—'); delete b.photo; }
 }
 
 // ---------- assemble ----------
@@ -237,7 +253,7 @@ const out = {
   chapters: outChapters
 };
 // texts: lab replacements, then typographic apostrophe
-replaceLabTexts(out);
+for (const ch of out.chapters) for (const b of ch.blocks) { place = `${ch.id} / ${b.type}`; replaceLabTexts(b); }
 const typed = typo(out);
 for (const lang of LANGS) for (const e of REPL[lang][id] || []) if (!e.used) report.unmatched.push({ lang, was: e[0].slice(0, 70) });
 
@@ -264,6 +280,11 @@ if (id === 'jane') {
   set('jane-designing-with-ai-photo-light-study-c-shadow-cut', (e) => ({ ...e, frame: { ...(e.frame || {}), ratio: '4:5' } }));
 }
 
+// counts of the fields of appearance in the old JSON (for the report)
+const VIEWCOUNT = {};
+(function walk(n) { if (Array.isArray(n)) n.forEach(walk); else if (n && typeof n === 'object') { for (const [k, v] of Object.entries(n)) { if ([...DROP, 'focus', 'focusMobile', 'headTop', 'minVisible', 'facts'].includes(k)) VIEWCOUNT[k] = (VIEWCOUNT[k] || 0) + 1; walk(v); } } })(old.chapters);
+fs.mkdirSync(path.join(ROOT, 'next/reports'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, `next/reports/${id}-changes.json`), JSON.stringify({ id, replaced: report.replaced, viewFieldsInOldJson: VIEWCOUNT, frameConflicts: report.frameConflicts, notes: report.notes, changes }, null, 1) + '\n');
 fs.mkdirSync(path.join(ROOT, 'next/content/cases'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, `next/content/cases/${id}.json`), JSON.stringify(typed, null, 2) + '\n');
 fs.writeFileSync(path.join(ROOT, `next/content/cases/${id}.sources.json`), JSON.stringify(srcOut, null, 2) + '\n');

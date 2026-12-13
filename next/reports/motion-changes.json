@@ -1,0 +1,237 @@
+{
+ "id": "motion",
+ "replaced": {
+  "fr": 9,
+  "en": 9
+ },
+ "viewFieldsInOldJson": {
+  "span": 3,
+  "mode": 6,
+  "ratio": 8
+ },
+ "frameConflicts": [],
+ "notes": [],
+ "changes": [
+  {
+   "what": "глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы)",
+   "was": {
+    "fr": "Type : Motion design | Rôle : Motion designer, direction créative",
+    "en": "Type: Motion design | Role: Motion designer, creative direction"
+   },
+   "now": "—"
+  },
+  {
+   "what": "обложка: вторая строка названия (курсив)",
+   "was": "—",
+   "now": {
+    "fr": "une sélection d’animations",
+    "en": "a selection of animations"
+   }
+  },
+  {
+   "what": "обложка: описание под названием",
+   "was": {
+    "fr": "Sélection de mes animations : narration, interface, typographie cinétique et promos courtes.",
+    "en": "A selection of my animations: narrative, interface, kinetic typography and short promos."
+   },
+   "now": {
+    "fr": "Animations narratives, mobiles et web, illustration animée et promos courtes.",
+    "en": "Narrative, mobile and web animations, animated illustration and short promos."
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Type»",
+   "was": "—",
+   "now": {
+    "fr": "Type : Sélection d’animations",
+    "en": "Type: Selection of animations"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Année»",
+   "was": "—",
+   "now": {
+    "fr": "Année : 2024–2026",
+    "en": "Year: 2024–2026"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Rôle»",
+   "was": "—",
+   "now": {
+    "fr": "Rôle : Motion designer, direction créative",
+    "en": "Role: Motion designer, creative direction"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Outils»",
+   "was": "—",
+   "now": {
+    "fr": "Outils : After Effects, Readymag, Midjourney, Photoshop",
+    "en": "Tools: After Effects, Readymag, Midjourney, Photoshop"
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / chapter-intro)",
+   "was": {
+    "fr": "Deux pièces où l'animation porte le récit. Inside out est une campagne de sensibilisation à la santé mentale, racontée en collage animé ; Rise est une pièce de typographie cinétique, conçue de l'idée à l'animation finale en une journée de brief. Les deux sont réalisées sous After Effects."
+   },
+   "now": {
+    "fr": "Deux pièces où l'animation porte le récit."
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / chapter-intro)",
+   "was": {
+    "en": "Two pieces where animation carries the story. Inside out is an awareness campaign about mental health, told as an animated collage; Rise is a kinetic typography piece, conceived from the idea to the final animation within a one-day brief. Both were made in After Effects."
+   },
+   "now": {
+    "en": "Two pieces where animation carries the story."
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / text)",
+   "was": {
+    "fr": "Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée sous After Effects pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury."
+   },
+   "now": {
+    "fr": "Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury."
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / text)",
+   "was": {
+    "en": "Awareness campaign about mental health, focusing on social anxiety and overflowing emotions. Script, art direction and animation are all mine, done as a collage: cut-out eyes and lips, crumpled paper. Made in After Effects for a motion contest between My Digital School network schools, where it won the jury's 2nd place."
+   },
+   "now": {
+    "en": "Awareness campaign about mental health, focusing on social anxiety and overflowing emotions. Script, art direction and animation are all mine, done as a collage: cut-out eyes and lips, crumpled paper. Made for a motion contest between My Digital School network schools, where it won the jury's 2nd place."
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / text)",
+   "was": {
+    "fr": "Typographie cinétique de 40 secondes, réalisée sous After Effects dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti."
+   },
+   "now": {
+    "fr": "Typographie cinétique de 40 secondes, dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti."
+   }
+  },
+  {
+   "what": "абзац лабы (narratif / text)",
+   "was": {
+    "en": "A 40-second kinetic typography piece, made in After Effects for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit."
+   },
+   "now": {
+    "en": "A 40-second kinetic typography piece, for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit."
+   }
+  },
+  {
+   "what": "абзац лабы (mobile / chapter-intro)",
+   "was": {
+    "fr": "Deux pièces pensées pour l'écran du téléphone. L'animation de Tour de parole montre le parcours de l'utilisateur et les transitions entre les écrans, pour guider l'attention sans ralentir la lecture ; le promo Surf tient en seize secondes, en plein format vertical, avec du son."
+   },
+   "now": {
+    "fr": "Deux pièces pensées pour l'écran du téléphone."
+   }
+  },
+  {
+   "what": "абзац лабы (mobile / chapter-intro)",
+   "was": {
+    "en": "Two pieces designed for the phone screen. The Tour de parole animation shows the user journey and the transitions between screens, guiding attention without slowing down reading; the Surf promo runs sixteen seconds, in full vertical format, with sound."
+   },
+   "now": {
+    "en": "Two pieces designed for the phone screen."
+   }
+  },
+  {
+   "what": "абзац лабы (mobile / video)",
+   "was": {
+    "fr": "Promo en plein format vertical, avec du son, conçue pour le téléphone : une idée, seize secondes."
+   },
+   "now": {
+    "fr": "Promo en plein format vertical, avec du son : une idée, seize secondes."
+   }
+  },
+  {
+   "what": "абзац лабы (mobile / video)",
+   "was": {
+    "en": "Promo in full vertical format, with sound, designed for the phone: one idea, sixteen seconds."
+   },
+   "now": {
+    "en": "Promo in full vertical format, with sound: one idea, sixteen seconds."
+   }
+  },
+  {
+   "what": "абзац лабы (illustration / text)",
+   "was": {
+    "fr": "Animation de 27 secondes pour l'Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage-logo, dessiné d'abord en croquis puis à la main, change d'accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation sous After Effects, de ma main."
+   },
+   "now": {
+    "fr": "Animation de 27 secondes pour l'Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage-logo, dessiné d'abord en croquis puis à la main, change d'accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation, de ma main."
+   }
+  },
+  {
+   "what": "абзац лабы (illustration / text)",
+   "was": {
+    "en": "27-second animation for Atelier Gargantua, which brings together cooking and ceramics in Paris. The logo character, drawn first as sketches and then by hand, changes accessories according to the activity: workshop, bistro, shop. Storyboard, illustrations and animation in After Effects, all by me."
+   },
+   "now": {
+    "en": "27-second animation for Atelier Gargantua, which brings together cooking and ceramics in Paris. The logo character, drawn first as sketches and then by hand, changes accessories according to the activity: workshop, bistro, shop. Storyboard, illustrations and animation, all by me."
+   }
+  },
+  {
+   "what": "абзац лабы (promos / chapter-intro)",
+   "was": {
+    "fr": "Deux boucles carrées de dix secondes pour D-Lab et Mon marché : un produit, une idée, comprise dès les premières secondes. Les deux tournent en boucle et sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit. Réalisées sous After Effects."
+   },
+   "now": {
+    "fr": "Deux boucles carrées : un produit, une idée, comprise dès les premières secondes. Elles tournent sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit."
+   }
+  },
+  {
+   "what": "абзац лабы (promos / chapter-intro)",
+   "was": {
+    "en": "Two square ten-second loops for D-Lab and Mon marché: one product, one idea, understood within the first seconds. Both loop without sound, so they read at a glance in a feed or on a product page. Made in After Effects."
+   },
+   "now": {
+    "en": "Two square loops: one product, one idea, understood within the first seconds. They run without sound, so they read at a glance in a feed or on a product page."
+   }
+  },
+  {
+   "what": "абзац лабы (promos / video)",
+   "was": {
+    "fr": "D-Lab : promo produit, 10 s, After Effects"
+   },
+   "now": {
+    "fr": "D-Lab · 10 s"
+   }
+  },
+  {
+   "what": "абзац лабы (promos / video)",
+   "was": {
+    "en": "D-Lab: product promo, 10 s, After Effects"
+   },
+   "now": {
+    "en": "D-Lab · 10 s"
+   }
+  },
+  {
+   "what": "абзац лабы (promos / video)",
+   "was": {
+    "fr": "Mon marché : promo produits locaux, 10 s, After Effects"
+   },
+   "now": {
+    "fr": "Mon marché · 10 s"
+   }
+  },
+  {
+   "what": "абзац лабы (promos / video)",
+   "was": {
+    "en": "Mon marché: local products promo, 10 s, After Effects"
+   },
+   "now": {
+    "en": "Mon marché · 10 s"
+   }
+  }
+ ]
+}

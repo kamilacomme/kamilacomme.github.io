@@ -32,4 +32,14 @@ for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.na
 // cover-desc on phone 16/1.5 (catalogue usage text)
 eq('16px',at(t.role.type['cover-desc'].size,'base'),'cover-desc <630 size');
 for(const n of Object.keys(removed))if(!skipped.includes(n)&&!bad.some(b=>b.startsWith(n+':')))bad.push(`${n}: listed in catalog-deviations.json but not a token of the catalogue`);
+// Tokens the base adds to the catalogue (rule of Kamila 13-12): every space, colour or radius token of tokens.json that the catalogue does not have
+// must be listed in «added» of catalog-deviations.json (date, reason, decision); a listed one that tokens.json no longer has is stale.
+const added=JSON.parse(fs.readFileSync('next/tools/catalog-deviations.json','utf8')).added||{};
+const catNames=new Set([...Object.keys(cmap),...cat.spacing.tokens.map(s=>s.name),...cat.radius.tokens.map(r=>r.name)]);
+const radiusName={case:'radius',ticket:'radius-ticket',round:'radius-round'};
+const ours=[...Object.keys(P.space).map(k=>'space-'+k),...Object.keys(t.role.space),...Object.keys(P.color),...Object.keys(t.role.color),...Object.keys(t.role.radius).map(k=>radiusName[k]||'radius-'+k)];
+let addedOk=0;
+for(const n of ours)if(!catNames.has(n)){if(n in added)addedOk++;else bad.push(`${n}: in tokens.json, not in the catalogue and not listed in «added» of catalog-deviations.json`);}
+for(const n of Object.keys(added))if(!ours.includes(n))bad.push(`${n}: listed in «added» of catalog-deviations.json but not in tokens.json (stale)`);
+console.log(`approved additions ${addedOk}`);
 console.log(`compared ${ok+bad.length}, equal ${ok}, different ${bad.length}, approved removals ${skipped.length}`);bad.forEach(b=>console.log('  ✗ '+b));process.exit(bad.length?1:0);

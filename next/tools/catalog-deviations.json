@@ -1,5 +1,5 @@
 {
-  "_note": "Tokens of «tokens каталог 12-12.json» that the base does not carry, approved by Kamila (13-12, answers to step 4.2: «удалить из базы всё, что не использует ни один из трёх кейсов; для главной вернутся на этапе 6»). tokens-catalog-check.mjs skips exactly these; an entry that is back in tokens.json is an error (stale). Checked in the lab (a74be87, 3 cases, 1440 and 393, computed styles of visible elements): none of them is used by a case, except neutral-700 on the two footer links, and cases have no footer (plan, decision 1).",
+  "_note": "Tokens of «tokens каталог 12-12.json» that the base does not carry, approved by Kamila (13-12, answers to step 4.2: «удалить из базы всё, что не использует ни один из трёх кейсов; для главной вернутся на этапе 6»). tokens-catalog-check.mjs skips exactly these; an entry that is back in tokens.json is an error (stale). Checked in the lab (a74be87, 3 cases, 1440 and 393, computed styles of visible elements): none of them is used by a case, except neutral-700 on the two footer links, and cases have no footer (plan, decision 1). Since 13-12 (rule of Kamila, step 4.3a): every token that differs from the catalogue — removed or added — is listed here with date, reason and decision, and the same note stands in its usage in tokens.json. tokens-catalog-check.mjs fails on a space, colour or radius token of tokens.json that is neither in the catalogue nor in «added», and on an «added» entry that is not in tokens.json (stale).",
   "removed": {
     "neutral-300": "home page only (ticket panel)",
     "neutral-700": "only the footer links «Mentions légales», «Politique de confidentialité»; no footer on cases",
@@ -11,6 +11,13 @@
     "surface-panel-blue": "allowed panel, not used in the three cases",
     "nav-pill-dark": "home page only",
     "radius-ticket": "home page only",
-    "space-5": "40 px, not used in the three cases"
+    "space-5": "40 px, not used in the three cases",
+    "space-12": "96 px. 13-12, decision of Kamila (4.3a, questions 2 and 4): above «Continuer à explorer» the chapter step (192 / 128) instead of the lab's 96 on desktop (reason: after the larger «Continuer à explorer» text 96 is too little); the 96 of the AI-episode grid is not visible in the lab and is not carried over; the 96 above the cover is 72 + gutter (nav-space). No role takes 96 any more."
+  },
+  "added": {
+    "space-9": "72 px. 13-12, decision of Kamila (4.3a, question 1, variant A): the space under the navbar above the cover, as in the lab (72 + gutter).",
+    "nav-space": "role, {space.9}. 13-12, same decision: cover starts nav-space + gutter below the top (96 from 500, 88 below), as in the lab.",
+    "gap-inner": "role, {space.half} 4 px. 13-12, decision of Kamila (4.3a, question 5, variant A): inside small elements (plates, AI tab number → title, navbar pill).",
+    "gap-inner-x": "role, {space.1} 8 px. 13-12, same decision: sides of plates; navbar pill below 500."
   }
 }

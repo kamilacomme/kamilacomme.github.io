@@ -70,8 +70,8 @@
   --p-space-4: 32px;
   --p-space-6: 48px;
   --p-space-8: 64px;
+  --p-space-9: 72px;
   --p-space-10: 80px;
-  --p-space-12: 96px;
   --p-space-16: 128px;
   --p-space-24: 192px;
   --p-space-half: 4px;
@@ -107,6 +107,9 @@
   --gap-block: var(--p-space-6);
   --gap-section: var(--p-space-10);
   --gap-chapter: var(--p-space-16);
+  --nav-space: var(--p-space-9);
+  --gap-inner: var(--p-space-half);
+  --gap-inner-x: var(--p-space-1);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);

@@ -141,7 +141,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <div class="row-sample gap-demo"><p class="t-body" lang="fr">La version Google Slides livrée reposait sur un master template où seul le texte se modifie. Exemple du bloc « 3 cartes » : en vert, ce qui se modifie ; en bleu, ce qui se choisit dans le jeu validé ; en rouge, ce qui reste verrouillé.</p><div class="gap-band gap-band--gap-group"></div><p class="t-subheading" lang="fr">Libre, au choix ou verrouillé</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>gap-block</code></h3><p class="row-spec">≥630: 64 · ниже: 48 px · Блок ↔ блок внутри раздела. 64 на ≥630, 48 на &lt;630.</p>
+  <header class="row-head"><h3 class="row-name"><code>gap-block</code></h3><p class="row-spec">≥630: 64 · ниже: 48 px · Блок ↔ блок внутри раздела. 64 на ≥630, 48 на &lt;630 (каталог 12-12). Между карточками «Continuer à explorer» на &lt;500 (столбиком) тоже gap-block, 48. Отличие от лабы (в лабе там 64, старый шаг блока сайта): 13-12, решение Камилы (4.3а, вопрос 3, вариант Б).</p>
   <p class="row-live">сейчас: <span data-live="--gap-block"></span></p></header>
   <div class="row-sample gap-demo"><p class="t-body" lang="fr">Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente.</p><div class="gap-band gap-band--gap-block"></div><div class="demo-photo"><span class="t-caption">фото</span></div></div>
 </article>
@@ -151,9 +151,24 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-section"></div><p class="t-subheading" lang="fr">Étude de lumière</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>gap-chapter</code></h3><p class="row-spec">≥630: 192 · ниже: 128 px · Глава ↔ глава, обложка → глава 01. 192 на ≥630, 128 на &lt;630.</p>
+  <header class="row-head"><h3 class="row-name"><code>gap-chapter</code></h3><p class="row-spec">≥630: 192 · ниже: 128 px · Глава ↔ глава, обложка → глава 01. 192 на ≥630, 128 на &lt;630 (каталог 12-12). Последний блок → «Continuer à explorer» тоже gap-chapter на всех экранах. Отличие от лабы (на ≥1080 в лабе 96, правило 04-12 «вдвое ближе»): 13-12, причина — после увеличения текста «Continuer à explorer» 96 мало; решение Камилы (4.3а, вопрос 2). Примитив 96 удалён.</p>
   <p class="row-live">сейчас: <span data-live="--gap-chapter"></span></p></header>
   <div class="row-sample gap-demo"><p class="t-body" lang="fr">Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.</p><div class="gap-band gap-band--gap-chapter"></div><p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">Campagne</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>nav-space</code></h3><p class="row-spec">72 px · Место под навбаром. Обложка начинается на nav-space + гаттер ниже верха страницы: 96 от 500, 88 на &lt;500, как в лабе. Роли нет в каталоге 12-12: 13-12. Причина: в лабе отступ над обложкой складывается из места под навбар и гаттера. Решение Камилы 13-12 (4.3а, вопрос 1, вариант А).</p>
+  <p class="row-live">сейчас: <span data-live="--nav-space"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div><div class="gap-band gap-band--nav-space"></div><p class="t-cover" lang="fr">Trouve ta Jane</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-inner</code></h3><p class="row-spec">4 px · Внутри мелкого элемента: плашки (теги обложки и карточек, Avant/Après, плашка на фото) сверху и снизу; номер вкладки эпизода ИИ → название; пилюля навбара внутри; EN ↔ «Me recruter». Все экраны. Роли нет в каталоге 12-12: 13-12. Причина: 4 px стоит в лабе в этих местах. Решение Камилы 13-12 (4.3а, вопрос 5, вариант А: две общие роли; в паспорте 4 не виден, своей роли нет).</p>
+  <p class="row-live">сейчас: <span data-live="--gap-inner"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-chapter-num">01</p><div class="gap-band gap-band--gap-inner"></div><p class="t-body" lang="fr">Sac et anses</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-inner-x</code></h3><p class="row-spec">8 px · Внутри мелкого элемента по бокам: плашки на всех экранах; пилюля навбара на &lt;500 (от 500 внутри пилюли gap-inner со всех сторон, как в лабе). Роли нет в каталоге 12-12: 13-12. Причина: 8 px по бокам стоит в лабе. Решение Камилы 13-12 (4.3а, вопрос 5, вариант А).</p>
+  <p class="row-live">сейчас: <span data-live="--gap-inner-x"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-label" lang="fr">IA générative</p><div class="gap-band gap-band--gap-inner-x"></div><p class="t-label" lang="fr">Direction artistique</p></div>
 </article>
   <h3 class="t-subheading sub">Шаг 8: примитивы</h3>
   <ul class="scale">
@@ -163,11 +178,11 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="scale-item"><span class="scale-bar scale-bar--4"></span><span class="t-caption">32 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--6"></span><span class="t-caption">48 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--8"></span><span class="t-caption">64 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--9"></span><span class="t-caption">72 · Место под навбаром над обложкой (роль nav-space). Не из каталога 12-12: добавлено 13-12. Причина: в лабе отступ над обложкой = место под навбар 72 + гаттер. Решение Камилы 13-12 (4.3а, вопрос 1, вариант А).</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--10"></span><span class="t-caption">80 · Примитив.</span></li>
-<li class="scale-item"><span class="scale-bar scale-bar--12"></span><span class="t-caption">96 · Кейсы на десктопе: над обложкой, над «Continuer à explorer», сетка эпизода ИИ (решение Камилы 13-12: верна лаба, каталог 12-12 ошибался; docs/catalog-vs-lab.md). Роль — на шаге 4.3.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--16"></span><span class="t-caption">128 · Примитив.</span></li>
 <li class="scale-item"><span class="scale-bar scale-bar--24"></span><span class="t-caption">192 · Нужно ДОБАВИТЬ в базу сайта (сейчас calc(8*24)).</span></li>
-<li class="scale-item"><span class="scale-bar scale-bar--half"></span><span class="t-caption">4 · Внутри мелких элементов интерфейса.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--half"></span><span class="t-caption">4 · Внутри мелких элементов интерфейса (роль gap-inner).</span></li>
   </ul>
 </section>
 

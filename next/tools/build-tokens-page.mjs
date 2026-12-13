@@ -99,6 +99,9 @@ const gapDemo = {
   'gap-block': [`<p class="t-body" lang="fr">${fr(chapterIntro.text)}</p>`, `<div class="demo-photo"><span class="t-caption">фото</span></div>`],
   'gap-section': [`<div class="demo-photo"><span class="t-caption">фото</span></div>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
   'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
+  'nav-space': [`<div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
+  'gap-inner': [`<p class="t-chapter-num">01</p>`, `<p class="t-body" lang="fr">${fr(episodes[0].title)}</p>`],
+  'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
   if (!gapDemo[k]) throw new Error(`no demo for space role ${k}`);

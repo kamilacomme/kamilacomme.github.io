@@ -7,13 +7,13 @@
 
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
-| 1 | глава 0: список «Type, Année, Rôle, Livrables, Outils» (заменён паспортом) | Type : Projet personnel, concept de marque \| Année : Novembre 2026, 3 semaines \| Rôle : Concept, identité, design produit, direction artistique, retouche \| Livrables : Logo, palette, sac, campagne, packaging \| Outils : ChatGPT, Nano Banana, Photoshop | — (паспорт на обложке; строка «Rôle» длиннее 40 знаков не показывается) |
+| 1 | глава 0: список с данными проекта (заменён паспортом из четырёх строк) | Type : Projet personnel, concept de marque \| Année : Novembre 2026, 3 semaines \| Rôle : Concept, identité, design produit, direction artistique, retouche \| Livrables : Logo, palette, sac, campagne, packaging \| Outils : ChatGPT, Nano Banana, Photoshop | — |
 | 2 | обложка: вторая строка названия (курсив) | — | une marque et son sac |
 | 3 | обложка: описание под названием | Une marque d’accessoires et son premier sac, imaginés de zéro avec l’IA générative. | Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées. |
 | 4 | обложка: первый тег | IA générative & prompting | IA générative |
 | 5 | обложка: паспорт, строка «Type» | строка списка главы 0 | Type : Projet personnel, concept de marque |
 | 6 | обложка: паспорт, строка «Année» | строка списка главы 0 | Année : Novembre 2026, 3 semaines |
-| 7 | обложка: паспорт, строка «Livrables» | строка списка главы 0 | Livrables : Logo, palette, sac, campagne, packaging |
+| 7 | обложка: паспорт, строка «Rôle» | строка списка главы 0 | Rôle : Direction artistique, design produit |
 | 8 | обложка: паспорт, строка «Outils» | строка списка главы 0 | Outils : ChatGPT, Nano Banana, Photoshop |
 | 9 | обложка: поле facts (в лабе не видно, убрано из JSON) | Disciplines : IA générative & prompting · Direction artistique · Identité de marque · Design produit \| Mon rôle : Concept, identité, design produit, direction artistique, retouche | — |
 | 10 | большой текст (lead) главы 0 | La jungle ne suit pas les règles. Jane non plus. Trouve ta Jane est une marque d’accessoires qui explore la féminité au-delà des définitions figées. Sa première pièce est un sac sculptural inspiré des lianes. | — (убран, его роль у цитаты) |
@@ -32,13 +32,13 @@
 
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
-| 1 | глава 0: список «Type, Année, Rôle, Livrables, Outils» (заменён паспортом) | Type: Personal project, brand concept \| Year: November 2026, 3 weeks \| Role: Concept, identity, product design, art direction, retouching \| Deliverables: Logo, palette, bag, campaign, packaging \| Tools: ChatGPT, Nano Banana, Photoshop | — (паспорт на обложке; строка «Rôle» длиннее 40 знаков не показывается) |
+| 1 | глава 0: список с данными проекта (заменён паспортом из четырёх строк) | Type: Personal project, brand concept \| Year: November 2026, 3 weeks \| Role: Concept, identity, product design, art direction, retouching \| Deliverables: Logo, palette, bag, campaign, packaging \| Tools: ChatGPT, Nano Banana, Photoshop | — |
 | 2 | обложка: вторая строка названия (курсив) | — | a brand and its bag |
 | 3 | обложка: описание под названием | An accessories brand and its first bag, imagined from scratch with generative AI. | Logo, identity and visuals, imagined from scratch with generative AI. The brand explores femininity beyond fixed definitions. |
 | 4 | обложка: первый тег | Generative AI & prompting | Generative AI |
 | 5 | обложка: паспорт, строка «Type» | row of the list of chapter 0 | Type: Personal project, brand concept |
 | 6 | обложка: паспорт, строка «Année» | row of the list of chapter 0 | Year: November 2026, 3 weeks |
-| 7 | обложка: паспорт, строка «Livrables» | row of the list of chapter 0 | Deliverables: Logo, palette, bag, campaign, packaging |
+| 7 | обложка: паспорт, строка «Rôle» | row of the list of chapter 0 | Role: Art direction, product design |
 | 8 | обложка: паспорт, строка «Outils» | row of the list of chapter 0 | Tools: ChatGPT, Nano Banana, Photoshop |
 | 9 | обложка: поле facts (в лабе не видно, убрано из JSON) | Disciplines: Generative AI & prompting · Art direction · Brand identity · Product design \| My role: Concept, identity, product design, art direction, retouching | — |
 | 10 | большой текст (lead) главы 0 | The jungle doesn’t follow rules. Neither does Jane. Trouve ta Jane is an accessories brand exploring femininity beyond fixed definitions. Its first piece is a sculptural bag inspired by lianas. | — (убран, его роль у цитаты) |
@@ -63,11 +63,11 @@
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
 | 1 | обложка: вторая строка названия (курсив) | Workflow Claude / pour Google Slides | pour Google Slides |
-| 2 | обложка: описание под названием | Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre. | Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires. |
+| 2 | обложка: описание под названием | Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre. | Un process documenté pour refondre ou créer une présentation, avec relecture humaine. |
 | 3 | обложка: паспорт, строка «Type» | — | Type : Projet en entreprise, Greenly |
 | 4 | обложка: паспорт, строка «Année» | — | Année : 2026, 2 à 3 semaines |
 | 5 | обложка: паспорт, строка «Rôle» | — | Rôle : Brand Designer |
-| 6 | обложка: паспорт, строка «Livrables» | — | Livrables : Workflow Claude, règles, blocs de mise en page, mode d’emploi |
+| 6 | обложка: паспорт, строка «Outils» | — | Outils : Claude Design, Google Slides, Apps Script, Notion |
 | 7 | обложка: поле facts (в лабе не видно, убрано из JSON) | Rôle : Brand Designer chez Greenly | — |
 | 8 | большой текст (lead): из главы «Le projet» в конец главы «Règles et blocs», первая фраза убрана, жирным только ключевые слова | Une présentation simple de 20 slides : 6 h à la main, 1 h à 1 h 30 avec le workflow. J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires. | J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires. |
 | 9 | пункт «Graphiques dans Google Docs» | Des documents ne contenaient que du texte et des captures de graphiques. J’ai amélioré la mise en forme (couverture, séparateurs, numéros de chapitre) et créé un modèle réutilisable. J’ai ensuite proposé un skill : d’abord lui apprendre nos types de graphiques, puis lui faire repérer dans un document les chiffres à visualiser. Les erreurs concernaient surtout le design, par exemple les annotations de parts trop étroites. La vérification des chiffres restait visuelle : c’est le premier point que je renforcerais. Une personne d’une autre équipe l’a utilisé. | Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe. |
@@ -91,11 +91,11 @@
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
 | 1 | обложка: вторая строка названия (курсив) | Workflow Claude / for Google Slides | for Google Slides |
-| 2 | обложка: описание под названием | From messy Google Slides to a documented Claude workflow the whole team can take over. | Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits. |
+| 2 | обложка: описание под названием | From messy Google Slides to a documented Claude workflow the whole team can take over. | A documented process to rework or create a presentation, with human review. |
 | 3 | обложка: паспорт, строка «Type» | — | Type: In-house project, Greenly |
 | 4 | обложка: паспорт, строка «Année» | — | Year: 2026, 2 to 3 weeks |
 | 5 | обложка: паспорт, строка «Rôle» | — | Role: Brand Designer |
-| 6 | обложка: паспорт, строка «Livrables» | — | Deliverables: Claude workflow, written rules, layout blocks, user guide |
+| 6 | обложка: паспорт, строка «Outils» | — | Tools: Claude Design, Google Slides, Apps Script, Notion |
 | 7 | обложка: поле facts (в лабе не видно, убрано из JSON) | Role: Brand Designer at Greenly | — |
 | 8 | большой текст (lead): из главы «Le projet» в конец главы «Règles et blocs», первая фраза убрана, жирным только ключевые слова | A simple 20-slide presentation takes 6 hours by hand and 1 to 1.5 hours with the workflow. I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits. | I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits. |
 | 9 | пункт «Graphiques dans Google Docs» | Some documents contained only text and screenshots of charts. I improved the layout (cover, dividers, chapter numbers) and created a reusable template. I then proposed a skill: first teach it our chart types, then have it spot the figures worth visualising in a document. The mistakes were mostly about design, for example share annotations that were too narrow. Checking the figures was still done visually: that is the first point I would strengthen. Someone from another team used it. | A reusable template and a skill that spots the figures to visualise in a document, already used by another team. |
@@ -122,7 +122,7 @@
 
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
-| 1 | глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы) | Type : Motion design \| Rôle : Motion designer, direction créative | — |
+| 1 | глава 0: список с данными проекта (заменён паспортом из четырёх строк) | Type : Motion design \| Rôle : Motion designer, direction créative | — |
 | 2 | обложка: вторая строка названия (курсив) | — | une sélection d’animations |
 | 3 | обложка: описание под названием | Sélection de mes animations : narration, interface, typographie cinétique et promos courtes. | Animations narratives, mobiles et web, illustration animée et promos courtes. |
 | 4 | обложка: паспорт, строка «Type» | — | Type : Sélection d’animations |
@@ -143,7 +143,7 @@
 
 | № | Где | Было в JSON | Стало (как в лабе) |
 | --- | --- | --- | --- |
-| 1 | глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы) | Type: Motion design \| Role: Motion designer, creative direction | — |
+| 1 | глава 0: список с данными проекта (заменён паспортом из четырёх строк) | Type: Motion design \| Role: Motion designer, creative direction | — |
 | 2 | обложка: вторая строка названия (курсив) | — | a selection of animations |
 | 3 | обложка: описание под названием | A selection of my animations: narrative, interface, kinetic typography and short promos. | Narrative, mobile and web animations, animated illustration and short promos. |
 | 4 | обложка: паспорт, строка «Type» | — | Type: Selection of animations |

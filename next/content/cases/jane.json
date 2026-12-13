@@ -2,10 +2,6 @@
   "schemaVersion": 2,
   "id": "jane",
   "numbering": "chapters",
-  "approval": {
-    "en": true,
-    "fr": true
-  },
   "meta": {
     "pageTitle": {
       "en": "Trouve ta Jane — Kamila Comme",
@@ -64,42 +60,42 @@
           "passport": [
             {
               "label": {
-                "en": "Type",
-                "fr": "Type"
+                "fr": "Type",
+                "en": "Type"
               },
               "value": {
-                "en": "Personal project, brand concept",
-                "fr": "Projet personnel, concept de marque"
+                "fr": "Projet personnel, concept de marque",
+                "en": "Personal project, brand concept"
               }
             },
             {
               "label": {
-                "en": "Year",
-                "fr": "Année"
+                "fr": "Année",
+                "en": "Year"
               },
               "value": {
-                "en": "November 2026, 3 weeks",
-                "fr": "Novembre 2026, 3 semaines"
+                "fr": "Novembre 2026, 3 semaines",
+                "en": "November 2026, 3 weeks"
               }
             },
             {
               "label": {
-                "en": "Deliverables",
-                "fr": "Livrables"
+                "fr": "Rôle",
+                "en": "Role"
               },
               "value": {
-                "en": "Logo, palette, bag, campaign, packaging",
-                "fr": "Logo, palette, sac, campagne, packaging"
+                "fr": "Direction artistique, design produit",
+                "en": "Art direction, product design"
               }
             },
             {
               "label": {
-                "en": "Tools",
-                "fr": "Outils"
+                "fr": "Outils",
+                "en": "Tools"
               },
               "value": {
-                "en": "ChatGPT, Nano Banana, Photoshop",
-                "fr": "ChatGPT, Nano Banana, Photoshop"
+                "fr": "ChatGPT, Nano Banana, Photoshop",
+                "en": "ChatGPT, Nano Banana, Photoshop"
               }
             }
           ],

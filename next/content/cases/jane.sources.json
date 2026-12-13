@@ -1,16 +1,6 @@
 {
   "schemaVersion": 2,
-  "note": "Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.",
-  "unused": {
-    "jane-identity-logo-construction": "logo/logo jane svg/main logo (construction lines).svg",
-    "jane-designing-with-ai-error-moss-vertical": "Ошибки/текстуры/мох плохой.png",
-    "jane-designing-with-ai-result-moss-vertical": "Ошибки/текстуры/мох хороший.jpg",
-    "jane-beyond-the-product-photo-bag-with-dust-bag": "final images/bag & packaging/bag details/bag studi with dust bag.png",
-    "jane-multiple-forms-sketch-basic-config": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/Sketch basic config.jpg",
-    "jane-multiple-forms-sketch-folded-config": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/Sketch folded config.jpg",
-    "jane-multiple-forms-sketch-backpack-config": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configs 3 views/Sketch backpack config.jpg",
-    "jane-beyond-the-product-detail-paper-wax-seal": "final images/bag & packaging/bag, box and papers/macro paper wax seal.png"
-  },
+  "note": "Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. Light-study photo: ratio 1.49 as in the lab, not cropped to exactly 3:2. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.",
   "images": {
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": {
       "file": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
@@ -225,8 +215,7 @@
       "size": {
         "width": 2528,
         "height": 1696
-      },
-      "note": "Kamila 13-12: ratio 1.49 as in the lab, do not crop to exactly 3:2"
+      }
     },
     "jane-designing-with-ai-photo-light-study-c-shadow-cut": {
       "file": "final images/light study/jane-light-study-C-shadow-cut.png",

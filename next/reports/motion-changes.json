@@ -13,7 +13,7 @@
  "notes": [],
  "changes": [
   {
-   "what": "глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы)",
+   "what": "глава 0: список с данными проекта (заменён паспортом из четырёх строк)",
    "was": {
     "fr": "Type : Motion design | Rôle : Motion designer, direction créative",
     "en": "Type: Motion design | Role: Motion designer, creative direction"

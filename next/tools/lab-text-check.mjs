@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'greenly', 'motion'];
+const DEV = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/tools/lab-deviations.json'), 'utf8'));
 const UI = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/tools/lab-ui.json'), 'utf8'));
 const nz = (s) => s.replace(/[   \s]+/g, '').replace(/[‘’']/g, "'").replace(/[“”"]/g, '').replace(/[‑–—]/g, '-').replace(/[:;?!«»·]/g, '');
 
@@ -45,10 +46,15 @@ for (const id of ids) {
     const js = jsonStrings(c, lang);
     const labAll = lab.map((e) => nz(e.text)).join('|');
     const jsAll = js.map(nz).join('');
-    const jsonOnly = js.filter((s) => nz(s) && !labAll.includes(nz(s)));
-    const labOnly = lab.filter((e) => { const t = nz(e.text); return t && !ui.has(t) && !clsUi.some((r) => r.test(e.cls)) && !txUi.some((r) => r.test(e.text.trim())) && !jsAll.includes(t); }).map((e) => `${e.tag}.${e.cls.trim().split(' ')[0]}: ${e.text}`);
+    const dev = (DEV[id] || {})[lang] || { jsonOnly: [], labOnly: [] };
+    const okJ = new Set(dev.jsonOnly.map(nz)), okL = new Set(dev.labOnly.map(nz));
+    const seenJ = new Set(), seenL = new Set();
+    const jsonOnly = js.filter((s) => { const t = nz(s); if (!t || labAll.includes(t)) return false; if (okJ.has(t)) { seenJ.add(t); return false; } return true; });
+    const labOnly = lab.filter((e) => { const t = nz(e.text); if (!t || ui.has(t) || clsUi.some((r) => r.test(e.cls)) || txUi.some((r) => r.test(e.text.trim())) || jsAll.includes(t)) return false; if (okL.has(t)) { seenL.add(t); return false; } return true; }).map((e) => `${e.tag}.${e.cls.trim().split(' ')[0]}: ${e.text}`);
+    const stale = [...okJ].filter((t) => !seenJ.has(t) && !labAll.includes(t)).concat([...okL].filter((t) => !seenL.has(t))).map((t) => `stale approved deviation: ${t.slice(0, 60)}`);
+    labOnly.push(...stale);
     const n = jsonOnly.length + labOnly.length; bad += n;
-    console.log(`${id} ${lang}: ${js.length} JSON strings, ${lab.length} lab elements -> JSON-only ${jsonOnly.length}, lab-only ${labOnly.length}`);
+    console.log(`${id} ${lang}: ${js.length} JSON strings, ${lab.length} lab elements -> JSON-only ${jsonOnly.length}, lab-only ${labOnly.length}, approved deviations ${seenJ.size + seenL.size}`);
     jsonOnly.forEach((s) => console.log('   JSON-only:', s.slice(0, 160)));
     labOnly.forEach((s) => console.log('   lab-only :', s.slice(0, 160)));
   }

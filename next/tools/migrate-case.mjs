@@ -124,29 +124,22 @@ const lang2 = (fr, en) => L(fr, en);
 // ---------- cover: title in two lines, description, passport, tags ----------
 const COVER = {
   jane: { line2: L('une marque et son sac', 'a brand and its bag'), desc: L('Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.', 'Logo, identity and visuals, imagined from scratch with generative AI. The brand explores femininity beyond fixed definitions.'), tag0: L('IA générative', 'Generative AI') },
-  greenly: { desc: L('Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.', 'Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits.') },
+  greenly: { desc: L('Un process documenté pour refondre ou créer une présentation, avec relecture humaine.', 'A documented process to rework or create a presentation, with human review.') },
   motion: { line2: L('une sélection d’animations', 'a selection of animations'), desc: L('Animations narratives, mobiles et web, illustration animée et promos courtes.', 'Narrative, mobile and web animations, animated illustration and short promos.') }
 }[id];
-// passport: Jane = rows of chapter 0 (Role longer than 40 signs is skipped, 4 rows at most); Greenly and Motion = rows of the lab data, 4 rows at most
-const PASSPORT = {
-  greenly: [[L('Type', 'Type'), L('Projet en entreprise, Greenly', 'In-house project, Greenly')], [L('Année', 'Year'), L('2026, 2 à 3 semaines', '2026, 2 to 3 weeks')], [L('Rôle', 'Role'), L('Brand Designer', 'Brand Designer')], [L('Livrables', 'Deliverables'), L('Workflow Claude, règles, blocs de mise en page, mode d’emploi', 'Claude workflow, written rules, layout blocks, user guide')]],
-  motion: [[L('Type', 'Type'), L('Sélection d’animations', 'Selection of animations')], [L('Année', 'Year'), L('2024–2026', '2024–2026')], [L('Rôle', 'Role'), L('Motion designer, direction créative', 'Motion designer, creative direction')], [L('Outils', 'Tools'), L('After Effects, Readymag, Midjourney, Photoshop', 'After Effects, Readymag, Midjourney, Photoshop')]]
+// passport (Kamila 13-12, answers to 4.1): the same four rows with fixed labels in every case: Type, Année, Rôle, Outils (Livrables is dropped)
+const LABELS = [L('Type', 'Type'), L('Année', 'Year'), L('Rôle', 'Role'), L('Outils', 'Tools')];
+const PASSPORT_VALUES = {
+  jane: [L('Projet personnel, concept de marque', 'Personal project, brand concept'), L('Novembre 2026, 3 semaines', 'November 2026, 3 weeks'), L('Direction artistique, design produit', 'Art direction, product design'), L('ChatGPT, Nano Banana, Photoshop', 'ChatGPT, Nano Banana, Photoshop')],
+  greenly: [L('Projet en entreprise, Greenly', 'In-house project, Greenly'), L('2026, 2 à 3 semaines', '2026, 2 to 3 weeks'), L('Brand Designer', 'Brand Designer'), L('Claude Design, Google Slides, Apps Script, Notion', 'Claude Design, Google Slides, Apps Script, Notion')],
+  motion: [L('Sélection d’animations', 'Selection of animations'), L('2024–2026', '2024–2026'), L('Motion designer, direction créative', 'Motion designer, creative direction'), L('After Effects, Readymag, Midjourney, Photoshop', 'After Effects, Readymag, Midjourney, Photoshop')]
 }[id];
-let passport;
-if (id === 'jane') {
-  const [ch0, listBlock] = findBlocks((b, ch) => ch.id === 'reveal' && b.type === 'principles-list').map(([c, b]) => [c, b])[0];
-  passport = [];
-  for (const it of listBlock.items) {
-    if (passport.length >= 4) break;
-    if (/^R[oô]le$/i.test(it.title.fr.trim()) && it.text.fr.length > 40) continue;
-    passport.push([it.title, it.text]);
-  }
-  logC('глава 0: список «Type, Année, Rôle, Livrables, Outils» (заменён паспортом)', { fr: listBlock.items.map((i) => `${i.title.fr} : ${i.text.fr}`).join(' | '), en: listBlock.items.map((i) => `${i.title.en}: ${i.text.en}`).join(' | ') }, '— (паспорт на обложке; строка «Rôle» длиннее 40 знаков не показывается)');
-  ch0.blocks = ch0.blocks.filter((b) => b !== listBlock); // the list of chapter 0 is replaced by the passport
-} else {
-  passport = PASSPORT;
+const PASSPORT = PASSPORT_VALUES.map((v, i) => [LABELS[i], v]);
+let passport = PASSPORT;
+// the plain facts list of chapter 0 (Jane, Motion) is replaced by the passport
+{
   const lst = findBlocks((b, ch) => ch.id === 'reveal' && b.type === 'principles-list');
-  if (lst.length) { logC('глава 0: список с данными проекта (лаба прячет, паспорт взят из данных лабы)', { fr: lst[0][1].items.map((i) => `${i.title.fr} : ${i.text.fr}`).join(' | '), en: lst[0][1].items.map((i) => `${i.title.en}: ${i.text.en}`).join(' | ') }, '—'); lst[0][0].blocks = lst[0][0].blocks.filter((b) => b !== lst[0][1]); } // Motion: the lab hides it
+  if (lst.length) { const [ch0, lb] = lst[0]; logC('глава 0: список с данными проекта (заменён паспортом из четырёх строк)', { fr: lb.items.map((i) => `${i.title.fr} : ${i.text.fr}`).join(' | '), en: lb.items.map((i) => `${i.title.en}: ${i.text.en}`).join(' | ') }, '—'); ch0.blocks = ch0.blocks.filter((b) => b !== lb); }
 }
 // the five tags of Greenly stay (decision 7); Jane first tag is shortened
 
@@ -247,7 +240,6 @@ const out = {
   schemaVersion: 2,
   id: old.id,
   numbering: old.numbering,
-  approval: old.approval,
   meta: old.meta,
   next: old.next,
   chapters: outChapters
@@ -258,7 +250,7 @@ const typed = typo(out);
 for (const lang of LANGS) for (const e of REPL[lang][id] || []) if (!e.used) report.unmatched.push({ lang, was: e[0].slice(0, 70) });
 
 // ---------- sources.json ----------
-const srcOut = { schemaVersion: 2, note: 'Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.', unused: oldSources.unused || {}, images: {} };
+const srcOut = { schemaVersion: 2, note: 'Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. Light-study photo: ratio 1.49 as in the lab, not cropped to exactly 3:2. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.', images: {} };
 const used = new Set();
 (function walk(n) { if (Array.isArray(n)) n.forEach(walk); else if (n && typeof n === 'object') { if (typeof n.src === 'string') used.add(n.src); if (n.art) Object.values(n.art).forEach((s) => used.add(s)); if (n.poster && n.poster.src) used.add(n.poster.src); Object.values(n).forEach(walk); } })(typed);
 for (const [k, v] of Object.entries(oldSources.images)) {
@@ -267,17 +259,17 @@ for (const [k, v] of Object.entries(oldSources.images)) {
   if (fr && Object.keys(fr).length) entry.frame = fr;
   srcOut.images[k] = Object.keys(entry).length === 1 && entry.file ? entry.file : entry;
 }
-// an image that no block uses any more (the lab removed it from the page) goes to "unused": the file stays recorded, nothing is lost
+// an image that no block uses is not recorded (Kamila 13-12: nothing invisible stays in the data); the old "unused" list is not carried over
 // Kamila 13-12 (answer 1 to 4.1): the photo of the Greenly results grid is deleted completely, no entry in sources and none in "unused".
 const DELETED = new Set(['greenly-resultats-photo-small-case']);
 for (const k of Object.keys(srcOut.images)) if (DELETED.has(k)) { delete srcOut.images[k]; report.notes.push({ deleted_by_decision: k }); }
-for (const k of Object.keys(srcOut.images)) if (!used.has(k)) { srcOut.unused[k] = typeof srcOut.images[k] === 'string' ? srcOut.images[k] : srcOut.images[k].file; delete srcOut.images[k]; report.notes.push({ moved_to_unused: k }); }
-for (const k of used) if (!(k in srcOut.images) && !(k in (oldSources.unused || {}))) report.notes.push({ in_page_not_in_sources: k });
+for (const k of Object.keys(srcOut.images)) if (!used.has(k)) { delete srcOut.images[k]; report.notes.push({ dropped_unused_image: k }); }
+for (const k of used) if (!(k in srcOut.images) ) report.notes.push({ in_page_not_in_sources: k });
 
 // Jane decisions of 13-12 (plan, part G)
 if (id === 'jane') {
   const set = (key, fn) => { const cur = srcOut.images[key]; if (!cur) { report.notes.push({ missing_in_sources: key }); return; } srcOut.images[key] = fn(typeof cur === 'string' ? { file: cur } : cur); };
-  set('jane-designing-with-ai-photo-light-study-4-schemes', (e) => ({ ...e, file: 'final images/light study/jane-light-study-4-schemes-3x2.jpg', size: { width: 2528, height: 1696 }, note: 'Kamila 13-12: ratio 1.49 as in the lab, do not crop to exactly 3:2' }));
+  set('jane-designing-with-ai-photo-light-study-4-schemes', (e) => ({ ...e, file: 'final images/light study/jane-light-study-4-schemes-3x2.jpg', size: { width: 2528, height: 1696 } }));
   set('jane-identity-detail-charm', (e) => ({ ...e, crop: { x: 0.05, y: 0, w: 0.9, h: 1 }, size: { width: 1145, height: 1374 }, frame: { ...(e.frame || {}), ratio: '3:4' } }));
   set('jane-identity-detail-paper-wax-seal', (e) => ({ ...e, size: { width: 895, height: 1200 }, frame: { ...(e.frame || {}), ratio: '3:4' } }));
   set('jane-designing-with-ai-photo-light-study-c-shadow-cut', (e) => ({ ...e, frame: { ...(e.frame || {}), ratio: '4:5' } }));

@@ -2,10 +2,6 @@
   "schemaVersion": 2,
   "id": "greenly",
   "numbering": "chapters",
-  "approval": {
-    "en": true,
-    "fr": true
-  },
   "meta": {
     "pageTitle": {
       "fr": "Workflow Claude pour Google Slides (Greenly) — Kamila Comme",
@@ -40,8 +36,8 @@
             "en": "for Google Slides"
           },
           "description": {
-            "fr": "Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.",
-            "en": "Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits."
+            "fr": "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
+            "en": "A documented process to rework or create a presentation, with human review."
           },
           "tags": [
             {
@@ -98,12 +94,12 @@
             },
             {
               "label": {
-                "fr": "Livrables",
-                "en": "Deliverables"
+                "fr": "Outils",
+                "en": "Tools"
               },
               "value": {
-                "fr": "Workflow Claude, règles, blocs de mise en page, mode d’emploi",
-                "en": "Claude workflow, written rules, layout blocks, user guide"
+                "fr": "Claude Design, Google Slides, Apps Script, Notion",
+                "en": "Claude Design, Google Slides, Apps Script, Notion"
               }
             }
           ],

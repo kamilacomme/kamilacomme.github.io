@@ -61,6 +61,7 @@ above describes the **old** pages (old generator, old JSON on `main`) and stays 
 | Jane "Bilan" list of four items | `principles-list` with `"variant": "summary"` | 2×2 as in the lab; "Prochaines étapes" is a `callout` under it |
 | `hero-reveal` `subtitle`, `facts` | `description`, `passport` (1–4 rows) | `title` + `titleLine2` (second line in italics) |
 | `code-box` `label` + `note` | `caption` | one line under the code plate |
+| `hero-reveal` cover for the card "Continuer à explorer" | the card takes the first line of `title`, `description` (at most 130 signs) and the first three `tags` of the cover | no separate card fields; the passport is required, exactly four rows (`Type`, `Année`, `Rôle`, `Outils`); no `approval` |
 | `logo-showcase` `scale` | `shape` (`vertical`, `horizontal`, `symbol`) | the base sizes a logo by its shape |
 
 Block types only the `example` page used (`text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo`) are not carried over.

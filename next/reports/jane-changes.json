@@ -41,12 +41,12 @@
  ],
  "changes": [
   {
-   "what": "глава 0: список «Type, Année, Rôle, Livrables, Outils» (заменён паспортом)",
+   "what": "глава 0: список с данными проекта (заменён паспортом из четырёх строк)",
    "was": {
     "fr": "Type : Projet personnel, concept de marque | Année : Novembre 2026, 3 semaines | Rôle : Concept, identité, design produit, direction artistique, retouche | Livrables : Logo, palette, sac, campagne, packaging | Outils : ChatGPT, Nano Banana, Photoshop",
     "en": "Type: Personal project, brand concept | Year: November 2026, 3 weeks | Role: Concept, identity, product design, art direction, retouching | Deliverables: Logo, palette, bag, campaign, packaging | Tools: ChatGPT, Nano Banana, Photoshop"
    },
-   "now": "— (паспорт на обложке; строка «Rôle» длиннее 40 знаков не показывается)"
+   "now": "—"
   },
   {
    "what": "обложка: вторая строка названия (курсив)",
@@ -101,14 +101,14 @@
    }
   },
   {
-   "what": "обложка: паспорт, строка «Livrables»",
+   "what": "обложка: паспорт, строка «Rôle»",
    "was": {
     "fr": "строка списка главы 0",
     "en": "row of the list of chapter 0"
    },
    "now": {
-    "fr": "Livrables : Logo, palette, sac, campagne, packaging",
-    "en": "Deliverables: Logo, palette, bag, campaign, packaging"
+    "fr": "Rôle : Direction artistique, design produit",
+    "en": "Role: Art direction, product design"
    }
   },
   {

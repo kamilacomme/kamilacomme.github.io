@@ -66,3 +66,35 @@
 3. Карточки: одобряете ли поле `cardDescription` у Greenly (FR и EN выше)?
 4. Теги карточки: все теги обложки или первые три? Название карточки: с второй строкой или без?
 5. `approval` (утверждены FR/EN): оставить в данных?
+
+
+## 5. Решения Камилы 13-12 (второй круг) и что внесено
+
+Внесено в `next/content/cases/` и `next/tools/`:
+- удалены 8 картинок `unused` у Jane и `note` у светового фото (`size` остался до 4.3); списка `unused` в данных больше нет, проверка схемы падает, если он появится;
+- паспорт у всех трёх кейсов: ровно четыре строки Type, Année, Rôle, Outils (EN: Type, Year, Role, Tools), обязателен в схеме; «Livrables» убрана; Jane «Rôle»: «Direction artistique, design produit» / «Art direction, product design»; Greenly «Outils»: «Claude Design, Google Slides, Apps Script, Notion»;
+- описание обложки Greenly сокращено (поле `cardDescription` не вводилось): FR «Un process documenté pour refondre ou créer une présentation, avec relecture humaine.» EN «A documented process to rework or create a presentation, with human review.»; проверка схемы: описание обложки не длиннее 130 знаков (порог чуть выше Jane FR 127, иначе упала бы сама Jane);
+- `approval` удалён из данных всех трёх кейсов;
+- правила карточек «Continuer à explorer» записаны в `next/base/catalog.md` и в `docs/case-components.md`: название (первая строка), описание и теги берутся с обложки; на карточке максимум 3 тега в порядке данных, лишние прячутся с конца.
+
+Порядок тегов (главный первым), записан в данных как есть:
+
+| Кейс | Теги обложки по порядку | На карточке |
+| --- | --- | --- |
+| Jane | IA générative, Direction artistique, Identité de marque, Design produit | первые 3 |
+| Greenly | Claude, Design system, Google Slides, Claude Design, Apps Script | первые 3 |
+| Motion | Motion design, Direction créative, After Effects | все 3 |
+
+### Согласованные отличия от лабы (внесены в `next/tools/lab-deviations.json`)
+
+Сверка текста разрешает ровно эти различия, любое другое остаётся ошибкой, а запись, которая больше не встречается, тоже ошибка.
+
+| Кейс | В лабе | В новых данных | Решение |
+| --- | --- | --- | --- |
+| Jane (FR, EN) | паспорт: Type, Année, **Livrables**, Outils (без Rôle) | Type, Année, **Rôle**, Outils | паспорт из четырёх одинаковых строк |
+| Greenly (FR, EN) | паспорт: Type, Année, Rôle, **Livrables** | Type, Année, Rôle, **Outils** | то же |
+| Greenly (FR, EN) | описание обложки: длинное («Refondre ou créer … limites claires.») | короткое («Un process documenté … relecture humaine.») | вариант сокращения, ответ 3 |
+| Motion | — | — | отличий нет (паспорт в лабе уже Type, Année, Rôle, Outils) |
+
+Не из лабы, а общие правила данных (не отличия текста): нет `approval`, нет `unused`, нет `note`.
+Карточки: лаба показывает карточки со старыми текстами из данных сайта; правило «карточка берёт данные обложки» относится к новому генератору (шаг 4.3). В `next/` ни одного поля карточки нет.

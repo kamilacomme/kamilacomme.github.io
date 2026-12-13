@@ -12,12 +12,13 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
   The old values of `ratio`, `focus`, `headTop`, `minVisible` moved to `<id>.sources.json`, key `frame` of the image (the intended proportion and focus; the pixel crop is computed in step 4.3).
 - A variant is a word from the table below, never a number.
 - `follows: true` stays: it says "this block belongs to the one above" (a meaning, not a distance); the distance itself comes from the base.
+- No `approval` field. `sources.json` has no `unused` list.
 - Images are ids; the file, its crop and its measured size live in `<id>.sources.json`.
 
 ## Blocks
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |
-| `hero-reveal` | `title`, `titleLine2`, `description`, `tags`, `passport` (1–4 rows `label` + `value`), `image` (`alt`, `art`), `loop` | | `subtitle` → `description`; `facts` removed; title in two fields | jane, greenly, motion |
+| `hero-reveal` | `title`, `titleLine2`, `description` (at most 130 signs), `tags` (the most important first), `passport` (required: exactly four rows `label` + `value`, labels fixed), `image` (`alt`, `art`), `loop` | | `subtitle` → `description`; `facts` removed; title in two fields | jane, greenly, motion |
 | `chapter-menu` | none | | | jane, greenly, motion |
 | `lead` | `text`, `keys` (words in bold, the rest light italic) | | `span` removed | greenly |
 | `chapter-intro` | `text` | | `span` removed | jane, greenly, motion |
@@ -42,6 +43,13 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 | `logo-showcase` | `images` (`src`, `alt`, `caption`, `shape`: `vertical` / `horizontal` / `symbol`) | | `scale` → the base sizes a logo by its `shape` | jane |
 | `palette-swatches` | `swatches` (`name`, `role`, `hex`) | | `span` removed; the colours are the content (the client's palette) | jane |
 | `video` | `items` or (`href`, `poster`, `label`); items: `title`, `text`, `file`, `poster`, `label`, `caption` | `link` (poster, opens the page), `inline` (a file of the site), `loop` (silent square loops) | `mode` → `variant`; `ratio` follows the variant (16:9, 9:16, 1:1) | motion |
+
+## The cover and the card "Continuer à explorer" (Kamila, 13-12)
+- **Passport.** Required in every case, exactly four rows with fixed labels: FR `Type`, `Année`, `Rôle`, `Outils`; EN `Type`, `Year`, `Role`, `Tools` (no "Livrables"). Checked by `case-json-check.mjs`.
+- **The card takes everything from the cover of the case it points to:** the name (the first line of the title only, `title`), the description (`description`) and the tags. No separate card fields.
+- **Tags.** The cover shows all tags in one line, as many as fit. The card shows at most three, in the order of the data; the extra ones are hidden from the end. So in the data the tags stand by importance, the main one first.
+- **Length of the cover description: at most 130 signs.** Reason: the card text column is 304 px on 1440 and 3 lines is the limit; Jane FR (127 signs) fills 3 lines exactly, Greenly at 145 signs gave 4 (measured in the lab 13-12). Checked by `case-json-check.mjs`; a longer text is shortened, never cut by the layout.
+- **Nothing invisible in the data:** no `approval`, no `unused` in `sources.json`, no field that the page does not show (`AGENTS.md`, rule of cleanliness). Kept: `alt`, the labels of videos, the page title, the structure fields.
 
 Not carried over from the old base: `text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo` (only the `example` page used them).
 

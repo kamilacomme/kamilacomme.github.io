@@ -2,10 +2,6 @@
   "schemaVersion": 2,
   "id": "motion",
   "numbering": "chapters",
-  "approval": {
-    "en": true,
-    "fr": true
-  },
   "meta": {
     "pageTitle": {
       "fr": "Motion design — Kamila Comme",

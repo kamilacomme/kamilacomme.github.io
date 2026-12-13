@@ -43,8 +43,8 @@
     "en": "From messy Google Slides to a documented Claude workflow the whole team can take over."
    },
    "now": {
-    "fr": "Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.",
-    "en": "Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits."
+    "fr": "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
+    "en": "A documented process to rework or create a presentation, with human review."
    }
   },
   {
@@ -72,11 +72,11 @@
    }
   },
   {
-   "what": "обложка: паспорт, строка «Livrables»",
+   "what": "обложка: паспорт, строка «Outils»",
    "was": "—",
    "now": {
-    "fr": "Livrables : Workflow Claude, règles, blocs de mise en page, mode d’emploi",
-    "en": "Deliverables: Claude workflow, written rules, layout blocks, user guide"
+    "fr": "Outils : Claude Design, Google Slides, Apps Script, Notion",
+    "en": "Tools: Claude Design, Google Slides, Apps Script, Notion"
    }
   },
   {

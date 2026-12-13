@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'greenly', 'motion'];
 
-const VIEW_FIELDS = ['span', 'ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format', 'facts', 'subtitle'];
+const VIEW_FIELDS = ['span', 'ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format', 'facts', 'subtitle', 'approval'];
 // block types of the new base (next/base/catalog.md) and the variants each may name
 const TYPES = {
   'hero-reveal': [], lead: [], 'chapter-intro': [], text: [], subheading: [], callout: [], 'chapter-menu': [],
@@ -21,6 +21,7 @@ const TYPES = {
 const OLD_NAMES = ['text-6', 'columns-3', 'text-image', 'detail-grid', 'outcome-montage', 'carousel', 'label-columns', 'cards-photo'];
 const RAW = new Set(['code', 'prompt', 'src', 'file', 'href', 'hex', 'id', 'text_raw']);
 
+const DESC_MAX = 130; // Jane FR is 127 signs and fills 3 lines of the card on 1440 (measured in the lab 13-12)
 let bad = 0;
 const fail = (id, msg) => { bad++; console.log(`  ${id}: ${msg}`); };
 for (const id of ids) {
@@ -60,7 +61,9 @@ for (const id of ids) {
       walk(v, `${p}.${k}`, k, n.type || qt);
     }
   })(c, id, '', '');
-  for (const k of used) if (!(k in s.images) && !(k in (s.unused || {}))) fail(id, `image ${k} is not in ${id}.sources.json`);
+  for (const k of used) if (!(k in s.images)) fail(id, `image ${k} is not in ${id}.sources.json`);
+  if (s.unused) fail(id, 'sources.json has "unused": nothing that the page does not show stays in the data');
+  for (const k of Object.keys(s.images)) if (!used.has(k)) fail(id, `image ${k} is in sources.json but no block uses it`);
   // lab edits that must be gone / present
   const flat = JSON.stringify(c);
   const hero = c.chapters[0].blocks.find((b) => b.type === 'hero-reveal');
@@ -68,7 +71,12 @@ for (const id of ids) {
   else {
     if (!hero.titleLine2) fail(id, 'cover has no second title line');
     if (!hero.description) fail(id, 'cover has no description');
-    if (!hero.passport || hero.passport.length === 0 || hero.passport.length > 4) fail(id, 'passport must have 1 to 4 rows');
+    const PASS = { fr: ['Type', 'Année', 'Rôle', 'Outils'], en: ['Type', 'Year', 'Role', 'Tools'] };
+    if (!Array.isArray(hero.passport) || hero.passport.length !== 4) fail(id, 'the passport is required and has exactly four rows (Type, Année, Rôle, Outils)');
+    else for (const lang of ['fr', 'en']) hero.passport.forEach((r, i) => { if (r.label[lang] !== PASS[lang][i]) fail(id, `passport row ${i + 1} ${lang}: label "${r.label[lang]}", expected "${PASS[lang][i]}"`); if (!r.value || !r.value[lang]) fail(id, `passport row ${i + 1} ${lang}: no value`); });
+    // the cover description also stands in the card "Continuer à explorer" (3 lines at most on 1440): at most DESC_MAX signs
+    for (const lang of ['fr', 'en']) if (hero.description && hero.description[lang].length > DESC_MAX) fail(id, `cover description ${lang}: ${hero.description[lang].length} signs, the limit is ${DESC_MAX}`);
+    if (!Array.isArray(hero.tags) || hero.tags.length < 1) fail(id, 'the cover has no tags (the card takes the first three, the most important first)');
   }
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');

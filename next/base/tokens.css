@@ -187,6 +187,7 @@
   --type-body-case: none;
   --type-body-strong-weight: var(--p-weight-bold);
   --type-body-em-style: italic;
+  --type-body-label-weight: var(--p-weight-semibold);
   --type-body: var(--type-body-style) var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family);
   --type-ui-family: var(--p-font-text);
   --type-ui-size: var(--p-size-14);

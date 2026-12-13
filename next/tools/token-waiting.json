@@ -1,0 +1,330 @@
+{
+  "_note": "Tokens of tokens.css that no CSS of the base takes yet, with the block that will take each and its step (docs/rebuild-step-4.3a-proposals.md, section 5). token-usage-check.mjs fails when a token is unused and not listed, when a listed token is already used (remove the line), and when the listed block is already in the base (next/base/blocks/<block>/ or next/base/layout/<block>.css) but the token is still unused. The motion tokens of step 4.7 are not in tokens.json yet.",
+  "tokens": {
+    "--surface-panel": {
+      "block": "logo-showcase",
+      "step": "4.3в",
+      "what": "плашка логотипов"
+    },
+    "--p-color-neutral-200": {
+      "block": "logo-showcase",
+      "step": "4.3в",
+      "what": "плашка логотипов"
+    },
+    "--radius-case": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--p-radius-4": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-family": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-size": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-leading": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-weight": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-style": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-tracking": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption-case": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--type-caption": {
+      "block": "image-full",
+      "step": "4.3в",
+      "what": "фото: радиус и подпись"
+    },
+    "--gap-cover-title": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-family": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-size": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-leading": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-weight": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-style": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-tracking": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-case": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-line2-weight": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-line2-style": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-family": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-size": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-leading": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-weight": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-style": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-tracking": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc-case": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--type-cover-desc": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--p-size-48": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--p-leading-tight": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--p-leading-loose": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--gap-inner": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--gap-inner-x": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--p-space-half": {
+      "block": "hero-reveal",
+      "step": "4.3г",
+      "what": "обложка, паспорт, теги (плашки 4 / 8)"
+    },
+    "--line-active": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--line-active-width": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--radius-round": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--p-radius-round": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-family": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-size": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-leading": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-weight": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-style": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-tracking": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui-case": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-ui": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--p-leading-ui": {
+      "block": "ai-episode",
+      "step": "4.3г",
+      "what": "вкладки эпизодов ИИ, ползунок до/после"
+    },
+    "--type-code-family": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-size": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-leading": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-weight": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-style": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-tracking": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code-case": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--type-code": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--p-font-mono": {
+      "block": "prompt-anatomy",
+      "step": "4.3г",
+      "what": "текст промпта моноширинным"
+    },
+    "--nav-pill-light": {
+      "block": "nav",
+      "step": "4.3д",
+      "what": "навбар: пилюля и «Me recruter»"
+    },
+    "--action": {
+      "block": "nav",
+      "step": "4.3д",
+      "what": "навбар: пилюля и «Me recruter»"
+    },
+    "--p-color-pink-500": {
+      "block": "nav",
+      "step": "4.3д",
+      "what": "навбар: пилюля и «Me recruter»"
+    },
+    "--type-chapter-figure-weight": {
+      "block": "stat-grid",
+      "step": "4.5",
+      "what": "большая цифра 700"
+    },
+    "--type-body-strong-weight": {
+      "block": "two-columns",
+      "step": "4.5",
+      "what": "жирный и курсив в тексте кейса: в Jane не встречаются; уточнить на 4.5, где их берёт лаба"
+    },
+    "--type-body-em-style": {
+      "block": "two-columns",
+      "step": "4.5",
+      "what": "жирный и курсив в тексте кейса: в Jane не встречаются; уточнить на 4.5, где их берёт лаба"
+    }
+  }
+}

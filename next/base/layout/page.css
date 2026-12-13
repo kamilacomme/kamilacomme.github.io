@@ -5,3 +5,5 @@ body {
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
 }
+/* The page starts nav-space + gutter below the top: 96 from 500, 88 below (decision 13-12, deviation 2). */
+.kc-case { padding-top: calc(var(--nav-space) + var(--grid-gutter)); }

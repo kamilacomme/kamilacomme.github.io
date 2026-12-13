@@ -1,0 +1,10 @@
+/* Intro of a chapter: body 14/21, text-muted, text lane. */
+.kc-intro {
+  grid-column: var(--grid-lane-text);
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}

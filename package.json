@@ -23,7 +23,9 @@
     "content:build": "node scripts/content/build.mjs --site",
     "content:build:check": "node scripts/content/build.mjs --check",
     "test:ticket-contract": "node --test tests/phase-5/shared-ticket-validation.test.mjs && node scripts/content/build.mjs --check && playwright test --config tests/phase-5/playwright.config.cjs tests/phase-5/radius-check.spec.cjs",
-    "test:responsive": "node tests/phase-5/run-responsive-qa.mjs"
+    "test:responsive": "node tests/phase-5/run-responsive-qa.mjs",
+    "next:build": "node next/scripts/build.mjs",
+    "next:build:check": "node next/scripts/build.mjs --check"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

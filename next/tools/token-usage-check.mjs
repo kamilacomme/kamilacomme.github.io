@@ -52,9 +52,21 @@ const waitingRoles = roles.filter((r) => !usedRoles.has(r));
 const waitingPrimitives = primitives.filter((p) => !takenByUsedRole.has(p) && !baseUses.has(p));
 // Primitives that no role takes at all (only a block could take them directly).
 const noRole = waitingPrimitives.filter((p) => !takenByAnyRole.has(p));
+// Waiting list (step 4.3b): a token not taken yet must stand in next/tools/token-waiting.json with its block and step.
+const waitingPath = path.join(here, 'token-waiting.json');
+const waiting = fs.existsSync(waitingPath) ? JSON.parse(fs.readFileSync(waitingPath, 'utf8')).tokens : {};
+const blockThere = (b) => fs.existsSync(path.join(next, 'base', 'blocks', b)) || fs.existsSync(path.join(next, 'base', 'layout', `${b}.css`));
+const unused = [...waitingRoles, ...waitingPrimitives];
 if (blockFiles.length) {
-  for (const r of waitingRoles) errors.push(`dead role ${r}: no CSS of the base takes it`);
-  for (const p of waitingPrimitives) errors.push(`dead primitive ${p}: no role in use and no CSS of the base takes it`);
+  for (const n of unused) {
+    const w = waiting[n];
+    if (!w) errors.push(`dead token ${n}: no CSS of the base takes it and next/tools/token-waiting.json does not list it`);
+    else if (blockThere(w.block)) errors.push(`${n}: its block ${w.block} is in the base (step ${w.step}) but does not take it`);
+  }
+  for (const n of Object.keys(waiting)) {
+    if (!defs.has(n)) errors.push(`token-waiting.json lists ${n}, which tokens.css does not define (stale)`);
+    else if (!unused.includes(n)) errors.push(`token-waiting.json lists ${n}, which the base already takes: remove the line`);
+  }
 }
 
 for (const f of walk(next)) {
@@ -65,6 +77,12 @@ for (const f of walk(next)) {
 console.log(`token-usage-check: ${primitives.length} primitives, ${roles.length} roles (CSS variables of tokens.css); base CSS files ${baseFiles.length}, block CSS files ${blockFiles.length}`);
 console.log(`  roles taken by the base: ${roles.length - waitingRoles.length} of ${roles.length}`);
 console.log(`  primitives taken: ${primitives.length - waitingPrimitives.length} of ${primitives.length}; taken by no role at all: ${noRole.length ? noRole.join(' ') : 'none'}`);
+if (blockFiles.length) {
+  const by = {};
+  for (const n of unused) if (waiting[n]) (by[`${waiting[n].step} ${waiting[n].block}`] ||= []).push(n);
+  console.log(`  waiting for a block (token-waiting.json): ${unused.length}`);
+  for (const [k, v] of Object.entries(by).sort()) console.log(`    ${k}: ${v.length}`);
+}
 if (!blockFiles.length) {
   console.log(`  no block yet (step 4.3): ${waitingRoles.length} roles and ${waitingPrimitives.length} primitives wait for a block (an error from the first block on):`);
   console.log(`    roles: ${waitingRoles.join(' ')}`);

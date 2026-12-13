@@ -1,0 +1,24 @@
+/* Quote (catalogue 12-12): the whole media lane on every screen; source = label 12 caps, text-muted;
+   source → phrase gap-title; phrase display 56 / 40 / 32 italic 400, key words 700 normal.
+   Balanced lines below 1080 only, as in the lab (deviation 10). */
+.kc-quote { grid-column: var(--grid-lane-media); margin: 0; }
+.kc-quote-source {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-quote-text { margin: var(--gap-title) 0 0; }
+.kc-quote-text p {
+  margin: 0;
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  text-transform: var(--type-display-case);
+  color: var(--text-default);
+  text-wrap: balance;
+}
+.kc-quote-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }
+@media (min-width: bp(desktop)) {
+  .kc-quote-text p { text-wrap: wrap; }
+}

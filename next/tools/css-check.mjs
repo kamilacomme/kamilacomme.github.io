@@ -37,7 +37,10 @@ try {
   if (fs.readFileSync(tokensCss, 'utf8') !== buildCss(loadTokens())) { tokensOk = false; errors.push(`${rel(tokensCss)}: differs from a fresh build of tokens.json (edited by hand?)`); }
 } catch (e) { tokensOk = false; errors.push(String(e.message || e)); }
 
-const cssFiles = walk(next, '.css');
+// next/out holds built pages: their CSS is a copy of the base with breakpoints filled in (checked by next:build:check);
+// their HTML is checked below like every HTML of next/ (no style=, no <style>, no Google Fonts).
+const outDir = path.join(next, 'out');
+const cssFiles = walk(next, '.css').filter((f) => !f.startsWith(outDir + path.sep));
 let declarations = 0;
 for (const file of cssFiles) {
   const raw = fs.readFileSync(file, 'utf8');

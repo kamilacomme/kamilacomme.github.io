@@ -1,0 +1,21 @@
+/* Title of a chapter (catalogue 12-12, chapter title): number chapter-num, text-muted; number → name gap-caption;
+   name chapter 28/34 (24/1.2 below 630). Balanced lines as in the lab (deviation 10). A block, not flex: the trim needs it. */
+.kc-chapter-title {
+  grid-column: var(--grid-lane-text);
+  margin: 0;
+  font: var(--type-chapter);
+  letter-spacing: var(--type-chapter-tracking);
+  text-transform: var(--type-chapter-case);
+  color: var(--text-default);
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.kc-chapter-num {
+  display: block;
+  margin-bottom: var(--gap-caption);
+  font: var(--type-chapter-num);
+  letter-spacing: var(--type-chapter-num-tracking);
+  text-transform: var(--type-chapter-num-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}

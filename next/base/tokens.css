@@ -230,7 +230,7 @@
   --type-code-case: none;
   --type-code: var(--type-code-style) var(--type-code-weight) var(--type-code-size)/var(--type-code-leading) var(--type-code-family);
 }
-/* phone: ≥500: grid of 12 columns, margins 32, gutter 24; text lane columns 2–11. */
+/* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
 @media (min-width: 500px) {
   :root {
     --grid-columns: var(--p-grid-columns-12);
@@ -239,7 +239,7 @@
     --grid-lane-text: 2 / 12;
   }
 }
-/* compact: ≥630: tablet and desktop sizes and large gaps; below it the phone sizes. Text lane columns 3–10. */
+/* compact: <630: размеры и крупные отступы телефона. 500–629: полоса текста 10 колонок. */
 @media (min-width: 630px) {
   :root {
     --gap-cover-title: var(--p-space-3);
@@ -254,7 +254,7 @@
     --type-cover-desc-size: var(--p-size-20);
   }
 }
-/* desktop: ≥1080: grid of 960 in the centre, margins grow. */
+/* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
     --gap-cover-title: var(--p-space-4);

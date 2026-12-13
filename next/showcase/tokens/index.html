@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Токены базы кейсов · шаг 4.2</title>
+<link rel="stylesheet" href="../../base/tokens.css">
+<link rel="stylesheet" href="../../base/layout/page.css">
+<link rel="stylesheet" href="../../base/layout/grid.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="swatches.css">
+<script src="live.js" defer></script>
+</head>
+<body>
+<div class="grid-overlay kc-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<main class="kc-grid">
+<header class="kc-lane-text page-head">
+  <p class="t-label">Шаг 4.2 · сводная страница токенов</p>
+  <h1 class="t-chapter">Токены базы кейсов</h1>
+  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — сетка (кнопка ниже) и отступы. Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
+  <p class="t-body now">Окно: <strong data-live-width></strong> px · экран: <strong data-live-screen></strong> · колонок: <strong data-live="--grid-columns"></strong> · поле: <strong data-live-margin></strong> · гаттер: <strong data-live="--grid-gutter"></strong> · полоса текста: <strong data-live-lane></strong> px</p>
+  <p class="t-body"><button type="button" class="t-ui toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
+</header>
+
+<section class="kc-lane-text section" aria-labelledby="h-type">
+  <h2 class="t-chapter" id="h-type">1. Шкала текста</h2>
+  <p class="t-body intro">12 ролей. Одна роль = один размер и одна высота строки на данном экране. Figtree — крупное и заголовки, Inter — текст, моно — код.</p>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Обложка <code>cover</code></h3>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · ≥630: 48 · ниже: 32 · строка 1.1 · вес 700 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="cover"></span></p></header>
+  <div class="row-sample"><p class="t-cover" lang="fr">Trouve ta Jane<br><span class="t-cover-line2">une marque et son sac</span></p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Самый крупный <code>display</code></h3>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · ≥630: 40 · ниже: 32 · строка 1.2 · вес 400 курсив · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="display"></span></p></header>
+  <div class="row-sample"><p class="t-display" lang="fr">J’ai transformé des <strong>années de Google Slides hétérogènes</strong> en un <strong>workflow Claude documenté</strong> : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.</p><p class="t-display t-display--quote" lang="en">Make the physical compression <strong>subtle but unmistakable.</strong> The soft leather yields only at the <strong>two rock-contact zones.</strong></p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Глава <code>chapter</code></h3>
+  <p class="row-spec">Figtree · размер ≥630: 28 · ниже: 24 · строка ≥630: 34 · ниже: 1.2 · вес 600 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="chapter"></span></p></header>
+  <div class="row-sample"><p class="t-chapter" lang="fr">Campagne</p><p class="t-chapter t-chapter--figure" lang="fr">48 → 60+</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Подзаголовок <code>subheading</code></h3>
+  <p class="row-spec">Figtree · размер 20 · строка 26 · вес 600 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="subheading"></span></p></header>
+  <div class="row-sample"><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Номер главы <code>chapter-num</code></h3>
+  <p class="row-spec">Figtree · размер 14 · строка 18 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="chapter-num"></span></p></header>
+  <div class="row-sample"><p class="t-chapter-num">02</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Описание обложки <code>cover-desc</code></h3>
+  <p class="row-spec">Inter · размер ≥630: 20 · ниже: 16 · строка 1.5 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="cover-desc"></span></p></header>
+  <div class="row-sample"><p class="t-cover-desc" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Название пункта <code>item-title</code></h3>
+  <p class="row-spec">Inter · размер 16 · строка 22 · вес 600 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="item-title"></span></p></header>
+  <div class="row-sample"><p class="t-item-title" lang="fr">Le nom</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Текст <code>body</code></h3>
+  <p class="row-spec">Inter · размер 14 · строка 21 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="body"></span></p></header>
+  <div class="row-sample"><p class="t-body" lang="fr">Jane n’est pas une femme à trouver, mais une femme qui se trouve. Le nom parle à celles qui ne tiennent pas dans une seule définition et qui choisissent la leur.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Интерфейс <code>ui</code></h3>
+  <p class="row-spec">Inter · размер 14 · строка 1.3 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="ui"></span></p></header>
+  <div class="row-sample"><p class="t-ui" lang="fr">Sac et anses &nbsp;·&nbsp; Matière : le basalte &nbsp;·&nbsp; Visage et bijoux &nbsp;·&nbsp; Gravité et contact</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Подпись <code>caption</code></h3>
+  <p class="row-spec">Inter · размер 12 · строка 18 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="caption"></span></p></header>
+  <div class="row-sample"><p class="t-caption" lang="fr">De la liane à l’anse : portée parallèle ou entrelacée.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Метка <code>label</code></h3>
+  <p class="row-spec">Inter · размер 12 · строка 18 · вес 400 · капс · трекинг 0.04em</p>
+  <p class="row-live">сейчас: <span data-live-type="label"></span></p></header>
+  <div class="row-sample"><p class="t-label" lang="fr">Type &nbsp; Année &nbsp; Rôle &nbsp; Outils</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Код <code>code</code></h3>
+  <p class="row-spec">ui-monospace · размер 14 · строка 21 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="code"></span></p></header>
+  <div class="row-sample"><pre class="t-code" lang="fr">Type : 4 tailles, rien d’autre (42 / 24 / 20 / 18 pt)
+Graisse : 2 seulement, via la famille de police, jamais le bouton « gras »
+Contenu trop long : découper la slide, ne jamais réduire la police
+Texte source : repris tel quel, sans reformulation</pre></div>
+</article>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-space">
+  <h2 class="t-chapter" id="h-space">2. Отступы</h2>
+  <p class="t-body intro">Смысловые отступы на настоящих текстах; розовая полоса — сам отступ. Текст здесь обрезан по высоте букв, как в лабе, поэтому полоса = расстояние на глаз.</p>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-caption</code></h3><p class="row-spec">8 px · Подпись под фото/кодом; номер главы → название. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-caption"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-caption"></div><p class="t-caption" lang="fr">De la liane à l’anse : portée parallèle ou entrelacée.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-title</code></h3><p class="row-spec">16 px · Заголовок → свой текст; пункт → текст; метка → текст; глава → вступление. ≈0,57 em заголовка, минимум 16. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-title"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-subheading" lang="fr">Étude de lumière</p><div class="gap-band gap-band--gap-title"></div><p class="t-body" lang="fr">Pour la lumière, j’ai testé quatre géométries sur la même pièce. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-cover-title</code></h3><p class="row-spec">≥1080: 32 · ≥630: 24 · ниже: 16 px · Название обложки → описание: 32 ≥1080, 24 на 630–1079, 16 на &lt;630.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-cover-title"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-cover" lang="fr">Trouve ta Jane</p><div class="gap-band gap-band--gap-cover-title"></div><p class="t-cover-desc" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-photo</code></h3><p class="row-spec">24 px · Фото ↔ фото подряд (= гаттер). Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-photo"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-photo"></div><div class="demo-photo"><span class="t-caption">фото</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-list</code></h3><p class="row-spec">32 px · Заголовок → список/сетка; пункт ↔ пункт без линий; текст → выноска; заголовок главы → подзаголовок. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-list"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-chapter" lang="fr">Campagne</p><div class="gap-band gap-band--gap-list"></div><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-row</code></h3><p class="row-spec">16 px · Строка с линией: текст 16 · линия · 16. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-row"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr"><span class="t-label">Type</span> Projet personnel, concept de marque</p><hr class="demo-line"><div class="gap-band gap-band--gap-row"></div><p class="t-body" lang="fr"><span class="t-label">Année</span> Novembre 2026, 3 semaines</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-group</code></h3><p class="row-spec">48 px · Вступление → таблица пар. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-group"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">La version Google Slides livrée reposait sur un master template où seul le texte se modifie. Exemple du bloc « 3 cartes » : en vert, ce qui se modifie ; en bleu, ce qui se choisit dans le jeu validé ; en rouge, ce qui reste verrouillé.</p><div class="gap-band gap-band--gap-group"></div><p class="t-subheading" lang="fr">Libre, au choix ou verrouillé</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-block</code></h3><p class="row-spec">≥630: 64 · ниже: 48 px · Блок ↔ блок внутри раздела. 64 на ≥630, 48 на &lt;630.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-block"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente.</p><div class="gap-band gap-band--gap-block"></div><div class="demo-photo"><span class="t-caption">фото</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-section</code></h3><p class="row-spec">≥630: 128 · ниже: 80 px · Перед подзаголовком раздела, большим текстом 56, блоком с заголовком 20. 128 на ≥630, 80 на &lt;630.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-section"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-section"></div><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-chapter</code></h3><p class="row-spec">≥630: 192 · ниже: 128 px · Глава ↔ глава, обложка → глава 01. 192 на ≥630, 128 на &lt;630.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-chapter"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.</p><div class="gap-band gap-band--gap-chapter"></div><p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">Campagne</p></div>
+</article>
+  <h3 class="t-subheading sub">Шаг 8: примитивы</h3>
+  <ul class="scale">
+<li class="scale-item"><span class="scale-bar scale-bar--1"></span><span class="t-caption">8 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--2"></span><span class="t-caption">16 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--3"></span><span class="t-caption">24 · Гаттер.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--4"></span><span class="t-caption">32 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--5"></span><span class="t-caption">40 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--6"></span><span class="t-caption">48 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--8"></span><span class="t-caption">64 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--10"></span><span class="t-caption">80 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--12"></span><span class="t-caption">96 · В кейсах сейчас не используется.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--16"></span><span class="t-caption">128 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--24"></span><span class="t-caption">192 · Нужно ДОБАВИТЬ в базу сайта (сейчас calc(8*24)).</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--half"></span><span class="t-caption">4 · Внутри мелких элементов интерфейса.</span></li>
+  </ul>
+</section>
+
+<section class="kc-lane-media section" aria-labelledby="h-color">
+  <h2 class="t-chapter" id="h-color">3. Цвета</h2>
+  <p class="t-body intro">Примитивы (палитра) и смысловые роли (что из палитры берёт блок). Блоки берут только роли.</p>
+  <h3 class="t-subheading sub">Роли</h3>
+  <ul class="swatches">
+<li class="swatch"><span class="swatch-chip swatch-chip--role-text-default"></span><span class="t-item-title">text-default</span><span class="t-caption">→ neutral-900 #222022 · Заголовки, названия пунктов, выноска, значения таблиц.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-text-muted"></span><span class="t-item-title">text-muted</span><span class="t-caption">→ neutral-800 #5c575c · Текст глав, описание обложки, подписи, метки капсом, номер главы.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-page"></span><span class="t-item-title">surface-page</span><span class="t-caption">→ white #ffffff · Фон страницы кейса.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel"></span><span class="t-item-title">surface-panel</span><span class="t-caption">→ neutral-200 #f6f4f6 · Плашки (code-box, stat-grid, stat-bars, logo-showcase), фон кадров логотипов.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel-pink"></span><span class="t-item-title">surface-panel-pink</span><span class="t-caption">→ pink-200 #ffebfd · Вторая допустимая плашка. Нужна причина в кейсе, иначе серая.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel-blue"></span><span class="t-item-title">surface-panel-blue</span><span class="t-caption">→ blue-200 #e1f5ff · Третья допустимая плашка. Нужна причина в кейсе, иначе серая.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-subtle"></span><span class="t-item-title">line-subtle</span><span class="t-caption">→ neutral-400 #e6e0e6 · Все тонкие линии 1px: строки таблиц, пункты слева/справа, паспорт, вкладки, Prompt.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-callout"></span><span class="t-item-title">line-callout</span><span class="t-caption">→ neutral-800 #5c575c · Линия 2px слева у выноски (callout). Других толстых линий нет.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-active"></span><span class="t-item-title">line-active</span><span class="t-caption">→ neutral-900 #222022 · Активная вкладка эпизода ИИ, 1px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-action"></span><span class="t-item-title">action</span><span class="t-caption">→ pink-500 #fdb4f5 · Заливка «Me recruter», кольцо фокуса. Текст на нём text-default (10,04:1).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-light"></span><span class="t-item-title">nav-pill-light</span><span class="t-caption">→ neutral-200 #f6f4f6 · Пилюля навбара над белым фоном, без обводки.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-dark"></span><span class="t-item-title">nav-pill-dark</span><span class="t-caption">→ neutral-900 #222022 · Пилюля навбара над чёрным фоном (главная).</span></li>
+  </ul>
+  <h3 class="t-subheading sub">Примитивы</h3>
+  <ul class="swatches">
+<li class="swatch"><span class="swatch-chip swatch-chip--white"></span><span class="t-item-title">white</span><span class="t-caption">#ffffff · Фон страницы кейса.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-200"></span><span class="t-item-title">neutral-200</span><span class="t-caption">#f6f4f6 · Плашки кейса, пилюля навбара на белом фоне, панель обложки.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-300"></span><span class="t-item-title">neutral-300</span><span class="t-caption">#f2eef2 · Только главная (панель билета). На кейсах не используется.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-400"></span><span class="t-item-title">neutral-400</span><span class="t-caption">#e6e0e6 · Единственная тонкая серая линия 1px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-700"></span><span class="t-item-title">neutral-700</span><span class="t-caption">#9e9a9e · Только линии и заливки, НИКОГДА текст (контраст ниже 4,5:1).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-800"></span><span class="t-item-title">neutral-800</span><span class="t-caption">#5c575c · Второстепенный текст (7,06:1 на белом), линия выноски 2px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-900"></span><span class="t-item-title">neutral-900</span><span class="t-caption">#222022 · Основной текст и основной тёмный (16,18:1 на белом).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-200"></span><span class="t-item-title">pink-200</span><span class="t-caption">#ffebfd · Разрешённая цветная плашка. В трёх кейсах сейчас не используется.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-500"></span><span class="t-item-title">pink-500</span><span class="t-caption">#fdb4f5 · Кнопка «Me recruter» и фокус. Единственный акцент на экране.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-800"></span><span class="t-item-title">pink-800</span><span class="t-caption">#821c78 · Розовый, когда он должен быть текстом (8,80:1).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--blue-200"></span><span class="t-item-title">blue-200</span><span class="t-caption">#e1f5ff · Разрешённая цветная плашка. В трёх кейсах сейчас не используется.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--lemon-200"></span><span class="t-item-title">lemon-200</span><span class="t-caption">#f8fee7 · На плашках кейсов НЕ используется (решение Камилы 10-12).</span></li>
+  </ul>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-line">
+  <h2 class="t-chapter" id="h-line">4. Линии</h2>
+  <p class="t-body intro">Одна тонкая серая линия 1 px; выноска — 2 px слева; активная вкладка — 1 px тёмная.</p>
+  <h3 class="t-subheading sub">Паспорт: <code>line-subtle</code> 1 px</h3>
+  <dl class="passport">
+    <div class="passport-row"><dt class="t-label" lang="fr">Type</dt><dd class="t-body" lang="fr">Projet personnel, concept de marque</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Année</dt><dd class="t-body" lang="fr">Novembre 2026, 3 semaines</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Rôle</dt><dd class="t-body" lang="fr">Direction artistique, design produit</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Outils</dt><dd class="t-body" lang="fr">ChatGPT, Nano Banana, Photoshop</dd></div>
+  </dl>
+  <h3 class="t-subheading sub">Выноска: <code>line-callout</code> 2 px</h3>
+  <p class="t-body callout" lang="fr"><strong>Prochaines étapes :</strong> Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.</p>
+  <h3 class="t-subheading sub">Вкладки: <code>line-active</code> 1 px</h3>
+  <p class="tabs" lang="fr"><span class="t-ui tab tab--active">Sac et anses</span><span class="t-ui tab">Matière : le basalte</span><span class="t-ui tab">Visage et bijoux</span><span class="t-ui tab">Gravité et contact</span></p>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-radius">
+  <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
+  <ul class="radius-list">
+    <li class="radius-item"><span class="radius-box radius-box--case"><span class="t-label tag" lang="fr">IA générative</span></span><span class="t-caption"><code>radius-case</code> 4 · Везде на кейсах: фото, плашки, теги, кнопки, пилюля навбара, Sommaire. Других радиусов на кейсах нет.</span></li>
+    <li class="radius-item"><span class="radius-box radius-box--ticket"></span><span class="t-caption"><code>radius-ticket</code> 8 · Только билет проекта на главной.</span></li>
+    <li class="radius-item"><span class="radius-box radius-box--round"></span><span class="t-caption"><code>radius-round</code> 50% · Круглые кнопки (play, ползунок до/после).</span></li>
+  </ul>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-grid">
+  <h2 class="t-chapter" id="h-grid">6. Сетка и брейкпоинты</h2>
+  <p class="t-body intro">По ширине окна. Тач-планшет до 1366 по ширине ≥1080 получает десктопную раскладку (блок TABWIDE, 12-12). В новой базе раскладка зависит только от ширины окна, поэтому горизонтальный тач-планшет 1180 и 1366 получает десктоп сам, без отдельного правила.</p>
+  <ul class="bps">
+<li class="bp" data-bp="500" data-bp-name="phone"><span class="t-item-title">500 <code>phone</code></span> <span class="t-body">&lt;500: сетка 4 колонки, поля 16, всё в 1 колонку.</span></li>
+<li class="bp" data-bp="630" data-bp-name="compact"><span class="t-item-title">630 <code>compact</code></span> <span class="t-body">&lt;630: размеры и крупные отступы телефона. 500–629: полоса текста 10 колонок.</span></li>
+<li class="bp" data-bp="740" data-bp-name="two-col"><span class="t-item-title">740 <code>two-col</code></span> <span class="t-body">≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок.</span></li>
+<li class="bp" data-bp="1000" data-bp-name="ai"><span class="t-item-title">1000 <code>ai</code></span> <span class="t-body">≥1000: эпизод ИИ — текст 4 колонки слева, фото справа.</span></li>
+<li class="bp" data-bp="1080" data-bp-name="desktop"><span class="t-item-title">1080 <code>desktop</code></span> <span class="t-body">≥1080: сетка 960 по центру.</span></li>
+  </ul>
+  <h3 class="t-subheading sub">Шрифты: свои файлы, без Google</h3>
+  <ul class="fonts">
+<li class="t-body"><span class="font-sample font-sample--figtree-normal" lang="fr">Figtree romain — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">figtree-latin-wght-normal.woff2, 20 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--figtree-italic" lang="fr">Figtree italique — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">figtree-latin-wght-italic.woff2, 20 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--inter-normal" lang="fr">Inter romain — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">inter-latin-wght-normal.woff2, 47 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--inter-italic" lang="fr">Inter italique — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">inter-latin-wght-italic.woff2, 50 КБ</span></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

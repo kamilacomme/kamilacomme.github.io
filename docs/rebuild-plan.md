@@ -1,0 +1,459 @@
+# План чистого переноса кейсов Jane, Greenly, Motion (этап 4)
+
+Статус: **принят Камилой 13-12** (вторая редакция с правками Камилы от 13-12). Записан в шаге 4.0; код ещё не написан.
+Копия: папка «Cases and Jane» на Маке (правило 21).
+
+## Зачем
+
+Портфолио переделывается примерно раз в полгода. Сейчас вид кейсов живёт в трёх местах сразу: в стилях сайта (старая версия), в лабе (правильная версия, но заплатками поверх сайта: 333 `!important`, тексты подменяются кодом) и в самих JSON кейсов (номера колонок, пропорции, цвета плашек). Поэтому одна правка вида требует правок в каждом кейсе.
+
+Цель: одна общая база (токены и блоки). Страница проекта = только содержание: тексты, картинки, выбор блоков. Правка шрифта, цвета, радиуса, отступа или вида блока делается в одном файле базы, и все кейсы меняются сами.
+
+Это новый сайт с нуля: проверки старого сайта (230 хэшей, матрица 492 точки, релизный прогон в Linux-лабе) для него не критерий.
+
+Эталон вида: лаба (`artifacts/responsive-lab/`, ветка `lab-archive`, коммит a74be87). Эталон чисел: «каталог блоков и токены 12-12.md» и «tokens каталог 12-12.json». `DESIGN.md` и `styles/case-tokens.css` — старая версия, их заменяем.
+
+## Решения Камилы (13-12)
+1. Подвал на страницах кейсов: нет совсем (ни контакта, ни ссылок).
+2. Пробная страница: Jane.
+3. `example` в новой ветке не собирается.
+4. Палитра Jane остаётся в JSON как содержание (цвета клиента, не сайта).
+5. Основа: свой генератор, переписанный начисто (Astro не сравниваем).
+6. Правило коммитов в `~/.claude/CLAUDE.md`: вариант (а) — для ветки `rebuild/cases` добавляется исключение «приёмка из docs/rebuild-plan.md» (строку одобряет Камила).
+7. Теги Greenly: 5, как в лабе.
+8. Фото световых схем: как в лабе — исходник 2528×1696, пропорция 1,49, не обрезать до ровно 3:2.
+
+**Общее правило переноса:** где лаба принята Камилой, переносим как в лабе, без своих исправлений. Если видно расхождение или проблему — показать Камиле, но не менять самому.
+
+---
+
+## 1. Инвентаризация: что есть в лабе и нет на сайте
+
+### 1.1 Тексты и содержание
+Лаба меняет тексты кодом после загрузки, в `content/cases/*.json` их нет. Полный список — в приложении: часть А (47 дословных замен абзацев, FR 23 + EN 24), часть Б (обложки, теги, ключевые слова, вступления), часть В (что лаба делает кодом: паспорт, выноска из последнего пункта, подпись кода, большой текст), часть Г (картинки), часть Д (типографика — правило сборки, в JSON не пишется).
+
+Кратко:
+- **Jane:** вторая строка названия и новое описание; тег «IA générative»; большой текст убран; паспорт из 4 строк; Bilan без «Compétences», «Prochaines étapes» → выноска, список 2×2; сокращены 6 абзацев, новое вступление «Anatomie»; кулон и печать 3:4, новое фото световых схем, «Anatomie» 4:5.
+- **Greenly:** новое описание; паспорт; большой текст перенесён в «Blocs», первая фраза убрана, ключевые слова жирным; сокращены 8 абзацев, 3 вступления, один пункт; подпись кода экспорта в одну строку.
+- **Motion:** вторая строка названия и новое описание; паспорт; «sous After Effects» убрано; сокращены вступления; подписи петель «D-Lab · 10 s», «Mon marché · 10 s».
+
+### 1.2 Вид и раскладка (в лабе новое, на сайте старое)
+- Токены каталога: шкала текста 56/28/20/16/14/12 по ролям, отступы 8…192 (192 добавить в базу, 96 в кейсах не используется), граница компактного экрана 630, радиус 4, метка везде 12/18 (сейчас у тегов и Avant/Après 12/20).
+- Сетка: десктоп 960 по центру, полосы текста 632 / 8 / 10 / 4 колонки, брейкпоинты 500, 630, 740, 1000, 1080.
+- Горизонтальный тач-планшет (1180, 1366) получает десктопную раскладку.
+- Обрезка текста по высоте букв (`text-box: trim`), отступ задаётся один раз верхним отступом следующего блока. Первый блок после вступления главы = 64 (телефон 48).
+- Линии только в разрешённых местах; выноска с линией 2px; таблица пар с одной линией.
+- Блоки в новом виде: обложка с паспортом, эпизоды ИИ (вариант 2), анатомия промпта 6/6 → 7/5 → 8/4, пара вертикальных видео на одной высоте, логотипы 37/70/13 в кадре 16:7, StatBars и StatGrid в общей базе (сейчас стили только у Greenly), нумерация «1.» в строке названия.
+- Выбор видео обложки по ширине 500 (на сайте 1100).
+- У Greenly сейчас боковое меню (`split`), в лабе у всех трёх док. Переносим только док.
+
+### 1.3 Навбар и док
+- Навбар-пилюля «Projets | лого | EN + Me recruter», прячется при прокрутке вниз. Камилой не принят окончательно: переносим как один общий компонент базы, чтобы смена дизайна была в одном месте.
+- Док «6»: линия 2px внизу, язычок с номером главы, Sommaire с главы 01, Esc закрывает.
+
+### 1.4 Движение (вариант D, принят 13-12; сводка правил, раздел 10)
+- Jane: маска слева направо (лианы, 2 фото Bilan: лес, сумка на каблуке), медленный отъезд первого большого фото кампании (из 1,15), по очереди палитра и пункты Bilan, увеличение при наведении (кулон, печать, 2 фото с сумкой).
+- Greenly: полосы 6 h / 1 h заполняются, плитки результатов выскакивают, по очереди «Ce qui entre», «Le problème», слайды-блоки; первый слайдер до/после один раз качается (касание останавливает).
+- Motion: ничего нового.
+- Крупный текст идёт за скроллом в обе стороны. Без сдвига раскладки, один раз, первый экран не прячется; при «уменьшить движение», печати и без скрипта всё видно сразу.
+
+### 1.5 Что не переносим
+`support.js`, `x-dc`, встроенные `style`, код лабы (`index.html`, `lab-motion.js`, патчи), `!important`, старые стили кейсов, боковое меню `split`, подвал, главная, блоки только из `example` (`text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo`), шрифты с Google.
+
+### 1.6 Что сейчас в JSON кейсов, но относится к виду (убираем)
+| Поле | Пример | Куда уходит |
+|---|---|---|
+| `span` (колонки, 30+ мест) | `"span": 6`, `10`, `12` | правило блока в базе |
+| `ratio`, `ratioMobile` | `"1:1"`, `"4:5"` | обрезка в файле картинок (`<id>.sources.json`), пропорция берётся из самого файла |
+| `focus`, `headTop`, `minVisible` | точки кадрирования | туда же, к картинке |
+| `scale` у логотипов | 0.65 / 1.1 / 0.35 | правило блока «логотипы» (37/70/13 по виду логотипа) |
+| `tone` плашек | neutral / blue / pink | база (цвет плашки решает блок) |
+| `layout`, `side`, `grid`, `mobile`, `mode` | `"wide"`, `"left"` | именованный вариант блока из каталога (слово, не число) или правило базы |
+| `layout` в `content/cases.json` и `id === 'greenly'` в сборке | | убирается, у всех один вид |
+
+Остаются в JSON как содержание: тексты FR/EN, файлы картинок и видео с подписями, выбор блоков, их порядок, имя варианта из каталога, цифры данных (6 h, 1 h, min/max шкалы), цвета палитры бренда Jane.
+
+### 1.7 Новые имена типов блоков (каталог, раздел 9, пункт 7)
+| Было | Предлагаю | Почему |
+|---|---|---|
+| `text-6` | `text` | осталось от сетки 6 колонок, сейчас блок 8 колонок |
+| `columns-3` | `principles-list` с `"variant": "process"` | это строки «слева/справа», как у короткого списка пунктов, а не колонки |
+
+Новые имена пишутся в новый JSON сразу (шаг 4.1); каталог и `docs/case-components.md` обновляются в том же шаге.
+
+---
+
+## 2. Основа: свой генератор (решение Камилы)
+
+Новый генератор пишется начисто рядом со старым; старый код кейсов не правим. В новом коде запрещены встроенные стили и `!important` (проверка падает); один блок = одна папка.
+
+Выкладка остаётся как сейчас: GitHub Pages отдаёт готовые файлы из корня `main`, без сборки. Смена способа выкладки (сборка на GitHub, другая папка) — отдельное внешнее изменение, делать его можно только с согласия Камилы; в этот план оно не входит.
+
+---
+
+## 3. Где живёт общая база и куда пишет новый генератор
+
+### 3.1 Конфликт путей и как его решаем
+Старый и новый генератор хотят писать в одни папки `cases/<id>/`, `en/cases/<id>/` и читать один `content/cases/<id>.json`. Если менять их сразу, старые страницы и `content:build:check` сломаются с первого шага.
+
+Поэтому до шага 4.9б всё новое живёт во временной папке `next/`:
+```
+next/
+  base/
+    tokens.json          единственный источник чисел: примитивы (цвета, шрифты, шаг 8)
+                         и смысловые роли (текст 14/21, глава 28/34, отступ «блок» 64/48…)
+    tokens.css           собирается из tokens.json, руками не правится
+    fonts/               свои woff2 Figtree и Inter, одна загрузка
+    layout/              сетка, полосы текста, брейкпоинты, навбар, док
+    blocks/<блок>/       разметка (render.mjs) + стиль (style.css) + при нужде поведение и движение
+    motion.css, motion.js  общий набор приёмов: маска, отъезд, по очереди, увеличение, заполнение
+    catalog.md           список блоков и их вариантов
+  content/cases/<id>.json          только содержание (новые тексты, без полей вида)
+  content/cases/<id>.sources.json  исходники картинок и их обрезка
+  scripts/               новый генератор
+  out/cases/<id>/, out/en/cases/<id>/   собранные страницы
+```
+
+- Старые `content/cases/*.json`, `cases/*/` и старый генератор до 4.9б **не меняются**; `content:build:check` проверяет только их и остаётся зелёным.
+- У новых страниц своя проверка `next:build:check` (две сборки подряд дают одинаковые файлы).
+- Смотреть: `http://IP-Мака:8000/next/out/cases/jane/` рядом с лабой.
+- Генератор пишет адреса картинок и стилей так, чтобы те же страницы без правок работали и в `next/out/`, и в корне.
+- Шаг 4.9б (переключение): `next/base` → `base/`, `next/content/cases` заменяет `content/cases`, вывод в `cases/<id>/` и `en/cases/<id>/`, старые части сборки кейсов отключаются, `next:build:check` становится главной проверкой сборки, папка `next/` исчезает. Адреса прежние: `/cases/jane/`, `/en/cases/jane/` и т. д.
+
+### 3.2 Правила базы
+- Стили блоков только через смысловые токены. Число в пикселях или цвет вне `tokens.css` — ошибка проверки.
+- Вид блока (например, фото 8 / 12 колонок / во всю ширину) — одна строка в `blocks/<блок>/style.css`. JSON выбирает только имя варианта (`"variant": "detail"`), без чисел.
+- Движение: общие приёмы по типу блока (палитра — «по очереди», полосы — «заполнение»); для отдельного фото JSON может назвать приём словом (`"accent": "mask"`), без длительностей.
+- Сборка соединяет нужные стили в один файл на страницу (сейчас кейс грузит 22 файла стилей).
+
+**Новый проект:** папка с картинками → `<id>.sources.json` → `npm run case:images` → `content/cases/<id>.json` из блоков каталога → `npm run case:build` → проверки. Ни одной строки CSS. Новый блок — только с согласия Камилы, сразу в `base/blocks/` и в каталог (этап 5 общего плана).
+
+---
+
+## 4. Пробная страница с замером (до остальных)
+
+Пробная — **Jane**: самая тяжёлая (17 видов блоков, много фото, эпизоды ИИ, анатомия, больше всего анимаций). Если пройдёт Jane, Greenly и Motion — в основном повторение.
+
+Замер до переноса остальных (шаг 4.4, без движения):
+1. Совпадение с лабой: положение и размер каждого блока на 1440, 1920, 1180-тач, 1366-тач, 744, 600, 390, FR и EN; расхождение не больше 1 px. Видимый текст совпадает с лабой 1:1.
+2. Скорость (Lighthouse, телефонный профиль, 3 прогона, медиана): LCP ≤ 2,5 с, CLS ≤ 0,1; для сравнения тот же замер нынешней `cases/jane/` на `main`.
+3. Отклик: INP ≤ 200 мс на вкладках эпизодов, доке, слайдере до/после, Prompt (замер событий в браузере, 3 прогона).
+4. Проверки лабы как тесты (раздел 6) — зелёные.
+5. Камила смотрит Jane на iPhone и iPad рядом с лабой.
+
+Стоп-точка: если что-то из 1–4 не проходит, останавливаюсь и показываю, остальные кейсы не трогаю.
+
+**Повторный замер после движения (шаг 4.8).** Замер 4.4 идёт без анимаций, а в Jane первое большое фото кампании отъезжает из 1,15 (может влиять на LCP). После 4.7 повторяю пункты 2 и 3 на трёх кейсах с включённым движением и отдельно проверяю, что при «уменьшить движение» всё видно сразу.
+
+---
+
+## 5. Этапы
+
+Работа в ветке `rebuild/cases` от `main`. `main` не трогается до этапа 7 общего плана. Каждый шаг — отдельные коммиты; откат шага = `git revert` его коммитов, ветка остаётся. Между шагами только быстрые проверки (правило Камилы 1), полный прогон — один раз в конце. После каждого шага отчёт в `docs/` и копия в папке «Cases and Jane» на Маке (правило 21).
+
+| № | Что получится | Как проверить глазами | Откат |
+|---|---|---|---|
+| 4.0 | Ветка `rebuild/cases`; этот план в `docs/rebuild-plan.md`; новый короткий `AGENTS.md` (раздел 5.1) | прочитать `AGENTS.md` простыми словами | удалить ветку (только с согласия) |
+| 4.1 | Новые JSON в `next/content/cases/`: все правки приложения (части А–Г) FR/EN, как в лабе; новые имена типов (1.7); поля вида из 1.6 убраны; фото световых схем 2528×1696 и пара кулон/печать 3:4 через `sources.json`; каталог и `docs/case-components.md` с новыми именами | таблица «было в JSON → стало (как в лабе)» FR и EN; автосверка видимого текста лабы и нового JSON | revert 1 коммита на кейс |
+| 4.2 | `next/base/tokens.json` → `tokens.css`, свои шрифты, сетка | одна сводная страница токенов на наших текстах (шкала, отступы, цвета, линии) | revert |
+| 4.3 | Новый генератор + блоки Jane + навбар и док, **пробная Jane** в `next/out/` | Jane на Маке и на iPhone/iPad рядом с лабой | revert; старые страницы не тронуты |
+| 4.4 | Замер раздела 4 без движения, отчёт с цифрами | Камила решает: продолжать или поправить | — |
+| 4.5 | Greenly (новые блоки: колонки, трек, код, таблицы, StatBars/StatGrid) | Greenly рядом с лабой, FR/EN | revert |
+| 4.6 | Motion (видео, пара вертикальных видео на одной высоте) | Motion рядом с лабой | revert |
+| 4.7 | Движение заново по разделу 10 сводки | на телефоне и компьютере; «уменьшить движение» на iPhone/Mac — всё видно сразу | revert одного коммита |
+| 4.8 | Повторный замер скорости и отклика с движением (раздел 4) | отчёт с цифрами до и после движения | — |
+| 4.9а | Документы: `DESIGN.md` переписан под токены каталога и новое правило о движении (вместо «только карусель»); каталог, `docs/case-components.md`, этот план обновлены по факту | прочитать простыми словами | revert |
+| 4.9б | Переключение из `next/` (раздел 3.1): база и новые JSON на свои места, новый генератор пишет в `cases/<id>/` и `en/cases/<id>/`, `next/` исчезает | 3 кейса открываются по прежним адресам, FR и EN, вид как в `next/out/` | revert одного коммита |
+| 4.9в | Старый код кейсов убран группами, по коммиту на группу (`case-*.css`, `scripts/case/*`, старые части сборки); `example` не собирается. Перед удалением каждой группы — поиск ссылок на неё в коде, тестах, `package.json`, генераторе и собранных страницах | ссылки 3 кейсов открываются, ничего не пропало | revert группы |
+| 4.10 | Приёмка отдельной сессией (раздел 7) | отчёт простыми словами | — |
+
+### 5.1 Новый короткий `AGENTS.md` в ветке `rebuild/cases`
+Заменяет старый в этой ветке; старый остаётся в `main` и в истории git.
+- Остаётся: правила безопасности git — `main` не трогать и не сливать без разрешения Камилы, без force push и reset, метка старой версии сайта перед запуском, коммитить только нужные файлы, ключи и личные данные не коммитить.
+- Новое: запреты — `!important`, `style=` в разметке, `support.js`, `x-dc`, код лабы, числа и цвета вне токенов, поля вида в JSON кейсов.
+- Новое: приёмка — раздел 7 этого плана.
+- Новое: где лаба принята Камилой, переносить как в лабе; расхождение показать, не исправлять самому.
+- Остаются правила Камилы для кейсов: роли текста, длина текста по контейнеру, обрезка фото, тон текстов и запрещённые слова, настоящие коды выхода в отчётах, хранение вне чата (правило 21).
+- Убирается: 230 хэшей, матрица 492 точки, релизный прогон в Linux-лабе, `_foundation`, таблица старых файлов.
+
+---
+
+## 6. Проверки лабы как тесты сайта
+
+| Проверка лабы | Тест сайта | Как |
+|---|---|---|
+| `__spec`, `__audit` | расстояния против таблицы каталога; внутри меньше, чем снаружи | браузер, все кейсы, 7 ширин |
+| `__gaps` P1–P7 | иерархия отступов (большой отступ только перед заголовком, родитель ближе к детям, P6: фото ≤ 85 % окна, P7: 64/48 после вступления) | браузер |
+| `__self`, `roles-check` | размеры только из шкалы, одна роль = один размер и одна высота строки, «заголовок крупнее текста под ним» | браузер |
+| `__labels` | метка → свой текст 16 | браузер |
+| `__lines` | линии только в разрешённых местах | браузер |
+| `__hang` | висящие слова 1–2 буквы, рваные строки < 66 % | браузер, FR/EN |
+| `__tokens` | (а) в CSS базы нет чисел и цветов вне `tokens.css`, нет `!important`; (б) в собранных страницах нет `style=`; (в) вычисленные цвета и отступы на странице только из токенов | файлы + браузер |
+| `__dup`, `__ph` | повторы, плейсхолдеры, прямые апострофы, запрещённые слова | по JSON, без браузера |
+| `__snap` / `__diff` | снимок раскладки 3 кейсов из лабы как эталон, сравнение с новыми страницами | браузер; эталон записывается один раз с одобрения Камилы |
+| новое | JSON кейса не содержит полей вида (`span`, `ratio`, `scale`, `tone`, `side`, `layout` …) | схема данных |
+| новое | «правка базы»: временно меняем шрифт, цвет, радиус и ширину фото в базе, собираем, проверяем, что 3 кейса изменились именно в этом, а остальная раскладка совпала со снимком | сборка + браузер |
+| новое | `next:build:check`: две сборки подряд дают одинаковые файлы | без браузера |
+
+Проверки идут с выключенным движением (иначе меряют середину анимации). Каждый отчёт — с настоящим кодом выхода и числами (правило 17).
+
+---
+
+## 7. Приёмка этапа 4 (делает отдельная сессия)
+
+1. Правка шрифта, цвета, радиуса или ширины фото в одном файле базы меняет все 3 кейса; остальная раскладка не сдвигается (тест «правка базы» + глазами на одной сводной странице).
+2. В JSON кейсов нет размеров, цветов сайта, колонок (тест схемы).
+3. Нет `support.js`, `x-dc`, `style=`, `!important`, кода лабы (поиск по ветке).
+4. С включённым движением: LCP ≤ 2,5 с, CLS ≤ 0,1 (Lighthouse, медиана 3 прогонов, телефон), INP ≤ 200 мс (замер событий). Это лабораторные цифры, не данные реальных посетителей.
+5. Совпадение с лабой: 3 кейса × FR/EN × 1440, 1920, 1180-тач, 1366-тач, 744, 600, 390.
+6. Камила смотрит на настоящих iPhone и iPad; системное «уменьшить движение» включено — всё видно сразу, ничего не двигается.
+7. Проверки нового сайта зелёные: проверка данных, `next:build:check` (после 4.9б — проверка сборки), тесты раздела 6. Полный прогон — один раз после одобрения Камилы, перед словом «вливай в main».
+
+Старые тесты (230 хэшей, матрица 492, главная, Lighthouse старых страниц) в приёмку этапа 4 не входят; что с ними делать — вопрос этапа 7.
+
+---
+
+# Приложение: тексты и содержание из лабы
+
+Источник: `artifacts/responsive-lab/index.html` (ветка `lab-archive`, a74be87), сверено с кодом лабы и `content/cases/*.json` на `main` (13-12). Переносится как в лабе (общее правило Камилы).
+
+## А. Дословные замены абзацев (словарь TEXTS лабы): 47, FR 23 + EN 24
+Замена по полному совпадению абзаца.
+
+### FR · greenly · 8 замен
+**1. было:** Le design system décrivait la marque, mais pas comment composer une slide. Je l’ai écrit : tailles de texte, palette et icônes fermées, aucun filet décoratif, slides trop denses découpées, texte d’origine intact, lignes alignées dans les comparatifs. Avec ces règles, j’ai ensuite construit les blocs récurrents, de la couverture à la clôture.
+
+**стало:** J’ai donc écrit ces règles en six points, puis construit les blocs récurrents.
+
+**2. было:** Voici le workflow, du design system jusqu’à l’export, avec une relecture humaine au milieu. Claude produit, je relis chaque slide et je corrige avant l’export. Quand une erreur revient, j’en fais une nouvelle règle écrite, comme ça je ne corrige pas deux fois la même chose.
+
+**стало:** Voici le workflow, du design system jusqu’à l’export, avec une relecture humaine au milieu. Une erreur qui revient devient une règle écrite : je ne corrige jamais deux fois la même chose.
+
+**3. было:** Claude Design produit, je relis chaque slide et je corrige, puis chaque erreur récurrente devient une nouvelle règle.
+
+**стало:** Claude Design produit, je relis chaque slide et je corrige.
+
+**4. было:** Claude exécute et propose, je contrôle et je décide. Chaque tâche a un responsable clair et la décision finale reste toujours humaine. Claude applique les règles et recompose les contenus dans les blocs ; moi, je relis chaque slide, je place les photos et je valide les découpages.
+
+**стало:** Claude exécute et propose, je contrôle et je décide : la décision finale reste toujours humaine.
+
+**5. было:** Voici ce qui a coincé, ce que j’ai changé dans les règles et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège. Les plus parlants : les slides trop denses, les colonnes mal alignées, un graphique « propre » mais faux et l’export vers Google Slides.
+
+**стало:** Voici ce qui a coincé, ce que j’ai changé dans les règles et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège.
+
+**6. было:** Les icônes absentes de Google Slides sont intégrées en PNG. Les icônes et les ligatures altérées sont à contrôler après chaque export. Le semi-bold altéré est corrigé par un script Apps Script écrit avec Claude.
+
+**стало:** Les icônes manquantes sont intégrées en PNG. Après chaque export, je contrôle les icônes et les ligatures altérées. Le semi-bold est corrigé par un script Apps Script écrit avec Claude.
+
+**7. было:** La validation créative et la validation réglementaire restent toujours humaines : l’IA prépare et propose, l’équipe décide.
+
+**стало:** Les deux restent toujours humaines : l’IA prépare et propose, l’équipe décide.
+
+**8. было:** Le résultat était prometteur, mais pas livrable : tailles de texte mélangées, titres qui changeaient de place, slides trop vides ou trop pleines.
+
+**стало:** Le résultat était prometteur, mais pas livrable.
+
+### FR · jane · 6 замен
+**1. было:** Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques. Les images suivent ce passage de la liane à l’anse, puis au sac complet.
+
+**стало:** Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques.
+
+**2. было:** Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode. La mienne a quatre étapes : fixer les références, décider de l’image, guider le générateur, puis corriger un seul élément à la fois.
+
+**стало:** Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode en quatre étapes.
+
+**3. было:** Pour la lumière, j’ai testé quatre géométries sur la même pièce : le portail, la faille, l’ombre découpée et l’impact. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image.
+
+**стало:** Pour la lumière, j’ai testé quatre géométries sur la même pièce. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image.
+
+**4. было:** A Le portail · B La faille · C L’ombre découpée · D L’impact. Une pièce, quatre géométries de lumière.
+
+**стало:** A Le portail · B La faille · C L’ombre découpée · D L’impact.
+
+**5. было:** Une série générée par l’IA ne sort jamais propre du premier coup. Voici quatre erreurs de cette série : ce qui n’allait pas, comment je l’ai corrigé et le prompt utilisé. À chaque fois, je corrige un seul élément à partir de l’image validée, pour ne pas casser le reste.
+
+**стало:** Une série générée par l’IA ne sort jamais propre du premier coup. Voici ce qui n’allait pas dans celle-ci et comment je l’ai corrigé.
+
+**6. было:** Une marque complète : l’identité, le produit, l’image et le packaging viennent du même univers et peuvent accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images, et le même visage, le même sac et la même lumière tiennent sur toute la série.
+
+**стало:** Une marque complète, qui peut accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images.
+
+### FR · motion · 9 замен
+**1. было:** Deux pièces où l'animation porte le récit. Inside out est une campagne de sensibilisation à la santé mentale, racontée en collage animé ; Rise est une pièce de typographie cinétique, conçue de l'idée à l'animation finale en une journée de brief. Les deux sont réalisées sous After Effects.
+
+**стало:** Deux pièces où l'animation porte le récit.
+
+**2. было:** Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée sous After Effects pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury.
+
+**стало:** Campagne de sensibilisation à la santé mentale sur l'anxiété sociale et le débordement d'émotions. Scénario, direction visuelle et animation sont les miens, en collage : yeux et lèvres découpés, papier froissé. Réalisée pour un concours motion entre les écoles du réseau My Digital School, où elle a obtenu la 2e place du jury.
+
+**3. было:** Typographie cinétique de 40 secondes, réalisée sous After Effects dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti.
+
+**стало:** Typographie cinétique de 40 secondes, dans le cadre d'un brief imposé de 7 heures : il fallait imaginer l'univers visuel, écrire le scénario, dessiner le logo et animer l'ensemble dans le temps imparti.
+
+**4. было:** Animation de 27 secondes pour l'Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage-logo, dessiné d'abord en croquis puis à la main, change d'accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation sous After Effects, de ma main.
+
+**стало:** Animation de 27 secondes pour l'Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage-logo, dessiné d'abord en croquis puis à la main, change d'accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation, de ma main.
+
+**5. было:** Deux pièces pensées pour l'écran du téléphone. L'animation de Tour de parole montre le parcours de l'utilisateur et les transitions entre les écrans, pour guider l'attention sans ralentir la lecture ; le promo Surf tient en seize secondes, en plein format vertical, avec du son.
+
+**стало:** Deux pièces pensées pour l'écran du téléphone.
+
+**6. было:** Promo en plein format vertical, avec du son, conçue pour le téléphone : une idée, seize secondes.
+
+**стало:** Promo en plein format vertical, avec du son : une idée, seize secondes.
+
+**7. было:** Deux boucles carrées de dix secondes pour D-Lab et Mon marché : un produit, une idée, comprise dès les premières secondes. Les deux tournent en boucle et sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit. Réalisées sous After Effects.
+
+**стало:** Deux boucles carrées : un produit, une idée, comprise dès les premières secondes. Elles tournent sans son, pour se lire d'un coup d'œil dans un flux ou sur une page produit.
+
+**8. было:** D-Lab : promo produit, 10 s, After Effects
+
+**стало:** D-Lab · 10 s
+
+**9. было:** Mon marché : promo produits locaux, 10 s, After Effects
+
+**стало:** Mon marché · 10 s
+
+### EN · greenly · 8 замен
+**1. было:** The design system described the brand, but not how to compose a slide. I wrote that down: fixed text sizes, palette and icons, no decorative lines, dense slides split, original text left intact, rows aligned in comparisons. With these rules I then built the recurring blocks, from the cover to the closing slide.
+
+**стало:** So I wrote these rules in six points, then built the recurring blocks.
+
+**2. было:** Here is the workflow, from the design system to the export, with a human review in the middle. Claude produces, I read through each slide and fix it before the export. When an error comes back, I turn it into a new written rule, so I never fix the same thing twice.
+
+**стало:** Here is the workflow, from the design system to the export, with a human review in the middle. An error that comes back becomes a written rule: I never fix the same thing twice.
+
+**3. было:** Claude Design produces, I read each slide and fix it, then every recurring mistake becomes a new rule.
+
+**стало:** Claude Design produces, I read each slide and fix it.
+
+**4. было:** Claude carries out and proposes, I check and decide. Every task has a clear owner and the final decision is always human. Claude applies the rules and recomposes the content in the blocks; I read every slide, place the photos and approve the splits.
+
+**стало:** Claude carries out and proposes, I check and decide: the final decision always stays human.
+
+**5. было:** Here is what got stuck, what I changed in the rules and what is still open. Every blocker became a rule or a check, so I would not fall into the same trap again. The most telling: slides that were too dense, misaligned columns, a “clean” but wrong chart and the export to Google Slides.
+
+**стало:** Here is what got stuck, what I changed in the rules and what is still open. Every blocker became a rule or a check, so I would not fall into the same trap again.
+
+**6. было:** Icons missing from Google Slides are embedded as PNG. Altered icons and ligatures need checking after each export. The altered semi-bold is fixed by an Apps Script written with Claude.
+
+**стало:** Missing icons are embedded as PNG. After each export, I check for altered icons and ligatures. The semi-bold is fixed by an Apps Script written with Claude.
+
+**7. было:** Creative and regulatory approval always stay human: the AI prepares and proposes, the team decides.
+
+**стало:** Both always stay human: the AI prepares and proposes, the team decides.
+
+**8. было:** The result was promising but not deliverable: mixed text sizes, titles that moved around, slides that were too empty or too full.
+
+**стало:** The result was promising, but not deliverable.
+
+### EN · jane · 7 замен
+**1. было:** Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from the liana to the handle, then to the whole bag.
+
+**стало:** Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds.
+
+**2. было:** Generating a good image is easy. Keeping the same art direction across a whole series is much harder and takes a method. Mine has four steps: fix the references, decide the image, guide the generator, then correct one element at a time.
+
+**стало:** Generating a good image is easy. Keeping the same art direction across a whole series is much harder, and it takes a method in four steps.
+
+**3. было:** For the light, I tested four geometries on the same piece: the portal, the crack, the cut-out shadow and the impact. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image.
+
+**стало:** For the light, I tested four geometries on the same piece. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image.
+
+**4. было:** A The portal · B The fissure · C Shadow cut · D The impact. One piece, four geometries of light.
+
+**стало:** A The portal · B The fissure · C Shadow cut · D The impact.
+
+**5. было:** A series generated by AI never comes out clean the first time. Here are four errors from this series: what went wrong, how I fixed it and the prompt I used. Each time I correct one element only, starting from the validated image, so that I do not break the rest.
+
+**стало:** A series generated by AI never comes out clean the first time. Here is what went wrong in this one and how I fixed it.
+
+**6. было:** A complete brand: identity, product, image and packaging come from the same world and can welcome the next pieces. Out of 90 generations I kept 24 images, and the same face, the same bag and the same light hold across the whole series.
+
+**стало:** A complete brand that can welcome the next pieces. Out of 90 generations I kept 24 images.
+
+**7. было:** A campaign in natural settings and in the studio, product shots and a light study. The bag, the face and the jewellery stay the same.
+
+**стало:** A campaign in natural settings and in studio, product shots and a light study. The bag, the face and the jewellery stay the same.
+
+### EN · motion · 9 замен
+**1. было:** Two pieces where animation carries the story. Inside out is an awareness campaign about mental health, told as an animated collage; Rise is a kinetic typography piece, conceived from the idea to the final animation within a one-day brief. Both were made in After Effects.
+
+**стало:** Two pieces where animation carries the story.
+
+**2. было:** Awareness campaign about mental health, focusing on social anxiety and overflowing emotions. Script, art direction and animation are all mine, done as a collage: cut-out eyes and lips, crumpled paper. Made in After Effects for a motion contest between My Digital School network schools, where it won the jury's 2nd place.
+
+**стало:** Awareness campaign about mental health, focusing on social anxiety and overflowing emotions. Script, art direction and animation are all mine, done as a collage: cut-out eyes and lips, crumpled paper. Made for a motion contest between My Digital School network schools, where it won the jury's 2nd place.
+
+**3. было:** A 40-second kinetic typography piece, made in After Effects for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit.
+
+**стало:** A 40-second kinetic typography piece, for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit.
+
+**4. было:** 27-second animation for Atelier Gargantua, which brings together cooking and ceramics in Paris. The logo character, drawn first as sketches and then by hand, changes accessories according to the activity: workshop, bistro, shop. Storyboard, illustrations and animation in After Effects, all by me.
+
+**стало:** 27-second animation for Atelier Gargantua, which brings together cooking and ceramics in Paris. The logo character, drawn first as sketches and then by hand, changes accessories according to the activity: workshop, bistro, shop. Storyboard, illustrations and animation, all by me.
+
+**5. было:** Two pieces designed for the phone screen. The Tour de parole animation shows the user journey and the transitions between screens, guiding attention without slowing down reading; the Surf promo runs sixteen seconds, in full vertical format, with sound.
+
+**стало:** Two pieces designed for the phone screen.
+
+**6. было:** Promo in full vertical format, with sound, designed for the phone: one idea, sixteen seconds.
+
+**стало:** Promo in full vertical format, with sound: one idea, sixteen seconds.
+
+**7. было:** Two square ten-second loops for D-Lab and Mon marché: one product, one idea, understood within the first seconds. Both loop without sound, so they read at a glance in a feed or on a product page. Made in After Effects.
+
+**стало:** Two square loops: one product, one idea, understood within the first seconds. They run without sound, so they read at a glance in a feed or on a product page.
+
+**8. было:** D-Lab: product promo, 10 s, After Effects
+
+**стало:** D-Lab · 10 s
+
+**9. было:** Mon marché: local products promo, 10 s, After Effects
+
+**стало:** Mon marché · 10 s
+
+
+## Б. Правки обложек и списков (словари V2 лабы)
+| Кейс | Что | FR | EN |
+|---|---|---|---|
+| Jane | вторая строка названия (курсив) | une marque et son sac | a brand and its bag |
+| Jane | описание обложки | Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées. | Logo, identity and visuals, imagined from scratch with generative AI. The brand explores femininity beyond fixed definitions. |
+| Jane | первый тег | IA générative (было «IA générative & prompting») | Generative AI |
+| Jane | вступление «Anatomie d’un prompt» | Voici le prompt complet du plan C : le sac suspendu entre deux rochers, « La douceur sous pression ». | Here is the full prompt of shot C: the bag hanging between two rocks, “Softness under pressure”. |
+| Jane | цитата: жирным только ключевые слова, остальное курсив | subtle but unmistakable. · two rock-contact zones. (текст цитаты английский в обоих языках) | то же |
+| Greenly | вторая строка названия | «pour Google Slides» уже есть в JSON второй строкой; лаба ставит её курсивом | for Google Slides |
+| Greenly | описание обложки | Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires. | Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits. |
+| Greenly | теги | 5, как в лабе (решение Камилы 13-12) | 5 |
+| Greenly | пункт «Graphiques dans Google Docs» | Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe. | A reusable template and a skill that spots the figures to visualise in a document, already used by another team. |
+| Greenly | вступление «Premiers tests» | J’ai testé en trois étapes pour voir où Claude était utile et où il ne suffisait pas. | I tested in three steps to see where Claude was useful and where it was not enough. |
+| Greenly | вступление «Autres initiatives» | J’ai aussi utilisé Claude en dehors de ce workflow, pour automatiser des tâches de design qui se répètent. | I also used Claude outside this workflow, to automate design tasks that keep coming back. |
+| Greenly | вступление «Limites et suite» | Voici ce que le workflow ne fait pas encore, et ce que je proposerais ensuite. | Here is what the workflow does not do yet, and what I would suggest next. |
+| Motion | вторая строка названия | une sélection d’animations | a selection of animations |
+| Motion | описание обложки | Animations narratives, mobiles et web, illustration animée et promos courtes. | Narrative, mobile and web animations, animated illustration and short promos. |
+
+## В. Что лаба делает кодом, а не словарём
+1. **Паспорт проекта под главным кадром** (не больше 4 строк). В новом JSON — поле обложки `passport`; список в главе 0 удаляется.
+   - Jane (лаба берёт строки из списка главы 0 и пропускает «Rôle» длиннее 40 знаков): Type «Projet personnel, concept de marque» · Année «Novembre 2026, 3 semaines» · Livrables «Logo, palette, sac, campagne, packaging» · Outils «ChatGPT, Nano Banana, Photoshop». EN: Personal project, brand concept · November 2026, 3 weeks · Logo, palette, bag, campaign, packaging · ChatGPT, Nano Banana, Photoshop.
+   - Greenly (в JSON паспорта нет, данные из лабы): Type «Projet en entreprise, Greenly» · Année «2026, 2 à 3 semaines» · Rôle «Brand Designer» · Livrables «Workflow Claude, règles, blocs de mise en page, mode d’emploi». EN: In-house project, Greenly · 2026, 2 to 3 weeks · Brand Designer · Claude workflow, written rules, layout blocks, user guide. (Пятая строка «Outils» есть в данных лабы, но не показывается из-за лимита 4.)
+   - Motion: Type «Sélection d’animations» · Année «2024–2026» · Rôle «Motion designer, direction créative» · Outils «After Effects, Readymag, Midjourney, Photoshop». EN: Selection of animations · 2024–2026 · Motion designer, creative direction · After Effects, Readymag, Midjourney, Photoshop. Список главы 0 лаба прячет.
+   - У обложек Jane и Greenly в JSON есть поле `facts` (Disciplines, Mon rôle). Переносится как в лабе: автосверка видимого текста в 4.1 покажет, видно ли его там.
+2. **Выноска из последнего пункта.** Jane, Bilan: пункт «Prochaines étapes» убирается из списка и ставится выноской сразу после него: «**Prochaines étapes :** Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.» EN «**Next steps:** Prototype the bag…». Там же убран пункт «Compétences / Skills», список 2×2.
+3. **Подпись кода** (Greenly). У двух блоков кода после подзаголовков («Extrait des règles», «Exemple de prompt de refonte») метка над кодом убирается. У блока в «Blocages» (перед ним список) метка и заметка сливаются в одну подпись под плашкой: «Extrait du script d’export. Le style appliqué pour retrouver le semi-bold.» / «Excerpt of the export script. The style applied to get the semi-bold back.»
+4. **Большой текст (lead).** Jane: убран (его роль у цитаты). Greenly: перенесён в конец главы «Blocs»; первая фраза («Une présentation simple de 20 slides : 6 h à la main…») убрана; остаётся «J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.» Жирным только «années de Google Slides hétérogènes» и «workflow Claude documenté», остальное курсив. EN: «years of mismatched Google Slides», «documented Claude workflow».
+5. **Название обложки** в две строки: имя жирным, вторая строка курсивом. В новом JSON два поля, без кода.
+6. **Фото в сетке результатов Greenly** лаба убирает; переносится как в лабе, в отчёте 4.1 будет названо, какое фото.
+
+## Г. Картинки
+- Кулон и печать: пропорция 3:4. Кулон 1145×1374 обрезается по 5 % с боков; печать 895×1200 без обрезки.
+- «Étude de lumière»: файл `Jane/final images/light study/jane-light-study-4-schemes-3x2.jpg`, **2528×1696** (измерено 13-12), пропорция 1,49 — как в лабе, до ровно 3:2 не обрезать (решение Камилы 13-12). В лабе лежит уменьшенная копия 1920×1288 той же пропорции; в сайт берём исходник 2528×1696, меньшие размеры делает генератор. На 1440 кадр 960×644.
+- Фото «Anatomie»: кадрируется в 4:5.
+
+## Д. Типографика (правило сборки, в JSON не пишется)
+- Неразрывный пробел после слов 1–2 букв и после les, des, une, aux, par, sur, qui, que, ces, ses, mes, nos, vos, son, est, pas, un, the, and, but, for (в том числе в начале предложения и перед жирным словом).
+- Число + единица (6 h, 10 s, 40 %); неразрывный дефис между буквами (rock-contact).
+- Апостроф ’ в FR и EN; прямой ' только в промптах и коде (в Motion 34 прямых апострофа).
+- Неразрывный пробел перед `: ; ? ! »` и после `«`.
+- Последнее слово приклеивается к предыдущему (и в заголовках), если от этого не появляется рваная строка.
+- Если склейка даёт рваную строку (< 66 % ширины), цепочка может разорваться — только после слова от 3 букв, никогда после 1–2 букв. Слова от 4 букв (pour, dans, mais, avec) могут висеть.

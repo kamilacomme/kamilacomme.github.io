@@ -5,9 +5,13 @@
 //   1. text: the visible text equals the lab's (spaces of every kind counted as one space) — must be 0 differences;
 //   2. typography: where the lab and the page put a non-breaking space differently (U+202F of the lab counts as U+00A0,
 //      decision 11) — listed, not an error: the lab un-glues words by width at run time, the page does not (decision 13);
-//   3. layout: x, width, height, and the distance to the element above when no block of the data stands between them
+//   3. layout: font size, x, width, height, the line above a list item, and the distance to the element above when no block of the data stands between them
 //      (blocks not in the base yet are skipped on the page) — within 1 px.
-// Needs the local server on :8000 (tests/runtime/server.mjs). Exit 0 when 1 and 3 are clean.
+//   Hyphens: U+2011 and '-' count as one sign for 1; where they differ from the lab they are listed with the spaces (rule 17).
+// Differences of layout that Kamila decided (docs/catalog-vs-lab.md) stand in next/tools/lab-layout-deviations.json
+// (number, case, kind of element, widths, property): such a difference is listed as recorded, not counted; an entry that
+// no longer occurs is an error (stale), so the file cannot keep a difference that is gone.
+// Needs the local server on :8000 (tests/runtime/server.mjs). Exit 0 when 1 and 3 are clean (recorded differences aside).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -49,13 +53,23 @@ async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
   return f.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && !e.closest('[hidden]')).map((e) => {
     const r = e.getBoundingClientRect();
-    return { text: e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height };
+    const item = e.closest('.kc-case-principle, .kc-list-item');      // a line above a list item (border-top), as in the lab's __lines
+    return { text: e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: parseFloat(getComputedStyle(e).fontSize) };
   }), sel);
 }
 
-const nz = (s) => s.replace(/[\s  ]+/g, ' ').trim();
-const nb = (s) => s.replace(/ /g, ' ').replace(/[^\S ]+/g, ' ').trim();
-let bad = 0;
+const nz = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2011/g, '-').trim();
+const nb = (s) => s.replace(/\u202f/g, '\u00a0').replace(/[^\S\u00a0]+/g, ' ').trim();
+const DEV = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/tools/lab-layout-deviations.json'), 'utf8')).entries;
+const devSeen = new Map();       // entry index -> widths where it occurred
+const recorded = (id, lang, W, kind, prop) => {
+  const k = DEV.findIndex((d) => d.case === id && d.langs.includes(lang) && d.widths.includes(W) && d.kinds.includes(kind) && d.props.includes(prop));
+  if (k < 0) return null;
+  if (!devSeen.has(k)) devSeen.set(k, new Set());
+  devSeen.get(k).add(`${lang} ${W}`);
+  return DEV[k].n;
+};
+let bad = 0, recTotal = 0;
 const browser = await chromium.launch({ channel: 'chrome' });
 for (const id of ids.length ? ids : ['jane']) {
   const exp = expected(JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8')));
@@ -72,7 +86,7 @@ for (const id of ids.length ? ids : ['jane']) {
       await q.evaluate(() => document.fonts.ready);
       const ours = await grab(q, false, NEW_SEL);
       await ctx.close();
-      const errs = [];
+      const errs = [], rec = [];
       if (ours.length !== exp.length) errs.push(`page has ${ours.length} elements, the data expects ${exp.length}`);
       if (lab.length !== ours.length) errs.push(`lab has ${lab.length} elements, page ${ours.length}`);
       const n = Math.min(lab.length, ours.length);
@@ -86,21 +100,43 @@ for (const id of ids.length ? ids : ['jane']) {
           if (!typo.has(key)) typo.set(key, []);
           typo.get(key).push(W);
         }
-        for (const [prop, va, vb] of [['x', a.x, b.x], ['width', a.w, b.w], ['height', a.h, b.h]]) if (Math.abs(va - vb) > 1) errs.push(`#${i} ${k} «${nz(b.text).slice(0, 30)}»: ${prop} lab ${va.toFixed(1)} / page ${vb.toFixed(1)}`);
+        for (const [prop, va, vb] of [['size', a.size, b.size], ['x', a.x, b.x], ['width', a.w, b.w], ['height', a.h, b.h]]) if (Math.abs(va - vb) > 1) {
+          const msg = `#${i} ${k} «${nz(b.text).slice(0, 30)}»: ${prop} lab ${va.toFixed(1)} / page ${vb.toFixed(1)}`;
+          const n = recorded(id, lang, W, k, prop);
+          if (n) rec.push(`${msg}  (recorded, No ${n})`); else errs.push(msg);
+        }
+        if (k === 'list-title' && a.line !== b.line) {
+          const msg = `#${i} ${k} «${nz(b.text).slice(0, 30)}»: line above the item lab ${a.line ? 'yes' : 'no'} / page ${b.line ? 'yes' : 'no'}`;
+          const n = recorded(id, lang, W, k, 'line');
+          if (n) rec.push(`${msg}  (recorded, No ${n})`); else errs.push(msg);
+        }
         if (i > 0 && exp[i] && exp[i].adj) {
           checkedGaps++;
           const ga = a.y - (lab[i - 1].y + lab[i - 1].h), gb = b.y - (ours[i - 1].y + ours[i - 1].h);
-          if (Math.abs(ga - gb) > 1) errs.push(`#${i} ${k} «${nz(b.text).slice(0, 30)}»: distance to the element above lab ${ga.toFixed(1)} / page ${gb.toFixed(1)}`);
+          if (Math.abs(ga - gb) > 1) {
+            const msg = `#${i} ${k} «${nz(b.text).slice(0, 30)}»: distance to the element above lab ${ga.toFixed(1)} / page ${gb.toFixed(1)}`;
+            const n = recorded(id, lang, W, k, 'distance');
+            if (n) rec.push(`${msg}  (recorded, No ${n})`); else errs.push(msg);
+          }
         }
       }
       bad += errs.length;
-      console.log(`${id} ${lang} ${W}${TOUCH.has(W) ? ' touch' : ''}: ${n} elements, ${checkedGaps} distances checked, ${errs.length} differences`);
+      recTotal += rec.length;
+      console.log(`${id} ${lang} ${W}${TOUCH.has(W) ? ' touch' : ''}: ${n} elements, ${checkedGaps} distances checked, ${errs.length} differences, ${rec.length} recorded`);
       errs.forEach((e) => console.log('   ✗ ' + e));
+      rec.forEach((e) => console.log('   · ' + e));
     }
     console.log(`${id} ${lang}: non-breaking spaces placed differently from the lab (listed, not an error): ${typo.size}`);
     for (const [k, w] of typo) console.log(`   · ${k}  [${w.length === WIDTHS.length ? 'all widths' : w.join(', ')}]`);
   }
 }
 await browser.close();
-console.log(bad ? `DIFFERENCES: ${bad}` : 'OK: text and layout equal to the lab');
+// a recorded difference that did not occur on any width of its case is stale (only for the cases and widths of this run)
+const runIds = ids.length ? ids : ['jane'];
+DEV.forEach((d, k) => {
+  if (!runIds.includes(d.case) || !d.widths.some((w) => WIDTHS.includes(w))) return;
+  if (!devSeen.has(k)) { bad++; console.log(`   ✗ stale: lab-layout-deviations.json No ${d.n} (${d.case}, ${d.kinds.join('/')}, ${d.props.join('/')}) no longer occurs`); }
+});
+console.log(`recorded differences (decided by Kamila, docs/catalog-vs-lab.md): ${recTotal}`);
+console.log(bad ? `DIFFERENCES: ${bad}` : 'OK: text and layout equal to the lab, apart from the recorded differences');
 process.exit(bad ? 1 : 0);

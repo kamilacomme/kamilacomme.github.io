@@ -1,5 +1,5 @@
 /* Quote (catalogue 12-12): the whole media lane on every screen; source = label 12 caps, text-muted;
-   source → phrase gap-title; phrase display 56 / 40 / 32 italic 400, key words 700 normal.
+   source → phrase gap-title; phrase display 56 / 48 / 32 italic 400 (48 on 630–1079: Kamila 13-12, deviation 18), key words 700 normal.
    Balanced lines below 1080 only, as in the lab (deviation 10). */
 .kc-quote { grid-column: var(--grid-lane-media); margin: 0; }
 .kc-quote-source {

@@ -10,7 +10,10 @@ const skipped=[];
 const P=t.primitive;
 const res=v=>{const m=/^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v);return m?P[m[1]][m[2]].value:v;};
 const at=(v,bp)=>typeof v==='string'?res(v):res(v[bp]??(bp==='desktop'&&v.compact?v.compact:v.base));
-let ok=0,bad=[];const eq=(a,b,w)=>{if(String(a)===String(b))ok++;else bad.push(`${w}: catalogue ${a} / ours ${b}`)};
+// Values of the catalogue that Kamila changed (rule 13-12): «changed» of catalog-deviations.json, key = name of the comparison,
+// { catalogue, ours, note }. Accepted only with exactly these two values; an entry that no longer differs is an error (stale).
+const changed=JSON.parse(fs.readFileSync('next/tools/catalog-deviations.json','utf8')).changed||{};const changedSeen=new Set();
+let ok=0,bad=[];const eq=(a,b,w)=>{if(String(a)===String(b))ok++;else if(changed[w]&&changed[w].catalogue===String(a)&&changed[w].ours===String(b))changedSeen.add(w);else bad.push(`${w}: catalogue ${a} / ours ${b}`)};
 const gone=(name,present)=>{if(!(name in removed))return false;if(present)bad.push(`${name}: listed as removed in catalog-deviations.json but present in tokens.json (stale)`);else skipped.push(name);return true;};
 const cmap={};for(const c of cat.color.tokens)cmap[c.name]=c.value;
 for(const [n,v] of Object.entries(cmap)){
@@ -41,5 +44,6 @@ const ours=[...Object.keys(P.space).map(k=>'space-'+k),...Object.keys(t.role.spa
 let addedOk=0;
 for(const n of ours)if(!catNames.has(n)){if(n in added)addedOk++;else bad.push(`${n}: in tokens.json, not in the catalogue and not listed in «added» of catalog-deviations.json`);}
 for(const n of Object.keys(added))if(!ours.includes(n))bad.push(`${n}: listed in «added» of catalog-deviations.json but not in tokens.json (stale)`);
-console.log(`approved additions ${addedOk}`);
+for(const n of Object.keys(changed))if(!changedSeen.has(n))bad.push(`${n}: listed in «changed» of catalog-deviations.json but equal to the catalogue or not compared (stale)`);
+console.log(`approved additions ${addedOk}, approved changes ${changedSeen.size}`);
 console.log(`compared ${ok+bad.length}, equal ${ok}, different ${bad.length}, approved removals ${skipped.length}`);bad.forEach(b=>console.log('  ✗ '+b));process.exit(bad.length?1:0);

@@ -18,12 +18,26 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 ## Typography of the build (plan, appendix D; Kamila 13-12, answers to 4.3b)
 The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) sets, in FR and EN:
 - a non-breaking space after words of 1–2 letters and after les, des, une, aux, par, sur, qui, que, ces, ses, mes, nos, vos, son, est, pas, un, the, and, but, for (also before a word in bold);
-- number + unit (6 h, 10 s, 40 %); a non-breaking hyphen between letters (rock-contact);
+- number + unit (6 h, 10 s, 40 %); a hyphen between letters is non-breaking only when a part next to it has 1–3 letters (est-ce, peut-il, e-mail, t-shirt, kick-off); a longer compound may break after its hyphen (rock-contact, contre-jour) — Kamila 13-12, deviation 17 of `docs/catalog-vs-lab.md` (the lab kept every hyphen between letters unbroken);
 - the apostrophe ’ (the straight ' stays only in prompts and code);
 - one kind of non-breaking space (U+00A0) before `: ; ? ! »` and after `«` (deviation 11 of `docs/catalog-vs-lab.md`: the lab had U+202F in 13 places of Jane FR);
 - the last word glued to the previous one when both together have at most 26 signs. Ragged lines (< 66 % of the width) are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths for Kamila (deviation 13).
 
 Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen; the quote below 1080 only.
+
+## Sizes by screen (Kamila 13-12, answers to 4.3b, point 3)
+Sizes depend only on the width of the window; there is no class of device. On the tablet range 630–1079 every large text has one size, 48:
+
+| Role | ≥1080 | 630–1079 | <630 |
+| --- | --- | --- | --- |
+| cover (title of the case) | 56 | 48 | 32 |
+| display (lead, quote, «Continuer à explorer») | 56 | **48** (catalogue 12-12 and lab: 40; deviation 18) | 32 |
+| chapter | 28 | 28 | 24 |
+| cover-desc | 20 | 20 | 16 |
+
+The other roles have one size on every screen. Where the horizontal iPad (1180, 1366) stands is open (deviation 16).
+
+Short list (`principles-list`, every text ≤ 160 signs): below 1080 a column without lines, like the long list; from 1080 title and text side by side with lines (catalogue 12-12; the lines of the lab on 500–1079 are a mistake of the lab: deviation 14).
 
 ## Blocks
 | Type | Fields (content) | Variants | Was | Used in |

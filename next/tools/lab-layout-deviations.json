@@ -1,0 +1,42 @@
+{
+  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison (1920, 1440, 1366, 1180, 744, 600, 390).",
+  "entries": [
+    {
+      "n": 14,
+      "case": "jane",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        744,
+        600
+      ],
+      "kinds": [
+        "list-title"
+      ],
+      "props": [
+        "line"
+      ],
+      "why": "13-12, Kamila: short list on 500–1079 in a column without lines, as the catalogue 12-12 says; the lines of the lab there are a mistake of the lab. Distance item ↔ item 32 instead of 16 · line · 16 (33): within the 1 px of the comparison."
+    },
+    {
+      "n": 18,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        744
+      ],
+      "kinds": [
+        "quote-text"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "13-12, Kamila: on 630–1079 the role «самый крупный» is 48 (the lab and the catalogue: 40). The quote is 48 instead of 40: 4 lines of 57.6 instead of 4 lines of 48."
+    }
+  ]
+}

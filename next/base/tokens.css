@@ -45,7 +45,6 @@
   --p-size-24: 24px;
   --p-size-28: 28px;
   --p-size-32: 32px;
-  --p-size-40: 40px;
   --p-size-48: 48px;
   --p-size-56: 56px;
   --p-leading-18: 18px;
@@ -240,7 +239,7 @@
     --gap-chapter: var(--p-space-24);
     --grid-lane-text: 3 / 11;
     --type-cover-size: var(--p-size-48);
-    --type-display-size: var(--p-size-40);
+    --type-display-size: var(--p-size-48);
     --type-chapter-size: var(--p-size-28);
     --type-chapter-leading: var(--p-leading-34);
     --type-cover-desc-size: var(--p-size-20);

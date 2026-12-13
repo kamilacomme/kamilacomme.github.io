@@ -268,6 +268,9 @@ for (const [k, v] of Object.entries(oldSources.images)) {
   srcOut.images[k] = Object.keys(entry).length === 1 && entry.file ? entry.file : entry;
 }
 // an image that no block uses any more (the lab removed it from the page) goes to "unused": the file stays recorded, nothing is lost
+// Kamila 13-12 (answer 1 to 4.1): the photo of the Greenly results grid is deleted completely, no entry in sources and none in "unused".
+const DELETED = new Set(['greenly-resultats-photo-small-case']);
+for (const k of Object.keys(srcOut.images)) if (DELETED.has(k)) { delete srcOut.images[k]; report.notes.push({ deleted_by_decision: k }); }
 for (const k of Object.keys(srcOut.images)) if (!used.has(k)) { srcOut.unused[k] = typeof srcOut.images[k] === 'string' ? srcOut.images[k] : srcOut.images[k].file; delete srcOut.images[k]; report.notes.push({ moved_to_unused: k }); }
 for (const k of used) if (!(k in srcOut.images) && !(k in (oldSources.unused || {}))) report.notes.push({ in_page_not_in_sources: k });
 

@@ -273,4 +273,4 @@
 | Jane + инструменты | `a6cffbd` |
 | Greenly | `a8500da` |
 | Motion | `e78ce17` |
-| Каталог, `docs/case-components.md`, отчёт | см. журнал плана |
+| Каталог, `docs/case-components.md`, отчёт | `7ed570f` |

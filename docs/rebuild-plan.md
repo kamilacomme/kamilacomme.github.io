@@ -466,3 +466,4 @@ next/
 | 13-12 | 4.0, первая половина: ветка `rebuild/cases` от `main` (dc8f932), план с приложением записан | 84c2235 | `content:check` код 0, `content:build:check` код 0 (изменён только этот документ) |
 | 13-12 | 4.0, вторая половина: новый короткий `AGENTS.md` | ed01cd6 | `content:check` код 0, `content:build:check` код 0 (изменён только AGENTS.md) |
 | 13-12 | 4.1, содержание: новые JSON Jane, Greenly, Motion в `next/content/cases/` (+ `*.sources.json`, инструменты `next/tools/`, снимки текста лабы `next/lab-text/`) | Jane a6cffbd, Greenly a8500da, Motion e78ce17 | сверка с лабой код 0, расхождений 0 (6 пар FR/EN); схема JSON код 0; `content:check` код 0; `content:build:check` код 0; тест каталога 90 из 90, код 0; 230 хэшей код 0 |
+| 13-12 | 4.1, каталог новой базы, имена в `docs/case-components.md`, отчёт `docs/rebuild-step-4.1-report.md` | 7ed570f | те же проверки, что строкой выше |

@@ -118,6 +118,12 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <p class="row-live">сейчас: <span data-live-type="ui-nav"></span></p></header>
   <div class="row-sample"><p class="t-ui-nav" lang="fr">Me recruter &nbsp;·&nbsp; 03</p></div>
 </article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Название карточки «Continuer» <code>card</code></h3>
+  <p class="row-spec">Figtree · размер 24 · строка 1.2 · вес 700 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="card"></span></p></header>
+  <div class="row-sample"><p class="t-card" lang="fr">Trouve ta Jane</p></div>
+</article>
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-space">
@@ -318,6 +324,21 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <p class="row-live">сейчас: <span data-live="--inset-sommaire-end"></span></p></header>
   <div class="row-sample gap-demo"><p class="t-label">Sommaire</p><div class="gap-band gap-band--inset-sommaire-end"></div><p class="t-ui">01 &nbsp; Campagne</p></div>
 </article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-next</code></h3><p class="row-spec">24 px · 14-12, шаг 4.3е: «Continuer à explorer.» → карточки, 24 на всех ширинах, как в лабе (a74be87, замер 14-12). docs/catalog-vs-lab.md № 51.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-next"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-display" lang="fr">Continuer à explorer.</p><div class="gap-band gap-band--gap-next"></div><div class="demo-photo"><span class="t-caption">карточки</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-card</code></h3><p class="row-spec">8 px · 14-12, шаг 4.3е: карточка «Continuer»: название → описание 8, как в лабе (фото → название 16 — gap-title). docs/catalog-vs-lab.md № 51.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-card"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-card" lang="fr">Trouve ta Jane</p><div class="gap-band gap-band--gap-card"></div><p class="t-body" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-page-end</code></h3><p class="row-spec">80 px · 14-12, шаг 4.3е: воздух под карточками «Continuer à explorer» до конца страницы, 80 на всех экранах, как в лабе (a74be87: padding-bottom секции 80; под ним в лабе подвал, на кейсах подвала нет). docs/catalog-vs-lab.md № 56.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-page-end"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p><div class="gap-band gap-band--gap-page-end"></div><div class="demo-photo"><span class="t-caption">конец страницы</span></div></div>
+</article>
   <h3 class="t-subheading sub">Шаг 8: примитивы</h3>
   <ul class="scale">
 <li class="scale-item"><span class="scale-bar scale-bar--1"></span><span class="t-caption">8 · Примитив.</span></li>
@@ -346,13 +367,14 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-subtle"></span><span class="t-item-title">line-subtle</span><span class="t-caption">→ neutral-400 #e6e0e6 · Все тонкие линии 1px: строки таблиц, пункты слева/справа, паспорт, вкладки, Prompt.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-callout"></span><span class="t-item-title">line-callout</span><span class="t-caption">→ neutral-800 #5c575c · Линия 2px слева у выноски (callout). Других толстых линий нет.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-active"></span><span class="t-item-title">line-active</span><span class="t-caption">→ neutral-900 #222022 · Активная вкладка эпизода ИИ, 1px.</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--role-action"></span><span class="t-item-title">action</span><span class="t-caption">→ pink-500 #fdb4f5 · Заливка «Me recruter», кольцо фокуса. Текст на нём text-default (10,04:1).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-action"></span><span class="t-item-title">action</span><span class="t-caption">→ pink-500 #fdb4f5 · Заливка «Me recruter». Текст на нём text-default (10,04:1).</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-light"></span><span class="t-item-title">nav-pill-light</span><span class="t-caption">→ neutral-200 #f6f4f6 · Пилюля навбара над белым фоном, без обводки.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-backdrop"></span><span class="t-item-title">backdrop</span><span class="t-caption">→ ink-72 rgba(8, 8, 10, 0.72) · Фон за окном «Prompt complet» / «Prompt» (анатомия, эпизоды ИИ). 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-surface-plate"></span><span class="t-item-title">surface-plate</span><span class="t-caption">→ white #ffffff · Плашка на фото (анатомия «C · L’ombre découpée», «Avant» / «Après» эпизодов) и ручка шторки сравнения на телефоне. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-surface-dock"></span><span class="t-item-title">surface-dock</span><span class="t-caption">→ neutral-900 #222022 · 14-12, шаг 4.3д: язычок дока (номер главы), как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-text-on-dark"></span><span class="t-item-title">text-on-dark</span><span class="t-caption">→ white #ffffff · 14-12, шаг 4.3д: текст и стрелка на язычке дока, как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--role-line-progress"></span><span class="t-item-title">line-progress</span><span class="t-caption">→ neutral-900 #222022 · 14-12, шаг 4.3д: заполненная часть линии дока (прочитано). Серая часть — line-subtle. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-focus-ring"></span><span class="t-item-title">focus-ring</span><span class="t-caption">→ neutral-900 #222022 · Цвет кольца фокуса (тёмный, 16,18:1 на белом). 14-12, шаг 4.3е (решение Камилы 14-12, docs/catalog-vs-lab.md № 50): кольцо фокуса — индикатор состояния, не линия; исключение из «везде 1 px» (№ 40). Сплошная обводка 2 px, тёмная, с отступом 2, только :focus-visible (с клавиатуры), у всех интерактивных элементов базы; обводка браузера не используется.</span></li>
   </ul>
   <h3 class="t-subheading sub">Примитивы</h3>
   <ul class="swatches">
@@ -361,7 +383,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-400"></span><span class="t-item-title">neutral-400</span><span class="t-caption">#e6e0e6 · Единственная тонкая серая линия 1px.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-800"></span><span class="t-item-title">neutral-800</span><span class="t-caption">#5c575c · Второстепенный текст (7,06:1 на белом), линия выноски 2px.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--neutral-900"></span><span class="t-item-title">neutral-900</span><span class="t-caption">#222022 · Основной текст и основной тёмный (16,18:1 на белом).</span></li>
-<li class="swatch"><span class="swatch-chip swatch-chip--pink-500"></span><span class="t-item-title">pink-500</span><span class="t-caption">#fdb4f5 · Кнопка «Me recruter» и фокус. Единственный акцент на экране.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-500"></span><span class="t-item-title">pink-500</span><span class="t-caption">#fdb4f5 · Кнопка «Me recruter». Единственный акцент на экране.</span></li>
 <li class="swatch"><span class="swatch-chip swatch-chip--ink-72"></span><span class="t-item-title">ink-72</span><span class="t-caption">rgba(8, 8, 10, 0.72) · Затемнение страницы под окном «Prompt». 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</span></li>
   </ul>
 </section>
@@ -412,6 +434,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
     <li class="t-caption"><code>media-nav-shift</code> 0 -100% · 14-12, шаг 4.3д: навбар уходит вверх на свою высоту при прокрутке вниз. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
     <li class="t-caption"><code>media-turn</code> 0.5turn · 14-12, шаг 4.3д: стрелка язычка смотрит вниз, когда Sommaire открыт. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
     <li class="t-caption"><code>media-progress</code> 0 · 14-12, шаг 4.3д: начальная доля прочитанного на линии дока; скрипт дока ставит долю страницы 0…1. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-card</code> 4 / 3 · 14-12, шаг 4.3е: кадр карточки «Continuer» 4:3 на всех ширинах, как в лабе; картинка — горизонтальная обложка кейса, обрезка по центру. docs/catalog-vs-lab.md № 51.</li>
   </ul>
 </section>
 

@@ -136,5 +136,23 @@ for (const id of ids) {
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');
   console.log(`${id}: ${bad === before ? 'OK' : 'FAILED'} (${used.size} images, ${c.chapters.length} chapters)`);
 }
+// projects without a case page (step 4.3е): the fields of a card and nothing else; the description within DESC_MAX, at most three tags
+{
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/content/projects.json'), 'utf8'));
+  const before = bad, FIELDS = ['href', 'title', 'description', 'tags', 'image'];
+  for (const [id, p] of Object.entries(P)) {
+    if (id === '_note') continue;
+    for (const k of Object.keys(p)) if (!FIELDS.includes(k)) fail(`projects.json ${id}`, `field ${k} is not a field of a card`);
+    for (const k of FIELDS) if (!(k in p)) fail(`projects.json ${id}`, `no ${k}`);
+    for (const lang of ['fr', 'en']) if (p.description[lang].length > DESC_MAX) fail(`projects.json ${id}`, `description ${lang}: ${p.description[lang].length} signs, the limit is ${DESC_MAX}`);
+    if (p.tags.length > 3) fail(`projects.json ${id}`, `${p.tags.length} tags, a card shows 3`);
+    if (!fs.existsSync(path.join(ROOT, p.image))) fail(`projects.json ${id}`, `image ${p.image} is missing`);
+  }
+  for (const id of ids) {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8'));
+    for (const n of c.next || []) if (!P[n] && !fs.existsSync(path.join(ROOT, `next/content/cases/${n}.json`))) fail(id, `next ${n} is neither a case nor a project of projects.json`);
+  }
+  console.log(`projects.json: ${bad === before ? 'OK' : 'FAILED'} (${Object.keys(P).length - 1} projects)`);
+}
 console.log(bad === 0 ? 'OK: 0 problems' : `PROBLEMS: ${bad}`);
 process.exit(bad === 0 ? 0 : 1);

@@ -32,7 +32,7 @@ const HOST = 'http://localhost:8000';
 const BLOCKS = new Set(fs.readdirSync(path.join(ROOT, 'next/base/blocks')));
 
 // Expected elements from the data, in page order: per element, its kind and whether the element above is its neighbour in the data.
-function expected(c) {
+function expected(c, W) {
   const out = [];
   let lastWritten = true;     // was the previous block of the data written on the page?
   for (const ch of c.chapters) {
@@ -75,13 +75,19 @@ function expected(c) {
       lastWritten = true;
     });
   }
+  // cards «Continuer à explorer» (step 4.3е): the title, then per visible card its picture, name and description;
+  // three cards from 1080, two below (the lab: from 1100; no width of the run lies between); one per row below 500
+  if ((c.next || []).length) {
+    out.push({ kind: 'next-title', adj: lastWritten });
+    c.next.slice(0, px(W) >= 1080 ? 3 : 2).forEach((x, k) => out.push({ kind: 'next-media', adj: k === 0 || px(W) < 500 }, { kind: 'next-name', adj: true }, { kind: 'next-desc', adj: true }));
+  }
   return out;
 }
 
 // Photo blocks (step 4.3в): every frame, caption, logo frame, logo (its drawn box) and swatch, in the order of the page.
 const LAB_PHOTO = [':is(.kc-case-block--image-full, .kc-case-block--image-pair, .kc-case-block--image-row-3, .kc-case-block--sequence) :is(img, .kc-case-caption)',
   '.kc-case-logo-frame', '.kc-case-logo-art img', '.kc-case-logo .kc-case-caption', '.kc-case-swatch-chip', '.kc-case-swatch-role', '.kc-case-swatch-name'].join(', ');
-const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame, .kc-anatomy .kc-frame, .kc-episode .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
+const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame, .kc-anatomy .kc-frame, .kc-episode .kc-frame, .kc-next .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
 // The cover (step 4.3г): tags, title (both lines), description, the frame of the loop, the passport.
 const LAB_COVER = '.kc-case-tags li, .kc-case-hero .kc-case-title, .kc-case-hero-desc, .kc-case-hero-media, .kc-lab-meta dt, .kc-lab-meta dd';
 const NEW_COVER = '.kc-cover-tag, .kc-cover-title, .kc-cover-desc, .kc-cover-media, .kc-passport-label, .kc-passport-value';
@@ -89,8 +95,10 @@ const NEW_COVER = '.kc-cover-tag, .kc-cover-title, .kc-cover-desc, .kc-cover-med
 // (and its plate) after the row «Prompt complet», as in our markup (text first).
 const LAB_AI = '.kc-case-anat .kc-case-frame, .kc-case-frame-plate, .kc-case-anat-title, .kc-case-anat .kc-case-text, .kc-case-anat-name, .kc-case-anat-value, .kc-case-anat .kc-drawer-row > span:first-child, .kc-case-ai-tab-num, .kc-case-ai-tab > span:not(.kc-case-ai-tab-num), .kc-case-ai .kc-compare-layer img, .kc-compare-tag, .kc-case-ai .kc-acc-head, .kc-case-ai .kc-acc-panel .kc-case-text, .kc-case-ai .kc-drawer-row > span:first-child';
 const NEW_AI = '.kc-anatomy-title, .kc-anatomy-text, .kc-anatomy-name, .kc-anatomy-value, .kc-anatomy .kc-action > span, .kc-anatomy-photo, .kc-plate, .kc-episode-num, .kc-episode-name, .kc-compare-layer .kc-frame, .kc-compare-tag, .kc-episode-label, .kc-episode-text, .kc-episode .kc-action > span';
-const LAB_SEL = LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
-const NEW_SEL = NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
+const LAB_NEXT = '.kc-case-next-title, .kc-case-next-media, .kc-case-next-name, .kc-case-next-desc';
+const NEW_NEXT = '.kc-next-title, .kc-next-media, .kc-next-name, .kc-next-desc';
+const LAB_SEL = LAB_NEXT + ', ' + LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
@@ -102,8 +110,8 @@ async function grab(page, frameUrlIsLab, sel) {
       const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
-    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
+    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
   }), sel).then((list) => {
     const at = list.findIndex((x) => x.anat);
     if (at < 0) return list;
@@ -144,10 +152,11 @@ const recorded = (id, lang, W, kind, prop, text = '') => {
 let bad = 0, recTotal = 0;
 const browser = await chromium.launch({ channel: 'chrome' });
 for (const id of ids.length ? ids : ['jane']) {
-  const exp = expected(JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8')));
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8'));
   for (const lang of ['fr', 'en']) {
     const typo = new Map();
     for (const W of WIDTHS) {
+      const exp = expected(data, W);
       const ctx = await browser.newContext({ viewport: { width: px(W), height: px(W) < 500 ? 844 : 900 }, reducedMotion: 'reduce', hasTouch: touchOf(W) });
       const p = await ctx.newPage();
       await p.goto(`${HOST}/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle' });

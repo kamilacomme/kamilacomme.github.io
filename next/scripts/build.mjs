@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { typeset } from './typography.mjs';
 import vm from 'node:vm';
-import { slotsOf, sizesFor, grid, VIDEO_TYPES } from './media.mjs';
+import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf } from './media.mjs';
 import * as chrome from '../base/chrome/render.mjs';   // navbar and dock of every page (step 4.3д)
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -186,6 +186,12 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
       html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video }));
     });
     sections.push(`<section class="kc-chapter kc-grid" id="chapter-${ch.id}" aria-labelledby="chapter-${ch.id}-title">\n${html.join('\n')}\n</section>`);
+  }
+  // cards «Continuer à explorer» after the last chapter (step 4.3е): from «next» of the case
+  if ((c.next || []).length) {
+    used.add('next-cards');
+    const cards = cardsOf(c).map((card) => ({ ...card, slot: { img: { altText: '' }, by: { base: { file: card.key, key: '' } } } }));
+    sections.push(blocks['next-cards'].render(cards, { lang, l, t, cls: place('next'), picture: media.picture, site }));
   }
   report[lang] = { skipped };
   const pair = lang === 'fr' ? `${'../'.repeat(depth)}en/cases/${c.id}/` : `${'../'.repeat(depth)}cases/${c.id}/`;   // the same page in the other language

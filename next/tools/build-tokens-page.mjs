@@ -76,11 +76,12 @@ const typeSamples = {
   logo: `<p class="t-logo">Kamila Comme<sup class="t-logo-mark">®</sup></p>`,
   'logo-mark': `<p class="t-logo-mark">®</p>`,
   'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr} &nbsp;·&nbsp; 03</p>`,
+  card: `<p class="t-card" lang="fr">${fr(hero.title)}</p>`,
 };
 const roleName = {
   cover: 'Обложка', display: 'Самый крупный', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
   'cover-desc': 'Описание обложки', 'item-title': 'Название пункта', body: 'Текст', ui: 'Интерфейс', caption: 'Подпись', label: 'Метка', code: 'Код',
-  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока',
+  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока', card: 'Название карточки «Continuer»',
 };
 const typeRows = Object.entries(T.role.type).map(([k, t]) => {
   if (!typeSamples[k]) throw new Error(`no sample for type role ${k}`);
@@ -134,6 +135,9 @@ const gapDemo = {
   'inset-sommaire': [`<div class="demo-photo"><span class="t-caption">край Sommaire</span></div>`, `<p class="t-label">${site.dock.title.fr}</p>`],
   'inset-sommaire-end': [`<p class="t-label">${site.dock.title.fr}</p>`, `<p class="t-ui">01 &nbsp; ${fr(chapter2.title)}</p>`],
   'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
+  'gap-next': [`<p class="t-display" lang="fr">${site.next.title.fr}</p>`, `<div class="demo-photo"><span class="t-caption">карточки</span></div>`],
+  'gap-card': [`<p class="t-card" lang="fr">${fr(hero.title)}</p>`, `<p class="t-body" lang="fr">${fr(hero.description)}</p>`],
+  'gap-page-end': [`<p class="t-body" lang="fr">${fr(hero.description)}</p>`, `<div class="demo-photo"><span class="t-caption">конец страницы</span></div>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
   if (!gapDemo[k]) throw new Error(`no demo for space role ${k}`);

@@ -788,6 +788,31 @@
       "format": "video",
       "width": 720,
       "height": 1280
+    },
+    "card-greenly": {
+      "width": 1640,
+      "height": 1230,
+      "widths": [
+        640,
+        1024,
+        1600
+      ]
+    },
+    "card-motion": {
+      "width": 960,
+      "height": 720,
+      "widths": [
+        640,
+        960
+      ]
+    },
+    "card-tour-de-parole": {
+      "width": 999,
+      "height": 749,
+      "widths": [
+        640,
+        999
+      ]
     }
   }
 }

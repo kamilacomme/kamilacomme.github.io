@@ -79,6 +79,11 @@
   opacity: 0;
   cursor: ew-resize;
 }
+/* the range is invisible: from the keyboard the ring of focus goes round the handle (No 50) */
+.kc-compare:has(.kc-compare-range:focus-visible) .kc-compare-handle {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
 .kc-compare-line {
   display: grid;
   grid-template-areas: var(--grid-stack);

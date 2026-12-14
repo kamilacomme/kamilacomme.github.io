@@ -2,6 +2,47 @@
   "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property; and, when the entry has «match», the beginning of the element’s text: for an image its alt text) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
   "entries": [
     {
+      "n": 3,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180"
+      ],
+      "kinds": [
+        "next-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "13-12, Kamila (plan decision 10): last block → «Continuer à explorer» is the step of a chapter, 192 on desktop too (lab 96)."
+    },
+    {
+      "n": 6,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "next-media"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "13-12, Kamila (plan decision 11): cards one per row below 500 are a block step apart, 48 (lab 64)."
+    },
+    {
       "n": 14,
       "case": "jane",
       "langs": [
@@ -61,6 +102,26 @@
       "why": "14-12, step 4.3г (promised in docs/catalog-vs-lab.md No 16): on 1080–1366 with touch every large role is 48, the cover too (lab 56). The title is two lines of 52.8 instead of 61.6."
     },
     {
+      "n": 16,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1366t",
+        "1180t"
+      ],
+      "kinds": [
+        "next-title"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "13-12, Kamila: on a touch screen of 1080–1366 the role display is 48 (lab: 56 for «Continuer»). Step 4.3е: «Continuer» added."
+    },
+    {
       "n": 18,
       "case": "jane",
       "langs": [
@@ -78,6 +139,48 @@
         "height"
       ],
       "why": "13-12, Kamila: on 630–1079 the role «самый крупный» is 48 (the lab and the catalogue: 40). The quote is 48 instead of 40: 4 lines of 57.6 instead of 4 lines of 48."
+    },
+    {
+      "n": 18,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "next-title"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "13-12, Kamila: on 630–1079 the role display is 48 (lab 40)."
+    },
+    {
+      "n": 20,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366",
+        "1180",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "next-title"
+      ],
+      "props": [
+        "height"
+      ],
+      "why": "13-12, Kamila: one line height 1.2 for the whole role display, «Continuer» too (lab 1.1: 56/61.6, 32/35.2)."
     },
     {
       "n": 21,
@@ -368,6 +471,63 @@
         "height"
       ],
       "why": "14-12, step 4.3г: all lines 1 px (Kamila 14-12, No 40); the line of the callout is 1 px thinner than in the lab, its text gets 1 px more and fits in 2 lines instead of 3 on 390 FR."
+    },
+    {
+      "n": 51,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744"
+      ],
+      "kinds": [
+        "next-name"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "14-12, Kamila: the name of a card is 24/1.2 on every width (role card; lab 28/34 from 630)."
+    },
+    {
+      "n": 52,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "next-desc"
+      ],
+      "props": [
+        "text"
+      ],
+      "why": "14-12, Kamila (catalogue: the card takes the description of the cover): Greenly and Motion show the description of their cover; the lab shows the older texts of the home page. Tour de parole has no cover in the base: its text as in the lab (next/content/projects.json).",
+      "match": [
+        "Un process documenté",
+        "A documented process",
+        "Animations narratives",
+        "Narrative, mobile"
+      ]
     }
   ]
 }

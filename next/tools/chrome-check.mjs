@@ -54,6 +54,20 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   // pill inside the window, nothing overflows
   const over = await p.evaluate(() => { const r = document.querySelector('.kc-nav-pill').getBoundingClientRect(); const kids = [...document.querySelectorAll('.kc-nav-pill a')].filter((a) => a.offsetParent).map((a) => a.getBoundingClientRect()); return r.left >= 0 && r.right <= innerWidth && kids.every((k) => k.left >= r.left - 0.5 && k.right <= r.right + 0.5 && k.height >= 44) && kids.every((k, i) => i === 0 || k.left >= kids[i - 1].right - 0.5); });
   ok(over, `${W}: pill in the window, links inside, no overlap, tap 44`);
+  // the dock goes once the cards «Continuer» come 80 px into the window, as in the lab (step 4.3е, No 49); back above them
+  const nextTop = await p.evaluate(() => document.querySelector('[data-next]').getBoundingClientRect().top + scrollY);
+  await p.evaluate((y) => scrollTo(0, y - innerHeight + 120), nextTop); await p.waitForTimeout(300); s = await st();
+  ok(!s.dock, `${W}: dock hidden at «Continuer» ${JSON.stringify(s)}`);
+  await p.evaluate((y) => scrollTo(0, y - innerHeight - 200), nextTop); await p.waitForTimeout(300); s = await st();
+  ok(s.dock, `${W}: dock back above «Continuer»`);
+  // cards: 3 from 1080, 2 below; keyboard focus on a card draws the ring of the base (2 px solid, offset 2)
+  const cards = await p.evaluate(() => [...document.querySelectorAll('.kc-next-card')].filter((a) => a.offsetParent).length);
+  ok(cards === (W >= 1080 ? 3 : 2), `${W}: ${cards} cards «Continuer»`);
+  await p.evaluate(() => document.querySelector('.kc-next-card').scrollIntoView());
+  await p.evaluate(() => { const a = document.querySelectorAll('.kc-next-card'); a[0].focus(); a[0].blur(); });
+  await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab');
+  const ring = await p.evaluate(() => { const a = document.activeElement, c = getComputedStyle(a); return `${a.className} ${c.outlineStyle} ${c.outlineWidth} ${c.outlineOffset} ${c.outlineColor}`; });
+  ok(/kc-next-card solid 2px 2px rgb\(34, 32, 34\)/.test(ring), `${W}: focus ring on a card: ${ring}`);
   ok(!errs.length, `${W}: page errors ${errs.join('|')}`);
   await ctx.close();
 }

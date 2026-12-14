@@ -76,7 +76,12 @@
     "media-sommaire-max": "role media \"calc(100svh - 160px)\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-nav-shift": "role media \"0 -100%\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-turn": "role media \"0.5turn\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "media-progress": "role media \"0\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41."
+    "media-progress": "role media \"0\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
+    "focus-ring": "role color \"{color.neutral-900}\". 14-12, step 4.3е: the focus ring, decision of Kamila 14-12 (solid 2 px, dark, offset 2, :focus-visible only); the catalogue 12-12 names pink-500 for the focus. docs/catalog-vs-lab.md No 50.",
+    "gap-next": "role space \"{space.3}\". 14-12, step 4.3е: as in the lab (a74be87, card «Continuer», measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 51.",
+    "gap-card": "role space \"{space.1}\". 14-12, step 4.3е: as in the lab (a74be87, card «Continuer», measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 51.",
+    "media-card": "role media \"4 / 3\". 14-12, step 4.3е: as in the lab (a74be87, card «Continuer», measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 51.",
+    "gap-page-end": "role space \"{space.10}\". 14-12, step 4.3е: as in the lab (a74be87, section «Continuer» padding-bottom 80 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 56."
   },
   "changed": {
     "display-t size": {

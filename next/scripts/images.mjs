@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { execFileSync } from 'node:child_process';
-import { NEXT, rules, entry, variantsOf, svgsOf, videosOf, VIDEO_TYPES, widthsFor, cut } from './media.mjs';
+import { NEXT, rules, entry, variantsOf, svgsOf, videosOf, VIDEO_TYPES, widthsFor, cut, cardsOf, CARD, CARD_FOCUS } from './media.mjs';
 
 const PROJECT = { jane: 'Jane' };
 const args = process.argv.slice(2);
@@ -53,7 +53,7 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
   if (check) {
     const man = fs.existsSync(manPath) ? read(manPath) : { images: {} };
     const ownRatio = (f) => { const x = (man.own || {})[f]; if (!x) throw new Error(`${id}: images.json has no own frame of ${f}`); return x.width / x.height; };
-    const need = [...variantsOf(c, sources, ownRatio, blocks).keys(), ...svgsOf(c, blocks), ...videosOf(c, blocks)];
+    const need = [...variantsOf(c, sources, ownRatio, blocks).keys(), ...svgsOf(c, blocks), ...videosOf(c, blocks), ...cardsOf(c).map((x) => x.key)];
     const errs = [];
     for (const k of need) if (!man.images[k]) errs.push(`needed, not in images.json: ${k}`);
     for (const k of Object.keys(man.images)) if (!need.includes(k)) errs.push(`in images.json, not used by any block: ${k}`);
@@ -116,6 +116,18 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
     for (const [e] of VIDEO_TYPES) { fs.copyFileSync(`${base}.${e}`, path.join(dir, `${name}.${e}`)); n++; bytes += fs.statSync(`${base}.${e}`).size; }
     const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', `${base}.mp4`], { encoding: 'utf8' }).trim().split(',').map(Number);
     man.images[name] = { format: 'video', width, height };
+  }
+  // cards «Continuer à explorer» (step 4.3е): the file of the site cut to 4:3 at the centre
+  for (const card of cardsOf(c)) {
+    const o = await sharp(path.join(NEXT, '..', card.site)).toBuffer({ resolveWithObject: true });
+    const r = cut(o.info.width, o.info.height, CARD, CARD_FOCUS);
+    const input = await sharp(o.data).extract(r).toBuffer();
+    const widths = widthsFor(r.width);
+    man.images[card.key] = { width: r.width, height: r.height, widths };
+    for (const w of widths) {
+      const info = await sharp(input).resize({ width: w }).webp({ quality: rules.files.quality, effort: rules.files.effort }).toFile(path.join(dir, `${card.key}-${w}.webp`));
+      n++; bytes += info.size;
+    }
   }
   fs.writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
   console.log(`${id}: ${Object.keys(man.images).length} frames, ${n} files, ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(process.cwd(), dir)}`);

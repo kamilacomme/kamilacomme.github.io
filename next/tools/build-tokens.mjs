@@ -83,6 +83,7 @@ export function buildCss(tokens) {
   for (const [k, t] of Object.entries(r.grid)) put(`grid-${k}`, t.value, `role.grid.${k}`);
   for (const [k, t] of Object.entries(r.media || {})) put(`media-${k}`, t.value, `role.media.${k}`);
   for (const [k, t] of Object.entries(r.motion || {})) put(`motion-${k}`, t.value, `role.motion.${k}`);   // step 4.3д
+  for (const [k, t] of Object.entries(r.focus || {})) put(`focus-${k}`, t.value, `role.focus.${k}`);     // step 4.3е: the focus ring
 
   const typeProps = ['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'];
   for (const [k, t] of Object.entries(r.type)) {

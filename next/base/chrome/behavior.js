@@ -1,7 +1,7 @@
 /* Navbar and dock (step 4.3д, as in the lab a74be87 «navbar and dock 6»).
    Navbar: shown at the top of the page; hides when the page scrolls down more than 4 px, comes back when it scrolls up
    more than 4 px or when a link in it gets the focus. A jump from the Sommaire keeps it hidden.
-   Dock: shown once the page is scrolled past 45 % of the window; the tab shows the chapter whose top is above 200 px;
+   Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
    focus outside or a scroll of more than 40 px closes it. The language link keeps the current chapter. */
 (function () {
@@ -39,13 +39,14 @@
   var read = dock.querySelector('.kc-dock-read'), num = tab.querySelector('.kc-dock-num');
   var links = [].slice.call(sheet.querySelectorAll('.kc-sommaire-link'));
   var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
-  var at = -1, openY = 0;
+  var at = -1, openY = 0, next = document.querySelector('[data-next]');
 
   function setOpen(o) { sheet.hidden = !o; tab.setAttribute('aria-expanded', String(o)); if (o) openY = window.scrollY; }
   function close(focus) { if (!sheet.hidden) { setOpen(false); if (focus) tab.focus(); } }
   function update() {
     var y = window.scrollY, vh = window.innerHeight;
-    if (y > vh * 0.45) dock.setAttribute('data-visible', ''); else { dock.removeAttribute('data-visible'); setOpen(false); }
+    var end = next && next.getBoundingClientRect().top < vh - 80;   // the cards «Continuer» are on the screen: the dock goes (as in the lab)
+    if (y > vh * 0.45 && !end) dock.setAttribute('data-visible', ''); else { dock.removeAttribute('data-visible'); setOpen(false); }
     var i = 0;
     targets.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= 200) i = k; });
     if (i !== at) {

@@ -143,7 +143,7 @@
 ## 8. Коммиты
 - `ef0f595` — база (6 блоков, правила кадров), нарезка, данные Jane, проверки, собранные страницы и файлы фото.
 - `8a72992` — этот отчёт, снимки, отличия 21–28 в `docs/catalog-vs-lab.md`.
-- `JOURNAL` — строка в журнале `docs/rebuild-plan.md` и хэши в этом отчёте.
+- `16a12b7` — строка в журнале `docs/rebuild-plan.md` и хэши в этом отчёте.
 - Всё запушено в `rebuild/cases`. `main` не тронут.
 
-uncommitted files UNC, unpushed commits UNP
+uncommitted files 0, unpushed commits 0 (после пуша)

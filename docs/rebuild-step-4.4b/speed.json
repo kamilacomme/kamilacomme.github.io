@@ -1,0 +1,2494 @@
+{
+ "tool": "lighthouse 13.5.0",
+ "chrome": "installed Google Chrome, headless",
+ "host": "Mac (this machine), local server tests/runtime/server.mjs",
+ "date": "2026-12-14T16:55:49.906Z",
+ "runsPerTarget": 3,
+ "note": "lab figures, not data of real visitors",
+ "results": [
+  {
+   "page": "new FR",
+   "route": "/next/out/cases/jane/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 92,
+    "fcp": 2252.226686504773,
+    "lcp": 3077.226686504773,
+    "cls": 0.000001758137299068513,
+    "tbt": 0,
+    "si": 2252.226686504773,
+    "bytes": 996949,
+    "requests": 9
+   },
+   "runs": [
+    {
+     "score": 92,
+     "fcp": 2256.9767849043965,
+     "lcp": 3081.976784904396,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 2256.9767849043965,
+     "bytes": 996949,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 98,
+     "fcp": 1506.3005186889195,
+     "lcp": 2331.3005186889195,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 1506.3005186889195,
+     "bytes": 996949,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 92,
+     "fcp": 2252.226686504773,
+     "lcp": 3077.226686504773,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 2252.226686504773,
+     "bytes": 996949,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "new FR",
+   "route": "/next/out/cases/jane/",
+   "profile": "computer",
+   "failedRuns": 0,
+   "median": {
+    "score": 100,
+    "fcp": 481.9096255019806,
+    "lcp": 641.9096255019806,
+    "cls": 0,
+    "tbt": 0,
+    "si": 481.9096255019806,
+    "bytes": 1884865,
+    "requests": 9
+   },
+   "runs": [
+    {
+     "score": 100,
+     "fcp": 482.4456407027486,
+     "lcp": 642.4456407027486,
+     "cls": 0,
+     "tbt": 0,
+     "si": 482.4456407027486,
+     "bytes": 1884865,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 100,
+     "fcp": 481.75362549039795,
+     "lcp": 641.753625490398,
+     "cls": 0,
+     "tbt": 0,
+     "si": 481.75362549039795,
+     "bytes": 1884865,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 100,
+     "fcp": 481.9096255019806,
+     "lcp": 641.9096255019806,
+     "cls": 0,
+     "tbt": 0,
+     "si": 481.9096255019806,
+     "bytes": 1884865,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95896
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62497
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/cases/jane/",
+       "type": "Document",
+       "kb": 94
+      },
+      {
+       "url": "/next/out/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "new EN",
+   "route": "/next/out/en/cases/jane/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 92,
+    "fcp": 2252.1505500000003,
+    "lcp": 3077.1505500000003,
+    "cls": 0.000001758137299068513,
+    "tbt": 0,
+    "si": 2252.1505500000003,
+    "bytes": 996168,
+    "requests": 9
+   },
+   "runs": [
+    {
+     "score": 92,
+     "fcp": 2252.1874575512893,
+     "lcp": 3077.1874575512893,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 2252.1874575512893,
+     "bytes": 996168,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 92,
+     "fcp": 2252.1505500000003,
+     "lcp": 3077.1505500000003,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 2252.1505500000003,
+     "bytes": 996168,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 92,
+     "fcp": 2252.0081186575567,
+     "lcp": 3077.0081186575567,
+     "cls": 0.000001758137299068513,
+     "tbt": 0,
+     "si": 2252.0081186575567,
+     "bytes": 996168,
+     "requests": 9,
+     "placeholders": 35,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 61015
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 677084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 661
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-vertical-c800-896.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "new EN",
+   "route": "/next/out/en/cases/jane/",
+   "profile": "computer",
+   "failedRuns": 0,
+   "median": {
+    "score": 100,
+    "fcp": 482.1491186330318,
+    "lcp": 642.2632000000001,
+    "cls": 0,
+    "tbt": 0,
+    "si": 482.1491186330318,
+    "bytes": 1884084,
+    "requests": 9
+   },
+   "runs": [
+    {
+     "score": 100,
+     "fcp": 482.1491186330318,
+     "lcp": 642.1491186330318,
+     "cls": 0,
+     "tbt": 0,
+     "si": 482.1491186330318,
+     "bytes": 1884084,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 100,
+     "fcp": 482.2632000000001,
+     "lcp": 642.2632000000001,
+     "cls": 0,
+     "tbt": 0,
+     "si": 482.2632000000001,
+     "bytes": 1884084,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 100,
+     "fcp": 482.0794591944234,
+     "lcp": 662.0794591944234,
+     "cls": 0,
+     "tbt": 0,
+     "si": 482.0794591944234,
+     "bytes": 1884084,
+     "requests": 9,
+     "placeholders": 38,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 95103
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 62509
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 12765
+      },
+      "Image": {
+       "n": 1,
+       "bytes": 35603
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1590412
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1553
+      },
+      {
+       "url": "/next/out/en/cases/jane/",
+       "type": "Document",
+       "kb": 93
+      },
+      {
+       "url": "/next/out/en/cases/jane/style.css",
+       "type": "Stylesheet",
+       "kb": 61
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/media/jane/jane-reveal-photo-model-behind-bag-horizontal-c1778-1024.webp",
+       "type": "Image",
+       "kb": 35
+      },
+      {
+       "url": "/next/out/base/fonts/figtree-wght-italic.woff2",
+       "type": "Font",
+       "kb": 20
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "old FR",
+   "route": "/cases/jane/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 85,
+    "fcp": 2705.5372649796054,
+    "lcp": 3757.012897469407,
+    "cls": 0.010924151840882357,
+    "tbt": 0,
+    "si": 2705.5372649796054,
+    "bytes": 1732933,
+    "requests": 46
+   },
+   "runs": [
+    {
+     "score": 85,
+     "fcp": 2705.5372649796054,
+     "lcp": 3757.012897469407,
+     "cls": 0.010924151840882357,
+     "tbt": 0,
+     "si": 2705.5372649796054,
+     "bytes": 1733281,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164894
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 85,
+     "fcp": 2707.1304669940373,
+     "lcp": 3758.9610004910564,
+     "cls": 0.01563319695121129,
+     "tbt": 0,
+     "si": 2707.1304669940373,
+     "bytes": 1732933,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 85,
+     "fcp": 2702.950869162616,
+     "lcp": 3753.7124537439245,
+     "cls": 0.010924151840882357,
+     "tbt": 0,
+     "si": 2702.950869162616,
+     "bytes": 1732933,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "old FR",
+   "route": "/cases/jane/",
+   "profile": "computer",
+   "failedRuns": 0,
+   "median": {
+    "score": 99,
+    "fcp": 645.0564355895573,
+    "lcp": 739.1887549126903,
+    "cls": 0.0024264595919796872,
+    "tbt": 0,
+    "si": 645.0564355895573,
+    "bytes": 2493589,
+    "requests": 46
+   },
+   "runs": [
+    {
+     "score": 99,
+     "fcp": 644.5786516668817,
+     "lcp": 739.1881161668172,
+     "cls": 0.0024264595919796872,
+     "tbt": 0,
+     "si": 644.5786516668817,
+     "bytes": 2493589,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 99,
+     "fcp": 645.0564355895573,
+     "lcp": 739.1887549126903,
+     "cls": 0.0024264595919796872,
+     "tbt": 0,
+     "si": 645.0564355895573,
+     "bytes": 2493589,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 67,
+     "fcp": 645.7714028297712,
+     "lcp": 2209.567903158436,
+     "cls": 0.5930608762367569,
+     "tbt": 0,
+     "si": 645.7714028297712,
+     "bytes": 2493589,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Document",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "old EN",
+   "route": "/en/cases/jane/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 81,
+    "fcp": 2554.6520106004073,
+    "lcp": 3230.833027609627,
+    "cls": 0.17542015261918223,
+    "tbt": 0,
+    "si": 2554.6520106004073,
+    "bytes": 1730946,
+    "requests": 46
+   },
+   "runs": [
+    {
+     "score": 81,
+     "fcp": 2554.6520106004073,
+     "lcp": 3230.833027609627,
+     "cls": 0.17542015261918223,
+     "tbt": 0,
+     "si": 2554.6520106004073,
+     "bytes": 1730946,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 71,
+     "fcp": 2703.8947999999996,
+     "lcp": 9007.550550000002,
+     "cls": 0.0002327269859263156,
+     "tbt": 0,
+     "si": 2703.8947999999996,
+     "bytes": 1730946,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 81,
+     "fcp": 2554.3612036544782,
+     "lcp": 3230.457000271813,
+     "cls": 0.17542015261918223,
+     "tbt": 0,
+     "si": 2554.3612036544782,
+     "bytes": 1730946,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      },
+      {
+       "url": "/styles/case-blocks.css",
+       "type": "Stylesheet",
+       "kb": 61
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "old EN",
+   "route": "/en/cases/jane/",
+   "profile": "computer",
+   "failedRuns": 0,
+   "median": {
+    "score": 89,
+    "fcp": 644.5233472999502,
+    "lcp": 2207.5934899447675,
+    "cls": 0.00246286621136503,
+    "tbt": 0,
+    "si": 644.5233472999502,
+    "bytes": 2491602,
+    "requests": 46
+   },
+   "runs": [
+    {
+     "score": 89,
+     "fcp": 644.0583,
+     "lcp": 2206.8624500000005,
+     "cls": 0.00246286621136503,
+     "tbt": 0,
+     "si": 644.0583,
+     "bytes": 2491602,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 89,
+     "fcp": 644.5233472999502,
+     "lcp": 2207.5934899447675,
+     "cls": 0.00246286621136503,
+     "tbt": 0,
+     "si": 644.5233472999502,
+     "bytes": 2491602,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 89,
+     "fcp": 647.8845880604744,
+     "lcp": 2207.9900799530133,
+     "cls": 0.00246286621136503,
+     "tbt": 0,
+     "si": 647.8845880604744,
+     "bytes": 2491602,
+     "requests": 46,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 99856
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Script": {
+       "n": 12,
+       "bytes": 93459
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 8155
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/en/cases/jane/",
+       "type": "Document",
+       "kb": 98
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "lab FR",
+   "route": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 78,
+    "fcp": 1816.446451530253,
+    "lcp": 2459.881397995439,
+    "cls": 0.39806271971968155,
+    "tbt": 16,
+    "si": 2022.9812358000636,
+    "bytes": 1936963,
+    "requests": 48
+   },
+   "runs": [
+    {
+     "score": 78,
+     "fcp": 1819.4968000000001,
+     "lcp": 2477.6072000000004,
+     "cls": 0.39806271971968155,
+     "tbt": 17,
+     "si": 2076.2619696482534,
+     "bytes": 1936963,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 78,
+     "fcp": 1816.446451530253,
+     "lcp": 2459.4830272953795,
+     "cls": 0.3861518384599405,
+     "tbt": 16,
+     "si": 1979.1842829651505,
+     "bytes": 1936963,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89370
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 75,
+     "fcp": 1815.8410319969591,
+     "lcp": 2459.881397995439,
+     "cls": 0.5188718791392152,
+     "tbt": 10.5,
+     "si": 2022.9812358000636,
+     "bytes": 1936979,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 345507
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89386
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 930053
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-tall.webm",
+       "type": "Media",
+       "kb": 908
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1024.webp",
+       "type": "Image",
+       "kb": 73
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-bag-in-roots-888.webp",
+       "type": "Image",
+       "kb": 72
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "page": "lab FR",
+   "route": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+   "profile": "computer",
+   "failedRuns": 0,
+   "median": {
+    "score": 79,
+    "fcp": 406.08812915369083,
+    "lcp": 577.1192152561514,
+    "cls": 0.4826289924627148,
+    "tbt": 0,
+    "si": 580.7436606815179,
+    "bytes": 2697648,
+    "requests": 48
+   },
+   "runs": [
+    {
+     "score": 79,
+     "fcp": 406.08812915369083,
+     "lcp": 577.1192152561514,
+     "cls": 0.4826289924627148,
+     "tbt": 0,
+     "si": 575.1559497688165,
+     "bytes": 2697749,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164655
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89391
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 75,
+     "fcp": 405.4721,
+     "lcp": 576.5093,
+     "cls": 1.2067990475512944,
+     "tbt": 0,
+     "si": 580.7436606815179,
+     "bytes": 2697645,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89396
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 79,
+     "fcp": 406.21158216077345,
+     "lcp": 577.2402369346223,
+     "cls": 0.48256149574614005,
+     "tbt": 0,
+     "si": 584.5790413226105,
+     "bytes": 2697648,
+     "requests": 48,
+     "placeholders": 0,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 199877
+      },
+      "Script": {
+       "n": 13,
+       "bytes": 105624
+      },
+      "Fetch": {
+       "n": 1,
+       "bytes": 101843
+      },
+      "Stylesheet": {
+       "n": 23,
+       "bytes": 164546
+      },
+      "Image": {
+       "n": 5,
+       "bytes": 448132
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 89399
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 1588084
+      }
+     },
+     "heavy": [
+      {
+       "url": "/assets/cases/jane/jane-hero-wide.webm",
+       "type": "Media",
+       "kb": 1551
+      },
+      {
+       "url": "/artifacts/responsive-lab/?device&case=jane&lang=fr",
+       "type": "Document",
+       "kb": 195
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-back-blur-1600.webp",
+       "type": "Image",
+       "kb": 149
+      },
+      {
+       "url": "/cases/jane/",
+       "type": "Fetch",
+       "kb": 99
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-tree-roots-improved-1600.webp",
+       "type": "Image",
+       "kb": 96
+      },
+      {
+       "url": "/assets/cases/jane/jane-campaign-photo-proportions-basalt-1024.webp",
+       "type": "Image",
+       "kb": 87
+      }
+     ],
+     "lcpElement": null,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  }
+ ]
+}

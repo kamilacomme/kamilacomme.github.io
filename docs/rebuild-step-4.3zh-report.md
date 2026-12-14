@@ -154,4 +154,7 @@
 3. Лаба для сравнения: `http://<адрес Мака>:8000/artifacts/responsive-lab/?device&case=jane&lang=fr`.
 
 ## 7. Коммиты
-Хэши записаны в журнале `docs/rebuild-plan.md` и ниже.
+- `de7b173`: независимость от старого сайта, `old-site-check`, `keyboard-check`, записи, отчёт со снимками.
+- Следующий коммит (docs): запись шага в журнал `docs/rebuild-plan.md` с хэшем de7b173 и эта строка.
+
+Оба запушены в `origin/rebuild/cases`. `main` не тронут. Шаг 4.4 не начат.

@@ -4,9 +4,11 @@
 //   node next/scripts/images.mjs [jane]            make the files (needs the source folder)
 //   node next/scripts/images.mjs --check [jane]    images.json lists exactly the files the blocks need, every file is
 //                                                  there, and no other file is (rule of cleanliness); no sources needed
-// Videos (step 4.3г, the loop of the cover): «videos» of <id>.sources.json names the files the lab plays (repository path
-// without extension, a .webm and a .mp4 beside each other); they are copied as they are, their size read with ffprobe.
-// Source folder: $CASE_SOURCES/<Project>, default «~/Downloads/AI files and projects (do not delete)/Cases and Jane/<Project>».
+// Videos (the loop of the cover): «videos» of <id>.sources.json names the source file of each loop; it is encoded to WebM and
+// MP4 with the rule «video» of next/base/layout/media.json (ffmpeg; step 4.3ж: no file of the old site), its size read with ffprobe.
+// Cards «Continuer à explorer»: the source of the cover of the target case (its own sources.json and folder), or of a project
+// in next/content/projects.sources.json.
+// Source folder: $CASE_SOURCES/<folder of SOURCE_DIRS>, default «~/Downloads/AI files and projects (do not delete)/Cases and Jane».
 // Only blocks the base writes count (next/base/blocks/); the files of later steps are made with them.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,12 +17,15 @@ import sharp from 'sharp';
 import { execFileSync } from 'node:child_process';
 import { NEXT, rules, entry, variantsOf, svgsOf, videosOf, VIDEO_TYPES, widthsFor, cut, cardsOf, CARD, CARD_FOCUS } from './media.mjs';
 
-const PROJECT = { jane: 'Jane' };
+const PROJECT = { jane: 'Jane' };          // the cases whose files are made
+// the folder of the sources of every owner a page reads from (a case, or «projects»); Motion keeps its sources in ~/Downloads/motion
+const SOURCE_DIRS = { jane: 'Jane', greenly: 'Greenly AI case (CoinShares)/visuels', motion: path.join(os.homedir(), 'Downloads', 'motion'), projects: '.' };
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const ids = args.filter((a) => !a.startsWith('-'));
 const blocks = new Set(fs.readdirSync(path.join(NEXT, 'base', 'blocks')));
-const sourceRoot = (id) => path.join(process.env.CASE_SOURCES || path.join(os.homedir(), 'Downloads', 'AI files and projects (do not delete)', 'Cases and Jane'), PROJECT[id]);
+const sourceRoot = (id) => { if (!SOURCE_DIRS[id]) throw new Error(`no folder of sources for ${id}`); return path.resolve(process.env.CASE_SOURCES || path.join(os.homedir(), 'Downloads', 'AI files and projects (do not delete)', 'Cases and Jane'), SOURCE_DIRS[id]); };
+const sourcesOf = (owner) => read(path.join(NEXT, 'content', owner === 'projects' ? 'projects.sources.json' : `cases/${owner}.sources.json`));
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 sharp.cache(false);
 
@@ -111,17 +116,21 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
   }
   for (const name of videosOf(c, blocks)) {
     const v = (sources.videos || {})[name];
-    if (!v || !v.site) throw new Error(`${id}: video ${name} is not in «videos» of ${id}.sources.json`);
-    const base = path.join(NEXT, '..', v.site);
-    for (const [e] of VIDEO_TYPES) { fs.copyFileSync(`${base}.${e}`, path.join(dir, `${name}.${e}`)); n++; bytes += fs.statSync(`${base}.${e}`).size; }
-    const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', `${base}.mp4`], { encoding: 'utf8' }).trim().split(',').map(Number);
+    if (!v || !v.file) throw new Error(`${id}: video ${name} has no source file in «videos» of ${id}.sources.json`);
+    const file = path.join(src, v.file);
+    for (const [e] of VIDEO_TYPES) {
+      const out = path.join(dir, `${name}.${e}`);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...rules.video[e], out]);
+      n++; bytes += fs.statSync(out).size;
+    }
+    const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(dir, `${name}.mp4`)], { encoding: 'utf8' }).trim().split(',').map(Number);
     man.images[name] = { format: 'video', width, height };
   }
-  // cards «Continuer à explorer» (step 4.3е): the file of the site cut to 4:3 at the centre
+  // cards «Continuer à explorer» (steps 4.3е, 4.3ж): the source of the target cover after its crop, cut to 4:3 at the centre
   for (const card of cardsOf(c)) {
-    const o = await sharp(path.join(NEXT, '..', card.site)).toBuffer({ resolveWithObject: true });
-    const r = cut(o.info.width, o.info.height, CARD, CARD_FOCUS);
-    const input = await sharp(o.data).extract(r).toBuffer();
+    const o = await own(card.source.name, sourcesOf(card.source.owner), sourceRoot(card.source.owner));
+    const r = cut(o.width, o.height, CARD, CARD_FOCUS);
+    const input = await sharp(o.input).extract(r).toBuffer();
     const widths = widthsFor(r.width);
     man.images[card.key] = { width: r.width, height: r.height, widths };
     for (const w of widths) {

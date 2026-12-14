@@ -193,10 +193,10 @@
   },
   "videos": {
     "jane-hero-wide": {
-      "site": "assets/cases/jane/jane-hero-wide"
+      "file": "VIDEOS/Janne MAIN VIDEO HORIZ.mp4"
     },
     "jane-hero-tall": {
-      "site": "assets/cases/jane/jane-hero-tall"
+      "file": "VIDEOS/janne MAIN VIDEO VERT.mp4"
     }
   }
 }

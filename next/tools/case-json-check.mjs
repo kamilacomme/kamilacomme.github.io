@@ -122,13 +122,15 @@ for (const id of ids) {
     }
     for (const k of built) for (const f of Object.keys(frameOf(s, k))) if (!read.get(k)?.has(f)) fail(id, `sources.json ${k}: frame field "${f}" is read by no rule of its block (next/scripts/media.mjs)`);
   } else console.log(`  ${id}: frame fields not checked yet (its photos are not made: next/content/media/${id}/images.json)`);
-  // Loops of the cover (step 4.3г): every loop names a video of «videos» in sources.json, whose .webm and .mp4 exist; no video unused.
+  // Loops of the cover (steps 4.3г, 4.3ж): every loop names a video of «videos» in sources.json with its source «file» (no file of
+  // the old site), and its .webm and .mp4 made by images.mjs are in next/content/media/<id>/; no video unused.
   // Checked once the media of the case are made (like the frame fields; Greenly and Motion in 4.5 and 4.6).
   const loops = !fs.existsSync(manifest) ? [] : c.chapters.flatMap((ch) => ch.blocks).filter((b) => b.type === 'hero-reveal' && b.loop).flatMap((b) => [b.loop.wide, b.loop.tall]);
   for (const v of loops) {
     const e = (s.videos || {})[v];
     if (!e) { fail(id, `loop ${v} is not in «videos» of sources.json`); continue; }
-    for (const ext of ['webm', 'mp4']) if (!fs.existsSync(path.join(ROOT, `${e.site}.${ext}`))) fail(id, `video ${v}: ${e.site}.${ext} does not exist`);
+    if (!e.file || e.site) fail(id, `video ${v}: needs its source «file» and no «site» (a file of the old site)`);
+    for (const ext of ['webm', 'mp4']) if (!fs.existsSync(path.join(ROOT, `next/content/media/${id}/${v}.${ext}`))) fail(id, `video ${v}: next/content/media/${id}/${v}.${ext} does not exist: run node next/scripts/images.mjs ${id}`);
   }
   for (const v of Object.keys(s.videos || {})) if (!loops.includes(v)) fail(id, `sources.json: video ${v} is used by no block`);
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
@@ -139,14 +141,14 @@ for (const id of ids) {
 // projects without a case page (step 4.3е): the fields of a card and nothing else; the description within DESC_MAX, at most three tags
 {
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/content/projects.json'), 'utf8'));
-  const before = bad, FIELDS = ['href', 'title', 'description', 'tags', 'image'];
+  const before = bad, FIELDS = ['href', 'title', 'description', 'tags'], PS = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/content/projects.sources.json'), 'utf8')).images;
   for (const [id, p] of Object.entries(P)) {
     if (id === '_note') continue;
     for (const k of Object.keys(p)) if (!FIELDS.includes(k)) fail(`projects.json ${id}`, `field ${k} is not a field of a card`);
     for (const k of FIELDS) if (!(k in p)) fail(`projects.json ${id}`, `no ${k}`);
     for (const lang of ['fr', 'en']) if (p.description[lang].length > DESC_MAX) fail(`projects.json ${id}`, `description ${lang}: ${p.description[lang].length} signs, the limit is ${DESC_MAX}`);
     if (p.tags.length > 3) fail(`projects.json ${id}`, `${p.tags.length} tags, a card shows 3`);
-    if (!fs.existsSync(path.join(ROOT, p.image))) fail(`projects.json ${id}`, `image ${p.image} is missing`);
+    if (!PS[id]) fail(`projects.json ${id}`, 'no picture in projects.sources.json');
   }
   for (const id of ids) {
     const c = JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8'));

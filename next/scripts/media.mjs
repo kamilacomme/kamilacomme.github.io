@@ -159,11 +159,11 @@ export function sizesFor(spans) {
 // ---- cards «Continuer à explorer» (step 4.3е) ----
 // One card per id of «next» of a case. A case of the new base gives its cover (the first line of the title, the description,
 // the tags, the horizontal picture); a project without a case page gives the same fields in next/content/projects.json.
-// The picture is the file of the site the lab shows (the largest WebP of the cover's horizontal picture; for a project its
-// «image»), cut to the card frame (role media-card, 4:3) at the centre by next/scripts/images.mjs as «card-<id>».
+// The picture is the source of the cover's horizontal picture (<id>.sources.json of the target case; for a project
+// next/content/projects.sources.json), cut to the card frame (role media-card, 4:3) at the centre by next/scripts/images.mjs
+// as «card-<id>». No file of the old site (step 4.3ж, Kamila 14-12).
 export const CARD = slash(tokens.role.media.card.value);
 export const CARD_FOCUS = { x: 0.5, y: 0.5 };
-const ROOT = path.resolve(NEXT, '..');
 export function cardsOf(c) {
   const projects = read(path.join(NEXT, 'content', 'projects.json'));
   return (c.next || []).map((id) => {
@@ -172,14 +172,10 @@ export function cardsOf(c) {
       const other = read(casePath);
       const hero = other.chapters.flatMap((ch) => ch.blocks).find((b) => b.type === 'hero-reveal');
       if (!hero) throw new Error(`${c.id}: next ${id} has no cover`);
-      const art = hero.image.art.horizontal, dir = path.join(ROOT, 'assets', 'cases', id);
-      const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(`${art}-`) && /-\d+\.webp$/.test(f)) : [];
-      if (!files.length) throw new Error(`${c.id}: no site file of ${art} in assets/cases/${id}/`);
-      const best = files.sort((a, b) => parseInt(b.match(/-(\d+)\.webp$/)[1]) - parseInt(a.match(/-(\d+)\.webp$/)[1]))[0];
-      return { id, key: `card-${id}`, site: path.join('assets', 'cases', id, best), href: { fr: `../${id}/`, en: `../${id}/` }, external: false, title: hero.title, description: hero.description, tags: hero.tags };
+      return { id, key: `card-${id}`, source: { owner: id, name: hero.image.art.horizontal }, href: { fr: `../${id}/`, en: `../${id}/` }, external: false, title: hero.title, description: hero.description, tags: hero.tags };
     }
     const p = projects[id];
     if (!p || id === '_note') throw new Error(`${c.id}: next ${id} is neither a case of next/content/cases nor in next/content/projects.json`);
-    return { id, key: `card-${id}`, site: p.image, href: { fr: p.href, en: p.href }, external: true, title: p.title, description: p.description, tags: p.tags };
+    return { id, key: `card-${id}`, source: { owner: 'projects', name: id }, href: { fr: p.href, en: p.href }, external: true, title: p.title, description: p.description, tags: p.tags };
   });
 }

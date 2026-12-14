@@ -49,6 +49,21 @@ function expected(c) {
         ['cover-title', 'cover-desc', 'cover-media'].forEach((kind) => out.push({ kind, adj: true }));
         b.passport.forEach(() => out.push({ kind: 'passport-label', adj: true }, { kind: 'passport-value', adj: false }));   // label and value side by side from 500
       }
+      else if (b.type === 'prompt-anatomy') {
+        // text column, then the photo (from 1080 beside it: no distance) and its plate
+        seq(['anatomy-title', 'anatomy-text']);
+        b.rows.forEach(() => out.push({ kind: 'anatomy-name', adj: true }, { kind: 'anatomy-value', adj: false }));   // value beside its name from 500
+        out.push({ kind: 'action', adj: true }, { kind: 'anatomy-photo', adj: false }, { kind: 'plate', adj: false });
+      }
+      else if (b.type === 'ai-episode') {
+        // the group of episodes: once, at the first of them; the tabs stand in rows, then the visible episode (the first)
+        if (i > 0 && ch.blocks[i - 1].type === 'ai-episode') return;
+        const run = [];
+        for (let k = i; k < ch.blocks.length && ch.blocks[k].type === 'ai-episode'; k++) run.push(ch.blocks[k]);
+        run.forEach((x, k) => out.push({ kind: 'tab-num', adj: k ? false : first.adj }, { kind: 'tab-name', adj: false }));
+        out.push({ kind: 'before', adj: false }, { kind: 'tag', adj: false }, { kind: 'after', adj: false }, { kind: 'tag', adj: false });
+        out.push({ kind: 'ep-label', adj: false }, { kind: 'ep-text', adj: true }, { kind: 'ep-label', adj: true }, { kind: 'ep-text', adj: true }, { kind: 'action', adj: false });
+      }
       else if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
       else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
       else if (b.type === 'image-pair') seq(b.images.flatMap((im) => ['img', ...cap(im)]));
@@ -66,12 +81,16 @@ function expected(c) {
 // Photo blocks (step 4.3в): every frame, caption, logo frame, logo (its drawn box) and swatch, in the order of the page.
 const LAB_PHOTO = [':is(.kc-case-block--image-full, .kc-case-block--image-pair, .kc-case-block--image-row-3, .kc-case-block--sequence) :is(img, .kc-case-caption)',
   '.kc-case-logo-frame', '.kc-case-logo-art img', '.kc-case-logo .kc-case-caption', '.kc-case-swatch-chip', '.kc-case-swatch-role', '.kc-case-swatch-name'].join(', ');
-const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
+const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame, .kc-anatomy .kc-frame, .kc-episode .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
 // The cover (step 4.3г): tags, title (both lines), description, the frame of the loop, the passport.
 const LAB_COVER = '.kc-case-tags li, .kc-case-hero .kc-case-title, .kc-case-hero-desc, .kc-case-hero-media, .kc-lab-meta dt, .kc-lab-meta dd';
 const NEW_COVER = '.kc-cover-tag, .kc-cover-title, .kc-cover-desc, .kc-cover-media, .kc-passport-label, .kc-passport-value';
-const LAB_SEL = LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
-const NEW_SEL = NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
+// anatomy and episodes (step 4.3г). In the lab the photo of the anatomy comes before its text in the markup: grab() moves it
+// (and its plate) after the row «Prompt complet», as in our markup (text first).
+const LAB_AI = '.kc-case-anat .kc-case-frame, .kc-case-frame-plate, .kc-case-anat-title, .kc-case-anat .kc-case-text, .kc-case-anat-name, .kc-case-anat-value, .kc-case-anat .kc-drawer-row > span:first-child, .kc-case-ai-tab-num, .kc-case-ai-tab > span:not(.kc-case-ai-tab-num), .kc-case-ai .kc-compare-layer img, .kc-compare-tag, .kc-case-ai .kc-acc-head, .kc-case-ai .kc-acc-panel .kc-case-text, .kc-case-ai .kc-drawer-row > span:first-child';
+const NEW_AI = '.kc-anatomy-title, .kc-anatomy-text, .kc-anatomy-name, .kc-anatomy-value, .kc-anatomy .kc-action > span, .kc-anatomy-photo, .kc-plate, .kc-episode-num, .kc-episode-name, .kc-compare-layer .kc-frame, .kc-compare-tag, .kc-episode-label, .kc-episode-text, .kc-episode .kc-action > span';
+const LAB_SEL = LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
@@ -83,9 +102,16 @@ async function grab(page, frameUrlIsLab, sel) {
       const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
-    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize) };
-  }), sel);
+    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell') };
+  }), sel).then((list) => {
+    const at = list.findIndex((x) => x.anat);
+    if (at < 0) return list;
+    const photo = list.filter((x) => x.anat), rest = list.filter((x) => !x.anat);
+    const row = rest.findIndex((x, k) => k >= at && /^(Prompt complet|Full prompt)$/.test(x.text.trim()));
+    rest.splice(row + 1, 0, ...photo);
+    return rest;
+  });
 }
 
 // Lazy images load when scrolled to: scroll the page through, wait for every image, back to the top.
@@ -158,7 +184,7 @@ for (const id of ids.length ? ids : ['jane']) {
           const ga = a.y - (lab[i - 1].y + lab[i - 1].h), gb = b.y - (ours[i - 1].y + ours[i - 1].h);
           if (Math.abs(ga - gb) > 1) {
             const msg = `#${i} ${k} «${nz(b.text).slice(0, 30)}»: distance to the element above lab ${ga.toFixed(1)} / page ${gb.toFixed(1)}`;
-            const n = recorded(id, lang, W, k, 'distance');
+            const n = recorded(id, lang, W, k, 'distance', b.text);
             if (n) rec.push(`${msg}  (recorded, No ${n})`); else errs.push(msg);
           }
         }

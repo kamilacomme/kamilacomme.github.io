@@ -49,6 +49,7 @@ const janeBlocks = blocks(jane);
 const lightText = janeBlocks[janeBlocks.findIndex((b) => b.type === 'subheading') + 1];
 const principle = find(jane, 'principles-list', (b) => !b.variant).items[0];
 const episodes = blocks(jane).filter((b) => b.type === 'ai-episode');
+const anatomy = find(jane, 'prompt-anatomy');
 const rowCaption = find(jane, 'image-row-3').caption;
 const nextSteps = find(jane, 'callout', (b) => b.chapter.id === 'outcome');
 const code = find(greenly, 'code-box');
@@ -105,6 +106,16 @@ const gapDemo = {
   'gap-tags': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
   'gap-cover-media': [`<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`, `<div class="demo-photo"><span class="t-caption">видео обложки</span></div>`],
   'gap-cover-passport': [`<div class="demo-photo"><span class="t-caption">видео обложки</span></div>`, `<p class="t-body" lang="fr"><span class="t-label">${fr(hero.passport[0].label)}</span> ${fr(hero.passport[0].value)}</p>`],
+  'gap-stack': [`<p class="t-body" lang="fr">${fr(episodes[0].problem)}</p>`, `<div class="demo-photo"><span class="t-caption">кадры «до / после»</span></div>`],
+  'gap-action': [`<p class="t-body" lang="fr">${fr(anatomy.rows.at(-1).value)}</p>`, `<p class="t-ui" lang="fr">${fr(anatomy.label)} +</p>`],
+  'gap-tabs': [`<p class="t-ui" lang="fr">${fr(episodes[0].title)}</p>`, `<p class="t-ui" lang="fr">${fr(episodes[2].title)}</p>`],
+  'inset-plate': [`<div class="demo-photo"><span class="t-caption">край фото</span></div>`, `<p class="t-label" lang="fr">${fr(anatomy.plate)}</p>`],
+  'inset-drawer': [`<div class="demo-photo"><span class="t-caption">край окна «Prompt» (слева и справа)</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
+  'inset-code': [`<div class="demo-photo"><span class="t-caption">серое поле промпта</span></div>`, `<p class="t-code">${esc(anatomy.prompt.text.split('\n')[0])}</p>`],
+  'inset-drawer-y': [`<div class="demo-photo"><span class="t-caption">верх окна «Prompt»</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
+  'inset-drawer-body': [`<div class="demo-photo"><span class="t-caption">шапка окна «Prompt»</span></div>`, `<p class="t-code">${esc(anatomy.prompt.text.split('\n')[0])}</p>`],
+  'inset-tag': [`<div class="demo-photo"><span class="t-caption">край кадра</span></div>`, `<p class="t-label" lang="fr">Avant</p>`],
+  'inset-tab': [`<p class="t-ui" lang="fr">${fr(episodes[0].title)}</p>`, `<hr class="demo-line">`],
   'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {

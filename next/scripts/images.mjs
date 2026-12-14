@@ -74,7 +74,8 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
   // the own frames of every image the blocks use, to know their proportions
   const used = new Set();
   for (const ch of c.chapters) for (const b of ch.blocks) if (blocks.has(b.type)) {
-    for (const img of [b.image, ...(b.images || [])].filter(Boolean)) {
+    const episode = b.type === 'ai-episode' ? [b.before, b.after, ...b.steps.flatMap((st) => st.refs || [])] : [];   // step 4.3г
+    for (const img of [b.image, ...(b.images || []), ...episode].filter(Boolean)) {
       if (b.type === 'logo-showcase') continue;
       for (const f of img.art ? Object.values(img.art) : [img.src]) used.add(f);
     }

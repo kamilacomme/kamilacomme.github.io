@@ -19,7 +19,7 @@ export const NEXT = path.resolve(here, '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const rules = read(path.join(NEXT, 'base', 'layout', 'media.json'));
 const tokens = read(path.join(NEXT, 'base', 'tokens.json'));
-export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-row-3', 'sequence'];
+export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-row-3', 'sequence', 'prompt-anatomy', 'ai-episode'];
 
 // ---- numbers of the grid, from tokens.json (the same values tokens.css gives the page) ----
 const prim = (v) => { const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v); return m ? tokens.primitive[m[1]][m[2]].value : v; };
@@ -40,6 +40,7 @@ const [fx, fy] = tokens.role.media.focus.value.split(' ').map((s) => parseFloat(
 export const DEFAULT_FOCUS = { x: fx, y: fy };
 // The frame of the cover (step 4.3г): role media-cover, «w / h» below 500 (base) and from 500 (phone).
 const slash = (r) => { const [w, h] = r.split('/').map(Number); return w / h; };
+export const EPISODE_PHONE = slash(tokens.role.media['episode-phone'].value);
 export const COVER = { base: slash(tokens.role.media.cover.value.base), phone: slash(tokens.role.media.cover.value.phone) };
 
 // ---- data of a source ----
@@ -75,6 +76,15 @@ export function slotsOf(b, sources, ownRatio, read = () => {}) {
     const img = b.image;
     return [{ img, by: { phone: v(img.art.horizontal, COVER.phone), base: v(img.art.vertical, COVER.base) } }];
   }
+  // Anatomy of a prompt (step 4.3г): the photo in the frame of its sources (4:5, Kamila 11-12) on every screen.
+  if (b.type === 'prompt-anatomy') return [{ img: b.image, by: { base: v(b.image.src, firstRatio(b.image)) } }];
+  // Episode of AI (step 4.3г): «before» and «after» in the size of «before» from 500, 3:4 below (the curtain of the lab);
+  // the references of every step in their own size, in the window «Prompt».
+  // «after» takes the proportion of «before» from 500 (as in the lab: both frames as high as each other).
+  if (b.type === 'ai-episode') return [
+    ...[b.before, b.after].map((img) => ({ img, by: { phone: v(img.src, ownRatio(b.before.src)), base: v(img.src, EPISODE_PHONE) } })),
+    ...b.steps.flatMap((st) => (st.refs || []).map((img) => ({ img, by: { base: v(img.src, null) } }))),
+  ];
   if (b.type === 'image-full') {
     const img = b.image;
     const main = img.src || img.art.horizontal;

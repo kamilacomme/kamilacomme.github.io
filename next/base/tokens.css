@@ -35,6 +35,7 @@
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
   --p-color-pink-500: #fdb4f5;
+  --p-color-ink-72: rgba(8, 8, 10, 0.72);
   --p-font-display: Figtree, system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -91,9 +92,12 @@
   --line-active: var(--p-color-neutral-900);
   --action: var(--p-color-pink-500);
   --nav-pill-light: var(--p-color-neutral-200);
+  --backdrop: var(--p-color-ink-72);
+  --surface-plate: var(--p-color-white);
   --line-subtle-width: var(--p-line-thin);
   --line-callout-width: var(--p-line-thick);
   --line-active-width: var(--p-line-thin);
+  --line-compare-width: var(--p-line-thick);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-caption: var(--p-space-1);
@@ -113,6 +117,16 @@
   --gap-tags: var(--p-space-1);
   --gap-cover-media: var(--p-space-6);
   --gap-cover-passport: var(--p-space-8);
+  --gap-stack: var(--p-space-4);
+  --gap-action: var(--p-space-3);
+  --gap-tabs: var(--p-space-2);
+  --inset-plate: var(--p-space-1);
+  --inset-drawer: var(--p-space-2);
+  --inset-code: var(--p-space-2);
+  --inset-drawer-y: var(--p-space-2);
+  --inset-drawer-body: var(--p-space-3);
+  --inset-tag: var(--p-space-1);
+  --inset-tab: var(--p-space-1);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -123,6 +137,20 @@
   --grid-passport: repeat(8, minmax(0, 1fr));
   --grid-passport-label: 1 / 3;
   --grid-passport-value: 3 / -1;
+  --grid-anatomy-row: 112px minmax(0, 1fr);
+  --grid-ai-tabs: repeat(2, minmax(0, 1fr));
+  --grid-ai-copy: 1 / 5;
+  --grid-ai-media: 5 / -1;
+  --grid-anatomy-text-6: 1 / 7;
+  --grid-anatomy-media-6: 7 / -1;
+  --grid-anatomy-text-5: 1 / 8;
+  --grid-anatomy-media-5: 8 / -1;
+  --grid-anatomy-text-4: 1 / 9;
+  --grid-anatomy-media-4: 9 / -1;
+  --grid-anatomy-text-3: 1 / 10;
+  --grid-anatomy-media-3: 10 / -1;
+  --grid-refs: repeat(3, minmax(0, 1fr));
+  --grid-stack: "stack";
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -131,6 +159,11 @@
   --media-logo-symbol: 13%;
   --media-swatch-height: var(--p-space-16);
   --media-cover: 4 / 5;
+  --media-drawer-width: 560px;
+  --media-tap: 44px;
+  --media-tap-mark: var(--p-space-4);
+  --media-episode-phone: 3 / 4;
+  --media-compare-start: 50%;
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -239,6 +272,9 @@
 /* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
 @media (min-width: 500px) {
   :root {
+    --inset-plate: var(--p-space-2);
+    --inset-drawer: var(--p-space-3);
+    --inset-code: var(--p-space-3);
     --grid-columns: var(--p-grid-columns-12);
     --grid-gutter: var(--p-space-3);
     --grid-margin: var(--p-space-4);
@@ -265,6 +301,12 @@
 @media (min-width: 740px) {
   :root {
     --media-logo-frame: 4 / 3;
+  }
+}
+/* ai: ≥1000: эпизод ИИ — текст 4 колонки слева, фото справа. */
+@media (min-width: 1000px) {
+  :root {
+    --grid-ai-tabs: repeat(4, minmax(0, 1fr));
   }
 }
 /* desktop: ≥1080: сетка 960 по центру. */

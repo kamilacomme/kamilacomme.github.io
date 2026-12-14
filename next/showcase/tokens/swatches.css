@@ -16,6 +16,16 @@
 .gap-band--gap-tags { height: var(--gap-tags); }
 .gap-band--gap-cover-media { height: var(--gap-cover-media); }
 .gap-band--gap-cover-passport { height: var(--gap-cover-passport); }
+.gap-band--gap-stack { height: var(--gap-stack); }
+.gap-band--gap-action { height: var(--gap-action); }
+.gap-band--gap-tabs { height: var(--gap-tabs); }
+.gap-band--inset-plate { height: var(--inset-plate); }
+.gap-band--inset-drawer { height: var(--inset-drawer); }
+.gap-band--inset-code { height: var(--inset-code); }
+.gap-band--inset-drawer-y { height: var(--inset-drawer-y); }
+.gap-band--inset-drawer-body { height: var(--inset-drawer-body); }
+.gap-band--inset-tag { height: var(--inset-tag); }
+.gap-band--inset-tab { height: var(--inset-tab); }
 .scale-bar--1 { width: var(--p-space-1); }
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }
@@ -33,6 +43,7 @@
 .swatch-chip--neutral-800 { background: var(--p-color-neutral-800); }
 .swatch-chip--neutral-900 { background: var(--p-color-neutral-900); }
 .swatch-chip--pink-500 { background: var(--p-color-pink-500); }
+.swatch-chip--ink-72 { background: var(--p-color-ink-72); }
 .swatch-chip--role-text-default { background: var(--text-default); }
 .swatch-chip--role-text-muted { background: var(--text-muted); }
 .swatch-chip--role-surface-page { background: var(--surface-page); }
@@ -42,6 +53,8 @@
 .swatch-chip--role-line-active { background: var(--line-active); }
 .swatch-chip--role-action { background: var(--action); }
 .swatch-chip--role-nav-pill-light { background: var(--nav-pill-light); }
+.swatch-chip--role-backdrop { background: var(--backdrop); }
+.swatch-chip--role-surface-plate { background: var(--surface-plate); }
 .radius-box--case { border-radius: var(--radius-case); }
 .radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }

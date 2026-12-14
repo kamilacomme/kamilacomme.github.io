@@ -105,6 +105,10 @@ for (const id of ids) {
     for (const f of Object.keys(e)) if (!['file', 'crop', 'frame'].includes(f)) fail(id, `sources.json ${k}: field "${f}" (only file, crop, frame)`);
     for (const f of Object.keys(e.frame || {})) if (!['ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible'].includes(f)) fail(id, `sources.json ${k}: frame field "${f}"`);
   }
+  // Fields every block of these types needs (catalogue of the base, step 4.3г): a block without one is not drawn right.
+  const REQUIRED = { 'prompt-anatomy': ['image', 'title', 'text', 'rows', 'label', 'prompt', 'plate'], 'ai-episode': ['title', 'problem', 'before', 'method', 'steps', 'after'] };
+  const whole = (b) => (REQUIRED[b.type] || []).every((f) => b[f] != null);
+  c.chapters.forEach((ch, ci) => ch.blocks.forEach((b, bi) => { for (const f of REQUIRED[b.type] || []) if (b[f] == null) fail(id, `chapters[${ci}].blocks[${bi}] ${b.type}: no «${f}»`); }));
   // A frame holds only what a rule of its block reads (Kamila 14-12): the rules of next/scripts/media.mjs say which fields
   // change a frame (ratio of a single frame or of the first of a pair, row or series; focus only where the frame is cut).
   // Checked for the frames of the photo blocks of the base, once the photos of the case are made (images.json).
@@ -113,7 +117,7 @@ for (const id of ids) {
     const man = JSON.parse(fs.readFileSync(manifest, 'utf8')).own || {};      // size of every source after its crop (images.mjs)
     const read = new Map(), built = new Set();
     const own = (f) => { if (!man[f]) throw new Error(`${id}: ${f} has no own size in images.json: run node next/scripts/images.mjs ${id}`); return man[f].width / man[f].height; };
-    for (const ch of c.chapters) for (const b of ch.blocks) if (PHOTO_BLOCKS.includes(b.type)) {
+    for (const ch of c.chapters) for (const b of ch.blocks) if (PHOTO_BLOCKS.includes(b.type) && whole(b)) {
       for (const sl of slotsOf(b, s, own, (f, field) => (read.get(f) || read.set(f, new Set()).get(f)).add(field))) for (const x of Object.values(sl.by)) built.add(x.file);
     }
     for (const k of built) for (const f of Object.keys(frameOf(s, k))) if (!read.get(k)?.has(f)) fail(id, `sources.json ${k}: frame field "${f}" is read by no rule of its block (next/scripts/media.mjs)`);

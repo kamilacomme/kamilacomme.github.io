@@ -8,6 +8,7 @@
 //   image-row-3   from 500: one height, set by the first frame (the third frame is cut on the page, it changes with the width);
 //                 below 500: each in its own proportion.
 //   sequence      from 500: all in the proportion of the first frame; below 500: each in its own, two per row at one height.
+//   hero-reveal   the poster of the cover loop: below 500 the vertical file (art) in 4:5, from 500 the horizontal one in 16:9 (role media-cover).
 // A variant is the own frame (key '') or the frame cut to a ratio at the focus (key '-c<ratio × 1000>', 'm' with focusMobile).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,7 @@ export const NEXT = path.resolve(here, '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const rules = read(path.join(NEXT, 'base', 'layout', 'media.json'));
 const tokens = read(path.join(NEXT, 'base', 'tokens.json'));
-export const PHOTO_BLOCKS = ['image-full', 'image-pair', 'image-row-3', 'sequence'];
+export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-row-3', 'sequence'];
 
 // ---- numbers of the grid, from tokens.json (the same values tokens.css gives the page) ----
 const prim = (v) => { const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v); return m ? tokens.primitive[m[1]][m[2]].value : v; };
@@ -37,6 +38,9 @@ const spanD = (n) => n * col + (n - 1) * grid.gutter.phone;
 export const WIDE = grid.width / spanD(rules.wide.columns);
 const [fx, fy] = tokens.role.media.focus.value.split(' ').map((s) => parseFloat(s) / 100);
 export const DEFAULT_FOCUS = { x: fx, y: fy };
+// The frame of the cover (step 4.3г): role media-cover, «w / h» below 500 (base) and from 500 (phone).
+const slash = (r) => { const [w, h] = r.split('/').map(Number); return w / h; };
+export const COVER = { base: slash(tokens.role.media.cover.value.base), phone: slash(tokens.role.media.cover.value.phone) };
 
 // ---- data of a source ----
 export function parseRatio(r) {
@@ -66,6 +70,11 @@ export function slotsOf(b, sources, ownRatio, read = () => {}) {
     return { file, ratio, key: `-c${Math.round(ratio * 1000)}${mobile ? 'm' : ''}`, focus };
   };
   const firstRatio = (img) => { read(img.src, 'ratio'); return parseRatio(frameOf(sources, img.src).ratio) ?? ownRatio(img.src); };
+  if (b.type === 'hero-reveal') {
+    // the cover: below 500 the vertical file in 4:5, from 500 the horizontal one in 16:9 (as in the lab), cut at the focus
+    const img = b.image;
+    return [{ img, by: { phone: v(img.art.horizontal, COVER.phone), base: v(img.art.vertical, COVER.base) } }];
+  }
   if (b.type === 'image-full') {
     const img = b.image;
     const main = img.src || img.art.horizontal;
@@ -105,6 +114,14 @@ export function svgsOf(c, blocks) {
   for (const ch of c.chapters) for (const b of ch.blocks) if (b.type === 'logo-showcase' && blocks.has(b.type)) for (const img of b.images) out.push(img.src);
   return out;
 }
+
+// Loops of the cover (step 4.3г): the names of the videos a case needs (key of «videos» in <id>.sources.json).
+export function videosOf(c, blocks) {
+  const out = [];
+  for (const ch of c.chapters) for (const b of ch.blocks) if (b.type === 'hero-reveal' && b.loop && blocks.has(b.type)) out.push(b.loop.wide, b.loop.tall);
+  return out;
+}
+export const VIDEO_TYPES = [['webm', 'video/webm'], ['mp4', 'video/mp4']];
 
 // Widths of the files of one variant (same rule as the site now: media.json «files»).
 export function widthsFor(w) {

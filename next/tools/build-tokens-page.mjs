@@ -101,6 +101,10 @@ const gapDemo = {
   'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
   'nav-space': [`<div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
   'gap-inner': [`<p class="t-chapter-num">01</p>`, `<p class="t-body" lang="fr">${fr(episodes[0].title)}</p>`],
+  'gap-cover-tags': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
+  'gap-tags': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
+  'gap-cover-media': [`<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`, `<div class="demo-photo"><span class="t-caption">видео обложки</span></div>`],
+  'gap-cover-passport': [`<div class="demo-photo"><span class="t-caption">видео обложки</span></div>`, `<p class="t-body" lang="fr"><span class="t-label">${fr(hero.passport[0].label)}</span> ${fr(hero.passport[0].value)}</p>`],
   'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {

@@ -43,7 +43,13 @@ function expected(c) {
       const first = { adj: lastWritten && out.length > 0 };
       const seq = (kinds) => kinds.forEach((kind, k) => out.push({ kind, ...(k ? { adj: true } : first) }));
       const cap = (x) => (x && x.caption ? ['caption'] : []);
-      if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
+      if (b.type === 'hero-reveal') {
+        // tags stand in a row: no distance between them; the title is measured from the last tag (its row)
+        b.tags.forEach((x, k) => out.push({ kind: 'cover-tag', adj: k ? false : first.adj }));
+        ['cover-title', 'cover-desc', 'cover-media'].forEach((kind) => out.push({ kind, adj: true }));
+        b.passport.forEach(() => out.push({ kind: 'passport-label', adj: true }, { kind: 'passport-value', adj: false }));   // label and value side by side from 500
+      }
+      else if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
       else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
       else if (b.type === 'image-pair') seq(b.images.flatMap((im) => ['img', ...cap(im)]));
       else if (b.type === 'image-row-3' || b.type === 'sequence') seq([...b.images.map(() => 'img'), ...cap(b)]);
@@ -60,9 +66,12 @@ function expected(c) {
 // Photo blocks (step 4.3в): every frame, caption, logo frame, logo (its drawn box) and swatch, in the order of the page.
 const LAB_PHOTO = [':is(.kc-case-block--image-full, .kc-case-block--image-pair, .kc-case-block--image-row-3, .kc-case-block--sequence) :is(img, .kc-case-caption)',
   '.kc-case-logo-frame', '.kc-case-logo-art img', '.kc-case-logo .kc-case-caption', '.kc-case-swatch-chip', '.kc-case-swatch-role', '.kc-case-swatch-name'].join(', ');
-const NEW_PHOTO = '.kc-frame, .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
-const LAB_SEL = '.kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
-const NEW_SEL = '.kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
+const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
+// The cover (step 4.3г): tags, title (both lines), description, the frame of the loop, the passport.
+const LAB_COVER = '.kc-case-tags li, .kc-case-hero .kc-case-title, .kc-case-hero-desc, .kc-case-hero-media, .kc-lab-meta dt, .kc-lab-meta dd';
+const NEW_COVER = '.kc-cover-tag, .kc-cover-title, .kc-cover-desc, .kc-cover-media, .kc-passport-label, .kc-passport-value';
+const LAB_SEL = LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
@@ -74,8 +83,8 @@ async function grab(page, frameUrlIsLab, sel) {
       const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
-    const media = e.tagName === 'IMG' || /chip|logo-frame/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize) };
+    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media/.test(e.className.baseVal ?? e.className);
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize) };
   }), sel);
 }
 
@@ -126,6 +135,7 @@ for (const id of ids.length ? ids : ['jane']) {
       let checkedGaps = 0;
       for (let i = 0; i < n; i++) {
         const a = lab[i], b = ours[i], k = exp[i] ? exp[i].kind : '?';
+        if (nz(a.text) !== nz(b.text) && recorded(id, lang, W, k, 'text', b.text)) { rec.push(`#${i} ${k}: text lab «${nz(a.text).slice(0, 40)}» / page «${nz(b.text).slice(0, 40)}»  (recorded, No ${recorded(id, lang, W, k, 'text', b.text)})`); continue; }
         if (nz(a.text) !== nz(b.text)) { errs.push(`#${i} ${k}: text differs\n      lab : ${nz(a.text).slice(0, 110)}\n      page: ${nz(b.text).slice(0, 110)}`); continue; }
         if (nb(a.text) !== nb(b.text)) {
           const wa = nb(a.text).split(' '), wb = nb(b.text).split(' ');

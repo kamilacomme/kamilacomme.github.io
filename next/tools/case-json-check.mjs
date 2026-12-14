@@ -110,14 +110,23 @@ for (const id of ids) {
   // Checked for the frames of the photo blocks of the base, once the photos of the case are made (images.json).
   const manifest = path.join(ROOT, `next/content/media/${id}/images.json`);
   if (fs.existsSync(manifest)) {
-    const man = JSON.parse(fs.readFileSync(manifest, 'utf8')).images;
+    const man = JSON.parse(fs.readFileSync(manifest, 'utf8')).own || {};      // size of every source after its crop (images.mjs)
     const read = new Map(), built = new Set();
-    const own = (f) => man[f].width / man[f].height;
+    const own = (f) => { if (!man[f]) throw new Error(`${id}: ${f} has no own size in images.json: run node next/scripts/images.mjs ${id}`); return man[f].width / man[f].height; };
     for (const ch of c.chapters) for (const b of ch.blocks) if (PHOTO_BLOCKS.includes(b.type)) {
       for (const sl of slotsOf(b, s, own, (f, field) => (read.get(f) || read.set(f, new Set()).get(f)).add(field))) for (const x of Object.values(sl.by)) built.add(x.file);
     }
     for (const k of built) for (const f of Object.keys(frameOf(s, k))) if (!read.get(k)?.has(f)) fail(id, `sources.json ${k}: frame field "${f}" is read by no rule of its block (next/scripts/media.mjs)`);
   } else console.log(`  ${id}: frame fields not checked yet (its photos are not made: next/content/media/${id}/images.json)`);
+  // Loops of the cover (step 4.3г): every loop names a video of «videos» in sources.json, whose .webm and .mp4 exist; no video unused.
+  // Checked once the media of the case are made (like the frame fields; Greenly and Motion in 4.5 and 4.6).
+  const loops = !fs.existsSync(manifest) ? [] : c.chapters.flatMap((ch) => ch.blocks).filter((b) => b.type === 'hero-reveal' && b.loop).flatMap((b) => [b.loop.wide, b.loop.tall]);
+  for (const v of loops) {
+    const e = (s.videos || {})[v];
+    if (!e) { fail(id, `loop ${v} is not in «videos» of sources.json`); continue; }
+    for (const ext of ['webm', 'mp4']) if (!fs.existsSync(path.join(ROOT, `${e.site}.${ext}`))) fail(id, `video ${v}: ${e.site}.${ext} does not exist`);
+  }
+  for (const v of Object.keys(s.videos || {})) if (!loops.includes(v)) fail(id, `sources.json: video ${v} is used by no block`);
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');

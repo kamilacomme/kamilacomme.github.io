@@ -113,6 +113,130 @@
         "Close-up of the heart-shaped"
       ],
       "why": "13-12, step 4.3в: the pendant is cut 5 % on each side to 3:4 (plan, appendix Г), so on a phone it stays 3:4 like the seal (477 high on 390); the lab shows it uncut there (0.833, 429.6 high). 14-12, decision of Kamila: stays 3:4. docs/catalog-vs-lab.md No 22."
+    },
+    {
+      "n": 16,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1366t",
+        "1180t"
+      ],
+      "kinds": [
+        "cover-title"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "14-12, step 4.3г (promised in docs/catalog-vs-lab.md No 16): on 1080–1366 with touch every large role is 48, the cover too (lab 56). The title is two lines of 52.8 instead of 61.6."
+    },
+    {
+      "n": 30,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "cover-tag"
+      ],
+      "props": [
+        "height"
+      ],
+      "why": "14-12, step 4.3г: the tags take the role label, 12/18 everywhere (decision 12-12; plan 1.2); the lab has 12/20 on the tags. A tag is 28 high instead of 30."
+    },
+    {
+      "n": 31,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "cover-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "14-12, step 4.3г: the tags stand in one line, as many as fit, the others hidden from the end (catalogue of the base, Kamila 13-12); the lab wraps them to a second row below 1080. The comparison measures the title from the last tag, which is hidden on the second row: −12 instead of 24 (by eye the title stays 24 under the visible row)."
+    },
+    {
+      "n": 32,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "passport-value"
+      ],
+      "props": [
+        "height"
+      ],
+      "why": "14-12, step 4.3г: from 500 the lab gives the trimmed value of the passport a box of 12.7 instead of 10.2 (the same trim cap/alphabetic, the cause not found in the lab code); each row of the passport is 2.5 px lower in the lab. The page keeps the trimmed box of the role, as every text of the base."
+    },
+    {
+      "n": 33,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "passport-label",
+        "passport-value"
+      ],
+      "props": [
+        "text"
+      ],
+      "match": [
+        "Rôle",
+        "Role",
+        "Direction artistique, design produit",
+        "Art direction, product design"
+      ],
+      "why": "13-12, Kamila (answers to 4.1): the passport has four rows Type, Année, Rôle, Outils in every case; the lab shows «Livrables» instead of «Rôle» for Jane. The text of «Rôle» is not confirmed by Kamila yet (open question of 4.3г)."
     }
   ]
 }

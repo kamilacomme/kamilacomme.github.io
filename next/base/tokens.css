@@ -109,6 +109,10 @@
   --nav-space: var(--p-space-9);
   --gap-inner: var(--p-space-half);
   --gap-inner-x: var(--p-space-1);
+  --gap-cover-tags: var(--p-space-3);
+  --gap-tags: var(--p-space-1);
+  --gap-cover-media: var(--p-space-6);
+  --gap-cover-passport: var(--p-space-8);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -116,6 +120,9 @@
   --grid-width: auto;
   --grid-lane-text: 1 / -1;
   --grid-lane-media: 1 / -1;
+  --grid-passport: repeat(8, minmax(0, 1fr));
+  --grid-passport-label: 1 / 3;
+  --grid-passport-value: 3 / -1;
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -123,6 +130,7 @@
   --media-logo-horizontal: 70%;
   --media-logo-symbol: 13%;
   --media-swatch-height: var(--p-space-16);
+  --media-cover: 4 / 5;
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -235,6 +243,7 @@
     --grid-gutter: var(--p-space-3);
     --grid-margin: var(--p-space-4);
     --grid-lane-text: 2 / 12;
+    --media-cover: 16 / 9;
   }
 }
 /* compact: <630: размеры и крупные отступы телефона. 500–629: полоса текста 10 колонок. */

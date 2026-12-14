@@ -12,6 +12,10 @@
 .gap-band--nav-space { height: var(--nav-space); }
 .gap-band--gap-inner { height: var(--gap-inner); }
 .gap-band--gap-inner-x { height: var(--gap-inner-x); }
+.gap-band--gap-cover-tags { height: var(--gap-cover-tags); }
+.gap-band--gap-tags { height: var(--gap-tags); }
+.gap-band--gap-cover-media { height: var(--gap-cover-media); }
+.gap-band--gap-cover-passport { height: var(--gap-cover-passport); }
 .scale-bar--1 { width: var(--p-space-1); }
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }

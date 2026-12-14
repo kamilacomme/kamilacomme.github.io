@@ -26,7 +26,12 @@
     "media-logo-horizontal": "role, 70 % below 1080, 86.4 % from 1080. 13-12, step 4.3в, as in the lab (catalogue: 70 %). docs/catalog-vs-lab.md No 25. 14-12, Kamila: the catalogue of the base was corrected to the lab (one rule, next/base/catalog.md).",
     "media-logo-symbol": "role, 13 % below 1080, 15.8 % from 1080. 13-12, step 4.3в, as in the lab (catalogue: 13 %). docs/catalog-vs-lab.md No 25. 14-12, Kamila: the catalogue of the base was corrected to the lab (one rule, next/base/catalog.md).",
     "media-swatch-height": "role, {space.16} 128. 13-12, step 4.3в: height of a palette field, as in the lab; the catalogue says «inner sizes not measured, take them from the lab». docs/catalog-vs-lab.md No 26. 14-12, Kamila: the catalogue of the base was corrected to the lab (one rule, next/base/catalog.md).",
-    "media-fill": "role, 100%. 13-12, step 4.3в: a frame fills its cell (photos, palette fields); the CSS of the base holds no number, so «the whole cell» is a token too."
+    "media-fill": "role, 100%. 13-12, step 4.3в: a frame fills its cell (photos, palette fields); the CSS of the base holds no number, so «the whole cell» is a token too.",
+    "gap-cover-tags": "role, {space.3} 24 px: over the tags of the cover and tags → title, on every screen. 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no role for it. docs/catalog-vs-lab.md No 29.",
+    "gap-tags": "role, {space.1} 8 px: tag ↔ tag (cover; cards «Continuer» in 4.3е). 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no role for it. docs/catalog-vs-lab.md No 29.",
+    "gap-cover-media": "role, {space.6} 48 px: description of the cover → its loop, on every screen. 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no role for it. docs/catalog-vs-lab.md No 29.",
+    "gap-cover-passport": "role, {space.8} 64 px: loop → passport, on every screen (also on a phone). 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no role for it. docs/catalog-vs-lab.md No 29.",
+    "media-cover": "role, 4 / 5 below 500, 16 / 9 from 500: frame of the cover loop and its poster (threshold 500 as in the lab; the old site 1100). 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no role for it. docs/catalog-vs-lab.md No 29."
   },
   "changed": {
     "display-t size": {

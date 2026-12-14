@@ -206,11 +206,11 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
 <link rel="stylesheet" href="style.css">${pageJs(used, blocks) ? '\n<script src="script.js" defer></script>' : ''}
 </head>
 <body>
+${chrome.nav(site, cctx)}
+${chrome.dock(site, cctx)}
 <main class="kc-case">
 ${sections.join('\n')}
 </main>
-${chrome.nav(site, cctx)}
-${chrome.dock(site, cctx)}
 </body>
 </html>
 `;

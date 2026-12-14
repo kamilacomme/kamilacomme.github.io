@@ -57,6 +57,14 @@
       "fr": "Continuer à explorer.",
       "en": "Continue exploring."
     },
+    "keys": {
+      "fr": [
+        "Continuer à"
+      ],
+      "en": [
+        "Continue"
+      ]
+    },
     "card": {
       "fr": "Voir le projet {name}",
       "en": "View the {name} project"

@@ -13,6 +13,7 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
+  z-index: var(--media-layer);   /* first in the markup (No 59): above the page by the layer of the base */
   padding-block-start: var(--nav-top);
   pointer-events: none;
   transition: translate var(--motion-state) var(--motion-ease);
@@ -83,10 +84,13 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   position: fixed;
   inset-block-end: 0;
   inset-inline: 0;
+  z-index: var(--media-layer);
   pointer-events: none;
-  transition: opacity var(--motion-state) var(--motion-ease), visibility var(--motion-state);
+  transition: opacity var(--motion-state) var(--motion-ease);
 }
-.kc-dock:not([data-visible]) { opacity: 0; visibility: hidden; }
+/* hidden: transparent and not clickable, but the tab keeps the Tab stop: when it gets the focus the dock shows (No 60, as the navbar No 45) */
+.kc-dock:not([data-visible]):not(:focus-within) { opacity: 0; }
+.kc-dock:not([data-visible]):not(:focus-within) .kc-dock-tab { pointer-events: none; }
 .kc-dock-line {
   position: absolute;
   inset-block-end: 0;

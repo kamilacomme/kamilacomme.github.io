@@ -8,12 +8,11 @@
 .kc-next-title {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);
-  font-weight: var(--type-display-key-weight);   /* the whole title as the key words of the role (700, upright), as in the lab */
-  font-style: var(--type-display-key-style);
+  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400 italic, key words 700 upright (Kamila 14-12, No 57) */
   letter-spacing: var(--type-display-tracking);
   text-transform: var(--type-display-case);
 }
+.kc-next-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }   /* key words: «keys» of next in site.json */
 .kc-next-list {
   grid-column: var(--grid-lane-media);
   display: grid;

@@ -203,6 +203,7 @@
   --media-turn: 0.5turn;
   --media-progress: 0;
   --media-card: 4 / 3;
+  --media-layer: 520;
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --focus-width: var(--p-focus-width);
@@ -994,12 +995,11 @@ picture > source { display: none; }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);
-  font-weight: var(--type-display-key-weight);   /* the whole title as the key words of the role (700, upright), as in the lab */
-  font-style: var(--type-display-key-style);
+  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400 italic, key words 700 upright (Kamila 14-12, No 57) */
   letter-spacing: var(--type-display-tracking);
   text-transform: var(--type-display-case);
 }
+.kc-next-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }   /* key words: «keys» of next in site.json */
 .kc-next-list {
   grid-column: var(--grid-lane-media);
   display: grid;
@@ -1334,6 +1334,7 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
+  z-index: var(--media-layer);   /* first in the markup (No 59): above the page by the layer of the base */
   padding-block-start: var(--nav-top);
   pointer-events: none;
   transition: translate var(--motion-state) var(--motion-ease);
@@ -1404,10 +1405,13 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   position: fixed;
   inset-block-end: 0;
   inset-inline: 0;
+  z-index: var(--media-layer);
   pointer-events: none;
-  transition: opacity var(--motion-state) var(--motion-ease), visibility var(--motion-state);
+  transition: opacity var(--motion-state) var(--motion-ease);
 }
-.kc-dock:not([data-visible]) { opacity: 0; visibility: hidden; }
+/* hidden: transparent and not clickable, but the tab keeps the Tab stop: when it gets the focus the dock shows (No 60, as the navbar No 45) */
+.kc-dock:not([data-visible]):not(:focus-within) { opacity: 0; }
+.kc-dock:not([data-visible]):not(:focus-within) .kc-dock-tab { pointer-events: none; }
 .kc-dock-line {
   position: absolute;
   inset-block-end: 0;

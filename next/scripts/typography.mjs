@@ -5,7 +5,7 @@ const SHORT = String.raw`[A-Za-zÀ-ÿ]{1,2}|[Ll]es|[Dd]es|[Uu]ne|[Aa]ux|[Pp]ar|[
 const K0 = '';      // start of a key word (bold) inside the string while the rules run
 const K1 = '';      // end of a key word
 const NB = ' ';
-const SHORT_RE = new RegExp(`(?<=^|[\\s\\u00a0(\\u00ab\\u2019'${K0}${K1}])(${SHORT}) (?=\\S)`, 'g');
+const SHORT_RE = new RegExp(`(?<=^|[\\s\\u00a0(\\u00ab\\u2019'${K0}${K1}])(${SHORT})(${K1}?) (?=\\S)`, 'g');   // a short word that ends a key word is glued too (No 57: «Continuer à» + explorer)
 const LAST_MAX = 26;      // the last word is glued when it and the word before have at most 26 signs together (lab)
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,7 +24,7 @@ export function typeset(text, { keys = [], raw = false, last = true, keyClass = 
     v = v.slice(0, i) + K0 + k + K1 + v.slice(i + k.length);
     from = i + k.length + 2;
   }
-  v = v.replace(SHORT_RE, `$1${NB}`);
+  v = v.replace(SHORT_RE, `$1$2${NB}`);
   v = v.replace(/(\d) (?=[A-Za-zÀ-ÿ%€])/g, `$1${NB}`);
   // hyphen between letters: always non-breaking (appendix D; Kamila 13-12 kept it after the test of deviation 17: rock- / contact, personnage- / logo)
   v = v.replace(/(\p{L})-(?=\p{L})/gu, '$1‑');

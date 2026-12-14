@@ -16,7 +16,7 @@ export function render(cards, ctx) {
 </a></li>`;
   }).join('\n');
   return `<section class="kc-next kc-grid${ctx.cls}" aria-labelledby="kc-next-title" data-next>
-<h2 class="kc-next-title" id="kc-next-title">${ctx.t(ctx.l(ctx.site.next.title), { last: false })}</h2>
+<h2 class="kc-next-title" id="kc-next-title">${ctx.t(ctx.l(ctx.site.next.title), { last: false, keys: ctx.site.next.keys[ctx.lang], keyClass: 'kc-next-key' })}</h2>
 <ul class="kc-next-list">
 ${items}
 </ul>

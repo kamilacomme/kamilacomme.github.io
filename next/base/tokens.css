@@ -200,6 +200,7 @@
   --media-turn: 0.5turn;
   --media-progress: 0;
   --media-card: 4 / 3;
+  --media-layer: 520;
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --focus-width: var(--p-focus-width);

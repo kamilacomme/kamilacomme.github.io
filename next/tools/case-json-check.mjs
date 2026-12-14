@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { slotsOf, frameOf, PHOTO_BLOCKS } from '../scripts/media.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'greenly', 'motion'];
@@ -104,6 +105,19 @@ for (const id of ids) {
     for (const f of Object.keys(e)) if (!['file', 'crop', 'frame'].includes(f)) fail(id, `sources.json ${k}: field "${f}" (only file, crop, frame)`);
     for (const f of Object.keys(e.frame || {})) if (!['ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible'].includes(f)) fail(id, `sources.json ${k}: frame field "${f}"`);
   }
+  // A frame holds only what a rule of its block reads (Kamila 14-12): the rules of next/scripts/media.mjs say which fields
+  // change a frame (ratio of a single frame or of the first of a pair, row or series; focus only where the frame is cut).
+  // Checked for the frames of the photo blocks of the base, once the photos of the case are made (images.json).
+  const manifest = path.join(ROOT, `next/content/media/${id}/images.json`);
+  if (fs.existsSync(manifest)) {
+    const man = JSON.parse(fs.readFileSync(manifest, 'utf8')).images;
+    const read = new Map(), built = new Set();
+    const own = (f) => man[f].width / man[f].height;
+    for (const ch of c.chapters) for (const b of ch.blocks) if (PHOTO_BLOCKS.includes(b.type)) {
+      for (const sl of slotsOf(b, s, own, (f, field) => (read.get(f) || read.set(f, new Set()).get(f)).add(field))) for (const x of Object.values(sl.by)) built.add(x.file);
+    }
+    for (const k of built) for (const f of Object.keys(frameOf(s, k))) if (!read.get(k)?.has(f)) fail(id, `sources.json ${k}: frame field "${f}" is read by no rule of its block (next/scripts/media.mjs)`);
+  } else console.log(`  ${id}: frame fields not checked yet (its photos are not made: next/content/media/${id}/images.json)`);
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');

@@ -53,21 +53,24 @@ export const entry = (sources, id) => {
 export const frameOf = (sources, id) => entry(sources, id).frame || {};
 
 // ---- frames of one block: one slot per image, each with its variant by screen (desktop ≥1080, phone ≥500, base) ----
-// ownRatio(id) gives the proportion of the file after its crop.
-export function slotsOf(b, sources, ownRatio) {
+// ownRatio(id) gives the proportion of the file after its crop. read(id, field), if given, is told every frame field that
+// changes a frame (case-json-check: a frame field no rule reads is not data of the page, Kamila 14-12).
+export function slotsOf(b, sources, ownRatio, read = () => {}) {
   const v = (file, ratio, focusKind = 'focus') => {
     const own = ownRatio(file);
     if (ratio == null || Math.abs(ratio / own - 1) < rules.equalRatio) return { file, ratio: own, key: '' };
     const fr = frameOf(sources, file);
     const mobile = focusKind === 'focusMobile' && fr.focusMobile;
     const focus = (mobile ? fr.focusMobile : fr.focus) || DEFAULT_FOCUS;
+    read(file, mobile ? 'focusMobile' : 'focus');
     return { file, ratio, key: `-c${Math.round(ratio * 1000)}${mobile ? 'm' : ''}`, focus };
   };
-  const firstRatio = (img) => parseRatio(frameOf(sources, img.src).ratio) ?? ownRatio(img.src);
+  const firstRatio = (img) => { read(img.src, 'ratio'); return parseRatio(frameOf(sources, img.src).ratio) ?? ownRatio(img.src); };
   if (b.type === 'image-full') {
     const img = b.image;
     const main = img.src || img.art.horizontal;
     const fr = frameOf(sources, main);
+    read(main, 'ratio'); read(main, 'ratioMobile');
     const fixed = parseRatio(fr.ratio);
     const own = ownRatio(main);
     const base = img.art ? v(img.art.vertical, null) : fr.ratioMobile ? v(main, parseRatio(fr.ratioMobile), 'focusMobile') : v(main, fixed);

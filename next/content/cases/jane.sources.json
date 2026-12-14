@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "note": "Source frame of every image, relative to the source folder of the project (~/Downloads/AI files and projects (do not delete)/Cases and Jane/<Project>). Read only: next/scripts/images.mjs makes the files of the site from them (next/content/media/<id>/). An entry is a path or {file, crop, frame}: crop = fractions {x, y, w, h} of the source, applied first (the file of the site is the cropped frame); frame = the intended proportion and focus: ratio (proportion of the frames side by side in a pair, a row or a series; for a single wide frame the proportion on every screen, never cut on a desktop), ratioMobile (single frame on a phone), focus and focusMobile (the point kept when a frame is cut, CSS object-position; default 50% 35%). Light-study photo: ratio 2528:1696 (1.49) as in the lab, not cropped (decision 8).",
+  "note": "Source frame of every image, relative to the source folder of the project (~/Downloads/AI files and projects (do not delete)/Cases and Jane/<Project>). Read only: next/scripts/images.mjs makes the files of the site from them (next/content/media/<id>/). An entry is a path or {file, crop, frame}: crop = fractions {x, y, w, h} of the source, applied first (the file of the site is the cropped frame); frame = the intended proportion and focus: ratio (on the first frame of a pair, a row or a series: the proportion of all of them side by side; on a single frame its proportion on every screen, never cut on a desktop), ratioMobile (single frame on a phone), focus and focusMobile (the point kept when a frame is cut, CSS object-position; default 50% 35%). Only fields a rule of the block reads (next/scripts/media.mjs; case-json-check, Kamila 14-12). Light-study photo: ratio 2528:1696 (1.49) as in the lab, not cropped (decision 8).",
   "images": {
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": {
       "file": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
@@ -20,7 +20,6 @@
     "jane-beyond-the-product-photo-dust-bag-and-box": {
       "file": "final images/bag & packaging/bag, box and papers/dust bag and box studio.png",
       "frame": {
-        "ratio": "6:5",
         "focus": {
           "x": 0.5,
           "y": 0.08
@@ -33,7 +32,6 @@
     "jane-beyond-the-product-detail-identity-tag": {
       "file": "final images/bag & packaging/macro red bg/macro red tag.jpg",
       "frame": {
-        "ratio": "1:1",
         "focus": {
           "x": 0.5,
           "y": 0.6
@@ -52,11 +50,7 @@
     "jane-identity-detail-charm": {
       "file": "final images/bag & packaging/macro red bg/macro red подвеска.png",
       "frame": {
-        "ratio": "3:4",
-        "focus": {
-          "x": 0.5,
-          "y": 0.6
-        }
+        "ratio": "3:4"
       },
       "crop": {
         "x": 0.05,
@@ -91,15 +85,7 @@
       }
     },
     "jane-multiple-forms-sketch-three-configurations": "1st part about sketches and vines explanation/Sketches final/Sketch 3 configurations.png",
-    "jane-multiple-forms-sketch-ways-of-wearing": {
-      "file": "1st part about sketches and vines explanation/Sketches final/Sketh 2:3 ways of wearing.png",
-      "frame": {
-        "focusMobile": {
-          "x": 0.3,
-          "y": 0.5
-        }
-      }
-    },
+    "jane-multiple-forms-sketch-ways-of-wearing": "1st part about sketches and vines explanation/Sketches final/Sketh 2:3 ways of wearing.png",
     "jane-multiple-forms-photo-one-shoulder": {
       "file": "final images/bag and Jane/jane studio bag one shoulder.png",
       "frame": {
@@ -107,21 +93,16 @@
         "focus": {
           "x": 0.5,
           "y": 0.15
-        },
-        "headTop": 0.1,
-        "minVisible": 1
+        }
       }
     },
     "jane-multiple-forms-photo-backpack": {
       "file": "final images/bag and Jane/jane studio backpack.png",
       "frame": {
-        "ratio": "3:4",
         "focus": {
           "x": 0.5,
           "y": 0.15
-        },
-        "headTop": 0.09,
-        "minVisible": 1
+        }
       }
     },
     "jane-designing-with-ai-error-bag-changed": "Ошибки/лямки сумки/неправильная сумка juxtaposition.jpeg",
@@ -135,50 +116,23 @@
     "jane-designing-with-ai-ref-hand-with-ring": "Model/jane hand with ring.png",
     "jane-designing-with-ai-error-bag-in-box": "Ошибки/положение сумки в коробке/плохое положение сумки - наклонена и парит(juxtaposition) + доп лямка.jpg",
     "jane-designing-with-ai-result-bag-in-box": "Ошибки/положение сумки в коробке/хорошее положение сумки (juxtaposition).jpg",
-    "jane-outcome-photo-forest-standing": {
-      "file": "final images/bag and Jane/jane forest standing.png",
-      "frame": {
-        "focus": {
-          "x": 0.5,
-          "y": 0.7
-        },
-        "headTop": 0.17,
-        "minVisible": 1
-      }
-    },
-    "jane-outcome-photo-bag-on-heel": {
-      "file": "final images/bag & packaging/bag details/bag studio on the heel.png",
-      "frame": {
-        "minVisible": 0.84
-      }
-    },
+    "jane-outcome-photo-forest-standing": "final images/bag and Jane/jane forest standing.png",
+    "jane-outcome-photo-bag-on-heel": "final images/bag & packaging/bag details/bag studio on the heel.png",
     "jane-reveal-photo-model-behind-bag-horizontal": "Extra generations idk if to use/Модель за бордовой сумкой.png",
     "jane-campaign-photo-proportions-basalt": {
       "file": "final images/bag and Jane/jane with bag cool proportions basalt.png",
       "frame": {
-        "ratio": "4:5",
-        "focus": {
-          "x": 0.5,
-          "y": 0.15
-        },
-        "headTop": 0.08,
-        "minVisible": 1
-      }
-    },
-    "jane-campaign-photo-bag-in-roots": {
-      "file": "final images/bag & packaging/bag details/bag studio in the roots.png",
-      "frame": {
         "ratio": "4:5"
       }
     },
+    "jane-campaign-photo-bag-in-roots": "final images/bag & packaging/bag details/bag studio in the roots.png",
     "jane-campaign-photo-tree-roots-improved": {
       "file": "final images/bag and Jane/Improve_image_quality_c3bc9dca_2K.jpg",
       "frame": {
         "focus": {
           "x": 0.5,
           "y": 0.5
-        },
-        "headTop": 0.17
+        }
       }
     },
     "jane-outcome-photo-close-face": {
@@ -200,8 +154,7 @@
         "focus": {
           "x": 0.5,
           "y": 0.5
-        },
-        "headTop": 0.18
+        }
       }
     },
     "jane-designing-with-ai-ref-model-side-face": "Model/model side face.png",
@@ -226,12 +179,7 @@
         "ratio": "4:5"
       }
     },
-    "jane-identity-detail-paper-wax-seal": {
-      "file": "final images/bag & packaging/bag, box and papers/macro paper wax seal.png",
-      "frame": {
-        "ratio": "3:4"
-      }
-    },
+    "jane-identity-detail-paper-wax-seal": "final images/bag & packaging/bag, box and papers/macro paper wax seal.png",
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": {
       "file": "final images/bag & packaging/bag details/tag on a bag studio horiz.jpg",
       "frame": {

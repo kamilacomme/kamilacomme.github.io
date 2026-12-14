@@ -121,7 +121,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <div class="row-sample gap-demo"><p class="t-cover" lang="fr">Trouve ta Jane</p><div class="gap-band gap-band--gap-cover-title"></div><p class="t-cover-desc" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>gap-photo</code></h3><p class="row-spec">24 px · Фото ↔ фото подряд (= гаттер). Все экраны.</p>
+  <header class="row-head"><h3 class="row-name"><code>gap-photo</code></h3><p class="row-spec">24 px · Фото-блок ↔ фото-блок подряд, 24 на всех экранах. Кадр ↔ кадр внутри одного блока — гаттер (16 ниже 500, 24 от 500), как в лабе: 14-12 Камила, каталог исправлен (в каталоге 12-12 было «фото ↔ фото 24, все экраны»; docs/catalog-vs-lab.md № 23).</p>
   <p class="row-live">сейчас: <span data-live="--gap-photo"></span></p></header>
   <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-photo"></div><div class="demo-photo"><span class="t-caption">фото</span></div></div>
 </article>
@@ -238,11 +238,11 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <ul class="media-list">
     <li class="t-caption"><code>media-fill</code> 100% · Кадр во всю ширину (и высоту) своей ячейки: фото, цветное поле палитры. Добавлено 13-12, шаг 4.3в: в CSS базы нет чисел, «всю ячейку» тоже даёт токен.</li>
     <li class="t-caption"><code>media-focus</code> 50% 35% · Точка фокуса кадра по умолчанию, когда в sources.json её нет: обрезка при сборке и обрезка на странице (третий кадр image-row-3). Как в лабе (замер 13-12: у всех кадров без focus object-position 50% 35%). Добавлено 13-12, шаг 4.3в (docs/catalog-vs-lab.md № 21).</li>
-    <li class="t-caption"><code>media-logo-frame</code> ≥740: 4 / 3 · ниже: 16 / 7 · Пропорция серого кадра логотипа (logo-showcase): 16:7 ниже 740, когда логотипы стоят столбиком (каталог 12-12 и лаба); 4:3 от 740, три в ряд (лаба; в каталоге 16:7 не сказано для ряда). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
-    <li class="t-caption"><code>media-logo-vertical</code> ≥1080: 46% · ниже: 37% · Ширина вертикального логотипа в его кадре: 37 % ниже 1080 (каталог 12-12 и лаба), 46 % от 1080 (лаба: 140 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
-    <li class="t-caption"><code>media-logo-horizontal</code> ≥1080: 86.4% · ниже: 70% · Ширина горизонтального логотипа: 70 % ниже 1080 (каталог 12-12 и лаба), 86,4 % от 1080 (лаба: 262,6 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
-    <li class="t-caption"><code>media-logo-symbol</code> ≥1080: 15.8% · ниже: 13% · Ширина знака: 13 % ниже 1080 (каталог 12-12 и лаба), 15,8 % от 1080 (лаба: 48 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
-    <li class="t-caption"><code>media-swatch-height</code> 128 · Высота цветного поля палитры (palette-swatches), все экраны, как в лабе (замер 13-12: 128). В каталоге 12-12 внутренние размеры палитры не замерены («брать из лабы»). Добавлено 13-12, шаг 4.3в (docs/catalog-vs-lab.md № 26).</li>
+    <li class="t-caption"><code>media-logo-frame</code> ≥740: 4 / 3 · ниже: 16 / 7 · Пропорция серого кадра логотипа (logo-showcase): 16:7 ниже 740, когда логотипы стоят столбиком; 4:3 от 740, три в ряд. Так в лабе; 13-12 шаг 4.3в перенесено как в лабе (в каталоге 12-12 для ряда было 16:7), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-vertical</code> ≥1080: 46% · ниже: 37% · Ширина вертикального логотипа в его кадре: 37 % ниже 1080, 46 % от 1080 (лаба: 140 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 37 % на всех экранах), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-horizontal</code> ≥1080: 86.4% · ниже: 70% · Ширина горизонтального логотипа: 70 % ниже 1080, 86,4 % от 1080 (лаба: 262,6 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 70 %), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-symbol</code> ≥1080: 15.8% · ниже: 13% · Ширина знака: 13 % ниже 1080, 15,8 % от 1080 (лаба: 48 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 13 %), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-swatch-height</code> 128 · Высота цветного поля палитры (palette-swatches), все экраны (лаба, замер 13-12: 128). В каталоге 12-12 внутренние размеры палитры не были замерены; 13-12 шаг 4.3в как в лабе, 14-12 Камила: каталог исправлен по лабе — роль жирным, «название · HEX» подписью (docs/catalog-vs-lab.md № 26).</li>
   </ul>
 </section>
 

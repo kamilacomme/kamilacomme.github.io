@@ -124,6 +124,15 @@
     later.forEach(function (img) { io.observe(img); });
   });
 })();
+/* base/parts/compare/behavior.js */
+/* Curtain «before / after» (part compare, step 4.5; was in ai-episode since 4.3г): the range over the frame moves the curtain
+   (it overrides the token --media-compare-start on its own stage only). */
+(function () {
+  document.querySelectorAll('.kc-compare-range').forEach(function (r) {
+    var stage = r.parentElement.querySelector('.kc-compare-stage');
+    r.addEventListener('input', function () { stage.style.setProperty('--media-compare-start', r.value + '%'); });
+  });
+})();
 /* base/parts/drawer/behavior.js */
 /* Window «Prompt» (step 4.3г): a row with data-drawer opens the <dialog> it names; the close button, Esc and a click on
    the darkened page close it. The line under the head shows once the text is scrolled (as in the lab). */
@@ -140,8 +149,8 @@
   });
 })();
 /* base/blocks/ai-episode/behavior.js */
-/* Episodes of AI (step 4.3г): tabs (click, arrows, Home, End) show one episode at a time; below 500 the range over
-   «Avant / Après» moves the curtain (it overrides --media-compare-start on its stage). */
+/* Episodes of AI (step 4.3г): tabs (click, arrows, Home, End) show one episode at a time. The curtain «Avant / Après»
+   below 500 is the part compare (next/base/parts/compare/behavior.js, step 4.5). */
 (function () {
   document.querySelectorAll('.kc-episode-tabs').forEach(function (list) {
     var tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
@@ -162,10 +171,6 @@
       e.preventDefault();
       pick(tabs[(k + tabs.length) % tabs.length], true);
     });
-  });
-  document.querySelectorAll('.kc-compare-range').forEach(function (r) {
-    var stage = r.parentElement.querySelector('.kc-compare-stage');
-    r.addEventListener('input', function () { stage.style.setProperty('--media-compare-start', r.value + '%'); });   // the token of the start, overridden on this stage only
   });
 })();
 /* base/blocks/hero-reveal/behavior.js */

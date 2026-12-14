@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "note": "Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. Light-study photo: ratio 1.49 as in the lab, not cropped to exactly 3:2. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.",
+  "note": "Source frame of every image, relative to the source folder of the project (~/Downloads/AI files and projects (do not delete)/Cases and Jane/Greenly AI case (CoinShares)/visuels). Read only: next/scripts/images.mjs makes the files of the site from them (next/content/media/greenly/). An entry is a path or {file, crop, frame}: crop = fractions {x, y, w, h} of the source, applied first (the file of the site is the cropped frame); frame = only fields a rule of the block reads (next/scripts/media.mjs; case-json-check). videos: the loops of the cover (step 4.5), sources in ~/Downloads/для анимации/greenly (the same files as in «видео для замены», md5 equal), scaled to the width of the site files by the rule video.width of next/base/layout/media.json.",
   "images": {
     "greenly-blocs-photo-cover": {
       "file": "planche-blocs.png",
@@ -94,7 +94,12 @@
       }
     },
     "greenly-reveal-photo-governance-after-slide": "B — Серые карточки@1x.png",
-    "greenly-protection-photo-editable-zones": "bloc-zones-modifiables.png",
+    "greenly-protection-photo-editable-zones": {
+      "file": "bloc-zones-modifiables.png",
+      "frame": {
+        "ratio": "1920:1200"
+      }
+    },
     "greenly-blocages-photo-dense-table-before": {
       "file": "avant-apres-tableau.png",
       "crop": {
@@ -125,5 +130,13 @@
     "greenly-blocages-photo-trajectory-after": "replace slide.png",
     "greenly-reveal-photo-cover-horizontal": "горизонтальная обложка.jpg",
     "greenly-reveal-photo-cover-vertical": "вертикальная обложка.jpg"
+  },
+  "videos": {
+    "greenly-hero-wide": {
+      "file": "../../../../для анимации/greenly/greenly_animation.mp4"
+    },
+    "greenly-hero-tall": {
+      "file": "../../../../для анимации/greenly/greenly_vertical.mp4"
+    }
   }
 }

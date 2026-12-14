@@ -38,7 +38,10 @@
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
   --p-color-pink-500: #fdb4f5;
+  --p-color-pink-600: #f589ea;
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
+  --p-color-pink-300: #ffdcfb;
+  --p-color-blue-300: #b0e5fd;
   --p-font-display: Figtree, system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -82,7 +85,7 @@
   --p-space-24: 192px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
-  --p-line-indicator: 2px;
+  --p-line-indicator: 3px;
   --p-radius-4: 4px;
   --p-radius-round: 50%;
   --p-grid-columns-4: 4;
@@ -90,6 +93,7 @@
   --p-grid-content-d: 960px;
   --p-motion-state: 240ms;
   --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
+  --p-focus-width: 2px;
   --p-focus-offset: 2px;
   /* Roles: what the blocks and the layout use. */
   --text-default: var(--p-color-neutral-900);
@@ -107,6 +111,9 @@
   --text-on-dark: var(--p-color-white);
   --line-progress: var(--p-color-neutral-900);
   --focus-ring: var(--p-color-neutral-900);
+  --bar-base: var(--p-color-blue-300);
+  --bar-accent: var(--p-color-pink-600);
+  --bar-accent-soft: var(--p-color-pink-300);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
@@ -153,6 +160,10 @@
   --gap-next: var(--p-space-3);
   --gap-card: var(--p-space-1);
   --gap-page-end: var(--p-space-10);
+  --gap-tight: var(--p-space-1);
+  --gap-track: var(--p-space-3);
+  --gap-panel: var(--p-space-3);
+  --inset-panel: var(--p-space-3);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -206,9 +217,11 @@
   --media-card: 4 / 3;
   --media-layer: 520;
   --media-defer-ahead: 100% 0px;
+  --media-track-dot: var(--p-space-2);
+  --media-bar: var(--p-space-6);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
-  --focus-width: var(--p-line-indicator);
+  --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
@@ -278,8 +291,6 @@
   --type-body-style: normal;
   --type-body-tracking: var(--p-tracking-text);
   --type-body-case: none;
-  --type-body-strong-weight: var(--p-weight-bold);
-  --type-body-em-style: italic;
   --type-body-label-weight: var(--p-weight-semibold);
   --type-body: var(--type-body-style) var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family);
   --type-ui-family: var(--p-font-text);
@@ -346,6 +357,14 @@
   --type-card-tracking: var(--p-tracking-display);
   --type-card-case: none;
   --type-card: var(--type-card-style) var(--type-card-weight) var(--type-card-size)/var(--type-card-leading) var(--type-card-family);
+  --type-stat-family: var(--p-font-display);
+  --type-stat-size: var(--p-size-16);
+  --type-stat-leading: var(--p-leading-22);
+  --type-stat-weight: var(--p-weight-semibold);
+  --type-stat-style: normal;
+  --type-stat-tracking: var(--p-tracking-display);
+  --type-stat-case: none;
+  --type-stat: var(--type-stat-style) var(--type-stat-weight) var(--type-stat-size)/var(--type-stat-leading) var(--type-stat-family);
 }
 /* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
 @media (min-width: 500px) {
@@ -485,6 +504,88 @@ picture > source { display: none; }
   noscript { display: contents; }   /* only here: with scripts on, its content is plain text and stays hidden by the browser */
   picture[data-later] { display: none; }
 }
+
+/* base/parts/compare/style.css */
+/* Curtain «before / after» (a part of the base, step 4.5; was inside ai-episode since step 4.3г; lab a74be87).
+   One frame: «Après» over «Avant» from the curtain on; an invisible range over the frame moves it (behavior.js); a line and a
+   round handle (tap size) on the edge; the plates «Avant» / «Après» in the label role, 8 from the corners.
+   The blocks that show it name it in `parts`: ai-episode (below 500 only; from 500 the frames stand side by side, its own CSS)
+   and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here. */
+.kc-compare { position: relative; min-width: 0; }
+/* one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
+.kc-compare-stage {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  border-radius: var(--radius-case);
+  overflow: hidden;
+}
+.kc-compare-layer, .kc-compare-line { grid-area: stack; }
+.kc-compare-after { clip-path: inset(0 0 0 var(--media-compare-start)); }
+.kc-compare-range {
+  position: absolute;
+  inset: 0;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+/* the range is invisible: from the keyboard the ring of focus goes round the handle (No 50) */
+.kc-compare:has(.kc-compare-range:focus-visible) .kc-compare-handle {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.kc-compare-line {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  grid-template-columns: 0;    /* a track of no width: the line and the handle stand centred on the edge of the curtain */
+  place-items: center;
+  justify-self: start;
+  position: relative;          /* over the frames, which are positioned too */
+  inline-size: 0;
+  margin-inline-start: var(--media-compare-start);
+  pointer-events: none;
+}
+.kc-compare-line::before {
+  content: "";
+  grid-area: stack;
+  align-self: stretch;
+  inline-size: var(--line-width);
+  background: var(--surface-plate);
+}
+.kc-compare-handle {
+  display: grid;
+  place-items: center;
+  grid-area: stack;
+  inline-size: var(--media-tap);
+  block-size: var(--media-tap);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+}
+.kc-compare-layer {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  border-radius: var(--radius-case);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; }
+.kc-compare-tag {
+  position: absolute;
+  inset-block-start: var(--inset-tag);
+  inset-inline-start: var(--inset-tag);
+  margin: 0;
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+}
+.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
 
 /* base/parts/drawer/style.css */
 /* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
@@ -649,92 +750,18 @@ picture > source { display: none; }
   text-box: trim-both cap alphabetic;
 }
 .kc-episode-copy .kc-action { margin-top: var(--gap-list); }
-.kc-compare { position: relative; min-width: 0; }
-/* below 500: one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
-.kc-compare-stage {
-  display: grid;
-  grid-template-areas: var(--grid-stack);
-  border-radius: var(--radius-case);
-  overflow: hidden;
-}
-.kc-compare-layer, .kc-compare-line { grid-area: stack; }
-.kc-compare-after { clip-path: inset(0 0 0 var(--media-compare-start)); }
-.kc-compare-range {
-  position: absolute;
-  inset: 0;
-  inline-size: var(--media-fill);
-  block-size: var(--media-fill);
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-}
-/* the range is invisible: from the keyboard the ring of focus goes round the handle (No 50) */
-.kc-compare:has(.kc-compare-range:focus-visible) .kc-compare-handle {
-  outline: var(--focus-width) solid var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-.kc-compare-line {
-  display: grid;
-  grid-template-areas: var(--grid-stack);
-  grid-template-columns: 0;    /* a track of no width: the line and the handle stand centred on the edge of the curtain */
-  place-items: center;
-  justify-self: start;
-  position: relative;          /* over the frames, which are positioned too */
-  inline-size: 0;
-  margin-inline-start: var(--media-compare-start);
-  pointer-events: none;
-}
-.kc-compare-line::before {
-  content: "";
-  grid-area: stack;
-  align-self: stretch;
-  inline-size: var(--line-width);
-  background: var(--surface-plate);
-}
-.kc-compare-handle {
-  display: grid;
-  place-items: center;
-  grid-area: stack;
-  inline-size: var(--media-tap);
-  block-size: var(--media-tap);
-  border-radius: var(--radius-round);
-  background: var(--surface-plate);
-  color: var(--text-default);
-}
-.kc-compare-layer {
-  position: relative;
-  margin: 0;
-  min-width: 0;
-  border-radius: var(--radius-case);
-  overflow: hidden;
-  background: var(--surface-panel);
-}
-.kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; aspect-ratio: var(--media-episode-phone); object-fit: cover; }
-.kc-compare-tag {
-  position: absolute;
-  inset-block-start: var(--inset-tag);
-  inset-inline-start: var(--inset-tag);
-  margin: 0;
-  padding: var(--gap-inner) var(--gap-inner-x);
-  border-radius: var(--radius-case);
-  background: var(--surface-plate);
-  color: var(--text-default);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
-}
-.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-episode .kc-compare-layer .kc-frame { aspect-ratio: var(--media-episode-phone); object-fit: cover; }   /* below 500 the curtain frame is 3:4 (part compare) */
 .kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-case); overflow: hidden; background: var(--surface-panel); }
 .kc-ref .kc-frame { display: block; width: var(--media-fill); height: auto; }
 .kc-refs { display: grid; grid-template-columns: var(--grid-refs); gap: var(--gap-title); margin-top: var(--gap-title); }
 .kc-step + .kc-step { margin-top: var(--gap-list); }
 /* from 500: «Avant» and «Après» side by side, no curtain */
 @media (min-width: 500px) {
-  .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
-  .kc-compare-layer { grid-area: auto; }
-  .kc-compare-after { clip-path: none; }
-  .kc-compare-layer .kc-frame { aspect-ratio: auto; }
-  .kc-compare-range, .kc-compare-line { display: none; }
+  .kc-episode .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
+  .kc-episode .kc-compare-layer { grid-area: auto; }
+  .kc-episode .kc-compare-after { clip-path: none; }
+  .kc-episode .kc-compare-layer .kc-frame { aspect-ratio: auto; }
+  .kc-episode :is(.kc-compare-range, .kc-compare-line) { display: none; }
 }
 @media (min-width: 1000px) {
   .kc-episodes { grid-column: var(--grid-lane-media); }
@@ -742,7 +769,7 @@ picture > source { display: none; }
   .kc-episode-copy { grid-column: var(--grid-ai-copy); }
   .kc-episode-copy .kc-action { margin-top: auto; }
   .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
-  .kc-compare { grid-column: var(--grid-ai-media); }
+  .kc-episode .kc-compare { grid-column: var(--grid-ai-media); }
 }
 
 /* base/blocks/callout/style.css */
@@ -913,6 +940,10 @@ picture > source { display: none; }
   .kc-photo-pair { grid-template-columns: var(--grid-track) var(--grid-track); }
 }
 .kc-photo-pair .kc-frame { width: var(--media-fill); }
+/* Variant «slider» (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the whole media lane on every screen,
+   one frame with the curtain «Avant / Après» (part compare), both frames in the proportion of the first (in the files);
+   a caption 8 under the frame. */
+.kc-slider { grid-column: var(--grid-lane-media); margin: 0; min-width: 0; }
 
 /* base/blocks/image-row-3/style.css */
 /* Row of three (catalogue 12-12, ImageRow3; lab a74be87, measured 13-12).
@@ -1289,6 +1320,15 @@ picture > source { display: none; }
 @media (min-width: 1080px) {
   .kc-sequence-frames { grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track); }
 }
+/* Frames with a caption each (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): two per row from 500 (also from
+   1080), one below 500; each frame in the proportion of the first from 500 and its own below; frame → its caption 8;
+   cell ↔ cell the gutter (docs/catalog-vs-lab.md No 70). */
+.kc-sequence--captioned { display: grid; grid-template-columns: var(--grid-track); gap: var(--grid-gutter); }
+.kc-sequence-cell { margin: 0; min-width: 0; }
+.kc-sequence-cell .kc-frame { width: var(--media-fill); }
+@media (min-width: 500px) {
+  .kc-sequence--captioned { grid-template-columns: var(--grid-track) var(--grid-track); }
+}
 
 /* base/blocks/subheading/style.css */
 /* Subheading: subheading 20/26 600, text lane. */
@@ -1331,7 +1371,7 @@ picture > source { display: none; }
    Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
    10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
    Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
-   Dock: a bar at the bottom of the window (the indicator thickness, 2 px; grey, the read part black) and a dark tab on the margin of the page
+   Dock: a bar at the bottom of the window (the indicator thickness, 3 px since step 4.5, Kamila 14-12; grey, the read part black) and a dark tab on the margin of the page
    with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
 
 html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-indicator-width)); }
@@ -1423,7 +1463,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
-  block-size: var(--line-indicator-width);   /* an indicator of the state, thicker than the lines (Kamila 14-12, No 62) */
+  block-size: var(--line-indicator-width);   /* an indicator of the state, thicker than the lines (Kamila 14-12, No 62, 65: 3 px) */
   background: var(--line-subtle);
 }
 .kc-dock-read {

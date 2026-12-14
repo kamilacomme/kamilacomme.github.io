@@ -40,7 +40,7 @@
   });
   document.querySelectorAll('.kc-compare-range').forEach(function (r) {
     var stage = r.parentElement.querySelector('.kc-compare-stage');
-    r.addEventListener('input', function () { stage.style.setProperty('--media-compare-start', r.value + '%');   // the token of the start, overridden on this stage only });
+    r.addEventListener('input', function () { stage.style.setProperty('--media-compare-start', r.value + '%'); });   // the token of the start, overridden on this stage only
   });
 })();
 /* base/blocks/hero-reveal/behavior.js */

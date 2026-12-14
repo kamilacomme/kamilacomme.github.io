@@ -3,11 +3,12 @@
    Table: name 112 muted, value default, 16 between; rows 16 · line · 16; below 500 the value under the name (16).
    Photo 4:5 with its plate (label on white, 16 from the corner, 8 below 500).
    From 1080 text left, photo right, the columns by the height of the window (rule of the catalogue, Kamila 14-12):
-   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo 32 lower. */
+   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo the gutter + 32 lower (56 from 500, 48 below), as in the lab. */
 .kc-anatomy {
   grid-column: var(--grid-lane-media);
   display: grid;
   grid-template-columns: subgrid;
+  row-gap: var(--grid-gutter);      /* stacked: text → photo = gutter + 32 (56 from 500, 48 below), as in the lab */
   align-items: start;
 }
 .kc-anatomy-copy {

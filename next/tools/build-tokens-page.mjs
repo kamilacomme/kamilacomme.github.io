@@ -57,6 +57,8 @@ const chapter2 = jane.chapters[1];
 const chapterIntro = find(jane, 'chapter-intro', (b) => b.chapter.id === chapter2.id);
 const table = find(greenly, 'title-table');
 const statGrid = find(greenly, 'stat-grid');
+const bars = find(greenly, 'stat-bars');
+const track = find(greenly, 'track');
 
 // Typography rows: role → sample markup.
 const site = JSON.parse(fs.readFileSync(new URL('../content/site.json', import.meta.url), 'utf8'));   // texts of the navbar and the dock (step 4.3д)
@@ -77,11 +79,12 @@ const typeSamples = {
   'logo-mark': `<p class="t-logo-mark">®</p>`,
   'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr} &nbsp;·&nbsp; 03</p>`,
   card: `<p class="t-card" lang="fr">${fr(hero.title)}</p>`,
+  stat: `<p class="t-stat" lang="fr">${bars.bars.map((b) => fr(b.value)).join(' &nbsp;·&nbsp; ')}</p>`,
 };
 const roleName = {
   cover: 'Обложка', display: 'Самый крупный', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
   'cover-desc': 'Описание обложки', 'item-title': 'Название пункта', body: 'Текст', ui: 'Интерфейс', caption: 'Подпись', label: 'Метка', code: 'Код',
-  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока', card: 'Название карточки «Continuer»',
+  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока', card: 'Название карточки «Continuer»', stat: 'Число у полосы',
 };
 const typeRows = Object.entries(T.role.type).map(([k, t]) => {
   if (!typeSamples[k]) throw new Error(`no sample for type role ${k}`);
@@ -107,6 +110,10 @@ const gapDemo = {
   'gap-section': [`<div class="demo-photo"><span class="t-caption">фото</span></div>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
   'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
   'nav-space': [`<div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
+  'gap-tight': [`<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`, `<p class="t-body" lang="fr">${fr(track.stages[0].text)}</p>`],
+  'gap-track': [`<div class="demo-photo"><span class="t-caption">точка трека</span></div>`, `<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`],
+  'gap-panel': [`<div class="demo-photo"><span class="t-caption">плашка цифры</span></div>`, `<div class="demo-photo"><span class="t-caption">плашка цифры</span></div>`],
+  'inset-panel': [`<div class="demo-photo"><span class="t-caption">край плашки</span></div>`, `<p class="t-chapter t-chapter--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`],
   'gap-inner': [`<p class="t-chapter-num">01</p>`, `<p class="t-body" lang="fr">${fr(episodes[0].title)}</p>`],
   'gap-cover-tags': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
   'gap-tags': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],

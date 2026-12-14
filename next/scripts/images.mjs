@@ -17,7 +17,7 @@ import sharp from 'sharp';
 import { execFileSync } from 'node:child_process';
 import { NEXT, rules, entry, variantsOf, svgsOf, videosOf, VIDEO_TYPES, widthsFor, cut, cardsOf, CARD, CARD_FOCUS } from './media.mjs';
 
-const PROJECT = { jane: 'Jane' };          // the cases whose files are made
+const PROJECT = { jane: 'Jane', greenly: 'Greenly' };   // the cases whose files are made (step 4.5: Greenly)
 // the folder of the sources of every owner a page reads from (a case, or «projects»); Motion keeps its sources in ~/Downloads/motion
 const SOURCE_DIRS = { jane: 'Jane', greenly: 'Greenly AI case (CoinShares)/visuels', motion: path.join(os.homedir(), 'Downloads', 'motion'), projects: '.' };
 const args = process.argv.slice(2);
@@ -119,9 +119,13 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
     const v = (sources.videos || {})[name];
     if (!v || !v.file) throw new Error(`${id}: video ${name} has no source file in «videos» of ${id}.sources.json`);
     const file = path.join(src, v.file);
+    // never wider than the files of the site (media.json «video.width», step 4.5); a source of that width or narrower: no filter
+    const [sw] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim().split(',').map(Number);
+    const maxW = rules.video.width[tall.has(name) ? 'tall' : 'wide'];
+    const scale = sw > maxW ? ['-vf', `scale=${maxW}:-2`] : [];
     for (const [e] of VIDEO_TYPES) {
       const out = path.join(dir, `${name}.${e}`);
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...((tall.has(name) && rules.video.tall?.[e]) || rules.video[e]), out]);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...scale, ...((tall.has(name) && rules.video.tall?.[e]) || rules.video[e]), out]);
       n++; bytes += fs.statSync(out).size;
     }
     const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(dir, `${name}.mp4`)], { encoding: 'utf8' }).trim().split(',').map(Number);

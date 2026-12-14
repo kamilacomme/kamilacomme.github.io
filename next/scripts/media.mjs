@@ -5,6 +5,7 @@
 //   image-full    from 1080: 960 wide, as high as a 10-column frame (next/base/layout/media.json, «wide»), unless the frame
 //                 has its own ratio; 500–1079: own proportion; below 500: the vertical file (art), ratioMobile, or own.
 //   image-pair    from 500: side by side, both in the proportion of the first frame (its ratio, or its own); below 500: each in its own.
+//                 Variant slider (step 4.5): both in the proportion of the first on every screen (one frame with the curtain).
 //   image-row-3   from 500: one height, set by the first frame (the third frame is cut on the page, it changes with the width);
 //                 below 500: each in its own proportion.
 //   sequence      from 500: all in the proportion of the first frame; below 500: each in its own, two per row at one height.
@@ -97,6 +98,8 @@ export function slotsOf(b, sources, ownRatio, read = () => {}) {
   }
   if (b.type === 'image-pair') {
     const R = firstRatio(b.images[0]);
+    // variant slider (step 4.5): one frame with the curtain on every screen, both in the proportion of the first
+    if (b.variant === 'slider') return b.images.map((img) => ({ img, by: { base: v(img.src, R) } }));
     return b.images.map((img) => ({ img, by: { phone: v(img.src, R), base: v(img.src, null) } }));
   }
   if (b.type === 'image-row-3') {

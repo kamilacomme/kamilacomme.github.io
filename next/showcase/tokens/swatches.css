@@ -41,6 +41,10 @@
 .gap-band--gap-next { height: var(--gap-next); }
 .gap-band--gap-card { height: var(--gap-card); }
 .gap-band--gap-page-end { height: var(--gap-page-end); }
+.gap-band--gap-tight { height: var(--gap-tight); }
+.gap-band--gap-track { height: var(--gap-track); }
+.gap-band--gap-panel { height: var(--gap-panel); }
+.gap-band--inset-panel { height: var(--inset-panel); }
 .scale-bar--1 { width: var(--p-space-1); }
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }
@@ -58,7 +62,10 @@
 .swatch-chip--neutral-800 { background: var(--p-color-neutral-800); }
 .swatch-chip--neutral-900 { background: var(--p-color-neutral-900); }
 .swatch-chip--pink-500 { background: var(--p-color-pink-500); }
+.swatch-chip--pink-600 { background: var(--p-color-pink-600); }
 .swatch-chip--ink-72 { background: var(--p-color-ink-72); }
+.swatch-chip--pink-300 { background: var(--p-color-pink-300); }
+.swatch-chip--blue-300 { background: var(--p-color-blue-300); }
 .swatch-chip--role-text-default { background: var(--text-default); }
 .swatch-chip--role-text-muted { background: var(--text-muted); }
 .swatch-chip--role-surface-page { background: var(--surface-page); }
@@ -74,6 +81,9 @@
 .swatch-chip--role-text-on-dark { background: var(--text-on-dark); }
 .swatch-chip--role-line-progress { background: var(--line-progress); }
 .swatch-chip--role-focus-ring { background: var(--focus-ring); }
+.swatch-chip--role-bar-base { background: var(--bar-base); }
+.swatch-chip--role-bar-accent { background: var(--bar-accent); }
+.swatch-chip--role-bar-accent-soft { background: var(--bar-accent-soft); }
 .radius-box--case { border-radius: var(--radius-case); }
 .radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }
@@ -92,6 +102,7 @@
 .t-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
 .t-ui-nav { font: var(--type-ui-nav); letter-spacing: var(--type-ui-nav-tracking); text-transform: var(--type-ui-nav-case); }
 .t-card { font: var(--type-card); letter-spacing: var(--type-card-tracking); text-transform: var(--type-card-case); }
+.t-stat { font: var(--type-stat); letter-spacing: var(--type-stat-tracking); text-transform: var(--type-stat-case); }
 .font-sample--figtree-normal { font-family: var(--p-font-display); font-style: normal; }
 .font-sample--figtree-italic { font-family: var(--p-font-display); font-style: italic; }
 .font-sample--inter-normal { font-family: var(--p-font-text); font-style: normal; }

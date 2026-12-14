@@ -66,11 +66,21 @@ function expected(c, W) {
       }
       else if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
       else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
+      else if (b.type === 'image-pair' && b.variant === 'slider') seq(['img', 'tag', 'img', 'tag', ...b.images.filter((im) => im.caption && !/^(Avant|Après)$/.test(im.caption.fr)).map(() => 'caption')]);
       else if (b.type === 'image-pair') seq(b.images.flatMap((im) => ['img', ...cap(im)]));
-      else if (b.type === 'image-row-3' || b.type === 'sequence') seq([...b.images.map(() => 'img'), ...cap(b)]);
+      else if (b.type === 'image-row-3' || (b.type === 'sequence' && !b.images.some((im) => im.caption))) seq([...b.images.map(() => 'img'), ...cap(b)]);
       else if (b.type === 'logo-showcase') seq(b.images.flatMap((im) => ['logo-frame', 'logo', ...cap(im)]));
       else if (b.type === 'palette-swatches') seq(b.swatches.flatMap(() => ['swatch', 'swatch-role', 'caption']));
       else if (b.type === 'principles-list') b.items.forEach((it, k) => out.push({ kind: 'list-title', ...(k ? { adj: true } : first) }, { kind: 'list-text', adj: true }));
+      // blocks of Greenly (step 4.5); every element after the first is checked against the one above it in the markup
+      else if (b.type === 'sequence' && b.images.some((im) => im.caption)) seq(b.images.flatMap((im) => ['img', ...cap(im)]));
+      else if (b.type === 'numbered-rows') seq(b.items.flatMap(() => ['row-title', 'row-text']));
+      else if (b.type === 'title-table') seq(['table-title', ...b.rows.flatMap(() => ['table-name', 'table-value'])]);
+      else if (b.type === 'two-columns') seq(b.groups.flatMap((g) => ['columns-label', ...g.items.flatMap(() => ['columns-title', 'columns-text'])]));
+      else if (b.type === 'track') seq(b.stages.flatMap(() => ['stage-dot', 'stage-title', 'stage-text']));
+      else if (b.type === 'stat-bars') seq(['stat-title', ...b.bars.flatMap(() => ['bar-label', 'bar-track', 'bar-value'])]);
+      else if (b.type === 'stat-grid') seq(['stat-title', 'stat-text', ...b.items.flatMap(() => ['figure-value', 'figure-label'])]);
+      else if (b.type === 'code-box') seq(['code', ...cap(b)]);
       else out.push({ kind: b.type, ...first });
       lastWritten = true;
     });
@@ -97,8 +107,11 @@ const LAB_AI = '.kc-case-anat .kc-case-frame, .kc-case-frame-plate, .kc-case-ana
 const NEW_AI = '.kc-anatomy-title, .kc-anatomy-text, .kc-anatomy-name, .kc-anatomy-value, .kc-anatomy .kc-action > span, .kc-anatomy-photo, .kc-plate, .kc-episode-num, .kc-episode-name, .kc-compare-layer .kc-frame, .kc-compare-tag, .kc-episode-label, .kc-episode-text, .kc-episode .kc-action > span';
 const LAB_NEXT = '.kc-case-next-title, .kc-case-next-media, .kc-case-next-name, .kc-case-next-desc';
 const NEW_NEXT = '.kc-next-title, .kc-next-media, .kc-next-name, .kc-next-desc';
-const LAB_SEL = LAB_NEXT + ', ' + LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
-const NEW_SEL = NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
+// Greenly (step 4.5): lead, numbered rows, process cards, track, code, table, two columns, bars and figures; the caption of a code box
+const LAB_GREENLY = '.kc-case-lead, .kc-case-nrow .kc-case-item-title, .kc-case-nrow .kc-case-text, .kc-case-card .kc-case-item-title, .kc-case-card .kc-case-text, .kc-case-stage-dot, .kc-case-stage .kc-case-item-title, .kc-case-stage .kc-case-text, .kc-case-code-pre code, .kc-case-block--code-box .kc-case-caption, .kc-case-ttable-title, .kc-case-table-name, .kc-case-table-value, .kc-case-group-label, .kc-case-compare-row .kc-case-item-title, .kc-case-compare-row .kc-case-text, .kc-case-stat-title, .kc-case-stat-desc, .kc-case-bar-label, .kc-case-bar-track, .kc-case-bar-value, .kc-case-figure-value, .kc-case-figure-label';
+const NEW_GREENLY = '.kc-lead, .kc-rows-title, .kc-rows-text, .kc-stage-dot, .kc-stage-title, .kc-stage-text, .kc-code-text code, .kc-table-title, .kc-table-name, .kc-table-value, .kc-columns-label, .kc-columns-title, .kc-columns-text, .kc-bars-title, .kc-figures-title, .kc-figures-text, .kc-bar-label, .kc-bar-track, .kc-bar-value, .kc-figure-value, .kc-figure-label';
+const LAB_SEL = LAB_GREENLY + ', ' + LAB_NEXT + ', ' + LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = NEW_GREENLY + ', ' + NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
@@ -107,14 +120,16 @@ async function grab(page, frameUrlIsLab, sel) {
     const seen = (n) => [...n.childNodes].map((c) => c.nodeName === 'NOSCRIPT' ? '' : c.nodeType === 3 ? c.data : seen(c)).join('');
     let r = e.getBoundingClientRect();
     const s = getComputedStyle(e);
-    const item = e.closest('.kc-case-principle, .kc-list-item');      // a line above a list item (border-top), as in the lab's __lines
+    const item = e.closest('.kc-case-principle, .kc-case-card, .kc-list-item');      // a line above a list item (border-top), as in the lab's __lines
     if (e.tagName === 'IMG' && s.objectFit === 'contain' && e.naturalWidth) {   // a logo: the box it is drawn in
       const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
-    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : seen(e) || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
+    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo|stage-dot|bar-track/.test(e.className.baseVal ?? e.className);
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : seen(e) || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), barValue: e.classList.contains('kc-bar-value'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
   }), sel).then((list) => {
+    // a bar: in our markup its figure comes before the bar (read with the label), in the lab after it: compare in the lab's order
+    for (let k = 0; k < list.length - 1; k++) if (list[k].barValue) { [list[k], list[k + 1]] = [list[k + 1], list[k]]; k++; }
     const at = list.findIndex((x) => x.anat);
     if (at < 0) return list;
     const photo = list.filter((x) => x.anat), rest = list.filter((x) => !x.anat);
@@ -144,7 +159,7 @@ const DEV = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/tools/lab-layout-de
 const devSeen = new Map();       // entry index -> widths where it occurred
 // An entry may name the elements it is about (match: beginnings of their text, for an image its alt text in the language).
 const recorded = (id, lang, W, kind, prop, text = '') => {
-  const k = DEV.findIndex((d) => d.case === id && d.langs.includes(lang) && d.widths.includes(W) && d.kinds.includes(kind) && d.props.includes(prop)
+  const k = DEV.findIndex((d) => (d.cases || [d.case]).includes(id) && d.langs.includes(lang) && d.widths.includes(W) && d.kinds.includes(kind) && d.props.includes(prop)
     && (!d.match || d.match.some((m) => nz(text).startsWith(m))));
   if (k < 0) return null;
   if (!devSeen.has(k)) devSeen.set(k, new Set());
@@ -172,6 +187,7 @@ for (const id of ids.length ? ids : ['jane']) {
       const ours = await grab(q, false, NEW_SEL);
       await ctx.close();
       const errs = [], rec = [];
+      if (process.env.LC_DUMP) for (let i = 0; i < Math.max(lab.length, ours.length); i++) console.log(`${i}\t${exp[i] ? exp[i].kind : '?'}\t${lab[i] ? nz(lab[i].text).slice(0, 30) : '-'}\t${ours[i] ? nz(ours[i].text).slice(0, 30) : '-'}`);
       if (ours.length !== exp.length) errs.push(`page has ${ours.length} elements, the data expects ${exp.length}`);
       if (lab.length !== ours.length) errs.push(`lab has ${lab.length} elements, page ${ours.length}`);
       const n = Math.min(lab.length, ours.length);
@@ -220,8 +236,8 @@ await browser.close();
 // a recorded difference that did not occur on any width of its case is stale (only for the cases and widths of this run)
 const runIds = ids.length ? ids : ['jane'];
 DEV.forEach((d, k) => {
-  if (!runIds.includes(d.case) || !d.widths.some((w) => WIDTHS.includes(w))) return;
-  if (!devSeen.has(k)) { bad++; console.log(`   ✗ stale: lab-layout-deviations.json No ${d.n} (${d.case}, ${d.kinds.join('/')}, ${d.props.join('/')}) no longer occurs`); }
+  if (!(d.cases || [d.case]).some((c) => runIds.includes(c)) || !d.widths.some((w) => WIDTHS.includes(w))) return;
+  if (!devSeen.has(k)) { bad++; console.log(`   ✗ stale: lab-layout-deviations.json No ${d.n} (${(d.cases || [d.case]).join('+')}, ${d.kinds.join('/')}, ${d.props.join('/')}) no longer occurs`); }
 });
 console.log(`recorded differences (decided by Kamila, docs/catalog-vs-lab.md): ${recTotal}`);
 console.log(bad ? `DIFFERENCES: ${bad}` : 'OK: text and layout equal to the lab, apart from the recorded differences');

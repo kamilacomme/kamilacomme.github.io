@@ -4,7 +4,8 @@
 // next/base/parts/drawer), «Avant» and «Après» side by side from 500; below 500 one frame 3:4 with a curtain to move (behavior.js).
 // One order on every screen (Kamila 14-12, docs/catalog-vs-lab.md No 37): the text first, then the frames — in the markup
 // and on the screen. From 1000 the text in columns 1–4 and the frames in 5–12; below 1000 the text above the frames.
-export const parts = ['drawer'];
+import { compare } from '../../parts/compare/render.mjs';
+export const parts = ['drawer', 'compare'];
 export const group = true;              // consecutive episodes render once, together (next/scripts/build.mjs)
 const UI = {
   fr: { tabs: 'Épisodes', problem: 'Problème', method: 'Méthode', prompt: 'Prompt', close: 'Fermer', before: 'Avant', after: 'Après', curtain: 'Avant / après' },
@@ -12,7 +13,6 @@ const UI = {
 };
 const idOf = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h.toString(36); };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const HANDLE = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 10h14M6 7l-3 3 3 3M14 7l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export function render(list, ctx) {
   const ui = UI[ctx.lang];
   const ids = list.map((b) => `kc-episode-${idOf(b.steps.map((s) => s.prompt).join('\n'))}`);
@@ -32,14 +32,7 @@ export function render(list, ctx) {
 <div class="kc-episode-note"><p class="kc-episode-label">${ui.method}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.method))}</p></div>
 <button type="button" class="kc-action" data-drawer="${d}" aria-haspopup="dialog"><span>${ui.prompt}</span></button>
 </div>
-<div class="kc-compare">
-<div class="kc-compare-stage">
-<figure class="kc-compare-layer kc-compare-before">${ctx.picture(before, { desktop: 4, phone: 6, base: 4 })}<p class="kc-compare-tag">${ui.before}</p></figure>
-<figure class="kc-compare-layer kc-compare-after">${ctx.picture(after, { desktop: 4, phone: 6, base: 4 })}<p class="kc-compare-tag">${ui.after}</p></figure>
-<span class="kc-compare-line" aria-hidden="true"><span class="kc-compare-handle">${HANDLE}</span></span>
-</div>
-<input class="kc-compare-range" type="range" min="0" max="100" value="50" aria-label="${ui.curtain}">
-</div>
+${compare(before, after, ui, ctx.picture, { desktop: 4, phone: 6, base: 4 })}
 <dialog class="kc-drawer" id="${d}" aria-labelledby="${d}-title">
 <div class="kc-drawer-head"><h4 class="kc-drawer-title" id="${d}-title">${ctx.t(ctx.l(b.title), { last: false })} · ${ui.prompt}</h4><button type="button" class="kc-drawer-close" aria-label="${ui.close}"><span aria-hidden="true">✕</span></button></div>
 <div class="kc-drawer-body">${steps}</div>

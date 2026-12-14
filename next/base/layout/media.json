@@ -43,6 +43,11 @@
       "0"
     ],
     "why": "14-12, step 4.3ж: the loop of a cover is encoded from its source by next/scripts/images.mjs, no file of the old site. MP4 as the recipe of the site (docs/homepage-cards.md: H.264 crf 26, preset slow): the Jane loop comes out byte for byte the file of the site. WebM VP9 crf 32: within 0.2 % of the size of the file of the site. No sound.",
+    "width": {
+      "wide": 1280,
+      "tall": 720
+    },
+    "widthWhy": "14-12, step 4.5: a loop is never wider than the files of the site (1280 for the wide loop, 720 for the tall one; docs/homepage-cards.md). A wider source is scaled down to that width before encoding (Greenly: 2816 → 1280, 2250 → 720, the size of the site files 1280 × 840 and 720 × 902). A source of that width or narrower is encoded as it is, with no filter: the Jane loops (1280 × 720, 720 × 1280) stay byte for byte.",
     "tall": {
       "webm": [
         "-an",

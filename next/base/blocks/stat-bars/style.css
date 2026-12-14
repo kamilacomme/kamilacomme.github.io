@@ -1,0 +1,68 @@
+/* Bars (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390; docs/catalog-vs-lab.md No 67): the text lane;
+   title in the subheading role → bars gap-list, bar ↔ bar gap-panel. A bar: the label (body text-muted) and the value at the end
+   of the row (role stat, Figtree 16/22 600), the bar gap-tight under them: media-bar high, grey (surface-panel), radius-case;
+   the reference bar bar-base, the result bar-accent to the min and bar-accent-soft from the min to the max. */
+.kc-bars { grid-column: var(--grid-lane-text); }
+.kc-bars-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-bars-list { display: grid; row-gap: var(--gap-panel); margin: var(--gap-list) 0 0; padding: 0; list-style: none; }
+.kc-bar {
+  display: grid;
+  grid-template-columns: var(--grid-track) auto;
+  grid-template-areas: "label value" "bar bar";
+  column-gap: var(--gap-panel);
+  align-items: baseline;
+}
+.kc-bar-label {
+  grid-area: label;
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-bar-value {
+  grid-area: value;
+  margin: 0;
+  font: var(--type-stat);
+  letter-spacing: var(--type-stat-tracking);
+  text-transform: var(--type-stat-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-bar-track {
+  grid-area: bar;
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  block-size: var(--media-bar);
+  margin-top: var(--gap-tight);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-bar-track progress {
+  grid-area: stack;
+  appearance: none;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  border: 0;
+  border-radius: var(--radius-case);
+  background: transparent;
+}
+.kc-bar-track progress::-webkit-progress-bar { background: transparent; }
+.kc-bar-track progress::-webkit-progress-value { border-radius: var(--radius-case); }
+.kc-bar-track .kc-bar-fill--start::-webkit-progress-value { border-start-end-radius: 0; border-end-end-radius: 0; }
+.kc-bar-track .kc-bar-fill--start::-moz-progress-bar { border-start-end-radius: 0; border-end-end-radius: 0; }
+.kc-bar-track progress::-moz-progress-bar { border-radius: var(--radius-case); }
+.kc-bar--reference .kc-bar-fill::-webkit-progress-value { background: var(--bar-base); }
+.kc-bar--reference .kc-bar-fill::-moz-progress-bar { background: var(--bar-base); }
+.kc-bar--result .kc-bar-fill::-webkit-progress-value { background: var(--bar-accent); }
+.kc-bar--result .kc-bar-fill::-moz-progress-bar { background: var(--bar-accent); }
+.kc-bar-range::-webkit-progress-value { background: var(--bar-accent-soft); }
+.kc-bar-range::-moz-progress-bar { background: var(--bar-accent-soft); }

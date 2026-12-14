@@ -1,9 +1,12 @@
 {
-  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property; and, when the entry has «match», the beginning of the element’s text: for an image its alt text) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
+  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case — or «cases», a decision of the base shared by several cases —, language, width, kind of element, property; and, when the entry has «match», the beginning of the element’s text: for an image its alt text) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
   "entries": [
     {
       "n": 3,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -26,7 +29,10 @@
     },
     {
       "n": 6,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -83,7 +89,10 @@
     },
     {
       "n": 16,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -103,7 +112,10 @@
     },
     {
       "n": 16,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -142,7 +154,10 @@
     },
     {
       "n": 18,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -161,7 +176,10 @@
     },
     {
       "n": 20,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -239,7 +257,10 @@
     },
     {
       "n": 30,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -265,7 +286,10 @@
     },
     {
       "n": 31,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -285,7 +309,10 @@
     },
     {
       "n": 32,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -310,7 +337,10 @@
     },
     {
       "n": 33,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -337,9 +367,12 @@
         "Rôle",
         "Role",
         "Direction artistique, design produit",
-        "Art direction, product design"
+        "Art direction, product design",
+        "Outils",
+        "Tools",
+        "Claude Design, Google Slides"
       ],
-      "why": "13-12, Kamila (answers to 4.1): the passport has four rows Type, Année, Rôle, Outils in every case; the lab shows «Livrables» instead of «Rôle» for Jane. The text of «Rôle» is not confirmed by Kamila yet (open question of 4.3г)."
+      "why": "13-12, Kamila (answers to 4.1): the passport has four rows Type, Année, Rôle, Outils in every case; the lab shows «Livrables» instead of «Rôle» for Jane. The text of «Rôle» is not confirmed by Kamila yet (open question of 4.3г). Greenly (docs/rebuild-step-4.1-followup.md): «Outils» instead of the lab’s «Livrables»."
     },
     {
       "n": 35,
@@ -400,7 +433,10 @@
     },
     {
       "n": 39,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -474,7 +510,10 @@
     },
     {
       "n": 51,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -499,7 +538,10 @@
     },
     {
       "n": 52,
-      "case": "jane",
+      "cases": [
+        "jane",
+        "greenly"
+      ],
       "langs": [
         "fr",
         "en"
@@ -526,8 +568,271 @@
         "Un process documenté",
         "A documented process",
         "Animations narratives",
-        "Narrative, mobile"
+        "Narrative, mobile",
+        "Logo, identité et visuels",
+        "Logo, identity and visuals"
       ]
+    },
+    {
+      "n": 14,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "list-title"
+      ],
+      "props": [
+        "line"
+      ],
+      "why": "14-12, step 4.5: the same rule of the base for Greenly (short list on 500–1079 in a column without lines; the lab draws lines there)."
+    },
+    {
+      "n": 39,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "img",
+        "caption",
+        "list-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "match": [
+        "Slide « Une gouvernance",
+        "Le même tableau découpé",
+        "La même slide refaite",
+        "“Effective project governance”",
+        "The same table split",
+        "The same slide redone",
+        "Après : un tableau dense",
+        "After: one dense table",
+        "Les photos",
+        "The photos"
+      ],
+      "why": "14-12, step 4.5: follows from the plates «Avant» / «Après» 2 lower (No 39): the element after a plate of the slider is measured from it."
+    },
+    {
+      "n": 66,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744"
+      ],
+      "kinds": [
+        "stage-title",
+        "stage-text"
+      ],
+      "props": [
+        "width"
+      ],
+      "match": [
+        "Production et revue",
+        "Claude Design produit",
+        "Production and review",
+        "Claude Design produces"
+      ],
+      "why": "14-12, step 4.5: in the lab the box of a stage hugs a text of one line (align-self: baseline); ours takes the column. The text and its place are the same; only the measured box differs."
+    },
+    {
+      "n": 66,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "600"
+      ],
+      "kinds": [
+        "stage-dot",
+        "stage-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "14-12, step 4.5: below 740 the dot is centred on the capitals of the title; in the lab by a formula (0.7 of an older title size), 1.2 px higher on 600."
+    },
+    {
+      "n": 67,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "bar-label",
+        "bar-track",
+        "bar-value"
+      ],
+      "props": [
+        "width",
+        "x"
+      ],
+      "why": "14-12, step 4.5: on 744 the bars of the lab are 397 wide, not the 445 of the text lane (a mistake of the lab); ours take the text lane."
+    },
+    {
+      "n": 73,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744"
+      ],
+      "kinds": [
+        "table-title"
+      ],
+      "props": [
+        "width"
+      ],
+      "why": "14-12, step 4.5: the title of the table takes the text lane as every subheading; the lab narrows only this title to 90 % from a chapter of 40rem. One line in Greenly: nothing visible changes."
+    },
+    {
+      "n": 74,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "code"
+      ],
+      "props": [
+        "width",
+        "height"
+      ],
+      "why": "14-12, step 4.5: the code takes the token type-code (ui-monospace: SF Mono on a Mac); in the lab the <code> inside the box falls back to the browser’s monospace, so the lines break 1–19 px elsewhere."
+    },
+    {
+      "n": 75,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "cover-desc"
+      ],
+      "props": [
+        "text"
+      ],
+      "match": [
+        "Un process documenté",
+        "A documented process"
+      ],
+      "why": "13-12, Kamila (4.1, docs/rebuild-step-4.1-followup.md): the description of the cover of Greenly is the shorter text; the lab has the older one."
+    },
+    {
+      "n": 75,
+      "case": "greenly",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "lead"
+      ],
+      "props": [
+        "text"
+      ],
+      "match": [
+        "J’ai transformé",
+        "I turned years"
+      ],
+      "why": "13-12, Kamila (4.1, docs/rebuild-plan.md, decision 4): the large text of Greenly without its first sentence «Une présentation simple de 20 slides…»."
+    },
+    {
+      "n": 76,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "600"
+      ],
+      "kinds": [
+        "chapter-intro"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Sur le deck de référence"
+      ],
+      "why": "14-12, step 4.5: French rule of the base, a no-break space before « : » («le kick‑off : 48 slides»); the lab breaks the line there. On 600 the intro of «Résultats» takes 4 lines instead of 3."
     }
   ]
 }

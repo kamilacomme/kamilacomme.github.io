@@ -2,7 +2,7 @@
    The page shows primitives too (it is their showcase); blocks and layout of the cases use roles only. */
 :where(.kc-grid) :where(h1, h2, h3, p, ul, dl, dd, pre) { margin: 0; }
 :is(.t-body, .t-cover-desc, .t-caption, .t-label, .t-chapter-num) { color: var(--text-muted); }
-.t-body strong { font-weight: var(--type-body-strong-weight); color: var(--text-default); }
+.t-body strong { font-weight: var(--type-body-label-weight); color: var(--text-default); }
 .t-cover-line2 { font-weight: var(--type-cover-line2-weight); font-style: var(--type-cover-line2-style); }
 .t-display strong { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }
 .t-display--quote { margin-top: var(--gap-title); text-wrap: balance; }

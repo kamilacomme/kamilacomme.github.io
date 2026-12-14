@@ -1,5 +1,5 @@
-/* Episodes of AI (step 4.3г): tabs (click, arrows, Home, End) show one episode at a time; below 500 the range over
-   «Avant / Après» moves the curtain (it overrides --media-compare-start on its stage). */
+/* Episodes of AI (step 4.3г): tabs (click, arrows, Home, End) show one episode at a time. The curtain «Avant / Après»
+   below 500 is the part compare (next/base/parts/compare/behavior.js, step 4.5). */
 (function () {
   document.querySelectorAll('.kc-episode-tabs').forEach(function (list) {
     var tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
@@ -20,9 +20,5 @@
       e.preventDefault();
       pick(tabs[(k + tabs.length) % tabs.length], true);
     });
-  });
-  document.querySelectorAll('.kc-compare-range').forEach(function (r) {
-    var stage = r.parentElement.querySelector('.kc-compare-stage');
-    r.addEventListener('input', function () { stage.style.setProperty('--media-compare-start', r.value + '%'); });   // the token of the start, overridden on this stage only
   });
 })();

@@ -20,7 +20,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const NEXT = path.resolve(here, '..');
 const BASE = path.join(NEXT, 'base');
 const OUT = path.join(NEXT, 'out');
-const CASES = ['jane'];                       // cases built in this step (4.3: Jane)
+const CASES = ['jane', 'greenly'];            // cases built (4.3: Jane; 4.5: Greenly)
 const LANGS = ['fr', 'en'];
 
 const read = (p) => fs.readFileSync(p, 'utf8');

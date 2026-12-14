@@ -1,0 +1,18 @@
+/* Code (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the text lane; a grey plate (surface-panel,
+   radius-case, inset-panel inside on every screen); the code role 14/21 monospace, lines kept and long ones wrapped (no scroll);
+   caption 8 under the plate (the caption of the photos). */
+.kc-code { grid-column: var(--grid-lane-text); margin: 0; min-width: 0; }
+.kc-code-text {
+  margin: 0;
+  padding: var(--inset-panel);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+  font: var(--type-code);
+  letter-spacing: var(--type-code-tracking);
+  text-transform: var(--type-code-case);
+  color: var(--text-default);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-box: trim-both cap alphabetic;
+}
+.kc-code-text code { font: inherit; }

@@ -1,0 +1,62 @@
+/* Two columns (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 600, 390): below 740 (bp two-col, as the lab: its
+   chapter of 40rem) the text lane, one group under the other, group ↔ group gap-block; 740–1079 two equal columns over the
+   media lane, from 1080 over the text lane (the gutter between; as the catalogue: «compare на 12 колонок»). The items of the two
+   columns stand in common rows, as the lab's subgrid: an item and its neighbour start at one height. Label in the label role 12/18 capitals,
+   text-muted, a light line under it (line-subtle, gap-tight below the text); side by side the line goes on through the gutter:
+   one line under both labels (as the lab, No 68); label line → first title gap-title;
+   item ↔ item gap-list; title item-title 16/22 600 → text gap-title, text body 14/21 text-muted. */
+.kc-columns { grid-column: var(--grid-lane-text); display: grid; grid-template-columns: var(--grid-track); row-gap: var(--gap-block); }
+.kc-columns-group { min-width: 0; }
+.kc-columns-rule { display: none; }
+.kc-columns-label {
+  margin: 0;
+  padding-bottom: var(--gap-tight);
+  border-bottom: var(--line-width) solid var(--line-subtle);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-columns-list { margin: 0; padding: 0; list-style: none; }
+.kc-columns-item { padding-top: var(--gap-list); }
+.kc-columns-item:first-child { padding-top: var(--gap-title); }
+.kc-columns-title {
+  margin: 0;
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+  color: var(--text-default);
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.kc-columns-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+@media (min-width: bp(two-col)) {
+  .kc-columns {
+    grid-column: var(--grid-lane-media);
+    grid-template-columns: [start first] var(--grid-track) [second] var(--grid-track) [end];
+    grid-template-rows: [labels] auto;
+    grid-auto-flow: row dense;
+    gap: 0 var(--grid-gutter);
+  }
+  .kc-columns-group, .kc-columns-list { display: contents; }
+  .kc-columns-label { grid-row: labels; align-self: end; }
+  .kc-columns-rule {
+    display: block;
+    grid-area: labels / start / labels / end;
+    align-self: end;
+    border-bottom: var(--line-width) solid var(--line-subtle);
+  }
+  .kc-columns-group:first-of-type :is(.kc-columns-label, .kc-columns-item) { grid-column: first; }
+  .kc-columns-group:last-of-type :is(.kc-columns-label, .kc-columns-item) { grid-column: second; }
+}
+@media (min-width: bp(desktop)) {
+  .kc-columns { grid-column: var(--grid-lane-text); }
+}

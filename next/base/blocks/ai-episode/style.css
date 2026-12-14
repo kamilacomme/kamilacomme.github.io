@@ -60,92 +60,18 @@
   text-box: trim-both cap alphabetic;
 }
 .kc-episode-copy .kc-action { margin-top: var(--gap-list); }
-.kc-compare { position: relative; min-width: 0; }
-/* below 500: one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
-.kc-compare-stage {
-  display: grid;
-  grid-template-areas: var(--grid-stack);
-  border-radius: var(--radius-case);
-  overflow: hidden;
-}
-.kc-compare-layer, .kc-compare-line { grid-area: stack; }
-.kc-compare-after { clip-path: inset(0 0 0 var(--media-compare-start)); }
-.kc-compare-range {
-  position: absolute;
-  inset: 0;
-  inline-size: var(--media-fill);
-  block-size: var(--media-fill);
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-}
-/* the range is invisible: from the keyboard the ring of focus goes round the handle (No 50) */
-.kc-compare:has(.kc-compare-range:focus-visible) .kc-compare-handle {
-  outline: var(--focus-width) solid var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-.kc-compare-line {
-  display: grid;
-  grid-template-areas: var(--grid-stack);
-  grid-template-columns: 0;    /* a track of no width: the line and the handle stand centred on the edge of the curtain */
-  place-items: center;
-  justify-self: start;
-  position: relative;          /* over the frames, which are positioned too */
-  inline-size: 0;
-  margin-inline-start: var(--media-compare-start);
-  pointer-events: none;
-}
-.kc-compare-line::before {
-  content: "";
-  grid-area: stack;
-  align-self: stretch;
-  inline-size: var(--line-width);
-  background: var(--surface-plate);
-}
-.kc-compare-handle {
-  display: grid;
-  place-items: center;
-  grid-area: stack;
-  inline-size: var(--media-tap);
-  block-size: var(--media-tap);
-  border-radius: var(--radius-round);
-  background: var(--surface-plate);
-  color: var(--text-default);
-}
-.kc-compare-layer {
-  position: relative;
-  margin: 0;
-  min-width: 0;
-  border-radius: var(--radius-case);
-  overflow: hidden;
-  background: var(--surface-panel);
-}
-.kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; aspect-ratio: var(--media-episode-phone); object-fit: cover; }
-.kc-compare-tag {
-  position: absolute;
-  inset-block-start: var(--inset-tag);
-  inset-inline-start: var(--inset-tag);
-  margin: 0;
-  padding: var(--gap-inner) var(--gap-inner-x);
-  border-radius: var(--radius-case);
-  background: var(--surface-plate);
-  color: var(--text-default);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
-}
-.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-episode .kc-compare-layer .kc-frame { aspect-ratio: var(--media-episode-phone); object-fit: cover; }   /* below 500 the curtain frame is 3:4 (part compare) */
 .kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-case); overflow: hidden; background: var(--surface-panel); }
 .kc-ref .kc-frame { display: block; width: var(--media-fill); height: auto; }
 .kc-refs { display: grid; grid-template-columns: var(--grid-refs); gap: var(--gap-title); margin-top: var(--gap-title); }
 .kc-step + .kc-step { margin-top: var(--gap-list); }
 /* from 500: «Avant» and «Après» side by side, no curtain */
 @media (min-width: bp(phone)) {
-  .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
-  .kc-compare-layer { grid-area: auto; }
-  .kc-compare-after { clip-path: none; }
-  .kc-compare-layer .kc-frame { aspect-ratio: auto; }
-  .kc-compare-range, .kc-compare-line { display: none; }
+  .kc-episode .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
+  .kc-episode .kc-compare-layer { grid-area: auto; }
+  .kc-episode .kc-compare-after { clip-path: none; }
+  .kc-episode .kc-compare-layer .kc-frame { aspect-ratio: auto; }
+  .kc-episode :is(.kc-compare-range, .kc-compare-line) { display: none; }
 }
 @media (min-width: bp(ai)) {
   .kc-episodes { grid-column: var(--grid-lane-media); }
@@ -153,5 +79,5 @@
   .kc-episode-copy { grid-column: var(--grid-ai-copy); }
   .kc-episode-copy .kc-action { margin-top: auto; }
   .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
-  .kc-compare { grid-column: var(--grid-ai-media); }
+  .kc-episode .kc-compare { grid-column: var(--grid-ai-media); }
 }

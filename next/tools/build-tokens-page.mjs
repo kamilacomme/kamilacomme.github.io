@@ -59,6 +59,7 @@ const table = find(greenly, 'title-table');
 const statGrid = find(greenly, 'stat-grid');
 
 // Typography rows: role → sample markup.
+const site = JSON.parse(fs.readFileSync(new URL('../content/site.json', import.meta.url), 'utf8'));   // texts of the navbar and the dock (step 4.3д)
 const typeSamples = {
   cover: `<p class="t-cover" lang="fr">${fr(hero.title)}<br><span class="t-cover-line2">${fr(hero.titleLine2)}</span></p>`,
   display: `<p class="t-display" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-display t-display--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
@@ -72,10 +73,14 @@ const typeSamples = {
   caption: `<p class="t-caption" lang="fr">${fr(rowCaption)}</p>`,
   label: `<p class="t-label" lang="fr">${hero.passport.map((r) => fr(r.label)).join(' &nbsp; ')}</p>`,
   code: `<pre class="t-code" lang="fr">${esc(code.code)}</pre>`,
+  logo: `<p class="t-logo">Kamila Comme<sup class="t-logo-mark">®</sup></p>`,
+  'logo-mark': `<p class="t-logo-mark">®</p>`,
+  'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr} &nbsp;·&nbsp; 03</p>`,
 };
 const roleName = {
   cover: 'Обложка', display: 'Самый крупный', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
   'cover-desc': 'Описание обложки', 'item-title': 'Название пункта', body: 'Текст', ui: 'Интерфейс', caption: 'Подпись', label: 'Метка', code: 'Код',
+  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока',
 };
 const typeRows = Object.entries(T.role.type).map(([k, t]) => {
   if (!typeSamples[k]) throw new Error(`no sample for type role ${k}`);
@@ -116,6 +121,18 @@ const gapDemo = {
   'inset-drawer-body': [`<div class="demo-photo"><span class="t-caption">шапка окна «Prompt»</span></div>`, `<p class="t-code">${esc(anatomy.prompt.text.split('\n')[0])}</p>`],
   'inset-tag': [`<div class="demo-photo"><span class="t-caption">край кадра</span></div>`, `<p class="t-label" lang="fr">Avant</p>`],
   'inset-tab': [`<p class="t-ui" lang="fr">${fr(episodes[0].title)}</p>`, `<hr class="demo-line">`],
+  'nav-top': [`<div class="demo-photo"><span class="t-caption">верх окна</span></div>`, `<p class="t-logo">Kamila Comme</p>`],
+  'inset-pill-y': [`<div class="demo-photo"><span class="t-caption">край пилюли навбара (сверху и снизу)</span></div>`, `<p class="t-label">${site.nav.projects.fr}</p>`],
+  'inset-pill-x': [`<div class="demo-photo"><span class="t-caption">край пилюли навбара (слева и справа)</span></div>`, `<p class="t-label">${site.nav.projects.fr}</p>`],
+  'inset-nav-x': [`<div class="demo-photo"><span class="t-caption">край окна (телефон)</span></div>`, `<p class="t-caption">пилюля навбара</p>`],
+  'gap-nav': [`<p class="t-label">${site.nav.projects.fr}</p>`, `<p class="t-logo">Kamila Comme</p>`],
+  'inset-nav-link': [`<div class="demo-photo"><span class="t-caption">край ссылки (нажатие)</span></div>`, `<p class="t-label">${site.nav.lang.fr}</p>`],
+  'inset-action': [`<div class="demo-photo"><span class="t-caption">край розовой кнопки</span></div>`, `<p class="t-ui-nav">${site.nav.hire.fr}</p>`],
+  'inset-dock': [`<div class="demo-photo"><span class="t-caption">левый край окна</span></div>`, `<p class="t-ui-nav">03 ▴</p>`],
+  'inset-dock-tab': [`<div class="demo-photo"><span class="t-caption">край язычка дока</span></div>`, `<p class="t-ui-nav">03</p>`],
+  'gap-dock-tab': [`<p class="t-ui-nav">03</p>`, `<p class="t-ui-nav">▴</p>`],
+  'inset-sommaire': [`<div class="demo-photo"><span class="t-caption">край Sommaire</span></div>`, `<p class="t-label">${site.dock.title.fr}</p>`],
+  'inset-sommaire-end': [`<p class="t-label">${site.dock.title.fr}</p>`, `<p class="t-ui">01 &nbsp; ${fr(chapter2.title)}</p>`],
   'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
@@ -204,14 +221,14 @@ ${primColor}
 
 <section class="kc-lane-text section" aria-labelledby="h-line">
   <h2 class="t-chapter" id="h-line">4. Линии</h2>
-  <p class="t-body intro">Одна тонкая серая линия 1 px; выноска — 2 px слева; активная вкладка — 1 px тёмная.</p>
-  <h3 class="t-subheading sub">Паспорт: <code>line-subtle</code> 1 px</h3>
+  <p class="t-body intro">Одна толщина линии 1 px (<code>line-width</code>, решение Камилы 14-12): серая; выноска — слева; выбранная вкладка и прочитанная часть дока — чёрные.</p>
+  <h3 class="t-subheading sub">Паспорт: <code>line-subtle</code></h3>
   <dl class="passport">
 ${hero.passport.map((r) => `    <div class="passport-row"><dt class="t-label" lang="fr">${fr(r.label)}</dt><dd class="t-body" lang="fr">${fr(r.value)}</dd></div>`).join('\n')}
   </dl>
-  <h3 class="t-subheading sub">Выноска: <code>line-callout</code> 2 px</h3>
+  <h3 class="t-subheading sub">Выноска: <code>line-callout</code></h3>
   <p class="t-body callout" lang="fr"><strong>${fr(nextSteps.label)} :</strong> ${fr(nextSteps.text)}</p>
-  <h3 class="t-subheading sub">Вкладки: <code>line-active</code> 1 px</h3>
+  <h3 class="t-subheading sub">Вкладки: <code>line-active</code></h3>
   <p class="tabs" lang="fr">${episodes.map((e, i) => `<span class="t-ui tab${i === 0 ? ' tab--active' : ''}">${fr(e.title)}</span>`).join('')}</p>
 </section>
 

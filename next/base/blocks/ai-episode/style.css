@@ -2,7 +2,7 @@
    Tabs: number (caption) over the title (ui), 4 under the number, the grey line 8 under the text; the chosen tab in the default colour
    with the dark line (line-active, 1 px as in the catalogue; the lab 2 px, docs/catalog-vs-lab.md No 35), the others muted; 4 in a row from 1000, 2 × 2 below (16 between rows, the gutter between columns). Tabs → episode 32.
    Episode from 1000: text in columns 1–4 (as high as the frames, the row «Prompt» at its bottom), frames in 5–12;
-   below 1000 on the text lane, text then frames 32 lower; below 500 the frames first, then the text.
+   below 1000 on the text lane, text then frames 32 lower, on every screen (one order, Kamila 14-12, No 37; the lab puts the frames first below 500).
    Text: label → line 16, note → note 32, notes → row «Prompt» 32. Frames: «Avant» and «Après» side by side from 500
    (the gutter between them), a white plate 8 from the corner; below 500 one frame 3:4, «Après» over «Avant» from the curtain on. */
 .kc-episodes {
@@ -24,13 +24,13 @@
   margin: 0;
   padding: 0 0 var(--inset-tab);
   border: 0;
-  border-block-end: var(--line-subtle-width) solid var(--line-subtle);
+  border-block-end: var(--line-width) solid var(--line-subtle);
   background: transparent;
   color: var(--text-muted);
   text-align: start;
   cursor: pointer;
 }
-.kc-episode-tab[aria-selected="true"] { color: var(--text-default); border-block-end: var(--line-active-width) solid var(--line-active); }
+.kc-episode-tab[aria-selected="true"] { color: var(--text-default); border-block-end: var(--line-width) solid var(--line-active); }
 .kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
 .kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
 .kc-episode {
@@ -94,7 +94,7 @@
   content: "";
   grid-area: stack;
   align-self: stretch;
-  inline-size: var(--line-compare-width);
+  inline-size: var(--line-width);
   background: var(--surface-plate);
 }
 .kc-compare-handle {
@@ -136,7 +136,6 @@
 .kc-step + .kc-step { margin-top: var(--gap-list); }
 /* from 500: «Avant» and «Après» side by side, no curtain */
 @media (min-width: bp(phone)) {
-  .kc-episode { flex-direction: column-reverse; }
   .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
   .kc-compare-layer { grid-area: auto; }
   .kc-compare-after { clip-path: none; }
@@ -145,7 +144,7 @@
 }
 @media (min-width: bp(ai)) {
   .kc-episodes { grid-column: var(--grid-lane-media); }
-  .kc-episode { display: grid; grid-template-columns: subgrid; grid-auto-flow: dense; gap: 0 normal; }
+  .kc-episode { display: grid; grid-template-columns: subgrid; gap: 0 normal; }
   .kc-episode-copy { grid-column: var(--grid-ai-copy); }
   .kc-episode-copy .kc-action { margin-top: auto; }
   .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }

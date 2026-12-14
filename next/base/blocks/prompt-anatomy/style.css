@@ -36,7 +36,7 @@
 .kc-anatomy-row + .kc-anatomy-row {
   margin-top: var(--gap-row);
   padding-top: var(--gap-row);
-  border-top: var(--line-subtle-width) solid var(--line-subtle);
+  border-top: var(--line-width) solid var(--line-subtle);
 }
 .kc-anatomy-name, .kc-anatomy-value {
   margin: 0;

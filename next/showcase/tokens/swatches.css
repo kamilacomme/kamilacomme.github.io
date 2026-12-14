@@ -26,6 +26,18 @@
 .gap-band--inset-drawer-body { height: var(--inset-drawer-body); }
 .gap-band--inset-tag { height: var(--inset-tag); }
 .gap-band--inset-tab { height: var(--inset-tab); }
+.gap-band--nav-top { height: var(--nav-top); }
+.gap-band--inset-pill-y { height: var(--inset-pill-y); }
+.gap-band--inset-pill-x { height: var(--inset-pill-x); }
+.gap-band--inset-nav-x { height: var(--inset-nav-x); }
+.gap-band--gap-nav { height: var(--gap-nav); }
+.gap-band--inset-nav-link { height: var(--inset-nav-link); }
+.gap-band--inset-action { height: var(--inset-action); }
+.gap-band--inset-dock { height: var(--inset-dock); }
+.gap-band--inset-dock-tab { height: var(--inset-dock-tab); }
+.gap-band--gap-dock-tab { height: var(--gap-dock-tab); }
+.gap-band--inset-sommaire { height: var(--inset-sommaire); }
+.gap-band--inset-sommaire-end { height: var(--inset-sommaire-end); }
 .scale-bar--1 { width: var(--p-space-1); }
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }
@@ -55,6 +67,9 @@
 .swatch-chip--role-nav-pill-light { background: var(--nav-pill-light); }
 .swatch-chip--role-backdrop { background: var(--backdrop); }
 .swatch-chip--role-surface-plate { background: var(--surface-plate); }
+.swatch-chip--role-surface-dock { background: var(--surface-dock); }
+.swatch-chip--role-text-on-dark { background: var(--text-on-dark); }
+.swatch-chip--role-line-progress { background: var(--line-progress); }
 .radius-box--case { border-radius: var(--radius-case); }
 .radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }
@@ -69,6 +84,9 @@
 .t-caption { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
 .t-label { font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: var(--type-label-case); }
 .t-code { font: var(--type-code); letter-spacing: var(--type-code-tracking); text-transform: var(--type-code-case); }
+.t-logo { font: var(--type-logo); letter-spacing: var(--type-logo-tracking); text-transform: var(--type-logo-case); }
+.t-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
+.t-ui-nav { font: var(--type-ui-nav); letter-spacing: var(--type-ui-nav-tracking); text-transform: var(--type-ui-nav-case); }
 .font-sample--figtree-normal { font-family: var(--p-font-display); font-style: normal; }
 .font-sample--figtree-italic { font-family: var(--p-font-display); font-style: italic; }
 .font-sample--inter-normal { font-family: var(--p-font-text); font-style: normal; }

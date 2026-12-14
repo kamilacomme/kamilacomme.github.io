@@ -51,6 +51,7 @@
   --p-size-32: 32px;
   --p-size-48: 48px;
   --p-size-56: 56px;
+  --p-size-mark: 0.45em;
   --p-leading-18: 18px;
   --p-leading-21: 21px;
   --p-leading-22: 22px;
@@ -60,6 +61,7 @@
   --p-leading-snug: 1.2;
   --p-leading-ui: 1.3;
   --p-leading-loose: 1.5;
+  --p-leading-mark: 1.4;
   --p-weight-regular: 400;
   --p-weight-semibold: 600;
   --p-weight-bold: 700;
@@ -67,6 +69,7 @@
   --p-tracking-text: -0.01em;
   --p-tracking-label: 0.04em;
   --p-tracking-none: normal;
+  --p-tracking-logo: -0.02em;
   --p-space-1: 8px;
   --p-space-2: 16px;
   --p-space-3: 24px;
@@ -79,12 +82,13 @@
   --p-space-24: 192px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
-  --p-line-thick: 2px;
   --p-radius-4: 4px;
   --p-radius-round: 50%;
   --p-grid-columns-4: 4;
   --p-grid-columns-12: 12;
   --p-grid-content-d: 960px;
+  --p-motion-state: 240ms;
+  --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
   /* Roles: what the blocks and the layout use. */
   --text-default: var(--p-color-neutral-900);
   --text-muted: var(--p-color-neutral-800);
@@ -97,10 +101,10 @@
   --nav-pill-light: var(--p-color-neutral-200);
   --backdrop: var(--p-color-ink-72);
   --surface-plate: var(--p-color-white);
-  --line-subtle-width: var(--p-line-thin);
-  --line-callout-width: var(--p-line-thick);
-  --line-active-width: var(--p-line-thin);
-  --line-compare-width: var(--p-line-thick);
+  --surface-dock: var(--p-color-neutral-900);
+  --text-on-dark: var(--p-color-white);
+  --line-progress: var(--p-color-neutral-900);
+  --line-width: var(--p-line-thin);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-caption: var(--p-space-1);
@@ -130,6 +134,18 @@
   --inset-drawer-body: var(--p-space-3);
   --inset-tag: var(--p-space-1);
   --inset-tab: var(--p-space-1);
+  --nav-top: var(--p-space-2);
+  --inset-pill-y: var(--p-space-half);
+  --inset-pill-x: var(--p-space-1);
+  --inset-nav-x: var(--p-space-1);
+  --gap-nav: var(--p-space-half);
+  --inset-nav-link: var(--p-space-1);
+  --inset-action: var(--p-space-2);
+  --inset-dock: var(--p-space-2);
+  --inset-dock-tab: var(--p-space-1);
+  --gap-dock-tab: var(--p-space-half);
+  --inset-sommaire: var(--p-space-2);
+  --inset-sommaire-end: var(--p-space-1);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -154,6 +170,9 @@
   --grid-anatomy-media-3: 10 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
+  --grid-nav: 1 / -1;
+  --grid-nav-pill: auto minmax(0, 1fr);
+  --grid-sommaire: 32px minmax(0, 1fr);
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -167,6 +186,17 @@
   --media-tap-mark: var(--p-space-4);
   --media-episode-phone: 3 / 4;
   --media-compare-start: 50%;
+  --media-nav-action: var(--p-space-4);
+  --media-dock-tab: var(--p-space-4);
+  --media-dock-tab-min: var(--p-space-6);
+  --media-dock-arrow: 12px;
+  --media-sommaire-width: 304px;
+  --media-sommaire-max: calc(100svh - 160px);
+  --media-nav-shift: 0 -100%;
+  --media-turn: 0.5turn;
+  --media-progress: 0;
+  --motion-state: var(--p-motion-state);
+  --motion-ease: var(--p-motion-state-ease);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -271,6 +301,30 @@
   --type-code-tracking: var(--p-tracking-none);
   --type-code-case: none;
   --type-code: var(--type-code-style) var(--type-code-weight) var(--type-code-size)/var(--type-code-leading) var(--type-code-family);
+  --type-logo-family: var(--p-font-display);
+  --type-logo-size: var(--p-size-16);
+  --type-logo-leading: var(--p-leading-snug);
+  --type-logo-weight: var(--p-weight-bold);
+  --type-logo-style: normal;
+  --type-logo-tracking: var(--p-tracking-logo);
+  --type-logo-case: none;
+  --type-logo: var(--type-logo-style) var(--type-logo-weight) var(--type-logo-size)/var(--type-logo-leading) var(--type-logo-family);
+  --type-logo-mark-family: var(--p-font-text);
+  --type-logo-mark-size: var(--p-size-mark);
+  --type-logo-mark-leading: var(--p-leading-mark);
+  --type-logo-mark-weight: var(--p-weight-regular);
+  --type-logo-mark-style: normal;
+  --type-logo-mark-tracking: var(--p-tracking-none);
+  --type-logo-mark-case: none;
+  --type-logo-mark: var(--type-logo-mark-style) var(--type-logo-mark-weight) var(--type-logo-mark-size)/var(--type-logo-mark-leading) var(--type-logo-mark-family);
+  --type-ui-nav-family: var(--p-font-text);
+  --type-ui-nav-size: var(--p-size-12);
+  --type-ui-nav-leading: var(--p-leading-ui);
+  --type-ui-nav-weight: var(--p-weight-regular);
+  --type-ui-nav-style: normal;
+  --type-ui-nav-tracking: var(--p-tracking-none);
+  --type-ui-nav-case: none;
+  --type-ui-nav: var(--type-ui-nav-style) var(--type-ui-nav-weight) var(--type-ui-nav-size)/var(--type-ui-nav-leading) var(--type-ui-nav-family);
 }
 /* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
 @media (min-width: 500px) {
@@ -278,6 +332,8 @@
     --inset-plate: var(--p-space-2);
     --inset-drawer: var(--p-space-3);
     --inset-code: var(--p-space-3);
+    --inset-nav-x: var(--p-space-3);
+    --inset-dock: var(--p-space-4);
     --grid-columns: var(--p-grid-columns-12);
     --grid-gutter: var(--p-space-3);
     --grid-margin: var(--p-space-4);
@@ -292,17 +348,31 @@
     --gap-block: var(--p-space-8);
     --gap-section: var(--p-space-16);
     --gap-chapter: var(--p-space-24);
+    --inset-pill-x: var(--p-space-half);
+    --gap-nav: var(--p-space-3);
+    --inset-nav-link: var(--p-space-2);
+    --inset-action: var(--p-space-3);
+    --inset-dock-tab: var(--p-space-2);
+    --gap-dock-tab: var(--p-space-1);
     --grid-lane-text: 3 / 11;
+    --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
+    --media-nav-action: 44px;
+    --media-dock-tab: 44px;
+    --media-dock-tab-min: var(--p-space-8);
+    --media-dock-arrow: var(--p-space-2);
     --type-cover-size: var(--p-size-48);
     --type-display-size: var(--p-size-48);
     --type-chapter-size: var(--p-size-28);
     --type-chapter-leading: var(--p-leading-34);
     --type-cover-desc-size: var(--p-size-20);
+    --type-logo-size: var(--p-size-20);
+    --type-ui-nav-size: var(--p-size-14);
   }
 }
 /* two-col: ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок. */
 @media (min-width: 740px) {
   :root {
+    --grid-nav: 2 / 12;
     --media-logo-frame: 4 / 3;
   }
 }
@@ -318,6 +388,7 @@
     --gap-cover-title: var(--p-space-4);
     --grid-margin: auto;
     --grid-width: var(--p-grid-content-d);
+    --grid-nav: 3 / 11;
     --media-logo-vertical: 46%;
     --media-logo-horizontal: 86.4%;
     --media-logo-symbol: 15.8%;
@@ -395,7 +466,7 @@ picture > source { display: none; }
   margin: 0;
   padding: var(--inset-tab) 0;
   border: 0;
-  border-block: var(--line-subtle-width) solid var(--line-subtle);
+  border-block: var(--line-width) solid var(--line-subtle);
   background: transparent;
   color: var(--text-default);
   font: var(--type-ui);
@@ -427,7 +498,7 @@ picture > source { display: none; }
   align-items: center;
   gap: var(--gap-title);
   padding: var(--inset-drawer-y) var(--inset-drawer);
-  border-block-end: var(--line-subtle-width) solid transparent;
+  border-block-end: var(--line-width) solid transparent;
 }
 .kc-drawer[data-scrolled] .kc-drawer-head { border-block-end-color: var(--line-subtle); }
 .kc-drawer-title {
@@ -484,7 +555,7 @@ picture > source { display: none; }
    Tabs: number (caption) over the title (ui), 4 under the number, the grey line 8 under the text; the chosen tab in the default colour
    with the dark line (line-active, 1 px as in the catalogue; the lab 2 px, docs/catalog-vs-lab.md No 35), the others muted; 4 in a row from 1000, 2 × 2 below (16 between rows, the gutter between columns). Tabs → episode 32.
    Episode from 1000: text in columns 1–4 (as high as the frames, the row «Prompt» at its bottom), frames in 5–12;
-   below 1000 on the text lane, text then frames 32 lower; below 500 the frames first, then the text.
+   below 1000 on the text lane, text then frames 32 lower, on every screen (one order, Kamila 14-12, No 37; the lab puts the frames first below 500).
    Text: label → line 16, note → note 32, notes → row «Prompt» 32. Frames: «Avant» and «Après» side by side from 500
    (the gutter between them), a white plate 8 from the corner; below 500 one frame 3:4, «Après» over «Avant» from the curtain on. */
 .kc-episodes {
@@ -506,13 +577,13 @@ picture > source { display: none; }
   margin: 0;
   padding: 0 0 var(--inset-tab);
   border: 0;
-  border-block-end: var(--line-subtle-width) solid var(--line-subtle);
+  border-block-end: var(--line-width) solid var(--line-subtle);
   background: transparent;
   color: var(--text-muted);
   text-align: start;
   cursor: pointer;
 }
-.kc-episode-tab[aria-selected="true"] { color: var(--text-default); border-block-end: var(--line-active-width) solid var(--line-active); }
+.kc-episode-tab[aria-selected="true"] { color: var(--text-default); border-block-end: var(--line-width) solid var(--line-active); }
 .kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
 .kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
 .kc-episode {
@@ -576,7 +647,7 @@ picture > source { display: none; }
   content: "";
   grid-area: stack;
   align-self: stretch;
-  inline-size: var(--line-compare-width);
+  inline-size: var(--line-width);
   background: var(--surface-plate);
 }
 .kc-compare-handle {
@@ -618,7 +689,6 @@ picture > source { display: none; }
 .kc-step + .kc-step { margin-top: var(--gap-list); }
 /* from 500: «Avant» and «Après» side by side, no curtain */
 @media (min-width: 500px) {
-  .kc-episode { flex-direction: column-reverse; }
   .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
   .kc-compare-layer { grid-area: auto; }
   .kc-compare-after { clip-path: none; }
@@ -627,7 +697,7 @@ picture > source { display: none; }
 }
 @media (min-width: 1000px) {
   .kc-episodes { grid-column: var(--grid-lane-media); }
-  .kc-episode { display: grid; grid-template-columns: subgrid; grid-auto-flow: dense; gap: 0 normal; }
+  .kc-episode { display: grid; grid-template-columns: subgrid; gap: 0 normal; }
   .kc-episode-copy { grid-column: var(--grid-ai-copy); }
   .kc-episode-copy .kc-action { margin-top: auto; }
   .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
@@ -640,7 +710,7 @@ picture > source { display: none; }
   grid-column: var(--grid-lane-text);
   margin: 0;
   padding-left: var(--gap-row);
-  border-left: var(--line-callout-width) solid var(--line-callout);
+  border-left: var(--line-width) solid var(--line-callout);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   text-transform: var(--type-body-case);
@@ -707,14 +777,14 @@ picture > source { display: none; }
   align-content: flex-start;
   gap: var(--gap-tags);
   overflow: hidden;
-  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-subtle-width) + var(--line-subtle-width));
+  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-width) + var(--line-width));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .kc-cover-tag {
   padding: var(--gap-inner) var(--gap-inner-x);
-  border: var(--line-subtle-width) solid var(--line-subtle);
+  border: var(--line-width) solid var(--line-subtle);
   border-radius: var(--radius-case);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
@@ -757,7 +827,7 @@ picture > source { display: none; }
   border-radius: 0;
 }
 .kc-passport { margin: var(--gap-cover-passport) 0 0; }
-.kc-passport-row + .kc-passport-row { border-top: var(--line-subtle-width) solid var(--line-subtle); padding-top: var(--gap-row); }
+.kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
 .kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
 .kc-passport-label {
   font: var(--type-label);
@@ -937,7 +1007,7 @@ picture > source { display: none; }
   .kc-list--short .kc-list-item + .kc-list-item {
     margin-top: var(--gap-row);
     padding-top: var(--gap-row);
-    border-top: var(--line-subtle-width) solid var(--line-subtle);
+    border-top: var(--line-width) solid var(--line-subtle);
   }
   .kc-list--short .kc-list-item {
     display: grid;
@@ -994,7 +1064,7 @@ picture > source { display: none; }
 .kc-anatomy-row + .kc-anatomy-row {
   margin-top: var(--gap-row);
   padding-top: var(--gap-row);
-  border-top: var(--line-subtle-width) solid var(--line-subtle);
+  border-top: var(--line-width) solid var(--line-subtle);
 }
 .kc-anatomy-name, .kc-anatomy-value {
   margin: 0;
@@ -1129,3 +1199,188 @@ picture > source { display: none; }
 .kc-gap-block { margin-top: var(--gap-block); }
 .kc-gap-section { margin-top: var(--gap-section); }
 .kc-gap-chapter { margin-top: var(--gap-chapter); }
+
+/* base/chrome/style.css */
+/* Navbar and dock (step 4.3д, lab a74be87 «navbar and dock 6» measured 14-12; docs/catalog-vs-lab.md No 41).
+   One shared part of every case page: the design changes here only.
+   Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
+   10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
+   Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
+   Dock: a line at the bottom of the window (1 px, grey; the read part black) and a dark tab on the margin of the page
+   with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
+
+html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-width)); }
+
+/* ---- navbar ---- */
+.kc-nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  padding-block-start: var(--nav-top);
+  pointer-events: none;
+  transition: translate var(--motion-state) var(--motion-ease);
+}
+/* hidden: above the window, but a link that gets the focus (Tab) brings it back (lab: visibility hidden, so Tab skipped it; No 41) */
+html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
+.kc-nav-grid { inline-size: auto; margin-inline: var(--inset-nav-x); }   /* below 630: 8 wider than the grid each side */
+.kc-nav-pill {
+  grid-column: var(--grid-nav);
+  display: grid;
+  grid-template-columns: var(--grid-nav-pill);
+  align-items: center;
+  column-gap: var(--gap-nav);
+  padding: var(--inset-pill-y) var(--inset-pill-x);
+  border-radius: var(--radius-case);
+  background: var(--nav-pill-light);
+  color: var(--text-default);
+  pointer-events: auto;
+}
+.kc-nav a { color: inherit; text-decoration: none; white-space: nowrap; }
+.kc-nav-start { display: none; justify-self: start; }
+.kc-nav-end { display: flex; align-items: center; justify-self: end; gap: var(--gap-inner); }
+.kc-nav-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--media-tap);
+  min-inline-size: var(--media-tap);
+  padding-inline: var(--inset-nav-link);
+  border-radius: var(--radius-case);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+}
+.kc-nav-logo { display: inline-flex; align-items: center; justify-self: start; min-block-size: var(--media-tap); }
+.kc-nav-logo-text {
+  display: inline-flex;
+  align-items: flex-start;   /* ® at the top of the name */
+  gap: var(--gap-inner);
+  font: var(--type-logo);
+  letter-spacing: var(--type-logo-tracking);
+  text-transform: var(--type-logo-case);
+}
+.kc-nav-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
+/* «Me recruter»: the plate is the inner span (32 below 630, 44 from 630); the link keeps the 44 to tap */
+.kc-nav-hire { display: inline-flex; align-items: center; min-block-size: var(--media-tap); }
+.kc-nav-hire > span {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--media-nav-action);
+  padding-inline: var(--inset-action);
+  border-radius: var(--radius-case);
+  background: var(--action);
+  color: var(--text-default);
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  text-transform: var(--type-ui-nav-case);
+}
+@media (min-width: 630px) {
+  .kc-nav-grid { inline-size: var(--grid-width); margin-inline: var(--grid-margin); }
+  .kc-nav-start { display: flex; }
+  .kc-nav-logo { justify-self: center; }
+}
+
+/* ---- dock ---- */
+.kc-dock {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-state) var(--motion-ease), visibility var(--motion-state);
+}
+.kc-dock:not([data-visible]) { opacity: 0; visibility: hidden; }
+.kc-dock-line {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--line-width);
+  background: var(--line-subtle);
+}
+.kc-dock-read {
+  display: block;
+  block-size: var(--line-width);
+  background: var(--line-progress);
+  transform-origin: left center;
+  transform: scaleX(var(--media-progress));
+}
+.kc-dock-box {
+  position: absolute;
+  inset-block-end: var(--line-width);
+  inset-inline: var(--inset-dock);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--inset-sommaire-end);
+}
+.kc-dock-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-dock-tab);
+  box-sizing: border-box;
+  block-size: var(--media-dock-tab);
+  min-inline-size: var(--media-dock-tab-min);
+  margin: 0;
+  padding: 0 var(--inset-dock-tab);
+  border: 0;
+  border-start-start-radius: var(--radius-case);
+  border-start-end-radius: var(--radius-case);
+  background: var(--surface-dock);
+  color: var(--text-on-dark);
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  text-transform: var(--type-ui-nav-case);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.kc-dock-tab::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: var(--media-tap); }
+.kc-dock-arrow { inline-size: var(--media-dock-arrow); block-size: var(--media-dock-arrow); transition: rotate var(--motion-state) var(--motion-ease); }
+.kc-dock-tab[aria-expanded="true"] .kc-dock-arrow { rotate: var(--media-turn); }
+
+.kc-sommaire {
+  align-self: stretch;
+  box-sizing: border-box;
+  max-block-size: var(--media-sommaire-max);
+  overflow-y: auto;
+  padding: var(--inset-sommaire) var(--inset-sommaire) var(--inset-sommaire-end);
+  border: var(--line-width) solid var(--line-subtle);
+  border-radius: var(--radius-case);
+  background: var(--surface-page);
+  color: var(--text-default);
+  font: var(--type-ui);
+  pointer-events: auto;
+}
+.kc-sommaire[hidden] { display: none; }
+.kc-sommaire-title {
+  margin: 0 0 var(--inset-sommaire-end);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+}
+.kc-sommaire-list { margin: 0; padding: 0; list-style: none; }
+.kc-sommaire-link {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: var(--grid-sommaire);
+  align-items: center;
+  min-block-size: var(--media-tap);
+  color: inherit;
+  text-decoration: none;
+}
+.kc-sommaire-list > li + li > .kc-sommaire-link { border-block-start: var(--line-width) solid var(--line-subtle); }
+.kc-sommaire-link:hover { background: var(--surface-panel); }
+.kc-sommaire-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kc-sommaire-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kc-sommaire-link[aria-current] { font-weight: var(--type-subheading-weight); }   /* the current chapter in 600, as in the lab */
+.kc-sommaire-link[aria-current] .kc-sommaire-num { color: var(--text-default); }
+@media (min-width: 630px) {
+  .kc-sommaire { align-self: flex-start; inline-size: var(--media-sommaire-width); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-nav, .kc-dock, .kc-dock-arrow { transition: none; }
+}

@@ -3,7 +3,7 @@
 //   node next/tools/build-tokens.mjs          write tokens.css
 //   node next/tools/build-tokens.mjs --check  exit 1 if tokens.css differs from a fresh build
 // Names: primitives are --p-<group>-<key> (only tokens.css and the tokens page may use them);
-// roles are what blocks and layout use: --<colour role>, --line-<role>-width, --radius-<role>, --media-<role>,
+// roles are what blocks and layout use: --<colour role>, --line-width, --motion-<role>, --radius-<role>, --media-<role>,
 // --type-<role>-<property> and --type-<role> (font shorthand), --<space role>, --grid-<role>.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,11 +77,12 @@ export function buildCss(tokens) {
   const r = tokens.role;
   root.push('  /* Roles: what the blocks and the layout use. */');
   for (const [k, t] of Object.entries(r.color)) put(k, t.value, `role.color.${k}`);
-  for (const [k, t] of Object.entries(r.line)) put(`line-${k}-width`, t.value, `role.line.${k}`);
+  for (const [k, t] of Object.entries(r.line)) put(k === 'width' ? 'line-width' : `line-${k}-width`, t.value, `role.line.${k}`);   // one role since 14-12: --line-width
   for (const [k, t] of Object.entries(r.radius)) put(`radius-${k}`, t.value, `role.radius.${k}`);
   for (const [k, t] of Object.entries(r.space)) put(k, t.value, `role.space.${k}`);
   for (const [k, t] of Object.entries(r.grid)) put(`grid-${k}`, t.value, `role.grid.${k}`);
   for (const [k, t] of Object.entries(r.media || {})) put(`media-${k}`, t.value, `role.media.${k}`);
+  for (const [k, t] of Object.entries(r.motion || {})) put(`motion-${k}`, t.value, `role.motion.${k}`);   // step 4.3д
 
   const typeProps = ['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'];
   for (const [k, t] of Object.entries(r.type)) {

@@ -61,8 +61,8 @@ function expected(c) {
         const run = [];
         for (let k = i; k < ch.blocks.length && ch.blocks[k].type === 'ai-episode'; k++) run.push(ch.blocks[k]);
         run.forEach((x, k) => out.push({ kind: 'tab-num', adj: k ? false : first.adj }, { kind: 'tab-name', adj: false }));
-        out.push({ kind: 'before', adj: false }, { kind: 'tag', adj: false }, { kind: 'after', adj: false }, { kind: 'tag', adj: false });
         out.push({ kind: 'ep-label', adj: false }, { kind: 'ep-text', adj: true }, { kind: 'ep-label', adj: true }, { kind: 'ep-text', adj: true }, { kind: 'action', adj: false });
+        out.push({ kind: 'before', adj: false }, { kind: 'tag', adj: false }, { kind: 'after', adj: false }, { kind: 'tag', adj: false });
       }
       else if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
       else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
@@ -103,14 +103,20 @@ async function grab(page, frameUrlIsLab, sel) {
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
     const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell') };
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
   }), sel).then((list) => {
     const at = list.findIndex((x) => x.anat);
     if (at < 0) return list;
     const photo = list.filter((x) => x.anat), rest = list.filter((x) => !x.anat);
     const row = rest.findIndex((x, k) => k >= at && /^(Prompt complet|Full prompt)$/.test(x.text.trim()));
     rest.splice(row + 1, 0, ...photo);
-    return rest;
+    // the frames of an episode: in the lab before its text, in ours after it (one order, Kamila 14-12, No 37)
+    const em = rest.filter((x) => x.epMedia);
+    if (!em.length) return rest;
+    const others = rest.filter((x) => !x.epMedia), at2 = rest.findIndex((x) => x.epMedia);
+    const prow = others.findIndex((x, k) => k >= at2 && /^Prompt$/.test(x.text.trim()));
+    others.splice(prow + 1, 0, ...em);
+    return others;
   });
 }
 

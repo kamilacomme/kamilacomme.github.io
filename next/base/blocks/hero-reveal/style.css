@@ -20,14 +20,14 @@
   align-content: flex-start;
   gap: var(--gap-tags);
   overflow: hidden;
-  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-subtle-width) + var(--line-subtle-width));
+  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-width) + var(--line-width));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .kc-cover-tag {
   padding: var(--gap-inner) var(--gap-inner-x);
-  border: var(--line-subtle-width) solid var(--line-subtle);
+  border: var(--line-width) solid var(--line-subtle);
   border-radius: var(--radius-case);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
@@ -70,7 +70,7 @@
   border-radius: 0;
 }
 .kc-passport { margin: var(--gap-cover-passport) 0 0; }
-.kc-passport-row + .kc-passport-row { border-top: var(--line-subtle-width) solid var(--line-subtle); padding-top: var(--gap-row); }
+.kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
 .kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
 .kc-passport-label {
   font: var(--type-label);

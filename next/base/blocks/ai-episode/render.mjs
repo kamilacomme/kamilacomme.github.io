@@ -2,8 +2,8 @@
 // The episodes that stand one after another in a chapter make one block: tabs (number and title), under them one episode at a time.
 // An episode: «Problème» and «Méthode», the row «Prompt» (the window with the prompts of its steps and their references,
 // next/base/parts/drawer), «Avant» and «Après» side by side from 500; below 500 one frame 3:4 with a curtain to move (behavior.js).
-// From 1000 the text in columns 1–4 and the frames in 5–12; on 500–999 the text, then the frames; below 500 the frames first.
-// In the markup the frames come first, as in the lab.
+// One order on every screen (Kamila 14-12, docs/catalog-vs-lab.md No 37): the text first, then the frames — in the markup
+// and on the screen. From 1000 the text in columns 1–4 and the frames in 5–12; below 1000 the text above the frames.
 export const parts = ['drawer'];
 export const group = true;              // consecutive episodes render once, together (next/scripts/build.mjs)
 const UI = {
@@ -27,6 +27,11 @@ export function render(list, ctx) {
     }).join('');
     const d = `${ids[i]}-prompt`;
     return `<div class="kc-episode" role="tabpanel" id="${ids[i]}" aria-labelledby="${ids[i]}-tab"${i ? ' hidden' : ''}>
+<div class="kc-episode-copy">
+<div class="kc-episode-note"><p class="kc-episode-label">${ui.problem}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.problem))}</p></div>
+<div class="kc-episode-note"><p class="kc-episode-label">${ui.method}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.method))}</p></div>
+<button type="button" class="kc-action" data-drawer="${d}" aria-haspopup="dialog"><span>${ui.prompt}</span></button>
+</div>
 <div class="kc-compare">
 <div class="kc-compare-stage">
 <figure class="kc-compare-layer kc-compare-before">${ctx.picture(before, { desktop: 4, phone: 6, base: 4 })}<p class="kc-compare-tag">${ui.before}</p></figure>
@@ -34,11 +39,6 @@ export function render(list, ctx) {
 <span class="kc-compare-line" aria-hidden="true"><span class="kc-compare-handle">${HANDLE}</span></span>
 </div>
 <input class="kc-compare-range" type="range" min="0" max="100" value="50" aria-label="${ui.curtain}">
-</div>
-<div class="kc-episode-copy">
-<div class="kc-episode-note"><p class="kc-episode-label">${ui.problem}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.problem))}</p></div>
-<div class="kc-episode-note"><p class="kc-episode-label">${ui.method}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.method))}</p></div>
-<button type="button" class="kc-action" data-drawer="${d}" aria-haspopup="dialog"><span>${ui.prompt}</span></button>
 </div>
 <dialog class="kc-drawer" id="${d}" aria-labelledby="${d}-title">
 <div class="kc-drawer-head"><h4 class="kc-drawer-title" id="${d}-title">${ctx.t(ctx.l(b.title), { last: false })} · ${ui.prompt}</h4><button type="button" class="kc-drawer-close" aria-label="${ui.close}"><span aria-hidden="true">✕</span></button></div>

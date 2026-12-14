@@ -13,7 +13,7 @@
   margin: 0;
   padding: var(--inset-tab) 0;
   border: 0;
-  border-block: var(--line-subtle-width) solid var(--line-subtle);
+  border-block: var(--line-width) solid var(--line-subtle);
   background: transparent;
   color: var(--text-default);
   font: var(--type-ui);
@@ -45,7 +45,7 @@
   align-items: center;
   gap: var(--gap-title);
   padding: var(--inset-drawer-y) var(--inset-drawer);
-  border-block-end: var(--line-subtle-width) solid transparent;
+  border-block-end: var(--line-width) solid transparent;
 }
 .kc-drawer[data-scrolled] .kc-drawer-head { border-block-end-color: var(--line-subtle); }
 .kc-drawer-title {

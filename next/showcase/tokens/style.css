@@ -20,7 +20,7 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 .intro { margin-top: var(--gap-title); }
 .sub { margin-top: var(--gap-section); }
 
-.row { margin-top: var(--gap-block); padding-top: var(--gap-row); border-top: var(--line-subtle-width) solid var(--line-subtle); }
+.row { margin-top: var(--gap-block); padding-top: var(--gap-row); border-top: var(--line-width) solid var(--line-subtle); }
 .row-name { font: var(--type-item-title); letter-spacing: var(--type-item-title-tracking); }
 .row-name code { font-weight: var(--type-body-weight); color: var(--text-muted); }
 .row-spec, .row-live { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); color: var(--text-muted); margin-top: var(--gap-caption); }
@@ -29,7 +29,7 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 
 .gap-band { background: var(--action); }
 .demo-photo { display: flex; align-items: center; justify-content: center; height: var(--p-space-16); background: var(--surface-panel); border-radius: var(--radius-case); }
-.demo-line { border: 0; border-top: var(--line-subtle-width) solid var(--line-subtle); margin: var(--gap-row) 0 0; }
+.demo-line { border: 0; border-top: var(--line-width) solid var(--line-subtle); margin: var(--gap-row) 0 0; }
 .t-after-num { margin-top: var(--gap-caption); }
 
 .scale, .swatches, .bps, .fonts, .radius-list { list-style: none; padding: 0; }
@@ -39,16 +39,16 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 
 .swatches { display: flex; flex-wrap: wrap; gap: var(--gap-photo); margin-top: var(--gap-list); }
 .swatch { display: flex; flex-direction: column; gap: var(--gap-caption); width: var(--p-space-24); }
-.swatch-chip { height: var(--p-space-10); border-radius: var(--radius-case); box-shadow: inset 0 0 0 var(--line-subtle-width) var(--line-subtle); }
+.swatch-chip { height: var(--p-space-10); border-radius: var(--radius-case); box-shadow: inset 0 0 0 var(--line-width) var(--line-subtle); }
 
 .passport { margin-top: var(--gap-list); }
-.passport-row { display: flex; gap: var(--p-space-2); align-items: baseline; padding-block: var(--gap-row); border-bottom: var(--line-subtle-width) solid var(--line-subtle); }
-.passport-row:first-child { border-top: var(--line-subtle-width) solid var(--line-subtle); }
+.passport-row { display: flex; gap: var(--p-space-2); align-items: baseline; padding-block: var(--gap-row); border-bottom: var(--line-width) solid var(--line-subtle); }
+.passport-row:first-child { border-top: var(--line-width) solid var(--line-subtle); }
 .passport-row dt { flex: none; width: var(--p-space-16); }
-.callout { margin-top: var(--gap-list); padding-left: var(--p-space-2); border-left: var(--line-callout-width) solid var(--line-callout); color: var(--text-default); }
+.callout { margin-top: var(--gap-list); padding-left: var(--p-space-2); border-left: var(--line-width) solid var(--line-callout); color: var(--text-default); }
 .tabs { display: flex; flex-wrap: wrap; margin-top: var(--gap-list); }
-.tab { padding: 0 var(--p-space-3) var(--p-space-1) 0; border-bottom: var(--line-subtle-width) solid var(--line-subtle); color: var(--text-muted); }
-.tab--active { border-bottom: var(--line-active-width) solid var(--line-active); color: var(--text-default); }
+.tab { padding: 0 var(--p-space-3) var(--p-space-1) 0; border-bottom: var(--line-width) solid var(--line-subtle); color: var(--text-muted); }
+.tab--active { border-bottom: var(--line-width) solid var(--line-active); color: var(--text-default); }
 
 .radius-list { display: flex; flex-wrap: wrap; gap: var(--gap-photo); margin-top: var(--gap-list); }
 .radius-item { display: flex; flex-direction: column; gap: var(--gap-caption); width: var(--p-space-24); }
@@ -57,12 +57,12 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 .tag { background: var(--surface-page); border-radius: var(--radius-case); padding: var(--p-space-half) var(--p-space-1); }
 
 .bps, .fonts { margin-top: var(--gap-list); }
-.bp, .fonts li { padding-block: var(--gap-row); border-bottom: var(--line-subtle-width) solid var(--line-subtle); }
+.bp, .fonts li { padding-block: var(--gap-row); border-bottom: var(--line-width) solid var(--line-subtle); }
 .bp--on .t-item-title { color: var(--text-default); background: var(--action); }
 .bp .t-item-title { color: var(--text-muted); }
 
 .toggle { border: 0; border-radius: var(--radius-case); background: var(--action); color: var(--text-default); padding: var(--p-space-1) var(--p-space-2); cursor: pointer; }
-.toggle:focus-visible { outline: var(--line-callout-width) solid var(--text-default); }
+.toggle:focus-visible { outline: var(--line-width) solid var(--text-default); }
 
 /* Grid overlay: the same .kc-grid, fixed over the page. */
 .grid-overlay { position: fixed; inset: 0; pointer-events: none; display: none; mix-blend-mode: multiply; }

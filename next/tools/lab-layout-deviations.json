@@ -41,6 +41,26 @@
       "why": "13-12, Kamila: the quote on ≥1080 with a mouse stays 4 lines (lab 3). In the lab the spaces between the words of the quote are upright bold, 0.5 px narrower than italic; line 2 of our quote is 960.25 px for a lane of 960. Chance of the lab, not reproduced."
     },
     {
+      "n": 16,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1366t",
+        "1180t"
+      ],
+      "kinds": [
+        "cover-title"
+      ],
+      "props": [
+        "size",
+        "height"
+      ],
+      "why": "14-12, step 4.3г (promised in docs/catalog-vs-lab.md No 16): on 1080–1366 with touch every large role is 48, the cover too (lab 56). The title is two lines of 52.8 instead of 61.6."
+    },
+    {
       "n": 18,
       "case": "jane",
       "langs": [
@@ -113,26 +133,6 @@
         "Close-up of the heart-shaped"
       ],
       "why": "13-12, step 4.3в: the pendant is cut 5 % on each side to 3:4 (plan, appendix Г), so on a phone it stays 3:4 like the seal (477 high on 390); the lab shows it uncut there (0.833, 429.6 high). 14-12, decision of Kamila: stays 3:4. docs/catalog-vs-lab.md No 22."
-    },
-    {
-      "n": 16,
-      "case": "jane",
-      "langs": [
-        "fr",
-        "en"
-      ],
-      "widths": [
-        "1366t",
-        "1180t"
-      ],
-      "kinds": [
-        "cover-title"
-      ],
-      "props": [
-        "size",
-        "height"
-      ],
-      "why": "14-12, step 4.3г (promised in docs/catalog-vs-lab.md No 16): on 1080–1366 with touch every large role is 48, the cover too (lab 56). The title is two lines of 52.8 instead of 61.6."
     },
     {
       "n": 30,
@@ -239,7 +239,64 @@
       "why": "13-12, Kamila (answers to 4.1): the passport has four rows Type, Année, Rôle, Outils in every case; the lab shows «Livrables» instead of «Rôle» for Jane. The text of «Rôle» is not confirmed by Kamila yet (open question of 4.3г)."
     },
     {
-      "n": 34,
+      "n": 35,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "tab-name",
+        "action"
+      ],
+      "props": [
+        "height",
+        "width"
+      ],
+      "why": "14-12, step 4.3г: the titles of the tabs and the row «Prompt» take the role ui of the catalogue 12-12 (14/1.3, regular, no tracking: «вкладки эпизода ИИ, строка Prompt»); the lab has 14/20 weight 500 on the tabs and tracking −0.16 on the row. A title is 18.2 high instead of 20 and a little narrower. Decided by Kamila 14-12: as in the catalogue (regular weight, the line of the chosen tab 1 px black over the grey), No 35."
+    },
+    {
+      "n": 37,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "chapter-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "match": [
+        "07"
+      ],
+      "why": "14-12, step 4.3г: one order in the episode on every screen, text above the frames (Kamila 14-12, No 37); the lab puts the frames first in its markup, so the title of the next chapter is measured from another element (and from the plates 2 lower, No 39)."
+    },
+    {
+      "n": 39,
       "case": "jane",
       "langs": [
         "fr",
@@ -266,7 +323,7 @@
       "why": "14-12, step 4.3г: the plates on the photos (anatomy «C · L’ombre découpée», «Avant» / «Après») take the role label, 12/18 (decision 12-12), as the tags of the cover (No 30); the lab has 12/20. A plate is 26 high instead of 28."
     },
     {
-      "n": 34,
+      "n": 39,
       "case": "jane",
       "langs": [
         "fr",
@@ -293,35 +350,24 @@
         "Quatre erreurs",
         "Four errors"
       ],
-      "why": "14-12, step 4.3г: follows from the plate of the anatomy 2 lower (No 34): the subheading after the anatomy is measured from the plate."
+      "why": "14-12, step 4.3г: follows from the plate of the anatomy 2 lower (No 39): the subheading after the anatomy is measured from the plate."
     },
     {
-      "n": 35,
+      "n": 40,
       "case": "jane",
       "langs": [
-        "fr",
-        "en"
+        "fr"
       ],
       "widths": [
-        "1920",
-        "1440",
-        "1366t",
-        "1180t",
-        "1366",
-        "1180",
-        "744",
-        "600",
         "390"
       ],
       "kinds": [
-        "tab-name",
-        "action"
+        "callout"
       ],
       "props": [
-        "height",
-        "width"
+        "height"
       ],
-      "why": "14-12, step 4.3г: the titles of the tabs and the row «Prompt» take the role ui of the catalogue 12-12 (14/1.3, regular, no tracking: «вкладки эпизода ИИ, строка Prompt»); the lab has 14/20 weight 500 on the tabs and tracking −0.16 on the row. A title is 18.2 high instead of 20 and a little narrower."
+      "why": "14-12, step 4.3г: all lines 1 px (Kamila 14-12, No 40); the line of the callout is 1 px thinner than in the lab, its text gets 1 px more and fits in 2 lines instead of 3 on 390 FR."
     }
   ]
 }

@@ -35,8 +35,8 @@ const px = (v) => resolve(v).replace(/px$/, '');
 // "56 · 48 · 32" for a value by screen, from desktop down to phone.
 const byScreen = (v) => {
   if (typeof v === 'string') return px(v);
-  const order = ['desktop', 'touch-wide', 'compact', 'phone', 'base'];
-  const label = {desktop: '≥1080', 'touch-wide': '1080–1366 касание', compact: '≥630', phone: '≥500', base: 'ниже'};
+  const order = ['desktop', 'touch-wide', 'two-col', 'compact', 'phone', 'base'];
+  const label = {desktop: '≥1080', 'touch-wide': '1080–1366 касание', 'two-col': '≥740', compact: '≥630', phone: '≥500', base: 'ниже'};
   return order.filter((k) => v[k] !== undefined).map((k) => `${label[k]}: ${px(v[k])}`).join(' · ');
 };
 
@@ -120,6 +120,9 @@ const roleColor = Object.entries(T.role.color).map(([k, t]) => `<li class="swatc
 // Radius: one box per role; the case radius carries a real tag.
 const radiusRows = Object.entries(T.role.radius).map(([k, t]) => `    <li class="radius-item"><span class="radius-box radius-box--${k}">${k === 'case' ? `<span class="t-label tag" lang="fr">${fr(hero.tags[0])}</span>` : ''}</span><span class="t-caption"><code>radius-${k}</code> ${esc(px(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
 
+// Photos, logos, palette (step 4.3в): one line per role, the value by screen and why.
+const mediaRows = Object.entries(T.role.media || {}).map(([k, t]) => `    <li class="t-caption"><code>media-${k}</code> ${esc(byScreen(t.value))} · ${esc(t.usage)}</li>`).join('\n');
+
 // Breakpoints.
 const bps = Object.entries(T.breakpoints).filter(([k]) => k !== 'note');
 const bpRows = bps.map(([k, b]) => b.value
@@ -201,6 +204,10 @@ ${hero.passport.map((r) => `    <div class="passport-row"><dt class="t-label" la
   <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
   <ul class="radius-list">
 ${radiusRows}
+  </ul>
+  <h3 class="t-subheading sub">Фото, логотипы, палитра</h3>
+  <ul class="media-list">
+${mediaRows}
   </ul>
 </section>
 

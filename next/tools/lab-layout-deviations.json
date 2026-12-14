@@ -1,5 +1,5 @@
 {
-  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
+  "_note": "Differences of layout from the lab (a74be87) that Kamila decided; each has its row in docs/catalog-vs-lab.md (n). lab-compare.mjs lists a difference that matches an entry (case, language, width, kind of element, property; and, when the entry has «match», the beginning of the element’s text: for an image its alt text) as recorded instead of counting it, and fails on an entry that no longer occurs on any width it names (stale). Widths are those of the comparison: 1920, 1440, 1366t, 1180t (touch), 1366, 1180 (mouse), 744, 600, 390.",
   "entries": [
     {
       "n": 14,
@@ -58,6 +58,61 @@
         "height"
       ],
       "why": "13-12, Kamila: on 630–1079 the role «самый крупный» is 48 (the lab and the catalogue: 40). The quote is 48 instead of 40: 4 lines of 57.6 instead of 4 lines of 48."
+    },
+    {
+      "n": 21,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1366t",
+        "1180t"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Jane allongée sur des racines",
+        "Jane en robe crème marchant",
+        "Gros plan sur le patch en cuir",
+        "Le sac abouti, aux anses",
+        "Boîtes de packaging olive",
+        "Portrait serré de Jane",
+        "Jane lying on moss-covered",
+        "Jane in a cream dress striding",
+        "Close-up of the inner leather",
+        "The finished bag with its",
+        "Stacked olive packaging boxes",
+        "Close portrait of Jane"
+      ],
+      "why": "13-12, step 4.3в: from 1080 a single wide photo is as high as a 10-column frame, as in the lab with a mouse. The lab gives the horizontal iPad (touch, 1180 and 1366) the full height instead (716.8 against 594.4 for 2400 × 1792); the layout of the base depends only on the width (decision 16), so the iPad gets the desktop frame. Waits for Kamila to look at it: docs/catalog-vs-lab.md No 21."
+    },
+    {
+      "n": 22,
+      "case": "jane",
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Gros plan sur le pendentif",
+        "Close-up of the heart-shaped"
+      ],
+      "why": "13-12, step 4.3в: the pendant is cut 5 % on each side to 3:4 (plan, appendix Г; decision of Kamila «pendant and seal 3:4»), so on a phone, one under the other, it stays 3:4 like the seal (477 high on 390). The lab shows it uncut there (0.833, 429.6 high). docs/catalog-vs-lab.md No 22."
     }
   ]
 }

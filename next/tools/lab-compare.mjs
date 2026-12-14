@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Built page against the lab (a74be87), in a browser (Chrome through Playwright), with reduced motion.
 //   node next/tools/lab-compare.mjs [jane] [--widths 1440,1180t,390]
-// For every text element the new base writes (titles of chapters, intros, texts, subheadings, callouts, quote, list items):
+// For every text element the new base writes (titles of chapters, intros, texts, subheadings, callouts, quote, list items)
+// and every element of the photo blocks (frames with their alt text, captions, logo frames, logos, swatches; step 4.3в):
 //   1. text: the visible text equals the lab's (spaces of every kind counted as one space) — must be 0 differences;
 //   2. typography: where the lab and the page put a non-breaking space differently (U+202F of the lab counts as U+00A0,
 //      decision 11) — listed, not an error: the lab un-glues words by width at run time, the page does not (decision 13);
@@ -40,7 +41,14 @@ function expected(c) {
       if (i === head) { out.push({ kind: 'chapter-title', adj: lastWritten && out.length > 0 }); lastWritten = true; }
       if (!BLOCKS.has(b.type)) { lastWritten = false; return; }
       const first = { adj: lastWritten && out.length > 0 };
+      const seq = (kinds) => kinds.forEach((kind, k) => out.push({ kind, ...(k ? { adj: true } : first) }));
+      const cap = (x) => (x && x.caption ? ['caption'] : []);
       if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
+      else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
+      else if (b.type === 'image-pair') seq(b.images.flatMap((im) => ['img', ...cap(im)]));
+      else if (b.type === 'image-row-3' || b.type === 'sequence') seq([...b.images.map(() => 'img'), ...cap(b)]);
+      else if (b.type === 'logo-showcase') seq(b.images.flatMap((im) => ['logo-frame', 'logo', ...cap(im)]));
+      else if (b.type === 'palette-swatches') seq(b.swatches.flatMap(() => ['swatch', 'swatch-role', 'caption']));
       else if (b.type === 'principles-list') b.items.forEach((it, k) => out.push({ kind: 'list-title', ...(k ? { adj: true } : first) }, { kind: 'list-text', adj: true }));
       else out.push({ kind: b.type, ...first });
       lastWritten = true;
@@ -49,24 +57,44 @@ function expected(c) {
   return out;
 }
 
-const LAB_SEL = '.kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text';
-const NEW_SEL = '.kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text';
+// Photo blocks (step 4.3в): every frame, caption, logo frame, logo (its drawn box) and swatch, in the order of the page.
+const LAB_PHOTO = [':is(.kc-case-block--image-full, .kc-case-block--image-pair, .kc-case-block--image-row-3, .kc-case-block--sequence) :is(img, .kc-case-caption)',
+  '.kc-case-logo-frame', '.kc-case-logo-art img', '.kc-case-logo .kc-case-caption', '.kc-case-swatch-chip', '.kc-case-swatch-role', '.kc-case-swatch-name'].join(', ');
+const NEW_PHOTO = '.kc-frame, .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
+const LAB_SEL = '.kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = '.kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
   return f.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && !e.closest('[hidden]')).map((e) => {
-    const r = e.getBoundingClientRect();
+    let r = e.getBoundingClientRect();
+    const s = getComputedStyle(e);
     const item = e.closest('.kc-case-principle, .kc-list-item');      // a line above a list item (border-top), as in the lab's __lines
-    return { text: e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: parseFloat(getComputedStyle(e).fontSize) };
+    if (e.tagName === 'IMG' && s.objectFit === 'contain' && e.naturalWidth) {   // a logo: the box it is drawn in
+      const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
+      r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
+    }
+    const media = e.tagName === 'IMG' || /chip|logo-frame/.test(e.className.baseVal ?? e.className);
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : e.textContent, x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize) };
   }), sel);
 }
 
+// Lazy images load when scrolled to: scroll the page through, wait for every image, back to the top.
+async function loadAll(f) {
+  await f.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); }
+    await Promise.all([...document.images].filter((i) => i.getClientRects().length).map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+    scrollTo(0, 0);
+  });
+}
 const nz = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2011/g, '-').trim();
 const nb = (s) => s.replace(/\u202f/g, '\u00a0').replace(/[^\S\u00a0]+/g, ' ').trim();
 const DEV = JSON.parse(fs.readFileSync(path.join(ROOT, 'next/tools/lab-layout-deviations.json'), 'utf8')).entries;
 const devSeen = new Map();       // entry index -> widths where it occurred
-const recorded = (id, lang, W, kind, prop) => {
-  const k = DEV.findIndex((d) => d.case === id && d.langs.includes(lang) && d.widths.includes(W) && d.kinds.includes(kind) && d.props.includes(prop));
+// An entry may name the elements it is about (match: beginnings of their text, for an image its alt text in the language).
+const recorded = (id, lang, W, kind, prop, text = '') => {
+  const k = DEV.findIndex((d) => d.case === id && d.langs.includes(lang) && d.widths.includes(W) && d.kinds.includes(kind) && d.props.includes(prop)
+    && (!d.match || d.match.some((m) => nz(text).startsWith(m))));
   if (k < 0) return null;
   if (!devSeen.has(k)) devSeen.set(k, new Set());
   devSeen.get(k).add(`${lang} ${W}`);
@@ -83,10 +111,12 @@ for (const id of ids.length ? ids : ['jane']) {
       const p = await ctx.newPage();
       await p.goto(`${HOST}/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle' });
       await p.waitForTimeout(2600);
+      await loadAll(p.frames().find((x) => x.url() === 'about:srcdoc'));
       const lab = await grab(p, true, LAB_SEL);
       const q = await ctx.newPage();
       await q.goto(`${HOST}/next/out/${lang === 'fr' ? '' : 'en/'}cases/${id}/`, { waitUntil: 'networkidle' });
       await q.evaluate(() => document.fonts.ready);
+      await loadAll(q.mainFrame());
       const ours = await grab(q, false, NEW_SEL);
       await ctx.close();
       const errs = [], rec = [];
@@ -105,7 +135,7 @@ for (const id of ids.length ? ids : ['jane']) {
         }
         for (const [prop, va, vb] of [['size', a.size, b.size], ['x', a.x, b.x], ['width', a.w, b.w], ['height', a.h, b.h]]) if (Math.abs(va - vb) > 1) {
           const msg = `#${i} ${k} «${nz(b.text).slice(0, 30)}»: ${prop} lab ${va.toFixed(1)} / page ${vb.toFixed(1)}`;
-          const n = recorded(id, lang, W, k, prop);
+          const n = recorded(id, lang, W, k, prop, b.text);
           if (n) rec.push(`${msg}  (recorded, No ${n})`); else errs.push(msg);
         }
         if (k === 'list-title' && a.line !== b.line) {

@@ -19,7 +19,14 @@
     "nav-space": "role, {space.9}. 13-12, same decision: cover starts nav-space + gutter below the top (96 from 500, 88 below), as in the lab.",
     "gap-inner": "role, {space.half} 4 px. 13-12, decision of Kamila (4.3a, question 5, variant A): inside small elements (plates, AI tab number → title, navbar pill).",
     "gap-inner-x": "role, {space.1} 8 px. 13-12, same decision: sides of plates; navbar pill below 500.",
-    "bp-touch-wide": "breakpoint 1080–1366 with touch (pointer: coarse). 13-12, decision of Kamila (answers to 4.3b polish, point 2; docs/catalog-vs-lab.md No 16): on the horizontal iPad every large role is 48 (cover and «самый крупный»), with a mouse 56 as in the catalogue and the lab. The lab chooses its tablet profile up to 1366 by touch; TABWIDE of the catalogue is about the layout only."
+    "bp-touch-wide": "breakpoint 1080–1366 with touch (pointer: coarse). 13-12, decision of Kamila (answers to 4.3b polish, point 2; docs/catalog-vs-lab.md No 16): on the horizontal iPad every large role is 48 (cover and «самый крупный»), with a mouse 56 as in the catalogue and the lab. The lab chooses its tablet profile up to 1366 by touch; TABWIDE of the catalogue is about the layout only.",
+    "media-focus": "role, 50% 35%. 13-12, step 4.3в: default focus of a frame (cut by the build, and by the page for the third frame of image-row-3), as in the lab (every frame without a focus has object-position 50% 35%). The catalogue 12-12 has no media tokens. docs/catalog-vs-lab.md No 21.",
+    "media-logo-frame": "role, 16 / 7 below 740, 4 / 3 from 740. 13-12, step 4.3в, as in the lab (catalogue: 16:7 for the column). docs/catalog-vs-lab.md No 25.",
+    "media-logo-vertical": "role, 37 % below 1080, 46 % from 1080. 13-12, step 4.3в, as in the lab (catalogue: 37 %). docs/catalog-vs-lab.md No 25.",
+    "media-logo-horizontal": "role, 70 % below 1080, 86.4 % from 1080. 13-12, step 4.3в, as in the lab (catalogue: 70 %). docs/catalog-vs-lab.md No 25.",
+    "media-logo-symbol": "role, 13 % below 1080, 15.8 % from 1080. 13-12, step 4.3в, as in the lab (catalogue: 13 %). docs/catalog-vs-lab.md No 25.",
+    "media-swatch-height": "role, {space.16} 128. 13-12, step 4.3в: height of a palette field, as in the lab; the catalogue says «inner sizes not measured, take them from the lab». docs/catalog-vs-lab.md No 26.",
+    "media-fill": "role, 100%. 13-12, step 4.3в: a frame fills its cell (photos, palette fields); the CSS of the base holds no number, so «the whole cell» is a token too."
   },
   "changed": {
     "display-t size": {

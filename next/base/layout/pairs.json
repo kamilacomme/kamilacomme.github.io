@@ -1,7 +1,7 @@
 {
   "_note": "Distance between two neighbouring blocks, by their types (Kamila 13-12, step 4.3a, question 7; docs/rebuild-step-4.3a-proposals.md, section 6). Rules are read from top to bottom, the first that fits wins. «*» is any block, «@name» a group below. «chapter-title» is the title of a chapter, «next» the block «Continuer à explorer». The gap is a role of tokens.json; flow.css turns it into margin-top of the lower block. The data never names a distance.",
   "groups": {
-    "photo": ["image-full", "image-pair", "image-row-3"],
+    "photo": ["image-full", "image-pair", "image-row-3", "sequence"],
     "titled": ["subheading", "quote", "prompt-anatomy", "title-table", "stat-grid", "lead"]
   },
   "rules": [

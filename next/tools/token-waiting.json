@@ -1,66 +1,6 @@
 {
   "_note": "Tokens of tokens.css that no CSS of the base takes yet, with the block that will take each and its step (docs/rebuild-step-4.3a-proposals.md, section 5). token-usage-check.mjs fails when a token is unused and not listed, when a listed token is already used (remove the line), and when the listed block is already in the base (next/base/blocks/<block>/ or next/base/layout/<block>.css) but the token is still unused. The motion tokens of step 4.7 are not in tokens.json yet.",
   "tokens": {
-    "--surface-panel": {
-      "block": "logo-showcase",
-      "step": "4.3в",
-      "what": "плашка логотипов"
-    },
-    "--p-color-neutral-200": {
-      "block": "logo-showcase",
-      "step": "4.3в",
-      "what": "плашка логотипов"
-    },
-    "--radius-case": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--p-radius-4": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-family": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-size": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-leading": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-weight": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-style": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-tracking": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption-case": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
-    "--type-caption": {
-      "block": "image-full",
-      "step": "4.3в",
-      "what": "фото: радиус и подпись"
-    },
     "--gap-cover-title": {
       "block": "hero-reveal",
       "step": "4.3г",

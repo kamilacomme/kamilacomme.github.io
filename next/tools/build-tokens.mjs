@@ -3,7 +3,7 @@
 //   node next/tools/build-tokens.mjs          write tokens.css
 //   node next/tools/build-tokens.mjs --check  exit 1 if tokens.css differs from a fresh build
 // Names: primitives are --p-<group>-<key> (only tokens.css and the tokens page may use them);
-// roles are what blocks and layout use: --<colour role>, --line-<role>-width, --radius-<role>,
+// roles are what blocks and layout use: --<colour role>, --line-<role>-width, --radius-<role>, --media-<role>,
 // --type-<role>-<property> and --type-<role> (font shorthand), --<space role>, --grid-<role>.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,6 +81,7 @@ export function buildCss(tokens) {
   for (const [k, t] of Object.entries(r.radius)) put(`radius-${k}`, t.value, `role.radius.${k}`);
   for (const [k, t] of Object.entries(r.space)) put(k, t.value, `role.space.${k}`);
   for (const [k, t] of Object.entries(r.grid)) put(`grid-${k}`, t.value, `role.grid.${k}`);
+  for (const [k, t] of Object.entries(r.media || {})) put(`media-${k}`, t.value, `role.media.${k}`);
 
   const typeProps = ['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'];
   for (const [k, t] of Object.entries(r.type)) {

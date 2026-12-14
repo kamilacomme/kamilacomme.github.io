@@ -1,0 +1,17 @@
+{
+  "_note": "Rules of the image files of the cases (step 4.3в, 13-12). Read by next/scripts/media.mjs (which frames a block needs), next/scripts/images.mjs (makes the files) and next/scripts/build.mjs (writes <picture>). The proportions of the frames by screen are rules of the blocks (next/base/catalog.md, «Photos»); the data (<id>.sources.json) holds only the file, its crop, the intended proportion and the focus. Numbers here are not CSS: CSS takes its numbers from tokens.css.",
+  "files": {
+    "format": "webp",
+    "widths": [640, 1024, 1600, 2400],
+    "keepSourceOver": 1.1,
+    "quality": 80,
+    "effort": 6,
+    "why": "Same rule as the files of the site now (docs/case-format.md, case:images): WebP 80, widths 640, 1024, 1600, 2400 not wider than the source, plus the source width when it is over 10 % wider than the largest step it reached. The browser picks the width by sizes (the width of the frame on the screen) and the density of the screen."
+  },
+  "equalRatio": 0.001,
+  "equalRatioWhy": "A frame whose own proportion differs from the wanted one by less than 0.1 % is not cut (under 1 px on a 960 frame).",
+  "wide": {
+    "columns": 10,
+    "why": "Lab (a74be87, measured 13-12): from 1080 a single wide photo (image-full) is 960 wide but only as high as a frame of 10 columns (796) in its own proportion: 594 instead of 717 for 2400 × 1792. The rest is cut at the focus. A frame with an explicit ratio in sources.json keeps it on every screen (light study, decision 8). docs/catalog-vs-lab.md No 21."
+  }
+}

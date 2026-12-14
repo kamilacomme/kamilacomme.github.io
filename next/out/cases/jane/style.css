@@ -119,6 +119,13 @@
   --grid-width: auto;
   --grid-lane-text: 1 / -1;
   --grid-lane-media: 1 / -1;
+  --media-fill: 100%;
+  --media-focus: 50% 35%;
+  --media-logo-frame: 16 / 7;
+  --media-logo-vertical: 37%;
+  --media-logo-horizontal: 70%;
+  --media-logo-symbol: 13%;
+  --media-swatch-height: var(--p-space-16);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -248,12 +255,21 @@
     --type-cover-desc-size: var(--p-size-20);
   }
 }
+/* two-col: ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок. */
+@media (min-width: 740px) {
+  :root {
+    --media-logo-frame: 4 / 3;
+  }
+}
 /* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
     --gap-cover-title: var(--p-space-4);
     --grid-margin: auto;
     --grid-width: var(--p-grid-content-d);
+    --media-logo-vertical: 46%;
+    --media-logo-horizontal: 86.4%;
+    --media-logo-symbol: 15.8%;
     --type-cover-size: var(--p-size-56);
     --type-display-size: var(--p-size-56);
   }
@@ -294,6 +310,23 @@ body {
 }
 /* The page starts nav-space + gutter below the top: 96 from 500, 88 below (decision 13-12, deviation 2). */
 .kc-case { padding-top: calc(var(--nav-space) + var(--grid-gutter)); }
+
+/* base/layout/media.css */
+/* Frames and captions of every photo block (catalogue 12-12, «Типографика» of ImageFull, ImagePair, ImageRow3, Sequence).
+   A frame is the image itself: radius-case, height from its proportion (width and height in the markup, so the page does not
+   jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-caption 8. */
+.kc-frame { display: block; height: auto; border-radius: var(--radius-case); }
+.kc-caption {
+  margin: var(--gap-caption) 0 0;
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  text-transform: var(--type-caption-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+/* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
+picture { display: contents; }
+picture > source { display: none; }
 
 /* base/blocks/callout/style.css */
 /* Callout (catalogue 12-12): body 14/21 text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
@@ -343,6 +376,134 @@ body {
   text-transform: var(--type-chapter-num-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
+}
+
+/* base/blocks/image-full/style.css */
+/* Single wide frame (catalogue 12-12, ImageFull; lab a74be87, measured 13-12): the whole media lane on every screen.
+   Its proportion by screen is in the files (next/scripts/media.mjs): from 1080 as high as a 10-column frame (as in the lab,
+   docs/catalog-vs-lab.md No 21), below its own; caption next/base/layout/media.css. */
+.kc-photo-full { grid-column: var(--grid-lane-media); margin: 0; }
+.kc-photo-full .kc-frame { width: var(--media-fill); }
+
+/* base/blocks/image-pair/style.css */
+/* Pair (catalogue 12-12, ImagePair; lab a74be87, measured 13-12): from 500 two equal frames side by side, 6 + 6 columns,
+   both in the proportion of the first (in the files); below 500 one under the other, each in its own proportion,
+   frame ↔ frame the gutter 16 (as in the lab; the catalogue says 24: docs/catalog-vs-lab.md No 23). */
+.kc-photo-pair {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track);
+  gap: var(--grid-gutter);
+}
+.kc-photo-pair-cell { margin: 0; min-width: 0; }
+@media (min-width: 500px) {
+  .kc-photo-pair { grid-template-columns: var(--grid-track) var(--grid-track); }
+}
+.kc-photo-pair .kc-frame { width: var(--media-fill); }
+
+/* base/blocks/image-row-3/style.css */
+/* Row of three (catalogue 12-12, ImageRow3; lab a74be87, measured 13-12).
+   From 500: 3 + 3 + 6 columns (the lab; the catalogue says 4 + 4 + 4: docs/catalog-vs-lab.md No 24), one height: the first
+   frame sets it, the second is cut to it in its file, the third is cut on the page (its proportion changes with the width).
+   Below 500: the two small frames side by side, the third under them on the whole width, each in its own proportion.
+   Caption under the row: as wide as the two small frames from 630, the whole width below (the lab). */
+.kc-photo-row {
+  grid-column: var(--grid-lane-media);
+  margin: 0;
+  display: grid;
+  grid-template-columns: var(--grid-track) var(--grid-track);
+  column-gap: var(--grid-gutter);
+}
+.kc-photo-row-frames {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track) var(--grid-track);
+  grid-template-areas: "a b" "c c";
+  gap: var(--grid-gutter);
+}
+.kc-photo-row-cell { min-width: 0; }
+.kc-photo-row-cell--a { grid-area: a; }
+.kc-photo-row-cell--b { grid-area: b; }
+.kc-photo-row-cell--c { grid-area: c; }
+.kc-photo-row-caption { grid-column: var(--grid-lane-media); }
+@media (min-width: 500px) {
+  .kc-photo-row-frames {
+    grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track);
+    grid-template-areas: "a b c c";
+  }
+  .kc-photo-row-cell--c { position: relative; }
+  .kc-photo-row-cell--c .kc-frame {
+    position: absolute;
+    inset: 0;
+    width: var(--media-fill);
+    height: var(--media-fill);
+    object-fit: cover;
+    object-position: var(--media-focus);
+  }
+}
+@media (min-width: 630px) {
+  .kc-photo-row-caption { grid-column: auto; }
+}
+.kc-photo-row .kc-frame { width: var(--media-fill); }
+
+/* base/blocks/logo-showcase/style.css */
+/* Logos (catalogue 12-12, LogoShowcase; lab a74be87, measured 13-12). Frame surface-panel, radius-case, logo in the centre,
+   caption under the frame. From 740 three in a row on the media lane (4 columns each); 500–739 one under the other on the
+   text lane; below 500 one under the other on the whole width; logo ↔ logo the gutter.
+   Frame 16:7 in a column (below 740), 4:3 in the row (from 740); logo widths 37 / 70 / 13 % below 1080 (catalogue and lab),
+   46 / 86.4 / 15.8 % from 1080
+   (the lab; docs/catalog-vs-lab.md No 25). */
+.kc-logos {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track);
+  gap: var(--grid-gutter);
+}
+.kc-logo { margin: 0; min-width: 0; }
+.kc-logo-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--media-logo-frame);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-logo-art { display: block; height: auto; }
+.kc-logo-art--vertical { width: var(--media-logo-vertical); }
+.kc-logo-art--horizontal { width: var(--media-logo-horizontal); }
+.kc-logo-art--symbol { width: var(--media-logo-symbol); }
+@media (min-width: 500px) {
+  .kc-logos { grid-column: var(--grid-lane-text); }
+}
+@media (min-width: 740px) {
+  .kc-logos { grid-column: var(--grid-lane-media); grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track); }
+}
+
+/* base/blocks/palette-swatches/style.css */
+/* Palette (catalogue 12-12, PaletteSwatches; lab a74be87, measured 13-12): from 500 four in a row (3 columns each), below
+   two by two, gutter between; field media-swatch-height (128, the lab), radius-case; field → role gap-title, role in body
+   600 (label weight) text-default; role → «name · HEX» gap-caption, caption text-muted. */
+.kc-swatches {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track) var(--grid-track);
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-swatch { min-width: 0; }
+.kc-swatch-chip { display: block; width: var(--media-fill); height: var(--media-swatch-height); border-radius: var(--radius-case); }
+.kc-swatch-role {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  font-weight: var(--type-body-label-weight);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+@media (min-width: 500px) {
+  .kc-swatches { grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track); }
 }
 
 /* base/blocks/principles-list/style.css */
@@ -416,6 +577,25 @@ body {
 .kc-quote-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }
 @media (min-width: 1080px) {
   .kc-quote-text p { text-wrap: wrap; }
+}
+
+/* base/blocks/sequence/style.css */
+/* Series (catalogue 12-12, Sequence; lab a74be87, measured 13-12): from 1080 four in a row (3 columns each), 500–1079 two by two
+   (6 + 6), all in the proportion of the first frame (in the files). Below 500 two by two, each row at one height with every
+   frame in its own proportion: a frame's width follows its proportion (the width and height in the markup are scaled to one
+   height, the row shrinks them together), as in the lab (docs/catalog-vs-lab.md No 27). Frame ↔ frame the gutter. */
+.kc-sequence { grid-column: var(--grid-lane-media); margin: 0; }
+.kc-sequence-frames { display: grid; grid-template-columns: var(--grid-track); row-gap: var(--grid-gutter); }
+.kc-sequence-row { min-width: 0; }
+.kc-sequence-row { display: flex; align-items: flex-start; column-gap: var(--grid-gutter); }
+.kc-sequence-row .kc-frame { min-width: 0; }
+@media (min-width: 500px) {
+  .kc-sequence-frames { grid-template-columns: var(--grid-track) var(--grid-track); column-gap: var(--grid-gutter); }
+  .kc-sequence-row { display: contents; }
+  .kc-sequence-row .kc-frame { width: var(--media-fill); }
+}
+@media (min-width: 1080px) {
+  .kc-sequence-frames { grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track); }
 }
 
 /* base/blocks/subheading/style.css */

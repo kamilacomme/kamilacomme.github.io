@@ -1,0 +1,15 @@
+/* Frames and captions of every photo block (catalogue 12-12, «Типографика» of ImageFull, ImagePair, ImageRow3, Sequence).
+   A frame is the image itself: radius-case, height from its proportion (width and height in the markup, so the page does not
+   jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-caption 8. */
+.kc-frame { display: block; height: auto; border-radius: var(--radius-case); }
+.kc-caption {
+  margin: var(--gap-caption) 0 0;
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  text-transform: var(--type-caption-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+/* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
+picture { display: contents; }
+picture > source { display: none; }

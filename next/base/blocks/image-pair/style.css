@@ -1,0 +1,14 @@
+/* Pair (catalogue 12-12, ImagePair; lab a74be87, measured 13-12): from 500 two equal frames side by side, 6 + 6 columns,
+   both in the proportion of the first (in the files); below 500 one under the other, each in its own proportion,
+   frame ↔ frame the gutter 16 (as in the lab; the catalogue says 24: docs/catalog-vs-lab.md No 23). */
+.kc-photo-pair {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track);
+  gap: var(--grid-gutter);
+}
+.kc-photo-pair-cell { margin: 0; min-width: 0; }
+@media (min-width: bp(phone)) {
+  .kc-photo-pair { grid-template-columns: var(--grid-track) var(--grid-track); }
+}
+.kc-photo-pair .kc-frame { width: var(--media-fill); }

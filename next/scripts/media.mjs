@@ -1,0 +1,127 @@
+// Frames of the photo blocks (step 4.3в): which file, in which proportion, on which screen. One place for the rules,
+// read by next/scripts/images.mjs (makes the files) and by the blocks through next/scripts/build.mjs (writes <picture>).
+// The data never names a proportion by screen: <id>.sources.json holds the file, its crop, the intended ratio and the focus;
+// the block decides the rest (next/base/catalog.md, «Photos»; measured in the lab a74be87 13-12):
+//   image-full    from 1080: 960 wide, as high as a 10-column frame (next/base/layout/media.json, «wide»), unless the frame
+//                 has its own ratio; 500–1079: own proportion; below 500: the vertical file (art), ratioMobile, or own.
+//   image-pair    from 500: side by side, both in the proportion of the first frame (its ratio, or its own); below 500: each in its own.
+//   image-row-3   from 500: one height, set by the first frame (the third frame is cut on the page, it changes with the width);
+//                 below 500: each in its own proportion.
+//   sequence      from 500: all in the proportion of the first frame; below 500: each in its own, two per row at one height.
+// A variant is the own frame (key '') or the frame cut to a ratio at the focus (key '-c<ratio × 1000>', 'm' with focusMobile).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const NEXT = path.resolve(here, '..');
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+export const rules = read(path.join(NEXT, 'base', 'layout', 'media.json'));
+const tokens = read(path.join(NEXT, 'base', 'tokens.json'));
+export const PHOTO_BLOCKS = ['image-full', 'image-pair', 'image-row-3', 'sequence'];
+
+// ---- numbers of the grid, from tokens.json (the same values tokens.css gives the page) ----
+const prim = (v) => { const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v); return m ? tokens.primitive[m[1]][m[2]].value : v; };
+const px = (v) => parseFloat(prim(v));
+const G = tokens.role.grid;
+export const grid = {
+  desktop: px(tokens.breakpoints.desktop.value), phone: px(tokens.breakpoints.phone.value),
+  width: px(G.width.value.desktop),
+  gutter: { base: px(G.gutter.value.base), phone: px(G.gutter.value.phone) },
+  margin: { base: px(G.margin.value.base), phone: px(G.margin.value.phone) },
+  columns: { base: px(G.columns.value.base), phone: px(G.columns.value.phone) },
+};
+const col = (grid.width - (grid.columns.phone - 1) * grid.gutter.phone) / grid.columns.phone;
+const spanD = (n) => n * col + (n - 1) * grid.gutter.phone;
+// From 1080 a single wide frame is cut to the height of a frame of rules.wide.columns columns.
+export const WIDE = grid.width / spanD(rules.wide.columns);
+const [fx, fy] = tokens.role.media.focus.value.split(' ').map((s) => parseFloat(s) / 100);
+export const DEFAULT_FOCUS = { x: fx, y: fy };
+
+// ---- data of a source ----
+export function parseRatio(r) {
+  if (r == null) return null;
+  const m = /^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/.exec(String(r));
+  if (!m) throw new Error(`bad ratio ${r} (write w:h)`);
+  return Number(m[1]) / Number(m[2]);
+}
+export const entry = (sources, id) => {
+  const e = sources.images[id];
+  if (!e) throw new Error(`image ${id} is not in sources.json`);
+  return typeof e === 'string' ? { file: e } : e;
+};
+export const frameOf = (sources, id) => entry(sources, id).frame || {};
+
+// ---- frames of one block: one slot per image, each with its variant by screen (desktop ≥1080, phone ≥500, base) ----
+// ownRatio(id) gives the proportion of the file after its crop.
+export function slotsOf(b, sources, ownRatio) {
+  const v = (file, ratio, focusKind = 'focus') => {
+    const own = ownRatio(file);
+    if (ratio == null || Math.abs(ratio / own - 1) < rules.equalRatio) return { file, ratio: own, key: '' };
+    const fr = frameOf(sources, file);
+    const mobile = focusKind === 'focusMobile' && fr.focusMobile;
+    const focus = (mobile ? fr.focusMobile : fr.focus) || DEFAULT_FOCUS;
+    return { file, ratio, key: `-c${Math.round(ratio * 1000)}${mobile ? 'm' : ''}`, focus };
+  };
+  const firstRatio = (img) => parseRatio(frameOf(sources, img.src).ratio) ?? ownRatio(img.src);
+  if (b.type === 'image-full') {
+    const img = b.image;
+    const main = img.src || img.art.horizontal;
+    const fr = frameOf(sources, main);
+    const fixed = parseRatio(fr.ratio);
+    const own = ownRatio(main);
+    const base = img.art ? v(img.art.vertical, null) : fr.ratioMobile ? v(main, parseRatio(fr.ratioMobile), 'focusMobile') : v(main, fixed);
+    return [{ img, by: { desktop: v(main, fixed ?? own * WIDE), phone: v(main, fixed), base } }];
+  }
+  if (b.type === 'image-pair') {
+    const R = firstRatio(b.images[0]);
+    return b.images.map((img) => ({ img, by: { phone: v(img.src, R), base: v(img.src, null) } }));
+  }
+  if (b.type === 'image-row-3') {
+    const R = firstRatio(b.images[0]);
+    return b.images.map((img, i) => ({ img, by: { phone: v(img.src, i < 2 ? R : null), base: v(img.src, null) }, cover: i === 2 }));
+  }
+  if (b.type === 'sequence') {
+    const R = firstRatio(b.images[0]);
+    return b.images.map((img) => ({ img, by: { phone: v(img.src, R), base: v(img.src, null) } }));
+  }
+  return [];
+}
+
+// Every variant a case needs (for the blocks the base writes), keyed by file name without width.
+export function variantsOf(c, sources, ownRatio, blocks) {
+  const out = new Map();
+  for (const ch of c.chapters) for (const b of ch.blocks) {
+    if (!blocks.has(b.type)) continue;
+    for (const s of slotsOf(b, sources, ownRatio)) for (const x of Object.values(s.by)) out.set(x.file + x.key, x);
+  }
+  return out;
+}
+export function svgsOf(c, blocks) {
+  const out = [];
+  for (const ch of c.chapters) for (const b of ch.blocks) if (b.type === 'logo-showcase' && blocks.has(b.type)) for (const img of b.images) out.push(img.src);
+  return out;
+}
+
+// Widths of the files of one variant (same rule as the site now: media.json «files»).
+export function widthsFor(w) {
+  const W = rules.files.widths;
+  if (w < W[0]) return [w];
+  const steps = W.filter((x) => x <= w);
+  if (w > steps.at(-1) * rules.files.keepSourceOver && w < W.at(-1)) steps.push(w);
+  return steps;
+}
+
+// The cut of a frame w × h to the ratio r at the focus, like CSS object-fit: cover with object-position.
+export function cut(w, h, r, focus) {
+  if (w / h > r) { const nw = Math.round(h * r); return { left: Math.round((w - nw) * focus.x), top: 0, width: nw, height: h }; }
+  const nh = Math.round(w / r);
+  return { left: 0, top: Math.round((h - nh) * focus.y), width: w, height: nh };
+}
+
+// sizes="" of an image: its width on the screen. spans = { desktop: of 12, phone: of 12 (500–1079), base: of 4 }.
+export function sizesFor(spans) {
+  const m = grid.margin, g = grid.gutter, n = grid.columns;
+  const one = (s, N, mm, gg) => `calc((100vw - ${2 * mm + (N - 1) * gg}px) * ${s} / ${N} + ${(s - 1) * gg}px)`;
+  return `(min-width: ${grid.desktop}px) ${spanD(spans.desktop)}px, (min-width: ${grid.phone}px) ${one(spans.phone, n.phone, m.phone, g.phone)}, ${one(spans.base, n.base, m.base, g.base)}`;
+}

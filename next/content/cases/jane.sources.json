@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "note": "Source frame of every image, relative to the source folder of the project (default ~/Downloads/<Project>). Sources are read only; nothing is processed in step 4.1. Light-study photo: ratio 1.49 as in the lab, not cropped to exactly 3:2. An entry is a path or {file, crop, frame, size}: crop = fractions {x,y,w,h} of the source; frame = the intended proportion and focus (ratio, ratioMobile, focus, focusMobile, headTop, minVisible) that used to live in the page JSON; size = measured pixel size when it matters.",
+  "note": "Source frame of every image, relative to the source folder of the project (~/Downloads/AI files and projects (do not delete)/Cases and Jane/<Project>). Read only: next/scripts/images.mjs makes the files of the site from them (next/content/media/<id>/). An entry is a path or {file, crop, frame}: crop = fractions {x, y, w, h} of the source, applied first (the file of the site is the cropped frame); frame = the intended proportion and focus: ratio (proportion of the frames side by side in a pair, a row or a series; for a single wide frame the proportion on every screen, never cut on a desktop), ratioMobile (single frame on a phone), focus and focusMobile (the point kept when a frame is cut, CSS object-position; default 50% 35%). Light-study photo: ratio 2528:1696 (1.49) as in the lab, not cropped (decision 8).",
   "images": {
     "jane-beyond-the-product-photo-stacked-boxes-horizontal": {
       "file": "final images/bag & packaging/bag, box and papers/stacked_boxes_studio_horizontal.jpg_abbf256f_2K copy.jpg",
@@ -63,10 +63,6 @@
         "y": 0,
         "w": 0.9,
         "h": 1
-      },
-      "size": {
-        "width": 1145,
-        "height": 1374
       }
     },
     "jane-nature-to-form-image-vines": "1st part about sketches and vines explanation/Vines vs our bag intertwined/vines image.png",
@@ -185,7 +181,15 @@
         "headTop": 0.17
       }
     },
-    "jane-outcome-photo-close-face": "final images/bag and Jane/jane_studio_close_face_vertical.png_1a5022e2_2K.jpg",
+    "jane-outcome-photo-close-face": {
+      "file": "final images/bag and Jane/jane_studio_close_face_vertical.png_1a5022e2_2K.jpg",
+      "frame": {
+        "focus": {
+          "x": 0.5,
+          "y": 0
+        }
+      }
+    },
     "jane-outcome-photo-close-face-vertical": "final images/bag and Jane/jane studio close face vertical.png",
     "jane-designing-with-ai-error-face-vertical": "Ошибки/урашения и лицо/неправильно лицо верт.jpg",
     "jane-designing-with-ai-result-face-vertical": "Ошибки/урашения и лицо/правильно лицо верт.jpg",
@@ -212,9 +216,8 @@
     },
     "jane-designing-with-ai-photo-light-study-4-schemes": {
       "file": "final images/light study/jane-light-study-4-schemes-3x2.jpg",
-      "size": {
-        "width": 2528,
-        "height": 1696
+      "frame": {
+        "ratio": "2528:1696"
       }
     },
     "jane-designing-with-ai-photo-light-study-c-shadow-cut": {
@@ -227,10 +230,6 @@
       "file": "final images/bag & packaging/bag, box and papers/macro paper wax seal.png",
       "frame": {
         "ratio": "3:4"
-      },
-      "size": {
-        "width": 895,
-        "height": 1200
       }
     },
     "jane-beyond-the-product-photo-tag-on-bag-horizontal": {

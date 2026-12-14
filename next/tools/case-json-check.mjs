@@ -84,6 +84,26 @@ for (const id of ids) {
     for (const lang of ['fr', 'en']) if (hero.description && hero.description[lang].length > DESC_MAX) fail(id, `cover description ${lang}: ${hero.description[lang].length} signs, the limit is ${DESC_MAX}`);
     if (!Array.isArray(hero.tags) || hero.tags.length < 1) fail(id, 'the cover has no tags (the card takes the first three, the most important first)');
   }
+  // Images (step 4.3в): the alt text is part of the page (a screen reader reads it): every frame has one in FR and EN, a
+  // sentence of at least 3 words that says what is in the frame, not its caption and not a file name; in a pair the
+  // captions stand under both frames or under none (catalogue 12-12, ImageFull). sources.json: only file, crop, frame.
+  for (const ch of c.chapters) for (const b of ch.blocks) {
+    const imgs = b.type === 'image-full' ? [b.image] : ['image-pair', 'image-row-3', 'sequence', 'logo-showcase'].includes(b.type) ? b.images : [];
+    for (const img of imgs) for (const lang of ['fr', 'en']) {
+      const a = img.alt && img.alt[lang];
+      const where = `${ch.id} ${b.type} ${img.src || img.art.horizontal} ${lang}`;
+      if (!a) { fail(id, `${where}: no alt text`); continue; }
+      if (a.trim().split(/\s+/).length < 3) fail(id, `${where}: alt text "${a}" is under 3 words`);
+      if (/\.(jpe?g|png|webp|svg)\b|^(image|photo|img)\b/i.test(a)) fail(id, `${where}: alt text "${a}" looks like a file name`);
+      if (img.caption && img.caption[lang] === a) fail(id, `${where}: alt text repeats the caption`);
+    }
+    for (const x of imgs) if (x.alt && x.alt.fr === x.alt.en) fail(id, `${ch.id} ${b.type} ${x.src}: alt text is not translated`);
+    if (b.type === 'image-pair' && b.images.filter((x) => x.caption).length === 1) fail(id, `${ch.id} image-pair: a caption under one frame only (both or none)`);
+  }
+  for (const [k, e] of Object.entries(s.images)) if (typeof e === 'object') {
+    for (const f of Object.keys(e)) if (!['file', 'crop', 'frame'].includes(f)) fail(id, `sources.json ${k}: field "${f}" (only file, crop, frame)`);
+    for (const f of Object.keys(e.frame || {})) if (!['ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible'].includes(f)) fail(id, `sources.json ${k}: frame field "${f}"`);
+  }
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');

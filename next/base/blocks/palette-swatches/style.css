@@ -1,0 +1,26 @@
+/* Palette (catalogue 12-12, PaletteSwatches; lab a74be87, measured 13-12): from 500 four in a row (3 columns each), below
+   two by two, gutter between; field media-swatch-height (128, the lab), radius-case; field → role gap-title, role in body
+   600 (label weight) text-default; role → «name · HEX» gap-caption, caption text-muted. */
+.kc-swatches {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track) var(--grid-track);
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-swatch { min-width: 0; }
+.kc-swatch-chip { display: block; width: var(--media-fill); height: var(--media-swatch-height); border-radius: var(--radius-case); }
+.kc-swatch-role {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  font-weight: var(--type-body-label-weight);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+@media (min-width: bp(phone)) {
+  .kc-swatches { grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track); }
+}

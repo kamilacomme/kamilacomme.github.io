@@ -116,6 +116,13 @@
   --grid-width: auto;
   --grid-lane-text: 1 / -1;
   --grid-lane-media: 1 / -1;
+  --media-fill: 100%;
+  --media-focus: 50% 35%;
+  --media-logo-frame: 16 / 7;
+  --media-logo-vertical: 37%;
+  --media-logo-horizontal: 70%;
+  --media-logo-symbol: 13%;
+  --media-swatch-height: var(--p-space-16);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -245,12 +252,21 @@
     --type-cover-desc-size: var(--p-size-20);
   }
 }
+/* two-col: ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок. */
+@media (min-width: 740px) {
+  :root {
+    --media-logo-frame: 4 / 3;
+  }
+}
 /* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
     --gap-cover-title: var(--p-space-4);
     --grid-margin: auto;
     --grid-width: var(--p-grid-content-d);
+    --media-logo-vertical: 46%;
+    --media-logo-horizontal: 86.4%;
+    --media-logo-symbol: 15.8%;
     --type-cover-size: var(--p-size-56);
     --type-display-size: var(--p-size-56);
   }

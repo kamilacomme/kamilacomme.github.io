@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Image files of the cases (step 4.3в). Reads the sources (read only, outside the repository) and writes the files the
+// pages use to next/content/media/<id>/, with images.json (the size and widths of every file). The build reads only these.
+//   node next/scripts/images.mjs [jane]            make the files (needs the source folder)
+//   node next/scripts/images.mjs --check [jane]    images.json lists exactly the files the blocks need, every file is
+//                                                  there, and no other file is (rule of cleanliness); no sources needed
+// Source folder: $CASE_SOURCES/<Project>, default «~/Downloads/AI files and projects (do not delete)/Cases and Jane/<Project>».
+// Only blocks the base writes count (next/base/blocks/); the files of later steps are made with them.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import sharp from 'sharp';
+import { NEXT, rules, entry, variantsOf, svgsOf, widthsFor, cut } from './media.mjs';
+
+const PROJECT = { jane: 'Jane' };
+const args = process.argv.slice(2);
+const check = args.includes('--check');
+const ids = args.filter((a) => !a.startsWith('-'));
+const blocks = new Set(fs.readdirSync(path.join(NEXT, 'base', 'blocks')));
+const sourceRoot = (id) => path.join(process.env.CASE_SOURCES || path.join(os.homedir(), 'Downloads', 'AI files and projects (do not delete)', 'Cases and Jane'), PROJECT[id]);
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+sharp.cache(false);
+
+async function own(id, sources, src) {            // the oriented source after its crop, and its size
+  const e = entry(sources, id);
+  let img = sharp(path.join(src, e.file)).rotate();
+  const buf = await img.toBuffer({ resolveWithObject: true });
+  let { width, height } = buf.info;
+  let input = buf.data;
+  if (e.crop) {
+    const c = { left: Math.round(e.crop.x * width), top: Math.round(e.crop.y * height), width: Math.round(e.crop.w * width), height: Math.round(e.crop.h * height) };
+    input = await sharp(buf.data).extract(c).toBuffer();
+    ({ width, height } = c);
+  }
+  return { input, width, height };
+}
+const svgSize = (file) => {
+  const t = fs.readFileSync(file, 'utf8');
+  const vb = /viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/.exec(t);
+  if (!vb) throw new Error(`${file}: no viewBox`);
+  return { width: Math.round(Number(vb[1])), height: Math.round(Number(vb[2])) };
+};
+
+let bad = 0;
+for (const id of ids.length ? ids : Object.keys(PROJECT)) {
+  const c = read(path.join(NEXT, 'content', 'cases', `${id}.json`));
+  const sources = read(path.join(NEXT, 'content', 'cases', `${id}.sources.json`));
+  const dir = path.join(NEXT, 'content', 'media', id);
+  const manPath = path.join(dir, 'images.json');
+  if (check) {
+    const man = fs.existsSync(manPath) ? read(manPath) : { images: {} };
+    const ownRatio = (f) => { const x = man.images[f]; if (!x) throw new Error(`${id}: images.json has no own frame of ${f}`); return x.width / x.height; };
+    const need = [...variantsOf(c, sources, ownRatio, blocks).keys(), ...svgsOf(c, blocks)];
+    const errs = [];
+    for (const k of need) if (!man.images[k]) errs.push(`needed, not in images.json: ${k}`);
+    for (const k of Object.keys(man.images)) if (!need.includes(k)) errs.push(`in images.json, not used by any block: ${k}`);
+    const files = new Set(Object.entries(man.images).flatMap(([k, x]) => x.format === 'svg' ? [`${k}.svg`] : x.widths.map((w) => `${k}-${w}.webp`)));
+    const disk = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f !== 'images.json') : [];
+    for (const f of files) if (!disk.includes(f)) errs.push(`missing file ${f}`);
+    for (const f of disk) if (!files.has(f)) errs.push(`file not in images.json: ${f}`);
+    const bytes = disk.reduce((s, f) => s + fs.statSync(path.join(dir, f)).size, 0);
+    console.log(`${id}: ${need.length} frames, ${disk.length} files, ${(bytes / 1048576).toFixed(1)} MB; ${errs.length ? 'ERRORS' : 'OK'}`);
+    errs.forEach((e) => console.log('  ✗ ' + e));
+    bad += errs.length;
+    continue;
+  }
+  const src = sourceRoot(id);
+  if (!fs.existsSync(src)) throw new Error(`source folder not found: ${src} (set CASE_SOURCES)`);
+  const cache = new Map();
+  const ownOf = async (f) => { if (!cache.has(f)) cache.set(f, await own(f, sources, src)); return cache.get(f); };
+  // the own frames of every image the blocks use, to know their proportions
+  const used = new Set();
+  for (const ch of c.chapters) for (const b of ch.blocks) if (blocks.has(b.type)) {
+    for (const img of [b.image, ...(b.images || [])].filter(Boolean)) {
+      if (b.type === 'logo-showcase') continue;
+      for (const f of img.art ? Object.values(img.art) : [img.src]) used.add(f);
+    }
+  }
+  for (const f of used) await ownOf(f);
+  const variants = variantsOf(c, sources, (f) => { const o = cache.get(f); return o.width / o.height; }, blocks);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const man = { _note: 'GENERATED by next/scripts/images.mjs from <id>.sources.json and the source folder. Size of every frame (after its crop and cut) and the widths of its WebP files.', images: {} };
+  let n = 0, bytes = 0;
+  for (const [k, x] of [...variants].sort(([a], [b]) => a.localeCompare(b))) {
+    const o = await ownOf(x.file);
+    let input = o.input, width = o.width, height = o.height;
+    if (x.key) {
+      const r = cut(width, height, x.ratio, x.focus);
+      input = await sharp(o.input).extract(r).toBuffer();
+      ({ width, height } = r);
+    }
+    const widths = widthsFor(width);
+    man.images[k] = { width, height, widths };
+    for (const w of widths) {
+      const out = path.join(dir, `${k}-${w}.webp`);
+      const info = await sharp(input).resize({ width: w }).webp({ quality: rules.files.quality, effort: rules.files.effort }).toFile(out);
+      n++; bytes += info.size;
+    }
+  }
+  for (const f of svgsOf(c, blocks)) {
+    const file = path.join(src, entry(sources, f).file);
+    fs.copyFileSync(file, path.join(dir, `${f}.svg`));
+    man.images[f] = { format: 'svg', ...svgSize(file) };
+    n++; bytes += fs.statSync(file).size;
+  }
+  fs.writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
+  console.log(`${id}: ${Object.keys(man.images).length} frames, ${n} files, ${(bytes / 1048576).toFixed(1)} MB → ${path.relative(process.cwd(), dir)}`);
+}
+process.exit(bad ? 1 : 0);

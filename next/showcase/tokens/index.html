@@ -234,6 +234,16 @@ Texte source : repris tel quel, sans reformulation</pre></div>
     <li class="radius-item"><span class="radius-box radius-box--case"><span class="t-label tag" lang="fr">IA générative</span></span><span class="t-caption"><code>radius-case</code> 4 · Везде на кейсах: фото, плашки, теги, кнопки, пилюля навбара, Sommaire. Других радиусов на кейсах нет.</span></li>
     <li class="radius-item"><span class="radius-box radius-box--round"></span><span class="t-caption"><code>radius-round</code> 50% · Круглые кнопки (play, ползунок до/после).</span></li>
   </ul>
+  <h3 class="t-subheading sub">Фото, логотипы, палитра</h3>
+  <ul class="media-list">
+    <li class="t-caption"><code>media-fill</code> 100% · Кадр во всю ширину (и высоту) своей ячейки: фото, цветное поле палитры. Добавлено 13-12, шаг 4.3в: в CSS базы нет чисел, «всю ячейку» тоже даёт токен.</li>
+    <li class="t-caption"><code>media-focus</code> 50% 35% · Точка фокуса кадра по умолчанию, когда в sources.json её нет: обрезка при сборке и обрезка на странице (третий кадр image-row-3). Как в лабе (замер 13-12: у всех кадров без focus object-position 50% 35%). Добавлено 13-12, шаг 4.3в (docs/catalog-vs-lab.md № 21).</li>
+    <li class="t-caption"><code>media-logo-frame</code> ≥740: 4 / 3 · ниже: 16 / 7 · Пропорция серого кадра логотипа (logo-showcase): 16:7 ниже 740, когда логотипы стоят столбиком (каталог 12-12 и лаба); 4:3 от 740, три в ряд (лаба; в каталоге 16:7 не сказано для ряда). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-vertical</code> ≥1080: 46% · ниже: 37% · Ширина вертикального логотипа в его кадре: 37 % ниже 1080 (каталог 12-12 и лаба), 46 % от 1080 (лаба: 140 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-horizontal</code> ≥1080: 86.4% · ниже: 70% · Ширина горизонтального логотипа: 70 % ниже 1080 (каталог 12-12 и лаба), 86,4 % от 1080 (лаба: 262,6 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-symbol</code> ≥1080: 15.8% · ниже: 13% · Ширина знака: 13 % ниже 1080 (каталог 12-12 и лаба), 15,8 % от 1080 (лаба: 48 из 304 px на 1440). Отличие по экранам и от каталога: 13-12, шаг 4.3в, как в лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-swatch-height</code> 128 · Высота цветного поля палитры (palette-swatches), все экраны, как в лабе (замер 13-12: 128). В каталоге 12-12 внутренние размеры палитры не замерены («брать из лабы»). Добавлено 13-12, шаг 4.3в (docs/catalog-vs-lab.md № 26).</li>
+  </ul>
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-grid">

@@ -39,6 +39,27 @@ The other roles have one size on every screen. Touch is `(pointer: coarse)` in s
 
 Short list (`principles-list`, every text ≤ 160 signs): below 1080 a column without lines, like the long list; from 1080 title and text side by side with lines (catalogue 12-12; the lines of the lab on 500–1079 are a mistake of the lab: deviation 14).
 
+## Photos (step 4.3в, Kamila 13-12; lab a74be87 measured 13-12)
+The data names the image and its alt text (and a caption); `<id>.sources.json` names the source file, its `crop` (applied
+first: the file of the site is the cropped frame) and its `frame`: `ratio` (proportion of the frames side by side; for a single
+wide frame the proportion on every screen), `ratioMobile` (a single frame on a phone), `focus` / `focusMobile` (the point kept
+when a frame is cut; default 50 % 35 %, role `media-focus`). Which file, in which proportion, on which screen is one rule per
+block, in `next/scripts/media.mjs`; the build cuts the files (`next/scripts/images.mjs` → `next/content/media/<id>/`, WebP 80,
+widths 640–2400) and writes `<picture>` with the width and height of every file, so the page does not jump while it loads.
+Every image loads lazily (`loading="lazy"`). Frame ↔ frame inside a block = the gutter (16 / 24); photo block ↔ photo block 24.
+
+| Block | ≥1080 | 500–1079 | <500 |
+| --- | --- | --- | --- |
+| `image-full` | 960 wide, as high as a 10-column frame (cut at the focus; not with an own `ratio`), deviation 21 | own proportion | vertical file (`art`), `ratioMobile`, or own |
+| `image-pair` | 6 + 6, both in the proportion of the first frame | same | one under the other, each in its own (deviation 28) |
+| `image-row-3` | 3 + 3 + 6, one height (the first frame) (deviation 24) | same; caption as wide as the two small frames from 630 | two small side by side, the third under them, each in its own |
+| `sequence` | 4 in a row, proportion of the first | 2 × 2 | 2 × 2, each row at one height, frames in their own proportion (deviation 27) |
+| `logo-showcase` | 3 in a row, frame 4:3, logos 46 / 86.4 / 15.8 % (deviation 25) | from 740 the same row with 37 / 70 / 13 %; 500–739 a column on the text lane, 16:7 | a column, 16:7, 37 / 70 / 13 % |
+| `palette-swatches` | 4 in a row; field 128; role 14/600, «name · HEX» caption (deviation 26) | 4 in a row | 2 × 2 |
+
+Captions: caption 12/18 text-muted, 8 under the frame. In a pair the captions stand under both frames or under none.
+Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what is in the frame, not the caption, not a file name.
+
 ## Blocks
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |
@@ -60,7 +81,7 @@ Short list (`principles-list`, every text ≤ 160 signs): below 1080 a column wi
 | `quote` | `source`, `text` (the English prompt), `keys` | | | jane |
 | `prompt-anatomy` | `image`, `title`, `text`, `rows` (`name`, `value`), `label`, `prompt` (`title`, `text`), `plate` | | | jane |
 | `ai-episode` | `title`, `problem`, `before`, `method`, `steps` (`prompt`, `refs`), `after` | | | jane |
-| `image-full` | `image` (`src`, `alt`, `caption`) | | `side`, `span` removed | jane, greenly |
+| `image-full` | `image` (`src` or `art` {`horizontal`, `vertical`}, `alt`, `caption`) | | `side`, `span` removed | jane, greenly |
 | `image-pair` | `images` (`src`, `alt`, `caption`) | `slider` (before/after) | `ratio`, `slider` removed | jane, greenly |
 | `image-row-3` | `images`, `caption` | | `mobile`, `span` removed | jane |
 | `sequence` | `images`, `caption` | | `span` removed | jane, greenly |

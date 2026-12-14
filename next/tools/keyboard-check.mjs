@@ -5,11 +5,17 @@
 // Usage: node next/tools/keyboard-check.mjs     (the server of tests/runtime/server.mjs on :8000)
 import { createRequire } from 'node:module';
 const { chromium } = createRequire('/Users/admin/kamilacomme.github.io/')('playwright');
+// No step may wait for ever (step 4.4б: one run under load stood still for 2 h with no output): the whole check has a deadline;
+// past it, it says at which step it stood and exits 1. A time limit, not a retry.
+let step = 'start';
+const deadline = setTimeout(() => { console.log(`  ✗ deadline 120 s passed, the check stood at: ${step}`); console.log('keyboard: stopped by the deadline'); process.exit(1); }, 120000);
 const b = await chromium.launch({ channel: 'chrome' });
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
 for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, reducedMotion: 'reduce' })).newPage();
+  step = `${W} ${lang}: open the page`;
   await p.goto(`http://localhost:8000/next/out/${lang === 'en' ? 'en/' : ''}cases/jane/`, { waitUntil: 'networkidle' });
+  step = `${W} ${lang}: Tab through the page`;
   // Tab through the whole page: every stop, its ring, its place
   const stops = [];
   for (let i = 0; i < 120; i++) {
@@ -40,10 +46,19 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   // order follows the page from top to bottom, apart from the nav (first) and the dock (fixed)
   const flow = stops.filter((s) => !s.inNav && !/kc-dock|kc-sommaire/.test(s.cls));
   ok(flow.every((s, i) => i === 0 || s.y >= flow[i - 1].y - 2), `${W}: Tab order goes down the page`);
+  step = `${W} ${lang}: navbar back by the focus`;
   // nav comes back by Tab after scrolling down (Shift+Tab from the first stop of the page goes to the nav)
   await p.evaluate(() => scrollTo(0, innerHeight * 4)); await p.waitForTimeout(300);
   await p.evaluate(() => document.querySelector('.kc-nav a').focus()); await p.waitForTimeout(200);
   ok(!(await p.evaluate(() => document.documentElement.hasAttribute('data-nav-hidden'))), `${W}: nav comes back when a link in it gets the focus`);
+  // the navbar stays while a link in it has the keyboard focus, even when the page scrolls after it (step 4.4б: the scroll event
+  // that came after the focus hid it; found as the one red run of 4.3ж)
+  step = `${W} ${lang}: navbar stays with the focus while the page scrolls`;
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await p.waitForTimeout(300);
+  await p.keyboard.press('Tab');
+  const stays = await p.evaluate(async () => { const inNav = !!document.activeElement.closest('.kc-nav'); scrollTo(0, innerHeight * 3); await new Promise((r) => setTimeout(r, 300)); return { inNav, hidden: document.documentElement.hasAttribute('data-nav-hidden') }; });
+  ok(stays.inNav && !stays.hidden, `${W}: the navbar does not hide while a link in it has the keyboard focus and the page scrolls ${JSON.stringify(stays)}`);
+  step = `${W} ${lang}: dock from the keyboard`;
   // dock from the keyboard: at the top of the page (dock hidden) the tab gets the focus, Enter opens the Sommaire on the current
   // chapter, Esc closes it and gives the focus back to the tab; without the focus the hidden dock is transparent and not clickable
   await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await p.waitForTimeout(300);
@@ -56,6 +71,7 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   const back = await p.evaluate(() => ({ open: !document.getElementById('kc-sommaire').hidden, tab: document.activeElement.classList.contains('kc-dock-tab') }));
   ok(!back.open && back.tab, `${W}: Esc closes the Sommaire, focus back on the tab ${JSON.stringify(back)}`);
+  step = `${W} ${lang}: window «Prompt»`;
   // window «Prompt»: open by Enter, focus inside, Esc closes it, focus back on its row
   const row = await p.evaluate(() => { const r = document.querySelector('.kc-anatomy [data-drawer]'); r.scrollIntoView({ block: 'center' }); r.focus(); return r.getAttribute('data-drawer'); });
   await p.keyboard.press('Enter'); await p.waitForTimeout(300);
@@ -69,6 +85,8 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   ok(!closed.open && closed.back, `${W}: Esc closes the window, focus back on its row ${JSON.stringify(closed)}`);
   await p.context().close();
 }
+step = 'close the browser';
 await b.close();
+clearTimeout(deadline);
 console.log(`keyboard: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

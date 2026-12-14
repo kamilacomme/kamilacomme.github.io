@@ -13,3 +13,8 @@
 /* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
 picture { display: contents; }
 picture > source { display: none; }
+/* Images below the first screen (step 4.4б): without scripts the <noscript> copy is the frame and the placeholder goes. */
+@media (scripting: none) {
+  noscript { display: contents; }   /* only here: with scripts on, its content is plain text and stays hidden by the browser */
+  picture[data-later] { display: none; }
+}

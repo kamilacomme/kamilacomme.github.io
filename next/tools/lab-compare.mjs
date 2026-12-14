@@ -103,6 +103,8 @@ const NEW_SEL = NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-tit
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
   return f.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && !e.closest('[hidden]')).map((e) => {
+    // the text a reader sees: the copy inside <noscript> (images below the first screen, step 4.4б) is shown only without scripts
+    const seen = (n) => [...n.childNodes].map((c) => c.nodeName === 'NOSCRIPT' ? '' : c.nodeType === 3 ? c.data : seen(c)).join('');
     let r = e.getBoundingClientRect();
     const s = getComputedStyle(e);
     const item = e.closest('.kc-case-principle, .kc-list-item');      // a line above a list item (border-top), as in the lab's __lines
@@ -111,7 +113,7 @@ async function grab(page, frameUrlIsLab, sel) {
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
     const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : e.textContent || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
+    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : seen(e) || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
   }), sel).then((list) => {
     const at = list.findIndex((x) => x.anat);
     if (at < 0) return list;

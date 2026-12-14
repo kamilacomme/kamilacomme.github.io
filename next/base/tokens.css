@@ -79,6 +79,7 @@
   --p-space-24: 192px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
+  --p-line-indicator: 2px;
   --p-radius-4: 4px;
   --p-radius-round: 50%;
   --p-grid-columns-4: 4;
@@ -86,7 +87,6 @@
   --p-grid-content-d: 960px;
   --p-motion-state: 240ms;
   --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
-  --p-focus-width: 2px;
   --p-focus-offset: 2px;
   /* Roles: what the blocks and the layout use. */
   --text-default: var(--p-color-neutral-900);
@@ -105,6 +105,7 @@
   --line-progress: var(--p-color-neutral-900);
   --focus-ring: var(--p-color-neutral-900);
   --line-width: var(--p-line-thin);
+  --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-caption: var(--p-space-1);
@@ -201,9 +202,10 @@
   --media-progress: 0;
   --media-card: 4 / 3;
   --media-layer: 520;
+  --media-defer-ahead: 100% 0px;
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
-  --focus-width: var(--p-focus-width);
+  --focus-width: var(--p-line-indicator);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);

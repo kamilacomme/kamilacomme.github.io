@@ -82,6 +82,7 @@
   --p-space-24: 192px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
+  --p-line-indicator: 2px;
   --p-radius-4: 4px;
   --p-radius-round: 50%;
   --p-grid-columns-4: 4;
@@ -89,7 +90,6 @@
   --p-grid-content-d: 960px;
   --p-motion-state: 240ms;
   --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
-  --p-focus-width: 2px;
   --p-focus-offset: 2px;
   /* Roles: what the blocks and the layout use. */
   --text-default: var(--p-color-neutral-900);
@@ -108,6 +108,7 @@
   --line-progress: var(--p-color-neutral-900);
   --focus-ring: var(--p-color-neutral-900);
   --line-width: var(--p-line-thin);
+  --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-caption: var(--p-space-1);
@@ -204,9 +205,10 @@
   --media-progress: 0;
   --media-card: 4 / 3;
   --media-layer: 520;
+  --media-defer-ahead: 100% 0px;
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
-  --focus-width: var(--p-focus-width);
+  --focus-width: var(--p-line-indicator);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
@@ -478,6 +480,11 @@ body {
 /* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
 picture { display: contents; }
 picture > source { display: none; }
+/* Images below the first screen (step 4.4б): without scripts the <noscript> copy is the frame and the placeholder goes. */
+@media (scripting: none) {
+  noscript { display: contents; }   /* only here: with scripts on, its content is plain text and stays hidden by the browser */
+  picture[data-later] { display: none; }
+}
 
 /* base/parts/drawer/style.css */
 /* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
@@ -1324,10 +1331,10 @@ picture > source { display: none; }
    Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
    10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
    Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
-   Dock: a line at the bottom of the window (1 px, grey; the read part black) and a dark tab on the margin of the page
+   Dock: a bar at the bottom of the window (the indicator thickness, 2 px; grey, the read part black) and a dark tab on the margin of the page
    with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
 
-html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-width)); }
+html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-indicator-width)); }
 
 /* ---- navbar ---- */
 .kc-nav {
@@ -1416,19 +1423,19 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
-  block-size: var(--line-width);
+  block-size: var(--line-indicator-width);   /* an indicator of the state, thicker than the lines (Kamila 14-12, No 62) */
   background: var(--line-subtle);
 }
 .kc-dock-read {
   display: block;
-  block-size: var(--line-width);
+  block-size: var(--line-indicator-width);   /* the same thickness as the grey part */
   background: var(--line-progress);
   transform-origin: left center;
   transform: scaleX(var(--media-progress));
 }
 .kc-dock-box {
   position: absolute;
-  inset-block-end: var(--line-width);
+  inset-block-end: var(--line-indicator-width);
   inset-inline: var(--inset-dock);
   display: flex;
   flex-direction: column;

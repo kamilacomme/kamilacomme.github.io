@@ -22,7 +22,7 @@ for (const f of walk(OUT).filter((x) => /\.(html|css|js)$/.test(x))) {
   const t = fs.readFileSync(f, 'utf8');
   const found = [];
   for (const m of t.matchAll(/\b(?:src|href|poster|data-[a-z0-9-]+)="([^"]*)"/g)) found.push(m[1]);
-  for (const m of t.matchAll(/\bsrcset="([^"]*)"/g)) for (const part of m[1].split(',')) found.push(part.trim().split(/\s+/)[0]);
+  for (const m of t.matchAll(/\b(?:data-)?srcset="([^"]*)"/g)) if (!m[1].startsWith('data:')) for (const part of m[1].split(','))   // a placeholder (data:, step 4.4б) names no file found.push(part.trim().split(/\s+/)[0]);
   for (const m of t.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) found.push(m[1]);
   for (const m of t.matchAll(/["'`]((?:\.\.?\/|\/)[^"'`\s]*\.(?:webp|png|jpe?g|gif|svg|mp4|webm|woff2?|css|js|json))["'`]/g)) found.push(m[1]);
   for (const u of found) {

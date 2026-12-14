@@ -28,7 +28,13 @@ try {
     for (let i = 1; i <= RUNS; i++) {
       const r = await lighthouse(ORIGIN + route, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] }, profile === 'computer' ? desktop : undefined);
       const lhr = r.lhr, a = lhr.audits;
-      const reqs = a['network-requests'].details.items;
+      if (lhr.runtimeError || !a['network-requests']?.details) {   // a run Lighthouse could not finish: recorded with its reason, left out of the median
+        runs.push({ failed: lhr.runtimeError?.code || 'no network data', message: lhr.runtimeError?.message || '' });
+        console.log(`${name} ${profile} run ${i}: FAILED in Lighthouse: ${lhr.runtimeError?.code || 'no network data'}`);
+        continue;
+      }
+      const all = a['network-requests'].details.items;
+      const reqs = all.filter((q) => !q.url.startsWith('data:'));   // placeholders of images below the first screen (step 4.4б) are in the page, not on the network
       const byType = {};
       for (const q of reqs) { const t = q.resourceType || 'Other'; byType[t] ??= { n: 0, bytes: 0 }; byType[t].n++; byType[t].bytes += q.transferSize || 0; }
       const heavy = [...reqs].sort((x, y) => (y.transferSize || 0) - (x.transferSize || 0)).slice(0, 6).map((q) => ({ url: q.url.replace(ORIGIN, ''), type: q.resourceType, kb: Math.round((q.transferSize || 0) / 1024) }));
@@ -37,15 +43,16 @@ try {
         score: Math.round(lhr.categories.performance.score * 100),
         fcp: a['first-contentful-paint'].numericValue, lcp: a['largest-contentful-paint'].numericValue,
         cls: a['cumulative-layout-shift'].numericValue, tbt: a['total-blocking-time'].numericValue, si: a['speed-index'].numericValue,
-        bytes: a['total-byte-weight'].numericValue, requests: reqs.length, byType, heavy,
+        bytes: a['total-byte-weight'].numericValue, requests: reqs.length, placeholders: all.length - reqs.length, byType, heavy,
         lcpElement: lcpEl ? `${lcpEl.nodeLabel} | ${lcpEl.selector}` : null,
         runtimeError: lhr.runtimeError?.code || null, warnings: lhr.runWarnings,
       };
       runs.push(run);
       console.log(`${name} ${profile} run ${i}: score ${run.score}, LCP ${(run.lcp / 1000).toFixed(2)} s, CLS ${run.cls.toFixed(3)}, TBT ${Math.round(run.tbt)} ms, ${(run.bytes / 1048576).toFixed(2)} MB, ${run.requests} requests${run.runtimeError ? ' ERROR ' + run.runtimeError : ''}`);
     }
-    const m = (k) => median(runs.map((r) => r[k]));
-    results.push({ page: name, route, profile, median: { score: m('score'), fcp: m('fcp'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), si: m('si'), bytes: m('bytes'), requests: m('requests') }, runs });
+    const ok = runs.filter((r) => !r.failed);
+    const m = (k) => ok.length ? median(ok.map((r) => r[k])) : NaN;
+    results.push({ page: name, route, profile, failedRuns: runs.length - ok.length, median: { score: m('score'), fcp: m('fcp'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), si: m('si'), bytes: m('bytes'), requests: m('requests') }, runs });
   }
 } finally { await chrome.kill(); }
 fs.writeFileSync(out, JSON.stringify({ tool: 'lighthouse 13.5.0', chrome: 'installed Google Chrome, headless', host: 'Mac (this machine), local server tests/runtime/server.mjs', date: new Date().toISOString(), runsPerTarget: RUNS, note: 'lab figures, not data of real visitors', results }, null, 1));

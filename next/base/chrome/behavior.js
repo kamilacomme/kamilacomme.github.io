@@ -1,6 +1,6 @@
 /* Navbar and dock (step 4.3д, as in the lab a74be87 «navbar and dock 6»).
    Navbar: shown at the top of the page; hides when the page scrolls down more than 4 px, comes back when it scrolls up
-   more than 4 px or when a link in it gets the focus. A jump from the Sommaire keeps it hidden.
+   more than 4 px or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
    Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
    focus outside or a scroll of more than 40 px closes it. The language link keeps the current chapter. */
@@ -21,7 +21,7 @@
       var y = window.scrollY;
       if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, 300); return; }
       if (y <= 8) root.removeAttribute('data-nav-hidden');
-      else if (y > lastY + 4) root.setAttribute('data-nav-hidden', '');
+      else if (y > lastY + 4) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
       else if (y < lastY - 4) root.removeAttribute('data-nav-hidden');
       else return;
       lastY = y;

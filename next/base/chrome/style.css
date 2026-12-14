@@ -3,10 +3,10 @@
    Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
    10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
    Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
-   Dock: a line at the bottom of the window (1 px, grey; the read part black) and a dark tab on the margin of the page
+   Dock: a bar at the bottom of the window (the indicator thickness, 2 px; grey, the read part black) and a dark tab on the margin of the page
    with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
 
-html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-width)); }
+html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-indicator-width)); }
 
 /* ---- navbar ---- */
 .kc-nav {
@@ -95,19 +95,19 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
-  block-size: var(--line-width);
+  block-size: var(--line-indicator-width);   /* an indicator of the state, thicker than the lines (Kamila 14-12, No 62) */
   background: var(--line-subtle);
 }
 .kc-dock-read {
   display: block;
-  block-size: var(--line-width);
+  block-size: var(--line-indicator-width);   /* the same thickness as the grey part */
   background: var(--line-progress);
   transform-origin: left center;
   transform: scaleX(var(--media-progress));
 }
 .kc-dock-box {
   position: absolute;
-  inset-block-end: var(--line-width);
+  inset-block-end: var(--line-indicator-width);
   inset-inline: var(--inset-dock);
   display: flex;
   flex-direction: column;

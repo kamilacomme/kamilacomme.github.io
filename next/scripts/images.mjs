@@ -114,13 +114,14 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
     man.images[f] = { format: 'svg', ...svgSize(file) };
     n++; bytes += fs.statSync(file).size;
   }
+  const tall = new Set(c.chapters.flatMap((ch) => ch.blocks).filter((b) => b.type === 'hero-reveal' && b.loop).map((b) => b.loop.tall));   // the loop of the phone (step 4.4б)
   for (const name of videosOf(c, blocks)) {
     const v = (sources.videos || {})[name];
     if (!v || !v.file) throw new Error(`${id}: video ${name} has no source file in «videos» of ${id}.sources.json`);
     const file = path.join(src, v.file);
     for (const [e] of VIDEO_TYPES) {
       const out = path.join(dir, `${name}.${e}`);
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...rules.video[e], out]);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...((tall.has(name) && rules.video.tall?.[e]) || rules.video[e]), out]);
       n++; bytes += fs.statSync(out).size;
     }
     const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(dir, `${name}.mp4`)], { encoding: 'utf8' }).trim().split(',').map(Number);

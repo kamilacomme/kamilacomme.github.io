@@ -82,7 +82,8 @@
     "gap-card": "role space \"{space.1}\". 14-12, step 4.3е: as in the lab (a74be87, card «Continuer», measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 51.",
     "media-card": "role media \"4 / 3\". 14-12, step 4.3е: as in the lab (a74be87, card «Continuer», measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 51.",
     "gap-page-end": "role space \"{space.10}\". 14-12, step 4.3е: as in the lab (a74be87, section «Continuer» padding-bottom 80 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 56.",
-    "media-layer": "role media \"520\". 14-12, step 4.4 (decisions of Kamila on 4.3ж, No 59 and 60): the navbar and the dock come before <main> in the markup and lie above the page by this layer (z-index); value as the dock of the lab (a74be87: z-index 520); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 59."
+    "media-layer": "role media \"520\". 14-12, step 4.4 (decisions of Kamila on 4.3ж, No 59 and 60): the navbar and the dock come before <main> in the markup and lie above the page by this layer (z-index); value as the dock of the lab (a74be87: z-index 520); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 59.",
+    "media-defer-ahead": "role media \"100% 0px\". 14-12, step 4.4б (decision of Kamila 14-12: images below the first screen load later, after the poster of the cover): an image gets its files one screen before the window; one rule of the base for every case; the lab has no such rule; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 61."
   },
   "changed": {
     "display-t size": {

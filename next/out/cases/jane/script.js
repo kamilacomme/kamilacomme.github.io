@@ -2,7 +2,7 @@
 /* base/chrome/behavior.js */
 /* Navbar and dock (step 4.3д, as in the lab a74be87 «navbar and dock 6»).
    Navbar: shown at the top of the page; hides when the page scrolls down more than 4 px, comes back when it scrolls up
-   more than 4 px or when a link in it gets the focus. A jump from the Sommaire keeps it hidden.
+   more than 4 px or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
    Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
    focus outside or a scroll of more than 40 px closes it. The language link keeps the current chapter. */
@@ -23,7 +23,7 @@
       var y = window.scrollY;
       if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, 300); return; }
       if (y <= 8) root.removeAttribute('data-nav-hidden');
-      else if (y > lastY + 4) root.setAttribute('data-nav-hidden', '');
+      else if (y > lastY + 4) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
       else if (y < lastY - 4) root.removeAttribute('data-nav-hidden');
       else return;
       lastY = y;
@@ -86,6 +86,44 @@
   window.addEventListener('resize', update);
   update();
 })();
+/* base/load/behavior.js */
+/* Loading order of every page (step 4.4б, decisions of Kamila 14-12; one rule of the base for every case).
+   1. The first screen first: the poster of the cover (the one image with fetchpriority="high") loads and is painted;
+      only then window.kcFirstScreen resolves. A page without such an image resolves at once.
+   2. Images below the first screen: the build writes them with a placeholder of the same proportion and the real
+      files in data-src / data-srcset (next/scripts/build.mjs, picture). After the first screen, an image gets its files
+      when it comes within --media-defer-ahead of the window (tokens.json). Without scripts the <noscript> copy shows.
+   The loop of the cover waits for window.kcFirstScreen too (blocks/hero-reveal/behavior.js). */
+(function () {
+  'use strict';
+  var poster = document.querySelector('img[fetchpriority="high"]');
+  window.kcFirstScreen = new Promise(function (done) {
+    function painted() { requestAnimationFrame(function () { requestAnimationFrame(done); }); }
+    function ready() { if (poster.decode) poster.decode().then(painted, painted); else painted(); }
+    if (!poster) { done(); return; }
+    if (poster.complete) ready();
+    else { poster.addEventListener('load', ready); poster.addEventListener('error', painted); }
+  });
+
+  var later = [].slice.call(document.querySelectorAll('img[data-src]'));
+  if (!later.length) return;
+  function show(img) {
+    var pic = img.parentNode;
+    if (pic && pic.nodeName === 'PICTURE') [].slice.call(pic.querySelectorAll('source[data-srcset]')).forEach(function (s) {
+      s.srcset = s.getAttribute('data-srcset'); s.removeAttribute('data-srcset');
+    });
+    if (img.hasAttribute('data-srcset')) { img.srcset = img.getAttribute('data-srcset'); img.removeAttribute('data-srcset'); }
+    img.src = img.getAttribute('data-src'); img.removeAttribute('data-src');
+  }
+  window.kcFirstScreen.then(function () {
+    if (typeof IntersectionObserver !== 'function') { later.forEach(show); return; }
+    var ahead = getComputedStyle(document.documentElement).getPropertyValue('--media-defer-ahead').trim();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); show(e.target); } });
+    }, { rootMargin: ahead });
+    later.forEach(function (img) { io.observe(img); });
+  });
+})();
 /* base/parts/drawer/behavior.js */
 /* Window «Prompt» (step 4.3г): a row with data-drawer opens the <dialog> it names; the close button, Esc and a click on
    the darkened page close it. The line under the head shows once the text is scrolled (as in the lab). */
@@ -133,7 +171,7 @@
 /* base/blocks/hero-reveal/behavior.js */
 /* Loop of the cover (block hero-reveal, step 4.3г; as the loop of the lab and of the site now).
    One file loads, by the width of the window: the wide one from the media query of data-wide-from (500, from tokens.json),
-   the tall one below; a .webm first and a .mp4 after it. The file loads only when the cover is on the screen, and the loop plays
+   the tall one below; a .webm first and a .mp4 after it. The file loads only after the poster of the cover is shown (next/base/load/behavior.js, step 4.4б) and when the cover is on the screen, and the loop plays
    only there. With «reduce motion» no file loads and the poster (the photo under the video) stays; when the setting changes,
    the loop stops and hides, or starts again. Without this script the poster stays. */
 (function () {
@@ -165,8 +203,11 @@
   }
   video.muted = true;
   video.addEventListener('error', function () { video.hidden = true; }, true);
-  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(video);
-  wide.addEventListener('change', update);
-  still.addEventListener('change', update);
-  update();
+  // the loop loads only after the poster (step 4.4б, decision of Kamila 14-12): the poster is the first screen, the loop comes after it
+  (window.kcFirstScreen || Promise.resolve()).then(function () {
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(video);
+    wide.addEventListener('change', update);
+    still.addEventListener('change', update);
+    update();
+  });
 })();

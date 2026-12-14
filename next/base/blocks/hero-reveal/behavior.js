@@ -1,6 +1,6 @@
 /* Loop of the cover (block hero-reveal, step 4.3г; as the loop of the lab and of the site now).
    One file loads, by the width of the window: the wide one from the media query of data-wide-from (500, from tokens.json),
-   the tall one below; a .webm first and a .mp4 after it. The file loads only when the cover is on the screen, and the loop plays
+   the tall one below; a .webm first and a .mp4 after it. The file loads only after the poster of the cover is shown (next/base/load/behavior.js, step 4.4б) and when the cover is on the screen, and the loop plays
    only there. With «reduce motion» no file loads and the poster (the photo under the video) stays; when the setting changes,
    the loop stops and hides, or starts again. Without this script the poster stays. */
 (function () {
@@ -32,8 +32,11 @@
   }
   video.muted = true;
   video.addEventListener('error', function () { video.hidden = true; }, true);
-  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(video);
-  wide.addEventListener('change', update);
-  still.addEventListener('change', update);
-  update();
+  // the loop loads only after the poster (step 4.4б, decision of Kamila 14-12): the poster is the first screen, the loop comes after it
+  (window.kcFirstScreen || Promise.resolve()).then(function () {
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; update(); }).observe(video);
+    wide.addEventListener('change', update);
+    still.addEventListener('change', update);
+    update();
+  });
 })();

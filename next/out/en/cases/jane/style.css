@@ -38,6 +38,7 @@
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
   --p-color-pink-500: #fdb4f5;
+  --p-color-ink-72: rgba(8, 8, 10, 0.72);
   --p-font-display: Figtree, system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -94,9 +95,12 @@
   --line-active: var(--p-color-neutral-900);
   --action: var(--p-color-pink-500);
   --nav-pill-light: var(--p-color-neutral-200);
+  --backdrop: var(--p-color-ink-72);
+  --surface-plate: var(--p-color-white);
   --line-subtle-width: var(--p-line-thin);
   --line-callout-width: var(--p-line-thick);
   --line-active-width: var(--p-line-thin);
+  --line-compare-width: var(--p-line-thick);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-caption: var(--p-space-1);
@@ -116,6 +120,16 @@
   --gap-tags: var(--p-space-1);
   --gap-cover-media: var(--p-space-6);
   --gap-cover-passport: var(--p-space-8);
+  --gap-stack: var(--p-space-4);
+  --gap-action: var(--p-space-3);
+  --gap-tabs: var(--p-space-2);
+  --inset-plate: var(--p-space-1);
+  --inset-drawer: var(--p-space-2);
+  --inset-code: var(--p-space-2);
+  --inset-drawer-y: var(--p-space-2);
+  --inset-drawer-body: var(--p-space-3);
+  --inset-tag: var(--p-space-1);
+  --inset-tab: var(--p-space-1);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -126,6 +140,20 @@
   --grid-passport: repeat(8, minmax(0, 1fr));
   --grid-passport-label: 1 / 3;
   --grid-passport-value: 3 / -1;
+  --grid-anatomy-row: 112px minmax(0, 1fr);
+  --grid-ai-tabs: repeat(2, minmax(0, 1fr));
+  --grid-ai-copy: 1 / 5;
+  --grid-ai-media: 5 / -1;
+  --grid-anatomy-text-6: 1 / 7;
+  --grid-anatomy-media-6: 7 / -1;
+  --grid-anatomy-text-5: 1 / 8;
+  --grid-anatomy-media-5: 8 / -1;
+  --grid-anatomy-text-4: 1 / 9;
+  --grid-anatomy-media-4: 9 / -1;
+  --grid-anatomy-text-3: 1 / 10;
+  --grid-anatomy-media-3: 10 / -1;
+  --grid-refs: repeat(3, minmax(0, 1fr));
+  --grid-stack: "stack";
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -134,6 +162,11 @@
   --media-logo-symbol: 13%;
   --media-swatch-height: var(--p-space-16);
   --media-cover: 4 / 5;
+  --media-drawer-width: 560px;
+  --media-tap: 44px;
+  --media-tap-mark: var(--p-space-4);
+  --media-episode-phone: 3 / 4;
+  --media-compare-start: 50%;
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-tight);
@@ -242,6 +275,9 @@
 /* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
 @media (min-width: 500px) {
   :root {
+    --inset-plate: var(--p-space-2);
+    --inset-drawer: var(--p-space-3);
+    --inset-code: var(--p-space-3);
     --grid-columns: var(--p-grid-columns-12);
     --grid-gutter: var(--p-space-3);
     --grid-margin: var(--p-space-4);
@@ -268,6 +304,12 @@
 @media (min-width: 740px) {
   :root {
     --media-logo-frame: 4 / 3;
+  }
+}
+/* ai: ≥1000: эпизод ИИ — текст 4 колонки слева, фото справа. */
+@media (min-width: 1000px) {
+  :root {
+    --grid-ai-tabs: repeat(4, minmax(0, 1fr));
   }
 }
 /* desktop: ≥1080: сетка 960 по центру. */
@@ -336,6 +378,259 @@ body {
 /* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
 picture { display: contents; }
 picture > source { display: none; }
+
+/* base/parts/drawer/style.css */
+/* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
+   A part of the base, not a block: the blocks that open such a window (prompt-anatomy, ai-episode) name it in `parts`.
+   Row: 44 high (tap), lines over and under it, the label in the ui role, «+» at the right.
+   Window: on the right, 560 wide from 500, the whole screen below 500; the page under it darkened (backdrop);
+   head: title (subheading role) and the close button 44 with a grey square 32; body: the prompt in the code role on grey. */
+.kc-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-title);
+  inline-size: var(--media-fill);
+  min-block-size: var(--media-tap);
+  margin: 0;
+  padding: var(--inset-tab) 0;
+  border: 0;
+  border-block: var(--line-subtle-width) solid var(--line-subtle);
+  background: transparent;
+  color: var(--text-default);
+  font: var(--type-ui);
+  letter-spacing: var(--type-ui-tracking);
+  text-transform: var(--type-ui-case);
+  text-align: start;
+  cursor: pointer;
+}
+.kc-action::after { content: "+"; }
+.kc-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  background: var(--surface-page);
+  color: var(--text-default);
+}
+.kc-drawer::backdrop { background: var(--backdrop); }
+.kc-drawer[open] { display: flex; flex-direction: column; }
+.kc-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-title);
+  padding: var(--inset-drawer-y) var(--inset-drawer);
+  border-block-end: var(--line-subtle-width) solid transparent;
+}
+.kc-drawer[data-scrolled] .kc-drawer-head { border-block-end-color: var(--line-subtle); }
+.kc-drawer-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+}
+.kc-drawer-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--media-tap);
+  block-size: var(--media-tap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-default);
+  font: var(--type-ui);
+  cursor: pointer;
+}
+.kc-drawer-close span {
+  display: grid;
+  place-items: center;
+  inline-size: var(--media-tap-mark);
+  block-size: var(--media-tap-mark);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-drawer-body {
+  flex: auto;
+  overflow: auto;
+  padding: var(--inset-drawer-body) var(--inset-drawer);
+}
+.kc-prompt {
+  margin: 0;
+  padding: var(--inset-code);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font: var(--type-code);
+  letter-spacing: var(--type-code-tracking);
+  text-transform: var(--type-code-case);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 500px) {
+  .kc-drawer { inline-size: var(--media-drawer-width); inset-inline: auto 0; }
+}
+
+/* base/blocks/ai-episode/style.css */
+/* Episodes of AI (step 4.3г; lab a74be87, variant 2, measured 14-12 on 1920…390).
+   Tabs: number (caption) over the title (ui), 4 under the number, the line 8 under the text; the chosen tab in the default colour,
+   the others muted; 4 in a row from 1000, 2 × 2 below (16 between rows, the gutter between columns). Tabs → episode 32.
+   Episode from 1000: text in columns 1–4 (as high as the frames, the row «Prompt» at its bottom), frames in 5–12;
+   below 1000 on the text lane, text then frames 32 lower; below 500 the frames first, then the text.
+   Text: label → line 16, note → note 32, notes → row «Prompt» 32. Frames: «Avant» and «Après» side by side from 500
+   (the gutter between them), a white plate 8 from the corner; below 500 one frame 3:4, «Après» over «Avant» from the curtain on. */
+.kc-episodes {
+  grid-column: var(--grid-lane-text);
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.kc-episode-tabs {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-ai-tabs);
+  gap: var(--gap-tabs) var(--grid-gutter);
+}
+.kc-episode-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-inner);
+  margin: 0;
+  padding: 0 0 var(--inset-tab);
+  border: 0;
+  border-block-end: var(--line-active-width) solid currentColor;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: start;
+  cursor: pointer;
+}
+.kc-episode-tab[aria-selected="true"] { color: var(--line-active); }
+.kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
+.kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
+.kc-episode {
+  grid-column: var(--grid-lane-media);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+  margin-top: var(--gap-stack);
+}
+.kc-episode[hidden] { display: none; }
+.kc-episode-copy { display: flex; flex-direction: column; }
+.kc-episode-note + .kc-episode-note { margin-top: var(--gap-list); }
+.kc-episode-label {
+  margin: 0;
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-episode-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-episode-copy .kc-action { margin-top: var(--gap-list); }
+.kc-compare { position: relative; min-width: 0; }
+/* below 500: one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
+.kc-compare-stage {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  border-radius: var(--radius-case);
+  overflow: hidden;
+}
+.kc-compare-layer, .kc-compare-line { grid-area: stack; }
+.kc-compare-after { clip-path: inset(0 0 0 var(--media-compare-start)); }
+.kc-compare-range {
+  position: absolute;
+  inset: 0;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.kc-compare-line {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  place-items: center;
+  justify-self: start;
+  inline-size: 0;
+  margin-inline-start: var(--media-compare-start);
+  pointer-events: none;
+}
+.kc-compare-line::before {
+  content: "";
+  grid-area: stack;
+  align-self: stretch;
+  inline-size: var(--line-compare-width);
+  background: var(--surface-plate);
+}
+.kc-compare-handle {
+  display: grid;
+  place-items: center;
+  grid-area: stack;
+  inline-size: var(--media-tap);
+  block-size: var(--media-tap);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+}
+.kc-compare-layer {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  border-radius: var(--radius-case);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; aspect-ratio: var(--media-episode-phone); object-fit: cover; }
+.kc-compare-tag {
+  position: absolute;
+  inset-block-start: var(--inset-tag);
+  inset-inline-start: var(--inset-tag);
+  margin: 0;
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+}
+.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-case); overflow: hidden; background: var(--surface-panel); }
+.kc-ref .kc-frame { display: block; width: var(--media-fill); height: auto; }
+.kc-refs { display: grid; grid-template-columns: var(--grid-refs); gap: var(--gap-title); margin-top: var(--gap-title); }
+.kc-step + .kc-step { margin-top: var(--gap-list); }
+/* from 500: «Avant» and «Après» side by side, no curtain */
+@media (min-width: 500px) {
+  .kc-episode { flex-direction: column-reverse; }
+  .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
+  .kc-compare-layer { grid-area: auto; }
+  .kc-compare-after { clip-path: none; }
+  .kc-compare-layer .kc-frame { aspect-ratio: auto; }
+  .kc-compare-range, .kc-compare-line { display: none; }
+}
+@media (min-width: 1000px) {
+  .kc-episodes { grid-column: var(--grid-lane-media); }
+  .kc-episode { display: grid; grid-template-columns: subgrid; grid-auto-flow: dense; gap: 0 normal; }
+  .kc-episode-copy { grid-column: var(--grid-ai-copy); }
+  .kc-episode-copy .kc-action { margin-top: auto; }
+  .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
+  .kc-compare { grid-column: var(--grid-ai-media); }
+}
 
 /* base/blocks/callout/style.css */
 /* Callout (catalogue 12-12): body 14/21 text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
@@ -656,6 +951,100 @@ picture > source { display: none; }
     row-gap: var(--gap-list);
   }
   .kc-list--summary .kc-list-item + .kc-list-item { margin-top: 0; }
+}
+
+/* base/blocks/prompt-anatomy/style.css */
+/* Anatomy of a prompt (step 4.3г; lab a74be87, measured 14-12 on 1920…390).
+   Text: title (subheading) → line 16 → table 32 → row «Prompt complet» 24 (from 1080 at the bottom of the column).
+   Table: name 112 muted, value default, 16 between; rows 16 · line · 16; below 500 the value under the name (16).
+   Photo 4:5 with its plate (label on white, 16 from the corner, 8 below 500).
+   From 1080 text left, photo right, the columns by the height of the window (rule of the catalogue, Kamila 14-12):
+   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo 32 lower. */
+.kc-anatomy {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+.kc-anatomy-copy {
+  grid-column: var(--grid-lane-text);
+  display: flex;
+  flex-direction: column;
+}
+.kc-anatomy-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-rows { margin: var(--gap-list) 0 var(--gap-action); }
+.kc-anatomy-row + .kc-anatomy-row {
+  margin-top: var(--gap-row);
+  padding-top: var(--gap-row);
+  border-top: var(--line-subtle-width) solid var(--line-subtle);
+}
+.kc-anatomy-name, .kc-anatomy-value {
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-name { color: var(--text-muted); }
+.kc-anatomy-value { margin-top: var(--gap-title); color: var(--text-default); }
+.kc-anatomy-photo {
+  grid-column: var(--grid-lane-text);
+  position: relative;
+  margin: var(--gap-stack) 0 0;
+  min-width: 0;
+  border-radius: var(--radius-case);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.kc-anatomy-photo .kc-frame { display: block; width: var(--media-fill); height: auto; }
+.kc-plate {
+  position: absolute;
+  inset-block-start: var(--inset-plate);
+  inset-inline-start: var(--inset-plate);
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  white-space: nowrap;
+}
+@media (min-width: 500px) {
+  .kc-anatomy-row { display: grid; grid-template-columns: var(--grid-anatomy-row); column-gap: var(--gap-title); align-items: start; }
+  .kc-anatomy-value { margin-top: 0; }
+}
+@media (min-width: 1080px) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-6); align-self: stretch; }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-6); margin-top: 0; }
+  .kc-anatomy-copy .kc-action { margin-top: auto; }
+}
+@media (min-width: 1080px) and (max-height: 688px) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-5); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-5); }
+}
+@media (min-width: 1080px) and (max-height: 567px) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-4); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-4); }
+}
+@media (min-width: 1080px) and (max-height: 447px) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-3); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-3); }
 }
 
 /* base/blocks/quote/style.css */

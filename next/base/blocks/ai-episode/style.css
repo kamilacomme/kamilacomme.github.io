@@ -1,0 +1,151 @@
+/* Episodes of AI (step 4.3г; lab a74be87, variant 2, measured 14-12 on 1920…390).
+   Tabs: number (caption) over the title (ui), 4 under the number, the line 8 under the text; the chosen tab in the default colour,
+   the others muted; 4 in a row from 1000, 2 × 2 below (16 between rows, the gutter between columns). Tabs → episode 32.
+   Episode from 1000: text in columns 1–4 (as high as the frames, the row «Prompt» at its bottom), frames in 5–12;
+   below 1000 on the text lane, text then frames 32 lower; below 500 the frames first, then the text.
+   Text: label → line 16, note → note 32, notes → row «Prompt» 32. Frames: «Avant» and «Après» side by side from 500
+   (the gutter between them), a white plate 8 from the corner; below 500 one frame 3:4, «Après» over «Avant» from the curtain on. */
+.kc-episodes {
+  grid-column: var(--grid-lane-text);
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.kc-episode-tabs {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-ai-tabs);
+  gap: var(--gap-tabs) var(--grid-gutter);
+}
+.kc-episode-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-inner);
+  margin: 0;
+  padding: 0 0 var(--inset-tab);
+  border: 0;
+  border-block-end: var(--line-active-width) solid currentColor;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: start;
+  cursor: pointer;
+}
+.kc-episode-tab[aria-selected="true"] { color: var(--line-active); }
+.kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
+.kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
+.kc-episode {
+  grid-column: var(--grid-lane-media);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+  margin-top: var(--gap-stack);
+}
+.kc-episode[hidden] { display: none; }
+.kc-episode-copy { display: flex; flex-direction: column; }
+.kc-episode-note + .kc-episode-note { margin-top: var(--gap-list); }
+.kc-episode-label {
+  margin: 0;
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-episode-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-episode-copy .kc-action { margin-top: var(--gap-list); }
+.kc-compare { position: relative; min-width: 0; }
+/* below 500: one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
+.kc-compare-stage {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  border-radius: var(--radius-case);
+  overflow: hidden;
+}
+.kc-compare-layer, .kc-compare-line { grid-area: stack; }
+.kc-compare-after { clip-path: inset(0 0 0 var(--media-compare-start)); }
+.kc-compare-range {
+  position: absolute;
+  inset: 0;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.kc-compare-line {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  place-items: center;
+  justify-self: start;
+  inline-size: 0;
+  margin-inline-start: var(--media-compare-start);
+  pointer-events: none;
+}
+.kc-compare-line::before {
+  content: "";
+  grid-area: stack;
+  align-self: stretch;
+  inline-size: var(--line-compare-width);
+  background: var(--surface-plate);
+}
+.kc-compare-handle {
+  display: grid;
+  place-items: center;
+  grid-area: stack;
+  inline-size: var(--media-tap);
+  block-size: var(--media-tap);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+}
+.kc-compare-layer {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  border-radius: var(--radius-case);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; aspect-ratio: var(--media-episode-phone); object-fit: cover; }
+.kc-compare-tag {
+  position: absolute;
+  inset-block-start: var(--inset-tag);
+  inset-inline-start: var(--inset-tag);
+  margin: 0;
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+}
+.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-case); overflow: hidden; background: var(--surface-panel); }
+.kc-ref .kc-frame { display: block; width: var(--media-fill); height: auto; }
+.kc-refs { display: grid; grid-template-columns: var(--grid-refs); gap: var(--gap-title); margin-top: var(--gap-title); }
+.kc-step + .kc-step { margin-top: var(--gap-list); }
+/* from 500: «Avant» and «Après» side by side, no curtain */
+@media (min-width: bp(phone)) {
+  .kc-episode { flex-direction: column-reverse; }
+  .kc-compare-stage { grid-template-areas: none; grid-template-columns: var(--grid-track) var(--grid-track); gap: var(--grid-gutter); border-radius: 0; overflow: visible; }
+  .kc-compare-layer { grid-area: auto; }
+  .kc-compare-after { clip-path: none; }
+  .kc-compare-layer .kc-frame { aspect-ratio: auto; }
+  .kc-compare-range, .kc-compare-line { display: none; }
+}
+@media (min-width: bp(ai)) {
+  .kc-episodes { grid-column: var(--grid-lane-media); }
+  .kc-episode { display: grid; grid-template-columns: subgrid; grid-auto-flow: dense; gap: 0 normal; }
+  .kc-episode-copy { grid-column: var(--grid-ai-copy); }
+  .kc-episode-copy .kc-action { margin-top: auto; }
+  .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
+  .kc-compare { grid-column: var(--grid-ai-media); }
+}

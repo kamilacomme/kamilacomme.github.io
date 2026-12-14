@@ -1,0 +1,92 @@
+/* Anatomy of a prompt (step 4.3г; lab a74be87, measured 14-12 on 1920…390).
+   Text: title (subheading) → line 16 → table 32 → row «Prompt complet» 24 (from 1080 at the bottom of the column).
+   Table: name 112 muted, value default, 16 between; rows 16 · line · 16; below 500 the value under the name (16).
+   Photo 4:5 with its plate (label on white, 16 from the corner, 8 below 500).
+   From 1080 text left, photo right, the columns by the height of the window (rule of the catalogue, Kamila 14-12):
+   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo 32 lower. */
+.kc-anatomy {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+.kc-anatomy-copy {
+  grid-column: var(--grid-lane-text);
+  display: flex;
+  flex-direction: column;
+}
+.kc-anatomy-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-rows { margin: var(--gap-list) 0 var(--gap-action); }
+.kc-anatomy-row + .kc-anatomy-row {
+  margin-top: var(--gap-row);
+  padding-top: var(--gap-row);
+  border-top: var(--line-subtle-width) solid var(--line-subtle);
+}
+.kc-anatomy-name, .kc-anatomy-value {
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  text-box: trim-both cap alphabetic;
+}
+.kc-anatomy-name { color: var(--text-muted); }
+.kc-anatomy-value { margin-top: var(--gap-title); color: var(--text-default); }
+.kc-anatomy-photo {
+  grid-column: var(--grid-lane-text);
+  position: relative;
+  margin: var(--gap-stack) 0 0;
+  min-width: 0;
+  border-radius: var(--radius-case);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.kc-anatomy-photo .kc-frame { display: block; width: var(--media-fill); height: auto; }
+.kc-plate {
+  position: absolute;
+  inset-block-start: var(--inset-plate);
+  inset-inline-start: var(--inset-plate);
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  white-space: nowrap;
+}
+@media (min-width: bp(phone)) {
+  .kc-anatomy-row { display: grid; grid-template-columns: var(--grid-anatomy-row); column-gap: var(--gap-title); align-items: start; }
+  .kc-anatomy-value { margin-top: 0; }
+}
+@media (min-width: bp(desktop)) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-6); align-self: stretch; }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-6); margin-top: 0; }
+  .kc-anatomy-copy .kc-action { margin-top: auto; }
+}
+@media (min-width: bp(desktop)) and (max-height: bp(anatomy-5)) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-5); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-5); }
+}
+@media (min-width: bp(desktop)) and (max-height: bp(anatomy-4)) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-4); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-4); }
+}
+@media (min-width: bp(desktop)) and (max-height: bp(anatomy-3)) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-3); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-3); }
+}

@@ -154,11 +154,15 @@ async function grab(page, frameUrlIsLab, sel) {
 }
 
 // Lazy images load when scrolled to: scroll the page through, wait for every image, back to the top.
+// Step 4.6б: the wait has a limit (15 s an image). Before, an image that never loaded left the run waiting for ever
+// (twice on 390 after 600, 15-12); now such an image is returned and the run counts it as a difference.
 async function loadAll(f) {
-  await f.evaluate(async () => {
+  return f.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); }
-    await Promise.all([...document.images].filter((i) => i.getClientRects().length).map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+    const stuck = await Promise.all([...document.images].filter((i) => i.getClientRects().length).map((i) => i.complete ? null
+      : new Promise((r) => { i.onload = i.onerror = () => r(null); setTimeout(() => r(i.complete ? null : (i.currentSrc || i.src).slice(-60)), 15000); })));
     scrollTo(0, 0);
+    return stuck.filter(Boolean);
   });
 }
 const nz = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2011/g, '-').trim();
@@ -186,15 +190,16 @@ for (const id of ids.length ? ids : ['jane']) {
       const p = await ctx.newPage();
       await p.goto(`${HOST}/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle' });
       await p.waitForTimeout(2600);
-      await loadAll(p.frames().find((x) => x.url() === 'about:srcdoc'));
+      const stuckLab = await loadAll(p.frames().find((x) => x.url() === 'about:srcdoc'));
       const lab = await grab(p, true, LAB_SEL);
       const q = await ctx.newPage();
       await q.goto(`${HOST}/next/out/${lang === 'fr' ? '' : 'en/'}cases/${id}/`, { waitUntil: 'networkidle' });
       await q.evaluate(() => document.fonts.ready);
-      await loadAll(q.mainFrame());
+      const stuckPage = await loadAll(q.mainFrame());
       const ours = await grab(q, false, NEW_SEL);
       await ctx.close();
       const errs = [], rec = [];
+      for (const [who, list] of [['lab', stuckLab], ['page', stuckPage]]) for (const src of list) errs.push(`${who}: image did not load in 15 s: …${src}`);
       if (process.env.LC_DUMP) for (let i = 0; i < Math.max(lab.length, ours.length); i++) console.log(`${i}\t${exp[i] ? exp[i].kind : '?'}\t${lab[i] ? nz(lab[i].text).slice(0, 30) : '-'}\t${ours[i] ? nz(ours[i].text).slice(0, 30) : '-'}`);
       if (ours.length !== exp.length) errs.push(`page has ${ours.length} elements, the data expects ${exp.length}`);
       if (lab.length !== ours.length) errs.push(`lab has ${lab.length} elements, page ${ours.length}`);

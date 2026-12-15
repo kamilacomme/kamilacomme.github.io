@@ -926,6 +926,38 @@
         "Animation de l’interface"
       ],
       "why": "15-12, step 4.6: one kind of non-breaking space (U+00A0, decision 11): the lab has a narrow U+202F before «:» and the text of Tour de parole fits 2 lines on 390; ours is 3 lines. docs/catalog-vs-lab.md No 86."
+    },
+    {
+      "n": 89,
+      "cases": [
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "cover-media"
+      ],
+      "props": [
+        "text"
+      ],
+      "match": [
+        "Visage en collage du motion Inside out",
+        "Collage face from the motion piece Inside out"
+      ],
+      "why": "15-12, Kamila (step 4.6б, site-content-rules 6): the alt text of the cover picture of Motion does not start with «Image»; the lab has «Image du motion Inside out…» / «Image from the motion piece Inside out…». docs/catalog-vs-lab.md No 89."
     }
   ]
 }

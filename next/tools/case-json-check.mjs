@@ -23,7 +23,10 @@ const OLD_NAMES = ['text-6', 'columns-3', 'text-image', 'detail-grid', 'outcome-
 const RAW = new Set(['code', 'prompt', 'src', 'file', 'href', 'hex', 'id', 'text_raw']);
 
 const DESC_MAX = 130; // Jane FR is 127 signs and fills 3 lines of the card on 1440 (measured in the lab 13-12)
+// site-content-rules 6 (Kamila 15-12): an alt text says what is in the frame and never starts with these words (FR / EN)
+const ALT_START = /^(image|images|photo|photos|img|picture|illustration)\b/i;
 let bad = 0;
+let pictures = 0;
 const fail = (id, msg) => { bad++; console.log(`  ${id}: ${msg}`); };
 for (const id of ids) {
   const c = JSON.parse(fs.readFileSync(path.join(ROOT, `next/content/cases/${id}.json`), 'utf8'));
@@ -88,18 +91,32 @@ for (const id of ids) {
   // Images (step 4.3в): the alt text is part of the page (a screen reader reads it): every frame has one in FR and EN, a
   // sentence of at least 3 words that says what is in the frame, not its caption and not a file name; in a pair the
   // captions stand under both frames or under none (catalogue 12-12, ImageFull). sources.json: only file, crop, frame.
+  // Step 4.6б: every picture of every block, found by its fields (an object with «alt», «src» or «art», at any depth: cover,
+  // anatomy, episodes of AI with their references, posters of videos…), not a list of block types that missed some
+  // (the cover of Motion and the frames of the AI episodes of Jane were never checked before 4.6б).
+  const picturesOf = (b) => {
+    const out = [];
+    (function walk(o) {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== 'object') return;
+      if ('alt' in o || 'src' in o || 'art' in o) out.push(o);
+      for (const [k, v] of Object.entries(o)) if (k !== 'alt' && k !== 'caption') walk(v);
+    })(b);
+    return out;
+  };
   for (const ch of c.chapters) for (const b of ch.blocks) {
-    const imgs = b.type === 'image-full' ? [b.image] : ['image-pair', 'image-row-3', 'sequence', 'logo-showcase'].includes(b.type) ? b.images
-      : b.type === 'video' ? (b.variant === 'link' ? [b.poster] : (b.items || []).map((it) => it.poster)).filter(Boolean) : [];
+    const imgs = picturesOf(b);
+    pictures += imgs.length;
     for (const img of imgs) for (const lang of ['fr', 'en']) {
       const a = img.alt && img.alt[lang];
-      const where = `${ch.id} ${b.type} ${img.src || img.art.horizontal} ${lang}`;
+      const where = `${ch.id} ${b.type} ${img.src || (img.art && img.art.horizontal) || '?'} ${lang}`;
       if (!a) { fail(id, `${where}: no alt text`); continue; }
       if (a.trim().split(/\s+/).length < 3) fail(id, `${where}: alt text "${a}" is under 3 words`);
-      if (/\.(jpe?g|png|webp|svg)\b|^(image|photo|img)\b/i.test(a)) fail(id, `${where}: alt text "${a}" looks like a file name`);
+      if (/\.(jpe?g|png|webp|svg)\b/i.test(a)) fail(id, `${where}: alt text "${a}" looks like a file name`);
+      if (ALT_START.test(a)) fail(id, `${where}: alt text "${a}" starts with «Image», «Photo» or «Img» (site-content-rules 6: the screen reader already says «image»)`);
       if (img.caption && img.caption[lang] === a) fail(id, `${where}: alt text repeats the caption`);
     }
-    for (const x of imgs) if (x.alt && x.alt.fr === x.alt.en) fail(id, `${ch.id} ${b.type} ${x.src}: alt text is not translated`);
+    for (const x of imgs) if (x.alt && x.alt.fr === x.alt.en) fail(id, `${ch.id} ${b.type} ${x.src || (x.art && x.art.horizontal)}: alt text is not translated`);
     if (b.type === 'image-pair' && b.variant !== 'slider' && b.images.filter((x) => x.caption).length === 1) fail(id, `${ch.id} image-pair: a caption under one frame only (both or none)`);
     // the curtain says «Avant» / «Après» by itself (words of the base): a caption equal to them is not shown, so it is not data (Kamila 14-12, No 69)
     if (b.type === 'image-pair' && b.variant === 'slider') for (const x of b.images) if (x.caption && /^(Avant|Après)$/.test(x.caption.fr) && /^(Before|After)$/.test(x.caption.en)) fail(id, `${ch.id} image-pair slider ${x.src}: caption «${x.caption.fr}» is the word of the plate (the base writes it)`);
@@ -156,6 +173,24 @@ for (const id of ids) {
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');
   console.log(`${id}: ${bad === before ? 'OK' : 'FAILED'} (${used.size} images, ${c.chapters.length} chapters)`);
+}
+console.log(`alt texts: ${pictures} pictures of the data checked in FR and EN`);
+// Step 4.6б: the built pages too (next/out, FR and EN), when they are built: every <img> with a non-empty alt, whatever block
+// or part of the base wrote it, follows the same rule; an empty alt is a decorative picture (cards «Continuer»).
+{
+  const before = bad;
+  let n = 0;
+  for (const id of ids) for (const dir of [`next/out/cases/${id}`, `next/out/en/cases/${id}`]) {
+    const f = path.join(ROOT, dir, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/<img\b[^>]*\balt="([^"]*)"/g)) {
+      if (!m[1]) continue;
+      n++;
+      const a = m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+      if (ALT_START.test(a)) fail(dir, `alt text "${a}" starts with «Image», «Photo» or «Img» (site-content-rules 6)`);
+    }
+  }
+  console.log(`built pages: ${bad === before ? 'OK' : 'FAILED'} (${n} alt texts)`);
 }
 // projects without a case page (step 4.3е): the fields of a card and nothing else; the description within DESC_MAX, at most three tags
 {

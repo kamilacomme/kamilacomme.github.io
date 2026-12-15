@@ -838,7 +838,7 @@
             "src": "jane-designing-with-ai-error-face-vertical",
             "alt": {
               "en": "Frame with the wrong face, the wrong earring and two rings.",
-              "fr": "Image avec le mauvais visage, la mauvaise boucle d’oreille et deux bagues."
+              "fr": "Le modèle avec le mauvais visage, la mauvaise boucle d’oreille et deux bagues."
             }
           },
           "method": {
@@ -865,7 +865,7 @@
                   "src": "jane-designing-with-ai-ref-hand-with-ring",
                   "alt": {
                     "en": "Reference photo: the hand with the single ring.",
-                    "fr": "Photo de référence : la main avec la bague unique."
+                    "fr": "Main de référence : la bague unique à l’annulaire."
                   }
                 }
               ]
@@ -875,7 +875,7 @@
             "src": "jane-designing-with-ai-result-face-vertical",
             "alt": {
               "en": "Corrected frame with the right face, earring and a single ring.",
-              "fr": "Image corrigée avec le bon visage, la bonne boucle d’oreille et une seule bague."
+              "fr": "Le modèle corrigé, avec le bon visage, la bonne boucle d’oreille et une seule bague."
             }
           }
         },

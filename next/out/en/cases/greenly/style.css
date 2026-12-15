@@ -114,6 +114,10 @@
   --bar-base: var(--p-color-blue-300);
   --bar-accent: var(--p-color-pink-600);
   --bar-accent-soft: var(--p-color-pink-300);
+  --plate-on-dark: var(--p-color-white);
+  --plate-on-light: var(--p-color-neutral-900);
+  --plate-on-dark-soft: var(--p-color-neutral-400);
+  --plate-on-light-soft: var(--p-color-neutral-800);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
@@ -192,6 +196,8 @@
   --grid-nav-pill: auto minmax(0, 1fr);
   --grid-sommaire: 32px minmax(0, 1fr);
   --grid-card: 1 / -1;
+  --grid-lane-clips: 1 / -1;
+  --grid-clip-cell: span 3;
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -219,6 +225,14 @@
   --media-defer-ahead: 100% 0px;
   --media-track-dot: var(--p-space-2);
   --media-bar: var(--p-space-6);
+  --media-plate-soft: 0%;
+  --media-edge-offset: calc(-1 * var(--line-width));
+  --media-video-link: 16 / 9;
+  --media-video-inline: 9 / 16;
+  --media-video-loop: 1 / 1;
+  --media-play: var(--p-space-8);
+  --media-hidden: var(--p-line-thin);
+  --media-hidden-clip: inset(50%);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --focus-width: var(--p-focus-width);
@@ -397,6 +411,7 @@
     --gap-dock-tab: var(--p-space-1);
     --grid-lane-text: 3 / 11;
     --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
+    --grid-lane-clips: 3 / 11;
     --media-nav-action: 44px;
     --media-dock-tab: 44px;
     --media-dock-tab-min: var(--p-space-8);
@@ -476,9 +491,9 @@ body {
 .kc-case { padding-top: calc(var(--nav-space) + var(--grid-gutter)); }
 
 /* Focus ring (Kamila 14-12, docs/catalog-vs-lab.md No 50): one rule for every interactive element of the base (navbar, dock,
-   Sommaire, tabs, buttons, the close of the window «Prompt», cards), only from the keyboard (:focus-visible). A solid dark
+   Sommaire, tabs, buttons, the close of the window «Prompt», cards, the tall videos of Motion with controls, step 4.6), only from the keyboard (:focus-visible). A solid dark
    ring 2 px, 2 away from the element: an indicator of state, not a line (the exception to «every line 1 px»). */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+:where(a, button, input, select, textarea, summary, video[controls], [tabindex]):focus-visible {
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
@@ -488,6 +503,9 @@ body {
    A frame is the image itself: radius-case, height from its proportion (width and height in the markup, so the page does not
    jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-caption 8. */
 .kc-frame { display: block; height: auto; border-radius: var(--radius-case); }
+/* a picture with a light edge (images.mjs, media.json «look»; 15-12, step 4.6, Kamila 14-12, No 78, 80): thin outline 1 px inside the
+   frame, as in the lab; the build leaves it out in the curtain, the window «Prompt», the cover and the cards */
+.kc-frame-edge { outline: var(--line-width) solid var(--line-subtle); outline-offset: var(--media-edge-offset); }
 .kc-caption {
   margin: var(--gap-caption) 0 0;
   font: var(--type-caption);
@@ -510,7 +528,10 @@ picture > source { display: none; }
    One frame: «Après» over «Avant» from the curtain on; an invisible range over the frame moves it (behavior.js); a line and a
    round handle (tap size) on the edge; the plates «Avant» / «Après» in the label role, 8 from the corners.
    The blocks that show it name it in `parts`: ai-episode (below 500 only; from 500 the frames stand side by side, its own CSS)
-   and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here. */
+   and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here.
+   Tone (15-12, step 4.6, Kamila 14-12, No 69, 79): the build marks every picture kc-tone-light or kc-tone-dark by its brightness
+   (next/scripts/images.mjs, media.json «look»), the curtain by both pictures together. A plate follows its picture, the handle
+   and the line the curtain. Plates: variant A or B by one token, --media-plate-soft (0% A, 100% B). */
 .kc-compare { position: relative; min-width: 0; }
 /* one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
 .kc-compare-stage {
@@ -551,8 +572,9 @@ picture > source { display: none; }
   grid-area: stack;
   align-self: stretch;
   inline-size: var(--line-width);
-  background: var(--surface-plate);
+  background: var(--plate-on-dark-soft);
 }
+.kc-compare.kc-tone-light .kc-compare-line::before { background: var(--plate-on-light-soft); }
 .kc-compare-handle {
   display: grid;
   place-items: center;
@@ -560,9 +582,10 @@ picture > source { display: none; }
   inline-size: var(--media-tap);
   block-size: var(--media-tap);
   border-radius: var(--radius-round);
-  background: var(--surface-plate);
+  background: var(--plate-on-dark);
   color: var(--text-default);
 }
+.kc-compare.kc-tone-light .kc-compare-handle { background: var(--plate-on-light); color: var(--text-on-dark); }
 .kc-compare-layer {
   position: relative;
   margin: 0;
@@ -579,13 +602,17 @@ picture > source { display: none; }
   margin: 0;
   padding: var(--gap-inner) var(--gap-inner-x);
   border-radius: var(--radius-case);
-  background: var(--surface-plate);
+  background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
   color: var(--text-default);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
   text-transform: var(--type-label-case);
 }
 .kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-compare-layer.kc-tone-light .kc-compare-tag {
+  background: color-mix(in srgb, var(--plate-on-light-soft) var(--media-plate-soft), var(--plate-on-light));
+  color: var(--text-on-dark);
+}
 
 /* base/blocks/callout/style.css */
 /* Callout (catalogue 12-12): body 14/21 text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
@@ -635,6 +662,15 @@ picture > source { display: none; }
   text-transform: var(--type-chapter-num-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
+}
+/* a chapter without a number (Motion: the chapter of the cover; step 4.6): its title only for screen readers, as in the lab */
+.kc-chapter-title--hidden {
+  position: absolute;
+  inline-size: var(--media-hidden);
+  block-size: var(--media-hidden);
+  overflow: hidden;
+  clip-path: var(--media-hidden-clip);
+  white-space: nowrap;
 }
 
 /* base/blocks/code-box/style.css */

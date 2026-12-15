@@ -184,10 +184,6 @@
               "alt": {
                 "fr": "Slide « Une gouvernance de projet efficace » avant : deux colonnes de puces sur fond blanc.",
                 "en": "“Effective project governance” slide, before: two columns of bullet points on a white background."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -195,10 +191,6 @@
               "alt": {
                 "fr": "Slide « Une gouvernance de projet efficace » après : deux colonnes numérotées, l’une claire, l’autre vert foncé.",
                 "en": "“Effective project governance” slide, after: two numbered columns, one light and the other dark green."
-              },
-              "caption": {
-                "fr": "Après",
-                "en": "After"
               }
             }
           ]
@@ -918,10 +910,6 @@
               "alt": {
                 "fr": "Un tableau dense de 20 lignes sur une seule slide, avant refonte.",
                 "en": "A dense 20-row table on a single slide, before the redesign."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -981,10 +969,6 @@
               "alt": {
                 "fr": "Slide « S’engager en faveur d’une trajectoire Net Zéro » d’origine : courbes, zones et liste des réglementations.",
                 "en": "Original slide “Committing to a Net Zero trajectory”: curves, areas and a list of the regulations that apply."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -992,10 +976,6 @@
               "alt": {
                 "fr": "La même slide refaite : toutes les courbes et les zones, sur fond vert foncé.",
                 "en": "The same slide redone: all the curves and areas, on a dark green background."
-              },
-              "caption": {
-                "fr": "Après",
-                "en": "After"
               }
             }
           ]

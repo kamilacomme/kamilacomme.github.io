@@ -151,8 +151,8 @@
           "poster": {
             "src": "motion-narratif-poster-inside-out",
             "alt": {
-              "fr": "Image d’Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé.",
-              "en": "Image of Inside out: a collage face with cut-out eyes and lips on a background of crumpled paper."
+              "fr": "Inside out : un visage en collage, les yeux et les lèvres découpés sur un fond de papier froissé.",
+              "en": "Inside out: a collage face with cut-out eyes and lips on a background of crumpled paper."
             }
           },
           "label": {
@@ -181,8 +181,8 @@
           "poster": {
             "src": "motion-narratif-poster-rise",
             "alt": {
-              "fr": "Image de Rise, pièce de typographie cinétique.",
-              "en": "Image of Rise, a kinetic typography piece."
+              "fr": "Rise : des bandes jaunes « YES » croisées sur de grandes lettres blanches, fond bleu.",
+              "en": "Rise: yellow “YES” tapes crossing large white letters on a blue background."
             }
           },
           "label": {
@@ -223,8 +223,8 @@
               "poster": {
                 "src": "motion-mobile-poster-tour-de-parole",
                 "alt": {
-                  "fr": "Image de l’animation de l’interface de l’application Tour de parole.",
-                  "en": "Image of the Tour de parole app interface animation."
+                  "fr": "L’application Tour de parole dans un téléphone : classement, statistiques et progression, sur fond rose.",
+                  "en": "The Tour de parole app on a phone: ranking, statistics and progress, on a pink background."
                 }
               },
               "label": {
@@ -245,8 +245,8 @@
               "poster": {
                 "src": "motion-mobile-poster-surf",
                 "alt": {
-                  "fr": "Image du promo Surf, format vertical.",
-                  "en": "Image of the Surf promo, vertical format."
+                  "fr": "Promo Surf : « Summer time is coming » en lettres blanches sur des vagues bleues, une planche de surf et des fleurs roses.",
+                  "en": "Surf promo: “Summer time is coming” in white letters over blue waves, a surfboard and pink flowers."
                 }
               },
               "label": {
@@ -325,8 +325,8 @@
           "poster": {
             "src": "motion-illustration-poster-gargantua",
             "alt": {
-              "fr": "Image de l’animation du personnage-logo de l’atelier culinaire Gargantua.",
-              "en": "Image of the animation of the logo character of the Gargantua cooking workshop."
+              "fr": "Gargantua : un petit chef cuisinier, logo du « Bistrot de dégustation », devant une grande bouche ouverte.",
+              "en": "Gargantua: a small chef, logo of the “Bistrot de dégustation”, in front of a large open mouth."
             }
           },
           "label": {
@@ -359,8 +359,8 @@
               "poster": {
                 "src": "motion-promos-poster-d-lab",
                 "alt": {
-                  "fr": "Image du promo D-Lab.",
-                  "en": "Image of the D-Lab promo."
+                  "fr": "Promo D-Lab : le logo et trois produits, pro-collagène, minceur café et brûle-graisses, sur fond vert d’eau.",
+                  "en": "D-Lab promo: the logo and three products, pro-collagen, slimming coffee and fat burner, on a mint background."
                 }
               },
               "label": {
@@ -377,8 +377,8 @@
               "poster": {
                 "src": "motion-promos-poster-mon-marche",
                 "alt": {
-                  "fr": "Image du promo Mon marché.",
-                  "en": "Image of the Mon marché promo."
+                  "fr": "Promo Mon marché : le logo vert mon-marché.fr au centre d’un fond crème.",
+                  "en": "Mon marché promo: the green mon-marché.fr logo in the centre of a cream background."
                 }
               },
               "label": {

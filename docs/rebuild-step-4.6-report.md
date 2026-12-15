@@ -205,3 +205,7 @@ crf 28 был тяжелее старых (D-Lab 228, Tour de parole 3 265), п�
 ## 9. Файлы
 
 База: `next/base/blocks/video/`, `parts/compare`, `layout/media.css`, `layout/media.json`, `layout/page.css`, `chapter-title`, `ai-episode`, `image-pair`, `hero-reveal`, `next-cards`, `tokens.json` / `tokens.css`, `catalog.md`. Сборка: `next/scripts/build.mjs`, `images.mjs`, `media.mjs`. Проверки: `case-json-check`, `lab-compare` (+ `lab-layout-deviations.json`), `catalog-deviations.json`, `speed-check` (`--case`), `build-tokens-page`. Данные: `greenly.json`, `motion.sources.json`, манифесты медиа. Записи: `docs/catalog-vs-lab.md` № 79–87.
+
+## 10. Коммиты
+
+`fcbab09` — база и проверки; `335ee92` — данные, медиа и собранные страницы; `27b3f66` — отчёт, снимки, шаги 4.6б и 4.6в в плане; запись в журнал плана и эти строки — следующий коммит `docs`. Пуш: `rebuild/cases`.

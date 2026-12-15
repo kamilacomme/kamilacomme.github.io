@@ -1,8 +1,8 @@
 /* Cover of a case (catalogue of the base, «The cover»; lab a74be87, measured 14-12 on 1920, 1440, 1366 and 1180 with touch and mouse, 744, 600, 499, 390).
    The cover stands on the grid of its chapter: tags, title, description and passport on the text lane, the loop on the media lane.
    From the top: gap-cover-tags (24) over the tags, tags → title gap-cover-tags, title → description gap-cover-title (32 / 24 / 16),
-   description → loop gap-cover-media (48), loop → passport gap-cover-passport (64). The title and the description are not trimmed (as in the lab).
-   Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tags; one line, the tags that
+   description → loop and loop → passport gap-block (48 below 630, 64 from 630; Kamila 15-12, 4.6б P7). The title and the description are not trimmed (as in the lab).
+   Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tight; one line, the tags that
    do not fit are hidden from the end (catalogue, Kamila 13-12; the lab wraps them to a second row: docs/catalog-vs-lab.md No 31).
    Loop: media-cover (4:5 below 500, 16:9 from 500), radius-case, surface-panel under the poster; the video covers the poster.
    Passport: label 12/18 caps text-muted, value body 14/21; rows gap-row · line · gap-row; from 500 the label in 2 of 8 columns
@@ -18,7 +18,7 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: var(--gap-tags);
+  gap: var(--gap-tight);
   overflow: hidden;
   max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-width) + var(--line-width));
   margin: 0;
@@ -56,7 +56,7 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--media-cover);
-  margin-top: var(--gap-cover-media);
+  margin-top: var(--gap-block);
   border-radius: var(--radius-case);
   background: var(--surface-panel);
 }
@@ -69,7 +69,7 @@
   object-position: var(--media-focus);
   border-radius: 0;
 }
-.kc-passport { margin: var(--gap-cover-passport) 0 0; }
+.kc-passport { margin: var(--gap-block) 0 0; }
 .kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
 .kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
 .kc-passport-label {

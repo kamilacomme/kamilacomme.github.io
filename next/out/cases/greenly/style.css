@@ -122,13 +122,10 @@
   --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
-  --gap-caption: var(--p-space-1);
   --gap-title: var(--p-space-2);
   --gap-cover-title: var(--p-space-2);
-  --gap-photo: var(--p-space-3);
   --gap-list: var(--p-space-4);
   --gap-row: var(--p-space-2);
-  --gap-group: var(--p-space-6);
   --gap-block: var(--p-space-6);
   --gap-section: var(--p-space-10);
   --gap-chapter: var(--p-space-16);
@@ -136,38 +133,23 @@
   --gap-inner: var(--p-space-half);
   --gap-inner-x: var(--p-space-1);
   --gap-cover-tags: var(--p-space-3);
-  --gap-tags: var(--p-space-1);
-  --gap-cover-media: var(--p-space-6);
-  --gap-cover-passport: var(--p-space-8);
   --gap-stack: var(--p-space-4);
-  --gap-action: var(--p-space-3);
-  --gap-tabs: var(--p-space-2);
   --inset-plate: var(--p-space-1);
-  --inset-drawer: var(--p-space-2);
-  --inset-code: var(--p-space-2);
   --inset-drawer-y: var(--p-space-2);
-  --inset-drawer-body: var(--p-space-3);
-  --inset-tag: var(--p-space-1);
-  --inset-tab: var(--p-space-1);
   --nav-top: var(--p-space-2);
-  --inset-pill-y: var(--p-space-half);
   --inset-pill-x: var(--p-space-1);
   --inset-nav-x: var(--p-space-1);
   --gap-nav: var(--p-space-half);
-  --inset-nav-link: var(--p-space-1);
+  --inset-control: var(--p-space-1);
   --inset-action: var(--p-space-2);
   --inset-dock: var(--p-space-2);
-  --inset-dock-tab: var(--p-space-1);
   --gap-dock-tab: var(--p-space-half);
   --inset-sommaire: var(--p-space-2);
   --inset-sommaire-end: var(--p-space-1);
-  --gap-next: var(--p-space-3);
-  --gap-card: var(--p-space-1);
   --gap-page-end: var(--p-space-10);
   --gap-tight: var(--p-space-1);
   --gap-track: var(--p-space-3);
-  --gap-panel: var(--p-space-3);
-  --inset-panel: var(--p-space-3);
+  --inset-panel: var(--p-space-2);
   --grid-columns: var(--p-grid-columns-4);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-space-2);
@@ -384,10 +366,9 @@
 @media (min-width: 500px) {
   :root {
     --inset-plate: var(--p-space-2);
-    --inset-drawer: var(--p-space-3);
-    --inset-code: var(--p-space-3);
     --inset-nav-x: var(--p-space-3);
     --inset-dock: var(--p-space-4);
+    --inset-panel: var(--p-space-3);
     --grid-columns: var(--p-grid-columns-12);
     --grid-gutter: var(--p-space-3);
     --grid-margin: var(--p-space-4);
@@ -405,9 +386,8 @@
     --gap-chapter: var(--p-space-24);
     --inset-pill-x: var(--p-space-half);
     --gap-nav: var(--p-space-3);
-    --inset-nav-link: var(--p-space-2);
+    --inset-control: var(--p-space-2);
     --inset-action: var(--p-space-3);
-    --inset-dock-tab: var(--p-space-2);
     --gap-dock-tab: var(--p-space-1);
     --grid-lane-text: 3 / 11;
     --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -501,13 +481,13 @@ body {
 /* base/layout/media.css */
 /* Frames and captions of every photo block (catalogue 12-12, «Типографика» of ImageFull, ImagePair, ImageRow3, Sequence).
    A frame is the image itself: radius-case, height from its proportion (width and height in the markup, so the page does not
-   jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-caption 8. */
+   jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-tight 8. */
 .kc-frame { display: block; height: auto; border-radius: var(--radius-case); }
 /* a picture with a light edge (images.mjs, media.json «look»; 15-12, step 4.6, Kamila 14-12, No 78, 80): thin outline 1 px inside the
    frame, as in the lab; the build leaves it out in the curtain, the window «Prompt», the cover and the cards */
 .kc-frame-edge { outline: var(--line-width) solid var(--line-subtle); outline-offset: var(--media-edge-offset); }
 .kc-caption {
-  margin: var(--gap-caption) 0 0;
+  margin: var(--gap-tight) 0 0;
   font: var(--type-caption);
   letter-spacing: var(--type-caption-tracking);
   text-transform: var(--type-caption-case);
@@ -597,8 +577,8 @@ picture > source { display: none; }
 .kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; }
 .kc-compare-tag {
   position: absolute;
-  inset-block-start: var(--inset-tag);
-  inset-inline-start: var(--inset-tag);
+  inset-block-start: var(--inset-plate);
+  inset-inline-start: var(--inset-plate);
   margin: 0;
   padding: var(--gap-inner) var(--gap-inner-x);
   border-radius: var(--radius-case);
@@ -608,7 +588,7 @@ picture > source { display: none; }
   letter-spacing: var(--type-label-tracking);
   text-transform: var(--type-label-case);
 }
-.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-plate); }
 .kc-compare-layer.kc-tone-light .kc-compare-tag {
   background: color-mix(in srgb, var(--plate-on-light-soft) var(--media-plate-soft), var(--plate-on-light));
   color: var(--text-on-dark);
@@ -642,7 +622,7 @@ picture > source { display: none; }
 }
 
 /* base/blocks/chapter-title/style.css */
-/* Title of a chapter (catalogue 12-12, chapter title): number chapter-num, text-muted; number → name gap-caption;
+/* Title of a chapter (catalogue 12-12, chapter title): number chapter-num, text-muted; number → name gap-tight;
    name chapter 28/34 (24/1.2 below 630). Balanced lines as in the lab (deviation 10). A block, not flex: the trim needs it. */
 .kc-chapter-title {
   grid-column: var(--grid-lane-text);
@@ -656,7 +636,7 @@ picture > source { display: none; }
 }
 .kc-chapter-num {
   display: block;
-  margin-bottom: var(--gap-caption);
+  margin-bottom: var(--gap-tight);
   font: var(--type-chapter-num);
   letter-spacing: var(--type-chapter-num-tracking);
   text-transform: var(--type-chapter-num-case);
@@ -697,8 +677,8 @@ picture > source { display: none; }
 /* Cover of a case (catalogue of the base, «The cover»; lab a74be87, measured 14-12 on 1920, 1440, 1366 and 1180 with touch and mouse, 744, 600, 499, 390).
    The cover stands on the grid of its chapter: tags, title, description and passport on the text lane, the loop on the media lane.
    From the top: gap-cover-tags (24) over the tags, tags → title gap-cover-tags, title → description gap-cover-title (32 / 24 / 16),
-   description → loop gap-cover-media (48), loop → passport gap-cover-passport (64). The title and the description are not trimmed (as in the lab).
-   Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tags; one line, the tags that
+   description → loop and loop → passport gap-block (48 below 630, 64 from 630; Kamila 15-12, 4.6б P7). The title and the description are not trimmed (as in the lab).
+   Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tight; one line, the tags that
    do not fit are hidden from the end (catalogue, Kamila 13-12; the lab wraps them to a second row: docs/catalog-vs-lab.md No 31).
    Loop: media-cover (4:5 below 500, 16:9 from 500), radius-case, surface-panel under the poster; the video covers the poster.
    Passport: label 12/18 caps text-muted, value body 14/21; rows gap-row · line · gap-row; from 500 the label in 2 of 8 columns
@@ -714,7 +694,7 @@ picture > source { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: var(--gap-tags);
+  gap: var(--gap-tight);
   overflow: hidden;
   max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-width) + var(--line-width));
   margin: 0;
@@ -752,7 +732,7 @@ picture > source { display: none; }
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--media-cover);
-  margin-top: var(--gap-cover-media);
+  margin-top: var(--gap-block);
   border-radius: var(--radius-case);
   background: var(--surface-panel);
 }
@@ -765,7 +745,7 @@ picture > source { display: none; }
   object-position: var(--media-focus);
   border-radius: 0;
 }
-.kc-passport { margin: var(--gap-cover-passport) 0 0; }
+.kc-passport { margin: var(--gap-block) 0 0; }
 .kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
 .kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
 .kc-passport-label {
@@ -832,11 +812,11 @@ picture > source { display: none; }
 
 /* base/blocks/next-cards/style.css */
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
-   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-next (24).
+   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-case, surface-panel under it), the tags on it inset-plate from the corner
    (label on a white plate, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
-   gap-title (16) lower, the description (body, text-muted) gap-card (8) lower. Under the cards gap-page-end (80) to the end of the page. */
+   gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-page-end (80) to the end of the page. */
 .kc-next { padding-bottom: var(--gap-page-end); }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
@@ -851,7 +831,7 @@ picture > source { display: none; }
   display: grid;
   grid-template-columns: subgrid;
   row-gap: var(--gap-block);
-  margin: var(--gap-next) 0 0;
+  margin: var(--gap-list) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -879,7 +859,7 @@ picture > source { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: var(--gap-tags);
+  gap: var(--gap-tight);
   overflow: hidden;
   max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner));
 }
@@ -903,7 +883,7 @@ picture > source { display: none; }
 }
 .kc-next-desc {
   display: block;
-  margin-top: var(--gap-card);
+  margin-top: var(--gap-tight);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   text-transform: var(--type-body-case);
@@ -1017,7 +997,7 @@ picture > source { display: none; }
 
 /* base/blocks/stat-bars/style.css */
 /* Bars (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390; docs/catalog-vs-lab.md No 67): the text lane;
-   title in the subheading role → bars gap-list, bar ↔ bar gap-panel. A bar: the label (body text-muted) and the value at the end
+   title in the subheading role → bars gap-list, bar ↔ bar the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4). A bar: the label (body text-muted) and the value at the end
    of the row (role stat, Figtree 16/22 600), the bar gap-tight under them: media-bar high, grey (surface-panel), radius-case;
    the reference bar bar-base, the result bar-accent to the min and bar-accent-soft from the min to the max. */
 .kc-bars { grid-column: var(--grid-lane-text); }
@@ -1029,12 +1009,12 @@ picture > source { display: none; }
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }
-.kc-bars-list { display: grid; row-gap: var(--gap-panel); margin: var(--gap-list) 0 0; padding: 0; list-style: none; }
+.kc-bars-list { display: grid; row-gap: var(--grid-gutter); margin: var(--gap-list) 0 0; padding: 0; list-style: none; }
 .kc-bar {
   display: grid;
   grid-template-columns: var(--grid-track) auto;
   grid-template-areas: "label value" "bar bar";
-  column-gap: var(--gap-panel);
+  column-gap: var(--grid-gutter);
   align-items: baseline;
 }
 .kc-bar-label {
@@ -1087,7 +1067,7 @@ picture > source { display: none; }
 
 /* base/blocks/stat-grid/style.css */
 /* Figures (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the text lane; title (subheading) → paragraph
-   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate gap-panel; an odd last
+   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4); an odd last
    figure takes the whole row. A plate: surface-panel, radius-case, inset-panel inside; the value in the chapter role at its figure
    weight 700 (28/34 from 630, 24/1.2 below), the label gap-title under it (body, text-default). */
 .kc-figures { grid-column: var(--grid-lane-text); }
@@ -1110,7 +1090,7 @@ picture > source { display: none; }
 .kc-figures-list {
   display: grid;
   grid-template-columns: var(--grid-track);
-  gap: var(--gap-panel);
+  gap: var(--grid-gutter);
   margin: var(--gap-list) 0 0;
   padding: 0;
   list-style: none;
@@ -1355,8 +1335,7 @@ picture > source { display: none; }
    a block never sets its own top distance. Text is trimmed to cap height and baseline, so the number is the distance by eye. */
 .kc-gap-title { margin-top: var(--gap-title); }
 .kc-gap-list { margin-top: var(--gap-list); }
-.kc-gap-group { margin-top: var(--gap-group); }
-.kc-gap-photo { margin-top: var(--gap-photo); }
+.kc-gap-grid-gutter { margin-top: var(--grid-gutter); }   /* photo block → photo block: the gutter, as frame ↔ frame inside a block (Kamila 15-12, 4.6б P6) */
 .kc-gap-block { margin-top: var(--gap-block); }
 .kc-gap-section { margin-top: var(--gap-section); }
 .kc-gap-chapter { margin-top: var(--gap-chapter); }
@@ -1391,7 +1370,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   grid-template-columns: var(--grid-nav-pill);
   align-items: center;
   column-gap: var(--gap-nav);
-  padding: var(--inset-pill-y) var(--inset-pill-x);
+  padding: var(--gap-inner) var(--inset-pill-x);
   border-radius: var(--radius-case);
   background: var(--nav-pill-light);
   color: var(--text-default);
@@ -1407,7 +1386,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   justify-content: center;
   min-block-size: var(--media-tap);
   min-inline-size: var(--media-tap);
-  padding-inline: var(--inset-nav-link);
+  padding-inline: var(--inset-control);
   border-radius: var(--radius-case);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
@@ -1488,7 +1467,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   block-size: var(--media-dock-tab);
   min-inline-size: var(--media-dock-tab-min);
   margin: 0;
-  padding: 0 var(--inset-dock-tab);
+  padding: 0 var(--inset-control);
   border: 0;
   border-start-start-radius: var(--radius-case);
   border-start-end-radius: var(--radius-case);

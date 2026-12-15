@@ -1,5 +1,5 @@
 /* Figures (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the text lane; title (subheading) → paragraph
-   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate gap-panel; an odd last
+   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4); an odd last
    figure takes the whole row. A plate: surface-panel, radius-case, inset-panel inside; the value in the chapter role at its figure
    weight 700 (28/34 from 630, 24/1.2 below), the label gap-title under it (body, text-default). */
 .kc-figures { grid-column: var(--grid-lane-text); }
@@ -22,7 +22,7 @@
 .kc-figures-list {
   display: grid;
   grid-template-columns: var(--grid-track);
-  gap: var(--gap-panel);
+  gap: var(--grid-gutter);
   margin: var(--gap-list) 0 0;
   padding: 0;
   list-style: none;

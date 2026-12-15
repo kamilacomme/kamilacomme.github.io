@@ -1,9 +1,9 @@
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
-   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-next (24).
+   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-case, surface-panel under it), the tags on it inset-plate from the corner
    (label on a white plate, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
-   gap-title (16) lower, the description (body, text-muted) gap-card (8) lower. Under the cards gap-page-end (80) to the end of the page. */
+   gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-page-end (80) to the end of the page. */
 .kc-next { padding-bottom: var(--gap-page-end); }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
@@ -18,7 +18,7 @@
   display: grid;
   grid-template-columns: subgrid;
   row-gap: var(--gap-block);
-  margin: var(--gap-next) 0 0;
+  margin: var(--gap-list) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -46,7 +46,7 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: var(--gap-tags);
+  gap: var(--gap-tight);
   overflow: hidden;
   max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner));
 }
@@ -70,7 +70,7 @@
 }
 .kc-next-desc {
   display: block;
-  margin-top: var(--gap-card);
+  margin-top: var(--gap-tight);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   text-transform: var(--type-body-case);

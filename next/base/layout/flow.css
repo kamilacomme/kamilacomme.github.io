@@ -2,8 +2,7 @@
    a block never sets its own top distance. Text is trimmed to cap height and baseline, so the number is the distance by eye. */
 .kc-gap-title { margin-top: var(--gap-title); }
 .kc-gap-list { margin-top: var(--gap-list); }
-.kc-gap-group { margin-top: var(--gap-group); }
-.kc-gap-photo { margin-top: var(--gap-photo); }
+.kc-gap-grid-gutter { margin-top: var(--grid-gutter); }   /* photo block → photo block: the gutter, as frame ↔ frame inside a block (Kamila 15-12, 4.6б P6) */
 .kc-gap-block { margin-top: var(--gap-block); }
 .kc-gap-section { margin-top: var(--gap-section); }
 .kc-gap-chapter { margin-top: var(--gap-chapter); }

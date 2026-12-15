@@ -27,7 +27,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   grid-template-columns: var(--grid-nav-pill);
   align-items: center;
   column-gap: var(--gap-nav);
-  padding: var(--inset-pill-y) var(--inset-pill-x);
+  padding: var(--gap-inner) var(--inset-pill-x);
   border-radius: var(--radius-case);
   background: var(--nav-pill-light);
   color: var(--text-default);
@@ -43,7 +43,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   justify-content: center;
   min-block-size: var(--media-tap);
   min-inline-size: var(--media-tap);
-  padding-inline: var(--inset-nav-link);
+  padding-inline: var(--inset-control);
   border-radius: var(--radius-case);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
@@ -124,7 +124,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   block-size: var(--media-dock-tab);
   min-inline-size: var(--media-dock-tab-min);
   margin: 0;
-  padding: 0 var(--inset-dock-tab);
+  padding: 0 var(--inset-control);
   border: 0;
   border-start-start-radius: var(--radius-case);
   border-start-end-radius: var(--radius-case);

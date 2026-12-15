@@ -1,6 +1,6 @@
 /* Episodes of AI (step 4.3г; lab a74be87, variant 2, measured 14-12 on 1920…390).
    Tabs: number (caption) over the title (ui), 4 under the number, the grey line 8 under the text; the chosen tab in the default colour
-   with the dark line (line-active, 1 px as in the catalogue; the lab 2 px, docs/catalog-vs-lab.md No 35), the others muted; 4 in a row from 1000, 2 × 2 below (16 between rows, the gutter between columns). Tabs → episode 32.
+   with the dark line (line-active, 1 px as in the catalogue; the lab 2 px, docs/catalog-vs-lab.md No 35), the others muted; 4 in a row from 1000, 2 × 2 below (the gutter between rows and columns; Kamila 15-12, 4.6б P4). Tabs → episode 32.
    Episode from 1000: text in columns 1–4 (as high as the frames, the row «Prompt» at its bottom), frames in 5–12;
    below 1000 on the text lane, text then frames 32 lower, on every screen (one order, Kamila 14-12, No 37; the lab puts the frames first below 500).
    Text: label → line 16, note → note 32, notes → row «Prompt» 32. Frames: «Avant» and «Après» side by side from 500
@@ -14,7 +14,7 @@
   grid-column: var(--grid-lane-media);
   display: grid;
   grid-template-columns: var(--grid-ai-tabs);
-  gap: var(--gap-tabs) var(--grid-gutter);
+  gap: var(--grid-gutter);
 }
 .kc-episode-tab {
   display: flex;
@@ -22,7 +22,7 @@
   align-items: flex-start;
   gap: var(--gap-inner);
   margin: 0;
-  padding: 0 0 var(--inset-tab);
+  padding: 0 0 var(--gap-tight);
   border: 0;
   border-block-end: var(--line-width) solid var(--line-subtle);
   background: transparent;

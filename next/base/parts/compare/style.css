@@ -71,8 +71,8 @@
 .kc-compare-layer .kc-frame { display: block; width: var(--media-fill); height: auto; }
 .kc-compare-tag {
   position: absolute;
-  inset-block-start: var(--inset-tag);
-  inset-inline-start: var(--inset-tag);
+  inset-block-start: var(--inset-plate);
+  inset-inline-start: var(--inset-plate);
   margin: 0;
   padding: var(--gap-inner) var(--gap-inner-x);
   border-radius: var(--radius-case);
@@ -82,7 +82,7 @@
   letter-spacing: var(--type-label-tracking);
   text-transform: var(--type-label-case);
 }
-.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-plate); }
 .kc-compare-layer.kc-tone-light .kc-compare-tag {
   background: color-mix(in srgb, var(--plate-on-light-soft) var(--media-plate-soft), var(--plate-on-light));
   color: var(--text-on-dark);

@@ -1,5 +1,5 @@
 {
-  "_note": "Distance between two neighbouring blocks, by their types (Kamila 13-12, step 4.3a, question 7; docs/rebuild-step-4.3a-proposals.md, section 6). Rules are read from top to bottom, the first that fits wins. «*» is any block, «@name» a group below. «chapter-title» is the title of a chapter, «next» the block «Continuer à explorer». The gap is a role of tokens.json; flow.css turns it into margin-top of the lower block. The data never names a distance.",
+  "_note": "Distance between two neighbouring blocks, by their types (Kamila 13-12, step 4.3a, question 7; docs/rebuild-step-4.3a-proposals.md, section 6). Rules are read from top to bottom, the first that fits wins. «*» is any block, «@name» a group below. «chapter-title» is the title of a chapter, «next» the block «Continuer à explorer». The gap is a space role of tokens.json (or the grid gutter); flow.css turns it into margin-top of the lower block. The data never names a distance.",
   "groups": {
     "photo": ["image-full", "image-pair", "image-row-3", "sequence"],
     "titled": ["subheading", "quote", "prompt-anatomy", "title-table", "stat-grid", "lead"]
@@ -12,9 +12,8 @@
     { "n": 5, "from": "chapter-title", "to": "subheading", "gap": "gap-list", "what": "title of a chapter without intro → subheading" },
     { "n": 6, "from": "subheading", "to": ["text", "code-box"], "gap": "gap-title", "what": "subheading → its text or code" },
     { "n": 7, "from": ["chapter-intro", "text"], "to": "callout", "gap": "gap-list", "what": "intro or text → callout" },
-    { "n": 8, "from": "chapter-intro", "to": "two-columns", "gap": "gap-group", "what": "intro → table of pairs" },
-    { "n": 9, "from": "@photo", "to": "@photo", "gap": "gap-photo", "what": "photo → photo, in any order" },
-    { "n": 10, "from": "chapter-intro", "to": "*", "gap": "gap-block", "what": "intro → any other first block (even a subheading, rule P7)" },
+    { "n": 9, "from": "@photo", "to": "@photo", "gap": "grid-gutter", "what": "photo → photo, in any order: the gutter, as frame ↔ frame inside a block (Kamila 15-12, 4.6б P6; was gap-photo 24)" },
+    { "n": 10, "from": "chapter-intro", "to": "*", "gap": "gap-block", "what": "intro → any other first block (even a subheading, rule P7; also the table of pairs: Kamila 15-12, 4.6б P8, rule 8 gap-group 48 removed)" },
     { "n": 11, "from": "*", "to": "@titled", "gap": "gap-section", "what": "any block → block with its own title or large text" },
     { "n": 12, "from": "*", "to": "*", "gap": "gap-block", "what": "every other pair: block → block" }
   ]

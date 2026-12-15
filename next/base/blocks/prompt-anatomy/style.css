@@ -1,14 +1,14 @@
 /* Anatomy of a prompt (step 4.3г; lab a74be87, measured 14-12 on 1920…390).
-   Text: title (subheading) → line 16 → table 32 → row «Prompt complet» 24 (from 1080 at the bottom of the column).
+   Text: title (subheading) → line 16 → table 32 → row «Prompt complet» 32, gap-list, as in the AI episodes (from 1080 at the bottom of the column; Kamila 15-12, 4.6б P2).
    Table: name 112 muted, value default, 16 between; rows 16 · line · 16; below 500 the value under the name (16).
-   Photo 4:5 with its plate (label on white, 16 from the corner, 8 below 500).
+   Photo 4:5 with its plate (label on white, inset-plate from the corner: 16, 8 below 500).
    From 1080 text left, photo right, the columns by the height of the window (rule of the catalogue, Kamila 14-12):
-   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo the gutter + 32 lower (56 from 500, 48 below), as in the lab. */
+   6/6, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window). Below 1080 text, then photo 32 lower on every width (gap-stack, as the video and the AI episodes; Kamila 15-12, 4.6б P1:
+   the lab added the gutter to the 32, 56 from 500 and 48 below). */
 .kc-anatomy {
   grid-column: var(--grid-lane-media);
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: var(--grid-gutter);      /* stacked: text → photo = gutter + 32 (56 from 500, 48 below), as in the lab */
   align-items: start;
 }
 .kc-anatomy-copy {
@@ -32,7 +32,7 @@
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
-.kc-anatomy-rows { margin: var(--gap-list) 0 var(--gap-action); }
+.kc-anatomy-rows { margin: var(--gap-list) 0 var(--gap-list); }
 .kc-anatomy-row + .kc-anatomy-row {
   margin-top: var(--gap-row);
   padding-top: var(--gap-row);

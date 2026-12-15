@@ -210,5 +210,31 @@ console.log(`alt texts: ${pictures} pictures of the data checked in FR and EN`);
   }
   console.log(`projects.json: ${bad === before ? 'OK' : 'FAILED'} (${Object.keys(P).length - 1} projects)`);
 }
+// Words the site never uses (rules of the texts of Kamila; AGENTS.md rule 19; repeated by Kamila 15-12, step 4.6б): no
+// alternance or internship at Greenly, no student project, nothing «by reconstruction», never «the vine» in Jane. The same list as
+// FORBIDDEN_WORDS of the old content (scripts/content/case-data.mjs), which reads only content/: the new texts of next/content were
+// not checked by it (found 15-12). Every string of the case files, projects.json and site.json, in every language.
+{
+  const before = bad;
+  const { FORBIDDEN_WORDS } = await import('../../scripts/content/case-data.mjs');
+  const EXTRA = /\bstagiaire|\ben stage\b|\binternship|\bintern\b|\bschool project|projet (scolaire|d’école|d'école)|\bfictif|\bfictional/i;   // internship and student work, not in the old list
+  const NEVER = { jane: /\bthe\s+vine\b|\bvine\b/i };
+  const strings = (x, at, out) => {
+    if (typeof x === 'string') out.push([at, x]);
+    else if (Array.isArray(x)) x.forEach((v, i) => strings(v, `${at}[${i}]`, out));
+    else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (!k.startsWith('_')) strings(v, at ? `${at}.${k}` : k, out);
+    return out;
+  };
+  const files = [...ids.map((id) => [id, `next/content/cases/${id}.json`]), ['projects.json', 'next/content/projects.json'], ['site.json', 'next/content/site.json']];
+  let n = 0;
+  for (const [id, f] of files) {
+    for (const [at, v] of strings(JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), '', [])) {
+      n++;
+      const hit = v.match(FORBIDDEN_WORDS) || v.match(EXTRA) || (NEVER[id] && v.match(NEVER[id]));
+      if (hit) fail(id, `${at}: forbidden word «${hit[0]}» (rules of the texts: no alternance, internship, student project, reconstruction; Jane never «the vine»)`);
+    }
+  }
+  console.log(`forbidden words: ${bad === before ? 'OK' : 'FAILED'} (${n} strings)`);
+}
 console.log(bad === 0 ? 'OK: 0 problems' : `PROBLEMS: ${bad}`);
 process.exit(bad === 0 ? 0 : 1);

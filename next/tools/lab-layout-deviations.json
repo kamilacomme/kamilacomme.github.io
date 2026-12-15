@@ -958,6 +958,278 @@
         "Collage face from the motion piece Inside out"
       ],
       "why": "15-12, Kamila (step 4.6б, site-content-rules 6): the alt text of the cover picture of Motion does not start with «Image»; the lab has «Image du motion Inside out…» / «Image from the motion piece Inside out…». docs/catalog-vs-lab.md No 89."
+    },
+    {
+      "n": 91,
+      "cases": [
+        "jane"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "action"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P2): table of the anatomy → row «Prompt complet» 32 (gap-list, as in the AI episodes) instead of the lab's 24 below 1080 (+8); from 1080 the row stands at the bottom of the column, unchanged. docs/catalog-vs-lab.md No 91."
+    },
+    {
+      "n": 92,
+      "cases": [
+        "jane",
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "tag"
+      ],
+      "props": [
+        "x",
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P3): the plates «Avant» / «Après» of the curtain take inset-plate like every plate on a frame: 16 from the corner from 500 (lab 8), 8 below 500 (unchanged). docs/catalog-vs-lab.md No 92."
+    },
+    {
+      "n": 93,
+      "cases": [
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "bar-label"
+      ],
+      "props": [
+        "width",
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P4): bar ↔ bar and label ↔ figure of stat-bars take the gutter, 16 below 500 (lab 24); from 500 24, unchanged. docs/catalog-vs-lab.md No 93."
+    },
+    {
+      "n": 93,
+      "cases": [
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "figure-value"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P4 and P5): below 500 the figure panels of stat-grid stand the gutter 16 apart (lab 24) and their padding is 16 (lab 24): text → first panel −8, panel → panel −24. docs/catalog-vs-lab.md No 93, 94."
+    },
+    {
+      "n": 94,
+      "cases": [
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "code",
+        "figure-value",
+        "figure-label"
+      ],
+      "props": [
+        "x",
+        "width",
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P5): padding of a grey plate (code box, figure panel) is inset-panel, 16 below 500 (lab 24); from 500 24, unchanged. The text inside starts 8 further left and is 16 wider. docs/catalog-vs-lab.md No 94."
+    },
+    {
+      "n": 94,
+      "cases": [
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "subheading",
+        "chapter-title",
+        "caption"
+      ],
+      "props": [
+        "distance"
+      ],
+      "match": [
+        "Exemple de prompt de refonte",
+        "Example of a redesign prompt",
+        "05",
+        "Extrait du script",
+        "Excerpt of the export",
+        "Transmission",
+        "Handing over"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P5): follows from the padding of the grey plate 16 below 500 (lab 24): the element after a code box or the figure panels is measured from the text inside the plate, 8 closer. docs/catalog-vs-lab.md No 94."
+    },
+    {
+      "n": 95,
+      "cases": [
+        "jane"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "img"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P6): photo block ↔ photo block is the gutter, 16 below 500 (lab 24), as frame ↔ frame inside a block; from 500 24, unchanged. docs/catalog-vs-lab.md No 95."
+    },
+    {
+      "n": 96,
+      "cases": [
+        "jane",
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744"
+      ],
+      "kinds": [
+        "cover-media"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P7): description of the cover → its loop is the step of a block, 64 from 630 (lab 48); the lab of Motion already had 64 here. docs/catalog-vs-lab.md No 96."
+    },
+    {
+      "n": 96,
+      "cases": [
+        "jane",
+        "greenly",
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "passport-label"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P7): loop of the cover → passport is the step of a block, 48 below 630 (lab 64 on every screen); from 630 64, unchanged. docs/catalog-vs-lab.md No 96."
+    },
+    {
+      "n": 97,
+      "cases": [
+        "greenly"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744"
+      ],
+      "kinds": [
+        "columns-label"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P8): chapter intro → table of pairs is the step after any intro, 64 from 630 (lab 48 on every screen; rule 8 of pairs.json and the role gap-group removed). docs/catalog-vs-lab.md No 97."
+    },
+    {
+      "n": 98,
+      "cases": [
+        "jane",
+        "greenly",
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "next-media"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on step 4.6б (P9): «Continuer à explorer.» → cards 32 (gap-list, title → grid) instead of the lab's 24. On 390 the same distance is covered by No 6 (it matches first). docs/catalog-vs-lab.md No 98."
     }
   ]
 }

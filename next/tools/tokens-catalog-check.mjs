@@ -21,7 +21,7 @@ for(const [n,v] of Object.entries(cmap)){
   if(v.startsWith('{')){eq(cmap[v.slice(1,-1)],res(t.role.color[n].value),'colour '+n)}else eq(v,P.color[n].value,'colour '+n)}
 for(const s of cat.spacing.tokens){
   if(s.name.startsWith('space-')){const k=s.name.slice(6);if(gone(s.name,!!P.space[k]))continue;eq(s.value,P.space[k].value,s.name)}
-  else eq(s.value,at(t.role.space[s.name].value,'desktop'),s.name+' (≥1080)')}
+  else{if(gone(s.name,!!t.role.space[s.name]))continue;eq(s.value,at(t.role.space[s.name].value,'desktop'),s.name+' (≥1080)')}}
 for(const r of cat.radius.tokens){const k={radius:'case','radius-ticket':'ticket','radius-round':'round'}[r.name];if(gone(r.name,!!t.role.radius[k]))continue;eq(r.value,res(t.role.radius[k].value),r.name)}
 for(const b of cat.breakpoints.tokens){const k=b.name.slice(3);eq(b.value,t.breakpoints[k].value,b.name)}
 eq('960px',res(t.role.grid.width.value.desktop),'grid-content-d');eq('32px',res(t.role.grid.margin.value.phone),'grid-margin-t');eq('16px',res(t.role.grid.margin.value.base),'grid-margin-p');eq('24px',res(t.role.grid.gutter.value.phone),'grid-gutter');

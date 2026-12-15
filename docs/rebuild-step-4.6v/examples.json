@@ -1,0 +1,598 @@
+[
+ {
+  "file": "01-hang-fr-390.jpg",
+  "key": "jane fr 390",
+  "text": "Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au‑delà des définitions figées.",
+  "sets": {
+   "A": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro avec",
+     "l’IA générative. La marque explore la féminité",
+     "au‑delà des définitions figées."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro",
+     "avec l’IA générative. La marque explore",
+     "la féminité au‑delà des définitions figées."
+    ]
+   },
+   "C": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro",
+     "avec l’IA générative. La marque explore",
+     "la féminité au‑delà des définitions figées."
+    ]
+   },
+   "D": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro",
+     "avec l’IA générative. La marque explore",
+     "la féminité au‑delà des définitions figées."
+    ]
+   }
+  }
+ },
+ {
+  "file": "02-hang-en-744.jpg",
+  "key": "greenly en 744",
+  "text": "On the reference deck, the kick‑off: 48 slides became more than 60, 52 subtitles harmonised, 12 lines removed and 72 icons moved onto one consistent set. On a simple 20-slide presentation, I go from 6 hours by hand to 1 to 1.5 hours with the workflow.",
+  "sets": {
+   "A": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 0,
+    "hang": 2,
+    "over": false,
+    "text": [
+     "On the reference deck, the kick‑off: 48 slides became more than 60,",
+     "52 subtitles harmonised, 12 lines removed and 72 icons moved onto",
+     "one consistent set. On a simple 20-slide presentation, I go from",
+     "6 hours by hand to 1 to 1.5 hours with the workflow."
+    ]
+   },
+   "B": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "On the reference deck, the kick‑off: 48 slides became more than 60,",
+     "52 subtitles harmonised, 12 lines removed and 72 icons moved",
+     "onto one consistent set. On a simple 20-slide presentation,",
+     "I go from 6 hours by hand to 1 to 1.5 hours with the workflow."
+    ]
+   },
+   "C": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "On the reference deck, the kick‑off: 48 slides became more than 60,",
+     "52 subtitles harmonised, 12 lines removed and 72 icons moved",
+     "onto one consistent set. On a simple 20-slide presentation,",
+     "I go from 6 hours by hand to 1 to 1.5 hours with the workflow."
+    ]
+   },
+   "D": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "On the reference deck, the kick‑off: 48 slides became more than 60,",
+     "52 subtitles harmonised, 12 lines removed and 72 icons moved",
+     "onto one consistent set. On a simple 20-slide presentation,",
+     "I go from 6 hours by hand to 1 to 1.5 hours with the workflow."
+    ]
+   }
+  }
+ },
+ {
+  "file": "03-end-chain-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "Ce qui manquait : le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire.",
+  "sets": {
+   "A": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide.",
+     "C’est ce que j’ai dû écrire."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide.",
+     "C’est ce que j’ai dû écrire."
+    ]
+   },
+   "C": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide.",
+     "C’est ce que j’ai dû écrire."
+    ]
+   },
+   "D": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide.",
+     "C’est ce que j’ai dû écrire."
+    ]
+   }
+  }
+ },
+ {
+  "file": "04-more-lines-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "C’est le projet qui a clos mon poste de Brand Designer chez Greenly (septembre 2024 – août 2026). J’avais 2 à 3 semaines pour construire un système que d’autres, y compris des non‑designers, puissent reprendre : des règles écrites, des blocs de mise en page prêts à l’emploi et un mode d’emploi documenté pour toute l’équipe.",
+  "sets": {
+   "A": {
+    "lines": 5,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "C’est le projet qui a clos mon poste de Brand Designer chez Greenly",
+     "(septembre 2024 – août 2026). J’avais 2 à 3 semaines pour",
+     "construire un système que d’autres, y compris des non‑designers,",
+     "puissent reprendre : des règles écrites, des blocs de mise en page",
+     "prêts à l’emploi et un mode d’emploi documenté pour toute l’équipe."
+    ]
+   },
+   "B": {
+    "lines": 6,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "C’est le projet qui a clos mon poste de Brand Designer chez Greenly",
+     "(septembre 2024 – août 2026). J’avais 2 à 3 semaines",
+     "pour construire un système que d’autres, y compris",
+     "des non‑designers, puissent reprendre : des règles écrites,",
+     "des blocs de mise en page prêts à l’emploi et un mode d’emploi",
+     "documenté pour toute l’équipe."
+    ]
+   },
+   "C": {
+    "lines": 6,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "C’est le projet qui a clos mon poste de Brand Designer chez Greenly",
+     "(septembre 2024 – août 2026). J’avais 2 à 3 semaines",
+     "pour construire un système que d’autres, y compris",
+     "des non‑designers, puissent reprendre : des règles écrites,",
+     "des blocs de mise en page prêts à l’emploi et un mode d’emploi",
+     "documenté pour toute l’équipe."
+    ]
+   },
+   "D": {
+    "lines": 6,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "C’est le projet qui a clos mon poste de Brand Designer chez Greenly",
+     "(septembre 2024 – août 2026). J’avais 2 à 3 semaines",
+     "pour construire un système que d’autres, y compris",
+     "des non‑designers, puissent reprendre : des règles écrites,",
+     "des blocs de mise en page prêts à l’emploi et un mode d’emploi",
+     "documenté pour toute l’équipe."
+    ]
+   }
+  }
+ },
+ {
+  "file": "05-more-lines-en-1440.jpg",
+  "key": "greenly en 1440",
+  "text": "I compare each table and each chart that was rebuilt with its source before I approve it.",
+  "sets": {
+   "A": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "I compare each table and each chart that was",
+     "rebuilt with its source before I approve it."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "I compare each table and each chart",
+     "that was rebuilt with its source",
+     "before I approve it."
+    ]
+   },
+   "C": {
+    "lines": 3,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "I compare each table and each chart",
+     "that was rebuilt with its source",
+     "before I approve it."
+    ]
+   },
+   "D": {
+    "lines": 3,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "I compare each table and each chart",
+     "that was rebuilt with its source",
+     "before I approve it."
+    ]
+   }
+  }
+ },
+ {
+  "file": "06-title-fr-390.jpg",
+  "key": "greenly fr 390",
+  "text": "Comment je peux automatiser vos processus",
+  "sets": {
+   "A": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Comment je peux",
+     "automatiser vos processus"
+    ]
+   },
+   "B": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Comment je peux",
+     "automatiser vos processus"
+    ]
+   },
+   "C": {
+    "lines": 1,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": true,
+    "text": [
+     "Comment je peux automatiser vos processus"
+    ]
+   },
+   "D": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Comment je peux automatiser",
+     "vos processus"
+    ]
+   }
+  }
+ },
+ {
+  "file": "07-tour-de-parole-fr-390.jpg",
+  "key": "motion fr 390",
+  "text": "Animation de l’interface de l’application Tour de parole : parcours, blocs d’exercices et transitions, en 1 min 14.",
+  "sets": {
+   "A": {
+    "lines": 3,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Animation de l’interface de l’application Tour",
+     "de parole : parcours, blocs d’exercices et transitions,",
+     "en 1 min 14."
+    ]
+   },
+   "A+fine": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Animation de l’interface de l’application Tour de parole :",
+     "parcours, blocs d’exercices et transitions, en 1 min 14."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Animation de l’interface de l’application Tour",
+     "de parole : parcours, blocs d’exercices et transitions,",
+     "en 1 min 14."
+    ]
+   },
+   "B+fine": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Animation de l’interface de l’application Tour de parole :",
+     "parcours, blocs d’exercices et transitions, en 1 min 14."
+    ]
+   }
+  }
+ },
+ {
+  "file": "08-two-square-loops-en-390.jpg",
+  "key": "motion en 390",
+  "text": "Two square loops: one product, one idea, understood within the first seconds. They run without sound, so they read at a glance in a feed or on a product page.",
+  "sets": {
+   "A": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound,",
+     "so they read at a glance in a feed",
+     "or on a product page."
+    ]
+   },
+   "B": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound,",
+     "so they read at a glance in a feed",
+     "or on a product page."
+    ]
+   },
+   "C": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound,",
+     "so they read at a glance in a feed",
+     "or on a product page."
+    ]
+   },
+   "D": {
+    "lines": 4,
+    "lab": 4,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound,",
+     "so they read at a glance in a feed or on a product",
+     "page."
+    ]
+   }
+  }
+ },
+ {
+  "file": "09-quote-en-1440.jpg",
+  "key": "jane en 1440",
+  "text": "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock‑contact zones.",
+  "sets": {
+   "A": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two",
+     "rock‑contact zones."
+    ]
+   },
+   "B": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock‑contact",
+     "zones."
+    ]
+   },
+   "C": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock‑contact",
+     "zones."
+    ]
+   },
+   "D": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock‑contact",
+     "zones."
+    ]
+   }
+  }
+ },
+ {
+  "file": "10-light-fix-fr-390.jpg",
+  "key": "jane fr 390",
+  "text": "Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au‑delà des définitions figées.",
+  "sets": {
+   "A": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro avec",
+     "l’IA générative. La marque explore la féminité",
+     "au‑delà des définitions figées."
+    ]
+   },
+   "L": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro",
+     "avec l’IA générative. La marque explore",
+     "la féminité au‑delà des définitions figées."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Logo, identité et visuels, imaginés de zéro",
+     "avec l’IA générative. La marque explore",
+     "la féminité au‑delà des définitions figées."
+    ]
+   }
+  }
+ },
+ {
+  "file": "11-light-cost-fr-1440.jpg",
+  "key": "greenly fr 1440",
+  "text": "Une présentation Google Slides à la charte, dont on peut modifier le texte sans toucher au design.",
+  "sets": {
+   "A": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 1,
+    "over": false,
+    "text": [
+     "Une présentation Google Slides à la charte,",
+     "dont on peut modifier le texte sans",
+     "toucher au design."
+    ]
+   },
+   "L": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Une présentation Google Slides à la charte,",
+     "dont on peut modifier le texte",
+     "sans toucher au design."
+    ]
+   },
+   "B": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "over": false,
+    "text": [
+     "Une présentation Google Slides à la charte,",
+     "dont on peut modifier le texte",
+     "sans toucher au design."
+    ]
+   }
+  }
+ }
+]

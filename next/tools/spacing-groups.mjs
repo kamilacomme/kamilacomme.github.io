@@ -8,7 +8,7 @@
 //   rhythm — text → frame, title → text (a pair of one element: its title, its text, its frame, its caption).
 // The navbar and the dock (chrome) float over the page: their paddings are listed as «interface», outside the checks.
 // The group is given to a place (CSS rule × property of the built pages), not to a role: one role can stand in two groups
-// (example: gap-section is the outer step before a titled block, and inside the block `video` the cell ↔ cell distance below 500).
+// (example: gap-block is the outer step between blocks, and inside the cards «Continuer» the card ↔ card distance).
 // Checks on 390, 500, 630, 744, 1080 (the widths of the table of 4.6б; 1080 = every width from 1080):
 //   1. the smallest outer distance is not smaller than the largest inner one (places where the rule is active on that width);
 //   2. in the rhythm one relation has one number.
@@ -45,8 +45,9 @@ const PLACES = [
   // rhythm: a pair of one element
   ['rhythm', 'заголовок → текст', 'gap-title', '.kc-gap-title'],
   ['rhythm', 'заголовок → текст', 'gap-cover-title', '.kc-cover-desc'],
-  ['rhythm', 'метка → название (теги обложки, номер главы)', 'gap-cover-tags', '.kc-cover-title'],
-  ['rhythm', 'метка → название (теги обложки, номер главы)', 'gap-tight', '.kc-chapter-num'],
+  // two relations, not one (Kamila 15-12, decision (3) on 3б): a group of plates → title 24; a small label (number of the chapter) → title 8
+  ['rhythm', 'группа плашек (теги обложки) → название', 'gap-cover-tags', '.kc-cover-title'],
+  ['rhythm', 'малая метка (номер главы) → название', 'gap-tight', '.kc-chapter-num'],
   ['rhythm', 'кадр → подпись', 'gap-tight', '.kc-caption'],
   ['rhythm', 'текст → кадр внутри блока', 'gap-stack', '.kc-anatomy-photo'],
   ['rhythm', 'текст → кадр внутри блока', 'gap-stack', '.kc-clip-tall'],
@@ -68,7 +69,9 @@ const PLACES = [
 
   ['rhythm', 'заголовок → текст', 'gap-title', '*'],
   // inner: inside a block
-  ['inner', 'видео ↔ видео столбиком (ниже 500)', 'gap-section', '.kc-clips--inline'],
+  // Kamila 15-12, decision (1) on 3б: below 500 each cell of the pair of tall videos is a block with its own subheading,
+  // so the 80 before it is the step before a titled block (outer), not a distance inside a block. Check 1 is not weakened.
+  ['outer', 'перед ячейкой пары видео с подзаголовком (столбиком, ниже 500)', 'gap-section', '.kc-clips--inline'],
   ['inner', 'карточка ↔ карточка «Continuer»', 'gap-block', '.kc-next-list'],
   ['inner', 'колонка ↔ колонка таблицы пар столбиком (ниже 740)', 'gap-block', '.kc-columns'],
   ['inner', 'пункт ↔ пункт без линий; заметка ↔ заметка; заметки → строка «Prompt»', 'gap-list', '*'],

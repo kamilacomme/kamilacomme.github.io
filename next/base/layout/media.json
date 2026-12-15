@@ -60,5 +60,35 @@
       ],
       "why": "14-12, step 4.4б (decision of Kamila 14-12: lighter loop for the phone, no visible loss): the tall loop of a cover (below 500) as WebM VP9 crf 36 instead of 32, same size of frame (720 × 1280; on a phone the frame is ~1070 device pixels wide, so the size stays). Jane: 913 → 661 KB (−28 %), SSIM to the source 0.964 → 0.961; crf 38 already a little smoother on the skin at ×1.6, crf 40 and 44 visibly. The MP4 stays crf 26: without visible loss (crf 27) it gains only 12 % (802 → 703 KB). Snapshots: docs/rebuild-step-4.4b/video-*.jpg. Any setting missing here comes from the rule above."
     }
+  },
+  "look": {
+    "toneLight": 0.5,
+    "toneWhy": "15-12, step 4.6 (decision of Kamila 14-12 on No 69): the colour of the plates «Avant / Après», the handle and the line of the curtain follows the brightness of the picture, measured by next/scripts/images.mjs on the source after its crop (mean relative luminance, sRGB, 0 black … 1 white). Over toneLight the picture is light: black plate with white text, black handle with a white icon, dark grey line; otherwise dark: white plate, white handle with a black icon, grey line. A plate follows its own picture; the handle and the line follow both pictures together (their mean). No field in the data.",
+    "edgeRing": 0.01,
+    "edgeLight": 0.85,
+    "edgeShare": 0.9,
+    "edgeWhy": "15-12, step 4.6 (decision of Kamila 14-12 on No 78): a picture whose edge is light gets the thin outline 1 px (role line-subtle, inside the frame), as in the lab (a74be87: 7 pictures of Greenly). Measured by next/scripts/images.mjs: in the ring of edgeRing of the width (at least 2 px) round the picture, at least edgeShare of the pixels have a luminance over edgeLight. Not in the curtain (as in the lab) and not in the window «Prompt» (No 38). No field in the data."
+  },
+  "clip": {
+    "width": 720,
+    "mp4": [
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-crf",
+      "29",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart"
+    ],
+    "audio": [
+      "-c:a",
+      "aac",
+      "-b:a",
+      "96k"
+    ],
+    "why": "15-12, step 4.6: the videos of the block video (Motion: two tall videos with sound, two square loops) are encoded from their sources by next/scripts/images.mjs, no file of the old site. One MP4 each (H.264 crf 29, preset slow; decision of Kamila on 4.6, 15-12: as light as the files of the old site when no difference is seen — crf 26 was 20–35 % heavier; crf 29 against crf 26: SSIM 0.993–0.997, no difference on the frames at the start and the middle, docs/rebuild-step-4.6/video-crf-*.jpg; No 87), never wider than 720 (the width of the files of the site: 720 × 1280 and 720 × 720); a wider source is scaled down. The variant inline keeps its sound (AAC 96 kb/s, as the files of the site), a loop has none. No WebM: a square loop in VP9 crf 32 came out larger than the MP4 (D-Lab 290 KB against 275 KB)."
   }
 }

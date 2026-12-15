@@ -15,7 +15,7 @@ export function render(b, ctx) {
 <ul class="kc-cover-tags" aria-label="${ui.tags}">${tags}</ul>
 <h1 class="kc-cover-title">${ctx.t(ctx.l(b.title))} <span class="kc-cover-line2">${ctx.t(ctx.l(b.titleLine2), { last: false })}</span></h1>
 <p class="kc-cover-desc">${ctx.t(ctx.l(b.description))}</p>
-<div class="kc-cover-media">${ctx.picture(slot, { desktop: 12, phone: 12, base: 4 }, { eager: true })}${b.loop ? ctx.video(b.loop, 'kc-cover-loop') : ''}</div>
+<div class="kc-cover-media">${ctx.picture(slot, { desktop: 12, phone: 12, base: 4 }, { eager: true, outline: false })}${b.loop ? ctx.video(b.loop, 'kc-cover-loop') : ''}</div>
 <dl class="kc-passport" aria-label="${ui.passport}">${rows}</dl>
 </header>`;
 }

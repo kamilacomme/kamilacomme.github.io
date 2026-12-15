@@ -13,14 +13,14 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { typeset } from './typography.mjs';
 import vm from 'node:vm';
-import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf } from './media.mjs';
+import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mjs';
 import * as chrome from '../base/chrome/render.mjs';   // navbar and dock of every page (step 4.3д)
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NEXT = path.resolve(here, '..');
 const BASE = path.join(NEXT, 'base');
 const OUT = path.join(NEXT, 'out');
-const CASES = ['jane', 'greenly'];            // cases built (4.3: Jane; 4.5: Greenly)
+const CASES = ['jane', 'greenly', 'motion'];  // cases built (4.3: Jane; 4.5: Greenly; 4.6: Motion)
 const LANGS = ['fr', 'en'];
 
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -115,8 +115,17 @@ function mediaOf(c, depth, usedFiles) {
   const srcset = (k) => get(k).widths.map((w) => `${file(k, w)} ${w}w`).join(', ');
   const fallback = (k) => { const ws = get(k).widths; return ws.filter((w) => w <= 1024).at(-1) ?? ws[0]; };
   const same = (a, b) => a && b && a.file + a.key === b.file + b.key;
+  // tone and edge of the source of a slot (images.mjs, media.json «look»; step 4.6, No 69 and 78)
+  const look = (slot) => (mf.own || {})[slot.by.base.file] || {};
+  // the tone of one or more pictures together: their mean luminance against media.json «look.toneLight»
+  const tone = (...s) => {
+    const ls = s.map((x) => look(x).luminance);
+    if (ls.some((x) => typeof x !== 'number')) throw new Error(`${c.id}: no luminance of ${s.map((x) => x.by.base.file).join(', ')} in images.json: run node next/scripts/images.mjs ${c.id}`);
+    return ls.reduce((a, b) => a + b, 0) / ls.length > rules.look.toneLight ? 'light' : 'dark';
+  };
   return {
     slots: (b) => slotsOf(b, sources, ownRatio),
+    look, tone,
     // opts.row: the slots of one row of a series; the image of a phone gets a width and height scaled to one height,
     // so the row shares out its width by proportion (sequence/style.css).
     picture(slot, spans, opts = {}) {
@@ -131,9 +140,11 @@ function mediaOf(c, depth, usedFiles) {
       const k = by.base.file + by.base.key, d = get(k);
       const [w, h] = opts.row ? [Math.round(1000 * d.width / d.height), 1000] : [d.width, d.height];
       const tail = `sizes="${sizes}" width="${w}" height="${h}" alt="${attr(slot.img.altText)}"`;
-      if (!later) return `<picture>${out}<img class="kc-frame" src="${file(k, fallback(k))}" srcset="${srcset(k)}" ${tail} fetchpriority="high" decoding="async"></picture>`;   // the poster of the cover loads first (step 4.3г)
-      out += `<img class="kc-frame" src="${hold(w, h)}" data-src="${file(k, fallback(k))}" data-srcset="${srcset(k)}" ${tail} decoding="async">`;
-      return `<picture data-later>${out}</picture><noscript><img class="kc-frame" src="${file(k, fallback(k))}" width="${w}" height="${h}" alt="${attr(slot.img.altText)}" loading="lazy" decoding="async"></noscript>`;
+      // a picture with a light edge gets the thin outline (No 78), except where the caller says no (the curtain, the window «Prompt», the cover, the cards)
+      const cls = opts.outline !== false && look(slot).edge ? 'kc-frame kc-frame-edge' : 'kc-frame';
+      if (!later) return `<picture>${out}<img class="${cls}" src="${file(k, fallback(k))}" srcset="${srcset(k)}" ${tail} fetchpriority="high" decoding="async"></picture>`;   // the poster of the cover loads first (step 4.3г)
+      out += `<img class="${cls}" src="${hold(w, h)}" data-src="${file(k, fallback(k))}" data-srcset="${srcset(k)}" ${tail} decoding="async">`;
+      return `<picture data-later>${out}</picture><noscript><img class="${cls}" src="${file(k, fallback(k))}" width="${w}" height="${h}" alt="${attr(slot.img.altText)}" loading="lazy" decoding="async"></noscript>`;
     },
     // the loop of the cover (step 4.3г): no source in the markup; behavior.js of the block picks one file by the width of the window
     video(loop, cls) {
@@ -141,6 +152,13 @@ function mediaOf(c, depth, usedFiles) {
       if (d.format !== 'video' || get(loop.tall).format !== 'video') throw new Error(`${c.id}: the loop of the cover is not a video`);
       const urls = Object.entries(loop).flatMap(([k, name]) => VIDEO_TYPES.map(([e]) => { usedFiles.add(`${name}.${e}`); return `data-${k}-${e}="${up}${name}.${e}"`; }));
       return `<video class="${cls}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="${d.width}" height="${d.height}" data-wide-from="(min-width: ${grid.phone}px)" ${urls.join(' ')}></video>`;
+    },
+    // a video of the block video (step 4.6): one MP4 from images.mjs; opts.later: the file waits in data-src (a loop, behavior.js)
+    clip(name, attrs, opts = {}) {
+      const d = get(name);
+      if (d.format !== 'clip') throw new Error(`${c.id}: ${name} is not a video of the block video`);
+      usedFiles.add(name);
+      return `<video ${attrs} width="${d.width}" height="${d.height}" ${opts.later ? 'data-src' : 'src'}="${up}${name}"></video>`;
     },
     svg(id, alt, cls) {
       const d = get(id);
@@ -173,7 +191,9 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
     prev = type;
     return cls;
   };
-  const unnumbered = new Set(c.unnumbered || []);
+  // a chapter marked «unnumbered» in the data (Motion: the chapter of the cover, nothing under the cover) has no number and its
+  // title is for screen readers only, as in the lab (step 4.6)
+  const unnumbered = new Set(c.chapters.filter((ch) => ch.unnumbered).map((ch) => ch.id));
   const toc = [];                        // numbered chapters: the Sommaire of the dock, from 01
   for (const ch of c.chapters) {
     const html = [];
@@ -184,14 +204,14 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
       if (blocks[b.type]?.group && i > 0 && ch.blocks[i - 1].type === b.type && i !== head) return;   // rendered with the first of its group
       if (i === head) {
         used.add('chapter-title');
-        html.push(blocks['chapter-title'].render(ch, { lang, l, t, number, cls: place('chapter-title') }));
+        html.push(blocks['chapter-title'].render(ch, { lang, l, t, number, hidden: unnumbered.has(ch.id), cls: place('chapter-title') }));
       }
       const blk = blocks[b.type];
       if (!blk || b.type === 'chapter-title') { skipped[b.type] = (skipped[b.type] || 0) + 1; return; }
       used.add(b.type);
       let item = b;
       if (blk.group) { item = []; for (let j = i; j < ch.blocks.length && ch.blocks[j].type === b.type; j++) item.push(ch.blocks[j]); }
-      html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video }));
+      html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video, tone: media.tone, clip: media.clip }));
     });
     sections.push(`<section class="kc-chapter kc-grid" id="chapter-${ch.id}" aria-labelledby="chapter-${ch.id}-title">\n${html.join('\n')}\n</section>`);
   }

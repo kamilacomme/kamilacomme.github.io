@@ -111,6 +111,10 @@
   --bar-base: var(--p-color-blue-300);
   --bar-accent: var(--p-color-pink-600);
   --bar-accent-soft: var(--p-color-pink-300);
+  --plate-on-dark: var(--p-color-white);
+  --plate-on-light: var(--p-color-neutral-900);
+  --plate-on-dark-soft: var(--p-color-neutral-400);
+  --plate-on-light-soft: var(--p-color-neutral-800);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-case: var(--p-radius-4);
@@ -189,6 +193,8 @@
   --grid-nav-pill: auto minmax(0, 1fr);
   --grid-sommaire: 32px minmax(0, 1fr);
   --grid-card: 1 / -1;
+  --grid-lane-clips: 1 / -1;
+  --grid-clip-cell: span 3;
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -216,6 +222,14 @@
   --media-defer-ahead: 100% 0px;
   --media-track-dot: var(--p-space-2);
   --media-bar: var(--p-space-6);
+  --media-plate-soft: 0%;
+  --media-edge-offset: calc(-1 * var(--line-width));
+  --media-video-link: 16 / 9;
+  --media-video-inline: 9 / 16;
+  --media-video-loop: 1 / 1;
+  --media-play: var(--p-space-8);
+  --media-hidden: var(--p-line-thin);
+  --media-hidden-clip: inset(50%);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --focus-width: var(--p-focus-width);
@@ -394,6 +408,7 @@
     --gap-dock-tab: var(--p-space-1);
     --grid-lane-text: 3 / 11;
     --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
+    --grid-lane-clips: 3 / 11;
     --media-nav-action: 44px;
     --media-dock-tab: 44px;
     --media-dock-tab-min: var(--p-space-8);

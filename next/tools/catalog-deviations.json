@@ -1,6 +1,7 @@
 {
   "_note": "Tokens of «tokens каталог 12-12.json» that the base does not carry, approved by Kamila (13-12, answers to step 4.2: «удалить из базы всё, что не использует ни один из трёх кейсов; для главной вернутся на этапе 6»). tokens-catalog-check.mjs skips exactly these; an entry that is back in tokens.json is an error (stale). Checked in the lab (a74be87, 3 cases, 1440 and 393, computed styles of visible elements): none of them is used by a case, except neutral-700 on the two footer links, and cases have no footer (plan, decision 1). Since 13-12 (rule of Kamila, step 4.3a): every token that differs from the catalogue — removed or added — is listed here with date, reason and decision, and the same note stands in its usage in tokens.json. tokens-catalog-check.mjs fails on a space, colour or radius token of tokens.json that is neither in the catalogue nor in «added», and on an «added» entry that is not in tokens.json (stale). «changed»: values of the catalogue that Kamila changed (key = the comparison of tokens-catalog-check.mjs), with the catalogue value, ours, date, reason and decision.",
   "removed": {
+    "space-5": "40 px, not used in the three cases (13-12); 15-12, decision of Kamila on 4.6 (No 82): the 40 of the lab between text and tall video became gap-stack 32, the catalogue was right",
     "neutral-300": "home page only (ticket panel)",
     "neutral-700": "only the footer links «Mentions légales», «Politique de confidentialité»; no footer on cases",
     "pink-200": "allowed panel, not used in the three cases",
@@ -11,7 +12,6 @@
     "surface-panel-blue": "allowed panel, not used in the three cases",
     "nav-pill-dark": "home page only",
     "radius-ticket": "home page only",
-    "space-5": "40 px, not used in the three cases",
     "space-12": "96 px. 13-12, decision of Kamila (4.3a, questions 2 and 4): above «Continuer à explorer» the chapter step (192 / 128) instead of the lab's 96 on desktop (reason: after the larger «Continuer à explorer» text 96 is too little); the 96 of the AI-episode grid is not visible in the lab and is not carried over; the 96 above the cover is 72 + gutter (nav-space). No role takes 96 any more."
   },
   "added": {
@@ -95,7 +95,19 @@
     "blue-300": "primitive color \"#b0e5fd\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): light blue of the reference bar (stat-bars); the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
     "bar-base": "role color \"{color.blue-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the reference bar (every bar but the last) = blue-300; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67.",
     "bar-accent": "role color \"{color.pink-600}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar (the result) up to its lower figure = pink-600. docs/catalog-vs-lab.md No 67.",
-    "bar-accent-soft": "role color \"{color.pink-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar from its lower to its upper figure = pink-300. docs/catalog-vs-lab.md No 67."
+    "bar-accent-soft": "role color \"{color.pink-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar from its lower to its upper figure = pink-300. docs/catalog-vs-lab.md No 67.",
+    "plate-on-dark": "role, {color.white}. 15-12, step 4.6, decision of Kamila 14-12 on No 69: plate and handle of the curtain on a dark picture (tone measured by images.mjs). docs/catalog-vs-lab.md No 79.",
+    "plate-on-light": "role, {color.neutral-900}. 15-12, step 4.6, same decision: plate and handle of the curtain on a light picture, as in the lab. docs/catalog-vs-lab.md No 79.",
+    "plate-on-dark-soft": "role, {color.neutral-400}. 15-12, step 4.6, same decision: the line of the curtain on a dark picture; variant B of the plate. docs/catalog-vs-lab.md No 79.",
+    "plate-on-light-soft": "role, {color.neutral-800}. 15-12, step 4.6, same decision: the line of the curtain on a light picture, as in the lab; variant B of the plate. docs/catalog-vs-lab.md No 79.",
+    "media-plate-soft": "role, 0%. 15-12, step 4.6, same decision: one token switches the plates of the curtain between variant A (0%, as in the lab) and B (100%). Waiting for Kamila. docs/catalog-vs-lab.md No 79.",
+    "media-edge-offset": "role, calc(-1 * var(--line-width)). 15-12, step 4.6, decision of Kamila 14-12 on No 78: the thin outline of a picture with a light edge lies inside the frame, as in the lab (outline-offset -1px). docs/catalog-vs-lab.md No 80.",
+    "media-video-link": "role, 16 / 9. 15-12, step 4.6: frame of a video link (block video, variant link), as in the lab; was the field ratio of the JSON. docs/catalog-vs-lab.md No 81.",
+    "media-video-inline": "role, 9 / 16. 15-12, step 4.6: frame of a tall video with sound (variant inline), as in the lab. docs/catalog-vs-lab.md No 81.",
+    "media-video-loop": "role, 1 / 1. 15-12, step 4.6: frame of a square loop (variant loop), as in the lab. docs/catalog-vs-lab.md No 81.",
+    "media-play": "role, {space.8} 64. 15-12, step 4.6: the white disc with the play mark on a video link, as in the lab. docs/catalog-vs-lab.md No 81.",
+    "media-hidden": "role, {line.thin} 1 px. 15-12, step 4.6: a title for screen readers only (Motion, the chapter of the cover), as in the lab. docs/catalog-vs-lab.md No 85.",
+    "media-hidden-clip": "role, inset(50%). 15-12, step 4.6: same. docs/catalog-vs-lab.md No 85."
   },
   "changed": {
     "display-t size": {

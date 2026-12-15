@@ -19,3 +19,12 @@
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
+/* a chapter without a number (Motion: the chapter of the cover; step 4.6): its title only for screen readers, as in the lab */
+.kc-chapter-title--hidden {
+  position: absolute;
+  inline-size: var(--media-hidden);
+  block-size: var(--media-hidden);
+  overflow: hidden;
+  clip-path: var(--media-hidden-clip);
+  white-space: nowrap;
+}

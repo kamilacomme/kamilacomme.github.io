@@ -2,6 +2,9 @@
    A frame is the image itself: radius-case, height from its proportion (width and height in the markup, so the page does not
    jump while it loads); each block gives it its width (the whole cell, or by proportion in a row of a series). Caption: caption 12/18 text-muted, frame → caption gap-caption 8. */
 .kc-frame { display: block; height: auto; border-radius: var(--radius-case); }
+/* a picture with a light edge (images.mjs, media.json «look»; 15-12, step 4.6, Kamila 14-12, No 78, 80): thin outline 1 px inside the
+   frame, as in the lab; the build leaves it out in the curtain, the window «Prompt», the cover and the cards */
+.kc-frame-edge { outline: var(--line-width) solid var(--line-subtle); outline-offset: var(--media-edge-offset); }
 .kc-caption {
   margin: var(--gap-caption) 0 0;
   font: var(--type-caption);

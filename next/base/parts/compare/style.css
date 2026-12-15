@@ -2,7 +2,10 @@
    One frame: «Après» over «Avant» from the curtain on; an invisible range over the frame moves it (behavior.js); a line and a
    round handle (tap size) on the edge; the plates «Avant» / «Après» in the label role, 8 from the corners.
    The blocks that show it name it in `parts`: ai-episode (below 500 only; from 500 the frames stand side by side, its own CSS)
-   and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here. */
+   and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here.
+   Tone (15-12, step 4.6, Kamila 14-12, No 69, 79): the build marks every picture kc-tone-light or kc-tone-dark by its brightness
+   (next/scripts/images.mjs, media.json «look»), the curtain by both pictures together. A plate follows its picture, the handle
+   and the line the curtain. Plates: variant A or B by one token, --media-plate-soft (0% A, 100% B). */
 .kc-compare { position: relative; min-width: 0; }
 /* one frame, «Après» over «Avant» from the curtain on; the range over it moves the curtain (behavior.js) */
 .kc-compare-stage {
@@ -43,8 +46,9 @@
   grid-area: stack;
   align-self: stretch;
   inline-size: var(--line-width);
-  background: var(--surface-plate);
+  background: var(--plate-on-dark-soft);
 }
+.kc-compare.kc-tone-light .kc-compare-line::before { background: var(--plate-on-light-soft); }
 .kc-compare-handle {
   display: grid;
   place-items: center;
@@ -52,9 +56,10 @@
   inline-size: var(--media-tap);
   block-size: var(--media-tap);
   border-radius: var(--radius-round);
-  background: var(--surface-plate);
+  background: var(--plate-on-dark);
   color: var(--text-default);
 }
+.kc-compare.kc-tone-light .kc-compare-handle { background: var(--plate-on-light); color: var(--text-on-dark); }
 .kc-compare-layer {
   position: relative;
   margin: 0;
@@ -71,10 +76,14 @@
   margin: 0;
   padding: var(--gap-inner) var(--gap-inner-x);
   border-radius: var(--radius-case);
-  background: var(--surface-plate);
+  background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
   color: var(--text-default);
   font: var(--type-label);
   letter-spacing: var(--type-label-tracking);
   text-transform: var(--type-label-case);
 }
 .kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-tag); }
+.kc-compare-layer.kc-tone-light .kc-compare-tag {
+  background: color-mix(in srgb, var(--plate-on-light-soft) var(--media-plate-soft), var(--plate-on-light));
+  color: var(--text-on-dark);
+}

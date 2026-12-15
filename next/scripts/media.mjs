@@ -10,6 +10,8 @@
 //                 below 500: each in its own proportion.
 //   sequence      from 500: all in the proportion of the first frame; below 500: each in its own, two per row at one height.
 //   hero-reveal   the poster of the cover loop: below 500 the vertical file (art) in 4:5, from 500 the horizontal one in 16:9 (role media-cover).
+//   video         the poster of every video in the proportion of its variant on every screen (roles media-video-link 16:9,
+//                 media-video-inline 9:16, media-video-loop 1:1; step 4.6).
 // A variant is the own frame (key '') or the frame cut to a ratio at the focus (key '-c<ratio × 1000>', 'm' with focusMobile).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +22,7 @@ export const NEXT = path.resolve(here, '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const rules = read(path.join(NEXT, 'base', 'layout', 'media.json'));
 const tokens = read(path.join(NEXT, 'base', 'tokens.json'));
-export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-row-3', 'sequence', 'prompt-anatomy', 'ai-episode'];
+export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-row-3', 'sequence', 'prompt-anatomy', 'ai-episode', 'video'];
 
 // ---- numbers of the grid, from tokens.json (the same values tokens.css gives the page) ----
 const prim = (v) => { const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v); return m ? tokens.primitive[m[1]][m[2]].value : v; };
@@ -43,6 +45,8 @@ export const DEFAULT_FOCUS = { x: fx, y: fy };
 const slash = (r) => { const [w, h] = r.split('/').map(Number); return w / h; };
 export const EPISODE_PHONE = slash(tokens.role.media['episode-phone'].value);
 export const COVER = { base: slash(tokens.role.media.cover.value.base), phone: slash(tokens.role.media.cover.value.phone) };
+// The frame of a video by its variant (step 4.6): roles media-video-link, -inline, -loop.
+export const VIDEO = Object.fromEntries(['link', 'inline', 'loop'].map((k) => [k, slash(tokens.role.media[`video-${k}`].value)]));
 
 // ---- data of a source ----
 export function parseRatio(r) {
@@ -86,6 +90,11 @@ export function slotsOf(b, sources, ownRatio, read = () => {}) {
     ...[b.before, b.after].map((img) => ({ img, by: { phone: v(img.src, ownRatio(b.before.src)), base: v(img.src, EPISODE_PHONE) } })),
     ...b.steps.flatMap((st) => (st.refs || []).map((img) => ({ img, by: { base: v(img.src, null) } }))),
   ];
+  // Video (step 4.6): the poster in the proportion of the variant, cut at the focus when the source differs.
+  if (b.type === 'video') {
+    if (!VIDEO[b.variant]) throw new Error(`video: unknown variant ${b.variant}`);
+    return (b.variant === 'link' ? [b.poster] : b.items.map((it) => it.poster)).map((img) => ({ img, by: { base: v(img.src, VIDEO[b.variant]) } }));
+  }
   if (b.type === 'image-full') {
     const img = b.image;
     const main = img.src || img.art.horizontal;
@@ -135,6 +144,13 @@ export function videosOf(c, blocks) {
   return out;
 }
 export const VIDEO_TYPES = [['webm', 'video/webm'], ['mp4', 'video/mp4']];
+// Videos of the block video (step 4.6): the files the variants inline and loop play (one MP4 each, the rule «clip» of
+// media.json), with the kind that decides the sound (inline keeps it, a loop has none). Key = the «file» of the data.
+export function clipsOf(c, blocks) {
+  const out = [];
+  for (const ch of c.chapters) for (const b of ch.blocks) if (b.type === 'video' && b.items && blocks.has(b.type)) for (const it of b.items) out.push({ name: it.file, kind: b.variant });
+  return out;
+}
 
 // Widths of the files of one variant (same rule as the site now: media.json «files»).
 export function widthsFor(w) {

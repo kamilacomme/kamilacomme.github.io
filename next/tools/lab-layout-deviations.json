@@ -5,7 +5,8 @@
       "n": 3,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -31,7 +32,8 @@
       "n": 6,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -91,7 +93,8 @@
       "n": 16,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -114,7 +117,8 @@
       "n": 16,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -156,7 +160,8 @@
       "n": 18,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -178,7 +183,8 @@
       "n": 20,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -259,7 +265,8 @@
       "n": 30,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -288,7 +295,8 @@
       "n": 31,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -311,7 +319,8 @@
       "n": 32,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -512,7 +521,8 @@
       "n": 51,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -540,7 +550,8 @@
       "n": 52,
       "cases": [
         "jane",
-        "greenly"
+        "greenly",
+        "motion"
       ],
       "langs": [
         "fr",
@@ -833,6 +844,88 @@
         "Sur le deck de référence"
       ],
       "why": "14-12, step 4.5: French rule of the base, a no-break space before « : » («le kick‑off : 48 slides»); the lab breaks the line there. On 600 the intro of «Résultats» takes 4 lines instead of 3."
+    },
+    {
+      "n": 82,
+      "cases": [
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "tall-frame"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "15-12, decision of Kamila on 4.6: text → tall video 32 on every screen (gap-stack, as in the AI episode); the lab has 40 from 500 and 24 below. The catalogue was right, the lab was wrong here. docs/catalog-vs-lab.md No 82."
+    },
+    {
+      "n": 85,
+      "cases": [
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180",
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "chapter-title"
+      ],
+      "props": [
+        "distance",
+        "x"
+      ],
+      "match": [
+        "Motion design"
+      ],
+      "why": "15-12, step 4.6: the title of the chapter of the cover (no number) is for screen readers only, 1 × 1 px, as in the lab; where the lab and the page park that pixel differs and is not seen. docs/catalog-vs-lab.md No 85."
+    },
+    {
+      "n": 86,
+      "cases": [
+        "motion"
+      ],
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "clip-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Animation de l’interface"
+      ],
+      "why": "15-12, step 4.6: one kind of non-breaking space (U+00A0, decision 11): the lab has a narrow U+202F before «:» and the text of Tour de parole fits 2 lines on 390; ours is 3 lines. docs/catalog-vs-lab.md No 86."
     }
   ]
 }

@@ -66,7 +66,7 @@ function expected(c, W) {
       }
       else if (b.type === 'quote') out.push({ kind: 'quote-source', ...first }, { kind: 'quote-text', adj: true });
       else if (b.type === 'image-full') seq(['img', ...cap(b.image)]);
-      else if (b.type === 'image-pair' && b.variant === 'slider') seq(['img', 'tag', 'img', 'tag', ...b.images.filter((im) => im.caption && !/^(Avant|Après)$/.test(im.caption.fr)).map(() => 'caption')]);
+      else if (b.type === 'image-pair' && b.variant === 'slider') seq(['img', 'tag', 'img', 'tag', ...b.images.filter((im) => im.caption).map(() => 'caption')]);
       else if (b.type === 'image-pair') seq(b.images.flatMap((im) => ['img', ...cap(im)]));
       else if (b.type === 'image-row-3' || (b.type === 'sequence' && !b.images.some((im) => im.caption))) seq([...b.images.map(() => 'img'), ...cap(b)]);
       else if (b.type === 'logo-showcase') seq(b.images.flatMap((im) => ['logo-frame', 'logo', ...cap(im)]));
@@ -81,6 +81,10 @@ function expected(c, W) {
       else if (b.type === 'stat-bars') seq(['stat-title', ...b.bars.flatMap(() => ['bar-label', 'bar-track', 'bar-value'])]);
       else if (b.type === 'stat-grid') seq(['stat-title', 'stat-text', ...b.items.flatMap(() => ['figure-value', 'figure-label'])]);
       else if (b.type === 'code-box') seq(['code', ...cap(b)]);
+      // block video (step 4.6): the frame of a link; per tall video its title, text and frame; per loop its frame and caption
+      else if (b.type === 'video' && b.variant === 'link') seq(['video-frame']);
+      else if (b.type === 'video' && b.variant === 'inline') b.items.forEach((it, k) => out.push({ kind: 'clip-title', adj: k ? px(W) < 500 : first.adj }, { kind: 'clip-text', adj: true }, { kind: 'tall-frame', adj: true }));   // tall-frame: its own kind, so a record about it (No 82) excuses no other video
+      else if (b.type === 'video' && b.variant === 'loop') b.items.forEach((it, k) => out.push({ kind: 'video-frame', adj: k ? px(W) < 500 : first.adj }, ...(it.caption ? [{ kind: 'caption', adj: true }] : [])));
       else out.push({ kind: b.type, ...first });
       lastWritten = true;
     });
@@ -97,7 +101,7 @@ function expected(c, W) {
 // Photo blocks (step 4.3в): every frame, caption, logo frame, logo (its drawn box) and swatch, in the order of the page.
 const LAB_PHOTO = [':is(.kc-case-block--image-full, .kc-case-block--image-pair, .kc-case-block--image-row-3, .kc-case-block--sequence) :is(img, .kc-case-caption)',
   '.kc-case-logo-frame', '.kc-case-logo-art img', '.kc-case-logo .kc-case-caption', '.kc-case-swatch-chip', '.kc-case-swatch-role', '.kc-case-swatch-name'].join(', ');
-const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame, .kc-anatomy .kc-frame, .kc-episode .kc-frame, .kc-next .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
+const NEW_PHOTO = '.kc-frame:not(.kc-cover-media .kc-frame, .kc-anatomy .kc-frame, .kc-episode .kc-frame, .kc-next .kc-frame, .kc-clip-frame .kc-frame), .kc-caption, .kc-logo-frame, .kc-logo-art, .kc-swatch-chip, .kc-swatch-role';
 // The cover (step 4.3г): tags, title (both lines), description, the frame of the loop, the passport.
 const LAB_COVER = '.kc-case-tags li, .kc-case-hero .kc-case-title, .kc-case-hero-desc, .kc-case-hero-media, .kc-lab-meta dt, .kc-lab-meta dd';
 const NEW_COVER = '.kc-cover-tag, .kc-cover-title, .kc-cover-desc, .kc-cover-media, .kc-passport-label, .kc-passport-value';
@@ -110,8 +114,11 @@ const NEW_NEXT = '.kc-next-title, .kc-next-media, .kc-next-name, .kc-next-desc';
 // Greenly (step 4.5): lead, numbered rows, process cards, track, code, table, two columns, bars and figures; the caption of a code box
 const LAB_GREENLY = '.kc-case-lead, .kc-case-nrow .kc-case-item-title, .kc-case-nrow .kc-case-text, .kc-case-card .kc-case-item-title, .kc-case-card .kc-case-text, .kc-case-stage-dot, .kc-case-stage .kc-case-item-title, .kc-case-stage .kc-case-text, .kc-case-code-pre code, .kc-case-block--code-box .kc-case-caption, .kc-case-ttable-title, .kc-case-table-name, .kc-case-table-value, .kc-case-group-label, .kc-case-compare-row .kc-case-item-title, .kc-case-compare-row .kc-case-text, .kc-case-stat-title, .kc-case-stat-desc, .kc-case-bar-label, .kc-case-bar-track, .kc-case-bar-value, .kc-case-figure-value, .kc-case-figure-label';
 const NEW_GREENLY = '.kc-lead, .kc-rows-title, .kc-rows-text, .kc-stage-dot, .kc-stage-title, .kc-stage-text, .kc-code-text code, .kc-table-title, .kc-table-name, .kc-table-value, .kc-columns-label, .kc-columns-title, .kc-columns-text, .kc-bars-title, .kc-figures-title, .kc-figures-text, .kc-bar-label, .kc-bar-track, .kc-bar-value, .kc-figure-value, .kc-figure-label';
-const LAB_SEL = LAB_GREENLY + ', ' + LAB_NEXT + ', ' + LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
-const NEW_SEL = NEW_GREENLY + ', ' + NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
+// Motion (step 4.6): the frames of the videos, the titles and texts of the tall pair, the captions of the loops
+const LAB_VIDEO = '.kc-video-frame, .kc-vcell .kc-case-text, .kc-video .kc-case-caption';
+const NEW_VIDEO = '.kc-clip-frame, .kc-clip-title, .kc-clip-text';
+const LAB_SEL = LAB_VIDEO + ', ' + LAB_GREENLY + ', ' + LAB_NEXT + ', ' + LAB_AI + ', ' + LAB_COVER + ', .kc-case-chapter-title, .kc-case-intro, .kc-case-text6 .kc-case-text, .kc-case-subhead, .kc-case-callout, .kc-case-quote-source, .kc-case-quote-text p, .kc-case-principle-title, .kc-case-principle .kc-case-text, ' + LAB_PHOTO;
+const NEW_SEL = NEW_VIDEO + ', ' + NEW_GREENLY + ', ' + NEW_NEXT + ', ' + NEW_AI + ', ' + NEW_COVER + ', .kc-chapter-title, .kc-intro, .kc-text, .kc-subheading, .kc-callout, .kc-quote-source, .kc-quote-text p, .kc-list-title, .kc-list-text, ' + NEW_PHOTO;
 
 async function grab(page, frameUrlIsLab, sel) {
   const f = frameUrlIsLab ? page.frames().find((x) => x.url() === 'about:srcdoc') : page.mainFrame();
@@ -125,8 +132,9 @@ async function grab(page, frameUrlIsLab, sel) {
       const k = Math.min(r.width / e.naturalWidth, r.height / e.naturalHeight), w = e.naturalWidth * k, h = e.naturalHeight * k;
       r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
     }
-    const media = e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo|stage-dot|bar-track/.test(e.className.baseVal ?? e.className);
-    return { text: e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : seen(e) || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), barValue: e.classList.contains('kc-bar-value'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
+    const video = /video-frame|clip-frame/.test(e.className);     // a video: its frame is measured, its text (alt of a poster) is not
+    const media = video || e.tagName === 'IMG' || /chip|logo-frame|hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo|stage-dot|bar-track/.test(e.className.baseVal ?? e.className);
+    return { text: video ? '' : e.tagName === 'IMG' ? e.alt.replace(/'/g, '’') : /hero-media|cover-media|next-media|kc-case-frame(?![-\w])|anatomy-photo/.test(e.className) ? (e.querySelector('img') || {}).alt?.replace(/'/g, '’') ?? '' : seen(e) || getComputedStyle(e, '::before').content.replace(/^"|"$/g, '').replace(/^none$/, ''), x: r.left, y: r.top + scrollY, w: r.width, h: r.height, line: !!item && parseFloat(getComputedStyle(item).borderTopWidth) > 0, size: media ? 0 : parseFloat(s.fontSize), anat: !!e.closest('.kc-case-anat > .kc-case-cell'), barValue: e.classList.contains('kc-bar-value'), epMedia: !!e.closest('.kc-case-ai .kc-ai-media') };
   }), sel).then((list) => {
     // a bar: in our markup its figure comes before the bar (read with the label), in the lab after it: compare in the lab's order
     for (let k = 0; k < list.length - 1; k++) if (list[k].barValue) { [list[k], list[k + 1]] = [list[k + 1], list[k]]; k++; }

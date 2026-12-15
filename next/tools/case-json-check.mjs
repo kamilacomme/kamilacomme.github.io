@@ -89,7 +89,8 @@ for (const id of ids) {
   // sentence of at least 3 words that says what is in the frame, not its caption and not a file name; in a pair the
   // captions stand under both frames or under none (catalogue 12-12, ImageFull). sources.json: only file, crop, frame.
   for (const ch of c.chapters) for (const b of ch.blocks) {
-    const imgs = b.type === 'image-full' ? [b.image] : ['image-pair', 'image-row-3', 'sequence', 'logo-showcase'].includes(b.type) ? b.images : [];
+    const imgs = b.type === 'image-full' ? [b.image] : ['image-pair', 'image-row-3', 'sequence', 'logo-showcase'].includes(b.type) ? b.images
+      : b.type === 'video' ? (b.variant === 'link' ? [b.poster] : (b.items || []).map((it) => it.poster)).filter(Boolean) : [];
     for (const img of imgs) for (const lang of ['fr', 'en']) {
       const a = img.alt && img.alt[lang];
       const where = `${ch.id} ${b.type} ${img.src || img.art.horizontal} ${lang}`;
@@ -99,7 +100,18 @@ for (const id of ids) {
       if (img.caption && img.caption[lang] === a) fail(id, `${where}: alt text repeats the caption`);
     }
     for (const x of imgs) if (x.alt && x.alt.fr === x.alt.en) fail(id, `${ch.id} ${b.type} ${x.src}: alt text is not translated`);
-    if (b.type === 'image-pair' && b.images.filter((x) => x.caption).length === 1) fail(id, `${ch.id} image-pair: a caption under one frame only (both or none)`);
+    if (b.type === 'image-pair' && b.variant !== 'slider' && b.images.filter((x) => x.caption).length === 1) fail(id, `${ch.id} image-pair: a caption under one frame only (both or none)`);
+    // the curtain says «Avant» / «Après» by itself (words of the base): a caption equal to them is not shown, so it is not data (Kamila 14-12, No 69)
+    if (b.type === 'image-pair' && b.variant === 'slider') for (const x of b.images) if (x.caption && /^(Avant|Après)$/.test(x.caption.fr) && /^(Before|After)$/.test(x.caption.en)) fail(id, `${ch.id} image-pair slider ${x.src}: caption «${x.caption.fr}» is the word of the plate (the base writes it)`);
+    // video (step 4.6): link = href, poster, label; inline = items with title, text, file, poster, label; loop = items with file, poster, label (caption optional)
+    if (b.type === 'video') {
+      const need = { link: ['href', 'poster', 'label'], inline: ['items'], loop: ['items'] }[b.variant];
+      if (!need) fail(id, `${ch.id} video: a variant is required (link, inline, loop)`);
+      else for (const f of need) if (b[f] == null) fail(id, `${ch.id} video ${b.variant}: no «${f}»`);
+      const per = { inline: ['title', 'text', 'file', 'poster', 'label'], loop: ['file', 'poster', 'label'] }[b.variant] || [];
+      (b.items || []).forEach((it, k) => { for (const f of per) if (it[f] == null) fail(id, `${ch.id} video ${b.variant} item ${k + 1}: no «${f}»`); });
+      if (b.variant === 'link' && b.items) fail(id, `${ch.id} video link: «items» belong to inline and loop`);
+    }
   }
   for (const [k, e] of Object.entries(s.images)) if (typeof e === 'object') {
     for (const f of Object.keys(e)) if (!['file', 'crop', 'frame'].includes(f)) fail(id, `sources.json ${k}: field "${f}" (only file, crop, frame)`);
@@ -132,7 +144,14 @@ for (const id of ids) {
     if (!e.file || e.site) fail(id, `video ${v}: needs its source «file» and no «site» (a file of the old site)`);
     for (const ext of ['webm', 'mp4']) if (!fs.existsSync(path.join(ROOT, `next/content/media/${id}/${v}.${ext}`))) fail(id, `video ${v}: next/content/media/${id}/${v}.${ext} does not exist: run node next/scripts/images.mjs ${id}`);
   }
-  for (const v of Object.keys(s.videos || {})) if (!loops.includes(v)) fail(id, `sources.json: video ${v} is used by no block`);
+  // videos of the block video (step 4.6): every «file» names a video of «videos» with its source, made by images.mjs
+  const clips = !fs.existsSync(manifest) ? [] : c.chapters.flatMap((ch) => ch.blocks).filter((b) => b.type === 'video' && b.items).flatMap((b) => b.items.map((it) => it.file));
+  for (const v of clips) {
+    const e = (s.videos || {})[v];
+    if (!e || !e.file) { fail(id, `video ${v}: not in «videos» of sources.json with its source «file»`); continue; }
+    if (!fs.existsSync(path.join(ROOT, `next/content/media/${id}/${v}`))) fail(id, `video ${v}: next/content/media/${id}/${v} does not exist: run node next/scripts/images.mjs ${id}`);
+  }
+  for (const v of Object.keys(s.videos || {})) if (!loops.includes(v) && !clips.includes(v)) fail(id, `sources.json: video ${v} is used by no block`);
   const stray = c.chapters[0].blocks.filter((b) => b.type === 'principles-list' && b.variant !== 'process');
   if (stray.length) fail(id, 'chapter 0 still has the plain facts list (the passport replaces it)');
   if (/sous After Effects|under After Effects/.test(flat)) fail(id, '"sous After Effects" is still there');

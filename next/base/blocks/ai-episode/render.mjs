@@ -22,7 +22,7 @@ export function render(list, ctx) {
     let r = 0;
     const steps = b.steps.map((st) => {
       const own = (st.refs || []).map(() => refs[r++]);
-      const figs = own.map((s) => `<figure class="kc-ref">${ctx.picture(s, { desktop: 2, phone: 2, base: 1 })}</figure>`).join('');
+      const figs = own.map((s) => `<figure class="kc-ref">${ctx.picture(s, { desktop: 2, phone: 2, base: 1 }, { outline: false })}</figure>`).join('');
       return `<div class="kc-step"><pre class="kc-prompt">${esc(st.prompt)}</pre>${figs ? `<div class="kc-refs">${figs}</div>` : ''}</div>`;
     }).join('');
     const d = `${ids[i]}-prompt`;
@@ -32,7 +32,7 @@ export function render(list, ctx) {
 <div class="kc-episode-note"><p class="kc-episode-label">${ui.method}</p><p class="kc-episode-text">${ctx.t(ctx.l(b.method))}</p></div>
 <button type="button" class="kc-action" data-drawer="${d}" aria-haspopup="dialog"><span>${ui.prompt}</span></button>
 </div>
-${compare(before, after, ui, ctx.picture, { desktop: 4, phone: 6, base: 4 })}
+${compare(before, after, ui, ctx, { desktop: 4, phone: 6, base: 4 })}
 <dialog class="kc-drawer" id="${d}" aria-labelledby="${d}-title">
 <div class="kc-drawer-head"><h4 class="kc-drawer-title" id="${d}-title">${ctx.t(ctx.l(b.title), { last: false })} · ${ui.prompt}</h4><button type="button" class="kc-drawer-close" aria-label="${ui.close}"><span aria-hidden="true">✕</span></button></div>
 <div class="kc-drawer-body">${steps}</div>

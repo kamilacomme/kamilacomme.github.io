@@ -2,22 +2,25 @@
 // Speed of a page (step 4.4, plan section 4): Lighthouse 13.5 (in the project), phone profile (its default: Moto G Power,
 // slow 4G and 4× slower processor, simulated) and computer profile (its desktop preset), 3 runs each, the median.
 // Lab figures on this Mac, not data of real visitors. No motion: the new page has none yet (step 4.7).
-// Usage: node next/tools/speed-check.mjs [out.json]      (the server of tests/runtime/server.mjs on :8000)
+// Usage: node next/tools/speed-check.mjs [out.json] [--case jane]      (the server of tests/runtime/server.mjs on :8000)
+// --case: the case measured, new page against the old page of the site and the lab (default jane; step 4.6: motion).
 import fs from 'node:fs';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import * as launcher from 'chrome-launcher';
 
 const ORIGIN = 'http://localhost:8000';
+const ci = process.argv.indexOf('--case');
+const CASE = ci > -1 ? process.argv[ci + 1] : 'jane';
 const PAGES = {
-  'new FR': '/next/out/cases/jane/',
-  'new EN': '/next/out/en/cases/jane/',
-  'old FR': '/cases/jane/',
-  'old EN': '/en/cases/jane/',
-  'lab FR': '/artifacts/responsive-lab/?device&case=jane&lang=fr',
+  'new FR': `/next/out/cases/${CASE}/`,
+  'new EN': `/next/out/en/cases/${CASE}/`,
+  'old FR': `/cases/${CASE}/`,
+  'old EN': `/en/cases/${CASE}/`,
+  'lab FR': `/artifacts/responsive-lab/?device&case=${CASE}&lang=fr`,
 };
 const RUNS = 3;
-const out = process.argv[2] || 'speed.json';
+const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'speed.json';
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
 const chrome = await launcher.launch({ chromeFlags: ['--headless=new'] });
@@ -55,6 +58,6 @@ try {
     results.push({ page: name, route, profile, failedRuns: runs.length - ok.length, median: { score: m('score'), fcp: m('fcp'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), si: m('si'), bytes: m('bytes'), requests: m('requests') }, runs });
   }
 } finally { await chrome.kill(); }
-fs.writeFileSync(out, JSON.stringify({ tool: 'lighthouse 13.5.0', chrome: 'installed Google Chrome, headless', host: 'Mac (this machine), local server tests/runtime/server.mjs', date: new Date().toISOString(), runsPerTarget: RUNS, note: 'lab figures, not data of real visitors', results }, null, 1));
+fs.writeFileSync(out, JSON.stringify({ case: CASE, tool: 'lighthouse 13.5.0', chrome: 'installed Google Chrome, headless', host: 'Mac (this machine), local server tests/runtime/server.mjs', date: new Date().toISOString(), runsPerTarget: RUNS, note: 'lab figures, not data of real visitors', results }, null, 1));
 console.log('\nmedians of 3 runs:');
 for (const r of results) console.log(`${r.page.padEnd(7)} ${r.profile.padEnd(8)} score ${r.median.score}  LCP ${(r.median.lcp / 1000).toFixed(2)} s  CLS ${r.median.cls.toFixed(3)}  TBT ${Math.round(r.median.tbt)} ms  ${(r.median.bytes / 1048576).toFixed(2)} MB  ${r.median.requests} req`);

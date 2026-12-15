@@ -84,6 +84,10 @@
 .swatch-chip--role-bar-base { background: var(--bar-base); }
 .swatch-chip--role-bar-accent { background: var(--bar-accent); }
 .swatch-chip--role-bar-accent-soft { background: var(--bar-accent-soft); }
+.swatch-chip--role-plate-on-dark { background: var(--plate-on-dark); }
+.swatch-chip--role-plate-on-light { background: var(--plate-on-light); }
+.swatch-chip--role-plate-on-dark-soft { background: var(--plate-on-dark-soft); }
+.swatch-chip--role-plate-on-light-soft { background: var(--plate-on-light-soft); }
 .radius-box--case { border-radius: var(--radius-case); }
 .radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }

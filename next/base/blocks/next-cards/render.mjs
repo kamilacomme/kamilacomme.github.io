@@ -10,7 +10,7 @@ export function render(cards, ctx) {
     const tags = card.tags.slice(0, 3).map((x) => `<span class="kc-next-tag">${ctx.t(ctx.l(x), { last: false })}</span>`).join('');
     const ext = card.external ? ' target="_blank" rel="noopener"' : '';
     return `<li class="kc-next-item${i >= 2 ? ' kc-next-extra' : ''}"><a class="kc-next-card" href="${esc(ctx.l(card.href))}"${ext} aria-label="${esc(ctx.l(ctx.site.next.card).replace('{name}', name))}">
-<span class="kc-next-media">${ctx.picture(card.slot, { desktop: 4, phone: 6, base: 4 })}<span class="kc-next-tags" aria-hidden="true">${tags}</span></span>
+<span class="kc-next-media">${ctx.picture(card.slot, { desktop: 4, phone: 6, base: 4 }, { outline: false })}<span class="kc-next-tags" aria-hidden="true">${tags}</span></span>
 <span class="kc-next-name">${ctx.t(name, { last: false })}</span>
 <span class="kc-next-desc">${ctx.t(ctx.l(card.description))}</span>
 </a></li>`;

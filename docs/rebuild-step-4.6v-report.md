@@ -205,7 +205,7 @@
 | Коммит | Что |
 |---|---|
 | 7b11045 | инструменты (`glue-sets`, `glue-sets-pictures`, `cover-gap-compare`), `spacing-groups` по решениям (1) и (3), строки каталога |
-| COMMIT2 | этот отчёт, картинки `docs/rebuild-step-4.6v/`, записи № 102–104 в `docs/catalog-vs-lab.md` |
-| следующий | строка журнала плана с хэшами |
+| 9466030 | этот отчёт, картинки `docs/rebuild-step-4.6v/`, записи № 102–104 в `docs/catalog-vs-lab.md` |
+| следующий | строка журнала плана с хэшами (этот коммит) |
 
 uncommitted files 0, unpushed commits 0 (после пуша `rebuild/cases`)

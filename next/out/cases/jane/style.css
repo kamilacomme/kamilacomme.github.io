@@ -421,7 +421,6 @@
 /* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
-    --gap-cover-title: var(--p-space-4);
     --grid-margin: auto;
     --grid-width: var(--p-grid-content-d);
     --grid-nav: 3 / 11;
@@ -841,7 +840,7 @@ picture > source { display: none; }
 /* base/blocks/hero-reveal/style.css */
 /* Cover of a case (catalogue of the base, «The cover»; lab a74be87, measured 14-12 on 1920, 1440, 1366 and 1180 with touch and mouse, 744, 600, 499, 390).
    The cover stands on the grid of its chapter: tags, title, description and passport on the text lane, the loop on the media lane.
-   From the top: gap-cover-tags (24) over the tags, tags → title gap-cover-tags, title → description gap-cover-title (32 / 24 / 16),
+   From the top: gap-cover-tags (24) over the tags, tags → title gap-cover-tags, title → description gap-cover-title (24 / 16, Kamila 16-12, No 103),
    description → loop and loop → passport gap-block (48 below 630, 64 from 630; Kamila 15-12, 4.6б P7). The title and the description are not trimmed (as in the lab).
    Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tight; one line, the tags that
    do not fit are hidden from the end (catalogue, Kamila 13-12; the lab wraps them to a second row: docs/catalog-vs-lab.md No 31).

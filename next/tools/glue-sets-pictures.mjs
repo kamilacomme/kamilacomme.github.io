@@ -17,10 +17,25 @@ if (process.argv.includes('--list') ? !SHOTS : !OUT) { console.error('usage: glu
 const R = JSON.parse(fs.readFileSync(RES, 'utf8'));
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
-const NAME = { A: 'A — как сейчас', B: 'B — + служебные слова и числа', C: 'C — B + строже в заголовках', D: 'D — B + короче склейка в конце', 'A+fine': 'A + узкий пробел перед « : »', 'B+fine': 'B + узкий пробел перед « : »', L: 'L — + только предлоги из 3–4 букв' };
-const find = (key, start) => R.sets.A[key].findIndex((b) => b.text.startsWith(start));
+const NAME = { was: 'было (до 16-12)', F4: 'пункт 4: дефис', F45: 'пункты 4 + 5', now: 'стало (4 + 5 + 6)', A: 'A — как сейчас', B: 'B — + служебные слова и числа', C: 'C — B + строже в заголовках', D: 'D — B + короче склейка в конце', 'A+fine': 'A + узкий пробел перед « : »', 'B+fine': 'B + узкий пробел перед « : »', L: 'L — + только предлоги из 3–4 букв' };
+const REF = R.sets.A ? 'A' : 'was';      // 15-12: sets A…D; 16-12 (decisions of Kamila, points 4–6): was, F4, F45, now
+const find = (key, start) => R.sets[REF][key].findIndex((b) => b.text.startsWith(start));
 // [file, case lang width, beginning of the text, sets, what the picture shows]
-const EXAMPLES = [
+const EXAMPLES_APPLY = [      // step 4.6в, decisions of Kamila 16-12
+  ['p4-1-rock-contact-fr-1440', 'jane fr 1440', 'Make the physical compression', ['was', 'F4'], ''],
+  ['p4-2-contre-plongee-fr-744', 'jane fr 744', 'Format 4:5', ['was', 'F4'], ''],
+  ['p4-3-page-layout-en-744', 'greenly en 744', 'I turned years', ['was', 'F4'], ''],
+  ['p4-4-personnage-logo-fr-390', 'motion fr 390', null, ['was', 'F4'], 'personnage'],
+  ['p5-1-automatiser-fr-390', 'greenly fr 390', 'Comment je peux', ['F4', 'F45'], ''],
+  ['p5-2-best-fr-744', 'greenly fr 744', null, ['F4', 'F45'], 'best5'],
+  ['p5-3-best-en-1440', 'greenly en 1440', null, ['F4', 'F45'], 'best5'],
+  ['p6-1-ce-que-j-ai-fr-744', 'greenly fr 744', 'Ce qui manquait', ['F45', 'now'], ''],
+  ['p6-2-hang-ne-fr-390', 'greenly fr 390', 'Prochaine itération', ['F45', 'now'], ''],
+  ['p6-3-hang-ne-fr-744', 'greenly fr 744', 'J’ai testé en trois', ['F45', 'now'], ''],
+  ['p6-4-hang-je-fr-744', 'greenly fr 744', 'Voici ce que le workflow', ['F45', 'now'], ''],
+  ['p6-5-hang-je-fr-744', 'greenly fr 744', 'Voici une même slide', ['F45', 'now'], ''],
+];
+const EXAMPLES_SETS = [
   ['01-hang-fr-390', 'jane fr 390', null, ['A', 'B', 'C', 'D'], 'hang'],
   ['02-hang-en-744', 'greenly en 744', null, ['A', 'B', 'C', 'D'], 'hang'],
   ['03-end-chain-fr-744', 'greenly fr 744', 'Ce qui manquait', ['A', 'B', 'C', 'D'], ''],
@@ -33,6 +48,19 @@ const EXAMPLES = [
   ['10-light-fix-fr-390', 'jane fr 390', 'Logo, identité', ['A', 'L', 'B'], ''],
   ['11-light-cost-fr-1440', 'greenly fr 1440', 'Une présentation Google Slides à la charte', ['A', 'L', 'B'], ''],
 ];
+const EXAMPLES = REF === 'A' ? EXAMPLES_SETS : EXAMPLES_APPLY;
+// «best5»: the block of this page where point 5 (F4 → F45) takes away the most holes; «personnage»: the block with «personnage-logo»
+const sig = (b) => b.lines.map((l) => l.words.join(' ')).join('|');
+function pick(key, start, kind) {
+  if (kind === 'hang') return bestHang(key);
+  if (kind === 'personnage') return R.sets[REF][key].findIndex((b) => /personnage.logo/.test(b.text));
+  if (kind === 'best5') {
+    let best = -1, gain = 0;
+    R.sets.F4[key].forEach((a, i) => { const b = R.sets.F45[key][i]; const g = a.ragged.length - b.ragged.length; if (g > gain || (g === gain && g > 0 && best < 0)) { gain = g; best = i; } });
+    return best;
+  }
+  return find(key, start);
+}
 // «hang»: the block of this page where B takes away the most hanging words without a new line and without a new hole
 function bestHang(key) {
   let best = -1, gain = 0;
@@ -53,12 +81,12 @@ const svg = (lines, w, size = 20, h) => {
 if (process.argv.includes('--list')) {
   const OUT = SHOTS;     // --list <result.json> <list.json>
   const only = {};
-  for (const [, key, start, , kind] of EXAMPLES) { const i = kind === 'hang' ? bestHang(key) : find(key, start); if (i > -1) (only[key] ||= []).push(R.sets.A[key][i].idx); }
+  for (const [, key, start, , kind] of EXAMPLES) { const i = pick(key, start, kind); if (i > -1) (only[key] ||= []).push(R.sets[REF][key][i].idx); }
   fs.writeFileSync(OUT, JSON.stringify(only)); console.log(`list of ${Object.values(only).flat().length} blocks → ${OUT}`); process.exit(0);
 }
 const report = [];
 for (const [file, key, start, sets, kind] of EXAMPLES) {
-  const i = kind === 'hang' ? bestHang(key) : find(key, start);
+  const i = pick(key, start, kind);
   if (i < 0) { console.error(`not found: ${key} «${start}»`); process.exitCode = 1; continue; }
   const [id, lang, W] = key.split(' ');
   const cells = [];
@@ -67,7 +95,7 @@ for (const [file, key, start, sets, kind] of EXAMPLES) {
     const f = path.join(SHOTS, s, `${id}-${lang}-${W}`, `${b.idx}.png`);
     if (!fs.existsSync(f)) { console.error(`no picture: ${f}`); process.exitCode = 1; continue; }
     const over = b.lines.some((l) => l.fill > 100.5);
-    cells.push({ s, f, b, cap: [NAME[s], `строк ${b.lines.length}${b.labLines ? ` (в лабе ${b.labLines})` : ''} · дыр ${b.ragged.length} · висящих слов ${b.hang.length}${over ? ' · ВЫЛЕЗАЕТ за край' : ''}`] });
+    cells.push({ s, f, b, cap: [NAME[s], `строк ${b.lines.length}${b.labLines ? ` (в лабе ${b.labLines})` : ''} · дыр ${b.ragged.length} · висящих слов ${b.hang.length}${b.hangShort?.length ? ` (из 1–2 букв: ${b.hangShort.length})` : ''}${b.widow ? ' · одно слово в конце' : ''}${over ? ' · ВЫЛЕЗАЕТ за край' : ''}`] });
   }
   const metas = await Promise.all(cells.map((c) => sharp(c.f).metadata()));
   const scale = Number(W) >= 1080 ? 0.5 : 1;          // pictures are 2×; the wide ones are shown at 1×
@@ -77,7 +105,7 @@ for (const [file, key, start, sets, kind] of EXAMPLES) {
   const cols = cw > 900 ? 1 : Math.min(4, cells.length);       // wide blocks one under the other, narrow ones side by side
   const rows = Math.ceil(cells.length / cols);
   const rowH = Array.from({ length: rows }, (_, r) => Math.max(...im.slice(r * cols, r * cols + cols).map((m) => m.height)) + capH);
-  const head = svg([`${id[0].toUpperCase() + id.slice(1)} · ${lang.toUpperCase()} · ${W} px`, `«${R.sets.A[key][i].text.slice(0, 90)}${R.sets.A[key][i].text.length > 90 ? '…' : ''}»`], cols * cw + (cols - 1) * gut, 24);
+  const head = svg([`${id[0].toUpperCase() + id.slice(1)} · ${lang.toUpperCase()} · ${W} px`, `«${R.sets[REF][key][i].text.slice(0, 90)}${R.sets[REF][key][i].text.length > 90 ? '…' : ''}»`], cols * cw + (cols - 1) * gut, 24);
   const headH = (await sharp(head).metadata()).height;
   const width = cols * cw + (cols + 1) * gut, height = headH + rowH.reduce((a, b) => a + b, 0) + gut * (rows + 2);
   const comp = [{ input: head, left: gut, top: gut }];
@@ -95,7 +123,7 @@ for (const [file, key, start, sets, kind] of EXAMPLES) {
   }
   const out = path.join(OUT, `${file}.jpg`);
   await sharp({ create: { width, height, channels: 3, background: '#ffffff' } }).composite(comp).jpeg({ quality: 85 }).toFile(out);
-  report.push({ file: path.basename(out), key, text: R.sets.A[key][i].text, sets: Object.fromEntries(cells.map((c) => [c.s, { lines: c.b.lines.length, lab: c.b.labLines ?? null, ragged: c.b.ragged.length, hang: c.b.hang.length, over: c.b.lines.some((l) => l.fill > 100.5), text: c.b.lines.map((l) => l.words.join(' ')) }])) });
+  report.push({ file: path.basename(out), key, text: R.sets[REF][key][i].text, sets: Object.fromEntries(cells.map((c) => [c.s, { lines: c.b.lines.length, lab: c.b.labLines ?? null, ragged: c.b.ragged.length, hang: c.b.hang.length, hangShort: c.b.hangShort?.length ?? 0, widow: !!c.b.widow, over: c.b.lines.some((l) => l.fill > 100.5), text: c.b.lines.map((l) => l.words.join(' ')) }])) });
   console.log(`wrote ${path.relative(ROOT, out)}`);
 }
 fs.writeFileSync(path.join(OUT, 'examples.json'), JSON.stringify(report, null, 1));

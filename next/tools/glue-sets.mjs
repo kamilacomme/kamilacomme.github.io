@@ -13,6 +13,9 @@
 //   L — (found while measuring) A + only the prepositions of 3–4 letters (L_WORDS), without the number rules of B;
 //   «+fine» after a set: the narrow non-breaking space U+202F before : ; ? ! » and after «, as in the lab (our fonts have no U+202F:
 //       the browser draws it with the system font; to use it, the fonts would need it, next/tools/subset-fonts.py);
+//   was — the rules before the decisions of Kamila 16-12 (typography.mjs of commit 8d1cbe0);
+//   F4 — was + point 4 (a hyphen word longer than 10 signs may break after its hyphen); F45 — F4 + point 5 (variant F of the last word);
+//   now — the base as it is (points 4, 5, 6: a chain of short words at most 3);
 //   «+pretty» after a set (e.g. «B+pretty»): the same set and the browser's own even rag, text-wrap: pretty, for the texts (CSS in the copy only).
 // For every text block of the page (as ragged-check: main p, dd, dt, h2, h3, figcaption; and the description of the cards):
 // its lines, the words that end them, a ragged line (not the last, ends before 66 % of the width, the lab's test),
@@ -20,6 +23,7 @@
 // The lab (a74be87, artifacts/responsive-lab on :8000) is measured too, for «more lines than in the lab» (same text, matched by text).
 // Exit 0; the numbers are a list for Kamila, not a gate.
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
@@ -51,7 +55,14 @@ const HANG = new Set([...A_SHORT, ...B_WORDS.fr, ...B_WORDS.en].map((w) => w.toL
 // The typography module of a set: the module of the base with its list of short words widened (B, C) and two rules added.
 function typographyOf(set) {
   let src = fs.readFileSync(path.join(ROOT, 'next/scripts/typography.mjs'), 'utf8');
-  if (set === 'A') return src;
+  if (set === 'A' || set === 'now') return src;
+  if (set === 'was') return execFileSync('git', ['show', '8d1cbe0:next/scripts/typography.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  if (set === 'F4' || set === 'F45') {   // the base with point 6 (and point 5 for F4) taken out
+    const chain = 'const CHAIN_MAX = 3;', f = '!tail.includes(NB) && ';
+    if (!src.includes(chain) || !src.includes(f)) throw new Error('glue-sets: the rules of 16-12 in typography.mjs have changed; update this tool');
+    src = src.replace(chain, 'const CHAIN_MAX = 1e9;');
+    return set === 'F4' ? src.replace(f, '') : src;
+  }
   if (set.startsWith('D')) {          // D: B, and the glued end of a paragraph (rule A) at most LAST signs instead of 26 (D = D16)
     const last = Number(set.slice(1)) || 16;
     if (!/const LAST_MAX = 26;/.test(src)) throw new Error('glue-sets: LAST_MAX of typography.mjs has changed; update this tool');
@@ -145,7 +156,10 @@ const MEASURE = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.
     const re = /[^ \t\n\r\f]+/g;   // a piece ends at a breaking space (\s would stop at a non-breaking one too); its words are split below
     for (let m; (m = re.exec(n.nodeValue));) {
       const rg = document.createRange();
-      for (const part of m[0].split('\u00a0').reduce((acc, w) => { const at = (acc.at(-1)?.end ?? m.index - 1) + 1; acc.push({ w, start: at, end: at + w.length }); return acc; }, [])) {
+      // words split at a non-breaking space, and after a breaking hyphen (a long hyphen word can end a line at its hyphen: Kamila 16-12, point 4)
+      const parts = m[0].split('\u00a0').reduce((acc, w) => { const at = (acc.at(-1)?.end ?? m.index - 1) + 1; acc.push({ w, start: at, end: at + w.length }); return acc; }, [])
+        .flatMap((x) => { const out = []; let at = x.start; for (const w of x.w.split(/(?<=-)(?=\p{L})/u)) { out.push({ w, start: at, end: at + w.length }); at += w.length; } return out; });
+      for (const part of parts) {
         if (!part.w) continue;
         rg.setStart(n, part.start); rg.setEnd(n, part.end);
         for (const q of rg.getClientRects()) {
@@ -174,7 +188,7 @@ const MARK = ({ sel, marks }) => {
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw.nextNode());) {
       if (!/\S/.test(n.nodeValue) || n.parentElement.closest('[aria-hidden="true"], noscript')) continue;
-      const re = /[^ \t\n\r\f\u00a0]+/g;
+      const re = /[^ \t\n\r\f\u00a0-]+-?/g;   // a breaking hyphen ends a piece too (point 4)
       for (let x; (x = re.exec(n.nodeValue));) {
         const rg = document.createRange(); rg.setStart(n, x.index); rg.setEnd(n, x.index + x[0].length);
         const q = [...rg.getClientRects()].find((r) => r.width); if (!q) continue;
@@ -217,15 +231,18 @@ function reason(b, i) {
 }
 
 export function judge(b) {
-  const out = { ragged: [], hang: [], widow: false, reasons: [] };
+  const out = { ragged: [], hang: [], hangShort: [], widow: false, reasons: [] };
   if (b.width < 250) return out;
   b.lines.forEach((l, i) => {
     if (i === b.lines.length - 1) return;
     if (l.fill < 66) out.ragged.push(i + 1);
-    if (l.fill < 66) out.reasons.push({ line: i + 1, ...reason(b, i) });
+    // a hole «at the start of a sentence»: the line ends a sentence, the next one starts a new one (Kamila 16-12: not a problem)
+    if (l.fill < 66) out.reasons.push({ line: i + 1, ...reason(b, i), sentence: /[.!?:…»]$/.test(l.words.at(-1) || '') ? 'start' : 'middle' });
     const raw = l.words.at(-1) || '', last = word(raw);
     // a service word of A or B (not a short noun: «sac», «web») that hangs: not before a full stop, a comma or a colon (the phrase ends there)
     if (last && HANG.has(last) && !/[.,;:!?»)]$/.test(raw)) out.hang.push({ line: i + 1, word: raw });
+    // a hanging word of 1–2 letters, les, des, une (Kamila 16-12, point 6)
+    if (last && (/^\p{L}{1,2}$/u.test(last) || /^(les|des|une)$/.test(last)) && !/[.,;:!?»)]$/.test(raw)) out.hangShort.push({ line: i + 1, word: raw });
   });
   if (b.lines.length > 1 && b.lines.at(-1).words.length === 1) out.widow = true;
   return out;
@@ -233,7 +250,16 @@ export function judge(b) {
 
 const norm = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2011/g, '-').replace(/'/g, '’').trim();
 
+const DEADLINE = Number(opt('--timeout', 900)) * 1000;   // the whole run (Kamila 16-12: every check has a hard deadline)
+const STEP = 15000;                                      // a page, a picture
+let done = 0, total = 0;
+const started = Date.now();
+const tick = setInterval(() => console.log(`glue-sets: done ${done} of ${total} pages, ${Math.round((Date.now() - started) / 1000)} s`), 30000);
+const killer = setTimeout(() => { console.error(`glue-sets: deadline ${DEADLINE / 1000} s passed at ${done} of ${total} pages; stopped`); process.exit(2); }, DEADLINE);
+tick.unref(); killer.unref();
+
 async function main() {
+  total = CASES.length * LANGS.length * WIDTHS.length * (SETS.length + 1);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'glue-sets-'));
   const browser = await chromium.launch({ channel: 'chrome' });
   const result = { widths: WIDTHS, sets: {}, lab: {}, words: B_WORDS };
@@ -242,12 +268,13 @@ async function main() {
     for (const id of CASES) for (const lang of LANGS) for (const W of WIDTHS) {
       const ctx = await browser.newContext({ viewport: { width: W, height: W < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
       const p = await ctx.newPage();
-      await p.goto(`http://localhost:8000/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle' });
+      p.setDefaultTimeout(STEP);
+      await p.goto(`http://localhost:8000/artifacts/responsive-lab/?device&case=${id}&lang=${lang}`, { waitUntil: 'networkidle', timeout: STEP });
       await p.waitForTimeout(2600);
       const f = p.frames().find((x) => x.url() === 'about:srcdoc');
       await f.evaluate(() => document.fonts.ready);
       result.lab[`${id} ${lang} ${W}`] = await f.evaluate(LAB_MEASURE, LAB_SEL);
-      await ctx.close();
+      await ctx.close(); done++;
     }
     for (const set of SETS) {
       const dir = await buildSet(set, tmp);
@@ -258,8 +285,10 @@ async function main() {
         const ctx = await browser.newContext({ viewport: { width: W, height: W < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
         const p = await ctx.newPage();
         const url = `http://127.0.0.1:${port}/next/out/${lang === 'fr' ? '' : 'en/'}cases/${id}/`;
-        await p.goto(url, { waitUntil: 'networkidle' });
+        p.setDefaultTimeout(STEP);
+        await p.goto(url, { waitUntil: 'networkidle', timeout: STEP });
         await p.evaluate(() => document.fonts.ready);
+        done++;
         const blocks = await p.evaluate(MEASURE, SEL);
         const key = `${id} ${lang} ${W}`;
         pages[key] = blocks.map((b) => ({ ...b, ...judge(b) }));
@@ -270,10 +299,11 @@ async function main() {
           if (opt('--only') && !(JSON.parse(fs.readFileSync(opt('--only'), 'utf8'))[key] || []).length) { await ctx.close(); continue; }   // no example on this page
           const ctx2 = await browser.newContext({ viewport: { width: W, height: W < 500 ? 844 : 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
           const q = await ctx2.newPage();
-          await q.goto(url, { waitUntil: 'networkidle' });
+          q.setDefaultTimeout(STEP);
+          await q.goto(url, { waitUntil: 'networkidle', timeout: STEP });
           await q.evaluate(() => document.fonts.ready);
           await q.addStyleTag({ content: '.kc-nav, .kc-dock { visibility: hidden !important; }' });   // the picture only, not the page
-          const marks = Object.fromEntries(pages[key].map((b) => [b.idx, { ragged: b.ragged, hang: b.hang.map((h) => h.line) }]));
+          const marks = Object.fromEntries(pages[key].map((b) => [b.idx, { ragged: b.ragged, hang: [...b.hang, ...(b.hangShort || [])].map((h) => h.line) }]));
           await q.evaluate(MARK, { sel: SEL, marks });
           const els = await q.$$(SEL);
           const visible = [];
@@ -300,17 +330,18 @@ async function main() {
   }
   // ---- sums ----
   for (const set of SETS) {
-    const s = { ragged: 0, hang: 0, widow: 0, moreThanLab: 0 };
+    const s = { ragged: 0, raggedMiddle: 0, hang: 0, hangShort: 0, widow: 0, moreThanLab: 0, lines: 0 };
     for (const [key, blocks] of Object.entries(result.sets[set])) {
       const lab = result.lab[key] || [];
       const used = new Set();
       for (const b of blocks) {
         s.ragged += b.ragged.length; s.hang += b.hang.length; s.widow += b.widow ? 1 : 0;
+        s.raggedMiddle += b.reasons.filter((r) => r.sentence === 'middle').length; s.hangShort += b.hangShort.length; s.lines += b.lines.length;
         const k = lab.findIndex((x, i) => !used.has(i) && norm(x.text) === norm(b.text));
         if (k > -1) { used.add(k); b.labLines = lab[k].lines; if (b.lines.length > lab[k].lines) s.moreThanLab++; }
       }
     }
-    console.log(`set ${set}: ragged lines ${s.ragged}, short words at the end of a line ${s.hang}, last line of one word ${s.widow}, blocks with more lines than in the lab ${s.moreThanLab}`);
+    console.log(`set ${set}: ragged lines ${s.ragged} (in the middle of a sentence ${s.raggedMiddle}), hanging 1–2 letters / les / des / une ${s.hangShort}, lines ${s.lines}, short words at the end of a line ${s.hang}, last line of one word ${s.widow}, blocks with more lines than in the lab ${s.moreThanLab}`);
     result.sets[set].sum = s;
   }
   if (opt('--json')) fs.writeFileSync(opt('--json'), JSON.stringify(result));

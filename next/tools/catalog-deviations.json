@@ -102,6 +102,11 @@
       "catalogue": "40px",
       "ours": "48px",
       "note": "13-12, decision of Kamila (answers to 4.3b, point 3): on the tablet range 630–1079 the large text has one size, 48, like the cover; the catalogue and the lab had 40 for the role «самый крупный» (quote, lead, «Continuer à explorer»). docs/catalog-vs-lab.md No 18. Primitive size 40 removed: no role takes it."
+    },
+    "gap-cover-title (≥1080)": {
+      "catalogue": "32px",
+      "ours": "24px",
+      "note": "16-12, decision of Kamila (on the comparison 32 / 24 of the covers of Jane, Greenly, Motion, step 4.6в): cover title → description has two steps, 24 from 630 and 16 below 630; the catalogue had 32 from 1080. The line height 1.1 of the cover title is not changed (descenders and capital accents of two lines would touch). docs/catalog-vs-lab.md No 103."
     }
   }
 }

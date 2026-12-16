@@ -418,7 +418,6 @@
 /* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
-    --gap-cover-title: var(--p-space-4);
     --grid-margin: auto;
     --grid-width: var(--p-grid-content-d);
     --grid-nav: 3 / 11;

@@ -44,7 +44,8 @@ const PLACES = [
   ['edge', 'верх обложки: навбар 72 + гаттер + 24 → теги', 'gap-cover-tags', '.kc-cover'],
   // rhythm: a pair of one element
   ['rhythm', 'заголовок → текст', 'gap-title', '.kc-gap-title'],
-  ['rhythm', 'заголовок → текст', 'gap-cover-title', '.kc-cover-desc'],
+  // its own relation (Kamila 16-12, decision 3 on 3б and 4.6в): the cover title → description has two steps, 24 from 630, 16 below (No 103)
+  ['rhythm', 'название обложки → описание (две ступени)', 'gap-cover-title', '.kc-cover-desc'],
   // two relations, not one (Kamila 15-12, decision (3) on 3б): a group of plates → title 24; a small label (number of the chapter) → title 8
   ['rhythm', 'группа плашек (теги обложки) → название', 'gap-cover-tags', '.kc-cover-title'],
   ['rhythm', 'малая метка (номер главы) → название', 'gap-tight', '.kc-chapter-num'],

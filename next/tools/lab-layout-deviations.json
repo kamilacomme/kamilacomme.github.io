@@ -1230,6 +1230,32 @@
         "distance"
       ],
       "why": "15-12, decision of Kamila on step 4.6б (P9): «Continuer à explorer.» → cards 32 (gap-list, title → grid) instead of the lab's 24. On 390 the same distance is covered by No 6 (it matches first). docs/catalog-vs-lab.md No 98."
+    },
+    {
+      "n": 103,
+      "cases": [
+        "jane",
+        "motion"
+      ],
+      "langs": [
+        "fr",
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180"
+      ],
+      "kinds": [
+        "cover-desc"
+      ],
+      "props": [
+        "distance"
+      ],
+      "why": "16-12, decision of Kamila on 3б / 4.6в: cover title → description has two steps, 24 from 630 and 16 below 630 (lab and catalogue 32 from 1080). The line height 1.1 of the cover title is unchanged. Greenly is not listed: the text of its description differs from the lab (No 75), so its distance is not compared. docs/catalog-vs-lab.md No 103."
     }
   ]
 }

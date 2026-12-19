@@ -16,7 +16,7 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 - Images are ids; the file, its crop and its measured size live in `<id>.sources.json`.
 
 ## Typography of the build (plan, appendix D; Kamila 13-12, answers to 4.3b; line breaks decided by Kamila 16-12 and 19-12)
-The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) holds only what must never be broken, in FR and EN (Kamila 19-12, docs/catalog-vs-lab.md No 111: holes at the end of lines bother her more than a short word hanging at the end of a line; it replaces the glue of No 107–110). A last line of one word or a hole that is left is fixed by the text, not by a new rule.
+The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) holds only what must never be broken, in FR and EN (Kamila 19-12, docs/catalog-vs-lab.md No 111: holes at the end of lines bother her more than a short word hanging at the end of a line; it replaces the glue of No 107–110). A hole that is left is fixed by the text, not by a new rule; a last line of one word is accepted as it is (Kamila 19-12, No 112: no glue of the last word, no text edit for it).
 
 1. **Never broken:**
    - number + unit, %, € or the word after it (6 h, 10 s, 40 %, 50 mm, 12 décembre);
@@ -26,7 +26,7 @@ The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, 
 2. **Left to the browser:** every other space — a short word (de, d’un, à, le, les, des, une, the, and…) may end a line, the last word may stand alone (No 111) — and the hyphen of a word longer than 10 signs (rock-|contact, contre-|plongée, page-|layout; No 106).
 3. **Hole** (checked by `ragged-check.mjs` and `glue-sets.mjs`): a line, not the last, shorter than a neighbouring line by 15 % of the block's width or more (Kamila 19-12).
 
-Holes are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths, `next/tools/glue-sets.mjs --sets now` on 390 / 744 / 1440 (with the old 66 % test of the lab kept as a second number); a hole and a last line of one word are fixed by the text (site-content-rules).
+Holes are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths, `next/tools/glue-sets.mjs --sets now` on 390 / 744 / 1440 (with the old 66 % test of the lab kept as a second number); a hole is fixed by the text (site-content-rules); a last line of one word is accepted (No 112).
 
 Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen; the quote below 1080 only.
 

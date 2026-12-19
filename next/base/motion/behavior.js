@@ -15,6 +15,11 @@
    With «reduce motion» nothing is held back and nothing moves; without this script nothing is held back. */
 (function () {
   'use strict';
+  // Start only when style.css is applied (window.kcStyled, next/base/load/behavior.js; No 119, 19-12). On a first visit Safari
+  // can run the deferred script.js before the stylesheet: the tokens read empty (the line 75 % became NaN, so nothing appeared
+  // at the line, only once it was scrolled past) and the first screen was measured on the page without its styles.
+  (window.kcStyled || Promise.resolve()).then(start);
+  function start() {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var css = getComputedStyle(root);
@@ -53,14 +58,23 @@
       if (r.height && r.top >= h) el.setAttribute('data-motion-wait', '');   // the first screen is never hidden
     });
   }
+  // the top of an element in the layout: without the shift and the scale of its waiting state (No 119: an element whose top was
+  // already at the line, but drawn 16 or 32 px lower while it waited, stayed held back until the next scroll)
+  function layoutTop(el, r) {
+    var cs = getComputedStyle(el), t = cs.translate, sc = parseFloat(cs.scale);
+    var dy = t && t !== 'none' ? parseFloat(t.split(' ')[1] || 0) : 0;
+    if (!(sc > 0)) sc = 1;
+    return r.top - dy - (r.height / sc) * (1 - sc) / 2;   // the scale grows from the middle (transform-origin of the base)
+  }
   function scan(first) {
     var h = window.innerHeight, end = window.scrollY + h >= root.scrollHeight - 2;
     items.forEach(function (el) {
       if (!el.hasAttribute('data-motion-wait')) return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
-      if (r.bottom <= 0 || (first && r.top < h)) show(el, true);   // jumped over, or on the screen of a page restored scrolled
-      else if (r.top < h * line || end) show(el, false);
+      var top = layoutTop(el, r);
+      if (r.bottom <= 0 || (first && top < h)) show(el, true);   // jumped over, or on the screen of a page restored scrolled
+      else if (top < h * line || end) show(el, false);
     });
   }
   function showAll() { items.forEach(function (el) { show(el, true); }); }
@@ -140,7 +154,8 @@
   if (!reduce.matches) { arm(); startFollow(); }
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
+  if (document.readyState === 'complete') { if (!reduce.matches) scan(true); }
+  else window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
   window.addEventListener('beforeprint', showAll);
   document.addEventListener('focusin', function (e) {
     var el = e.target.closest && e.target.closest('[data-motion-wait]');
@@ -149,4 +164,5 @@
   });
   reduce.addEventListener('change', function () { if (reduce.matches) showAll(); else { startFollow(); request(); } });
   request();
+  }
 })();

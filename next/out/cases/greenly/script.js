@@ -11,9 +11,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var lastY = window.scrollY, lock = 0, lockTimer = 0;
   // durations are tokens (step 4.7: no duration outside tokens.json): the scroll counts as ended after motion-scroll-settle
-  // without a new event; after a jump from the Sommaire the navbar stays hidden motion-jump-lock
-  var css = getComputedStyle(root);
-  var settle = parseFloat(css.getPropertyValue('--motion-scroll-settle')), jumpLock = parseFloat(css.getPropertyValue('--motion-jump-lock'));
+  // without a new event; after a jump from the Sommaire the navbar stays hidden motion-jump-lock. Read when used, not when the
+  // script starts: on a first visit Safari can run this script before style.css is applied, and the token is then empty (No 119)
+  function ms(name) { return parseFloat(getComputedStyle(root).getPropertyValue(name)); }
   var chapters = [].slice.call(document.querySelectorAll('.kc-chapter'));
 
   function current() {
@@ -25,7 +25,7 @@
   if (nav) {
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
-      if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, settle); return; }
+      if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, ms('--motion-scroll-settle')); return; }
       if (y <= 8) root.removeAttribute('data-nav-hidden');
       else if (y > lastY + 4) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
       else if (y < lastY - 4) root.removeAttribute('data-nav-hidden');
@@ -76,7 +76,7 @@
       if (!s) return;
       e.preventDefault();
       setOpen(false);
-      lock = 1; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, jumpLock);
+      lock = 1; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, ms('--motion-jump-lock'));
       root.setAttribute('data-nav-hidden', '');
       s.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', a.hash);
@@ -97,9 +97,21 @@
    2. Images below the first screen: the build writes them with a placeholder of the same proportion and the real
       files in data-src / data-srcset (next/scripts/build.mjs, picture). After the first screen, an image gets its files
       when it comes within --media-defer-ahead of the window (tokens.json). Without scripts the <noscript> copy shows.
-   The loop of the cover waits for window.kcFirstScreen too (blocks/hero-reveal/behavior.js). */
+   The loop of the cover waits for window.kcFirstScreen too (blocks/hero-reveal/behavior.js).
+   3. window.kcStyled resolves when every stylesheet of the page is loaded (No 119, 19-12): on a first visit Safari can run
+      the deferred script.js before style.css is applied; a script that reads a token or measures the layout waits for it
+      (next/base/motion/behavior.js). This script comes before motion/behavior.js in script.js (next/scripts/build.mjs). */
 (function () {
   'use strict';
+  window.kcStyled = new Promise(function (done) {
+    var left = [].slice.call(document.querySelectorAll('link[rel="stylesheet"]')).filter(function (l) { return !l.sheet; });
+    if (!left.length) { done(); return; }
+    left.forEach(function (l) {
+      function one() { left = left.filter(function (x) { return x !== l; }); if (!left.length) done(); }
+      l.addEventListener('load', one, { once: true });
+      l.addEventListener('error', one, { once: true });
+    });
+  });
   var poster = document.querySelector('img[fetchpriority="high"]');
   window.kcFirstScreen = new Promise(function (done) {
     function painted() { requestAnimationFrame(function () { requestAnimationFrame(done); }); }
@@ -119,7 +131,7 @@
     if (img.hasAttribute('data-srcset')) { img.srcset = img.getAttribute('data-srcset'); img.removeAttribute('data-srcset'); }
     img.src = img.getAttribute('data-src'); img.removeAttribute('data-src');
   }
-  window.kcFirstScreen.then(function () {
+  Promise.all([window.kcFirstScreen, window.kcStyled]).then(function () {
     if (typeof IntersectionObserver !== 'function') { later.forEach(show); return; }
     var ahead = getComputedStyle(document.documentElement).getPropertyValue('--media-defer-ahead').trim();
     var io = new IntersectionObserver(function (entries) {
@@ -146,6 +158,11 @@
    With «reduce motion» nothing is held back and nothing moves; without this script nothing is held back. */
 (function () {
   'use strict';
+  // Start only when style.css is applied (window.kcStyled, next/base/load/behavior.js; No 119, 19-12). On a first visit Safari
+  // can run the deferred script.js before the stylesheet: the tokens read empty (the line 75 % became NaN, so nothing appeared
+  // at the line, only once it was scrolled past) and the first screen was measured on the page without its styles.
+  (window.kcStyled || Promise.resolve()).then(start);
+  function start() {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var css = getComputedStyle(root);
@@ -184,14 +201,23 @@
       if (r.height && r.top >= h) el.setAttribute('data-motion-wait', '');   // the first screen is never hidden
     });
   }
+  // the top of an element in the layout: without the shift and the scale of its waiting state (No 119: an element whose top was
+  // already at the line, but drawn 16 or 32 px lower while it waited, stayed held back until the next scroll)
+  function layoutTop(el, r) {
+    var cs = getComputedStyle(el), t = cs.translate, sc = parseFloat(cs.scale);
+    var dy = t && t !== 'none' ? parseFloat(t.split(' ')[1] || 0) : 0;
+    if (!(sc > 0)) sc = 1;
+    return r.top - dy - (r.height / sc) * (1 - sc) / 2;   // the scale grows from the middle (transform-origin of the base)
+  }
   function scan(first) {
     var h = window.innerHeight, end = window.scrollY + h >= root.scrollHeight - 2;
     items.forEach(function (el) {
       if (!el.hasAttribute('data-motion-wait')) return;
       var r = el.getBoundingClientRect();
       if (!r.height) return;
-      if (r.bottom <= 0 || (first && r.top < h)) show(el, true);   // jumped over, or on the screen of a page restored scrolled
-      else if (r.top < h * line || end) show(el, false);
+      var top = layoutTop(el, r);
+      if (r.bottom <= 0 || (first && top < h)) show(el, true);   // jumped over, or on the screen of a page restored scrolled
+      else if (top < h * line || end) show(el, false);
     });
   }
   function showAll() { items.forEach(function (el) { show(el, true); }); }
@@ -271,7 +297,8 @@
   if (!reduce.matches) { arm(); startFollow(); }
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
+  if (document.readyState === 'complete') { if (!reduce.matches) scan(true); }
+  else window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
   window.addEventListener('beforeprint', showAll);
   document.addEventListener('focusin', function (e) {
     var el = e.target.closest && e.target.closest('[data-motion-wait]');
@@ -280,6 +307,7 @@
   });
   reduce.addEventListener('change', function () { if (reduce.matches) showAll(); else { startFollow(); request(); } });
   request();
+  }
 })();
 /* base/parts/compare/behavior.js */
 /* Curtain «before / after» (part compare, step 4.5; was in ai-episode since 4.3г): the range over the frame moves the curtain

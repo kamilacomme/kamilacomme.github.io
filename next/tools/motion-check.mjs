@@ -99,7 +99,7 @@ async function scrollThrough(p) {
 // the server first: without it every page would fail one by one
 try { const res = await fetch(`${HOST}/cases/jane/`, { signal: AbortSignal.timeout(STEP) }); if (!res.ok) throw new Error('HTTP ' + res.status); }
 catch (e) { console.error(`motion-check: no local server on :8000 (node tests/runtime/server.mjs): ${e.message}`); process.exit(1); }
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });   // the installed Chrome, as the other checks (19-12: the bundled Chromium of Playwright is no longer in the cache)
 const summary = [];
 for (const r of runs) {
   const where = `${r.mode} ${r.id} ${r.lang} ${r.w}`;

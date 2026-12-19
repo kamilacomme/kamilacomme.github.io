@@ -1,11 +1,13 @@
 // Schema check of next/content/cases/*.json (step 4.1; plan section 6, row "JSON contains no view fields", and section 7 point 2).
 // Fails (exit 1) when a case JSON has: a field of appearance, an old block name, an unknown block type or variant,
-// a straight apostrophe in a text, an untranslated string, an image id missing from <id>.sources.json, or a leftover of the lab edits.
+// a straight apostrophe in a text, an untranslated string, an image id missing from <id>.sources.json, a leftover of the lab edits,
+// or an accent (step 4.7) that is not a way of moving of its block.
 // Usage: node next/tools/case-json-check.mjs [jane greenly motion]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slotsOf, frameOf, PHOTO_BLOCKS } from '../scripts/media.mjs';
+import { ACCENTS } from '../base/motion/accent.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'greenly', 'motion'];
@@ -56,6 +58,8 @@ for (const id of ids) {
       if (OLD_NAMES.includes(n.type)) fail(id, `${p}: old block name ${n.type}`);
       else if (!(n.type in TYPES)) fail(id, `${p}: unknown block type ${n.type}`);
       else if (n.variant && !TYPES[n.type].includes(n.variant)) fail(id, `${p}: unknown variant ${n.variant} of ${n.type}`);
+      // accent (step 4.7, plan 3.2): one word of next/base/motion/accent.mjs, only on the blocks that take it, never on the curtain
+      if ('accent' in n && (!(ACCENTS[n.type] || []).includes(n.accent) || n.variant === 'slider')) fail(id, `${p}: accent «${n.accent}» is not a way of moving of ${n.type}${n.variant ? ' ' + n.variant : ''} (next/base/motion/accent.mjs)`);
     }
     for (const [k, v] of Object.entries(n)) {
       if (VIEW_FIELDS.includes(k)) fail(id, `${p}.${k}: field of appearance`);

@@ -3,5 +3,5 @@
 export function render(b, ctx) {
   const text = typeof b.text === 'string' ? b.text : ctx.l(b.text);
   return `<figure class="kc-quote${ctx.cls}"><figcaption class="kc-quote-source">${ctx.t(ctx.l(b.source))}</figcaption>`
-    + `<blockquote class="kc-quote-text" lang="en"><p>${ctx.t(text, { keys: b.keys || [], keyClass: 'kc-quote-key' })}</p></blockquote></figure>`;
+    + `<blockquote class="kc-quote-text" lang="en"><p data-motion="follow">${ctx.t(text, { keys: b.keys || [], keyClass: 'kc-quote-key' })}</p></blockquote></figure>`;
 }

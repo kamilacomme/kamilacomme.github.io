@@ -8,6 +8,10 @@
   var root = document.documentElement, nav = document.querySelector('[data-nav]'), dock = document.querySelector('[data-dock]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var lastY = window.scrollY, lock = 0, lockTimer = 0;
+  // durations are tokens (step 4.7: no duration outside tokens.json): the scroll counts as ended after motion-scroll-settle
+  // without a new event; after a jump from the Sommaire the navbar stays hidden motion-jump-lock
+  var css = getComputedStyle(root);
+  var settle = parseFloat(css.getPropertyValue('--motion-scroll-settle')), jumpLock = parseFloat(css.getPropertyValue('--motion-jump-lock'));
   var chapters = [].slice.call(document.querySelectorAll('.kc-chapter'));
 
   function current() {
@@ -19,7 +23,7 @@
   if (nav) {
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
-      if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, 300); return; }
+      if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, settle); return; }
       if (y <= 8) root.removeAttribute('data-nav-hidden');
       else if (y > lastY + 4) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
       else if (y < lastY - 4) root.removeAttribute('data-nav-hidden');
@@ -70,7 +74,7 @@
       if (!s) return;
       e.preventDefault();
       setOpen(false);
-      lock = 1; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, 1000);
+      lock = 1; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, jumpLock);
       root.setAttribute('data-nav-hidden', '');
       s.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', a.hash);

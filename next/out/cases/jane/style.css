@@ -93,6 +93,51 @@
   --p-grid-content-d: 960px;
   --p-motion-state: 240ms;
   --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
+  --p-motion-hover: 400ms;
+  --p-motion-hover-scale: 1.03;
+  --p-motion-zoom: 300ms;
+  --p-motion-zoom-scale: 1.05;
+  --p-motion-zoom-ease: ease;
+  --p-motion-mask: 1000ms;
+  --p-motion-mask-from: inset(0 100% 0 0);
+  --p-motion-mask-to: inset(0);
+  --p-motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --p-motion-settle: 1600ms;
+  --p-motion-settle-scale: 1.15;
+  --p-motion-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --p-motion-sequence: 500ms;
+  --p-motion-fill: 1100ms;
+  --p-motion-fill-from: 0 1;
+  --p-motion-pop: 550ms;
+  --p-motion-pop-fade: 300ms;
+  --p-motion-pop-fade-ease: ease-out;
+  --p-motion-pop-ease: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --p-motion-pop-scale: 0.95;
+  --p-motion-step-palette: 120ms;
+  --p-motion-step-list: 180ms;
+  --p-motion-step-list-summary: 150ms;
+  --p-motion-step-list-process: 250ms;
+  --p-motion-step-sequence: 90ms;
+  --p-motion-step-row: 200ms;
+  --p-motion-step-pair: 250ms;
+  --p-motion-step-bars: 600ms;
+  --p-motion-step-stats: 120ms;
+  --p-motion-order-start: 0;
+  --p-motion-reveal-line: 75%;
+  --p-motion-follow-start: 90%;
+  --p-motion-follow-end: 35%;
+  --p-motion-follow-dim: 0.5;
+  --p-motion-follow-full: 1;
+  --p-motion-nudge-wait: 300ms;
+  --p-motion-nudge-out: 500ms;
+  --p-motion-nudge-back: 1300ms;
+  --p-motion-nudge: 1900ms;
+  --p-motion-nudge-left: 30%;
+  --p-motion-nudge-right: 70%;
+  --p-motion-nudge-top: 55%;
+  --p-motion-nudge-bottom: 40%;
+  --p-motion-scroll-settle: 300ms;
+  --p-motion-jump-lock: 1000ms;
   --p-focus-width: 2px;
   --p-focus-offset: 2px;
   /* Roles: what the blocks and the layout use. */
@@ -217,6 +262,53 @@
   --media-hidden-clip: inset(50%);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
+  --motion-hover: var(--p-motion-hover);
+  --motion-hover-scale: var(--p-motion-hover-scale);
+  --motion-zoom: var(--p-motion-zoom);
+  --motion-zoom-scale: var(--p-motion-zoom-scale);
+  --motion-ease-hover: var(--p-motion-zoom-ease);
+  --motion-mask: var(--p-motion-mask);
+  --motion-mask-from: var(--p-motion-mask-from);
+  --motion-mask-to: var(--p-motion-mask-to);
+  --motion-ease-in-out: var(--p-motion-ease-in-out);
+  --motion-settle: var(--p-motion-settle);
+  --motion-settle-scale: var(--p-motion-settle-scale);
+  --motion-ease-out: var(--p-motion-ease-out);
+  --motion-sequence: var(--p-motion-sequence);
+  --motion-fill: var(--p-motion-fill);
+  --motion-fill-from: var(--p-motion-fill-from);
+  --motion-pop: var(--p-motion-pop);
+  --motion-pop-fade: var(--p-motion-pop-fade);
+  --motion-ease-fade: var(--p-motion-pop-fade-ease);
+  --motion-ease-pop: var(--p-motion-pop-ease);
+  --motion-pop-scale: var(--p-motion-pop-scale);
+  --motion-step-palette: var(--p-motion-step-palette);
+  --motion-step-list: var(--p-motion-step-list);
+  --motion-step-list-summary: var(--p-motion-step-list-summary);
+  --motion-step-list-process: var(--p-motion-step-list-process);
+  --motion-step-sequence: var(--p-motion-step-sequence);
+  --motion-step-row: var(--p-motion-step-row);
+  --motion-step-pair: var(--p-motion-step-pair);
+  --motion-step-bars: var(--p-motion-step-bars);
+  --motion-step-stats: var(--p-motion-step-stats);
+  --motion-order: var(--p-motion-order-start);
+  --motion-reveal-line: var(--p-motion-reveal-line);
+  --motion-follow-start: var(--p-motion-follow-start);
+  --motion-follow-end: var(--p-motion-follow-end);
+  --motion-follow-dim: var(--p-motion-follow-dim);
+  --motion-follow: var(--p-motion-follow-full);
+  --motion-nudge-wait: var(--p-motion-nudge-wait);
+  --motion-nudge-out: var(--p-motion-nudge-out);
+  --motion-nudge-back: var(--p-motion-nudge-back);
+  --motion-nudge: var(--p-motion-nudge);
+  --motion-nudge-left: var(--p-motion-nudge-left);
+  --motion-nudge-right: var(--p-motion-nudge-right);
+  --motion-nudge-top: var(--p-motion-nudge-top);
+  --motion-nudge-bottom: var(--p-motion-nudge-bottom);
+  --motion-scroll-settle: var(--p-motion-scroll-settle);
+  --motion-jump-lock: var(--p-motion-jump-lock);
+  --motion-shift: var(--p-space-2);
+  --motion-pop-shift: var(--p-space-4);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);
@@ -493,6 +585,9 @@ body {
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
+/* A frame that clips its photo (step 4.7): only where the photo grows inside its frame (the accents «settle» and «zoom» of the
+   data, next/base/motion/style.css). The box is the box of the photo: the same width, height and radius, so nothing moves. */
+.kc-frame-clip { display: block; overflow: hidden; border-radius: var(--radius-case); }
 /* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
 picture { display: contents; }
 picture > source { display: none; }
@@ -778,6 +873,13 @@ picture > source { display: none; }
   .kc-episode .kc-compare { grid-column: var(--grid-ai-media); }
 }
 
+/* Motion (step 4.7, as in the lab: «смена состояния», motion-state 240 ms): the episode chosen with a tab fades in.
+   Only after a choice of the visitor (behavior.js), never on load; nothing with «reduce motion» and in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-episode[data-motion-in] { animation: kc-episode-in var(--motion-state) var(--motion-ease) both; }
+}
+@keyframes kc-episode-in { from { opacity: 0; } }
+
 /* base/blocks/callout/style.css */
 /* Callout (catalogue 12-12): body 14/21 text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
 .kc-callout {
@@ -960,6 +1062,12 @@ picture > source { display: none; }
    a caption 8 under the frame. */
 .kc-slider { grid-column: var(--grid-lane-media); margin: 0; min-width: 0; }
 
+/* Motion (step 4.7, next/base/motion/style.css): with the accent «mask» of the data the two photos open one after the other, motion-step-pair (250 ms) apart.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-photo-pair .kc-frame { transition-delay: calc(var(--motion-order) * var(--motion-step-pair)); }
+}
+
 /* base/blocks/image-row-3/style.css */
 /* Row of three (catalogue 12-12, ImageRow3; lab a74be87, measured 13-12).
    From 500: 3 + 3 + 6 columns (the lab; the catalogue says 4 + 4 + 4: docs/catalog-vs-lab.md No 24), one height: the first
@@ -1004,6 +1112,12 @@ picture > source { display: none; }
   .kc-photo-row-caption { grid-column: auto; }
 }
 .kc-photo-row .kc-frame { width: var(--media-fill); }
+
+/* Motion (step 4.7, next/base/motion/style.css): with the accent «mask» of the data the three photos open one after another, motion-step-row (200 ms) apart.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-photo-row .kc-frame { transition-delay: calc(var(--motion-order) * var(--motion-step-row)); }
+}
 
 /* base/blocks/logo-showcase/style.css */
 /* Logos (catalogue 12-12, LogoShowcase; lab a74be87, measured 13-12). Frame surface-panel, radius-case, logo in the centre,
@@ -1120,6 +1234,23 @@ picture > source { display: none; }
 @media (min-width: 1080px) {
   .kc-next-extra { display: block; }
 }
+/* Step 4.7 (decision of Kamila 16-12, No 55): the loop of the cover of that case over the picture, the same box (4:3, cover).
+   It is seen only while it plays (behavior.js); before, with «reduce motion» and without scripts the picture under it shows. */
+.kc-next-loop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  object-fit: cover;
+}
+.kc-next-loop:not([data-playing]) { opacity: 0; }
+/* Motion (step 4.7, as in the lab): with a mouse the picture (and the loop) of a card grows motion-hover-scale (1.03) in
+   motion-hover (400 ms) under the pointer or with the keyboard focus; the box stays (overflow of .kc-next-media). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kc-next-media :is(.kc-frame, .kc-next-loop) { transition: scale var(--motion-hover) var(--motion-ease); }
+  .kc-next-card:is(:hover, :focus-visible) .kc-next-media :is(.kc-frame, .kc-next-loop) { scale: var(--motion-hover-scale); }
+}
 
 /* base/blocks/palette-swatches/style.css */
 /* Palette (catalogue 12-12, PaletteSwatches; lab a74be87, measured 13-12): from 500 four in a row (3 columns each), below
@@ -1147,6 +1278,12 @@ picture > source { display: none; }
 }
 @media (min-width: 500px) {
   .kc-swatches { grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track); }
+}
+
+/* Motion (step 4.7, next/base/motion/style.css): the swatches appear one after another, each motion-step-palette (120 ms) after the one before.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-swatch { transition-delay: calc(var(--motion-order) * var(--motion-step-palette)); }
 }
 
 /* base/blocks/principles-list/style.css */
@@ -1194,6 +1331,15 @@ picture > source { display: none; }
     row-gap: var(--gap-list);
   }
   .kc-list--summary .kc-list-item + .kc-list-item { margin-top: 0; }
+}
+
+/* Motion (step 4.7, next/base/motion/style.css): with the accent «sequence» of the data the items appear one after another; the step goes by the variant:
+   plain motion-step-list (180 ms), summary motion-step-list-summary (150), process motion-step-list-process (250), as in the lab.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list)); }
+  .kc-list--summary .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-summary)); }
+  .kc-list--process .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-process)); }
 }
 
 /* base/blocks/prompt-anatomy/style.css */
@@ -1343,6 +1489,12 @@ picture > source { display: none; }
 .kc-sequence-cell .kc-frame { width: var(--media-fill); }
 @media (min-width: 500px) {
   .kc-sequence--captioned { grid-template-columns: var(--grid-track) var(--grid-track); }
+}
+
+/* Motion (step 4.7, next/base/motion/style.css): the frames (or the cells with a caption) appear one after another, each motion-step-sequence (90 ms) after the one before.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-sequence-cell, .kc-sequence .kc-frame { transition-delay: calc(var(--motion-order) * var(--motion-step-sequence)); }
 }
 
 /* base/blocks/subheading/style.css */
@@ -1566,4 +1718,66 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
 
 @media (prefers-reduced-motion: reduce) {
   .kc-nav, .kc-dock, .kc-dock-arrow { transition: none; }
+}
+
+/* base/motion/style.css */
+/* Motion of every page (step 4.7; variant D, accepted by Kamila 13-12; lab a74be87, lab-motion.js). One rule of the base for
+   the three cases: a block names a way of moving in its markup (data-motion, written by its render.mjs: by the type of the
+   block, or by the word «accent» of the data for a single photo or list), and next/base/motion/behavior.js decides when.
+   Only opacity, translate, scale and clip-path change: the layout never moves (CLS 0). Every duration, curve, scale and shift
+   is a token (role motion-*). The hidden state exists only while the script holds an element back (data-motion-wait), only
+   on a screen and only without «reduce motion»: without scripts, with «reduce motion» and in print everything is seen at once.
+   The delay of an element in its block: its number (--motion-order, written by the script) × the step of the block (the
+   style.css of the block). The ways:
+   sequence  appears from 16 below (motion-shift), one after another;
+   mask      opens from left to right (clip-path);
+   settle    the photo comes back to its size from 1.15 inside its frame (data-motion on the frame .kc-frame-clip);
+   fill      the bar of stat-bars fills from the left;
+   pop       the tile of stat-grid comes up from 32 below, from 0.95, with a small overshoot;
+   follow    the words of the large text follow the scroll in both directions (the script writes --motion-follow per word);
+   zoom      only with a mouse: the photo grows 1.05 under the pointer (data-motion-zoom on the frame .kc-frame-clip). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion="sequence"] {
+    transition-property: opacity, translate;
+    transition-duration: var(--motion-sequence);
+    transition-timing-function: var(--motion-ease-out);
+  }
+  [data-motion="sequence"][data-motion-wait] { opacity: 0; translate: 0 var(--motion-shift); }
+
+  [data-motion="mask"] {
+    clip-path: var(--motion-mask-to);
+    transition-property: clip-path;
+    transition-duration: var(--motion-mask);
+    transition-timing-function: var(--motion-ease-in-out);
+  }
+  [data-motion="mask"][data-motion-wait] { clip-path: var(--motion-mask-from); }
+
+  [data-motion="settle"] .kc-frame { transition: scale var(--motion-settle) var(--motion-ease-out); }
+  [data-motion="settle"][data-motion-wait] .kc-frame { scale: var(--motion-settle-scale); }
+
+  [data-motion="fill"] .kc-bar-fill {
+    transform-origin: left center;
+    transition-property: scale;
+    transition-duration: var(--motion-fill);
+    transition-timing-function: var(--motion-ease-in-out);
+  }
+  [data-motion="fill"][data-motion-wait] .kc-bar-fill { scale: var(--motion-fill-from); }
+
+  [data-motion="pop"] {
+    transition-property: opacity, translate, scale;
+    transition-duration: var(--motion-pop-fade), var(--motion-pop), var(--motion-pop);
+    transition-timing-function: var(--motion-ease-fade), var(--motion-ease-pop), var(--motion-ease-pop);
+  }
+  [data-motion="pop"][data-motion-wait] { opacity: 0; translate: 0 var(--motion-pop-shift); scale: var(--motion-pop-scale); }
+
+  .kc-word { opacity: var(--motion-follow); }
+
+  /* shown at once, without a transition: an element jumped over (Sommaire), one that gets the keyboard focus, or one already
+     on the screen when the page came back to a scrolled position */
+  [data-motion][data-motion-now], [data-motion][data-motion-now] .kc-frame, [data-motion][data-motion-now] .kc-bar-fill { transition: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-motion-zoom] .kc-frame { transition: scale var(--motion-zoom) var(--motion-ease-hover); }
+  [data-motion-zoom]:hover .kc-frame { scale: var(--motion-zoom-scale); }
 }

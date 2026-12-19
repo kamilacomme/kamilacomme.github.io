@@ -81,3 +81,10 @@
   .kc-episode-copy .kc-episode-note:last-of-type { margin-bottom: var(--gap-list); }
   .kc-episode .kc-compare { grid-column: var(--grid-ai-media); }
 }
+
+/* Motion (step 4.7, as in the lab: «смена состояния», motion-state 240 ms): the episode chosen with a tab fades in.
+   Only after a choice of the visitor (behavior.js), never on load; nothing with «reduce motion» and in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-episode[data-motion-in] { animation: kc-episode-in var(--motion-state) var(--motion-ease) both; }
+}
+@keyframes kc-episode-in { from { opacity: 0; } }

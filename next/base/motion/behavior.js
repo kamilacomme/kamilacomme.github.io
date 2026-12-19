@@ -1,0 +1,152 @@
+/* Motion of every page (step 4.7; variant D, accepted by Kamila 13-12; as in the lab a74be87, lab-motion.js, and the large
+   text as scripts/case/lead.js of the site). One script for the three cases; the ways of moving are in next/base/motion/style.css,
+   every duration and line is a token read here from tokens.css (no number of time in this file).
+   1. Appear once (data-motion = sequence, mask, settle, fill, pop): when the script starts, an element below the first screen
+      is held back (data-motion-wait); an element already on the screen is never hidden. It appears when its top comes up to
+      motion-reveal-line (75 %) of the window, or when the page reaches its end; it is shown at once, without a transition,
+      when it was jumped over (Sommaire), when it gets the keyboard focus, before printing and when «reduce motion» is turned on.
+      It never hides again. Its number in its block (--motion-order) gives its delay (the step is in the style.css of the block).
+   2. Large text (data-motion = follow: the lead, the quote): the words follow the scroll in both directions. Progress 0 when the
+      top of the paragraph is at motion-follow-start (90 %) of the window, 1 at motion-follow-end (35 %); word i of N gets
+      motion-follow-dim + (1 − dim) × clamp(progress × N − i, 0, 1). Only the opacity of each word changes (--motion-follow).
+   3. The first curtain «before / after» of the page (block image-pair, variant slider) swings once when it stands in the middle
+      of the window: 50 → motion-nudge-left → motion-nudge-right → 50 at motion-nudge-out, -back, motion-nudge; a touch, a click or
+      a key on it stops the swing.
+   With «reduce motion» nothing is held back and nothing moves; without this script nothing is held back. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var css = getComputedStyle(root);
+  var line = parseFloat(css.getPropertyValue('--motion-reveal-line')) / 100;
+  var fStart = parseFloat(css.getPropertyValue('--motion-follow-start')) / 100;
+  var fEnd = parseFloat(css.getPropertyValue('--motion-follow-end')) / 100;
+  var fDim = parseFloat(css.getPropertyValue('--motion-follow-dim'));
+  var nWait = parseFloat(css.getPropertyValue('--motion-nudge-wait'));
+  var nOut = parseFloat(css.getPropertyValue('--motion-nudge-out'));
+  var nBack = parseFloat(css.getPropertyValue('--motion-nudge-back'));
+  var nAll = parseFloat(css.getPropertyValue('--motion-nudge'));
+  var nLeft = parseFloat(css.getPropertyValue('--motion-nudge-left'));
+  var nRight = parseFloat(css.getPropertyValue('--motion-nudge-right'));
+  var nTop = parseFloat(css.getPropertyValue('--motion-nudge-top')) / 100;
+  var nBottom = parseFloat(css.getPropertyValue('--motion-nudge-bottom')) / 100;
+
+  // ---- 1. appear once ----
+  var items = [].slice.call(document.querySelectorAll('[data-motion]:not([data-motion="follow"])'));
+  var blocks = new Map();
+  items.forEach(function (el) {   // the number of an element among the moving elements of its block
+    var block = el.closest('.kc-chapter > *') || el.parentNode;
+    var list = blocks.get(block) || [];
+    el.style.setProperty('--motion-order', String(list.length));
+    list.push(el);
+    blocks.set(block, list);
+  });
+  function show(el, now) {
+    if (!el.hasAttribute('data-motion-wait')) return;
+    if (now) el.setAttribute('data-motion-now', '');
+    el.removeAttribute('data-motion-wait');
+  }
+  function arm() {
+    var h = window.innerHeight;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height && r.top >= h) el.setAttribute('data-motion-wait', '');   // the first screen is never hidden
+    });
+  }
+  function scan(first) {
+    var h = window.innerHeight, end = window.scrollY + h >= root.scrollHeight - 2;
+    items.forEach(function (el) {
+      if (!el.hasAttribute('data-motion-wait')) return;
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      if (r.bottom <= 0 || (first && r.top < h)) show(el, true);   // jumped over, or on the screen of a page restored scrolled
+      else if (r.top < h * line || end) show(el, false);
+    });
+  }
+  function showAll() { items.forEach(function (el) { show(el, true); }); }
+
+  // ---- 2. large text follows the scroll ----
+  var follow = [];
+  function words(p) {
+    var walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), texts = [], n;
+    while ((n = walk.nextNode())) texts.push(n);
+    texts.forEach(function (t) {
+      var parts = t.nodeValue.split(/([ \t\n]+)/), frag = document.createDocumentFragment();
+      parts.forEach(function (x) {
+        if (!x) return;
+        if (/^[ \t\n]+$/.test(x)) { frag.appendChild(document.createTextNode(x)); return; }
+        var s = document.createElement('span');
+        s.className = 'kc-word';
+        s.textContent = x;
+        frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    var list = [].slice.call(p.querySelectorAll('.kc-word'));
+    return { p: p, words: list, shown: [] };
+  }
+  function paint() {
+    var h = window.innerHeight;
+    follow.forEach(function (st) {
+      var top = st.p.getBoundingClientRect().top;
+      var progress = Math.min(1, Math.max(0, (fStart * h - top) / ((fStart - fEnd) * h)));
+      var n = st.words.length;
+      for (var i = 0; i < n; i += 1) {
+        var o = fDim + (1 - fDim) * Math.min(1, Math.max(0, progress * n - i));
+        if (st.shown[i] !== o) { st.shown[i] = o; st.words[i].style.setProperty('--motion-follow', String(o)); }
+      }
+    });
+  }
+  function startFollow() {
+    if (follow.length) return;
+    follow = [].slice.call(document.querySelectorAll('[data-motion="follow"]')).map(words).filter(function (st) { return st.words.length; });
+    paint();
+  }
+
+  // ---- 3. the first curtain swings once ----
+  var slider = document.querySelector('.kc-slider .kc-compare'), range = slider && slider.querySelector('.kc-compare-range');
+  var swung = false, stopSwing = false;
+  if (slider) ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { slider.addEventListener(ev, function () { stopSwing = true; }, { once: true, passive: true }); });
+  function swing() {
+    if (!range || swung || stopSwing || getComputedStyle(range).display === 'none') return;
+    var r = slider.getBoundingClientRect(), h = window.innerHeight;
+    if (!r.height || r.top > h * nTop || r.bottom < h * nBottom) return;
+    swung = true;
+    var mid = Number(range.value), keys = [[0, mid], [nOut, nLeft], [nBack, nRight], [nAll, mid]], t0 = null;
+    function step(t) {
+      if (stopSwing || reduce.matches) return;
+      if (t0 === null) t0 = t;
+      var x = Math.min(t - t0, nAll), k = 1;
+      while (keys[k][0] < x) k += 1;
+      var a = keys[k - 1], b = keys[k], u = (x - a[0]) / (b[0] - a[0]);
+      u = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;   // ease in and out between two keys, as in the lab
+      range.value = String(Math.round(a[1] + (b[1] - a[1]) * u));
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+      if (x < nAll) requestAnimationFrame(step);
+    }
+    setTimeout(function () { requestAnimationFrame(step); }, nWait);
+  }
+
+  // ---- start ----
+  var queued = false;
+  function frame() {
+    queued = false;
+    if (reduce.matches) return;
+    scan(false);
+    paint();
+    swing();
+  }
+  function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  if (!reduce.matches) { arm(); startFollow(); }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
+  window.addEventListener('beforeprint', showAll);
+  document.addEventListener('focusin', function (e) {
+    var el = e.target.closest && e.target.closest('[data-motion-wait]');
+    if (el) show(el, true);
+    if (e.target.querySelectorAll) [].slice.call(e.target.querySelectorAll('[data-motion-wait]')).forEach(function (x) { show(x, true); });
+  });
+  reduce.addEventListener('change', function () { if (reduce.matches) showAll(); else { startFollow(); request(); } });
+  request();
+})();

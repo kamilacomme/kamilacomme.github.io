@@ -5,11 +5,11 @@
 export function render(b, ctx) {
   const slots = ctx.slots(b);
   if (slots.some((s) => s.img.caption)) {
-    const cells = slots.map((s) => `<figure class="kc-sequence-cell">${ctx.picture(s, { desktop: 6, phone: 6, base: 4 })}${s.img.caption ? `<figcaption class="kc-caption">${ctx.t(ctx.l(s.img.caption), { last: false })}</figcaption>` : ''}</figure>`).join('');
+    const cells = slots.map((s) => `<figure class="kc-sequence-cell" data-motion="sequence">${ctx.picture(s, { desktop: 6, phone: 6, base: 4 })}${s.img.caption ? `<figcaption class="kc-caption">${ctx.t(ctx.l(s.img.caption), { last: false })}</figcaption>` : ''}</figure>`).join('');
     return `<div class="kc-sequence kc-sequence--captioned${ctx.cls}">${cells}</div>`;
   }
   const rows = [];
-  for (let i = 0; i < slots.length; i += 2) rows.push(`<div class="kc-sequence-row">${slots.slice(i, i + 2).map((s) => ctx.picture(s, { desktop: 3, phone: 6, base: 2 }, { row: slots.slice(i, i + 2) })).join('')}</div>`);
+  for (let i = 0; i < slots.length; i += 2) rows.push(`<div class="kc-sequence-row">${slots.slice(i, i + 2).map((s) => ctx.picture(s, { desktop: 3, phone: 6, base: 2 }, { row: slots.slice(i, i + 2), motion: 'sequence' })).join('')}</div>`);
   const cap = b.caption ? `<figcaption class="kc-caption">${ctx.t(ctx.l(b.caption))}</figcaption>` : '';
   return `<figure class="kc-sequence${ctx.cls}"><div class="kc-sequence-frames">${rows.join('')}</div>${cap}</figure>`;
 }

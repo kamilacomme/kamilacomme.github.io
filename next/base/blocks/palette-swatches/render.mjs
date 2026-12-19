@@ -4,7 +4,7 @@
 export function render(b, ctx) {
   const items = b.swatches.map((s) => {
     if (!/^#[0-9A-Fa-f]{6}$/.test(s.hex)) throw new Error(`palette: bad hex ${s.hex}`);
-    return `<li class="kc-swatch"><svg class="kc-swatch-chip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="1" height="1" fill="${s.hex}"/></svg>`
+    return `<li class="kc-swatch" data-motion="sequence"><svg class="kc-swatch-chip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="1" height="1" fill="${s.hex}"/></svg>`
       + `<p class="kc-swatch-role">${ctx.t(ctx.l(s.role))}</p>`
       + `<p class="kc-caption kc-swatch-name">${ctx.t(ctx.l(s.name), { last: false })} · ${s.hex}</p></li>`;
   });

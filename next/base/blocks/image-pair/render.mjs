@@ -4,6 +4,7 @@
 // the captions equal to them were removed from the data); a caption of a frame («Après : un tableau dense devenu 4 slides
 // lisibles») stands under the frame (docs/catalog-vs-lab.md No 69).
 import { compare, UI } from '../../parts/compare/render.mjs';
+import { photo } from '../../motion/accent.mjs';
 export const parts = ['compare'];
 export function render(b, ctx) {
   if (b.variant === 'slider') {
@@ -15,7 +16,7 @@ export function render(b, ctx) {
   }
   const cells = ctx.slots(b).map((s) => {
     const cap = s.img.caption ? `<figcaption class="kc-caption">${ctx.t(ctx.l(s.img.caption))}</figcaption>` : '';
-    return `<figure class="kc-photo-pair-cell">${ctx.picture(s, { desktop: 6, phone: 6, base: 4 })}${cap}</figure>`;
+    return `<figure class="kc-photo-pair-cell">${ctx.picture(s, { desktop: 6, phone: 6, base: 4 }, photo(b))}${cap}</figure>`;
   });
   return `<div class="kc-photo-pair${ctx.cls}">${cells.join('')}</div>`;
 }

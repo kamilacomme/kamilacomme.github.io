@@ -80,3 +80,20 @@
 @media (min-width: bp(desktop)) {
   .kc-next-extra { display: block; }
 }
+/* Step 4.7 (decision of Kamila 16-12, No 55): the loop of the cover of that case over the picture, the same box (4:3, cover).
+   It is seen only while it plays (behavior.js); before, with «reduce motion» and without scripts the picture under it shows. */
+.kc-next-loop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  object-fit: cover;
+}
+.kc-next-loop:not([data-playing]) { opacity: 0; }
+/* Motion (step 4.7, as in the lab): with a mouse the picture (and the loop) of a card grows motion-hover-scale (1.03) in
+   motion-hover (400 ms) under the pointer or with the keyboard focus; the box stays (overflow of .kc-next-media). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kc-next-media :is(.kc-frame, .kc-next-loop) { transition: scale var(--motion-hover) var(--motion-ease); }
+  .kc-next-card:is(:hover, :focus-visible) .kc-next-media :is(.kc-frame, .kc-next-loop) { scale: var(--motion-hover-scale); }
+}

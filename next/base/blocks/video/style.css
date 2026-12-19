@@ -40,6 +40,10 @@
   color: var(--text-default);
 }
 .kc-clip-link:hover .kc-clip-play { background: var(--surface-panel); }
+/* step 4.7 (as in the lab: «смена состояния», motion-state 240 ms): the disc turns grey smoothly; at once with «reduce motion» */
+@media (prefers-reduced-motion: no-preference) {
+  .kc-clip-play { transition: background-color var(--motion-state) var(--motion-ease); }
+}
 
 .kc-clips { display: grid; grid-template-columns: var(--grid-track); margin: 0; }
 .kc-clips--loop { grid-column: var(--grid-lane-media); gap: var(--grid-gutter); }

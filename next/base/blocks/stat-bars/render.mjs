@@ -8,7 +8,7 @@ export function render(b, ctx) {
     const tone = i === b.bars.length - 1 ? 'kc-bar--result' : 'kc-bar--reference';
     const range = x.min != null ? `<progress class="kc-bar-range" max="${top}" value="${x.max}"></progress>` : '';
     const fill = `<progress class="kc-bar-fill${x.min != null ? ' kc-bar-fill--start' : ''}" max="${top}" value="${x.min ?? x.max}"></progress>`;
-    return `<li class="kc-bar ${tone}"><p class="kc-bar-label">${ctx.t(ctx.l(x.label), { last: false })}</p><p class="kc-bar-value">${ctx.t(ctx.l(x.value), { last: false })}</p><span class="kc-bar-track" aria-hidden="true">${range}${fill}</span></li>`;
+    return `<li class="kc-bar ${tone}" data-motion="fill"><p class="kc-bar-label">${ctx.t(ctx.l(x.label), { last: false })}</p><p class="kc-bar-value">${ctx.t(ctx.l(x.value), { last: false })}</p><span class="kc-bar-track" aria-hidden="true">${range}${fill}</span></li>`;
   }).join('');
   return `<div class="kc-bars${ctx.cls}"><h3 class="kc-bars-title">${ctx.t(ctx.l(b.title))}</h3><ul class="kc-bars-list">${bars}</ul></div>`;
 }

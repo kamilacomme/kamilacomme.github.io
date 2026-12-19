@@ -13,6 +13,9 @@
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
+/* A frame that clips its photo (step 4.7): only where the photo grows inside its frame (the accents «settle» and «zoom» of the
+   data, next/base/motion/style.css). The box is the box of the photo: the same width, height and radius, so nothing moves. */
+.kc-frame-clip { display: block; overflow: hidden; border-radius: var(--radius-case); }
 /* <picture> only chooses the file; the image is the frame (and the flex or grid item of its block). */
 picture { display: contents; }
 picture > source { display: none; }

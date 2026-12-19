@@ -24,3 +24,9 @@
 @media (min-width: bp(phone)) {
   .kc-sequence--captioned { grid-template-columns: var(--grid-track) var(--grid-track); }
 }
+
+/* Motion (step 4.7, next/base/motion/style.css): the frames (or the cells with a caption) appear one after another, each motion-step-sequence (90 ms) after the one before.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-sequence-cell, .kc-sequence .kc-frame { transition-delay: calc(var(--motion-order) * var(--motion-step-sequence)); }
+}

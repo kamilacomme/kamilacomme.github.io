@@ -41,6 +41,7 @@ const CHECKS = [
   ['spacing-groups', ['node', T + 'spacing-groups.mjs'], 180, 'browser'],
   ['ragged-check', ['node', T + 'ragged-check.mjs', 'jane', 'greenly', 'motion'], 300, 'browser'],
   ['glue-sets now', ['node', T + 'glue-sets.mjs', '--sets', 'now', '--timeout', '280'], 300, 'browser'],
+  ['motion-check', ['node', T + 'motion-check.mjs', '--timeout', '240'], 260, 'browser'],   // step 4.7: «reduce motion», print, no scripts, CLS of the scroll, no duration outside tokens
 ];
 const only = opt('--only') ? opt('--only').split(',') : null;
 const list = CHECKS.filter(([n]) => !only || only.includes(n));

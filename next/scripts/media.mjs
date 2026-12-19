@@ -191,7 +191,8 @@ export function cardsOf(c) {
       const other = read(casePath);
       const hero = other.chapters.flatMap((ch) => ch.blocks).find((b) => b.type === 'hero-reveal');
       if (!hero) throw new Error(`${c.id}: next ${id} has no cover`);
-      return { id, key: `card-${id}`, source: { owner: id, name: hero.image.art.horizontal }, href: { fr: `../${id}/`, en: `../${id}/` }, external: false, title: hero.title, description: hero.description, tags: hero.tags };
+      // loop: the loop of the cover of that case plays on the card (step 4.7, decision of Kamila 16-12, No 55): the same files, no new weight
+      return { id, key: `card-${id}`, source: { owner: id, name: hero.image.art.horizontal }, href: { fr: `../${id}/`, en: `../${id}/` }, external: false, title: hero.title, description: hero.description, tags: hero.tags, loop: hero.loop || null };
     }
     const p = projects[id];
     if (!p || id === '_note') throw new Error(`${c.id}: next ${id} is neither a case of next/content/cases nor in next/content/projects.json`);

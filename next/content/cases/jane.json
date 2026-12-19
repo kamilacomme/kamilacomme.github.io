@@ -153,6 +153,7 @@
         },
         {
           "type": "image-full",
+          "accent": "settle",
           "image": {
             "src": "jane-campaign-photo-tree-roots-improved",
             "alt": {
@@ -343,6 +344,7 @@
         },
         {
           "type": "image-pair",
+          "accent": "zoom",
           "images": [
             {
               "src": "jane-identity-detail-charm",
@@ -386,6 +388,7 @@
         },
         {
           "type": "image-row-3",
+          "accent": "mask",
           "caption": {
             "en": "From liana to handle: worn parallel or intertwined.",
             "fr": "De la liane à l’anse : portée parallèle ou entrelacée."
@@ -461,6 +464,7 @@
         },
         {
           "type": "image-pair",
+          "accent": "zoom",
           "images": [
             {
               "src": "jane-multiple-forms-photo-one-shoulder",
@@ -998,6 +1002,7 @@
         },
         {
           "type": "image-pair",
+          "accent": "mask",
           "images": [
             {
               "src": "jane-outcome-photo-forest-standing",
@@ -1031,6 +1036,7 @@
         {
           "type": "principles-list",
           "variant": "summary",
+          "accent": "sequence",
           "items": [
             {
               "title": {

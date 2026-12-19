@@ -43,3 +43,12 @@
   }
   .kc-list--summary .kc-list-item + .kc-list-item { margin-top: 0; }
 }
+
+/* Motion (step 4.7, next/base/motion/style.css): with the accent «sequence» of the data the items appear one after another; the step goes by the variant:
+   plain motion-step-list (180 ms), summary motion-step-list-summary (150), process motion-step-list-process (250), as in the lab.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list)); }
+  .kc-list--summary .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-summary)); }
+  .kc-list--process .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-process)); }
+}

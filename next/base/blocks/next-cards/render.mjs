@@ -3,6 +3,8 @@
 // cover of the case it points to: the first line of the title, the description, at most three tags (the extra ones of a narrow
 // card are hidden from the end), the horizontal picture cut to 4:3. A project without a case page: next/content/projects.json.
 // Three cards from 1080 (4 columns each), two below (the third is hidden), one per row below 500.
+// Step 4.7 (decision of Kamila 16-12, No 55): over the picture of a card plays the loop of the cover of that case (behavior.js);
+// a project without a case page (Tour de parole) has no loop and keeps its picture.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function render(cards, ctx) {
   const items = cards.map((card, i) => {
@@ -10,7 +12,7 @@ export function render(cards, ctx) {
     const tags = card.tags.slice(0, 3).map((x) => `<span class="kc-next-tag">${ctx.t(ctx.l(x), { last: false })}</span>`).join('');
     const ext = card.external ? ' target="_blank" rel="noopener"' : '';
     return `<li class="kc-next-item${i >= 2 ? ' kc-next-extra' : ''}"><a class="kc-next-card" href="${esc(ctx.l(card.href))}"${ext} aria-label="${esc(ctx.l(ctx.site.next.card).replace('{name}', name))}">
-<span class="kc-next-media">${ctx.picture(card.slot, { desktop: 4, phone: 6, base: 4 }, { outline: false })}<span class="kc-next-tags" aria-hidden="true">${tags}</span></span>
+<span class="kc-next-media">${ctx.picture(card.slot, { desktop: 4, phone: 6, base: 4 }, { outline: false })}${card.loop ? ctx.cardLoop(card.id, card.loop, 'kc-next-loop') : ''}<span class="kc-next-tags" aria-hidden="true">${tags}</span></span>
 <span class="kc-next-name">${ctx.t(name, { last: false })}</span>
 <span class="kc-next-desc">${ctx.t(ctx.l(card.description))}</span>
 </a></li>`;

@@ -230,7 +230,7 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t(title, { last: false })}</title>
+<title>${t(title)}</title>
 <link rel="stylesheet" href="style.css">${pageJs(used, blocks) ? '\n<script src="script.js" defer></script>' : ''}
 </head>
 <body>

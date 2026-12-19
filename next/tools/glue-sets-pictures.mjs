@@ -18,7 +18,8 @@ const R = JSON.parse(fs.readFileSync(RES, 'utf8'));
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
 const NAME = { was: 'было (до 16-12)', F4: 'пункт 4: дефис', F45: 'пункты 4 + 5', now: 'стало (4 + 5 + 6)', A: 'A — как сейчас', B: 'B — + служебные слова и числа', C: 'C — B + строже в заголовках', D: 'D — B + короче склейка в конце', 'A+fine': 'A + узкий пробел перед « : »', 'B+fine': 'B + узкий пробел перед « : »', L: 'L — + только предлоги из 3–4 букв' };
-const REF = R.sets.A ? 'A' : 'was';      // 15-12: sets A…D; 16-12 (decisions of Kamila, points 4–6): was, F4, F45, now
+const REF = R.sets.A ? 'A' : R.sets.before ? 'before' : 'was';      // 15-12: sets A…D; 16-12: was, F4, F45, now; 19-12 (No 111): before, now, minF
+if (REF === 'before') Object.assign(NAME, { before: 'до (правила 16-12)', now: 'после (№ 111, минимум)', minF: 'минимум + склейка последнего (F), не применено' });
 const find = (key, start) => R.sets[REF][key].findIndex((b) => b.text.startsWith(start));
 // [file, case lang width, beginning of the text, sets, what the picture shows]
 const EXAMPLES_APPLY = [      // step 4.6в, decisions of Kamila 16-12
@@ -48,10 +49,34 @@ const EXAMPLES_SETS = [
   ['10-light-fix-fr-390', 'jane fr 390', 'Logo, identité', ['A', 'L', 'B'], ''],
   ['11-light-cost-fr-1440', 'greenly fr 1440', 'Une présentation Google Slides à la charte', ['A', 'L', 'B'], ''],
 ];
-const EXAMPLES = REF === 'A' ? EXAMPLES_SETS : EXAMPLES_APPLY;
+// step 4.6г (Kamila 19-12, No 111): every example is chosen from the numbers, not by hand:
+//   «w» — a last line of one word after No 111: the two most visible of each case and language (large type first, then the widest page);
+//   «h» — a hole before (15 % shorter than a neighbour) that is gone after: the five deepest, one per block text;
+//   «k» — the two examples of Kamila («d’un support», «se porte de»), Jane FR 1440.
+function examplesG() {
+  const S = R.sets, out = [], rank = ['kc-cover-desc', 'kc-subheading', 'kc-lead', 'kc-intro', 'kc-callout', 'kc-text'];
+  const keys = Object.keys(S.now).filter((k) => k !== 'sum');
+  const slug = (t) => t.normalize('NFD').replace(/[^\w ]/g, '').trim().split(/\s+/).slice(0, 3).join('-').toLowerCase();
+  for (const id of ['jane', 'greenly', 'motion']) for (const lang of ['fr', 'en']) {
+    const ws = keys.filter((k) => k.startsWith(`${id} ${lang} `)).flatMap((k) => S.now[k].map((b, i) => ({ k, i, b })).filter((x) => x.b.widow));
+    const r = (x) => { const c = rank.indexOf(String(x.b.cls).split(' ')[0]); return (c < 0 ? 9 : c) * 10000 - Number(x.k.split(' ')[2]); };
+    const seen = new Set();
+    for (const x of ws.sort((a, b) => r(a) - r(b))) { if (seen.has(x.b.text) || seen.size >= 2) continue; seen.add(x.b.text); out.push([`w-${id}-${lang}-${x.k.split(' ')[2]}-${slug(x.b.text)}`, x.k, x.i, ['before', 'now', 'minF'], 'idx']); }
+  }
+  const hs = keys.flatMap((k) => S.before[k].map((b, i) => ({ k, i, b, a: S.now[k][i] })).filter((x) => x.b.holes.length && x.a && !x.a.holes.length && x.a.text === x.b.text));
+  const seen = new Set();
+  for (const x of hs.sort((a, b) => Math.max(...b.b.holes.map((h) => h.depth)) - Math.max(...a.b.holes.map((h) => h.depth)))) {
+    if (seen.has(x.b.text.slice(0, 40)) || seen.size >= 5) continue; seen.add(x.b.text.slice(0, 40));
+    out.push([`h-${x.k.replace(/ /g, '-')}-${slug(x.b.text)}`, x.k, x.i, ['before', 'now', 'minF'], 'idx']);
+  }
+  for (const [f, start] of [['k-1-dun-support-fr-1440', 'Le logo porte trois idées'], ['k-2-se-porte-de-fr-1440', 'Les beaux sacs d’épaule']]) out.push([f, 'jane fr 1440', start, ['before', 'now', 'minF'], '']);
+  return out;
+}
+const EXAMPLES = REF === 'A' ? EXAMPLES_SETS : REF === 'before' ? examplesG() : EXAMPLES_APPLY;
 // «best5»: the block of this page where point 5 (F4 → F45) takes away the most holes; «personnage»: the block with «personnage-logo»
 const sig = (b) => b.lines.map((l) => l.words.join(' ')).join('|');
 function pick(key, start, kind) {
+  if (kind === 'idx') return start;
   if (kind === 'hang') return bestHang(key);
   if (kind === 'personnage') return R.sets[REF][key].findIndex((b) => /personnage.logo/.test(b.text));
   if (kind === 'best5') {
@@ -95,7 +120,7 @@ for (const [file, key, start, sets, kind] of EXAMPLES) {
     const f = path.join(SHOTS, s, `${id}-${lang}-${W}`, `${b.idx}.png`);
     if (!fs.existsSync(f)) { console.error(`no picture: ${f}`); process.exitCode = 1; continue; }
     const over = b.lines.some((l) => l.fill > 100.5);
-    cells.push({ s, f, b, cap: [NAME[s], `строк ${b.lines.length}${b.labLines ? ` (в лабе ${b.labLines})` : ''} · дыр ${b.ragged.length} · висящих слов ${b.hang.length}${b.hangShort?.length ? ` (из 1–2 букв: ${b.hangShort.length})` : ''}${b.widow ? ' · одно слово в конце' : ''}${over ? ' · ВЫЛЕЗАЕТ за край' : ''}`] });
+    cells.push({ s, f, b, cap: [NAME[s], `строк ${b.lines.length}${b.labLines ? ` (в лабе ${b.labLines})` : ''} · дыр ${(b.holes || b.ragged).length} ${REF === 'before' ? '' : ` · висящих слов ${b.hang.length}${b.hangShort?.length ? ` (из 1–2 букв: ${b.hangShort.length})` : ''}`}${b.widow ? ' · одно слово в конце' : ''}${over ? ' · ВЫЛЕЗАЕТ за край' : ''}`] });
   }
   const metas = await Promise.all(cells.map((c) => sharp(c.f).metadata()));
   const scale = Number(W) >= 1080 ? 0.5 : 1;          // pictures are 2×; the wide ones are shown at 1×
@@ -123,7 +148,7 @@ for (const [file, key, start, sets, kind] of EXAMPLES) {
   }
   const out = path.join(OUT, `${file}.jpg`);
   await sharp({ create: { width, height, channels: 3, background: '#ffffff' } }).composite(comp).jpeg({ quality: 85 }).toFile(out);
-  report.push({ file: path.basename(out), key, text: R.sets[REF][key][i].text, sets: Object.fromEntries(cells.map((c) => [c.s, { lines: c.b.lines.length, lab: c.b.labLines ?? null, ragged: c.b.ragged.length, hang: c.b.hang.length, hangShort: c.b.hangShort?.length ?? 0, widow: !!c.b.widow, over: c.b.lines.some((l) => l.fill > 100.5), text: c.b.lines.map((l) => l.words.join(' ')) }])) });
+  report.push({ file: path.basename(out), key, text: R.sets[REF][key][i].text, sets: Object.fromEntries(cells.map((c) => [c.s, { lines: c.b.lines.length, lab: c.b.labLines ?? null, holes: c.b.holes?.length ?? null, ragged: c.b.ragged.length, hang: c.b.hang.length, hangShort: c.b.hangShort?.length ?? 0, widow: !!c.b.widow, over: c.b.lines.some((l) => l.fill > 100.5), text: c.b.lines.map((l) => l.words.join(' ')) }])) });
   console.log(`wrote ${path.relative(ROOT, out)}`);
 }
 fs.writeFileSync(path.join(OUT, 'examples.json'), JSON.stringify(report, null, 1));

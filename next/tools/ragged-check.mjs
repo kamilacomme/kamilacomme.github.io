@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Ragged lines of the built pages (Kamila 13-12, answers to 4.3b, point 4; deviation 13 of docs/catalog-vs-lab.md).
-// The build glues the last word of a paragraph; it cannot un-glue it by width as the lab did at run time.
-// This check lists, on 7 widths, every text block whose line (not the last one) ends before 66 % of its width — the lab's test.
+// Holes at the end of lines on the built pages (Kamila 13-12, deviation 13; hole redefined by Kamila 19-12, docs/catalog-vs-lab.md No 111).
+// A hole: a line, not the last one, shorter than a neighbouring line by 15 % of the block's width or more. Since No 111 a short word
+// hanging at the end of a line (de, d’un, à, les…) is not a problem and is not listed. This check lists, on 7 widths, every hole.
 // It is a list for Kamila, not a gate: nothing is changed silently. Exit 0; the count is printed. Needs the server on :8000.
 //   node next/tools/ragged-check.mjs [jane] [--widths 1440,390]
 import path from 'node:path';
@@ -35,12 +35,13 @@ for (const id of ids.length ? ids : ['jane']) for (const lang of ['fr', 'en']) f
       for (const q of rg.getClientRects()) { if (!q.width) continue; const t = Math.round(q.top); ln[t] = Math.max(ln[t] || 0, q.right); }
     }
     const tops = Object.keys(ln).map(Number).sort((a, b) => a - b);
-    return tops.slice(0, -1).filter((t) => ln[t] - R.left < R.width * 0.66).map((t) => ({ text: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 70), line: tops.indexOf(t) + 1, of: tops.length, fill: Math.round(((ln[t] - R.left) / R.width) * 100) }));
+    const fill = (t) => (t === undefined ? 0 : ((ln[t] - R.left) / R.width) * 100);
+    return tops.slice(0, -1).filter((t, i) => Math.max(fill(tops[i - 1]), fill(tops[i + 1])) - fill(t) >= 15).map((t) => ({ text: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 70), line: tops.indexOf(t) + 1, of: tops.length, fill: Math.round(fill(t)) }));
   }), SEL);
   await ctx.close();
   total += found.length;
-  console.log(`${id} ${lang} ${W}: ragged lines ${found.length}`);
+  console.log(`${id} ${lang} ${W}: holes ${found.length}`);
   for (const f of found) console.log(`   · line ${f.line} of ${f.of} filled ${f.fill} %: «${f.text}…»`);
 }
 await browser.close();
-console.log(`ragged-check: ${total} ragged line(s) to show Kamila`);
+console.log(`ragged-check: ${total} hole(s) (a line 15 % of the width shorter than a neighbour) to show Kamila`);

@@ -826,26 +826,6 @@
       "why": "13-12, Kamila (4.1, docs/rebuild-plan.md, decision 4): the large text of Greenly without its first sentence «Une présentation simple de 20 slides…»."
     },
     {
-      "n": 76,
-      "case": "greenly",
-      "langs": [
-        "fr"
-      ],
-      "widths": [
-        "600"
-      ],
-      "kinds": [
-        "chapter-intro"
-      ],
-      "props": [
-        "height"
-      ],
-      "match": [
-        "Sur le deck de référence"
-      ],
-      "why": "14-12, step 4.5: French rule of the base, a no-break space before « : » («le kick‑off : 48 slides»); the lab breaks the line there. On 600 the intro of «Résultats» takes 4 lines instead of 3."
-    },
-    {
       "n": 82,
       "cases": [
         "motion"
@@ -1256,6 +1236,458 @@
         "distance"
       ],
       "why": "16-12, decision of Kamila on 3б / 4.6в: cover title → description has two steps, 24 from 630 and 16 below 630 (lab and catalogue 32 from 1080). The line height 1.1 of the cover title is unchanged. Greenly is not listed: the text of its description differs from the lab (No 75), so its distance is not compared. docs/catalog-vs-lab.md No 103."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "744",
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Pour la lumière, j’ai te"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "chapter-intro"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Jane ne pose pas dans la"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "quote-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Make the physical compre"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "callout"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "The challenge: building"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "chapter-intro"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "The logo carries three i"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "For the light, I tested"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "jane",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "quote-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Make the physical compre"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "744",
+        "390"
+      ],
+      "kinds": [
+        "stage-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Je place les photos à la"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "stage-dot"
+      ],
+      "props": [
+        "distance"
+      ],
+      "match": [
+        ""
+      ],
+      "why": "19-12, decision of Kamila No 111: the block above is one line shorter than in the lab (no glue of short words and of the last word), so this element moves up by one line. docs/catalog-vs-lab.md No 111."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "list-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Sur la trajectoire Net Z"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "744",
+        "600"
+      ],
+      "kinds": [
+        "text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "J’ai conservé mes tests"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "row-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Une ancienne présentatio"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "fr"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "chapter-intro"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Sur le deck de référence"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "callout"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "The real issue: getting"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "columns-title"
+      ],
+      "props": [
+        "distance"
+      ],
+      "match": [
+        "Tables and charts"
+      ],
+      "why": "19-12, decision of Kamila No 111: the block above is one line shorter than in the lab (no glue of short words and of the last word), so this element moves up by one line. docs/catalog-vs-lab.md No 111."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "744"
+      ],
+      "kinds": [
+        "columns-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "I validate the proposed"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "600",
+        "390"
+      ],
+      "kinds": [
+        "text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "I spotted the slides tha"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "callout"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Next iteration (my propo"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "columns-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Consistency between pres"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "greenly",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "list-text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "A reusable template and"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "motion",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "1920",
+        "1440",
+        "1366t",
+        "1180t",
+        "1366",
+        "1180"
+      ],
+      "kinds": [
+        "text"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Interactive longread on"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
+    },
+    {
+      "n": 111,
+      "case": "motion",
+      "langs": [
+        "en"
+      ],
+      "widths": [
+        "390"
+      ],
+      "kinds": [
+        "chapter-intro"
+      ],
+      "props": [
+        "height"
+      ],
+      "match": [
+        "Two square loops: one pr"
+      ],
+      "why": "19-12, decision of Kamila No 111: the build holds only what must never be broken (no glue of short words, no glue of the last word); the lab glues them at run time. Here the block is one line shorter than in the lab. docs/catalog-vs-lab.md No 111, report docs/rebuild-step-4.6g-report.md."
     }
   ]
 }

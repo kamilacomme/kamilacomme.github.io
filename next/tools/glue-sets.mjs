@@ -16,10 +16,14 @@
 //   was — the rules before the decisions of Kamila 16-12 (typography.mjs of commit 8d1cbe0);
 //   F4 — was + point 4 (a hyphen word longer than 10 signs may break after its hyphen); F45 — F4 + point 5 (variant F of the last word);
 //   now — the base as it is (points 4, 5, 6: a chain of short words at most 3);
+//   before — the base before the decision of Kamila 19-12 (typography.mjs of commit b0a70c9: glue of short words, chain of 3, last word F);
+//   minF — the base (No 111, only what must never be broken) + the glue of the last word, variant F (counted for Kamila, not applied);
+//   the sets A, was, F4, F45, B, C, D, L of 15-12 and 16-12 are built from the module of b0a70c9, on which they were defined;
 //   «+pretty» after a set (e.g. «B+pretty»): the same set and the browser's own even rag, text-wrap: pretty, for the texts (CSS in the copy only).
 // For every text block of the page (as ragged-check: main p, dd, dt, h2, h3, figcaption; and the description of the cards):
-// its lines, the words that end them, a ragged line (not the last, ends before 66 % of the width, the lab's test),
-// a service word hanging at the end of a line (a word of the lists of A or B), a last line of one word.
+// its lines, the words that end them, a hole (Kamila 19-12, No 111: a line, not the last, shorter than a neighbouring line by 15 % of the
+// width or more), a ragged line (not the last, ends before 66 % of the width, the lab's test, kept for the comparison with 4.6в),
+// a short word hanging at the end of a line (not an error since No 111, counted only), a last line of one word, a break after a hyphen.
 // The lab (a74be87, artifacts/responsive-lab on :8000) is measured too, for «more lines than in the lab» (same text, matched by text).
 // Exit 0; the numbers are a list for Kamila, not a gate.
 import fs from 'node:fs';
@@ -53,9 +57,25 @@ const capital = (w) => `[${w[0].toUpperCase()}${w[0]}]${w.slice(1)}`;
 const HANG = new Set([...A_SHORT, ...B_WORDS.fr, ...B_WORDS.en].map((w) => w.toLowerCase()));
 
 // The typography module of a set: the module of the base with its list of short words widened (B, C) and two rules added.
+const BEFORE = 'b0a70c9';   // the last commit before No 111
+const LAST_F = `  { // glue-sets minF: the last word glued to the one before, only when it stands alone, both at most 26 signs (variant F, No 107)
+    const k = v.lastIndexOf(' ');
+    if (k > -1) {
+      const prev = bare(v.slice(v.lastIndexOf(' ', k - 1) + 1, k)), tail = bare(v.slice(k + 1));
+      if (/\\S/.test(prev) && !tail.includes(NB) && prev.length + tail.length + 1 <= 26) v = v.slice(0, k) + NB + v.slice(k + 1);
+    }
+  }
+`;
 function typographyOf(set) {
-  let src = fs.readFileSync(path.join(ROOT, 'next/scripts/typography.mjs'), 'utf8');
-  if (set === 'A' || set === 'now') return src;
+  const cur = fs.readFileSync(path.join(ROOT, 'next/scripts/typography.mjs'), 'utf8');
+  if (set === 'now') return cur;
+  if (set === 'minF') {
+    const at = '  const cls = keyClass';
+    if (!cur.includes(at)) throw new Error('glue-sets: the end of typeset in typography.mjs has changed; update this tool');
+    return cur.replace(at, LAST_F + at);
+  }
+  let src = execFileSync('git', ['show', `${BEFORE}:next/scripts/typography.mjs`], { cwd: ROOT, encoding: 'utf8' });
+  if (set === 'A' || set === 'before') return src;
   if (set === 'was') return execFileSync('git', ['show', '8d1cbe0:next/scripts/typography.mjs'], { cwd: ROOT, encoding: 'utf8' });
   if (set === 'F4' || set === 'F45') {   // the base with point 6 (and point 5 for F4) taken out
     const chain = 'const CHAIN_MAX = 3;', f = '!tail.includes(NB) && ';
@@ -178,7 +198,7 @@ const MEASURE = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.
   const cs = getComputedStyle(el);
   return { idx, tag: el.tagName.toLowerCase(), cls: el.className, wrap: cs.textWrap || cs.textWrapStyle || '', size: parseFloat(cs.fontSize), text: el.textContent.replace(/\s+/g, ' ').trim(), width: Math.round(R.width), top: Math.round(R.top + scrollY), left: Math.round(R.left), height: Math.round(R.height), lines: ls };
 });
-// Marks on the pictures (not on the page of the site): a pink band where a ragged line leaves its hole, a yellow ground under a
+// Marks on the pictures (not on the page of the site): a pink band where a hole is (No 111); a yellow ground under a
 // hanging service word. Same lines as MEASURE.
 const MARK = ({ sel, marks }) => {
   const els = [...document.querySelectorAll(sel)].filter((el) => !el.querySelector('p, dd') && el.getClientRects().length && !el.closest('[hidden], .kc-drawer, dialog'));
@@ -230,11 +250,15 @@ function reason(b, i) {
   return { lead: lead.replace(/\u00a0/g, '·'), why };
 }
 
+export const HOLE = 15;   // a hole: shorter than a neighbouring line by 15 % of the width or more (Kamila 19-12, No 111)
 export function judge(b) {
-  const out = { ragged: [], hang: [], hangShort: [], widow: false, reasons: [] };
+  const out = { holes: [], ragged: [], hang: [], hangShort: [], hyphen: [], widow: false, reasons: [] };
   if (b.width < 250) return out;
   b.lines.forEach((l, i) => {
     if (i === b.lines.length - 1) return;
+    if (/\p{L}-$/u.test(l.words.at(-1) || '')) out.hyphen.push({ line: i + 1, word: l.words.at(-1) });
+    const near = Math.max(b.lines[i - 1]?.fill ?? 0, b.lines[i + 1]?.fill ?? 0);
+    if (near - l.fill >= HOLE) out.holes.push({ line: i + 1, depth: Math.round((near - l.fill) * 10) / 10 });
     if (l.fill < 66) out.ragged.push(i + 1);
     // a hole «at the start of a sentence»: the line ends a sentence, the next one starts a new one (Kamila 16-12: not a problem)
     if (l.fill < 66) out.reasons.push({ line: i + 1, ...reason(b, i), sentence: /[.!?:…»]$/.test(l.words.at(-1) || '') ? 'start' : 'middle' });
@@ -303,7 +327,7 @@ async function main() {
           await q.goto(url, { waitUntil: 'networkidle', timeout: STEP });
           await q.evaluate(() => document.fonts.ready);
           await q.addStyleTag({ content: '.kc-nav, .kc-dock { visibility: hidden !important; }' });   // the picture only, not the page
-          const marks = Object.fromEntries(pages[key].map((b) => [b.idx, { ragged: b.ragged, hang: [...b.hang, ...(b.hangShort || [])].map((h) => h.line) }]));
+          const marks = Object.fromEntries(pages[key].map((b) => [b.idx, { ragged: b.holes.map((h) => h.line), hang: [] }]));
           await q.evaluate(MARK, { sel: SEL, marks });
           const els = await q.$$(SEL);
           const visible = [];
@@ -330,18 +354,19 @@ async function main() {
   }
   // ---- sums ----
   for (const set of SETS) {
-    const s = { ragged: 0, raggedMiddle: 0, hang: 0, hangShort: 0, widow: 0, moreThanLab: 0, lines: 0 };
+    const s = { holes: 0, ragged: 0, raggedMiddle: 0, hang: 0, hangShort: 0, hyphen: 0, widow: 0, moreThanLab: 0, lines: 0 };
     for (const [key, blocks] of Object.entries(result.sets[set])) {
       const lab = result.lab[key] || [];
       const used = new Set();
       for (const b of blocks) {
+        s.holes += b.holes.length; s.hyphen += b.hyphen.length;
         s.ragged += b.ragged.length; s.hang += b.hang.length; s.widow += b.widow ? 1 : 0;
         s.raggedMiddle += b.reasons.filter((r) => r.sentence === 'middle').length; s.hangShort += b.hangShort.length; s.lines += b.lines.length;
         const k = lab.findIndex((x, i) => !used.has(i) && norm(x.text) === norm(b.text));
         if (k > -1) { used.add(k); b.labLines = lab[k].lines; if (b.lines.length > lab[k].lines) s.moreThanLab++; }
       }
     }
-    console.log(`set ${set}: ragged lines ${s.ragged} (in the middle of a sentence ${s.raggedMiddle}), hanging 1–2 letters / les / des / une ${s.hangShort}, lines ${s.lines}, short words at the end of a line ${s.hang}, last line of one word ${s.widow}, blocks with more lines than in the lab ${s.moreThanLab}`);
+    console.log(`set ${set}: holes (15 % shorter than a neighbour) ${s.holes}, breaks after a hyphen ${s.hyphen}, ragged lines ${s.ragged} (in the middle of a sentence ${s.raggedMiddle}), hanging 1–2 letters / les / des / une ${s.hangShort}, lines ${s.lines}, short words at the end of a line ${s.hang}, last line of one word ${s.widow}, blocks with more lines than in the lab ${s.moreThanLab}`);
     result.sets[set].sum = s;
   }
   if (opt('--json')) fs.writeFileSync(opt('--json'), JSON.stringify(result));

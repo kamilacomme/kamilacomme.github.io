@@ -15,20 +15,18 @@ Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field
 - No `approval` field. `sources.json` has no `unused` list.
 - Images are ids; the file, its crop and its measured size live in `<id>.sources.json`.
 
-## Typography of the build (plan, appendix D; Kamila 13-12, answers to 4.3b; line breaks decided by Kamila 16-12)
-The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) sets the line breaks in FR and EN by one rule of three levels (Kamila 16-12, docs/catalog-vs-lab.md No 105–110). **Line breaks: accepted by Kamila 16-12, not optimised further:** a hole that is left is fixed by the text, not by a new rule.
+## Typography of the build (plan, appendix D; Kamila 13-12, answers to 4.3b; line breaks decided by Kamila 16-12 and 19-12)
+The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, U+2007, U+2011). The build (`next/scripts/typography.mjs`) holds only what must never be broken, in FR and EN (Kamila 19-12, docs/catalog-vs-lab.md No 111: holes at the end of lines bother her more than a short word hanging at the end of a line; it replaces the glue of No 107–110). A last line of one word or a hole that is left is fixed by the text, not by a new rule.
 
 1. **Never broken:**
-   - number + unit or noun (6 h, 10 s, 40 %, 50 mm);
+   - number + unit, %, € or the word after it (6 h, 10 s, 40 %, 50 mm, 12 décembre);
    - a word with a hyphen of up to 10 signs (e-mail, kick-off, moi-même, D-Lab), a term with a hyphen (`HYPHEN_KEEP`: pro-collagène, pro-collagen, brûle-graisses, avant-garde) and a name (every part capitalised): non-breaking hyphen U+2011;
    - one kind of non-breaking space (U+00A0) before `: ; ? ! »` and after `«` (No 11; no narrow U+202F: Kamila 16-12, No 105 — Imprimerie nationale puts an ordinary non-breaking space before the colon, a thin one only before ; ! ?, and Figtree and Inter have no U+202F; Tour de parole 390 FR keeps 3 lines, an accepted deviation from the lab);
-   - the apostrophe ’ (the straight ' stays only in prompts and code).
-2. **Glued, with a limit:**
-   - a word of 1–2 letters and les, des, une, aux, par, sur, qui, que, ces, ses, mes, nos, vos, son, est, pas, un, the, and, but, for to the next word (also before a word in bold) — set A, kept by Kamila 16-12 (No 109); **at most three such glued spaces in a row**, the next short word starts a new chain: «C’est·ce·que·j’ai dû·écrire.» (No 108);
-   - the last word to the one before, **only when the last word stands alone** (no non-breaking space in the tail) and both together have at most 26 signs (rule A, variant F: No 19, No 107).
-3. **Left to the browser:** every other space, and the hyphen of a word longer than 10 signs (rock-|contact, contre-|plongée, page-|layout; No 106).
+   - the apostrophe ’ inside a word: l’, d’, j’ stay with their word (the straight ' stays only in prompts and code).
+2. **Left to the browser:** every other space — a short word (de, d’un, à, le, les, des, une, the, and…) may end a line, the last word may stand alone (No 111) — and the hyphen of a word longer than 10 signs (rock-|contact, contre-|plongée, page-|layout; No 106).
+3. **Hole** (checked by `ragged-check.mjs` and `glue-sets.mjs`): a line, not the last, shorter than a neighbouring line by 15 % of the block's width or more (Kamila 19-12).
 
-Ragged lines (< 66 % of the width) are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths, `next/tools/glue-sets.mjs --sets now` on 390 / 744 / 1440 with their reason; a hole in the middle of a sentence is fixed by the text (site-content-rules), a hole where a new sentence starts is not a problem.
+Holes are not broken by the page: `next/tools/ragged-check.mjs` lists them on 7 widths, `next/tools/glue-sets.mjs --sets now` on 390 / 744 / 1440 (with the old 66 % test of the lab kept as a second number); a hole and a last line of one word are fixed by the text (site-content-rules).
 
 Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen; the quote below 1080 only.
 

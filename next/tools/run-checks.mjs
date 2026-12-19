@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// All the checks of the branch rebuild/cases in one run, with hard deadlines (rule of Kamila 16-12, AGENTS.md «Правило сроков»):
+// the whole run 15 minutes, every check its own deadline, «done N of M» in the console every 30 seconds, a table «check, code, seconds».
+//   node next/tools/run-checks.mjs [--only name,name] [--logs dir] [--md table.md] [--catalog <tokens каталог 12-12.json>]
+// The code of each check is its own exit code (no pipe hides it); a check that passes its deadline is stopped and gets the code «timeout».
+// The browser checks need the local server on :8000 (tests/runtime/server.mjs) and the lab (artifacts/responsive-lab) on it.
+// Exit 0 only when every check gave 0.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const args = process.argv.slice(2);
+const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+const TOTAL = 15 * 60;             // seconds, the whole run
+const CATALOG = opt('--catalog', path.join(os.homedir(), 'Downloads/AI files and projects (do not delete)/Cases and Jane/tokens каталог 12-12.json'));
+const LOGS = opt('--logs', fs.mkdtempSync(path.join(os.tmpdir(), 'run-checks-')));
+fs.mkdirSync(LOGS, { recursive: true });
+
+// [name, command, deadline in seconds, group]; «fast» checks run side by side, «browser» checks two at a time
+const T = 'next/tools/';
+const CHECKS = [
+  ['tokens-catalog-check', ['node', T + 'tokens-catalog-check.mjs', CATALOG], 60, 'fast'],
+  ['build-tokens --check', ['node', T + 'build-tokens.mjs', '--check'], 60, 'fast'],
+  ['build-tokens-page --check', ['node', T + 'build-tokens-page.mjs', '--check'], 60, 'fast'],
+  ['case-json-check', ['node', T + 'case-json-check.mjs'], 60, 'fast'],
+  ['css-check', ['node', T + 'css-check.mjs'], 60, 'fast'],
+  ['token-usage-check', ['node', T + 'token-usage-check.mjs'], 60, 'fast'],
+  ['font-glyphs --check', ['node', T + 'font-glyphs.mjs', '--check'], 60, 'fast'],
+  ['old-site-check', ['node', T + 'old-site-check.mjs'], 60, 'fast'],
+  ['next:build:check', ['node', 'next/scripts/build.mjs', '--check'], 120, 'fast'],
+  ['content:check', ['node', 'scripts/content/validate-project-data.mjs'], 60, 'fast'],
+  ['content:build:check', ['node', 'scripts/content/build.mjs', '--check'], 120, 'fast'],
+  ['lab-text-check', ['node', T + 'lab-text-check.mjs'], 120, 'browser'],
+  ['lab-compare', ['node', T + 'lab-compare.mjs', 'jane', 'greenly', 'motion'], 480, 'browser'],
+  ['keyboard-check', ['node', T + 'keyboard-check.mjs'], 180, 'browser'],
+  ['chrome-check', ['node', T + 'chrome-check.mjs'], 180, 'browser'],
+  ['spacing-inventory', ['node', T + 'spacing-inventory.mjs'], 180, 'browser'],
+  ['spacing-groups', ['node', T + 'spacing-groups.mjs'], 180, 'browser'],
+  ['ragged-check', ['node', T + 'ragged-check.mjs', 'jane', 'greenly', 'motion'], 300, 'browser'],
+  ['glue-sets now', ['node', T + 'glue-sets.mjs', '--sets', 'now', '--timeout', '280'], 300, 'browser'],
+  ['motion-check', ['node', T + 'motion-check.mjs', '--timeout', '240'], 260, 'browser'],   // step 4.7: «reduce motion», print, no scripts, CLS of the scroll, no duration outside tokens
+];
+const only = opt('--only') ? opt('--only').split(',') : null;
+const list = CHECKS.filter(([n]) => !only || only.includes(n));
+const rows = [];
+const started = Date.now();
+const secs = () => Math.round((Date.now() - started) / 1000);
+const running = new Map();
+
+function run([name, cmd, limit]) {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const log = fs.openSync(path.join(LOGS, name.replace(/[^\w.-]+/g, '_') + '.log'), 'w');
+    const p = spawn(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: ['ignore', log, log], detached: true });
+    running.set(name, p);
+    let timedOut = false;
+    const stop = setTimeout(() => { timedOut = true; try { process.kill(-p.pid, 'SIGTERM'); } catch {} setTimeout(() => { try { process.kill(-p.pid, 'SIGKILL'); } catch {} }, 5000).unref(); }, limit * 1000);
+    p.on('exit', (code, signal) => {
+      clearTimeout(stop); running.delete(name); fs.closeSync(log);
+      const s = Math.round((Date.now() - t0) / 100) / 10;
+      rows.push({ name, code: timedOut ? 'timeout' : code ?? signal, seconds: s, limit });
+      resolve();
+    });
+  });
+}
+async function pool(items, n) {
+  const q = [...items];
+  await Promise.all(Array.from({ length: n }, async () => { while (q.length) await run(q.shift()); }));
+}
+const tick = setInterval(() => console.log(`run-checks: done ${rows.length} of ${list.length}, ${secs()} s; running: ${[...running.keys()].join(', ') || '—'}`), 30000);
+const killer = setTimeout(() => {
+  console.error(`run-checks: the whole deadline ${TOTAL} s passed; stopping ${[...running.keys()].join(', ')}`);
+  for (const [name, p] of running) { try { process.kill(-p.pid, 'SIGKILL'); } catch {} rows.push({ name, code: 'timeout (whole run)', seconds: secs(), limit: TOTAL }); }
+  finish(2);
+}, TOTAL * 1000);
+
+function finish(forced) {
+  clearInterval(tick); clearTimeout(killer);
+  const order = new Map(list.map(([n], i) => [n, i]));
+  rows.sort((a, b) => order.get(a.name) - order.get(b.name));
+  const md = ['| проверка | код | секунды | срок, с |', '|---|---:|---:|---:|', ...rows.map((r) => `| \`${r.name}\` | ${r.code} | ${r.seconds} | ${r.limit} |`)].join('\n');
+  console.log(md);
+  console.log(`run-checks: ${rows.filter((r) => r.code === 0).length} of ${list.length} gave 0, whole run ${secs()} s; logs: ${LOGS}`);
+  if (opt('--md')) fs.writeFileSync(opt('--md'), md + '\n');
+  process.exit(forced || (rows.length === list.length && rows.every((r) => r.code === 0) ? 0 : 1));
+}
+
+console.log(`run-checks: ${list.length} checks, whole deadline ${TOTAL} s, logs in ${LOGS}`);
+await pool(list.filter((c) => c[3] === 'fast'), 4);
+await pool(list.filter((c) => c[3] === 'browser'), 2);
+finish(0);

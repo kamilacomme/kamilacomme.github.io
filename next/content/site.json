@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "label": {
+      "fr": "Navigation principale",
+      "en": "Main navigation"
+    },
+    "home": {
+      "fr": "/",
+      "en": "/en/"
+    },
+    "homeLabel": {
+      "fr": "Kamila Comme — retour à l’accueil",
+      "en": "Kamila Comme — back to the homepage"
+    },
+    "projects": {
+      "fr": "Projets",
+      "en": "Projects"
+    },
+    "projectsHref": {
+      "fr": "/#projets",
+      "en": "/en/#projets"
+    },
+    "lang": {
+      "fr": "EN",
+      "en": "FR"
+    },
+    "langLabel": {
+      "fr": "EN — Switch to English",
+      "en": "FR — Passer en français"
+    },
+    "hire": {
+      "fr": "Me recruter",
+      "en": "Hire me"
+    },
+    "hireLabel": {
+      "fr": "Me recruter — m’écrire à comme.kamila@gmail.com",
+      "en": "Hire me — email comme.kamila@gmail.com"
+    },
+    "hireHref": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F"
+  },
+  "dock": {
+    "label": {
+      "fr": "Chapitres",
+      "en": "Chapters"
+    },
+    "title": {
+      "fr": "Sommaire",
+      "en": "Contents"
+    },
+    "tab": {
+      "fr": "Sommaire, chapitre",
+      "en": "Contents, chapter"
+    }
+  },
+  "next": {
+    "title": {
+      "fr": "Continuer à explorer.",
+      "en": "Continue exploring."
+    },
+    "keys": {
+      "fr": [
+        "Continuer à"
+      ],
+      "en": [
+        "Continue"
+      ]
+    },
+    "card": {
+      "fr": "Voir le projet {name}",
+      "en": "View the {name} project"
+    }
+  }
+}

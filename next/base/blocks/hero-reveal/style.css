@@ -1,0 +1,94 @@
+/* Cover of a case (catalogue of the base, «The cover»; lab a74be87, measured 14-12 on 1920, 1440, 1366 and 1180 with touch and mouse, 744, 600, 499, 390).
+   The cover stands on the grid of its chapter: tags, title, description and passport on the text lane, the loop on the media lane.
+   From the top: gap-cover-tags (24) over the tags, tags → title gap-cover-tags, title → description gap-cover-title (24 / 16, Kamila 16-12, No 103),
+   description → loop and loop → passport gap-block (48 below 630, 64 from 630; Kamila 15-12, 4.6б P7). The title and the description are not trimmed (as in the lab).
+   Tags: label 12/18 caps in a plate (gap-inner / gap-inner-x, line-subtle, radius-case), tag ↔ tag gap-tight; one line, the tags that
+   do not fit are hidden from the end (catalogue, Kamila 13-12; the lab wraps them to a second row: docs/catalog-vs-lab.md No 31).
+   Loop: media-cover (4:5 below 500, 16:9 from 500), radius-case, surface-panel under the poster; the video covers the poster.
+   Passport: label 12/18 caps text-muted, value body 14/21; rows gap-row · line · gap-row; from 500 the label in 2 of 8 columns
+   of the text lane and the value in 6, below 500 the value under the label (gap-title). */
+.kc-cover {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-top: var(--gap-cover-tags);
+}
+.kc-cover > :not(.kc-cover-media) { grid-column: var(--grid-lane-text); }
+.kc-cover-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--gap-tight);
+  overflow: hidden;
+  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner) + var(--line-width) + var(--line-width));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-cover-tag {
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border: var(--line-width) solid var(--line-subtle);
+  border-radius: var(--radius-case);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.kc-cover-title {
+  margin: var(--gap-cover-tags) 0 0;
+  font: var(--type-cover);
+  letter-spacing: var(--type-cover-tracking);
+  text-transform: var(--type-cover-case);
+  color: var(--text-default);
+  text-wrap: pretty;
+}
+.kc-cover-line2 { display: block; font-weight: var(--type-cover-line2-weight); font-style: var(--type-cover-line2-style); }
+.kc-cover-desc {
+  margin: var(--gap-cover-title) 0 0;
+  font: var(--type-cover-desc);
+  letter-spacing: var(--type-cover-desc-tracking);
+  text-transform: var(--type-cover-desc-case);
+  color: var(--text-muted);
+}
+.kc-cover-media {
+  grid-column: var(--grid-lane-media);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--media-cover);
+  margin-top: var(--gap-block);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-cover-media .kc-frame, .kc-cover-loop {
+  position: absolute;
+  inset: 0;
+  width: var(--media-fill);
+  height: var(--media-fill);
+  object-fit: cover;
+  object-position: var(--media-focus);
+  border-radius: 0;
+}
+.kc-passport { margin: var(--gap-block) 0 0; }
+.kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
+.kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
+.kc-passport-label {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-passport-value {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+@media (min-width: bp(phone)) {
+  .kc-passport-row { display: grid; grid-template-columns: var(--grid-passport); column-gap: var(--grid-gutter); align-items: start; }
+  .kc-passport-label { grid-column: var(--grid-passport-label); }
+  .kc-passport-value { grid-column: var(--grid-passport-value); margin-top: 0; }
+}

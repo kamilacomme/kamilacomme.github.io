@@ -1,0 +1,89 @@
+/* Track (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390; docs/catalog-vs-lab.md No 66).
+   From 740 (bp two-col, as the lab: its chapter of 40rem) the media lane, the stages in two columns (stage ↔ stage gap-list, the gutter between): on top the dot (media-track-dot,
+   round) and the line after it (gap-tight between them and gap-tight before the end of the column), then the title gap-track lower.
+   Below 740 the text lane, one column: the dot on the left of the title (centred on its capitals and standing out of them, as in
+   the lab: it does not make the row taller), the line down from it to the next dot, the text gap-track to the right; stage ↔
+   stage gap-list (an empty row, the line goes through it). Title item-title 16/22 600 → text gap-tight, text body 14/21 text-muted.
+   A done stage: full dark dot and dark line (line-active); not done: an empty dot and a grey line (line-subtle). The last stage
+   has no line. */
+.kc-track {
+  grid-column: var(--grid-lane-text);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--media-track-dot) var(--grid-track);
+  grid-template-areas: "dot title" "line text" "line .";
+  grid-template-rows: auto auto var(--gap-list);
+  column-gap: var(--gap-track);
+}
+.kc-stage:last-child { grid-template-rows: auto auto; }
+.kc-stage-dot {
+  position: absolute;
+  grid-area: dot;
+  align-self: center;
+  inline-size: var(--media-track-dot);
+  block-size: var(--media-track-dot);
+  box-sizing: border-box;
+  border: var(--line-width) solid var(--line-active);
+  border-radius: var(--radius-round);
+}
+.kc-stage--done .kc-stage-dot { background: var(--line-active); }
+.kc-stage-line {
+  grid-area: line;
+  justify-self: center;
+  inline-size: var(--line-width);
+  margin-block: var(--gap-tight);
+  background: var(--line-subtle);
+}
+.kc-stage--done .kc-stage-line { background: var(--line-active); }
+.kc-stage:last-child .kc-stage-line { visibility: hidden; }
+.kc-stage-title {
+  grid-area: title;
+  align-self: center;
+  margin: 0;
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-stage-text {
+  grid-area: text;
+  margin: var(--gap-tight) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+@media (min-width: bp(two-col)) {
+  .kc-track {
+    grid-column: var(--grid-lane-media);
+    display: grid;
+    grid-template-columns: var(--grid-track) var(--grid-track);
+    gap: var(--gap-list) var(--grid-gutter);
+  }
+  .kc-stage,
+  .kc-stage:last-child {
+    grid-template-columns: var(--media-track-dot) var(--grid-track);
+    grid-template-areas: "dot line" "title title" "text text";
+    grid-template-rows: auto auto var(--grid-track);
+    align-content: start;
+    column-gap: var(--gap-tight);
+  }
+  .kc-stage-dot { position: static; }
+  .kc-stage-line {
+    align-self: center;
+    justify-self: stretch;
+    inline-size: auto;
+    block-size: var(--line-width);
+    margin-block: 0;
+    margin-inline-end: var(--gap-tight);
+  }
+  .kc-stage-title { align-self: start; margin-top: var(--gap-track); }
+  .kc-stage-text { align-self: start; }   /* a shorter text does not stretch to the row of its neighbour */
+}

@@ -1,0 +1,73 @@
+/* Video (step 4.6; lab a74be87, Motion, measured 15-12; docs/catalog-vs-lab.md No 81–84). Three variants (render.mjs):
+   link    the media lane, poster 16:9, a white disc 64 with the play mark in the centre (plate role on a picture);
+   inline  two tall frames 9:16: below 500 one under the other, cell ↔ cell gap-section (80); from 500 side by side (gutter),
+           the titles, the texts and the frames in shared rows, so both frames stand at one height; on the whole grid at
+           500–629, on the text lane from 630 (lane-clips, as in the lab). Title (subheading) → text gap-title 16,
+           text → frame gap-stack 32 on every screen (decision of Kamila 15-12, No 82; the lab had 24/40);
+   loop    the media lane, two square frames side by side from 500 (gutter), one under the other below (gutter);
+           frame → caption 8 (the caption of every photo block).
+   Frame: the grey of a panel under the poster, radius-case; the poster is the picture of the frame and the video stands over it. */
+.kc-clip-frame {
+  display: grid;
+  grid-template-areas: var(--grid-stack);
+  grid-template-columns: var(--grid-track);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-clip-frame :is(.kc-frame, video, .kc-clip-play) { grid-area: stack; }   /* the poster is a grid item through <picture> (display: contents) */
+.kc-clip-frame :is(.kc-frame, video) {
+  display: block;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  min-width: 0;
+  object-fit: cover;
+  border-radius: var(--radius-case);
+}
+/* a loop is seen only while it plays (behavior.js); before, with «reduce motion» and without scripts the poster under it shows */
+.kc-clip-frame video[data-loop]:not([data-playing]) { opacity: 0; }
+.kc-clip-link { grid-column: var(--grid-lane-media); aspect-ratio: var(--media-video-link); color: var(--text-default); }
+.kc-clip-tall { aspect-ratio: var(--media-video-inline); }
+.kc-clip-square { aspect-ratio: var(--media-video-loop); }
+
+.kc-clip-play {
+  display: grid;
+  place-items: center;
+  place-self: center;
+  inline-size: var(--media-play);
+  block-size: var(--media-play);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+}
+.kc-clip-link:hover .kc-clip-play { background: var(--surface-panel); }
+/* step 4.7 (as in the lab: «смена состояния», motion-state 240 ms): the disc turns grey smoothly; at once with «reduce motion» */
+@media (prefers-reduced-motion: no-preference) {
+  .kc-clip-play { transition: background-color var(--motion-state) var(--motion-ease); }
+}
+
+.kc-clips { display: grid; grid-template-columns: var(--grid-track); margin: 0; }
+.kc-clips--loop { grid-column: var(--grid-lane-media); gap: var(--grid-gutter); }
+.kc-clips--inline { grid-column: var(--grid-lane-clips); row-gap: var(--gap-section); }
+.kc-clip-cell { display: grid; grid-template-columns: var(--grid-track); margin: 0; min-width: 0; }
+.kc-clip-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-clip-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-clip-tall { margin-block-start: var(--gap-stack); }
+@media (min-width: bp(phone)) {
+  .kc-clips--loop { grid-template-columns: var(--grid-track) var(--grid-track); }
+  .kc-clips--inline { grid-template-columns: var(--grid-track) var(--grid-track); column-gap: var(--grid-gutter); row-gap: 0; }
+  .kc-clips--inline > .kc-clip-cell { grid-row: var(--grid-clip-cell); grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}

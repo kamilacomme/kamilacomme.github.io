@@ -1,0 +1,297 @@
+{
+ "id": "jane",
+ "replaced": {
+  "fr": 6,
+  "en": 7
+ },
+ "viewFieldsInOldJson": {
+  "facts": 1,
+  "span": 20,
+  "side": 6,
+  "focus": 15,
+  "headTop": 6,
+  "ratio": 5,
+  "minVisible": 5,
+  "format": 3,
+  "scale": 3,
+  "mobile": 1,
+  "ratioMobile": 1,
+  "focusMobile": 2
+ },
+ "frameConflicts": [],
+ "notes": [
+  {
+   "jane_outcome_items_before": [
+    "Identité",
+    "Produit",
+    "Image",
+    "Packaging",
+    "Compétences",
+    "Prochaines étapes"
+   ],
+   "closing": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    true
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "what": "глава 0: список с данными проекта (заменён паспортом из четырёх строк)",
+   "was": {
+    "fr": "Type : Projet personnel, concept de marque | Année : Novembre 2026, 3 semaines | Rôle : Concept, identité, design produit, direction artistique, retouche | Livrables : Logo, palette, sac, campagne, packaging | Outils : ChatGPT, Nano Banana, Photoshop",
+    "en": "Type: Personal project, brand concept | Year: November 2026, 3 weeks | Role: Concept, identity, product design, art direction, retouching | Deliverables: Logo, palette, bag, campaign, packaging | Tools: ChatGPT, Nano Banana, Photoshop"
+   },
+   "now": "—"
+  },
+  {
+   "what": "обложка: вторая строка названия (курсив)",
+   "was": "—",
+   "now": {
+    "fr": "une marque et son sac",
+    "en": "a brand and its bag"
+   }
+  },
+  {
+   "what": "обложка: описание под названием",
+   "was": {
+    "en": "An accessories brand and its first bag, imagined from scratch with generative AI.",
+    "fr": "Une marque d’accessoires et son premier sac, imaginés de zéro avec l’IA générative."
+   },
+   "now": {
+    "fr": "Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.",
+    "en": "Logo, identity and visuals, imagined from scratch with generative AI. The brand explores femininity beyond fixed definitions."
+   }
+  },
+  {
+   "what": "обложка: первый тег",
+   "was": {
+    "en": "Generative AI & prompting",
+    "fr": "IA générative & prompting"
+   },
+   "now": {
+    "fr": "IA générative",
+    "en": "Generative AI"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Type»",
+   "was": {
+    "fr": "строка списка главы 0",
+    "en": "row of the list of chapter 0"
+   },
+   "now": {
+    "fr": "Type : Projet personnel, concept de marque",
+    "en": "Type: Personal project, brand concept"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Année»",
+   "was": {
+    "fr": "строка списка главы 0",
+    "en": "row of the list of chapter 0"
+   },
+   "now": {
+    "fr": "Année : Novembre 2026, 3 semaines",
+    "en": "Year: November 2026, 3 weeks"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Rôle»",
+   "was": {
+    "fr": "строка списка главы 0",
+    "en": "row of the list of chapter 0"
+   },
+   "now": {
+    "fr": "Rôle : Direction artistique, design produit",
+    "en": "Role: Art direction, product design"
+   }
+  },
+  {
+   "what": "обложка: паспорт, строка «Outils»",
+   "was": {
+    "fr": "строка списка главы 0",
+    "en": "row of the list of chapter 0"
+   },
+   "now": {
+    "fr": "Outils : ChatGPT, Nano Banana, Photoshop",
+    "en": "Tools: ChatGPT, Nano Banana, Photoshop"
+   }
+  },
+  {
+   "what": "обложка: поле facts (в лабе не видно, убрано из JSON)",
+   "was": {
+    "fr": "Disciplines : IA générative & prompting · Direction artistique · Identité de marque · Design produit | Mon rôle : Concept, identité, design produit, direction artistique, retouche",
+    "en": "Disciplines: Generative AI & prompting · Art direction · Brand identity · Product design | My role: Concept, identity, product design, art direction, retouching"
+   },
+   "now": "—"
+  },
+  {
+   "what": "большой текст (lead) главы 0",
+   "was": {
+    "en": "The jungle doesn’t follow rules. Neither does Jane. Trouve ta Jane is an accessories brand exploring femininity beyond fixed definitions. Its first piece is a sculptural bag inspired by lianas.",
+    "fr": "La jungle ne suit pas les règles. Jane non plus. Trouve ta Jane est une marque d’accessoires qui explore la féminité au-delà des définitions figées. Sa première pièce est un sac sculptural inspiré des lianes."
+   },
+   "now": "— (убран, его роль у цитаты)"
+  },
+  {
+   "what": "цитата: жирным только ключевые слова, остальное курсив",
+   "was": "—",
+   "now": {
+    "fr": "ключевые слова: subtle but unmistakable. · two rock-contact zones. (текст цитаты английский в обоих языках)",
+    "en": "key words: subtle but unmistakable. · two rock-contact zones. (the quote is English in both languages)"
+   }
+  },
+  {
+   "what": "вступление «Anatomie d’un prompt»",
+   "was": {
+    "en": "This is the full prompt of another shot in the series: the bag hanging between two rocks, “Softness under pressure”. Every line has a job: the references fix construction, composition and light, the locks protect the bag, the camera describes the photo and the bans rule out the rest.",
+    "fr": "Voici le prompt complet d’un autre plan de la série : le sac suspendu entre deux rochers, « La douceur sous pression ». Chaque ligne a un rôle : les références fixent construction, composition et lumière, les verrous protègent le sac, la caméra décrit la photo et les interdits écartent le reste."
+   },
+   "now": {
+    "fr": "Voici le prompt complet du plan C : le sac suspendu entre deux rochers, « La douceur sous pression ».",
+    "en": "Here is the full prompt of shot C: the bag hanging between two rocks, “Softness under pressure”."
+   }
+  },
+  {
+   "what": "Bilan: пункт «Compétences» убран",
+   "was": {
+    "fr": "Compétences : Direction artistique, identité de marque, design produit, prompting, contrôle qualité et retouche : chaque étape du projet est passée entre mes mains.",
+    "en": "Skills: Art direction, brand identity, product design, prompting, quality control and retouching: every stage of the project went through my hands."
+   },
+   "now": "—"
+  },
+  {
+   "what": "Bilan: пункт «Prochaines étapes» из списка → выноска под списком; список из 4 пунктов (2×2)",
+   "was": {
+    "fr": "Prochaines étapes : Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.",
+    "en": "Next steps: Prototype the bag to check its volumes and the comfort of the straps, then develop the next two pieces of the collection."
+   },
+   "now": {
+    "fr": "выноска «Prochaines étapes :» Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.",
+    "en": "callout «Next steps:» Prototype the bag to check its volumes and the comfort of the straps, then develop the next two pieces of the collection."
+   }
+  },
+  {
+   "what": "абзац лабы (nature-to-form / chapter-intro)",
+   "was": {
+    "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques. Les images suivent ce passage de la liane à l’anse, puis au sac complet."
+   },
+   "now": {
+    "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques."
+   }
+  },
+  {
+   "what": "абзац лабы (nature-to-form / chapter-intro)",
+   "was": {
+    "en": "Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from the liana to the handle, then to the whole bag."
+   },
+   "now": {
+    "en": "Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / chapter-intro)",
+   "was": {
+    "fr": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode. La mienne a quatre étapes : fixer les références, décider de l’image, guider le générateur, puis corriger un seul élément à la fois."
+   },
+   "now": {
+    "fr": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode en quatre étapes."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / chapter-intro)",
+   "was": {
+    "en": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder and takes a method. Mine has four steps: fix the references, decide the image, guide the generator, then correct one element at a time."
+   },
+   "now": {
+    "en": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder, and it takes a method in four steps."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / text)",
+   "was": {
+    "fr": "Pour la lumière, j’ai testé quatre géométries sur la même pièce : le portail, la faille, l’ombre découpée et l’impact. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image."
+   },
+   "now": {
+    "fr": "Pour la lumière, j’ai testé quatre géométries sur la même pièce. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / text)",
+   "was": {
+    "en": "For the light, I tested four geometries on the same piece: the portal, the crack, the cut-out shadow and the impact. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image."
+   },
+   "now": {
+    "en": "For the light, I tested four geometries on the same piece. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / image-full)",
+   "was": {
+    "fr": "A Le portail · B La faille · C L’ombre découpée · D L’impact. Une pièce, quatre géométries de lumière."
+   },
+   "now": {
+    "fr": "A Le portail · B La faille · C L’ombre découpée · D L’impact."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / image-full)",
+   "was": {
+    "en": "A The portal · B The fissure · C Shadow cut · D The impact. One piece, four geometries of light."
+   },
+   "now": {
+    "en": "A The portal · B The fissure · C Shadow cut · D The impact."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / text)",
+   "was": {
+    "fr": "Une série générée par l’IA ne sort jamais propre du premier coup. Voici quatre erreurs de cette série : ce qui n’allait pas, comment je l’ai corrigé et le prompt utilisé. À chaque fois, je corrige un seul élément à partir de l’image validée, pour ne pas casser le reste."
+   },
+   "now": {
+    "fr": "Une série générée par l’IA ne sort jamais propre du premier coup. Voici ce qui n’allait pas dans celle-ci et comment je l’ai corrigé."
+   }
+  },
+  {
+   "what": "абзац лабы (designing-with-ai / text)",
+   "was": {
+    "en": "A series generated by AI never comes out clean the first time. Here are four errors from this series: what went wrong, how I fixed it and the prompt I used. Each time I correct one element only, starting from the validated image, so that I do not break the rest."
+   },
+   "now": {
+    "en": "A series generated by AI never comes out clean the first time. Here is what went wrong in this one and how I fixed it."
+   }
+  },
+  {
+   "what": "абзац лабы (outcome / chapter-intro)",
+   "was": {
+    "fr": "Une marque complète : l’identité, le produit, l’image et le packaging viennent du même univers et peuvent accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images, et le même visage, le même sac et la même lumière tiennent sur toute la série."
+   },
+   "now": {
+    "fr": "Une marque complète, qui peut accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images."
+   }
+  },
+  {
+   "what": "абзац лабы (outcome / chapter-intro)",
+   "was": {
+    "en": "A complete brand: identity, product, image and packaging come from the same world and can welcome the next pieces. Out of 90 generations I kept 24 images, and the same face, the same bag and the same light hold across the whole series."
+   },
+   "now": {
+    "en": "A complete brand that can welcome the next pieces. Out of 90 generations I kept 24 images."
+   }
+  },
+  {
+   "what": "абзац лабы (outcome / principles-list)",
+   "was": {
+    "en": "A campaign in natural settings and in the studio, product shots and a light study. The bag, the face and the jewellery stay the same."
+   },
+   "now": {
+    "en": "A campaign in natural settings and in studio, product shots and a light study. The bag, the face and the jewellery stay the same."
+   }
+  }
+ ]
+}

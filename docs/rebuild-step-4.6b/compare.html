@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаг 4.6б — расстояния, до / после</title>
+<style>
+body { margin: 0; padding: 24px; font: 15px/1.45 -apple-system, system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 0 0 2px; } h3 { font-size: 14px; margin: 16px 0 6px; color: #555; }
+h3 em { font-style: normal; color: #6b6b6b; font-weight: 400; }
+section { background: #fff; border-radius: 12px; padding: 20px; margin: 20px 0; }
+.case { margin: 0; color: #6b6b6b; font-size: 13px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+figure { margin: 0; } img { display: block; max-width: 100%; height: auto; outline: 1px solid #ddd; }
+figcaption { font-size: 13px; color: #333; margin-top: 4px; font-variant-numeric: tabular-nums; }
+</style></head><body>
+<h1>Шаг 4.6б — расстояния: до / после</h1>
+<p>Слева как сейчас, справа предложение. Настоящие страницы Jane, Greenly, Motion (FR). «После» показано только в браузере, база не менялась. Под снимком — измеренное расстояние.</p>
+<section id="p1-anatomy-photo"><h2>Текст над кадром: анатомия промпта (столбиком, ниже 1080)</h2><p class="case">jane FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p1-anatomy-photo-390-before.jpg" alt=""><figcaption>до: 48 px</figcaption></figure>
+<figure><img src="p1-anatomy-photo-390-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p1-anatomy-photo-744-before.jpg" alt=""><figcaption>до: 56 px</figcaption></figure>
+<figure><img src="p1-anatomy-photo-744-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div></section>
+<section id="p2-anatomy-action"><h2>Таблица → строка «Prompt complet» (анатомия 24, эпизоды ИИ 32)</h2><p class="case">jane FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p2-anatomy-action-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p2-anatomy-action-390-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p2-anatomy-action-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p2-anatomy-action-744-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div></section>
+<section id="p3-plate"><h2>Плашка от угла кадра: «Avant / Après» 8 → как теги карточек и плашка анатомии (8 ниже 500, 16 от 500)</h2><p class="case">greenly FR</p>
+<div class="w"><h3>390 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p3-plate-390-before.jpg" alt=""><figcaption>до: 8 px</figcaption></figure>
+<figure><img src="p3-plate-390-after.jpg" alt=""><figcaption>после: 8 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p3-plate-744-before.jpg" alt=""><figcaption>до: 8 px</figcaption></figure>
+<figure><img src="p3-plate-744-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div>
+<div class="w"><h3>1440</h3><div class="pair">
+<figure><img src="p3-plate-1440-before.jpg" alt=""><figcaption>до: 8 px</figcaption></figure>
+<figure><img src="p3-plate-1440-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div></section>
+<section id="p4-tabs"><h2>Ряд ↔ ряд в сетке: вкладки эпизодов ИИ 2 × 2 (16) → гаттер (16 / 24)</h2><p class="case">jane FR</p>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p4-tabs-744-before.jpg" alt=""><figcaption>до: 16 px</figcaption></figure>
+<figure><img src="p4-tabs-744-after.jpg" alt=""><figcaption>после: 24 px</figcaption></figure></div></div>
+<div class="w"><h3>1440 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p4-tabs-1440-before.jpg" alt=""><figcaption>до: 0 px</figcaption></figure>
+<figure><img src="p4-tabs-1440-after.jpg" alt=""><figcaption>после: 0 px</figcaption></figure></div></div></section>
+<section id="p4-panels"><h2>Ряд ↔ ряд в сетке: плашки цифр (24) → гаттер (16 / 24)</h2><p class="case">greenly FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p4-panels-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p4-panels-390-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div>
+<div class="w"><h3>744 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p4-panels-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p4-panels-744-after.jpg" alt=""><figcaption>после: 24 px</figcaption></figure></div></div></section>
+<section id="p5-code"><h2>Поле серой плашки: код и цифры 24 → 16 ниже 500 / 24 от 500 (как окно «Prompt»)</h2><p class="case">greenly FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p5-code-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p5-code-390-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div>
+<div class="w"><h3>744 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p5-code-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p5-code-744-after.jpg" alt=""><figcaption>после: 24 px</figcaption></figure></div></div></section>
+<section id="p5-drawer"><h2>Поле окна «Prompt»: текст окна сверху 24 → 16 ниже 500 / 24 от 500 (одно поле с серыми плашками)</h2><p class="case">jane FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p5-drawer-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p5-drawer-390-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div>
+<div class="w"><h3>744 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p5-drawer-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p5-drawer-744-after.jpg" alt=""><figcaption>после: 24 px</figcaption></figure></div></div></section>
+<section id="p6-photo"><h2>Фото-блок ↔ фото-блок (24) → гаттер, как кадр ↔ кадр внутри блока (16 / 24)</h2><p class="case">jane FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p6-photo-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p6-photo-390-after.jpg" alt=""><figcaption>после: 16 px</figcaption></figure></div></div>
+<div class="w"><h3>744 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p6-photo-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p6-photo-744-after.jpg" alt=""><figcaption>после: 24 px</figcaption></figure></div></div></section>
+<section id="p7-cover"><h2>Обложка: описание → видео 48 и видео → паспорт 64 → шаг блока (48 ниже 630, 64 от 630)</h2><p class="case">motion FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p7-cover-390-before.jpg" alt=""><figcaption>до: 48 px · 64 px</figcaption></figure>
+<figure><img src="p7-cover-390-after.jpg" alt=""><figcaption>после: 48 px · 48 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p7-cover-744-before.jpg" alt=""><figcaption>до: 48 px · 64 px</figcaption></figure>
+<figure><img src="p7-cover-744-after.jpg" alt=""><figcaption>после: 64 px · 64 px</figcaption></figure></div></div>
+<div class="w"><h3>1440</h3><div class="pair">
+<figure><img src="p7-cover-1440-before.jpg" alt=""><figcaption>до: 48 px · 64 px</figcaption></figure>
+<figure><img src="p7-cover-1440-after.jpg" alt=""><figcaption>после: 64 px · 64 px</figcaption></figure></div></div></section>
+<section id="p8-group"><h2>Вступление главы → таблица пар (48) → как после любого вступления (48 ниже 630, 64 от 630)</h2><p class="case">greenly FR</p>
+<div class="w"><h3>390 <em>не меняется</em></h3><div class="pair">
+<figure><img src="p8-group-390-before.jpg" alt=""><figcaption>до: 48 px</figcaption></figure>
+<figure><img src="p8-group-390-after.jpg" alt=""><figcaption>после: 48 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p8-group-744-before.jpg" alt=""><figcaption>до: 48 px</figcaption></figure>
+<figure><img src="p8-group-744-after.jpg" alt=""><figcaption>после: 64 px</figcaption></figure></div></div>
+<div class="w"><h3>1440</h3><div class="pair">
+<figure><img src="p8-group-1440-before.jpg" alt=""><figcaption>до: 48 px</figcaption></figure>
+<figure><img src="p8-group-1440-after.jpg" alt=""><figcaption>после: 64 px</figcaption></figure></div></div></section>
+<section id="p9-next"><h2>«Continuer à explorer.» → карточки (24) → заголовок → сетка (32)</h2><p class="case">jane FR</p>
+<div class="w"><h3>390</h3><div class="pair">
+<figure><img src="p9-next-390-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p9-next-390-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div>
+<div class="w"><h3>744</h3><div class="pair">
+<figure><img src="p9-next-744-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p9-next-744-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div>
+<div class="w"><h3>1440</h3><div class="pair">
+<figure><img src="p9-next-1440-before.jpg" alt=""><figcaption>до: 24 px</figcaption></figure>
+<figure><img src="p9-next-1440-after.jpg" alt=""><figcaption>после: 32 px</figcaption></figure></div></div></section>
+</body></html>

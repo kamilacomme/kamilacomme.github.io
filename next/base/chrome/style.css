@@ -1,0 +1,187 @@
+/* Navbar and dock (step 4.3д, lab a74be87 «navbar and dock 6» measured 14-12; docs/catalog-vs-lab.md No 41).
+   One shared part of every case page: the design changes here only.
+   Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
+   10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
+   Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
+   Dock: a bar at the bottom of the window (the indicator thickness, 3 px since step 4.5, Kamila 14-12; grey, the read part black) and a dark tab on the margin of the page
+   with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
+
+html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-indicator-width)); }
+
+/* ---- navbar ---- */
+.kc-nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--media-layer);   /* first in the markup (No 59): above the page by the layer of the base */
+  padding-block-start: var(--nav-top);
+  pointer-events: none;
+  transition: translate var(--motion-state) var(--motion-ease);
+}
+/* hidden: above the window, but a link that gets the focus (Tab) brings it back (lab: visibility hidden, so Tab skipped it; No 41) */
+html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
+.kc-nav-grid { inline-size: auto; margin-inline: var(--inset-nav-x); }   /* below 630: 8 wider than the grid each side */
+.kc-nav-pill {
+  grid-column: var(--grid-nav);
+  display: grid;
+  grid-template-columns: var(--grid-nav-pill);
+  align-items: center;
+  column-gap: var(--gap-nav);
+  padding: var(--gap-inner) var(--inset-pill-x);
+  border-radius: var(--radius-case);
+  background: var(--nav-pill-light);
+  color: var(--text-default);
+  pointer-events: auto;
+}
+.kc-nav a { color: inherit; text-decoration: none; white-space: nowrap; }
+.kc-nav-start { display: none; justify-self: start; }
+.kc-nav-end { display: flex; align-items: center; justify-self: end; gap: var(--gap-inner); }
+.kc-nav-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--media-tap);
+  min-inline-size: var(--media-tap);
+  padding-inline: var(--inset-control);
+  border-radius: var(--radius-case);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+}
+.kc-nav-logo { display: inline-flex; align-items: center; justify-self: start; min-block-size: var(--media-tap); }
+.kc-nav-logo-text {
+  display: inline-flex;
+  align-items: flex-start;   /* ® at the top of the name */
+  gap: var(--gap-inner);
+  font: var(--type-logo);
+  letter-spacing: var(--type-logo-tracking);
+  text-transform: var(--type-logo-case);
+}
+.kc-nav-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
+/* «Me recruter»: the plate is the inner span (32 below 630, 44 from 630); the link keeps the 44 to tap */
+.kc-nav-hire { display: inline-flex; align-items: center; min-block-size: var(--media-tap); }
+.kc-nav-hire > span {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--media-nav-action);
+  padding-inline: var(--inset-action);
+  border-radius: var(--radius-case);
+  background: var(--action);
+  color: var(--text-default);
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  text-transform: var(--type-ui-nav-case);
+}
+@media (min-width: bp(compact)) {
+  .kc-nav-grid { inline-size: var(--grid-width); margin-inline: var(--grid-margin); }
+  .kc-nav-start { display: flex; }
+  .kc-nav-logo { justify-self: center; }
+}
+
+/* ---- dock ---- */
+.kc-dock {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--media-layer);
+  pointer-events: none;
+  transition: opacity var(--motion-state) var(--motion-ease);
+}
+/* hidden: transparent and not clickable, but the tab keeps the Tab stop: when it gets the focus the dock shows (No 60, as the navbar No 45) */
+.kc-dock:not([data-visible]):not(:focus-within) { opacity: 0; }
+.kc-dock:not([data-visible]):not(:focus-within) .kc-dock-tab { pointer-events: none; }
+.kc-dock-line {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--line-indicator-width);   /* an indicator of the state, thicker than the lines (Kamila 14-12, No 62, 65: 3 px) */
+  background: var(--line-subtle);
+}
+.kc-dock-read {
+  display: block;
+  block-size: var(--line-indicator-width);   /* the same thickness as the grey part */
+  background: var(--line-progress);
+  transform-origin: left center;
+  transform: scaleX(var(--media-progress));
+}
+.kc-dock-box {
+  position: absolute;
+  inset-block-end: var(--line-indicator-width);
+  inset-inline: var(--inset-dock);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--inset-sommaire-end);
+}
+.kc-dock-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-dock-tab);
+  box-sizing: border-box;
+  block-size: var(--media-dock-tab);
+  min-inline-size: var(--media-dock-tab-min);
+  margin: 0;
+  padding: 0 var(--inset-control);
+  border: 0;
+  border-start-start-radius: var(--radius-case);
+  border-start-end-radius: var(--radius-case);
+  background: var(--surface-dock);
+  color: var(--text-on-dark);
+  font: var(--type-ui-nav);
+  letter-spacing: var(--type-ui-nav-tracking);
+  text-transform: var(--type-ui-nav-case);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.kc-dock-tab::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: var(--media-tap); }
+.kc-dock-arrow { inline-size: var(--media-dock-arrow); block-size: var(--media-dock-arrow); transition: rotate var(--motion-state) var(--motion-ease); }
+.kc-dock-tab[aria-expanded="true"] .kc-dock-arrow { rotate: var(--media-turn); }
+
+.kc-sommaire {
+  align-self: stretch;
+  box-sizing: border-box;
+  max-block-size: var(--media-sommaire-max);
+  overflow-y: auto;
+  padding: var(--inset-sommaire) var(--inset-sommaire) var(--inset-sommaire-end);
+  border: var(--line-width) solid var(--line-subtle);
+  border-radius: var(--radius-case);
+  background: var(--surface-page);
+  color: var(--text-default);
+  font: var(--type-ui);
+  pointer-events: auto;
+}
+.kc-sommaire[hidden] { display: none; }
+.kc-sommaire-title {
+  margin: 0 0 var(--inset-sommaire-end);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  color: var(--text-muted);
+}
+.kc-sommaire-list { margin: 0; padding: 0; list-style: none; }
+.kc-sommaire-link {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: var(--grid-sommaire);
+  align-items: center;
+  min-block-size: var(--media-tap);
+  color: inherit;
+  text-decoration: none;
+}
+.kc-sommaire-list > li + li > .kc-sommaire-link { border-block-start: var(--line-width) solid var(--line-subtle); }
+.kc-sommaire-link:hover { background: var(--surface-panel); }
+.kc-sommaire-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kc-sommaire-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kc-sommaire-link[aria-current] { font-weight: var(--type-subheading-weight); }   /* the current chapter in 600, as in the lab */
+.kc-sommaire-link[aria-current] .kc-sommaire-num { color: var(--text-default); }
+@media (min-width: bp(compact)) {
+  .kc-sommaire { align-self: flex-start; inline-size: var(--media-sommaire-width); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-nav, .kc-dock, .kc-dock-arrow { transition: none; }
+}

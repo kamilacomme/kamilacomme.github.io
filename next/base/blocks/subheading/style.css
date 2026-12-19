@@ -1,0 +1,10 @@
+/* Subheading: subheading 20/26 600, text lane. */
+.kc-subheading {
+  grid-column: var(--grid-lane-text);
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}

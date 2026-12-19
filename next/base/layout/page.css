@@ -1,0 +1,17 @@
+/* Page of a case: background, text colour and the body text role. */
+html { background: var(--surface-page); color: var(--text-default); }
+body {
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+}
+/* The page starts nav-space + gutter below the top: 96 from 500, 88 below (decision 13-12, deviation 2). */
+.kc-case { padding-top: calc(var(--nav-space) + var(--grid-gutter)); }
+
+/* Focus ring (Kamila 14-12, docs/catalog-vs-lab.md No 50): one rule for every interactive element of the base (navbar, dock,
+   Sommaire, tabs, buttons, the close of the window «Prompt», cards, the tall videos of Motion with controls, step 4.6), only from the keyboard (:focus-visible). A solid dark
+   ring 2 px, 2 away from the element: an indicator of state, not a line (the exception to «every line 1 px»). */
+:where(a, button, input, select, textarea, summary, video[controls], [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}

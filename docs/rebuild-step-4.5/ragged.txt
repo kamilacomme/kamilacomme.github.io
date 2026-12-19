@@ -1,0 +1,45 @@
+greenly fr 1920: ragged lines 3
+   · line 2 of 3 filled 55 %: «Claude Design applique les règles et les blocs, puis je contrôle, je c…»
+   · line 2 of 3 filled 56 %: «Les filets décoratifs sont supprimés de toutes les slides, la mise en …»
+   · line 2 of 3 filled 58 %: «Tester un lot de présentations avec une grille de contrôle commune pou…»
+greenly fr 1440: ragged lines 3
+   · line 2 of 3 filled 55 %: «Claude Design applique les règles et les blocs, puis je contrôle, je c…»
+   · line 2 of 3 filled 56 %: «Les filets décoratifs sont supprimés de toutes les slides, la mise en …»
+   · line 2 of 3 filled 58 %: «Tester un lot de présentations avec une grille de contrôle commune pou…»
+greenly fr 1366: ragged lines 3
+   · line 2 of 3 filled 55 %: «Claude Design applique les règles et les blocs, puis je contrôle, je c…»
+   · line 2 of 3 filled 56 %: «Les filets décoratifs sont supprimés de toutes les slides, la mise en …»
+   · line 2 of 3 filled 58 %: «Tester un lot de présentations avec une grille de contrôle commune pou…»
+greenly fr 1180: ragged lines 3
+   · line 2 of 3 filled 55 %: «Claude Design applique les règles et les blocs, puis je contrôle, je c…»
+   · line 2 of 3 filled 56 %: «Les filets décoratifs sont supprimés de toutes les slides, la mise en …»
+   · line 2 of 3 filled 58 %: «Tester un lot de présentations avec une grille de contrôle commune pou…»
+greenly fr 744: ragged lines 2
+   · line 2 of 3 filled 63 %: «Ce qui manquait : le design system décrivait la marque, il ne disait p…»
+   · line 2 of 3 filled 64 %: «Je choisis et je place les photos moi‑même, faute d’une solution qui n…»
+greenly fr 600: ragged lines 0
+greenly fr 390: ragged lines 3
+   · line 2 of 3 filled 65 %: «Avec le design system existant, le résultat était nettement meilleur q…»
+   · line 1 of 9 filled 57 %: «J’ai transformé des années de Google Slides hétérogènes en un workflow…»
+   · line 1 of 2 filled 43 %: «Comment je peux automatiser vos processus…»
+greenly en 1920: ragged lines 2
+   · line 2 of 3 filled 61 %: «On comparison slides, the rows of both columns sit at the same level s…»
+   · line 2 of 3 filled 66 %: «Claude applies the four sizes, the two weights and the closed palette …»
+greenly en 1440: ragged lines 2
+   · line 2 of 3 filled 61 %: «On comparison slides, the rows of both columns sit at the same level s…»
+   · line 2 of 3 filled 66 %: «Claude applies the four sizes, the two weights and the closed palette …»
+greenly en 1366: ragged lines 2
+   · line 2 of 3 filled 61 %: «On comparison slides, the rows of both columns sit at the same level s…»
+   · line 2 of 3 filled 66 %: «Claude applies the four sizes, the two weights and the closed palette …»
+greenly en 1180: ragged lines 2
+   · line 2 of 3 filled 61 %: «On comparison slides, the rows of both columns sit at the same level s…»
+   · line 2 of 3 filled 66 %: «Claude applies the four sizes, the two weights and the closed palette …»
+greenly en 744: ragged lines 3
+   · line 4 of 6 filled 62 %: «I turned years of mismatched Google Slides into one documented Claude …»
+   · line 2 of 3 filled 62 %: «The presentation comes out in Google Slides, with a correction script …»
+   · line 2 of 3 filled 65 %: «I validate the proposed split and make sure the meaning of the content…»
+greenly en 600: ragged lines 0
+greenly en 390: ragged lines 2
+   · line 1 of 8 filled 52 %: «I turned years of mismatched Google Slides into one documented Claude …»
+   · line 3 of 8 filled 56 %: «I turned years of mismatched Google Slides into one documented Claude …»
+ragged-check: 30 ragged line(s) to show Kamila

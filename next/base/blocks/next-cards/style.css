@@ -1,0 +1,99 @@
+/* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
+   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
+   Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
+   A card: the picture 4:3 (media-card, radius-case, surface-panel under it), the tags on it inset-plate from the corner
+   (label on a white plate, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
+   gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-page-end (80) to the end of the page. */
+.kc-next { padding-bottom: var(--gap-page-end); }
+.kc-next-title {
+  grid-column: var(--grid-lane-media);
+  margin: 0;
+  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400 italic, key words 700 upright (Kamila 14-12, No 57) */
+  letter-spacing: var(--type-display-tracking);
+  text-transform: var(--type-display-case);
+}
+.kc-next-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }   /* key words: «keys» of next in site.json */
+.kc-next-list {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--gap-block);
+  margin: var(--gap-list) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-next-item { grid-column: var(--grid-card); min-width: 0; }
+.kc-next-extra { display: none; }
+.kc-next-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius-case); }
+.kc-next-media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--media-card);
+  overflow: hidden;
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-next-media .kc-frame {
+  display: block;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  object-fit: cover;
+}
+.kc-next-tags {
+  position: absolute;
+  inset-block-start: var(--inset-plate);
+  inset-inline: var(--inset-plate);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--gap-tight);
+  overflow: hidden;
+  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner));
+}
+.kc-next-tag {
+  padding: var(--gap-inner) var(--gap-inner-x);
+  border-radius: var(--radius-case);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  white-space: nowrap;
+}
+.kc-next-name {
+  display: block;
+  margin-top: var(--gap-title);
+  font: var(--type-card);
+  letter-spacing: var(--type-card-tracking);
+  text-transform: var(--type-card-case);
+  text-wrap: balance;
+}
+.kc-next-desc {
+  display: block;
+  margin-top: var(--gap-tight);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+@media (min-width: bp(desktop)) {
+  .kc-next-extra { display: block; }
+}
+/* Step 4.7 (decision of Kamila 16-12, No 55): the loop of the cover of that case over the picture, the same box (4:3, cover).
+   It is seen only while it plays (behavior.js); before, with «reduce motion» and without scripts the picture under it shows. */
+.kc-next-loop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: var(--media-fill);
+  block-size: var(--media-fill);
+  object-fit: cover;
+}
+.kc-next-loop:not([data-playing]) { opacity: 0; }
+/* Motion (step 4.7, as in the lab): with a mouse the picture (and the loop) of a card grows motion-hover-scale (1.03) in
+   motion-hover (400 ms) under the pointer or with the keyboard focus; the box stays (overflow of .kc-next-media). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kc-next-media :is(.kc-frame, .kc-next-loop) { transition: scale var(--motion-hover) var(--motion-ease); }
+  .kc-next-card:is(:hover, :focus-visible) .kc-next-media :is(.kc-frame, .kc-next-loop) { scale: var(--motion-hover-scale); }
+}

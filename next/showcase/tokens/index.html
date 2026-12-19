@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Токены базы кейсов · шаг 4.2</title>
+<link rel="stylesheet" href="../../base/tokens.css">
+<link rel="stylesheet" href="../../base/layout/page.css">
+<link rel="stylesheet" href="../../base/layout/grid.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="swatches.css">
+<script src="live.js" defer></script>
+</head>
+<body>
+<div class="grid-overlay kc-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<main class="kc-grid">
+<header class="kc-lane-text page-head">
+  <p class="t-label">Шаг 4.2 · сводная страница токенов</p>
+  <h1 class="t-chapter">Токены базы кейсов</h1>
+  <p class="t-body">Все числа и цвета на этой странице взяты из <code>next/base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — отступы, серые колонки — сетка (кнопка ниже). Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
+  <p class="t-body now">Окно: <strong data-live-width></strong> px · экран: <strong data-live-screen></strong> · колонок: <strong data-live="--grid-columns"></strong> · поле: <strong data-live-margin></strong> · гаттер: <strong data-live="--grid-gutter"></strong> · полоса текста: <strong data-live-lane></strong> px</p>
+  <p class="t-body"><button type="button" class="t-ui toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
+</header>
+
+<section class="kc-lane-text section" aria-labelledby="h-type">
+  <h2 class="t-chapter" id="h-type">1. Шкала текста</h2>
+  <p class="t-body intro">12 ролей. Одна роль = один размер и одна высота строки на данном экране. Figtree — крупное и заголовки, Inter — текст, моно — код.</p>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Обложка <code>cover</code></h3>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.1 · вес 700 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="cover"></span></p></header>
+  <div class="row-sample"><p class="t-cover" lang="fr">Trouve ta Jane<br><span class="t-cover-line2">une marque et son sac</span></p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Самый крупный <code>display</code></h3>
+  <p class="row-spec">Figtree · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.2 · вес 400 курсив · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="display"></span></p></header>
+  <div class="row-sample"><p class="t-display" lang="fr">J’ai transformé des <strong>années de Google Slides hétérogènes</strong> en un <strong>workflow Claude documenté</strong> : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.</p><p class="t-display t-display--quote" lang="en">Make the physical compression <strong>subtle but unmistakable.</strong> The soft leather yields only at the <strong>two rock-contact zones.</strong></p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Глава <code>chapter</code></h3>
+  <p class="row-spec">Figtree · размер ≥630: 28 · ниже: 24 · строка ≥630: 34 · ниже: 1.2 · вес 600 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="chapter"></span></p></header>
+  <div class="row-sample"><p class="t-chapter" lang="fr">Campagne</p><p class="t-chapter t-chapter--figure" lang="fr">48 → 60+</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Подзаголовок <code>subheading</code></h3>
+  <p class="row-spec">Figtree · размер 20 · строка 26 · вес 600 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="subheading"></span></p></header>
+  <div class="row-sample"><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Номер главы <code>chapter-num</code></h3>
+  <p class="row-spec">Figtree · размер 14 · строка 18 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="chapter-num"></span></p></header>
+  <div class="row-sample"><p class="t-chapter-num">02</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Описание обложки <code>cover-desc</code></h3>
+  <p class="row-spec">Inter · размер ≥630: 20 · ниже: 16 · строка 1.5 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="cover-desc"></span></p></header>
+  <div class="row-sample"><p class="t-cover-desc" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Название пункта <code>item-title</code></h3>
+  <p class="row-spec">Inter · размер 16 · строка 22 · вес 600 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="item-title"></span></p></header>
+  <div class="row-sample"><p class="t-item-title" lang="fr">Le nom</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Текст <code>body</code></h3>
+  <p class="row-spec">Inter · размер 14 · строка 21 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="body"></span></p></header>
+  <div class="row-sample"><p class="t-body" lang="fr">Jane n’est pas une femme à trouver, mais une femme qui se trouve. Le nom parle à celles qui ne tiennent pas dans une seule définition et qui choisissent la leur.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Интерфейс <code>ui</code></h3>
+  <p class="row-spec">Inter · размер 14 · строка 1.3 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="ui"></span></p></header>
+  <div class="row-sample"><p class="t-ui" lang="fr">Sac et anses &nbsp;·&nbsp; Matière : le basalte &nbsp;·&nbsp; Visage et bijoux &nbsp;·&nbsp; Gravité et contact</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Подпись <code>caption</code></h3>
+  <p class="row-spec">Inter · размер 12 · строка 18 · вес 400 · трекинг -0.01em</p>
+  <p class="row-live">сейчас: <span data-live-type="caption"></span></p></header>
+  <div class="row-sample"><p class="t-caption" lang="fr">De la liane à l’anse : portée parallèle ou entrelacée.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Метка <code>label</code></h3>
+  <p class="row-spec">Inter · размер 12 · строка 18 · вес 400 · капс · трекинг 0.04em</p>
+  <p class="row-live">сейчас: <span data-live-type="label"></span></p></header>
+  <div class="row-sample"><p class="t-label" lang="fr">Type &nbsp; Année &nbsp; Rôle &nbsp; Outils</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Код <code>code</code></h3>
+  <p class="row-spec">ui-monospace · размер 14 · строка 21 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="code"></span></p></header>
+  <div class="row-sample"><pre class="t-code" lang="fr">Type : 4 tailles, rien d’autre (42 / 24 / 20 / 18 pt)
+Graisse : 2 seulement, via la famille de police, jamais le bouton « gras »
+Contenu trop long : découper la slide, ne jamais réduire la police
+Texte source : repris tel quel, sans reformulation</pre></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Лого в навбаре <code>logo</code></h3>
+  <p class="row-spec">Figtree · размер ≥630: 20 · ниже: 16 · строка 1.2 · вес 700 · трекинг -0.02em</p>
+  <p class="row-live">сейчас: <span data-live-type="logo"></span></p></header>
+  <div class="row-sample"><p class="t-logo">Kamila Comme<sup class="t-logo-mark">®</sup></p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Знак ® у лого <code>logo-mark</code></h3>
+  <p class="row-spec">Inter · размер 0.45em · строка 1.4 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="logo-mark"></span></p></header>
+  <div class="row-sample"><p class="t-logo-mark">®</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Кнопка навбара и язычок дока <code>ui-nav</code></h3>
+  <p class="row-spec">Inter · размер ≥630: 14 · ниже: 12 · строка 1.3 · вес 400 · трекинг normal</p>
+  <p class="row-live">сейчас: <span data-live-type="ui-nav"></span></p></header>
+  <div class="row-sample"><p class="t-ui-nav" lang="fr">Me recruter &nbsp;·&nbsp; 03</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Название карточки «Continuer» <code>card</code></h3>
+  <p class="row-spec">Figtree · размер 24 · строка 1.2 · вес 700 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="card"></span></p></header>
+  <div class="row-sample"><p class="t-card" lang="fr">Trouve ta Jane</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name">Число у полосы <code>stat</code></h3>
+  <p class="row-spec">Figtree · размер 16 · строка 22 · вес 600 · трекинг -0.03em</p>
+  <p class="row-live">сейчас: <span data-live-type="stat"></span></p></header>
+  <div class="row-sample"><p class="t-stat" lang="fr">6 h &nbsp;·&nbsp; 1 h à 1 h 30</p></div>
+</article>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-space">
+  <h2 class="t-chapter" id="h-space">2. Отступы</h2>
+  <p class="t-body intro">Смысловые отступы на настоящих текстах; розовая полоса — сам отступ. Текст здесь обрезан по высоте букв, как в лабе, поэтому полоса = расстояние на глаз.</p>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-title</code></h3><p class="row-spec">16 px · Заголовок → свой текст; пункт → текст; метка → текст; глава → вступление. ≈0,57 em заголовка, минимум 16. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-title"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-subheading" lang="fr">Étude de lumière</p><div class="gap-band gap-band--gap-title"></div><p class="t-body" lang="fr">Pour la lumière, j’ai testé quatre géométries sur la même pièce. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-cover-title</code></h3><p class="row-spec">≥630: 24 · ниже: 16 px · Название обложки → описание: 24 на ≥630, 16 на &lt;630 (две ступени). Отличие от каталога 12-12 (там 32 ≥1080, 24 на 630–1079, 16 на &lt;630): 16-12, решение Камилы по сравнению 32 / 24 на обложках трёх кейсов (шаг 4.6в, № 103); высота строки названия 1,1 не меняется (нижние выносные g, y, p, q и прописные с акцентами двух строк начнут касаться). docs/catalog-vs-lab.md № 103.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-cover-title"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-cover" lang="fr">Trouve ta Jane</p><div class="gap-band gap-band--gap-cover-title"></div><p class="t-cover-desc" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-list</code></h3><p class="row-spec">32 px · Заголовок → список/сетка; пункт ↔ пункт без линий; текст → выноска; заголовок главы → подзаголовок. Все экраны. Также: таблица анатомии → строка «Prompt complet» (было gap-action 24, Камила 15-12, шаг 4.6б, П2) и «Continuer à explorer.» → карточки (было gap-next 24, П9): заголовок/текст → сетка 32. docs/catalog-vs-lab.md № 91, № 98.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-list"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-chapter" lang="fr">Campagne</p><div class="gap-band gap-band--gap-list"></div><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-row</code></h3><p class="row-spec">16 px · Строка с линией: текст 16 · линия · 16. Все экраны.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-row"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr"><span class="t-label">Type</span> Projet personnel, concept de marque</p><hr class="demo-line"><div class="gap-band gap-band--gap-row"></div><p class="t-body" lang="fr"><span class="t-label">Année</span> Novembre 2026, 3 semaines</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-block</code></h3><p class="row-spec">≥630: 64 · ниже: 48 px · Блок ↔ блок внутри раздела. 64 на ≥630, 48 на &lt;630 (каталог 12-12). Между карточками «Continuer à explorer» на &lt;500 (столбиком) тоже gap-block, 48. Отличие от лабы (в лабе там 64, старый шаг блока сайта): 13-12, решение Камилы (4.3а, вопрос 3, вариант Б). Также: вступление главы → таблица пар (было gap-group 48 везде, Камила 15-12, шаг 4.6б, П8); на обложке описание → видео и видео → паспорт (было 48 и 64 на всех экранах, П7). docs/catalog-vs-lab.md № 96, № 97.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-block"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente.</p><div class="gap-band gap-band--gap-block"></div><div class="demo-photo"><span class="t-caption">фото</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-section</code></h3><p class="row-spec">≥630: 128 · ниже: 80 px · Перед подзаголовком раздела, большим текстом 56, блоком с заголовком 20. 128 на ≥630, 80 на &lt;630.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-section"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">фото</span></div><div class="gap-band gap-band--gap-section"></div><p class="t-subheading" lang="fr">Étude de lumière</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-chapter</code></h3><p class="row-spec">≥630: 192 · ниже: 128 px · Глава ↔ глава, обложка → глава 01. 192 на ≥630, 128 на &lt;630 (каталог 12-12). Последний блок → «Continuer à explorer» тоже gap-chapter на всех экранах. Отличие от лабы (на ≥1080 в лабе 96, правило 04-12 «вдвое ближе»): 13-12, причина — после увеличения текста «Continuer à explorer» 96 мало; решение Камилы (4.3а, вопрос 2). Примитив 96 удалён.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-chapter"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.</p><div class="gap-band gap-band--gap-chapter"></div><p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">Campagne</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>nav-space</code></h3><p class="row-spec">72 px · Место под навбаром. Обложка начинается на nav-space + гаттер ниже верха страницы: 96 от 500, 88 на &lt;500, как в лабе. Роли нет в каталоге 12-12: 13-12. Причина: в лабе отступ над обложкой складывается из места под навбар и гаттера. Решение Камилы 13-12 (4.3а, вопрос 1, вариант А).</p>
+  <p class="row-live">сейчас: <span data-live="--nav-space"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div><div class="gap-band gap-band--nav-space"></div><p class="t-cover" lang="fr">Trouve ta Jane</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-inner</code></h3><p class="row-spec">4 px · Внутри мелкого элемента: плашки (теги обложки и карточек, Avant/Après, плашка на фото) сверху и снизу; номер вкладки эпизода ИИ → название; пилюля навбара внутри; EN ↔ «Me recruter». Все экраны. Роли нет в каталоге 12-12: 13-12. Причина: 4 px стоит в лабе в этих местах. Решение Камилы 13-12 (4.3а, вопрос 5, вариант А: две общие роли; в паспорте 4 не виден, своей роли нет). Также поле пилюли навбара сверху и снизу (Камила 15-12, шаг 4.6б, Н2: была роль inset-pill-y с тем же числом 4).</p>
+  <p class="row-live">сейчас: <span data-live="--gap-inner"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-chapter-num">01</p><div class="gap-band gap-band--gap-inner"></div><p class="t-body" lang="fr">Sac et anses</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-inner-x</code></h3><p class="row-spec">8 px · Внутри мелкого элемента по бокам: плашки на всех экранах; пилюля навбара на &lt;500 (от 500 внутри пилюли gap-inner со всех сторон, как в лабе). Роли нет в каталоге 12-12: 13-12. Причина: 8 px по бокам стоит в лабе. Решение Камилы 13-12 (4.3а, вопрос 5, вариант А).</p>
+  <p class="row-live">сейчас: <span data-live="--gap-inner-x"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-label" lang="fr">IA générative</p><div class="gap-band gap-band--gap-inner-x"></div><p class="t-label" lang="fr">Direction artistique</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-cover-tags</code></h3><p class="row-spec">24 px · Обложка: над тегами (сверх nav-space + гаттер) и теги → название, 24 на всех экранах. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 29.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-cover-tags"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-label" lang="fr">IA générative</p><div class="gap-band gap-band--gap-cover-tags"></div><p class="t-cover" lang="fr">Trouve ta Jane</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-stack</code></h3><p class="row-spec">32 px · Текст ↔ фото, когда блок из двух колонок встаёт столбиком (анатомия ниже 1080, эпизод ИИ ниже 1000); вкладки → эпизод; текст → кадр в паре вертикальных видео Motion (блок video, вариант inline) на всех экранах — 15-12, решение Камилы по 4.6 (№ 82): каталог прав, в лабе было 24/40, одно число шкалы подходит. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34. Анатомия промпта столбиком: текст → фото 32 на всех ширинах ниже 1080 (в лабе гаттер + 32 = 48 / 56; Камила 15-12, шаг 4.6б, П1, docs/catalog-vs-lab.md № 90).</p>
+  <p class="row-live">сейчас: <span data-live="--gap-stack"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Dans une version, le générateur a remplacé le sac par un autre modèle, avec une autre construction et d’autres anses.</p><div class="gap-band gap-band--gap-stack"></div><div class="demo-photo"><span class="t-caption">кадры «до / после»</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-plate</code></h3><p class="row-spec">≥500: 16 · ниже: 8 px · Плашка на фото от угла кадра: 8 ниже 500, 16 от 500 — плашка анатомии, теги карточек и плашки «Avant / Après» шторки (Камила 15-12, шаг 4.6б, П3: было inset-tag 8 на всех экранах). Числа анатомии и карточек как в лабе (a74be87, замер 14-12); docs/catalog-vs-lab.md № 34, № 92.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-plate"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край фото</span></div><div class="gap-band gap-band--inset-plate"></div><p class="t-label" lang="fr">C · L’ombre découpée</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-drawer-y</code></h3><p class="row-spec">16 px · Окно «Prompt»: поле шапки сверху и снизу (16), все экраны. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34. Поле шапки слева и справа — inset-panel (Камила 15-12, шаг 4.6б).</p>
+  <p class="row-live">сейчас: <span data-live="--inset-drawer-y"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">верх окна «Prompt»</span></div><div class="gap-band gap-band--inset-drawer-y"></div><p class="t-subheading" lang="fr">La douceur sous pression · Prompt</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>nav-top</code></h3><p class="row-spec">16 px · 14-12, шаг 4.3д: навбар: от верха окна до пилюли (16). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--nav-top"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">верх окна</span></div><div class="gap-band gap-band--nav-top"></div><p class="t-logo">Kamila Comme</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-pill-x</code></h3><p class="row-spec">≥630: 4 · ниже: 8 px · 14-12, шаг 4.3д: пилюля навбара: поле слева и справа, 8 ниже 630, 4 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-pill-x"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край пилюли навбара (слева и справа)</span></div><div class="gap-band gap-band--inset-pill-x"></div><p class="t-label">Projets</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-nav-x</code></h3><p class="row-spec">≥500: 24 · ниже: 8 px · 14-12, шаг 4.3д: навбар ниже 630: пилюля шире сетки на 8 с каждой стороны (8 ниже 500, 24 на 500–629). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-nav-x"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край окна (телефон)</span></div><div class="gap-band gap-band--inset-nav-x"></div><p class="t-caption">пилюля навбара</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-nav</code></h3><p class="row-spec">≥630: 24 · ниже: 4 px · 14-12, шаг 4.3д: пилюля: между частями (Projets | лого | EN + Me recruter) и EN ↔ Me recruter — 4 ниже 630; от 630 части 24, EN ↔ Me recruter 4 (gap-inner). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-nav"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-label">Projets</p><div class="gap-band gap-band--gap-nav"></div><p class="t-logo">Kamila Comme</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-control</code></h3><p class="row-spec">≥630: 16 · ниже: 8 px · Поле слева и справа у элементов навбара и дока: ссылки «Projets» и «EN», язычок дока — 8 ниже 630, 16 от 630. Камила 15-12, шаг 4.6б (Н2): одна роль вместо inset-nav-link и inset-dock-tab (то же число и тот же смысл, вид не меняется). Числа — как в лабе (a74be87, навбар и док 6, замер 14-12); docs/catalog-vs-lab.md № 41, № 101.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-control"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край ссылки «EN» или язычка дока</span></div><div class="gap-band gap-band--inset-control"></div><p class="t-label">EN</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-action</code></h3><p class="row-spec">≥630: 24 · ниже: 16 px · 14-12, шаг 4.3д: кнопка «Me recruter»: поле слева и справа, 16 ниже 630, 24 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-action"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край розовой кнопки</span></div><div class="gap-band gap-band--inset-action"></div><p class="t-ui-nav">Me recruter</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-dock</code></h3><p class="row-spec">≥500: 32 · ниже: 16 px · 14-12, шаг 4.3д: язычок дока от левого края окна (на поле страницы): 16 ниже 500, 32 от 500. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-dock"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">левый край окна</span></div><div class="gap-band gap-band--inset-dock"></div><p class="t-ui-nav">03 ▴</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-dock-tab</code></h3><p class="row-spec">≥630: 8 · ниже: 4 px · 14-12, шаг 4.3д: язычок дока: номер ↔ стрелка, 4 ниже 630, 8 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-dock-tab"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-ui-nav">03</p><div class="gap-band gap-band--gap-dock-tab"></div><p class="t-ui-nav">▴</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-sommaire</code></h3><p class="row-spec">16 px · 14-12, шаг 4.3д: Sommaire: поле сверху и по бокам (16). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-sommaire"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край Sommaire</span></div><div class="gap-band gap-band--inset-sommaire"></div><p class="t-label">Sommaire</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-sommaire-end</code></h3><p class="row-spec">8 px · 14-12, шаг 4.3д: Sommaire: поле снизу (8), отступ над язычком (8), Sommaire → список (8). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-sommaire-end"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-label">Sommaire</p><div class="gap-band gap-band--inset-sommaire-end"></div><p class="t-ui">01 &nbsp; Campagne</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-page-end</code></h3><p class="row-spec">80 px · 14-12, шаг 4.3е: воздух под карточками «Continuer à explorer» до конца страницы, 80 на всех экранах, как в лабе (a74be87: padding-bottom секции 80; под ним в лабе подвал, на кейсах подвала нет). docs/catalog-vs-lab.md № 56.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-page-end"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-body" lang="fr">Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.</p><div class="gap-band gap-band--gap-page-end"></div><div class="demo-photo"><span class="t-caption">конец страницы</span></div></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-tight</code></h3><p class="row-spec">8 px · 8: тесная пара внутри элемента, все экраны: подпись под фото и кодом; номер главы → название; «роль → название · HEX» палитры; тег ↔ тег (обложка, карточки «Continuer»); название карточки → описание; текст вкладки ИИ → её линия; строка «Prompt» сверху и снизу; трек: точка ↔ линия, название этапа → текст; stat-bars: метка → полоса; two-columns: метка группы → её линия. Камила 15-12, шаг 4.6б (Н1): одна роль вместо gap-caption, gap-tags, gap-card, inset-tab (все 8 на всех экранах, вид не меняется). Числа — как в лабе (a74be87); docs/catalog-vs-lab.md № 66, № 100.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-tight"></span></p></header>
+  <div class="row-sample gap-demo"><p class="t-item-title" lang="fr">Design system</p><div class="gap-band gap-band--gap-tight"></div><p class="t-body" lang="fr">La base vient de ma manager et c’est moi qui l’ai complétée pour couvrir les besoins des présentations.</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>gap-track</code></h3><p class="row-spec">24 px · 24: трек — линия с точкой → название этапа (сверху на ≥500, слева ниже 500). Все экраны. 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 66.</p>
+  <p class="row-live">сейчас: <span data-live="--gap-track"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">точка трека</span></div><div class="gap-band gap-band--gap-track"></div><p class="t-item-title" lang="fr">Design system</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-panel</code></h3><p class="row-spec">≥500: 24 · ниже: 16 px · Поле серой плашки и окна: code-box, ячейка stat-grid, серое поле промпта, окно «Prompt» слева и справа (шапка и текст) и текст окна сверху и снизу — 16 ниже 500, 24 от 500. Камила 15-12, шаг 4.6б (П5): одна роль вместо inset-code, inset-drawer, inset-drawer-body; code-box и плашки цифр ниже 500 было 24, текст окна сверху и снизу ниже 500 было 24. Числа от 500 как в лабе (a74be87); docs/catalog-vs-lab.md № 67, № 94.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-panel"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-caption">край серой плашки или окна</span></div><div class="gap-band gap-band--inset-panel"></div><p class="t-chapter t-chapter--figure" lang="fr">48 → 60+</p></div>
+</article>
+  <h3 class="t-subheading sub">Шаг 8: примитивы</h3>
+  <ul class="scale">
+<li class="scale-item"><span class="scale-bar scale-bar--1"></span><span class="t-caption">8 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--2"></span><span class="t-caption">16 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--3"></span><span class="t-caption">24 · Гаттер.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--4"></span><span class="t-caption">32 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--6"></span><span class="t-caption">48 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--8"></span><span class="t-caption">64 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--9"></span><span class="t-caption">72 · Место под навбаром над обложкой (роль nav-space). Не из каталога 12-12: добавлено 13-12. Причина: в лабе отступ над обложкой = место под навбар 72 + гаттер. Решение Камилы 13-12 (4.3а, вопрос 1, вариант А).</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--10"></span><span class="t-caption">80 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--16"></span><span class="t-caption">128 · Примитив.</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--24"></span><span class="t-caption">192 · Нужно ДОБАВИТЬ в базу сайта (сейчас calc(8*24)).</span></li>
+<li class="scale-item"><span class="scale-bar scale-bar--half"></span><span class="t-caption">4 · Внутри мелких элементов интерфейса (роль gap-inner).</span></li>
+  </ul>
+</section>
+
+<section class="kc-lane-media section" aria-labelledby="h-color">
+  <h2 class="t-chapter" id="h-color">3. Цвета</h2>
+  <p class="t-body intro">Примитивы (палитра) и смысловые роли (что из палитры берёт блок). Блоки берут только роли.</p>
+  <h3 class="t-subheading sub">Роли</h3>
+  <ul class="swatches">
+<li class="swatch"><span class="swatch-chip swatch-chip--role-text-default"></span><span class="t-item-title">text-default</span><span class="t-caption">→ neutral-900 #222022 · Заголовки, названия пунктов, выноска, значения таблиц.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-text-muted"></span><span class="t-item-title">text-muted</span><span class="t-caption">→ neutral-800 #5c575c · Текст глав, описание обложки, подписи, метки капсом, номер главы.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-page"></span><span class="t-item-title">surface-page</span><span class="t-caption">→ white #ffffff · Фон страницы кейса.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-panel"></span><span class="t-item-title">surface-panel</span><span class="t-caption">→ neutral-200 #f6f4f6 · Плашки (code-box, stat-grid, stat-bars, logo-showcase), фон кадров логотипов.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-subtle"></span><span class="t-item-title">line-subtle</span><span class="t-caption">→ neutral-400 #e6e0e6 · Все тонкие линии 1px: строки таблиц, пункты слева/справа, паспорт, вкладки, Prompt.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-callout"></span><span class="t-item-title">line-callout</span><span class="t-caption">→ neutral-800 #5c575c · Линия 2px слева у выноски (callout). Других толстых линий нет.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-active"></span><span class="t-item-title">line-active</span><span class="t-caption">→ neutral-900 #222022 · Активная вкладка эпизода ИИ, 1px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-action"></span><span class="t-item-title">action</span><span class="t-caption">→ pink-500 #fdb4f5 · Заливка «Me recruter». Текст на нём text-default (10,04:1).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-nav-pill-light"></span><span class="t-item-title">nav-pill-light</span><span class="t-caption">→ neutral-200 #f6f4f6 · Пилюля навбара над белым фоном, без обводки.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-backdrop"></span><span class="t-item-title">backdrop</span><span class="t-caption">→ ink-72 rgba(8, 8, 10, 0.72) · Фон за окном «Prompt complet» / «Prompt» (анатомия, эпизоды ИИ). 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-plate"></span><span class="t-item-title">surface-plate</span><span class="t-caption">→ white #ffffff · Плашка на фото (анатомия «C · L’ombre découpée») и плашки тегов на картинке карточки «Continuer». 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34. 15-12, шаг 4.6: плашки, ручка и линия шторки «до / после» берут свои роли plate-on-* по тону картинки (№ 79).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-surface-dock"></span><span class="t-item-title">surface-dock</span><span class="t-caption">→ neutral-900 #222022 · 14-12, шаг 4.3д: язычок дока (номер главы), как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-text-on-dark"></span><span class="t-item-title">text-on-dark</span><span class="t-caption">→ white #ffffff · 14-12, шаг 4.3д: текст и стрелка на язычке дока, как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-line-progress"></span><span class="t-item-title">line-progress</span><span class="t-caption">→ neutral-900 #222022 · 14-12, шаг 4.3д: заполненная часть линии дока (прочитано). Серая часть — line-subtle. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-focus-ring"></span><span class="t-item-title">focus-ring</span><span class="t-caption">→ neutral-900 #222022 · Цвет кольца фокуса (тёмный, 16,18:1 на белом). 14-12, шаг 4.3е (решение Камилы 14-12, docs/catalog-vs-lab.md № 50): кольцо фокуса — индикатор состояния, не линия; исключение из «везде 1 px» (№ 40). Сплошная обводка 2 px, тёмная, с отступом 2, только :focus-visible (с клавиатуры), у всех интерактивных элементов базы; обводка браузера не используется.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-bar-base"></span><span class="t-item-title">bar-base</span><span class="t-caption">→ blue-300 #b0e5fd · stat-bars: полосы перед последней (опорные значения: «вручную»). Правило базы, не данные: последняя полоса — результат (bar-accent), остальные — опорные. 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-bar-accent"></span><span class="t-item-title">bar-accent</span><span class="t-caption">→ pink-600 #f589ea · stat-bars: последняя полоса (результат: «с workflow»), сплошная часть до нижней границы диапазона (min). 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-bar-accent-soft"></span><span class="t-item-title">bar-accent-soft</span><span class="t-caption">→ pink-300 #ffdcfb · stat-bars: светлая часть последней полосы, от min до max диапазона. 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-plate-on-dark"></span><span class="t-item-title">plate-on-dark</span><span class="t-caption">→ white #ffffff · 15-12, шаг 4.6 (решение Камилы 14-12 по № 69): тон шторки «до / после» по яркости картинки, считает next/scripts/images.mjs, без поля в данных; docs/catalog-vs-lab.md № 69, 79. Плашка «Avant / Après» на тёмной картинке (вариант А, как в лабе), ручка шторки на тёмной картинке (белая, иконка text-default). Текст плашки text-default: 16,18 : 1.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-plate-on-light"></span><span class="t-item-title">plate-on-light</span><span class="t-caption">→ neutral-900 #222022 · 15-12, шаг 4.6 (решение Камилы 14-12 по № 69): тон шторки «до / после» по яркости картинки, считает next/scripts/images.mjs, без поля в данных; docs/catalog-vs-lab.md № 69, 79. Плашка «Avant / Après» на светлой картинке (вариант А, как в лабе: чёрная), ручка шторки на светлой картинке (чёрная, иконка text-on-dark). Текст плашки text-on-dark: 16,18 : 1.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-plate-on-dark-soft"></span><span class="t-item-title">plate-on-dark-soft</span><span class="t-caption">→ neutral-400 #e6e0e6 · 15-12, шаг 4.6 (решение Камилы 14-12 по № 69): тон шторки «до / после» по яркости картинки, считает next/scripts/images.mjs, без поля в данных; docs/catalog-vs-lab.md № 69, 79. Вариант Б плашки на тёмной картинке (светло-серая, текст text-default 12,46 : 1) и линия шторки на тёмной картинке («серая», Камила 14-12).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--role-plate-on-light-soft"></span><span class="t-item-title">plate-on-light-soft</span><span class="t-caption">→ neutral-800 #5c575c · 15-12, шаг 4.6 (решение Камилы 14-12 по № 69): тон шторки «до / после» по яркости картинки, считает next/scripts/images.mjs, без поля в данных; docs/catalog-vs-lab.md № 69, 79. Вариант Б плашки на светлой картинке (тёмно-серая, текст text-on-dark 7,06 : 1) и линия шторки на светлой картинке («тёмно-серая», как в лабе).</span></li>
+  </ul>
+  <h3 class="t-subheading sub">Примитивы</h3>
+  <ul class="swatches">
+<li class="swatch"><span class="swatch-chip swatch-chip--white"></span><span class="t-item-title">white</span><span class="t-caption">#ffffff · Фон страницы кейса.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-200"></span><span class="t-item-title">neutral-200</span><span class="t-caption">#f6f4f6 · Плашки кейса, пилюля навбара на белом фоне, панель обложки.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-400"></span><span class="t-item-title">neutral-400</span><span class="t-caption">#e6e0e6 · Единственная тонкая серая линия 1px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-800"></span><span class="t-item-title">neutral-800</span><span class="t-caption">#5c575c · Второстепенный текст (7,06:1 на белом), линия выноски 2px.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--neutral-900"></span><span class="t-item-title">neutral-900</span><span class="t-caption">#222022 · Основной текст и основной тёмный (16,18:1 на белом).</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-500"></span><span class="t-item-title">pink-500</span><span class="t-caption">#fdb4f5 · Кнопка «Me recruter». Единственный акцент на экране.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-600"></span><span class="t-item-title">pink-600</span><span class="t-caption">#f589ea · Розовая полоса «с workflow» в stat-bars (до нижней границы диапазона). 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--ink-72"></span><span class="t-item-title">ink-72</span><span class="t-caption">rgba(8, 8, 10, 0.72) · Затемнение страницы под окном «Prompt». 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--pink-300"></span><span class="t-item-title">pink-300</span><span class="t-caption">#ffdcfb · Светлая розовая часть полосы stat-bars (от нижней до верхней границы диапазона). 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+<li class="swatch"><span class="swatch-chip swatch-chip--blue-300"></span><span class="t-item-title">blue-300</span><span class="t-caption">#b0e5fd · Голубая полоса «вручную» (опорное значение) в stat-bars. 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</span></li>
+  </ul>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-line">
+  <h2 class="t-chapter" id="h-line">4. Линии</h2>
+  <p class="t-body intro">Одна толщина линии 1 px (<code>line-width</code>, решение Камилы 14-12): серая; выноска — слева; выбранная вкладка и прочитанная часть дока — чёрные.</p>
+  <h3 class="t-subheading sub">Паспорт: <code>line-subtle</code></h3>
+  <dl class="passport">
+    <div class="passport-row"><dt class="t-label" lang="fr">Type</dt><dd class="t-body" lang="fr">Projet personnel, concept de marque</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Année</dt><dd class="t-body" lang="fr">Novembre 2026, 3 semaines</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Rôle</dt><dd class="t-body" lang="fr">Direction artistique, design produit</dd></div>
+    <div class="passport-row"><dt class="t-label" lang="fr">Outils</dt><dd class="t-body" lang="fr">ChatGPT, Nano Banana, Photoshop</dd></div>
+  </dl>
+  <h3 class="t-subheading sub">Выноска: <code>line-callout</code></h3>
+  <p class="t-body callout" lang="fr"><strong>Prochaines étapes :</strong> Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection.</p>
+  <h3 class="t-subheading sub">Вкладки: <code>line-active</code></h3>
+  <p class="tabs" lang="fr"><span class="t-ui tab tab--active">Sac et anses</span><span class="t-ui tab">Matière : le basalte</span><span class="t-ui tab">Visage et bijoux</span><span class="t-ui tab">Gravité et contact</span></p>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-radius">
+  <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
+  <ul class="radius-list">
+    <li class="radius-item"><span class="radius-box radius-box--case"><span class="t-label tag" lang="fr">IA générative</span></span><span class="t-caption"><code>radius-case</code> 4 · Везде на кейсах: фото, плашки, теги, кнопки, пилюля навбара, Sommaire. Других радиусов на кейсах нет.</span></li>
+    <li class="radius-item"><span class="radius-box radius-box--round"></span><span class="t-caption"><code>radius-round</code> 50% · Круглые кнопки (play, ползунок до/после).</span></li>
+  </ul>
+  <h3 class="t-subheading sub">Фото, логотипы, палитра</h3>
+  <ul class="media-list">
+    <li class="t-caption"><code>media-fill</code> 100% · Кадр во всю ширину (и высоту) своей ячейки: фото, цветное поле палитры. Добавлено 13-12, шаг 4.3в: в CSS базы нет чисел, «всю ячейку» тоже даёт токен.</li>
+    <li class="t-caption"><code>media-focus</code> 50% 35% · Точка фокуса кадра по умолчанию, когда в sources.json её нет: обрезка при сборке и обрезка на странице (третий кадр image-row-3). Как в лабе (замер 13-12: у всех кадров без focus object-position 50% 35%). Добавлено 13-12, шаг 4.3в (docs/catalog-vs-lab.md № 21).</li>
+    <li class="t-caption"><code>media-logo-frame</code> ≥740: 4 / 3 · ниже: 16 / 7 · Пропорция серого кадра логотипа (logo-showcase): 16:7 ниже 740, когда логотипы стоят столбиком; 4:3 от 740, три в ряд. Так в лабе; 13-12 шаг 4.3в перенесено как в лабе (в каталоге 12-12 для ряда было 16:7), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-vertical</code> ≥1080: 46% · ниже: 37% · Ширина вертикального логотипа в его кадре: 37 % ниже 1080, 46 % от 1080 (лаба: 140 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 37 % на всех экранах), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-horizontal</code> ≥1080: 86.4% · ниже: 70% · Ширина горизонтального логотипа: 70 % ниже 1080, 86,4 % от 1080 (лаба: 262,6 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 70 %), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-logo-symbol</code> ≥1080: 15.8% · ниже: 13% · Ширина знака: 13 % ниже 1080, 15,8 % от 1080 (лаба: 48 из 304 px на 1440). 13-12 шаг 4.3в как в лабе (в каталоге 12-12 было 13 %), 14-12 Камила: каталог исправлен по лабе (docs/catalog-vs-lab.md № 25).</li>
+    <li class="t-caption"><code>media-swatch-height</code> 128 · Высота цветного поля палитры (palette-swatches), все экраны (лаба, замер 13-12: 128). В каталоге 12-12 внутренние размеры палитры не были замерены; 13-12 шаг 4.3в как в лабе, 14-12 Камила: каталог исправлен по лабе — роль жирным, «название · HEX» подписью (docs/catalog-vs-lab.md № 26).</li>
+    <li class="t-caption"><code>media-cover</code> ≥500: 16 / 9 · ниже: 4 / 5 · Кадр видео обложки: 4:5 ниже 500 (вертикальный файл), 16:9 от 500 (горизонтальный). Порог 500 — как в лабе (на старом сайте 1100). 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 29.</li>
+    <li class="t-caption"><code>media-drawer-width</code> 560 · Ширина окна «Prompt» от 500 (ниже 500 окно на весь экран). 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</li>
+    <li class="t-caption"><code>media-tap</code> 44 · Кнопка и ручка, в которые попадают пальцем: строка «Prompt complet», закрыть окно, ручка шторки. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</li>
+    <li class="t-caption"><code>media-tap-mark</code> 32 · Серый квадрат знака ✕ внутри кнопки «закрыть» (32). 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</li>
+    <li class="t-caption"><code>media-episode-phone</code> 3 / 4 · Кадр «до / после» эпизода ИИ ниже 500 (шторка); от 500 кадры в своём размере. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</li>
+    <li class="t-caption"><code>media-compare-start</code> 50% · Шторка «до / после» на телефоне стоит посередине, пока её не сдвинули. 14-12, шаг 4.3г: как в лабе (a74be87, замер 14-12 на 1920…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 34.</li>
+    <li class="t-caption"><code>media-nav-action</code> ≥630: 44 · ниже: 32 · 14-12, шаг 4.3д: видимая высота кнопки «Me recruter»: 32 ниже 630 (нажатие 44), 44 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-dock-tab</code> ≥630: 44 · ниже: 32 · 14-12, шаг 4.3д: высота язычка дока: 32 ниже 630 (нажатие 44), 44 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-dock-tab-min</code> ≥630: 64 · ниже: 48 · 14-12, шаг 4.3д: наименьшая ширина язычка дока: 48 ниже 630, 64 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-dock-arrow</code> ≥630: 16 · ниже: 12 · 14-12, шаг 4.3д: стрелка на язычке дока: 12 ниже 630, 16 от 630. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-sommaire-width</code> 304 · 14-12, шаг 4.3д: ширина Sommaire от 630 (ниже 630 — от поля до поля). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-sommaire-max</code> calc(100svh - 160px) · 14-12, шаг 4.3д: наибольшая высота Sommaire: дальше список прокручивается внутри (низкий экран, телефон боком). как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-nav-shift</code> 0 -100% · 14-12, шаг 4.3д: навбар уходит вверх на свою высоту при прокрутке вниз. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-turn</code> 0.5turn · 14-12, шаг 4.3д: стрелка язычка смотрит вниз, когда Sommaire открыт. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-progress</code> 0 · 14-12, шаг 4.3д: начальная доля прочитанного на линии дока; скрипт дока ставит долю страницы 0…1. как в лабе (a74be87, навбар и док 6, замер 14-12 на 1440…390); роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 41.</li>
+    <li class="t-caption"><code>media-card</code> 4 / 3 · 14-12, шаг 4.3е: кадр карточки «Continuer» 4:3 на всех ширинах, как в лабе; картинка — горизонтальная обложка кейса, обрезка по центру. docs/catalog-vs-lab.md № 51.</li>
+    <li class="t-caption"><code>media-layer</code> 520 · 14-12, шаг 4.4 (решения Камилы по 4.3ж, № 59 и 60): навбар и док стоят в разметке перед &lt;main&gt; и лежат над страницей этим слоем (z-index). Значение как у дока в лабе (a74be87: z-index 520). Роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 59.</li>
+    <li class="t-caption"><code>media-defer-ahead</code> 100% 0 · 14-12, шаг 4.4б (решение Камилы 14-12: фото ниже первого экрана грузятся позже, после постера обложки): картинка получает свои файлы, когда до окна остаётся один экран (поле наблюдателя сверху и снизу). Раньше браузер сам брал «ленивые» картинки примерно на 2500 px вперёд на медленной сети. Одно правило базы для всех кейсов (next/base/load/behavior.js). В лабе этого нет; роли нет в каталоге 12-12; docs/catalog-vs-lab.md № 61.</li>
+    <li class="t-caption"><code>media-track-dot</code> 16 · 16: точка этапа трека (круг). 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 66.</li>
+    <li class="t-caption"><code>media-bar</code> 48 · 48: высота полосы stat-bars. 14-12, шаг 4.5: как в лабе (a74be87, Greenly, замер 14-12 на 1440, 1180 с касанием, 744, 390); в каталоге 12-12 этого числа нет. docs/catalog-vs-lab.md № 67.</li>
+    <li class="t-caption"><code>media-plate-soft</code> 0% · 15-12, шаг 4.6 (решение Камилы 14-12 по № 69): тон шторки «до / после» по яркости картинки, считает next/scripts/images.mjs, без поля в данных; docs/catalog-vs-lab.md № 69, 79. Переключатель плашек шторки одним токеном: 0% — вариант А (как в лабе: белая на тёмном, чёрная на светлом), 100% — вариант Б (светло-серая plate-on-dark-soft на тёмном, тёмно-серая plate-on-light-soft на светлом). Плашка = color-mix(варианта Б на эту долю, варианта А); других значений, кроме 0% и 100%, не ставить. Выбор ждёт Камилу; сейчас А.</li>
+    <li class="t-caption"><code>media-edge-offset</code> calc(-1 * var(--line-width)) · 15-12, шаг 4.6 (решение Камилы 14-12 по № 78): тонкая обводка картинки со светлым краем лежит внутри кадра (outline-offset минус толщина линии), как в лабе (a74be87: outline 1px #e6e0e6, offset −1px у 7 картинок Greenly). Какие картинки — решает next/scripts/images.mjs (media.json «look»), без поля в данных; docs/catalog-vs-lab.md № 78, 80.</li>
+    <li class="t-caption"><code>media-video-link</code> 16 / 9 · 15-12, шаг 4.6: как в лабе (a74be87, Motion, замер 15-12 на 1920, 1440, 744, 600, 520, 480, 390); пропорция кадра видео-ссылки (вариант link блока video) и его постера (нарезка next/scripts/media.mjs). Было в JSON полем ratio, перенесено в правило варианта (каталог базы, блок video).</li>
+    <li class="t-caption"><code>media-video-inline</code> 9 / 16 · 15-12, шаг 4.6: как в лабе (a74be87, Motion, замер 15-12 на 1920, 1440, 744, 600, 520, 480, 390); пропорция вертикального видео со звуком (вариант inline) и его постера.</li>
+    <li class="t-caption"><code>media-video-loop</code> 1 / 1 · 15-12, шаг 4.6: как в лабе (a74be87, Motion, замер 15-12 на 1920, 1440, 744, 600, 520, 480, 390); пропорция квадратной петли (вариант loop) и её постера.</li>
+    <li class="t-caption"><code>media-play</code> 64 · 15-12, шаг 4.6: как в лабе (a74be87, Motion, замер 15-12 на 1920, 1440, 744, 600, 520, 480, 390); белый круг 64 со значком «play» в центре видео-ссылки (вариант link). В каталоге 12-12 размера нет; docs/catalog-vs-lab.md № 81.</li>
+    <li class="t-caption"><code>media-hidden</code> 1 · Размер текста только для экранного диктора: 1 px. 15-12, шаг 4.6: как в лабе (a74be87, Motion: название главы обложки «Motion design» без номера, только для экранного диктора: 1 × 1 px, clip-path inset(50%)). В каталоге 12-12 нет. docs/catalog-vs-lab.md № 85.</li>
+    <li class="t-caption"><code>media-hidden-clip</code> inset(50%) · Текст только для экранного диктора не виден. 15-12, шаг 4.6: как в лабе (a74be87, Motion: название главы обложки «Motion design» без номера, только для экранного диктора: 1 × 1 px, clip-path inset(50%)). В каталоге 12-12 нет. docs/catalog-vs-lab.md № 85.</li>
+  </ul>
+</section>
+
+<section class="kc-lane-text section" aria-labelledby="h-grid">
+  <h2 class="t-chapter" id="h-grid">6. Сетка и брейкпоинты</h2>
+  <p class="t-body intro">По ширине окна. Тач-планшет до 1366 по ширине ≥1080 получает десктопную раскладку (блок TABWIDE, 12-12). В новой базе раскладка зависит только от ширины окна, поэтому горизонтальный тач-планшет 1180 и 1366 получает десктоп сам, без отдельного правила. Размеры крупного текста на 1080–1366 с касанием — точка touch-wide (решение Камилы 13-12, docs/catalog-vs-lab.md № 16).</p>
+  <ul class="bps">
+<li class="bp" data-bp="500" data-bp-name="phone"><span class="t-item-title">500 <code>phone</code></span> <span class="t-body">&lt;500: сетка 4 колонки, поля 16, всё в 1 колонку.</span></li>
+<li class="bp" data-bp="630" data-bp-name="compact"><span class="t-item-title">630 <code>compact</code></span> <span class="t-body">&lt;630: размеры и крупные отступы телефона. 500–629: полоса текста 10 колонок.</span></li>
+<li class="bp" data-bp="740" data-bp-name="two-col"><span class="t-item-title">740 <code>two-col</code></span> <span class="t-body">≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок.</span></li>
+<li class="bp" data-bp="1000" data-bp-name="ai"><span class="t-item-title">1000 <code>ai</code></span> <span class="t-body">≥1000: эпизод ИИ — текст 4 колонки слева, фото справа.</span></li>
+<li class="bp" data-bp="1080" data-bp-name="desktop"><span class="t-item-title">1080 <code>desktop</code></span> <span class="t-body">≥1080: сетка 960 по центру.</span></li>
+<li class="bp" data-bp-name="touch-wide"><span class="t-item-title">1080–1366, касание <code>touch-wide</code></span> <span class="t-body">1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию.</span></li>
+<li class="bp" data-bp="688" data-bp-name="anatomy-5"><span class="t-item-title">688 <code>anatomy-5</code></span> <span class="t-body">Высота окна ≤688 (от 1080 в ширину): анатомия 7/5. Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов. Фото 6 колонок = 468 × 585, 585 / 0,85 = 688,2.</span></li>
+<li class="bp" data-bp="567" data-bp-name="anatomy-4"><span class="t-item-title">567 <code>anatomy-4</code></span> <span class="t-body">Высота окна ≤567: анатомия 8/4 (фото 386 × 482,5; 482,5 / 0,85 = 567,6). Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов.</span></li>
+<li class="bp" data-bp="447" data-bp-name="anatomy-3"><span class="t-item-title">447 <code>anatomy-3</code></span> <span class="t-body">Высота окна ≤447: анатомия 9/3 (фото 304 × 380; 380 / 0,85 = 447,1; меньше трёх колонок в лабе не бывает). Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов.</span></li>
+  </ul>
+  <h3 class="t-subheading sub">Шрифты: свои файлы, без Google</h3>
+  <ul class="fonts">
+<li class="t-body"><span class="font-sample font-sample--figtree-normal" lang="fr">Figtree romain — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">figtree-wght-normal.woff2, 19 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--figtree-italic" lang="fr">Figtree italique — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">figtree-wght-italic.woff2, 20 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--inter-normal" lang="fr">Inter romain — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">inter-wght-normal.woff2, 46 КБ</span></li>
+<li class="t-body"><span class="font-sample font-sample--inter-italic" lang="fr">Inter italique — Trouve ta Jane, une marque et son sac</span> <span class="t-caption">inter-wght-italic.woff2, 49 КБ</span></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,688 @@
+{
+ "label": "4.8b control: tests/runtime/server.mjs as in 4.8",
+ "cases": [
+  "motion"
+ ],
+ "origin": "http://localhost:8000",
+ "blocked": [],
+ "tool": "lighthouse 13.5.0",
+ "chrome": "/opt/pw-browsers/chromium, headless",
+ "host": "linux x64, 4 cores (Intel(R) Xeon(R) Processor @ 2.30GHz)",
+ "server": {
+  "page": {
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "encoding": null,
+   "cache": "no-store"
+  },
+  "webm": {
+   "status": 200,
+   "type": "application/octet-stream",
+   "encoding": null,
+   "cache": "no-store"
+  },
+  "asPages": false
+ },
+ "date": "2026-12-20T22:20:53.049Z",
+ "seconds": 41,
+ "runsPerTarget": 3,
+ "note": "lab figures, not data of real visitors",
+ "results": [
+  {
+   "case": "motion",
+   "page": "new-fr",
+   "route": "/next/out/cases/motion/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 94,
+    "fcp": 2101.58565,
+    "lcp": 2701.58565,
+    "cls": 0.000002418838577062412,
+    "tbt": 0,
+    "si": 2308.4109580001864,
+    "bytes": 774503,
+    "requests": 10
+   },
+   "runs": [
+    {
+     "score": 94,
+     "fcp": 2101.58565,
+     "lcp": 2701.58565,
+     "cls": 0.000002418838577062412,
+     "tbt": 0,
+     "si": 2330.3228520001976,
+     "bytes": 774503,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24827
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53593
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "header.kc-cover > div.kc-cover-media > picture > img.kc-frame ../../media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       4
+      ],
+      [
+       "resourceLoadDelay",
+       9
+      ],
+      [
+       "resourceLoadDuration",
+       9
+      ],
+      [
+       "elementRenderDelay",
+       51
+      ]
+     ],
+     "shifts": [
+      {
+       "score": 0.000002418838577062412,
+       "node": "div.kc-nav-pill > a.kc-nav-logo > span.kc-nav-logo-text > span.kc-nav-logo-mark",
+       "causes": []
+      }
+     ],
+     "observedLcp": 72,
+     "observedLoad": 78,
+     "observedFcp": 72,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 81,
+     "fcp": 1054.5184,
+     "lcp": 5105.51924400177,
+     "cls": 0,
+     "tbt": 0,
+     "si": 1900.4375199999795,
+     "bytes": 774503,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24827
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53593
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       3
+      ],
+      [
+       "resourceLoadDelay",
+       89
+      ],
+      [
+       "resourceLoadDuration",
+       2
+      ],
+      [
+       "elementRenderDelay",
+       19
+      ]
+     ],
+     "shifts": [],
+     "observedLcp": 113,
+     "observedLoad": 75,
+     "observedFcp": 63,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 95,
+     "fcp": 2104.7817,
+     "lcp": 2629.7816999999995,
+     "cls": 0.000002418838577062412,
+     "tbt": 0,
+     "si": 2308.4109580001864,
+     "bytes": 774503,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24827
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53593
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "header.kc-cover > div.kc-cover-media > picture > img.kc-frame ../../media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       2
+      ],
+      [
+       "resourceLoadDelay",
+       7
+      ],
+      [
+       "resourceLoadDuration",
+       5
+      ],
+      [
+       "elementRenderDelay",
+       47
+      ]
+     ],
+     "shifts": [
+      {
+       "score": 0.000002418838577062412,
+       "node": "div.kc-nav-pill > a.kc-nav-logo > span.kc-nav-logo-text > span.kc-nav-logo-mark",
+       "causes": []
+      }
+     ],
+     "observedLcp": 62,
+     "observedLoad": 69,
+     "observedFcp": 62,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "page": "new-en",
+   "route": "/next/out/en/cases/motion/",
+   "profile": "phone",
+   "failedRuns": 0,
+   "median": {
+    "score": 80,
+    "fcp": 2102.0868,
+    "lcp": 5027.39874400177,
+    "cls": 0.000002418838577062412,
+    "tbt": 0,
+    "si": 2300.745264000242,
+    "bytes": 774275,
+    "requests": 10
+   },
+   "runs": [
+    {
+     "score": 80,
+     "fcp": 2102.23725,
+     "lcp": 5027.49234400177,
+     "cls": 0.000002418838577062412,
+     "tbt": 0,
+     "si": 2300.745264000242,
+     "bytes": 774275,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24587
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53605
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/en/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/en/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       2
+      ],
+      [
+       "resourceLoadDelay",
+       73
+      ],
+      [
+       "resourceLoadDuration",
+       3
+      ],
+      [
+       "elementRenderDelay",
+       30
+      ]
+     ],
+     "shifts": [
+      {
+       "score": 0.000002418838577062412,
+       "node": "div.kc-nav-pill > a.kc-nav-logo > span.kc-nav-logo-text > span.kc-nav-logo-mark",
+       "causes": []
+      }
+     ],
+     "observedLcp": 108,
+     "observedLoad": 66,
+     "observedFcp": 62,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 80,
+     "fcp": 2102.0868,
+     "lcp": 5027.39204400177,
+     "cls": 0.000002418838577062412,
+     "tbt": 0,
+     "si": 2304.525228000491,
+     "bytes": 774275,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24587
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53605
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/en/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/en/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       2
+      ],
+      [
+       "resourceLoadDelay",
+       66
+      ],
+      [
+       "resourceLoadDuration",
+       3
+      ],
+      [
+       "elementRenderDelay",
+       17
+      ]
+     ],
+     "shifts": [
+      {
+       "score": 0.000002418838577062412,
+       "node": "div.kc-nav-pill > a.kc-nav-logo > span.kc-nav-logo-text > span.kc-nav-logo-mark",
+       "causes": []
+      }
+     ],
+     "observedLcp": 87,
+     "observedLoad": 61,
+     "observedFcp": 58,
+     "runtimeError": null,
+     "warnings": []
+    },
+    {
+     "score": 80,
+     "fcp": 1952.09685,
+     "lcp": 5027.39874400177,
+     "cls": 0.000002418838577062412,
+     "tbt": 0,
+     "si": 2256.3423779998584,
+     "bytes": 774275,
+     "requests": 10,
+     "placeholders": 13,
+     "byType": {
+      "Document": {
+       "n": 1,
+       "bytes": 24587
+      },
+      "Stylesheet": {
+       "n": 1,
+       "bytes": 53605
+      },
+      "Script": {
+       "n": 1,
+       "bytes": 26744
+      },
+      "Image": {
+       "n": 2,
+       "bytes": 118252
+      },
+      "Font": {
+       "n": 3,
+       "bytes": 87549
+      },
+      "Other": {
+       "n": 1,
+       "bytes": 143
+      },
+      "Media": {
+       "n": 1,
+       "bytes": 463395
+      }
+     },
+     "heavy": [
+      {
+       "url": "/next/out/media/motion/hero-loop-tall.webm",
+       "type": "Media",
+       "kb": 453
+      },
+      {
+       "url": "/next/out/media/motion/motion-reveal-photo-inside-out-vertical-576.webp",
+       "type": "Image",
+       "kb": 60
+      },
+      {
+       "url": "/next/out/media/motion/motion-narratif-poster-inside-out-1024.webp",
+       "type": "Image",
+       "kb": 56
+      },
+      {
+       "url": "/next/out/en/cases/motion/style.css",
+       "type": "Stylesheet",
+       "kb": 52
+      },
+      {
+       "url": "/next/out/base/fonts/inter-wght-normal.woff2",
+       "type": "Font",
+       "kb": 46
+      },
+      {
+       "url": "/next/out/en/cases/motion/script.js",
+       "type": "Script",
+       "kb": 26
+      }
+     ],
+     "lcpElement": "section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop",
+     "lcpPhases": [
+      [
+       "timeToFirstByte",
+       3
+      ],
+      [
+       "resourceLoadDelay",
+       84
+      ],
+      [
+       "resourceLoadDuration",
+       3
+      ],
+      [
+       "elementRenderDelay",
+       30
+      ]
+     ],
+     "shifts": [
+      {
+       "score": 0.000002418838577062412,
+       "node": "div.kc-nav-pill > a.kc-nav-logo > span.kc-nav-logo-text > span.kc-nav-logo-mark",
+       "causes": []
+      }
+     ],
+     "observedLcp": 120,
+     "observedLoad": 75,
+     "observedFcp": 70,
+     "runtimeError": null,
+     "warnings": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+  ✗ 1440: dock back above «Continuer»
+  ✗ 390: dock hidden at «Continuer» {"hid":false,"navVis":"visible","dock":true,"num":"03","open":false,"exp":"false","active":"kc-nav-logo","y":17565,"prog":"matrix(0.187371, 0, 0, 1, 0, 0)"}
+  ✗ 390: dock back above «Continuer»
+  ✗ 1180: dock hidden at «Continuer» {"hid":false,"navVis":"visible","dock":true,"num":"03","open":false,"exp":"false","active":"kc-nav-link","y":15880,"prog":"matrix(0.239032, 0, 0, 1, 0, 0)"}
+  ✗ 1180: dock back above «Continuer»
+navbar and dock: 84 passed, 5 failed

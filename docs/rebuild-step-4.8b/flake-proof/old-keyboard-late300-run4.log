@@ -1,0 +1,26 @@
+1440 fr: 11 Tab stops
+    1 a.kc-nav-link «Projets» ring solid 2px
+    2 a.kc-nav-logo «Kamila Comme — retour à l’accueil» ring solid 2px
+    3 a.kc-nav-link «EN — Switch to English» ring solid 2px
+    4 a.kc-nav-hire «Me recruter — m’écrire à comme.kamila@gm» ring solid 2px
+    5 button.kc-dock-tab «Sommaire, chapitre 01 : Le projet» ring solid 2px
+    6 button.kc-action «Prompt complet» ring solid 2px
+    7 button.kc-episode-tab «01Sac et anses» ring solid 2px
+    8 button.kc-action «Prompt» ring solid 2px
+    9 a.kc-next-card «Voir le projet Workflow Claude» ring solid 2px
+   10 a.kc-next-card «Voir le projet Motion design» ring solid 2px
+   11 a.kc-next-card «Voir le projet Tour de parole» ring solid 2px
+390 en: 10 Tab stops
+    1 a.kc-nav-logo «Kamila Comme — back to the homepage» ring solid 2px
+    2 a.kc-nav-link «FR — Passer en français» ring solid 2px
+    3 a.kc-nav-hire «Hire me — email comme.kamila@gmail.com» ring solid 2px
+    4 button.kc-dock-tab «Contents, chapter 01 : The project» ring solid 2px
+    5 button.kc-action «Full prompt» ring solid 2px
+    6 button.kc-episode-tab «01Bag and handles» ring solid 2px
+    7 button.kc-action «Prompt» ring solid 2px
+    8 input.kc-compare-range «Before / after» ring solid 2px
+    9 a.kc-next-card «View the Workflow Claude project» ring solid 2px
+   10 a.kc-next-card «View the Motion design project» ring solid 2px
+  ✗ 390: nav comes back when a link in it gets the focus
+  ✗ 390: at the top, without the focus, the dock stays hidden and not clickable as before {"opacity":"1","events":"auto","visible":true}
+keyboard: 30 passed, 2 failed

@@ -1,0 +1,45 @@
+# Сравнение: GitHub Pages и tests/runtime/pages-server.mjs, те же файлы (ветка main = эта ветка для них), 20-12-2026.
+# Время (expires, last-modified, время в etag) не сравнивается; сравниваются статус, имена и значения заголовков.
+DIFF /cases/jane/ [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 20677
+    ---
+    > content-length: 20593
+DIFF /404.html [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 2390
+    ---
+    > content-length: 2394
+DIFF /_ds/dsystem-023fcb25-9065-4256-8e64-9674caa319f6/styles.css [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 185
+    ---
+    > content-length: 183
+DIFF /_ds/dsystem-023fcb25-9065-4256-8e64-9674caa319f6/_ds_bundle.js [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 3460
+    ---
+    > content-length: 3429
+DIFF /content/projects.json [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 3222
+    ---
+    > content-length: 3013
+SAME 200 /assets/about/footer-curtain.webp [Accept-Encoding: gzip, deflate, br] (9 headers)
+SAME 200 /assets/og.jpg [Accept-Encoding: gzip, deflate, br] (9 headers)
+SAME 200 /assets/favicon.png [Accept-Encoding: gzip, deflate, br] (9 headers)
+DIFF /assets/cases/example/example-identity-logo-horizontal.svg [Accept-Encoding: gzip, deflate, br] status 200 vs 200
+    5c5
+    < content-length: 9237
+    ---
+    > content-length: 9033
+SAME 200 /assets/about/avatar.mp4 [Accept-Encoding: gzip, deflate, br] (9 headers)
+SAME 206 /assets/about/avatar.mp4 [Range: bytes=0-99] (10 headers)
+SAME 200 /assets/cases/greenly/greenly-card.webm [Accept-Encoding: gzip, deflate, br] (9 headers)
+SAME 206 /assets/cases/greenly/greenly-card.webm [Range: bytes=0-99] (10 headers)
+DIFF /nonexistent-xyz [Accept-Encoding: gzip, deflate, br] status 404 vs 404
+    4c4
+    < content-length: 2390
+    ---
+    > content-length: 2394
+SAME 301 /cases [Accept-Encoding: gzip, deflate, br] (8 headers)

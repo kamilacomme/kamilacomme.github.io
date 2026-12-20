@@ -1,0 +1,519 @@
+{
+ "tool": "Event Timing in Chrome (Playwright)",
+ "note": "lab figures, not data of real visitors",
+ "seconds": 180,
+ "results": [
+  {
+   "case": "jane",
+   "lang": "fr",
+   "page": "jane fr",
+   "profile": "phone",
+   "medianInp": 88,
+   "runs": [
+    {
+     "inp": 120,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 40,
+      "before/after": 64,
+      "Prompt": 120,
+      "dock": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 72,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 32,
+      "before/after": 64,
+      "Prompt": 72,
+      "navbar": 16
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 88,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 24,
+      "before/after": 64,
+      "Prompt": 88,
+      "dock": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "jane",
+   "lang": "fr",
+   "page": "jane fr",
+   "profile": "computer",
+   "medianInp": 64,
+   "runs": [
+    {
+     "inp": 40,
+     "slowerThan16ms": 4,
+     "worst": {
+      "episode tab": 40,
+      "Prompt": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 2,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 4,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "fr",
+   "page": "greenly fr",
+   "profile": "phone",
+   "medianInp": 56,
+   "runs": [
+    {
+     "inp": 56,
+     "slowerThan16ms": 5,
+     "worst": {
+      "before/after": 56,
+      "dock": 16,
+      "navbar": 16
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 40,
+     "slowerThan16ms": 3,
+     "worst": {
+      "before/after": 40,
+      "navbar": 16
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 4,
+     "worst": {
+      "before/after": 64,
+      "dock": 16,
+      "navbar": 16
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "fr",
+   "page": "greenly fr",
+   "profile": "computer",
+   "medianInp": 64,
+   "runs": [
+    {
+     "inp": 48,
+     "slowerThan16ms": 2,
+     "worst": {
+      "before/after": 48
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 3,
+     "worst": {
+      "before/after": 64,
+      "dock": 24
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 2,
+     "worst": {
+      "before/after": 64
+     },
+     "acted": {
+      "before/after": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "fr",
+   "page": "motion fr",
+   "profile": "phone",
+   "medianInp": 24,
+   "runs": [
+    {
+     "inp": 24,
+     "slowerThan16ms": 5,
+     "worst": {
+      "video play": 24,
+      "dock": 16,
+      "navbar": 16
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 24,
+     "slowerThan16ms": 4,
+     "worst": {
+      "video play": 24,
+      "dock": 16
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 24,
+     "slowerThan16ms": 5,
+     "worst": {
+      "video play": 24,
+      "dock": 16,
+      "navbar": 16
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "fr",
+   "page": "motion fr",
+   "profile": "computer",
+   "medianInp": 64,
+   "runs": [
+    {
+     "inp": 64,
+     "slowerThan16ms": 3,
+     "worst": {
+      "video play": 32,
+      "dock": 64
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 56,
+     "slowerThan16ms": 2,
+     "worst": {
+      "video play": 24,
+      "dock": 56
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 88,
+     "slowerThan16ms": 3,
+     "worst": {
+      "video play": 24,
+      "dock": 88
+     },
+     "acted": {
+      "video play": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ],
+      "navbar": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  }
+ ]
+}

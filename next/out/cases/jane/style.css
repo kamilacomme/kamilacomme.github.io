@@ -30,6 +30,34 @@
   font-display: swap;
   src: url("../../base/fonts/inter-wght-italic.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Figtree fallback";
+  font-style: normal;
+  font-weight: 100 549;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 100.35%;
+}
+@font-face {
+  font-family: "Figtree fallback";
+  font-style: normal;
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 96.08%;
+}
+@font-face {
+  font-family: "Figtree fallback";
+  font-style: italic;
+  font-weight: 100 549;
+  src: local("Arial Italic"), local("Arial-ItalicMT");
+  size-adjust: 101.66%;
+}
+@font-face {
+  font-family: "Figtree fallback";
+  font-style: italic;
+  font-weight: 550 900;
+  src: local("Arial Bold Italic"), local("Arial-BoldItalicMT");
+  size-adjust: 97.3%;
+}
 :root {
   /* Primitives: only this file and the tokens page use them. */
   --p-color-white: #ffffff;
@@ -42,7 +70,7 @@
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
   --p-color-pink-300: #ffdcfb;
   --p-color-blue-300: #b0e5fd;
-  --p-font-display: Figtree, system-ui, sans-serif;
+  --p-font-display: Figtree, "Figtree fallback", system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --p-size-12: 12px;

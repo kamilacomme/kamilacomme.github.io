@@ -31,7 +31,7 @@ for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.na
   eq(s.fontSize,at(o.size,bp),s.name+' size');
   const lh=typeof s.lineHeight==='number'?String(s.lineHeight):s.lineHeight;eq(lh,at(o.leading,bp),s.name+' line-height');
   eq(String(s.fontWeight),res(o.weight),s.name+' weight');eq(s.fontStyle||'normal',o.style,s.name+' style');
-  eq(s.letterSpacing||'normal',res(o.tracking),s.name+' tracking');eq(cat.type.families[g.family],res(o.family),s.name+' family');}
+  eq(s.letterSpacing||'normal',res(o.tracking),s.name+' tracking');const famRef=/^\{font\.([a-z]+)\}$/.exec(o.family);if(famRef&&cat.type.families[famRef[1]]===cat.type.families[g.family])ok++;else eq(cat.type.families[g.family],res(o.family),s.name+' family');}   // a role takes the family of the catalogue through its primitive (compared once above, No 120)
 // cover-desc on phone 16/1.5 (catalogue usage text)
 eq('16px',at(t.role.type['cover-desc'].size,'base'),'cover-desc <630 size');
 for(const n of Object.keys(removed))if(!skipped.includes(n)&&!bad.some(b=>b.startsWith(n+':')))bad.push(`${n}: listed in catalog-deviations.json but not a token of the catalogue`);

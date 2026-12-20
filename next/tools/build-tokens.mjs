@@ -104,6 +104,14 @@ export function buildCss(tokens) {
     if (!/^fonts\/[\w-]+\.woff2$/.test(f.file)) fail(`fontFiles: bad file ${f.file}`);
     faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, '  font-display: swap;', `  src: url("${f.file}") format("woff2");`, '}');
   }
+  // Fallback of the same width while the own font loads (step 4.8, No 120): a font of the device only, nothing is downloaded.
+  for (const f of tokens.fontFallbacks?.faces || []) {
+    if (!tokens.fontFiles.faces.some((o) => o.family === f.of)) fail(`fontFallbacks: ${f.family} is for "${f.of}", not an own font`);
+    if (!/^\d+(\.\d+)?%$/.test(f.sizeAdjust)) fail(`fontFallbacks: ${f.family} bad sizeAdjust ${f.sizeAdjust}`);
+    if (!/^(normal|italic)$/.test(f.style) || !/^\d{3} \d{3}$/.test(f.weight)) fail(`fontFallbacks: ${f.family} bad style or weight`);
+    if (!f.local.length || f.local.some((n) => !/^[\w -]+$/.test(n))) fail(`fontFallbacks: ${f.family} bad local names`);
+    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, `  src: ${f.local.map((n) => `local("${n}")`).join(', ')};`, `  size-adjust: ${f.sizeAdjust};`, '}');
+  }
 
   const lines = [
     '/* GENERATED from next/base/tokens.json by next/tools/build-tokens.mjs. Do not edit by hand. */',

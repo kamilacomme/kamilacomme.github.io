@@ -107,6 +107,11 @@
       "catalogue": "32px",
       "ours": "24px",
       "note": "16-12, decision of Kamila (on the comparison 32 / 24 of the covers of Jane, Greenly, Motion, step 4.6в): cover title → description has two steps, 24 from 630 and 16 below 630; the catalogue had 32 from 1080. The line height 1.1 of the cover title is not changed (descenders and capital accents of two lines would touch). docs/catalog-vs-lab.md No 103."
+    },
+    "family display": {
+      "catalogue": "Figtree, system-ui, sans-serif",
+      "ours": "Figtree, \"Figtree fallback\", system-ui, sans-serif",
+      "note": "20-12, step 4.8 (No 120, task of Kamila «найди причину и, если безопасно, исправь в базе»): a width-matched fallback (Arial with size-adjust, fontFallbacks of tokens.json; Figtree only, Inter keeps the catalogue: its fallback moved the cover tags by a fraction of a pixel) stands before system-ui while the own font loads; system-ui is 1–8 % narrower than Figtree, the cover lines wrapped otherwise and the cover jumped when the font came (Motion FR 390: 36 px, CLS 0.026). With the own font nothing changes. docs/catalog-vs-lab.md No 120; waits for the look of Kamila."
     }
   }
 }

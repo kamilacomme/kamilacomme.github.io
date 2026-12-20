@@ -13,7 +13,8 @@
 //    3. print (FR, 1440 and 390; motion on, so elements below the first screen are held back on the screen): in print everything is opaque and in place;
 //    4. motion on (FR, 1440 and 390): nothing of the first screen is held back; scrolled to the bottom, everything has appeared,
 //       the layout does not move while scrolling (CLS of the scroll 0).
-//    The shift during the load of the page (before any scroll; the font of the cover, not motion) is printed, not judged.
+//    The shift during the load of the page (before any scroll) must stay ≤ 0.001 (step 4.8, No 120: the cover jumped when its
+//    font came, Motion FR 390 0.026); without scripts it is not measured (the observer is a script).
 // Deadlines: the whole run --timeout seconds (default 240), each page 15 s per step, «done N of M» every 30 s.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -146,6 +147,7 @@ for (const r of runs) {
     }
     const shift = await p.evaluate(() => window.__shift || { load: 0, scroll: 0 }).catch(() => ({ load: 0, scroll: 0 }));
     if (r.mode !== 'noscript' && r.mode !== 'print' && shift.scroll > 0) errors.push(`${where}: the layout moved while scrolling, CLS ${shift.scroll.toFixed(5)}`);
+    if (r.mode !== 'noscript' && shift.load > 0.001) errors.push(`${where}: the layout moved during the load, CLS ${shift.load.toFixed(5)} (the font of the cover? No 120: fontFallbacks of tokens.json)`);
     if (pageErrors.length) errors.push(`${where}: script errors: ${pageErrors.join(' | ').slice(0, 200)}`);
     summary.push(`${where}: moving ${s.items}, words ${s.words}, held back at most ${held || s.heldOnScreen || 0}, first screen held ${first}, CLS load ${shift.load.toFixed(5)} scroll ${shift.scroll.toFixed(5)}`);
   } catch (e) {

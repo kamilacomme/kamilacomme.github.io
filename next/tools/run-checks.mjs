@@ -42,6 +42,7 @@ const CHECKS = [
   ['ragged-check', ['node', T + 'ragged-check.mjs', 'jane', 'greenly', 'motion'], 300, 'browser'],
   ['glue-sets now', ['node', T + 'glue-sets.mjs', '--sets', 'now', '--timeout', '280'], 300, 'browser'],
   ['motion-check', ['node', T + 'motion-check.mjs', '--timeout', '240'], 260, 'browser'],   // step 4.7: «reduce motion», print, no scripts, CLS of the scroll, no duration outside tokens
+  ['font-fallback-widths --check', ['node', T + 'font-fallback-widths.mjs', '--check'], 100, 'browser'],   // No 120: the fallback of Figtree keeps the width of Figtree
   ['motion-latency', ['node', T + 'motion-latency-check.mjs', '--timeout', '240'], 260, 'browser'],   // No 119: every held element is seen within 1.5 s of the line (Chrome and WebKit, style.css late too)
 ];
 const only = opt('--only') ? opt('--only').split(',') : null;

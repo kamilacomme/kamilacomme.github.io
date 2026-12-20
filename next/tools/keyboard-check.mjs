@@ -4,13 +4,17 @@
 // the Sommaire, Esc closes it with the focus back, and hidden for the mouse without the focus (step 4.4, No 60); the window «Prompt» opened by Enter, Tab kept inside it, closed by Esc with the focus back.
 // Usage: node next/tools/keyboard-check.mjs     (the server of tests/runtime/server.mjs on :8000)
 import { createRequire } from 'node:module';
-const { chromium } = createRequire('/Users/admin/kamilacomme.github.io/')('playwright');
+const { chromium } = createRequire(import.meta.url)('playwright');
 // No step may wait for ever (step 4.4б: one run under load stood still for 2 h with no output): the whole check has a deadline;
 // past it, it says at which step it stood and exits 1. A time limit, not a retry.
 let step = 'start';
 const deadline = setTimeout(() => { console.log(`  ✗ deadline 120 s passed, the check stood at: ${step}`); console.log('keyboard: stopped by the deadline'); process.exit(1); }, 120000);
 const b = await chromium.launch({ channel: 'chrome' });
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
+// An explicit wait for a state of the page instead of a fixed pause (step 4.8b, decision of Kamila 20-12): under load the scroll
+// event can reach the page later than 300 ms. Waits at most 2 s; past it the check goes on and its own assertion reports the state.
+const until = (p, fn, arg, ms = 2000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 'raf' }).then(() => true, () => false);
+const navHidden = () => document.documentElement.hasAttribute('data-nav-hidden');
 for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, reducedMotion: 'reduce' })).newPage();
   step = `${W} ${lang}: open the page`;
@@ -48,20 +52,27 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   ok(flow.every((s, i) => i === 0 || s.y >= flow[i - 1].y - 2), `${W}: Tab order goes down the page`);
   step = `${W} ${lang}: navbar back by the focus`;
   // nav comes back by Tab after scrolling down (Shift+Tab from the first stop of the page goes to the nav)
-  await p.evaluate(() => scrollTo(0, innerHeight * 4)); await p.waitForTimeout(300);
-  await p.evaluate(() => document.querySelector('.kc-nav a').focus()); await p.waitForTimeout(200);
-  ok(!(await p.evaluate(() => document.documentElement.hasAttribute('data-nav-hidden'))), `${W}: nav comes back when a link in it gets the focus`);
+  // (step 4.8b) the navbar is first hidden by a scroll down, then a link of it that is on the screen gets the focus; before, at 390
+  // the first link of the navbar is not shown, its focus did nothing, and the item passed only by the scroll up from the end of the page
+  await p.evaluate(() => scrollTo(0, innerHeight * 4)); await until(p, (y) => Math.abs(scrollY - y) < 2 && !document.documentElement.hasAttribute('data-nav-hidden'), await p.evaluate(() => innerHeight * 4));
+  await p.evaluate(() => scrollBy(0, 400));
+  ok(await until(p, navHidden), `${W}: the navbar hides on a scroll down (before the focus)`);
+  await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus());
+  ok(await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')), `${W}: nav comes back when a link in it gets the focus`);
   // the navbar stays while a link in it has the keyboard focus, even when the page scrolls after it (step 4.4б: the scroll event
   // that came after the focus hid it; found as the one red run of 4.3ж)
   step = `${W} ${lang}: navbar stays with the focus while the page scrolls`;
-  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await until(p, () => scrollY === 0 && !document.documentElement.hasAttribute('data-nav-hidden') && !document.querySelector('.kc-dock').hasAttribute('data-visible'));
   await p.keyboard.press('Tab');
-  const stays = await p.evaluate(async () => { const inNav = !!document.activeElement.closest('.kc-nav'); scrollTo(0, innerHeight * 3); await new Promise((r) => setTimeout(r, 300)); return { inNav, hidden: document.documentElement.hasAttribute('data-nav-hidden') }; });
+  // (step 4.8b) the scroll counts as handled when the dock has come (the same scroll event shows it), not after 300 ms
+  const inNav = await p.evaluate(() => { const inNav = !!document.activeElement.closest('.kc-nav'); scrollTo(0, innerHeight * 3); return inNav; });
+  await until(p, () => document.querySelector('.kc-dock').hasAttribute('data-visible'));
+  const stays = { inNav, hidden: await p.evaluate(navHidden) };
   ok(stays.inNav && !stays.hidden, `${W}: the navbar does not hide while a link in it has the keyboard focus and the page scrolls ${JSON.stringify(stays)}`);
   step = `${W} ${lang}: dock from the keyboard`;
   // dock from the keyboard: at the top of the page (dock hidden) the tab gets the focus, Enter opens the Sommaire on the current
   // chapter, Esc closes it and gives the focus back to the tab; without the focus the hidden dock is transparent and not clickable
-  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await until(p, () => scrollY === 0 && !document.querySelector('.kc-dock').hasAttribute('data-visible'));
   const mouse = await p.evaluate(() => { const d = document.querySelector('.kc-dock'), t = d.querySelector('.kc-dock-tab'); return { opacity: getComputedStyle(d).opacity, events: getComputedStyle(t).pointerEvents, visible: d.hasAttribute('data-visible') }; });
   ok(!mouse.visible && mouse.opacity === '0' && mouse.events === 'none', `${W}: at the top, without the focus, the dock stays hidden and not clickable as before ${JSON.stringify(mouse)}`);
   await p.evaluate(() => document.querySelector('.kc-dock-tab').focus()); await p.waitForTimeout(300);

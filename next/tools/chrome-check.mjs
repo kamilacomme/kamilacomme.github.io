@@ -6,6 +6,9 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch({ channel: 'chrome' });
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
+// An explicit wait for a state of the page instead of a fixed pause after a scroll (step 4.8b, decision of Kamila 20-12): under load
+// the scroll event can reach the page later than the pause. Waits at most `ms`; past it the check goes on and its own assertion reports.
+const until = (p, fn, arg, ms = 2000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 'raf' }).then(() => true, () => false);
 for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr'], [1180, 820, 'fr']]) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: W === 1180 });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
@@ -14,14 +17,15 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   const st = () => p.evaluate(() => ({ hid: document.documentElement.hasAttribute('data-nav-hidden'), navVis: getComputedStyle(document.querySelector('.kc-nav')).visibility, dock: document.querySelector('.kc-dock').hasAttribute('data-visible'), num: document.querySelector('.kc-dock-num').textContent, open: !document.querySelector('.kc-sommaire').hidden, exp: document.querySelector('.kc-dock-tab').getAttribute('aria-expanded'), active: document.activeElement.className, y: scrollY, prog: getComputedStyle(document.querySelector('.kc-dock-read')).transform }));
   let s = await st();
   ok(!s.hid && s.navVis === 'visible' && !s.dock, `${W}: top: nav shown, dock hidden ${JSON.stringify(s)}`);
-  await p.mouse.wheel(0, 1500); await p.waitForTimeout(700); s = await st();
+  await p.mouse.wheel(0, 1500); await until(p, () => document.documentElement.hasAttribute('data-nav-hidden') && document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
   ok(s.hid && s.dock, `${W}: after scroll down: nav hidden, dock shown ${JSON.stringify(s)}`);
-  await p.waitForTimeout(300); s = await st(); ok(await p.evaluate(() => document.querySelector('.kc-nav-pill').getBoundingClientRect().bottom <= 0), `${W}: hidden nav is above the window`);
-  await p.mouse.wheel(0, -200); await p.waitForTimeout(700); s = await st();
+  await until(p, () => document.querySelector('.kc-nav-pill').getBoundingClientRect().bottom <= 0); s = await st(); ok(await p.evaluate(() => document.querySelector('.kc-nav-pill').getBoundingClientRect().bottom <= 0), `${W}: hidden nav is above the window`);
+  await p.mouse.wheel(0, -200); await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')); s = await st();
   ok(!s.hid, `${W}: scroll up: nav back`);
   // jump to chapter 05 by scrolling
-  await p.evaluate(() => { const s = document.querySelectorAll('.kc-chapter')[5]; scrollTo(0, s.getBoundingClientRect().top + scrollY + 10); }); await p.waitForTimeout(500); s = await st();
+  await p.evaluate(() => { const s = document.querySelectorAll('.kc-chapter')[5]; scrollTo(0, s.getBoundingClientRect().top + scrollY + 10); });
   const want = await p.evaluate(() => [...document.querySelectorAll('.kc-sommaire-link')].find((a) => document.getElementById(a.hash.slice(1)) === document.querySelectorAll('.kc-chapter')[5])?.querySelector('.kc-sommaire-num').textContent);
+  await until(p, (n) => document.querySelector('.kc-dock-num').textContent === n, want); s = await st();
   ok(s.num === want, `${W}: tab shows chapter of the screen: ${s.num} vs ${want}`);
   ok(s.prog !== 'none' && s.prog !== 'matrix(1, 0, 0, 1, 0, 0)', `${W}: line shows read part ${s.prog}`);
   await p.click('.kc-dock-tab'); await p.waitForTimeout(300); s = await st();
@@ -39,14 +43,17 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   await p.mouse.click(W / 2, H / 3); await p.waitForTimeout(200); s = await st();
   ok(!s.open, `${W}: click outside closes`);
   await p.click('.kc-dock-tab'); await p.waitForTimeout(200);
-  await p.click('.kc-sommaire-link >> nth=2'); await p.waitForTimeout(1500); s = await st();
+  // (step 4.8b) the jump is over when chapter 03 stands at the top and the page has not moved between two frames (smooth scroll), at most 5 s
+  await p.click('.kc-sommaire-link >> nth=2');
+  await until(p, () => { const a = document.querySelectorAll('.kc-sommaire-link')[2], still = window.kcCheckY === scrollY; window.kcCheckY = scrollY; return still && Math.abs(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top) <= 2 && document.querySelector('.kc-dock-num').textContent === '03'; }, undefined, 5000);
+  s = await st();
   const top = await p.evaluate(() => { const a = document.querySelectorAll('.kc-sommaire-link')[2]; return Math.round(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top); });
   ok(!s.open && s.hid && Math.abs(top) <= 2 && s.num === '03', `${W}: Sommaire link jumps to 03, nav stays hidden (top ${top}, num ${s.num}, hid ${s.hid})`);
   // the open Sommaire closes on a scroll of more than 40
-  await p.click('.kc-dock-tab'); await p.waitForTimeout(200); await p.mouse.wheel(0, 120); await p.waitForTimeout(400); s = await st();
+  await p.click('.kc-dock-tab'); await p.waitForTimeout(200); await p.mouse.wheel(0, 120); await until(p, () => document.querySelector('.kc-sommaire').hidden); s = await st();
   ok(!s.open, `${W}: scroll closes Sommaire`);
   // nav: focus shows it
-  await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await p.waitForTimeout(100); s = await st();
+  await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')); s = await st();
   ok(!s.hid, `${W}: focus in nav shows it`);
   // language link keeps the chapter
   const href = await p.evaluate(() => { const a = document.querySelector('[data-nav-lang]'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); return a.getAttribute('href'); });
@@ -56,9 +63,9 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   ok(over, `${W}: pill in the window, links inside, no overlap, tap 44`);
   // the dock goes once the cards «Continuer» come 80 px into the window, as in the lab (step 4.3е, No 49); back above them
   const nextTop = await p.evaluate(() => document.querySelector('[data-next]').getBoundingClientRect().top + scrollY);
-  await p.evaluate((y) => scrollTo(0, y - innerHeight + 120), nextTop); await p.waitForTimeout(300); s = await st();
+  await p.evaluate((y) => scrollTo(0, y - innerHeight + 120), nextTop); await until(p, () => !document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
   ok(!s.dock, `${W}: dock hidden at «Continuer» ${JSON.stringify(s)}`);
-  await p.evaluate((y) => scrollTo(0, y - innerHeight - 200), nextTop); await p.waitForTimeout(300); s = await st();
+  await p.evaluate((y) => scrollTo(0, y - innerHeight - 200), nextTop); await until(p, () => document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
   ok(s.dock, `${W}: dock back above «Continuer»`);
   // cards: 3 from 1080, 2 below; keyboard focus on a card draws the ring of the base (2 px solid, offset 2)
   const cards = await p.evaluate(() => [...document.querySelectorAll('.kc-next-card')].filter((a) => a.offsetParent).length);

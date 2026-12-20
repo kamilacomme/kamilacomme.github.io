@@ -33,6 +33,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pagesHandler } from '../../tests/runtime/pages-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { chromium } = createRequire(import.meta.url)(path.join(ROOT, 'node_modules', 'playwright'));
@@ -153,16 +154,8 @@ async function buildSet(set, tmp) {
   return dir;
 }
 
-function serve(root) {
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
-  const s = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (p.endsWith('/')) p += 'index.html';
-    const f = path.join(root, p);
-    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
-    fs.createReadStream(f).pipe(res);
-  });
+function serve(root) {   // the same answers as GitHub Pages, one handler for every measuring server (step 4.8b, tests/runtime/pages-server.mjs)
+  const s = http.createServer(pagesHandler(root));
   return new Promise((r) => s.listen(0, '127.0.0.1', () => r(s)));
 }
 

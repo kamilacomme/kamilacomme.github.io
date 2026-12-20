@@ -7,12 +7,16 @@
 //   --case     one case or several, comma separated (default jane)
 //   --targets  page:profile pairs; pages new-fr, new-en, old-fr, old-en, lab-fr; profiles phone, computer
 //              (default new-fr and new-en, phone and computer)
-//   --origin   the server (default the one of tests/runtime/server.mjs on :8000); step 4.8 serves the build before motion on :8001
+//   --origin   the server (default :8000, where tests/runtime/pages-server.mjs should run); step 4.8 served the build before motion on :8001
 //   --block    diagnosis only: URL patterns Lighthouse does not load, comma separated (e.g. '*.webm,*.mp4'); the page is not changed
+//   --plain-server  allow a server that does not answer like GitHub Pages (to compare with the figures of 4.8, made on
+//              tests/runtime/server.mjs without gzip); by default the call checks the server first and stops (exit 2) when the
+//              page is not gzipped or .webm is not video/webm: measure on tests/runtime/pages-server.mjs (step 4.8b, decision A)
 // Deadlines (rule of Kamila 16-12): at most 12 Lighthouse runs per call (more is refused, split the call); the whole call
 // --timeout seconds (default 600; exit 1 when over); each run waits for the load and the first paint 15 s at most and is
 // cut at 90 s; «done N of M» every 30 s.
 import fs from 'node:fs';
+import os from 'node:os';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import * as launcher from 'chrome-launcher';
@@ -36,6 +40,13 @@ const RUNS = 3, MAX_RUNS = 12, RUN_CUT = 90000;
 const out = args[0] && !args[0].startsWith('--') ? args[0] : 'speed.json';
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 for (const [p, prof] of TARGETS) if (!ROUTES[p] || !['phone', 'computer'].includes(prof)) { console.error(`unknown target ${p}:${prof}`); process.exit(2); }
+// How the server answers (step 4.8b): the figures mean «as GitHub Pages» only when the page is gzipped and the video is video/webm
+const probe = async (url, head) => { const r = await fetch(ORIGIN + url, { method: head ? 'HEAD' : 'GET', headers: { 'Accept-Encoding': 'gzip' } }); return { status: r.status, type: r.headers.get('content-type'), encoding: r.headers.get('content-encoding'), cache: r.headers.get('cache-control') }; };
+const webm = fs.readdirSync(new URL('../out/media/', import.meta.url), { recursive: true }).find((f) => f.endsWith('.webm'));
+const SERVER = { page: await probe(ROUTES['new-fr'](CASES[0])), webm: await probe('/next/out/media/' + webm, true) };
+SERVER.asPages = SERVER.page.encoding === 'gzip' && SERVER.webm.type === 'video/webm' && SERVER.page.cache === 'max-age=600';
+console.log(`server ${ORIGIN}: page ${SERVER.page.encoding || 'not compressed'}, ${SERVER.page.cache}; .webm ${SERVER.webm.type} → ${SERVER.asPages ? 'as GitHub Pages' : 'NOT as GitHub Pages'}`);
+if (!SERVER.asPages && !args.includes('--plain-server')) { console.error('the server does not answer like GitHub Pages: start tests/runtime/pages-server.mjs (npm run test:serve:pages) or pass --plain-server'); process.exit(2); }
 const planned = CASES.length * TARGETS.length * RUNS;
 if (planned > MAX_RUNS) { console.error(`${planned} Lighthouse runs planned, at most ${MAX_RUNS} per call: split the call`); process.exit(2); }
 
@@ -45,7 +56,7 @@ const tick = setInterval(() => console.log(`… done ${done} of ${planned} runs,
 const overall = setTimeout(() => { console.error(`STOP: over the limit of ${TOTAL / 1000} s, done ${done} of ${planned}`); process.exit(1); }, TOTAL);
 const cut = (pr, ms, what) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error(`${what}: over ${ms / 1000} s`)), ms))]);
 
-const chrome = await launcher.launch({ chromeFlags: ['--headless=new'] });
+const chrome = await launcher.launch({ chromeFlags: ['--headless=new', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });   // as root (a cloud machine) Chrome starts only without its sandbox
 const results = [];
 try {
   for (const c of CASES) for (const [page, profile] of TARGETS) {
@@ -92,7 +103,7 @@ try {
     results.push({ case: c, page, route, profile, failedRuns: runs.length - ok.length, median: { score: m('score'), fcp: m('fcp'), lcp: m('lcp'), cls: m('cls'), tbt: m('tbt'), si: m('si'), bytes: m('bytes'), requests: m('requests') }, runs });
   }
 } finally { clearInterval(tick); clearTimeout(overall); await chrome.kill(); }
-fs.writeFileSync(out, JSON.stringify({ label: LABEL, cases: CASES, origin: ORIGIN, blocked: BLOCK, tool: 'lighthouse 13.5.0', chrome: 'installed Google Chrome, headless', host: 'Mac (this machine), local server tests/runtime/server.mjs, text not compressed', date: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), runsPerTarget: RUNS, note: 'lab figures, not data of real visitors', results }, null, 1));
+fs.writeFileSync(out, JSON.stringify({ label: LABEL, cases: CASES, origin: ORIGIN, blocked: BLOCK, tool: 'lighthouse 13.5.0', chrome: `${process.env.CHROME_PATH || 'installed Google Chrome'}, headless`, host: `${os.platform()} ${os.arch()}, ${os.cpus().length} cores (${os.cpus()[0]?.model || '?'})`, server: SERVER, date: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), runsPerTarget: RUNS, note: 'lab figures, not data of real visitors', results }, null, 1));
 console.log(`\nmedians of 3 runs (${Math.round((Date.now() - started) / 1000)} s):`);
 for (const r of results) console.log(`${(r.case + ' ' + r.page).padEnd(15)} ${r.profile.padEnd(8)} score ${r.median.score}  LCP ${(r.median.lcp / 1000).toFixed(2)} s  CLS ${r.median.cls.toFixed(4)}  TBT ${Math.round(r.median.tbt)} ms  ${(r.median.bytes / 1048576).toFixed(2)} MB  ${r.median.requests} req${r.failedRuns ? `  (${r.failedRuns} failed)` : ''}`);
 process.exit(results.some((r) => r.failedRuns === RUNS) ? 1 : 0);

@@ -1,0 +1,107 @@
+  tokens: generated parts: 12, DIFFERENT
+  tokens: DESIGN.md: 2 token names, 0 numbers after a name, 8 paths checked
+  tokens: next/base/catalog.md: `gap-photo` named as removed
+  tokens: next/base/catalog.md: 64 token names, 31 numbers after a name, 22 paths checked
+  blocks: hero-reveal: variants catalogue [] / validator []
+  blocks: chapter-menu: variants catalogue [] / validator []
+  blocks: lead: variants catalogue [] / validator []
+  blocks: chapter-intro: variants catalogue [] / validator []
+  blocks: text: variants catalogue [] / validator []
+  blocks: subheading: variants catalogue [] / validator []
+  blocks: callout: variants catalogue [] / validator []
+  blocks: principles-list: variants catalogue [process,summary] / validator [process,summary]
+  blocks: numbered-rows: variants catalogue [] / validator []
+  blocks: title-table: variants catalogue [wide] / validator [wide]
+  blocks: two-columns: variants catalogue [compare] / validator [compare]
+  blocks: track: variants catalogue [grid] / validator [grid]
+  blocks: stat-bars: variants catalogue [] / validator []
+  blocks: stat-grid: variants catalogue [] / validator []
+  blocks: code-box: variants catalogue [] / validator []
+  blocks: quote: variants catalogue [] / validator []
+  blocks: prompt-anatomy: variants catalogue [] / validator []
+  blocks: ai-episode: variants catalogue [] / validator []
+  blocks: image-full: variants catalogue [] / validator []
+  blocks: image-pair: variants catalogue [slider] / validator [slider]
+  blocks: image-row-3: variants catalogue [] / validator []
+  blocks: sequence: variants catalogue [] / validator []
+  blocks: logo-showcase: variants catalogue [] / validator []
+  blocks: palette-swatches: variants catalogue [] / validator []
+  blocks: video: variants catalogue [inline,link,loop] / validator [inline,link,loop]
+  blocks: jane: 16 types used, all in the table: true
+  blocks: greenly: 18 types used, all in the table: true
+  blocks: motion: 6 types used, all in the table: true
+  blocks: chapter-menu: no folder in next/base/blocks (NOT said)
+  vsLab: № 16 on lines 49, 105: continuation
+  vsLab: № 32 on lines 103, 114: continuation
+  vsLab: line 153: 5 of 8 cells (the last cells are empty)
+  vsLab: line 154: 5 of 8 cells (the last cells are empty)
+  vsLab: line 155: 5 of 8 cells (the last cells are empty)
+  vsLab: line 156: 5 of 8 cells (the last cells are empty)
+  vsLab: line 157: 5 of 8 cells (the last cells are empty)
+  vsLab: line 158: 5 of 8 cells (the last cells are empty)
+  vsLab: line 159: 5 of 8 cells (the last cells are empty)
+  vsLab: line 160: 5 of 8 cells (the last cells are empty)
+  vsLab: line 161: 5 of 8 cells (the last cells are empty)
+  vsLab: line 162: 5 of 8 cells (the last cells are empty)
+  vsLab: line 163: 5 of 8 cells (the last cells are empty)
+  vsLab: line 164: 5 of 8 cells (the last cells are empty)
+  vsLab: line 165: 5 of 8 cells (the last cells are empty)
+  vsLab: line 166: 5 of 8 cells (the last cells are empty)
+  vsLab: line 167: 6 of 8 cells (the last cells are empty)
+  vsLab: line 168: 6 of 8 cells (the last cells are empty)
+  vsLab: line 169: 6 of 8 cells (the last cells are empty)
+  vsLab: line 170: 6 of 8 cells (the last cells are empty)
+  vsLab: line 171: 6 of 8 cells (the last cells are empty)
+  vsLab: line 172: 6 of 8 cells (the last cells are empty)
+  vsLab: line 173: 6 of 8 cells (the last cells are empty)
+  vsLab: line 174: 6 of 8 cells (the last cells are empty)
+  vsLab: line 175: 6 of 8 cells (the last cells are empty)
+  vsLab: line 176: 6 of 8 cells (the last cells are empty)
+  vsLab: line 177: 6 of 8 cells (the last cells are empty)
+  vsLab: numbers 1…127: 127 distinct, holes 0
+  numbers after a token name: 31 checked, 31 equal to tokens.css
+  paths named: 30 checked
+  ✗ DESIGN.md: generated part «palette» missing
+  ✗ DESIGN.md: generated part «colourRoles» missing
+  ✗ DESIGN.md: generated part «type» missing
+  ✗ DESIGN.md: generated part «scale» missing
+  ✗ DESIGN.md: generated part «space» missing
+  ✗ DESIGN.md: generated part «grid» missing
+  ✗ DESIGN.md: generated part «media» missing
+  ✗ DESIGN.md: generated part «lines» missing
+  ✗ DESIGN.md: generated part «motion» missing
+  ✗ DESIGN.md: generated part «breakpoints» missing
+  ✗ DESIGN.md: generated part «counts» missing
+  ✗ DESIGN.md: generated parts differ from tokens.css (run with --write)
+  ✗ DESIGN.md: `--fw-semibold`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-gap-row`: not in tokens.css
+  ✗ DESIGN.md: `--display-size`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-type-intro`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-intro-line`: not in tokens.css
+  ✗ DESIGN.md: `--layout-max`: not in tokens.css
+  ✗ DESIGN.md: `--layout-max`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-lead-size`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-lead-line`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-h-group`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-h-item`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-toc-current-bg`: not in tokens.css
+  ✗ DESIGN.md: `--kc-type-project-mobile`: not in tokens.css
+  ✗ DESIGN.md: `--body-size`: not in tokens.css
+  ✗ DESIGN.md: `--surface-muted`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-motion-duration`: not in tokens.css
+  ✗ DESIGN.md: `--neutral-600`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-motion-duration`: not in tokens.css
+  ✗ DESIGN.md: `--kc-case-motion-ease`: not in tokens.css
+  ✗ next/base/catalog.md: `line-indicator`: looks like a token, not in tokens.css
+  ✗ next/base/catalog.md: `line-indicator`: looks like a token, not in tokens.css
+  ✗ next/base/catalog.md: section «Accents» missing
+  ✗ next/base/catalog.md: chapter-menu: no folder in next/base/blocks and the table does not say why
+  ✗ docs/catalog-vs-lab.md: line 232: a table without a head (no separator line under its first row), not drawn as a table
+  ✗ docs/catalog-vs-lab.md: line 241: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/catalog-vs-lab.md: line 242: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/catalog-vs-lab.md: line 243: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/catalog-vs-lab.md: line 244: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/catalog-vs-lab.md: line 245: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/catalog-vs-lab.md: line 246: 8 cells, the head of the table (line 232) has 6: the extra cells are not shown
+  ✗ docs/rebuild-plan.md: section 5.2 (statuses) missing
+docs-check: 43 differences between documents and code

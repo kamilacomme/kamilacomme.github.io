@@ -1,8 +1,11 @@
-# Catalogue of case blocks, new base (branch `rebuild/cases`, step 4.1)
+# Catalogue of case blocks, new base (branch `rebuild/cases`; written in step 4.1, brought up to date with the code after step 4.7г in step 4.9а, 21-12)
 
 Source of the block list: the three case JSON files in `next/content/cases/` (Jane, Greenly, Motion). This is the content contract: what a page may say and which
 named variant it may pick. How a block looks (columns, sizes, colours, spacing) is **not** here and **not** in the JSON: it is one rule in `next/base/blocks/<block>/style.css`
-(step 4.3) taking numbers from `tokens.css` (step 4.2). The old catalogue `docs/case-components.md` stays valid for the old pages until step 4.9в.
+taking numbers from `tokens.css` (the tokens and their roles: `DESIGN.md`). The old catalogue `docs/case-components.md` stays valid for the old pages until step 4.9в.
+
+Checked by `node next/tools/docs-check.mjs` against the code: the types and variants of the table of blocks equal those of `case-json-check.mjs`, the accents those of
+`next/base/motion/accent.mjs`, every token named here exists and every number written right after a token name is its value.
 
 Checked by `node next/tools/case-json-check.mjs` (unknown type or variant, field of appearance, straight apostrophe, image missing from sources).
 
@@ -86,13 +89,13 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |
 | `hero-reveal` | `title`, `titleLine2`, `description` (at most 130 signs), `tags` (the most important first), `passport` (required: exactly four rows `label` + `value`, labels fixed), `image` (`alt`, `art`), `loop` | | `subtitle` → `description`; `facts` removed; title in two fields | jane, greenly, motion |
-| `chapter-menu` | none | | | jane, greenly, motion |
+| `chapter-menu` | none | | | jane, greenly, motion — **not drawn**: no folder in `next/base/blocks`, the build skips it (`next/scripts/build.mjs` lists it as «not in the base yet»); the Sommaire is part of the dock (`next/base/chrome/`). Whether it stays in the data waits for Kamila (step 4.9а report) |
 | `lead` | `text`, `keys` (words in bold, the rest light italic) | | `span` removed | greenly |
 | `chapter-intro` | `text` | | `span` removed | jane, greenly, motion |
 | `text` | `text` | | was `text-6` | jane, greenly, motion |
 | `subheading` | `title` | | | jane, greenly, motion |
 | `callout` | `label`, `text` | | | jane, greenly |
-| `principles-list` | `items` (`title`, `text`) | `process` (three steps in a row of the cover chapter; was `columns-3`), `summary` (four items as a 2×2 grid, Jane "Bilan") | `columns-3` → `principles-list` + `process` | jane, greenly |
+| `principles-list` | `items` (`title`, `text`), `accent` (optional: `sequence`) | `process` (three steps in a row of the cover chapter; was `columns-3`), `summary` (four items as a 2×2 grid, Jane "Bilan") | `columns-3` → `principles-list` + `process` | jane, greenly |
 | `numbered-rows` | `items` (`title`, `text`) | | | greenly |
 | `title-table` | `title`, `rows` (`name`, `value`) | `wide` | `layout: "wide"` | greenly |
 | `two-columns` | `groups` (`label`, `items` of `title` + `text`) | `compare` (two columns side by side, one line under both labels; No 68) | `mode`, `plates`, `tone` removed | greenly |
@@ -103,9 +106,9 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | `quote` | `source`, `text` (the English prompt), `keys` | | | jane |
 | `prompt-anatomy` | `image`, `title`, `text`, `rows` (`name`, `value`), `label`, `prompt` (`title`, `text`), `plate` | | | jane |
 | `ai-episode` | `title`, `problem`, `before`, `method`, `steps` (`prompt`, `refs`), `after` | | | jane |
-| `image-full` | `image` (`src` or `art` {`horizontal`, `vertical`}, `alt`, `caption`) | | `side`, `span` removed | jane, greenly |
-| `image-pair` | `images` (`src`, `alt`, `caption`) | `slider` (before/after) | `ratio`, `slider` removed | jane, greenly |
-| `image-row-3` | `images`, `caption` | | `mobile`, `span` removed | jane |
+| `image-full` | `image` (`src` or `art` {`horizontal`, `vertical`}, `alt`, `caption`), `accent` (optional) | | `side`, `span` removed | jane, greenly |
+| `image-pair` | `images` (`src`, `alt`, `caption`), `accent` (optional, not with `slider`) | `slider` (before/after) | `ratio`, `slider` removed | jane, greenly |
+| `image-row-3` | `images`, `caption`, `accent` (optional) | | `mobile`, `span` removed | jane |
 | `sequence` | `images`, `caption` | | `span` removed | jane, greenly |
 | `logo-showcase` | `images` (`src`, `alt`, `caption`, `shape`: `vertical` / `horizontal` / `symbol`) | | `scale` → the base sizes a logo by its `shape` | jane |
 | `palette-swatches` | `swatches` (`name`, `role`, `hex`) | | `span` removed; the colours are the content (the client's palette) | jane |
@@ -118,7 +121,7 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 - `title-table` (`wide`): title (subheading) → table 32; rows 16 · line · 16; from 500 name 1fr | value auto (gap 24), below 500 the value under the name; the title as wide as the text lane (No 73).
 - `two-columns` (`compare`): label (label role, muted), a light line under it, one line under both labels side by side; the items of both columns in common rows; 740–1079 over the media lane, from 1080 over the text lane (No 68).
 - `track` (`grid`): from 740 two columns over the media lane, dot 16, line from the dot to the end of its column (8 · line · 8), title 24 lower, text 8 lower; below 740 one column, the dot centred on the capitals of the title; a done stage: dark dot and line (No 66).
-- `stat-bars`: bar 48, bar ↔ bar and label ↔ figure the gutter (16 below 500, 24 from 500; Kamila 15-12, step 4.6б P4, No 93); the scale is the largest `max`; the last bar is the result (pink up to `max`), the others blue (No 67); two colours, the grey track and the bar (Kamila 20-12, step 4.7в, No 122: the light pink part and the field `min` removed).
+- `stat-bars`: bar 48 (`media-bar` 48), bar ↔ bar and label ↔ figure the gutter (16 below 500, 24 from 500; Kamila 15-12, step 4.6б P4, No 93); the scale is the largest `max`; the last bar is the result (pink up to `max`), the others blue (No 67); two colours, the grey track and the bar (Kamila 20-12, step 4.7в, No 122: the light pink part and the field `min` removed; the result accepted by Kamila 21-12).
 - `stat-grid`: panels (surface-panel, padding `inset-panel` 16 below 500 / 24 from 500, gap the gutter 16 / 24; Kamila 15-12, step 4.6б P4, P5, No 93, 94), two per row from 500, an odd last one over the whole width; figure in the chapter role 700 (No 67).
 - `code-box`: panel `inset-panel` (16 below 500, 24 from 500; No 94), monospace token `type-code`, the typography of the build in its mode for prompts and code (No 74); caption 8 lower.
 - `image-pair` (`slider`): the before/after slider of the base (`parts/compare`, shared with the AI episode of Jane), 16:9 over the media lane; a caption equal to the word of its plate is not repeated (No 69).
@@ -142,19 +145,65 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 - **Layout of the cover (step 4.3г, lab a74be87 measured 14-12; docs/catalog-vs-lab.md No 29–33).** On the grid of its chapter: tags, title, description and passport on the text lane, the loop on the media lane. From the top: 24 over the tags (`gap-cover-tags`, after nav-space + gutter), tags → title 24, title → description `gap-cover-title` (24 / 16, Kamila 16-12, No 103), description → loop and loop → passport the step of a block (`gap-block`: 48 below 630, 64 from 630; Kamila 15-12, step 4.6б P7, No 96; was 48 and 64 on every screen). Tags: label 12/18 in a plate 4 / 8, tag ↔ tag 8 (`gap-tight`). Title and description are not trimmed (as in the lab); the second line of the title is not glued by rule A (its last word is held by a short word). Loop: `media-cover` 4:5 below 500 (the vertical file), 16:9 from 500; the poster is the photo of the cover, loaded first; one video file by the width (500), only while on the screen, never with «reduce motion» (`next/base/blocks/hero-reveal/behavior.js`). Passport: from 500 label in 2 of 8 columns of the text lane and value in 6 (`grid-passport`), rows 16 · line · 16; below 500 the value under the label (16).
 - **Anatomy of a prompt (step 4.3г; rule of Kamila 14-12).** From 1080 the text on the left and the photo 4:5 on the right; the columns change by the **height of the window**, as in the lab: 6/6 above 688, 7/5 at ≤688, 8/4 at ≤567, 9/3 at ≤447 (the photo stays within 85 % of the window; the column of the grid is 58 from 1080, so static CSS does it: breakpoints `anatomy-5/4/3`). Below 1080 the text, then the photo 32 lower on every width (`gap-stack`; Kamila 15-12, step 4.6б P1, No 90: the lab added the gutter, 48 / 56), on the text lane. Text: title (subheading) → line 16 → table 32 → row «Prompt complet» 32 (`gap-list`, as in the AI episodes; P2, No 91; from 1080 at the bottom of the column). Table: name 112, value the rest, 16 between; rows 16 · line · 16; below 500 the value under its name. The plate on the photo: label on white, 16 from the corner (8 below 500), `inset-plate`, the same for the plates «Avant» / «Après» of the curtain (P3, No 92). The row opens the window «Prompt» (the part `drawer`: 560 on the right from 500, the whole screen below; the prompt in the code role on grey; padding of the window and of the grey field `inset-panel`, 16 below 500, 24 from 500: P5, No 94).
 - **Episodes of AI (step 4.3г; variant 2 of the lab).** The episodes standing one after another in a chapter make one block: tabs (number, title in the ui role, the line 8 under them; 4 in a row from 1000, 2 × 2 below, the gutter between rows and columns: P4, No 93), under them one episode at a time (32). From 1000 the text in columns 1–4 and «Avant» / «Après» in 5–12; below 1000 the text, then the frames (one order, No 37); below 500 one frame 3:4 with a curtain to move. Text: «Problème» → line 16, note → note 32, row «Prompt» (the window with the prompts of the steps and their references, 3 in a row). «Après» takes the proportion of «Avant» from 500.
-- **Navbar and dock (step 4.3д, docs/catalog-vs-lab.md No 41–50).** One shared part of every page, not a block of the data: `next/base/chrome/` (render.mjs, style.css, behavior.js), texts in `next/content/site.json`, the Sommaire from the numbered chapters (from 01). Navbar: a pill «Projets | logo | EN + Me recruter» 16 below the top, on the grid (whole grid below 740, 10 columns on 740–1079, 8 from 1080); below 630 without «Projets», logo 16, «Me recruter» 12 on a plate 32 (tap 44), the pill 8 wider than the grid. It hides when the page scrolls down, comes back when it scrolls up or a link in it gets the focus; 240 ms. «EN» / «FR» leads to the same chapter of the pair page. Dock: a bar at the bottom, the indicator of state 3 px (`line-indicator`, Kamila 14-12, No 62, 65; grey `line-subtle`, the read part black) and a dark tab on the margin with the number of the chapter; shown after 45 % of a screen; the tab opens the Sommaire (304 from 630, margin to margin below); Esc, a click outside or a scroll closes it.
+- **Navbar and dock (step 4.3д, docs/catalog-vs-lab.md No 41–50).** One shared part of every page, not a block of the data: `next/base/chrome/` (render.mjs, style.css, behavior.js), texts in `next/content/site.json`, the Sommaire from the numbered chapters (from 01). Navbar: a pill «Projets | logo | EN + Me recruter» 16 below the top, on the grid (whole grid below 740, 10 columns on 740–1079, 8 from 1080); below 630 without «Projets», logo 16, «Me recruter» 12 on a plate 32 (tap 44), the pill 8 wider than the grid. It hides when the page scrolls down, comes back when it scrolls up or a link in it gets the focus; 240 ms. «EN» / «FR» leads to the same chapter of the pair page. Dock: a bar at the bottom, the indicator of state 3 px (`line-indicator-width`, Kamila 14-12, No 62, 65; grey `line-subtle`, the read part black) and a dark tab on the margin with the number of the chapter; shown after 45 % of a screen; the tab opens the Sommaire (304 from 630, margin to margin below); Esc, a click outside or a scroll closes it.
 - **Focus ring (Kamila 14-12, docs/catalog-vs-lab.md No 50).** Not a line but an indicator of state, the one exception to «every line 1 px»: a solid dark ring 2 px (`focus-width`, colour `focus-ring`), 2 away from the element (`focus-offset`), only from the keyboard (`:focus-visible`). One rule in `next/base/layout/page.css` for every interactive element of the base; the curtain shows it round its handle. No browser outline.
-- **Lines (Kamila 14-12, docs/catalog-vs-lab.md No 40).** Every line of the base is 1 px (one role `--line-width`); the two indicators of state are not lines: the bar of the dock 3 px (`line-indicator`) and the focus ring 2 px (`focus-width`), two numbers (Kamila 14-12, No 65). Grey (`line-subtle`) by default; the chosen and the active in black (`line-active`); the callout in `line-callout`.
+- **Lines (Kamila 14-12, docs/catalog-vs-lab.md No 40).** Every line of the base is 1 px (one role `--line-width`); the two indicators of state are not lines: the bar of the dock 3 px (`line-indicator-width`) and the focus ring 2 px (`focus-width`), two numbers (Kamila 14-12, No 65). Grey (`line-subtle`) by default; the chosen and the active in black (`line-active`); the callout in `line-callout`.
 - **Outline of an image (Kamila 14-12, No 38, 78, 80).** A thin outline only on an image with a light edge, found by the build (section «Look of a picture»), never on a window or a frame with the grey background.
 - **Order in an episode (Kamila 14-12, No 37).** One order on every screen: the text, then the frames, in the markup and on the screen.
 - **Passport.** Required in every case, exactly four rows with fixed labels: FR `Type`, `Année`, `Rôle`, `Outils`; EN `Type`, `Year`, `Role`, `Tools` (no "Livrables"). Checked by `case-json-check.mjs`.
-- **Cards «Continuer à explorer» (step 4.3е, docs/catalog-vs-lab.md No 49, 51–56).** Not a block of the data: the build writes them after the last chapter from `next` of the case (`next/base/blocks/next-cards/`, title and labels in `next/content/site.json`). Title in the role display, whole title 700 upright as in the lab (No 57, for Kamila) (56 / 48 / 32, 48 on a touch screen of 1080–1366, line 1.2), 192 / 128 below the last block, 32 above the cards (`gap-list`, title → grid; Kamila 15-12, step 4.6б P9, No 98; the lab 24). Three cards of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500 (48 apart). A card: picture 4:3 with the tags on it (at most 3, one line, label on a white plate `inset-plate` from the corner: 16, 8 below 500), name 24/1.2 16 lower, description body 14/21 grey 8 lower; the whole card is one link (to the case; a project without a case page opens in a new tab). 80 under the cards to the end of the page. The dock hides when the cards come 80 px into the window. A project without a case page (Tour de parole) has the same fields in `next/content/projects.json`, its picture source in `next/content/projects.sources.json`. Every picture comes from a source through `next/scripts/images.mjs` (Greenly and Motion: the source of their cover; No 54), never from a file of the old site (`next/tools/old-site-check.mjs`). No video on a card until step 4.7 (No 55, Kamila 14-12).
+- **Cards «Continuer à explorer» (step 4.3е, docs/catalog-vs-lab.md No 49, 51–56).** Not a block of the data: the build writes them after the last chapter from `next` of the case (`next/base/blocks/next-cards/`, title and labels in `next/content/site.json`). Title in the role display, a pair as the lead and the quote: 400 italic with the key words 700 upright («keys» of `next` in `next/content/site.json`: «Continuer à» / «Continue»; Kamila 14-12, No 57: in the lab the whole title is 700 upright) (56 / 48 / 32, 48 on a touch screen of 1080–1366, line 1.2), 192 / 128 below the last block, 32 above the cards (`gap-list`, title → grid; Kamila 15-12, step 4.6б P9, No 98; the lab 24). Three cards of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500 (48 apart). A card: picture 4:3 with the tags on it (at most 3, one line, label on a white plate `inset-plate` from the corner: 16, 8 below 500), name 24/1.2 16 lower, description body 14/21 grey 8 lower; the whole card is one link (to the case; a project without a case page opens in a new tab). 80 under the cards to the end of the page. The dock hides when the cards come 80 px into the window. A project without a case page (Tour de parole) has the same fields in `next/content/projects.json`, its picture source in `next/content/projects.sources.json`. Every picture comes from a source through `next/scripts/images.mjs` (Greenly and Motion: the source of their cover; No 54), never from a file of the old site (`next/tools/old-site-check.mjs`). **Video on a card** (Kamila 16-12, No 55, 115; step 4.7): the card plays the loop of the cover of the case it points to (the same files, wide from 500, tall below; no new weight); it loads after the first screen when the card is nearer than one screen to the window, plays only on the screen, never with «reduce motion» or without scripts. Tour de parole has no case page and no loop: its card keeps the picture. With a mouse the round cursor «Voir» / «View» stands over the whole card (section «Motion of the base»).
 - **The card takes everything from the cover of the case it points to:** the name (the first line of the title only, `title`), the description (`description`) and the tags. No separate card fields.
 - **Tags.** The cover shows all tags in one line, as many as fit. The card shows at most three, in the order of the data; the extra ones are hidden from the end. So in the data the tags stand by importance, the main one first.
 - **Length of the cover description: at most 130 signs.** Reason: the card text column is 304 px on 1440 and 3 lines is the limit; Jane FR (127 signs) fills 3 lines exactly, Greenly at 145 signs gave 4 (measured in the lab 13-12). Checked by `case-json-check.mjs`; a longer text is shortened, never cut by the layout.
 - **Nothing invisible in the data:** no `approval`, no `unused` in `sources.json`, no field that the page does not show (`AGENTS.md`, rule of cleanliness). Kept: `alt`, the labels of videos, the page title, the structure fields.
 
+## Parts of every page (not blocks of the data)
+The build writes them on every case page; the data has no field for them. One folder each, shared by the three cases.
+| Part | Folder | What it is |
+| --- | --- | --- |
+| title of a chapter | `next/base/blocks/chapter-title/` | number (two digits, as in the Sommaire) and name, from `chapter.title`; a chapter marked `unnumbered` has no number and its title is for screen readers only (Motion, No 85) |
+| navbar, dock, Sommaire | `next/base/chrome/` | section «The cover and the card» below; texts in `next/content/site.json` (`nav`, `dock`) |
+| cards «Continuer à explorer» | `next/base/blocks/next-cards/` | from `next` of the case and `next/content/projects.json`; section below |
+| curtain «before / after» | `next/base/parts/compare/` | shared by the AI episode of Jane and `image-pair` `slider` |
+| window «Prompt» | `next/base/parts/drawer/` | shared by the anatomy of a prompt and the AI episodes |
+| motion and the round cursor | `next/base/motion/` | section «Motion of the base» below; the labels of the cursor in `next/content/site.json` (`cursor`) |
+| first screen first | `next/base/load/` | the first screen loads first, the rest near the window (`media-defer-ahead`, No 61) |
+
+## Accents (step 4.7; plan 3.2)
+A photo block or a list may name one way of moving with the field `accent`, a word, never a number or a duration. Exactly these words on exactly these blocks
+(`next/base/motion/accent.mjs`; `case-json-check.mjs` rejects any other):
+| Block | Words |
+| --- | --- |
+| `image-full` | `mask` (the photo opens from left to right), `settle` (the photo comes back to its size inside its frame), `zoom` (with a mouse the photo grows under the pointer) |
+| `image-pair` | `mask`, `settle`, `zoom`; never on the variant «slider» |
+| `image-row-3` | `mask`, `settle`, `zoom` |
+| `principles-list` | `sequence` (the items appear one after another) |
+
+Used now (8 places): Jane `settle` (the first large photo of the campaign), `mask` (the vines, two photos of «Bilan»), `zoom` (pendant and seal, photos on the shoulder and with the backpack), `sequence` (Jane «Bilan», Greenly «Ce qui entre» and «Le problème»). Whether `accent` on a list is right (an extension of plan 3.2) waits for Kamila (No 114).
+
+## Motion of the base (step 4.7, variant D of the lab, accepted by Kamila 13-12; the cursor and the stages accepted 21-12)
+One rule for the three cases (`next/base/motion/`): the type of a block decides where it moves; the numbers are the tokens `--motion-*` (table in `DESIGN.md`).
+Everything appears once, the first screen is never held back, the layout never moves; with «reduce motion», in print and without scripts everything is seen at once.
+| Block or part | Motion |
+| --- | --- |
+| `palette-swatches`, `sequence` | the swatches and the frames appear one after another (`sequence`) |
+| `principles-list` with `accent` `sequence` | the items appear one after another |
+| `image-full`, `image-pair`, `image-row-3` with an `accent` | `mask`, `settle` or `zoom` (section «Accents») |
+| `stat-bars` | the bars fill from the left one after another (`fill`) |
+| `stat-grid` | the tiles come up one after another with a small overshoot (`pop`) |
+| `lead`, `quote` | the words follow the scroll in both directions (`follow`) |
+| `track` | the stages light up one after another with the scroll, in both directions, as on the site now and in the lab (`scripts/case/track.js` of a74be87): a stage not reached has an empty dot, a grey line (`line-subtle`) and its text paler; a reached one takes its real look (a done stage: dark dot and line drawn dark) (No 124, accepted by Kamila 21-12) |
+| `image-pair` `slider`, the first of the page | the curtain swings once when it is on the screen; a touch, a click or a key stops it |
+| `ai-episode` | the episode chosen with a tab fades in |
+| `video` `link` | the play disc turns grey under the mouse |
+| `hero-reveal` | with a mouse the round cursor «SCROLL» over the picture while the page is scrolled no more than 40 (`motion-scroll-away` 40); a click scrolls by the height of the window minus 160 (`media-window-reserve` 160) (No 123, 126; «Scroll» also in French, Kamila 21-12) |
+| cards «Continuer» | with a mouse the picture grows a little under the pointer and the round cursor «VOIR» / «VIEW» stands over the whole card; the card plays the loop of the cover of its case |
+| navbar, dock | the navbar hides when the page scrolls down and comes back when it scrolls up; the dock appears after 45 % of a screen (`motion-dock-show` 45 %); thresholds in `DESIGN.md`, section «Движение» (No 127) |
+
+The round cursor: a white circle 80 (`media-cursor` 80) with its label in the label role, 12 down and right of the arrow, only for a mouse or a trackpad, never on a touch screen; a picture only (aria-hidden, no clicks), under the navbar and the dock.
+
 Not carried over from the old base: `text-image`, `detail-grid`, `outcome-montage`, `carousel`, `label-columns`, `cards-photo` (only the `example` page used them).
 
 ## Variants named by the converter, to be confirmed by Kamila
+Still open (question 4 of the report of step 4.1, 13-12; no answer recorded since).
 `process`, `summary`, `slider`, `wide`, `compare`, `grid`, `link`, `inline`, `loop`: the names are mine, taken from the old numbers and modes (plan 1.6, 1.7). Renaming one is a search and replace in three JSON files and this table.

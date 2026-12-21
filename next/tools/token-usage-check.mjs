@@ -41,7 +41,7 @@ for (const f of baseFiles) for (const r of refs(strip(fs.readFileSync(f, 'utf8')
 // step 4.7б: the navbar reads its two durations when used, through its helper ms('--x') — missed by this check until 4.8)
 const walkJs = (dir) => fs.readdirSync(dir, {withFileTypes: true}).flatMap((e) => e.isDirectory() ? walkJs(path.join(dir, e.name)) : e.name.endsWith('.js') ? [path.join(dir, e.name)] : []);
 const jsFiles = walkJs(path.join(next, 'base'));
-for (const f of jsFiles) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(?:getPropertyValue|ms)\(\s*'(--[\w-]+)'\s*\)/g)) { if (!defs.has(m[1])) errors0.push(`${path.relative(repo, f)}: reads ${m[1]}, which tokens.css does not define`); baseUses.add(m[1]); }
+for (const f of jsFiles) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(?:getPropertyValue|ms|px)\(\s*'(--[\w-]+)'\s*\)/g)) { if (!defs.has(m[1])) errors0.push(`${path.relative(repo, f)}: reads ${m[1]}, which tokens.css does not define`); baseUses.add(m[1]); }
 
 // Roles in use: taken by the base, then everything those roles refer to.
 const usedRoles = new Set();

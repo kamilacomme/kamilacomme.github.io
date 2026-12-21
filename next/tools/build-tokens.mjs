@@ -20,17 +20,16 @@ export function loadTokens() {
 
 const fail = (msg) => { throw new Error(`tokens.json: ${msg}`); };
 
-// "{group.key}" → var(--p-group-key); anything else stays as written.
+// "{group.key}" → var(--p-group-key), also inside a value (step 4.7в: «calc(100svh - {space.20})», so a number of a role written
+// with other words still comes from one primitive); anything else stays as written.
 function ref(value, tokens, where) {
   if (typeof value !== 'string') fail(`${where}: value must be a string`);
-  const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(value);
-  if (!m) {
-    if (value.includes('{')) fail(`${where}: bad reference ${value}`);
-    return value;
-  }
-  const [, group, key] = m;
-  if (!tokens.primitive[group] || !tokens.primitive[group][key]) fail(`${where}: unknown primitive ${value}`);
-  return `var(--p-${group}-${key})`;
+  const out = value.replace(/\{([a-z-]+)\.([a-z0-9-]+)\}/g, (all, group, key) => {
+    if (!tokens.primitive[group] || !tokens.primitive[group][key]) fail(`${where}: unknown primitive ${all}`);
+    return `var(--p-${group}-${key})`;
+  });
+  if (/[{}]/.test(out)) fail(`${where}: bad reference ${value}`);
+  return out;
 }
 
 // A role value is a string, or {base, <breakpoint>: …} for a value that changes from a breakpoint up.

@@ -5,7 +5,7 @@
    more than 4 px or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
    Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
-   focus outside or a scroll of more than 40 px closes it. The language link keeps the current chapter. */
+   focus outside or a scroll of more than motion-scroll-away (40 px) closes it. The language link keeps the current chapter. */
 (function () {
   var root = document.documentElement, nav = document.querySelector('[data-nav]'), dock = document.querySelector('[data-dock]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +63,7 @@
     }
     var share = Math.min(1, Math.max(0, y / Math.max(1, root.scrollHeight - vh)));
     read.style.setProperty('--media-progress', String(share));
-    if (!sheet.hidden && Math.abs(y - openY) > 40) setOpen(false);
+    if (!sheet.hidden && Math.abs(y - openY) > ms('--motion-scroll-away')) setOpen(false);   // the same «moved away» as the cursor of the cover (No 126)
   }
 
   tab.addEventListener('click', function (e) {
@@ -164,8 +164,8 @@
    4. The round cursor (step 4.7в; as in the lab a74be87, scripts/case/hero.js): only for a mouse or a trackpad ((hover: hover)
       and (pointer: fine), and a pointer of the type mouse), never for touch, a pen or the keyboard. Over an element with data-cursor
       a white circle with that label (from «cursor» of site.json) follows the pointer. With data-cursor-top (the cover, «Scroll»)
-      it shows only while the page is not scrolled (up to CURSOR_TOP px), and a click there scrolls down by the height of the
-      window minus CURSOR_SCROLL px (smoothly; at once with «reduce motion»). Over a card «Continuer» a click is left to the link.
+      it shows only while the page is not scrolled (up to motion-scroll-away, 40 px), and a click there scrolls down by the height of the
+      window minus media-window-reserve (160 px) (smoothly; at once with «reduce motion»). Over a card «Continuer» a click is left to the link.
       The circle is a picture only (aria-hidden): links, focus and keys work as without it; without this script there is none.
    With «reduce motion» nothing is held back and nothing moves; without this script nothing is held back. */
 (function () {
@@ -321,8 +321,9 @@
   }
 
   // ---- 4. the round cursor ----
-  // the two distances of the lab (a74be87, scripts/case/hero.js), as the thresholds of the navbar (next/base/chrome/behavior.js)
-  var CURSOR_TOP = 40, CURSOR_SCROLL = 160;
+  // the two distances of the lab (a74be87, scripts/case/hero.js) are tokens shared with the Sommaire (decision of Kamila 21-12, No 126):
+  // motion-scroll-away (40: the page is moved away; the Sommaire closes) and media-window-reserve (160: the room the Sommaire leaves)
+  function px(name) { return parseFloat(getComputedStyle(root).getPropertyValue(name)); }
   function cursor(target) {
     var top = target.hasAttribute('data-cursor-top');
     var el = document.createElement('div');
@@ -332,15 +333,15 @@
     document.body.appendChild(el);
     function hide() { el.removeAttribute('data-on'); }
     target.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || (top && window.scrollY > CURSOR_TOP)) { hide(); return; }
+      if (e.pointerType !== 'mouse' || (top && window.scrollY > px('--motion-scroll-away'))) { hide(); return; }
       el.style.translate = e.clientX + 'px ' + e.clientY + 'px';
       el.setAttribute('data-on', '');
     }, { passive: true });
     target.addEventListener('pointerleave', hide, { passive: true });
-    window.addEventListener('scroll', function () { if (!top || window.scrollY > CURSOR_TOP) hide(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (!top || window.scrollY > px('--motion-scroll-away')) hide(); }, { passive: true });
     if (top) target.addEventListener('click', function (e) {
-      if ((e.pointerType && e.pointerType !== 'mouse') || window.scrollY > CURSOR_TOP) return;
-      window.scrollTo({ top: window.innerHeight - CURSOR_SCROLL, behavior: reduce.matches ? 'auto' : 'smooth' });
+      if ((e.pointerType && e.pointerType !== 'mouse') || window.scrollY > px('--motion-scroll-away')) return;
+      window.scrollTo({ top: window.innerHeight - px('--media-window-reserve'), behavior: reduce.matches ? 'auto' : 'smooth' });
     });
   }
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) [].slice.call(document.querySelectorAll('[data-cursor]')).forEach(cursor);

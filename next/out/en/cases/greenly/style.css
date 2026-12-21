@@ -62,14 +62,20 @@
   /* Primitives: only this file and the tokens page use them. */
   --p-color-white: #ffffff;
   --p-color-neutral-200: #f6f4f6;
+  --p-color-neutral-300: #f2eef2;
   --p-color-neutral-400: #e6e0e6;
+  --p-color-neutral-700: #9e9a9e;
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
+  --p-color-pink-200: #ffebfd;
   --p-color-pink-300: #ffdcfb;
   --p-color-pink-500: #fdb4f5;
   --p-color-pink-600: #f589ea;
+  --p-color-pink-800: #821c78;
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
+  --p-color-blue-200: #e1f5ff;
   --p-color-blue-300: #b0e5fd;
+  --p-color-lemon-200: #f8fee7;
   --p-font-display: Figtree, "Figtree fallback", system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -105,11 +111,13 @@
   --p-space-2: 16px;
   --p-space-3: 24px;
   --p-space-4: 32px;
+  --p-space-5: 40px;
   --p-space-6: 48px;
   --p-space-8: 64px;
   --p-space-9: 72px;
   --p-space-10: 80px;
   --p-space-16: 128px;
+  --p-space-20: 160px;
   --p-space-24: 192px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
@@ -273,7 +281,8 @@
   --media-dock-tab-min: var(--p-space-6);
   --media-dock-arrow: 12px;
   --media-sommaire-width: 304px;
-  --media-sommaire-max: calc(100svh - 160px);
+  --media-sommaire-max: calc(100svh - var(--p-space-20));
+  --media-window-reserve: var(--p-space-20);
   --media-nav-shift: 0 -100%;
   --media-turn: 0.5turn;
   --media-progress: 0;
@@ -346,6 +355,7 @@
   --motion-shift: var(--p-space-2);
   --motion-pop-shift: var(--p-space-4);
   --motion-cursor: var(--p-motion-step-palette);
+  --motion-scroll-away: var(--p-space-5);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);

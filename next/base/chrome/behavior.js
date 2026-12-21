@@ -3,7 +3,7 @@
    more than 4 px or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
    Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
-   focus outside or a scroll of more than 40 px closes it. The language link keeps the current chapter. */
+   focus outside or a scroll of more than motion-scroll-away (40 px) closes it. The language link keeps the current chapter. */
 (function () {
   var root = document.documentElement, nav = document.querySelector('[data-nav]'), dock = document.querySelector('[data-dock]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,7 +61,7 @@
     }
     var share = Math.min(1, Math.max(0, y / Math.max(1, root.scrollHeight - vh)));
     read.style.setProperty('--media-progress', String(share));
-    if (!sheet.hidden && Math.abs(y - openY) > 40) setOpen(false);
+    if (!sheet.hidden && Math.abs(y - openY) > ms('--motion-scroll-away')) setOpen(false);   // the same «moved away» as the cursor of the cover (No 126)
   }
 
   tab.addEventListener('click', function (e) {

@@ -7,6 +7,8 @@
 //   "waiting for a block" (Kamila, 13-12: the same for roles and for the primitives 96 and 4 that the lab uses);
 //   from the first block on, every token not taken is an error;
 //   3. always binding: no CSS of next/ refers to a token that tokens.css does not define (a removed token left behind).
+//   Exception (Kamila 21-12, step 4.7в): a colour of the palette (primitive --p-color-*) may stay unused: the palette is part of the
+//   design system and is not deleted with a block. It is listed, not an error. Roles and every other primitive: as above.
 // The tokens page (next/showcase) does not count as a use: it shows every token by construction.
 // Exit code 0 when clean, 1 with the names.
 import fs from 'node:fs';
@@ -62,7 +64,8 @@ const noRole = waitingPrimitives.filter((p) => !takenByAnyRole.has(p));
 const waitingPath = path.join(here, 'token-waiting.json');
 const waiting = fs.existsSync(waitingPath) ? JSON.parse(fs.readFileSync(waitingPath, 'utf8')).tokens : {};
 const blockThere = (b) => fs.existsSync(path.join(next, 'base', 'blocks', b)) || fs.existsSync(path.join(next, 'base', 'layout', `${b}.css`));
-const unused = [...waitingRoles, ...waitingPrimitives];
+const palette = waitingPrimitives.filter((p) => p.startsWith('--p-color-'));
+const unused = [...waitingRoles, ...waitingPrimitives.filter((p) => !palette.includes(p))];
 if (blockFiles.length) {
   for (const n of unused) {
     const w = waiting[n];
@@ -83,6 +86,7 @@ for (const f of walk(next)) {
 console.log(`token-usage-check: ${primitives.length} primitives, ${roles.length} roles (CSS variables of tokens.css); base CSS files ${baseFiles.length}, block CSS files ${blockFiles.length}`);
 console.log(`  roles taken by the base: ${roles.length - waitingRoles.length} of ${roles.length}`);
 console.log(`  primitives taken: ${primitives.length - waitingPrimitives.length} of ${primitives.length}; taken by no role at all: ${noRole.length ? noRole.join(' ') : 'none'}`);
+console.log(`  colours of the palette kept unused (Kamila 21-12): ${palette.length ? palette.join(' ') : 'none'}`);
 if (blockFiles.length) {
   const by = {};
   for (const n of unused) if (waiting[n]) (by[`${waiting[n].step} ${waiting[n].block}`] ||= []).push(n);

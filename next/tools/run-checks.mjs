@@ -54,6 +54,7 @@ const CHECKS = [
   ['motion-latency', ['node', T + 'motion-latency-check.mjs', '--timeout', '240'], 260, 'heavy'],   // No 119: every held element is seen within 1.5 s of the line (Chrome and WebKit, style.css late too)
   ['chrome-check', ['node', T + 'chrome-check.mjs'], 180, 'heavy'],
   ['keyboard-check', ['node', T + 'keyboard-check.mjs'], 180, 'heavy'],
+  ['track-check', ['node', T + 'track-check.mjs'], 180, 'browser'],   // step 4.7в: the stages of a track follow the scroll, as on the site now (20 s alone on the Mac)
   ['cursor-check', ['node', T + 'cursor-check.mjs'], 240, 'heavy'],   // step 4.7в: the round cursor of the cover and the cards (mouse only), 32–35 s alone on the Mac
   ...(WITH_SPEED ? [
     ['speed jane, greenly', ['node', T + 'speed-check.mjs', path.join(LOGS, 'speed-jane-greenly.json'), '--case', 'jane,greenly', '--targets', 'new-fr:phone,new-en:phone', '--origin', 'http://localhost:8003', '--timeout', '230'], 240, 'heavy'],   // 12 Lighthouse runs, 80 s in the cloud (4.8b)

@@ -65,6 +65,7 @@
   --p-color-neutral-400: #e6e0e6;
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
+  --p-color-pink-300: #ffdcfb;
   --p-color-pink-500: #fdb4f5;
   --p-color-pink-600: #f589ea;
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
@@ -155,6 +156,9 @@
   --p-motion-follow-end: 35%;
   --p-motion-follow-dim: 0.5;
   --p-motion-follow-full: 1;
+  --p-motion-track-start: 80%;
+  --p-motion-track-span: 30%;
+  --p-motion-track-dim: 0.82;
   --p-motion-nudge-wait: 300ms;
   --p-motion-nudge-out: 500ms;
   --p-motion-nudge-back: 1300ms;
@@ -324,6 +328,11 @@
   --motion-follow-end: var(--p-motion-follow-end);
   --motion-follow-dim: var(--p-motion-follow-dim);
   --motion-follow: var(--p-motion-follow-full);
+  --motion-track-start: var(--p-motion-track-start);
+  --motion-track-span: var(--p-motion-track-span);
+  --motion-track-dim: var(--p-motion-track-dim);
+  --motion-track-state: var(--p-motion-step-list-process);
+  --motion-track: var(--p-motion-follow-full);
   --motion-nudge-wait: var(--p-motion-nudge-wait);
   --motion-nudge-out: var(--p-motion-nudge-out);
   --motion-nudge-back: var(--p-motion-nudge-back);
@@ -1710,6 +1719,9 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
    fill      the bar of stat-bars fills from the left;
    pop       the tile of stat-grid comes up from 32 below, from 0.95, with a small overshoot;
    follow    the words of the large text follow the scroll in both directions (the script writes --motion-follow per word);
+   track     the stages of a track follow the scroll in both directions (step 4.7в, as on the site now): a stage not reached yet has an
+             empty dot, a grey line and its title and text at motion-track-dim (0.82); reached, it takes its real look (only while the script drives the block: data-motion-live) (a done stage:
+             full dot, its line drawn dark from the dot onwards by the share --motion-track the script writes), in motion-track-state.
    zoom      only with a mouse: the photo grows 1.05 under the pointer (data-motion-zoom on the frame .kc-frame-clip).
    cursor    only with a mouse or a trackpad: a white circle (media-cursor, 80) with its label follows the pointer over the cover
              («Scroll») and over a card «Continuer» («Voir» / «View»), down and right of the arrow by gap-tight + gap-inner (12);
@@ -1750,6 +1762,19 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   [data-motion="pop"][data-motion-wait] { opacity: 0; translate: 0 var(--motion-pop-shift); scale: var(--motion-pop-scale); }
 
   .kc-word { opacity: var(--motion-follow); }
+
+  [data-motion="track"][data-motion-live] .kc-stage-dot { transition: background-color var(--motion-track-state); }
+  [data-motion="track"][data-motion-live] .kc-stage:not([data-motion-on]) .kc-stage-dot { background: none; }
+  [data-motion="track"][data-motion-live] :is(.kc-stage-title, .kc-stage-text) { transition: opacity var(--motion-track-state); }
+  [data-motion="track"][data-motion-live] .kc-stage:not([data-motion-on]) :is(.kc-stage-title, .kc-stage-text) { opacity: var(--motion-track-dim); }
+  [data-motion="track"][data-motion-live] .kc-stage--done .kc-stage-line {
+    background: linear-gradient(var(--line-active) calc(var(--motion-track) * var(--media-fill)), var(--line-subtle) calc(var(--motion-track) * var(--media-fill)));
+  }
+  @media (min-width: 740px) {
+    [data-motion="track"][data-motion-live] .kc-stage--done .kc-stage-line {
+      background: linear-gradient(to right, var(--line-active) calc(var(--motion-track) * var(--media-fill)), var(--line-subtle) calc(var(--motion-track) * var(--media-fill)));
+    }
+  }
 
   /* shown at once, without a transition: an element jumped over (Sommaire), one that gets the keyboard focus, or one already
      on the screen when the page came back to a scrolled position */

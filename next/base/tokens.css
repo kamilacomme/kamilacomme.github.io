@@ -62,6 +62,7 @@
   --p-color-neutral-400: #e6e0e6;
   --p-color-neutral-800: #5c575c;
   --p-color-neutral-900: #222022;
+  --p-color-pink-300: #ffdcfb;
   --p-color-pink-500: #fdb4f5;
   --p-color-pink-600: #f589ea;
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
@@ -152,6 +153,9 @@
   --p-motion-follow-end: 35%;
   --p-motion-follow-dim: 0.5;
   --p-motion-follow-full: 1;
+  --p-motion-track-start: 80%;
+  --p-motion-track-span: 30%;
+  --p-motion-track-dim: 0.82;
   --p-motion-nudge-wait: 300ms;
   --p-motion-nudge-out: 500ms;
   --p-motion-nudge-back: 1300ms;
@@ -321,6 +325,11 @@
   --motion-follow-end: var(--p-motion-follow-end);
   --motion-follow-dim: var(--p-motion-follow-dim);
   --motion-follow: var(--p-motion-follow-full);
+  --motion-track-start: var(--p-motion-track-start);
+  --motion-track-span: var(--p-motion-track-span);
+  --motion-track-dim: var(--p-motion-track-dim);
+  --motion-track-state: var(--p-motion-step-list-process);
+  --motion-track: var(--p-motion-follow-full);
   --motion-nudge-wait: var(--p-motion-nudge-wait);
   --motion-nudge-out: var(--p-motion-nudge-out);
   --motion-nudge-back: var(--p-motion-nudge-back);

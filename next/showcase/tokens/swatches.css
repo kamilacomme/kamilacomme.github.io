@@ -43,6 +43,7 @@
 .swatch-chip--neutral-400 { background: var(--p-color-neutral-400); }
 .swatch-chip--neutral-800 { background: var(--p-color-neutral-800); }
 .swatch-chip--neutral-900 { background: var(--p-color-neutral-900); }
+.swatch-chip--pink-300 { background: var(--p-color-pink-300); }
 .swatch-chip--pink-500 { background: var(--p-color-pink-500); }
 .swatch-chip--pink-600 { background: var(--p-color-pink-600); }
 .swatch-chip--ink-72 { background: var(--p-color-ink-72); }

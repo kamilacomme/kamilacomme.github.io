@@ -12,6 +12,12 @@
    3. The first curtain «before / after» of the page (block image-pair, variant slider) swings once when it stands in the middle
       of the window: 50 → motion-nudge-left → motion-nudge-right → 50 at motion-nudge-out, -back, motion-nudge; a touch, a click or
       a key on it stops the swing.
+   5. The stages of a track (data-motion = track; step 4.7в, as on the site now and in the lab a74be87, scripts/case/track.js): they
+      follow the scroll in both directions. Progress 0 when the top of the block is at motion-track-start (80 %) of the window, 1 when
+      it has gone up motion-track-span (30 %) of the window plus its own height more; u = progress × (N − 1). Stage i is reached
+      (data-motion-on) when u ≥ i (the first one always), and the line after it is drawn dark by clamp(u − i, 0, 1) (--motion-track).
+      The look of «not reached» exists only while the script drives the block (data-motion-live; not data-motion-wait, which is «appear once»): without the script, with «reduce
+      motion» and in print every stage shows its real look.
    4. The round cursor (step 4.7в; as in the lab a74be87, scripts/case/hero.js): only for a mouse or a trackpad ((hover: hover)
       and (pointer: fine), and a pointer of the type mouse), never for touch, a pen or the keyboard. Over an element with data-cursor
       a white circle with that label (from «cursor» of site.json) follows the pointer. With data-cursor-top (the cover, «Scroll»)
@@ -41,9 +47,11 @@
   var nRight = parseFloat(css.getPropertyValue('--motion-nudge-right'));
   var nTop = parseFloat(css.getPropertyValue('--motion-nudge-top')) / 100;
   var nBottom = parseFloat(css.getPropertyValue('--motion-nudge-bottom')) / 100;
+  var tStart = parseFloat(css.getPropertyValue('--motion-track-start')) / 100;
+  var tSpan = parseFloat(css.getPropertyValue('--motion-track-span')) / 100;
 
   // ---- 1. appear once ----
-  var items = [].slice.call(document.querySelectorAll('[data-motion]:not([data-motion="follow"])'));
+  var items = [].slice.call(document.querySelectorAll('[data-motion]:not([data-motion="follow"]):not([data-motion="track"])'));
   var blocks = new Map();
   items.forEach(function (el) {   // the number of an element among the moving elements of its block
     var block = el.closest('.kc-chapter > *') || el.parentNode;
@@ -123,6 +131,28 @@
     paint();
   }
 
+  // ---- 5. the stages of a track follow the scroll ----
+  var tracks = [].slice.call(document.querySelectorAll('[data-motion="track"]')).map(function (t) {
+    return { el: t, stages: [].slice.call(t.querySelectorAll('.kc-stage')), shown: [] };
+  });
+  function holdTracks(on) { tracks.forEach(function (t) { if (on) t.el.setAttribute('data-motion-live', ''); else t.el.removeAttribute('data-motion-live'); }); }
+  function paintTracks() {
+    var h = window.innerHeight;
+    tracks.forEach(function (t) {
+      var r = t.el.getBoundingClientRect(), n = t.stages.length;
+      var progress = Math.min(1, Math.max(0, (tStart * h - r.top) / (tSpan * h + r.height)));
+      var u = progress * (n - 1);
+      t.stages.forEach(function (s, i) {
+        var fill = Math.min(1, Math.max(0, u - i)).toFixed(3), on = i === 0 || u >= i - 0.001;
+        if (t.shown[i] === fill + on) return;
+        t.shown[i] = fill + on;
+        var line = s.querySelector('.kc-stage-line');
+        if (line) line.style.setProperty('--motion-track', fill);
+        if (on) s.setAttribute('data-motion-on', ''); else s.removeAttribute('data-motion-on');
+      });
+    });
+  }
+
   // ---- 3. the first curtain swings once ----
   var slider = document.querySelector('.kc-slider .kc-compare'), range = slider && slider.querySelector('.kc-compare-range');
   var swung = false, stopSwing = false;
@@ -179,21 +209,22 @@
     if (reduce.matches) return;
     scan(false);
     paint();
+    paintTracks();
     swing();
   }
   function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-  if (!reduce.matches) { arm(); startFollow(); }
+  if (!reduce.matches) { arm(); startFollow(); paintTracks(); holdTracks(true); }
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
   if (document.readyState === 'complete') { if (!reduce.matches) scan(true); }
   else window.addEventListener('load', function () { if (!reduce.matches) scan(true); });
-  window.addEventListener('beforeprint', showAll);
+  window.addEventListener('beforeprint', function () { showAll(); holdTracks(false); });
   document.addEventListener('focusin', function (e) {
     var el = e.target.closest && e.target.closest('[data-motion-wait]');
     if (el) show(el, true);
     if (e.target.querySelectorAll) [].slice.call(e.target.querySelectorAll('[data-motion-wait]')).forEach(function (x) { show(x, true); });
   });
-  reduce.addEventListener('change', function () { if (reduce.matches) showAll(); else { startFollow(); request(); } });
+  reduce.addEventListener('change', function () { if (reduce.matches) { showAll(); holdTracks(false); } else { startFollow(); paintTracks(); holdTracks(true); request(); } });
   request();
   }
 })();

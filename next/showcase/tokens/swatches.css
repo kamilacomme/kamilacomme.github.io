@@ -39,6 +39,7 @@
 .scale-bar--16 { width: var(--p-space-16); }
 .scale-bar--20 { width: var(--p-space-20); }
 .scale-bar--24 { width: var(--p-space-24); }
+.scale-bar--25 { width: var(--p-space-25); }
 .scale-bar--half { width: var(--p-space-half); }
 .swatch-chip--white { background: var(--p-color-white); }
 .swatch-chip--neutral-200 { background: var(--p-color-neutral-200); }

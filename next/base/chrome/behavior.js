@@ -1,7 +1,9 @@
 /* Navbar and dock (step 4.3д, as in the lab a74be87 «navbar and dock 6»).
-   Navbar: shown at the top of the page; hides when the page scrolls down more than 4 px, comes back when it scrolls up
-   more than 4 px or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
-   Dock: shown once the page is scrolled past 45 % of the window, hidden again once the cards «Continuer» come 80 px into it; the tab shows the chapter whose top is above 200 px;
+   Every distance is a token (step 4.7г, No 127; no number in this file): motion-scroll-top 8, motion-scroll-step 4, motion-dock-show
+   45 %, motion-dock-end 80, motion-chapter-line 200, motion-scroll-away 40.
+   Navbar: shown at the top of the page (scroll-top); hides when the page scrolls down more than scroll-step, comes back when it scrolls up
+   more than scroll-step or when a link in it gets the focus; it does not hide while a link in it has the keyboard focus. A jump from the Sommaire keeps it hidden.
+   Dock: shown once the page is scrolled past dock-show of the window, hidden again once the cards «Continuer» come dock-end into it; the tab shows the chapter whose top is above chapter-line;
    the line shows the read part of the page. The tab opens and closes the Sommaire; Esc, a click outside, a move of the
    focus outside or a scroll of more than motion-scroll-away (40 px) closes it. The language link keeps the current chapter. */
 (function () {
@@ -12,11 +14,12 @@
   // without a new event; after a jump from the Sommaire the navbar stays hidden motion-jump-lock. Read when used, not when the
   // script starts: on a first visit Safari can run this script before style.css is applied, and the token is then empty (No 119)
   function ms(name) { return parseFloat(getComputedStyle(root).getPropertyValue(name)); }
+  var px = ms;   // the same reading for a distance (px) or a share (%) of a token, read when used
   var chapters = [].slice.call(document.querySelectorAll('.kc-chapter'));
 
   function current() {
     var cur = null;
-    chapters.forEach(function (s) { if (s.getBoundingClientRect().top <= 200) cur = s; });
+    chapters.forEach(function (s) { if (s.getBoundingClientRect().top <= px('--motion-chapter-line')) cur = s; });
     return cur || chapters[0];
   }
 
@@ -24,9 +27,10 @@
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
       if (lock) { lastY = y; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = 0; }, ms('--motion-scroll-settle')); return; }
-      if (y <= 8) root.removeAttribute('data-nav-hidden');
-      else if (y > lastY + 4) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
-      else if (y < lastY - 4) root.removeAttribute('data-nav-hidden');
+      var step = px('--motion-scroll-step');
+      if (y <= px('--motion-scroll-top')) root.removeAttribute('data-nav-hidden');
+      else if (y > lastY + step) { if (!nav.querySelector(':focus-visible')) root.setAttribute('data-nav-hidden', ''); }   // not while a link in it has the keyboard focus (step 4.4б: a scroll event that came after the focus hid it)
+      else if (y < lastY - step) root.removeAttribute('data-nav-hidden');
       else return;
       lastY = y;
     }, { passive: true });
@@ -49,10 +53,10 @@
   function close(focus) { if (!sheet.hidden) { setOpen(false); if (focus) tab.focus(); } }
   function update() {
     var y = window.scrollY, vh = window.innerHeight;
-    var end = next && next.getBoundingClientRect().top < vh - 80;   // the cards «Continuer» are on the screen: the dock goes (as in the lab)
-    if (y > vh * 0.45 && !end) dock.setAttribute('data-visible', ''); else { dock.removeAttribute('data-visible'); setOpen(false); }
+    var end = next && next.getBoundingClientRect().top < vh - px('--motion-dock-end');   // the cards «Continuer» are on the screen: the dock goes (as in the lab)
+    if (y > vh * px('--motion-dock-show') / 100 && !end) dock.setAttribute('data-visible', ''); else { dock.removeAttribute('data-visible'); setOpen(false); }
     var i = 0;
-    targets.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= 200) i = k; });
+    targets.forEach(function (s, k) { if (s && s.getBoundingClientRect().top <= px('--motion-chapter-line')) i = k; });
     if (i !== at) {
       at = i;
       links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });

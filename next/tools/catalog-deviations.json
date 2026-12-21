@@ -90,7 +90,8 @@
     "media-hidden": "role, {line.thin} 1 px. 15-12, step 4.6: a title for screen readers only (Motion, the chapter of the cover), as in the lab. docs/catalog-vs-lab.md No 85.",
     "media-hidden-clip": "role, inset(50%). 15-12, step 4.6: same. docs/catalog-vs-lab.md No 85.",
     "media-cursor": "role media \"{space.10}\". 21-12, step 4.7в: the round cursor over the cover and the cards «Continuer» (mouse and trackpad only), 80 × 80, as in the lab (a74be87, .kc-case-cursor 80px); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 123.",
-    "space-20": "primitive space \"160px\". 21-12, step 4.7в: the part of the window left to the navbar and the dock: the Sommaire is at most the window − 160 (media-sommaire-max) and a click on the cover scrolls to the window − 160 (media-window-reserve); one number for both (Kamila 21-12: one set of rules). docs/catalog-vs-lab.md No 126."
+    "space-20": "primitive space \"160px\". 21-12, step 4.7в: the part of the window left to the navbar and the dock: the Sommaire is at most the window − 160 (media-sommaire-max) and a click on the cover scrolls to the window − 160 (media-window-reserve); one number for both (Kamila 21-12: one set of rules). docs/catalog-vs-lab.md No 126.",
+    "space-25": "primitive space \"200px\". 21-12, step 4.7г: the chapter line of the dock (a chapter is current once its top is 200 px from the top of the window), as in the lab (a74be87, scripts/case/dock.js); it was a number in next/base/chrome/behavior.js; no accepted rule gives 200. docs/catalog-vs-lab.md No 127."
   },
   "changed": {
     "display-t size": {

@@ -116,6 +116,7 @@
   --p-space-16: 128px;
   --p-space-20: 160px;
   --p-space-24: 192px;
+  --p-space-25: 200px;
   --p-space-half: 4px;
   --p-line-thin: 1px;
   --p-line-indicator: 3px;
@@ -164,6 +165,7 @@
   --p-motion-track-start: 80%;
   --p-motion-track-span: 30%;
   --p-motion-track-dim: 0.82;
+  --p-motion-dock-show: 45%;
   --p-motion-nudge-wait: 300ms;
   --p-motion-nudge-out: 500ms;
   --p-motion-nudge-back: 1300ms;
@@ -353,6 +355,11 @@
   --motion-pop-shift: var(--p-space-4);
   --motion-cursor: var(--p-motion-step-palette);
   --motion-scroll-away: var(--p-space-5);
+  --motion-scroll-step: var(--p-space-half);
+  --motion-scroll-top: var(--p-space-1);
+  --motion-chapter-line: var(--p-space-25);
+  --motion-dock-show: var(--p-motion-dock-show);
+  --motion-dock-end: var(--p-space-10);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);

@@ -1,0 +1,29 @@
+jane fr phone run 1: INP 104 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 9 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":64,"Prompt":104,"dock":24}
+jane fr phone run 2: INP 80 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 9 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":64,"Prompt":80,"dock":24}
+… done 2 of 18 runs, 30 s
+jane fr phone run 3: INP 80 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 10 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":64,"Prompt":80,"dock":16}
+jane fr computer run 1: INP 64 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":64,"Prompt":32}
+… done 4 of 18 runs, 60 s
+jane fr computer run 2: INP 64 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 7 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":64,"Prompt":48}
+jane fr computer run 3: INP 64 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":64,"Prompt":48}
+greenly fr phone run 1: INP 48 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"navbar":16}
+… done 7 of 18 runs, 90 s
+greenly fr phone run 2: INP 48 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":16,"navbar":16}
+greenly fr phone run 3: INP 48 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":24,"navbar":16}
+greenly fr computer run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"navbar":16}
+… done 10 of 18 runs, 120 s
+greenly fr computer run 2: INP 64 ms, CLS 0.0003; before/after 2/2, dock 1/1, navbar 1/1 worked; 2 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":64}
+greenly fr computer run 3: INP 56 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":56,"dock":24,"navbar":16}
+motion fr phone run 1: INP 128 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":128,"dock":24}
+motion fr phone run 2: INP 16 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":16,"navbar":16}
+… done 14 of 18 runs, 150 s
+motion fr phone run 3: INP 24 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":24,"dock":24}
+motion fr computer run 1: INP 64 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":24,"dock":64}
+motion fr computer run 2: INP 64 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":24,"dock":64}
+motion fr computer run 3: INP 56 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":56}
+jane fr phone: median INP 80 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 64 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 48 ms (target ≤ 200), median CLS 0.0001 (target ≤ 0.1)
+greenly fr computer: median INP 56 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+motion fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 64 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)

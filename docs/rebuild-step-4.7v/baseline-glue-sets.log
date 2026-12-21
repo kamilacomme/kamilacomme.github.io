@@ -1,0 +1,20 @@
+glue-sets: done 2 of 36 pages, 30 s
+glue-sets: done 5 of 36 pages, 60 s
+glue-sets: done 9 of 36 pages, 90 s
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://localhost:8000/artifacts/responsive-lab/?device&case=greenly&lang=en", waiting until "networkidle"
+
+    at main (/Users/admin/kamilacomme.github.io/next/tools/glue-sets.mjs:289:15)
+    at async file:///Users/admin/kamilacomme.github.io/next/tools/glue-sets.mjs:368:90 {
+  log: [
+    '  - navigating to "http://localhost:8000/artifacts/responsive-lab/?device&case=greenly&lang=en", waiting until "networkidle"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

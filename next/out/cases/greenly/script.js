@@ -155,6 +155,12 @@
    3. The first curtain «before / after» of the page (block image-pair, variant slider) swings once when it stands in the middle
       of the window: 50 → motion-nudge-left → motion-nudge-right → 50 at motion-nudge-out, -back, motion-nudge; a touch, a click or
       a key on it stops the swing.
+   4. The round cursor (step 4.7в; as in the lab a74be87, scripts/case/hero.js): only for a mouse or a trackpad ((hover: hover)
+      and (pointer: fine), and a pointer of the type mouse), never for touch, a pen or the keyboard. Over an element with data-cursor
+      a white circle with that label (from «cursor» of site.json) follows the pointer. With data-cursor-top (the cover, «Scroll»)
+      it shows only while the page is not scrolled (up to CURSOR_TOP px), and a click there scrolls down by the height of the
+      window minus CURSOR_SCROLL px (smoothly; at once with «reduce motion»). Over a card «Continuer» a click is left to the link.
+      The circle is a picture only (aria-hidden): links, focus and keys work as without it; without this script there is none.
    With «reduce motion» nothing is held back and nothing moves; without this script nothing is held back. */
 (function () {
   'use strict';
@@ -283,6 +289,31 @@
     }
     setTimeout(function () { requestAnimationFrame(step); }, nWait);
   }
+
+  // ---- 4. the round cursor ----
+  // the two distances of the lab (a74be87, scripts/case/hero.js), as the thresholds of the navbar (next/base/chrome/behavior.js)
+  var CURSOR_TOP = 40, CURSOR_SCROLL = 160;
+  function cursor(target) {
+    var top = target.hasAttribute('data-cursor-top');
+    var el = document.createElement('div');
+    el.className = 'kc-cursor';
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = target.getAttribute('data-cursor');
+    document.body.appendChild(el);
+    function hide() { el.removeAttribute('data-on'); }
+    target.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || (top && window.scrollY > CURSOR_TOP)) { hide(); return; }
+      el.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+      el.setAttribute('data-on', '');
+    }, { passive: true });
+    target.addEventListener('pointerleave', hide, { passive: true });
+    window.addEventListener('scroll', function () { if (!top || window.scrollY > CURSOR_TOP) hide(); }, { passive: true });
+    if (top) target.addEventListener('click', function (e) {
+      if ((e.pointerType && e.pointerType !== 'mouse') || window.scrollY > CURSOR_TOP) return;
+      window.scrollTo({ top: window.innerHeight - CURSOR_SCROLL, behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+  }
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) [].slice.call(document.querySelectorAll('[data-cursor]')).forEach(cursor);
 
   // ---- start ----
   var queued = false;

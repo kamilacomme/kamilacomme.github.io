@@ -5,13 +5,15 @@
 // Three cards from 1080 (4 columns each), two below (the third is hidden), one per row below 500.
 // Step 4.7 (decision of Kamila 16-12, No 55): over the picture of a card plays the loop of the cover of that case (behavior.js);
 // a project without a case page (Tour de parole) has no loop and keeps its picture.
+// Step 4.7в: over a card a mouse sees the round cursor «Voir» / «View» (data-cursor, label from «cursor» of site.json; as in the lab
+// a74be87: the whole card; next/base/motion/behavior.js). The link and the keyboard work as before; the cursor is only a picture.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function render(cards, ctx) {
   const items = cards.map((card, i) => {
     const name = ctx.l(card.title);
     const tags = card.tags.slice(0, 3).map((x) => `<span class="kc-next-tag">${ctx.t(ctx.l(x), { last: false })}</span>`).join('');
     const ext = card.external ? ' target="_blank" rel="noopener"' : '';
-    return `<li class="kc-next-item${i >= 2 ? ' kc-next-extra' : ''}"><a class="kc-next-card" href="${esc(ctx.l(card.href))}"${ext} aria-label="${esc(ctx.l(ctx.site.next.card).replace('{name}', name))}">
+    return `<li class="kc-next-item${i >= 2 ? ' kc-next-extra' : ''}"><a class="kc-next-card" href="${esc(ctx.l(card.href))}"${ext} data-cursor="${esc(ctx.l(ctx.site.cursor.view))}" aria-label="${esc(ctx.l(ctx.site.next.card).replace('{name}', name))}">
 <span class="kc-next-media">${ctx.picture(card.slot, { desktop: 4, phone: 6, base: 4 }, { outline: false })}${card.loop ? ctx.cardLoop(card.id, card.loop, 'kc-next-loop') : ''}<span class="kc-next-tags" aria-hidden="true">${tags}</span></span>
 <span class="kc-next-name">${ctx.t(name, { last: false })}</span>
 <span class="kc-next-desc">${ctx.t(ctx.l(card.description))}</span>

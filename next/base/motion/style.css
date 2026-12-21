@@ -12,7 +12,11 @@
    fill      the bar of stat-bars fills from the left;
    pop       the tile of stat-grid comes up from 32 below, from 0.95, with a small overshoot;
    follow    the words of the large text follow the scroll in both directions (the script writes --motion-follow per word);
-   zoom      only with a mouse: the photo grows 1.05 under the pointer (data-motion-zoom on the frame .kc-frame-clip). */
+   zoom      only with a mouse: the photo grows 1.05 under the pointer (data-motion-zoom on the frame .kc-frame-clip).
+   cursor    only with a mouse or a trackpad: a white circle (media-cursor, 80) with its label follows the pointer over the cover
+             («Scroll») and over a card «Continuer» («Voir» / «View»), down and right of the arrow by gap-tight + gap-inner (12);
+             it fades in and out in motion-cursor (120 ms), at once with «reduce motion». The script makes it (behavior.js, 4);
+             it is a picture only (aria-hidden, no pointer events), under the navbar and the dock (no layer of its own). */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-motion="sequence"] {
     transition-property: opacity, translate;
@@ -58,3 +62,30 @@
   [data-motion-zoom] .kc-frame { transition: scale var(--motion-zoom) var(--motion-ease-hover); }
   [data-motion-zoom]:hover .kc-frame { scale: var(--motion-zoom-scale); }
 }
+
+/* The round cursor (step 4.7в; lab a74be87, styles/case-blocks.css .kc-case-cursor): made by behavior.js only for a mouse or a trackpad. */
+.kc-cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--media-cursor);
+  block-size: var(--media-cursor);
+  margin: calc(var(--gap-tight) + var(--gap-inner)) 0 0 calc(var(--gap-tight) + var(--gap-inner));
+  padding: 0 var(--gap-inner-x);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--motion-cursor) linear;
+}
+.kc-cursor:not([data-on]) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .kc-cursor { transition: none; } }

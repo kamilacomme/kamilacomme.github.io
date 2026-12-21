@@ -65,7 +65,6 @@
   --p-color-pink-500: #fdb4f5;
   --p-color-pink-600: #f589ea;
   --p-color-ink-72: rgba(8, 8, 10, 0.72);
-  --p-color-pink-300: #ffdcfb;
   --p-color-blue-300: #b0e5fd;
   --p-font-display: Figtree, "Figtree fallback", system-ui, sans-serif;
   --p-font-text: Inter, system-ui, sans-serif;
@@ -183,7 +182,6 @@
   --focus-ring: var(--p-color-neutral-900);
   --bar-base: var(--p-color-blue-300);
   --bar-accent: var(--p-color-pink-600);
-  --bar-accent-soft: var(--p-color-pink-300);
   --plate-on-dark: var(--p-color-white);
   --plate-on-light: var(--p-color-neutral-900);
   --plate-on-dark-soft: var(--p-color-neutral-400);
@@ -285,6 +283,7 @@
   --media-play: var(--p-space-8);
   --media-hidden: var(--p-line-thin);
   --media-hidden-clip: inset(50%);
+  --media-cursor: var(--p-space-10);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --motion-hover: var(--p-motion-hover);
@@ -334,6 +333,7 @@
   --motion-jump-lock: var(--p-motion-jump-lock);
   --motion-shift: var(--p-space-2);
   --motion-pop-shift: var(--p-space-4);
+  --motion-cursor: var(--p-motion-step-palette);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);

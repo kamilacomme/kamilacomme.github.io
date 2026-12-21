@@ -69,5 +69,15 @@
       "fr": "Voir le projet {name}",
       "en": "View the {name} project"
     }
+  },
+  "cursor": {
+    "scroll": {
+      "fr": "Scroll",
+      "en": "Scroll"
+    },
+    "view": {
+      "fr": "Voir",
+      "en": "View"
+    }
   }
 }

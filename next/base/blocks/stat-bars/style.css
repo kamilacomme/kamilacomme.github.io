@@ -1,7 +1,7 @@
 /* Bars (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390; docs/catalog-vs-lab.md No 67): the text lane;
    title in the subheading role → bars gap-list, bar ↔ bar the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4). A bar: the label (body text-muted) and the value at the end
    of the row (role stat, Figtree 16/22 600), the bar gap-tight under them: media-bar high, grey (surface-panel), radius-case;
-   the reference bar bar-base, the result bar-accent to the min and bar-accent-soft from the min to the max. */
+   the reference bar bar-base, the result bar-accent up to its max (two colours: Kamila 20-12, step 4.7в, No 122). */
 .kc-bars { grid-column: var(--grid-lane-text); }
 .kc-bars-title {
   margin: 0;
@@ -39,15 +39,13 @@
 }
 .kc-bar-track {
   grid-area: bar;
-  display: grid;
-  grid-template-areas: var(--grid-stack);
+  display: grid;   /* one bar on the track (the range of two bars on one track is gone, No 122) */
   block-size: var(--media-bar);
   margin-top: var(--gap-tight);
   border-radius: var(--radius-case);
   background: var(--surface-panel);
 }
 .kc-bar-track progress {
-  grid-area: stack;
   appearance: none;
   inline-size: var(--media-fill);
   block-size: var(--media-fill);
@@ -57,15 +55,11 @@
 }
 .kc-bar-track progress::-webkit-progress-bar { background: transparent; }
 .kc-bar-track progress::-webkit-progress-value { border-radius: var(--radius-case); }
-.kc-bar-track .kc-bar-fill--start::-webkit-progress-value { border-start-end-radius: 0; border-end-end-radius: 0; }
-.kc-bar-track .kc-bar-fill--start::-moz-progress-bar { border-start-end-radius: 0; border-end-end-radius: 0; }
 .kc-bar-track progress::-moz-progress-bar { border-radius: var(--radius-case); }
 .kc-bar--reference .kc-bar-fill::-webkit-progress-value { background: var(--bar-base); }
 .kc-bar--reference .kc-bar-fill::-moz-progress-bar { background: var(--bar-base); }
 .kc-bar--result .kc-bar-fill::-webkit-progress-value { background: var(--bar-accent); }
 .kc-bar--result .kc-bar-fill::-moz-progress-bar { background: var(--bar-accent); }
-.kc-bar-range::-webkit-progress-value { background: var(--bar-accent-soft); }
-.kc-bar-range::-moz-progress-bar { background: var(--bar-accent-soft); }
 
 /* Motion (step 4.7, next/base/motion/style.css): the bars fill from the left one after another, each motion-step-bars (600 ms) after the one before.  Only on a screen without «reduce motion»: a delay
    alone would hold the element back in print. */

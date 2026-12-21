@@ -79,11 +79,9 @@
     "inset-panel": "role space {\"base\": \"{space.2}\", \"phone\": \"{space.3}\"}: padding of a grey plate or window, 16 below 500, 24 from 500 (code box, figure panels of stat-grid, grey field of the prompt, sides of the window «Prompt», its text above and below). 14-12, step 4.5: 24 as in the lab (a74be87, Greenly). 15-12, decision of Kamila on step 4.6б (P5): one role instead of inset-code, inset-drawer, inset-drawer-body; code box and figure panels below 500 −8, text of the window above and below 500 −8. The catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67, No 94.",
     "media-bar": "role media \"{space.6}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): height of a bar of stat-bars 48; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67.",
     "pink-600": "primitive color \"#f589ea\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): pink of the result bar (stat-bars), its part up to the lower figure; the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
-    "pink-300": "primitive color \"#ffdcfb\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): light pink of the result bar from the lower to the upper figure; the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
     "blue-300": "primitive color \"#b0e5fd\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): light blue of the reference bar (stat-bars); the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
     "bar-base": "role color \"{color.blue-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the reference bar (every bar but the last) = blue-300; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67.",
     "bar-accent": "role color \"{color.pink-600}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar (the result) up to its lower figure = pink-600. docs/catalog-vs-lab.md No 67.",
-    "bar-accent-soft": "role color \"{color.pink-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar from its lower to its upper figure = pink-300. docs/catalog-vs-lab.md No 67.",
     "plate-on-dark": "role, {color.white}. 15-12, step 4.6, decision of Kamila 14-12 on No 69: plate and handle of the curtain on a dark picture (tone measured by images.mjs). docs/catalog-vs-lab.md No 79.",
     "plate-on-light": "role, {color.neutral-900}. 15-12, step 4.6, same decision: plate and handle of the curtain on a light picture, as in the lab. docs/catalog-vs-lab.md No 79.",
     "plate-on-dark-soft": "role, {color.neutral-400}. 15-12, step 4.6, same decision: the line of the curtain on a dark picture; variant B of the plate. docs/catalog-vs-lab.md No 79.",
@@ -95,7 +93,8 @@
     "media-video-loop": "role, 1 / 1. 15-12, step 4.6: frame of a square loop (variant loop), as in the lab. docs/catalog-vs-lab.md No 81.",
     "media-play": "role, {space.8} 64. 15-12, step 4.6: the white disc with the play mark on a video link, as in the lab. docs/catalog-vs-lab.md No 81.",
     "media-hidden": "role, {line.thin} 1 px. 15-12, step 4.6: a title for screen readers only (Motion, the chapter of the cover), as in the lab. docs/catalog-vs-lab.md No 85.",
-    "media-hidden-clip": "role, inset(50%). 15-12, step 4.6: same. docs/catalog-vs-lab.md No 85."
+    "media-hidden-clip": "role, inset(50%). 15-12, step 4.6: same. docs/catalog-vs-lab.md No 85.",
+    "media-cursor": "role media \"{space.10}\". 21-12, step 4.7в: the round cursor over the cover and the cards «Continuer» (mouse and trackpad only), 80 × 80, as in the lab (a74be87, .kc-case-cursor 80px); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 123."
   },
   "changed": {
     "display-t size": {

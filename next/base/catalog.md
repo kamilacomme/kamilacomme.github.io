@@ -97,7 +97,7 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | `title-table` | `title`, `rows` (`name`, `value`) | `wide` | `layout: "wide"` | greenly |
 | `two-columns` | `groups` (`label`, `items` of `title` + `text`) | `compare` (two columns side by side, one line under both labels; No 68) | `mode`, `plates`, `tone` removed | greenly |
 | `track` | `stages` (`title`, `text`, `done`) | `grid` | `grid: true` | greenly |
-| `stat-bars` | `title`, `bars` (`label`, `value`, `min`, `max`) | | `min`, `max` are data | greenly |
+| `stat-bars` | `title`, `bars` (`label`, `value`, `max`) | | `max` is data | greenly |
 | `stat-grid` | `title`, `items` (`value`, `label`), `text` | | `photo` removed (as in the lab) | greenly |
 | `code-box` | `code`, `caption` | | `label` + `note` → one `caption` | greenly |
 | `quote` | `source`, `text` (the English prompt), `keys` | | | jane |
@@ -118,7 +118,7 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 - `title-table` (`wide`): title (subheading) → table 32; rows 16 · line · 16; from 500 name 1fr | value auto (gap 24), below 500 the value under the name; the title as wide as the text lane (No 73).
 - `two-columns` (`compare`): label (label role, muted), a light line under it, one line under both labels side by side; the items of both columns in common rows; 740–1079 over the media lane, from 1080 over the text lane (No 68).
 - `track` (`grid`): from 740 two columns over the media lane, dot 16, line from the dot to the end of its column (8 · line · 8), title 24 lower, text 8 lower; below 740 one column, the dot centred on the capitals of the title; a done stage: dark dot and line (No 66).
-- `stat-bars`: bar 48, bar ↔ bar and label ↔ figure the gutter (16 below 500, 24 from 500; Kamila 15-12, step 4.6б P4, No 93); the scale is the largest `max`; the last bar is the result (pink up to `min`, light pink up to `max`), the others blue (No 67).
+- `stat-bars`: bar 48, bar ↔ bar and label ↔ figure the gutter (16 below 500, 24 from 500; Kamila 15-12, step 4.6б P4, No 93); the scale is the largest `max`; the last bar is the result (pink up to `max`), the others blue (No 67); two colours, the grey track and the bar (Kamila 20-12, step 4.7в, No 122: the light pink part and the field `min` removed).
 - `stat-grid`: panels (surface-panel, padding `inset-panel` 16 below 500 / 24 from 500, gap the gutter 16 / 24; Kamila 15-12, step 4.6б P4, P5, No 93, 94), two per row from 500, an odd last one over the whole width; figure in the chapter role 700 (No 67).
 - `code-box`: panel `inset-panel` (16 below 500, 24 from 500; No 94), monospace token `type-code`, the typography of the build in its mode for prompts and code (No 74); caption 8 lower.
 - `image-pair` (`slider`): the before/after slider of the base (`parts/compare`, shared with the AI episode of Jane), 16:9 over the media lane; a caption equal to the word of its plate is not repeated (No 69).

@@ -25,7 +25,7 @@ const LANGS = ['fr', 'en'];
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const tokens = JSON.parse(read(path.join(BASE, 'tokens.json')));
-const site = JSON.parse(read(path.join(NEXT, 'content', 'site.json')));   // texts of the navbar and the dock
+const site = JSON.parse(read(path.join(NEXT, 'content', 'site.json')));   // texts of the navbar, the dock, the cards and the round cursor
 const pairs = JSON.parse(read(path.join(BASE, 'layout', 'pairs.json')));
 
 // ---- blocks of the base ----
@@ -229,7 +229,7 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
       used.add(b.type);
       let item = b;
       if (blk.group) { item = []; for (let j = i; j < ch.blocks.length && ch.blocks[j].type === b.type; j++) item.push(ch.blocks[j]); }
-      html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video, tone: media.tone, clip: media.clip }));
+      html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video, tone: media.tone, clip: media.clip, site }));
     });
     sections.push(`<section class="kc-chapter kc-grid" id="chapter-${ch.id}" aria-labelledby="chapter-${ch.id}-title">\n${html.join('\n')}\n</section>`);
   }

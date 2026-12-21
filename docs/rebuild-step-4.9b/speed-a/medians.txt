@@ -1,0 +1,39 @@
+jane fr phone LCP 2.33 ['2.33', '2.33', '2.40'] base 2.33 FCP 1.66 base 1.81 CLS 0.00000 score 98 [98, 98, 97] TBT [0, 0, 0] MB 0.98 base 0.83 jane-reveal-photo-model-behind-bag-vertical-c800-896.webp
+     [('jane-hero-tall.mp4', 802), ('jane-reveal-photo-model-behind-bag-vertical-c800-896.webp', 60), ('inter-wght-normal.woff2', 46), ('figtree-wght-italic.woff2', 20), ('figtree-wght-normal.woff2', 20), ('style.css', 18)]
+jane fr computer LCP 0.52 ['0.52', '0.52', '0.52'] base - FCP 0.36 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 1.38 base - jane-reveal-photo-model-behind-bag-horizo…
+jane en phone LCP 2.33 ['2.33', '2.18', '2.33'] base 2.33 FCP 1.80 base 1.80 CLS 0.00000 score 97 [97, 98, 97] TBT [0, 0, 0] MB 0.98 base 0.83 jane-reveal-photo-model-behind-bag-vertical-c800-896.w…
+jane en computer LCP 0.52 ['0.52', '0.52', '0.52'] base - FCP 0.40 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 1.38 base - jane-reveal-photo-model-behind-bag-horizo…
+greenly fr phone LCP 2.10 ['2.25', '2.10', '2.10'] base 2.18 FCP 1.65 base 1.65 CLS 0.00000 score 98 [97, 98, 98] TBT [0, 0, 0] MB 1.03 base 1.09 greenly-reveal-photo-cover-vertical-c800-1024.webp
+     [('greenly-hero-tall.mp4', 851), ('greenly-reveal-photo-cover-vertical-c800-1024.webp', 75), ('inter-wght-normal.woff2', 46), ('figtree-wght-italic.woff2', 20), ('figtree-wght-normal.woff2', 20), ('style.css', 18)]
+greenly fr computer LCP 0.44 ['0.44', '0.44', '0.44'] base - FCP 0.36 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 1.51 base - greenly-reveal-photo-cover-horizontal-…
+greenly en phone LCP 2.25 ['2.25', '2.25', '2.25'] base 2.18 FCP 1.65 base 1.65 CLS 0.00000 score 98 [98, 98, 97] TBT [0, 0, 0] MB 1.03 base 1.09 section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop
+greenly en computer LCP 0.44 ['0.44', '0.44', '0.44'] base - FCP 0.36 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 1.51 base - greenly-reveal-photo-cover-horizontal-…
+motion fr phone LCP 2.10 ['1.96', '2.10', '2.10'] base 2.18 FCP 1.65 base 1.65 CLS 0.00000 score 98 [98, 98, 98] TBT [0, 0, 0] MB 0.71 base 0.67 motion-reveal-photo-inside-out-vertical-576.webp
+     [('hero-loop-tall.mp4', 489), ('motion-reveal-photo-inside-out-vertical-576.webp', 60), ('motion-narratif-poster-inside-out-1024.webp', 56), ('inter-wght-normal.woff2', 46), ('figtree-wght-italic.woff2', 20), ('figtree-wght-normal.woff2', 20)]
+motion fr computer LCP 0.48 ['0.48', '0.48', '0.44'] base - FCP 0.36 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 0.74 base - motion-reveal-photo-inside-out-horizont…
+motion en phone LCP 2.18 ['2.18', '2.18', '2.18'] base 2.11 FCP 1.65 base 1.65 CLS 0.00000 score 98 [98, 98, 98] TBT [0, 0, 0] MB 0.71 base 0.67 section#chapter-reveal > header.kc-cover > div.kc-cover-media > video.kc-cover-loop
+motion en computer LCP 0.46 ['0.46', '0.46', '0.46'] base - FCP 0.36 base - CLS 0.00000 score 100 [100, 100, 100] TBT [0, 0, 0] MB 0.74 base - motion-reveal-photo-inside-out-horizont…
+full jane fr phone INP 80 [80, 80, 88] base 80 CLS 0.00000 max 0.00000
+full jane fr computer INP 48 [48, 48, 56] base 64 CLS 0.00000 max 0.00000
+full jane en phone INP 72 [72, 80, 72] base - CLS 0.00000 max 0.00000
+full jane en computer INP 40 [40, 48, 40] base - CLS 0.00000 max 0.00000
+full greenly fr phone INP 48 [48, 48, 48] base 48 CLS 0.00025 max 0.00025
+full greenly fr computer INP 40 [40, 56, 40] base 56 CLS 0.00015 max 0.00030
+full greenly en phone INP 48 [48, 64, 40] base - CLS 0.00013 max 0.00025
+full greenly en computer INP 48 [48, 48, 48] base - CLS 0.00015 max 0.00015
+full motion fr phone INP 24 [24, 16, 24] base 24 CLS 0.00000 max 0.00000
+full motion fr computer INP 40 [40, 48, 40] base 64 CLS 0.00000 max 0.00000
+full motion en phone INP 16 [16, 16, 16] base - CLS 0.00000 max 0.00000
+full motion en computer INP 48 [40, 48, 48] base - CLS 0.00000 max 0.00000
+cursor jane fr phone INP 24 [24, 24, 24] base 32 CLS 0.00000 max 0.00000
+cursor jane fr computer INP 24 [24, 24, 32] base 24 CLS 0.00000 max 0.00000
+cursor jane en phone INP 24 [48, 24, 16] base 48 CLS 0.00000 max 0.00000
+cursor jane en computer INP 24 [24, 24, 24] base 24 CLS 0.00000 max 0.00000
+cursor greenly fr phone INP 24 [24, 24, 24] base 24 CLS 0.00000 max 0.00000
+cursor greenly fr computer INP 0 [0, 0, 0] base 0 CLS 0.00000 max 0.00000
+cursor greenly en phone INP 32 [24, 32, 32] base 32 CLS 0.00000 max 0.00000
+cursor greenly en computer INP 16 [16, 0, 16] base 0 CLS 0.00000 max 0.00000
+cursor motion fr phone INP 32 [32, 32, 32] base 24 CLS 0.00000 max 0.00000
+cursor motion fr computer INP 0 [0, 0, 0] base 0 CLS 0.00000 max 0.00000
+cursor motion en phone INP 32 [24, 32, 32] base 24 CLS 0.00000 max 0.00000
+cursor motion en computer INP 0 [0, 0, 0] base 0 CLS 0.00000 max 0.00000

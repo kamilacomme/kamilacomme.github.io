@@ -1,0 +1,266 @@
+charger on: 23:33:31
+23:34  up 27 days,  8:30, 1 user, load averages: 3.70 5.46 4.86
+ -InternalBattery-0 (id=22478947)	5%; charging; (no estimate) present: true
+ lowpowermode         0
+== lighthouse round 1, limit 240 s, load { 3.70 5.46 4.86 }
+server http://localhost:8003: page gzip, max-age=600; .mp4 video/mp4 → as GitHub Pages
+jane new-fr phone run 1: score 98, LCP 2.33 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.webp (seen at 70 ms)
+jane new-fr computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 62 ms)
+jane new-en phone run 1: score 97, LCP 2.33 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.w… (seen at 60 ms)
+jane new-en computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 55 ms)
+… done 4 of 12 runs, 30 s
+greenly new-fr phone run 1: score 97, LCP 2.25 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element greenly-reveal-photo-cover-vertical-c800-1024.webp (seen at 58 ms)
+greenly new-fr computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 55 ms)
+greenly new-en phone run 1: score 98, LCP 2.25 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element video.kc-cover-loop (seen at 97 ms)
+greenly new-en computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 54 ms)
+motion new-fr phone run 1: score 98, LCP 1.96 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element motion-reveal-photo-inside-out-vertical-576.webp (seen at 65 ms)
+… done 9 of 12 runs, 60 s
+motion new-fr computer run 1: score 100, LCP 0.48 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 108 ms)
+motion new-en phone run 1: score 98, LCP 2.18 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element video.kc-cover-loop (seen at 115 ms)
+motion new-en computer run 1: score 100, LCP 0.46 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 73 ms)
+
+medians of 3 runs (76 s):
+jane new-fr     phone    score 98  LCP 2.33 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-fr     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+jane new-en     phone    score 97  LCP 2.33 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-en     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+greenly new-fr  phone    score 97  LCP 2.25 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-fr  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+greenly new-en  phone    score 98  LCP 2.25 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-en  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+motion new-fr   phone    score 98  LCP 1.96 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-fr   computer score 100  LCP 0.48 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+motion new-en   phone    score 98  LCP 2.18 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-en   computer score 100  LCP 0.46 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+== lighthouse round 1 code 0, whole 79 s
+== lighthouse round 2, limit 240 s, load { 1.78 4.48 4.54 }
+server http://localhost:8003: page gzip, max-age=600; .mp4 video/mp4 → as GitHub Pages
+jane new-fr phone run 1: score 98, LCP 2.33 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.webp (seen at 76 ms)
+jane new-fr computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 49 ms)
+jane new-en phone run 1: score 98, LCP 2.18 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.w… (seen at 54 ms)
+jane new-en computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 56 ms)
+… done 4 of 12 runs, 30 s
+greenly new-fr phone run 1: score 98, LCP 2.10 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element greenly-reveal-photo-cover-vertical-c800-1024.webp (seen at 55 ms)
+greenly new-fr computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 55 ms)
+greenly new-en phone run 1: score 98, LCP 2.25 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element video.kc-cover-loop (seen at 102 ms)
+greenly new-en computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 53 ms)
+motion new-fr phone run 1: score 98, LCP 2.10 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element motion-reveal-photo-inside-out-vertical-576.webp (seen at 54 ms)
+… done 9 of 12 runs, 60 s
+motion new-fr computer run 1: score 100, LCP 0.48 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 112 ms)
+motion new-en phone run 1: score 98, LCP 2.18 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element video.kc-cover-loop (seen at 143 ms)
+motion new-en computer run 1: score 100, LCP 0.46 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 52 ms)
+
+medians of 3 runs (76 s):
+jane new-fr     phone    score 98  LCP 2.33 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-fr     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+jane new-en     phone    score 98  LCP 2.18 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-en     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+greenly new-fr  phone    score 98  LCP 2.10 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-fr  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+greenly new-en  phone    score 98  LCP 2.25 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-en  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+motion new-fr   phone    score 98  LCP 2.10 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-fr   computer score 100  LCP 0.48 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+motion new-en   phone    score 98  LCP 2.18 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-en   computer score 100  LCP 0.46 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+== lighthouse round 2 code 0, whole 156 s
+== lighthouse round 3, limit 240 s, load { 2.04 3.97 4.33 }
+server http://localhost:8003: page gzip, max-age=600; .mp4 video/mp4 → as GitHub Pages
+jane new-fr phone run 1: score 97, LCP 2.40 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.webp (seen at 72 ms)
+jane new-fr computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 57 ms)
+jane new-en phone run 1: score 97, LCP 2.33 s, CLS 0.0000, TBT 0 ms, 0.98 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-vertical-c800-896.w… (seen at 54 ms)
+jane new-en computer run 1: score 100, LCP 0.52 s, CLS 0.0000, TBT 0 ms, 1.38 MB, 9 requests; LCP element jane-reveal-photo-model-behind-bag-horizo… (seen at 53 ms)
+… done 4 of 12 runs, 30 s
+greenly new-fr phone run 1: score 98, LCP 2.10 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element greenly-reveal-photo-cover-vertical-c800-1024.webp (seen at 68 ms)
+greenly new-fr computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 55 ms)
+greenly new-en phone run 1: score 97, LCP 2.25 s, CLS 0.0000, TBT 0 ms, 1.03 MB, 9 requests; LCP element greenly-reveal-photo-cover-vertical-c800-1024.webp (seen at 55 ms)
+greenly new-en computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 1.51 MB, 9 requests; LCP element greenly-reveal-photo-cover-horizontal-… (seen at 47 ms)
+motion new-fr phone run 1: score 98, LCP 2.10 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element motion-reveal-photo-inside-out-vertical-576.webp (seen at 60 ms)
+… done 9 of 12 runs, 60 s
+motion new-fr computer run 1: score 100, LCP 0.44 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 44 ms)
+motion new-en phone run 1: score 98, LCP 2.18 s, CLS 0.0000, TBT 0 ms, 0.71 MB, 10 requests; LCP element video.kc-cover-loop (seen at 134 ms)
+motion new-en computer run 1: score 100, LCP 0.46 s, CLS 0.0000, TBT 0 ms, 0.74 MB, 10 requests; LCP element motion-reveal-photo-inside-out-horizont… (seen at 60 ms)
+
+medians of 3 runs (74 s):
+jane new-fr     phone    score 97  LCP 2.40 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-fr     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+jane new-en     phone    score 97  LCP 2.33 s  CLS 0.0000  TBT 0 ms  0.98 MB  9 req
+jane new-en     computer score 100  LCP 0.52 s  CLS 0.0000  TBT 0 ms  1.38 MB  9 req
+greenly new-fr  phone    score 98  LCP 2.10 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-fr  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+greenly new-en  phone    score 97  LCP 2.25 s  CLS 0.0000  TBT 0 ms  1.03 MB  9 req
+greenly new-en  computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  1.51 MB  9 req
+motion new-fr   phone    score 98  LCP 2.10 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-fr   computer score 100  LCP 0.44 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+motion new-en   phone    score 98  LCP 2.18 s  CLS 0.0000  TBT 0 ms  0.71 MB  10 req
+motion new-en   computer score 100  LCP 0.46 s  CLS 0.0000  TBT 0 ms  0.74 MB  10 req
+== lighthouse round 3 code 0, whole 230 s
+== inp full round 1, limit 240 s, load { 1.36 3.31 4.05 }
+jane fr phone run 1: INP 80 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 11 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":56,"Prompt":80,"dock":16,"navbar":16}
+jane fr computer run 1: INP 48 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":48,"Prompt":32,"navbar":16}
+… done 2 of 12 runs, 30 s
+jane en phone run 1: INP 72 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 10 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":48,"before/after":64,"Prompt":72,"dock":16,"navbar":16}
+jane en computer run 1: INP 40 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"Prompt":32,"navbar":16}
+… done 4 of 12 runs, 60 s
+greenly fr phone run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":16,"navbar":16}
+greenly fr computer run 1: INP 40 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 2 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":40}
+greenly en phone run 1: INP 48 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":16,"navbar":16}
+greenly en computer run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":24,"navbar":16}
+… done 8 of 12 runs, 90 s
+motion fr phone run 1: INP 24 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":24,"dock":24,"navbar":16}
+motion fr computer run 1: INP 40 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":40}
+motion en phone run 1: INP 16 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":16}
+motion en computer run 1: INP 40 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":32,"dock":40,"navbar":16}
+jane fr phone: median INP 80 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 72 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 40 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 48 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+greenly fr computer: median INP 40 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+greenly en phone: median INP 48 ms (target ≤ 200), median CLS 0.0001 (target ≤ 0.1)
+greenly en computer: median INP 48 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+motion fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 40 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 40 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp full round 1 code 0, whole 350 s
+== inp cursor round 1, limit 120 s, load { 4.17 3.44 3.98 }
+jane fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+jane fr computer run 1: INP 24 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":24}
+jane en phone run 1: INP 48 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":48}
+jane en computer run 1: INP 24 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":24}
+greenly fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+greenly fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+greenly en phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+greenly en computer run 1: INP 16 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":16}
+… done 8 of 12 runs, 30 s
+motion fr phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+motion fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+motion en phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+motion en computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+jane fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en computer: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp cursor round 1 code 0, whole 393 s
+== inp full round 2, limit 240 s, load { 3.67 3.47 3.97 }
+jane fr phone run 1: INP 80 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 9 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":32,"before/after":56,"Prompt":80,"navbar":16}
+jane fr computer run 1: INP 48 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":48,"Prompt":32,"navbar":16}
+… done 2 of 12 runs, 30 s
+jane en phone run 1: INP 80 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 12 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":48,"before/after":64,"Prompt":80,"dock":24,"navbar":16}
+jane en computer run 1: INP 48 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 5 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":48,"Prompt":32,"navbar":16}
+… done 4 of 12 runs, 60 s
+greenly fr phone run 1: INP 48 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":24,"navbar":16}
+greenly fr computer run 1: INP 56 ms, CLS 0.0003; before/after 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":56,"navbar":16}
+greenly en phone run 1: INP 64 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":64,"dock":16}
+greenly en computer run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 2 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48}
+… done 8 of 12 runs, 90 s
+motion fr phone run 1: INP 16 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":16,"navbar":16}
+motion fr computer run 1: INP 48 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":48,"navbar":16}
+motion en phone run 1: INP 16 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":16,"navbar":16}
+motion en computer run 1: INP 48 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":48}
+jane fr phone: median INP 80 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 80 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 48 ms (target ≤ 200), median CLS 0.0001 (target ≤ 0.1)
+greenly fr computer: median INP 56 ms (target ≤ 200), median CLS 0.0003 (target ≤ 0.1)
+greenly en phone: median INP 64 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+greenly en computer: median INP 48 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+motion fr phone: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp full round 2 code 0, whole 513 s
+== inp cursor round 2, limit 120 s, load { 2.12 2.87 3.66 }
+jane fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+jane fr computer run 1: INP 24 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":24}
+jane en phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+jane en computer run 1: INP 24 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":24}
+greenly fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+greenly fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+greenly en phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+greenly en computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+… done 8 of 12 runs, 30 s
+motion fr phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+motion fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+motion en phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+motion en computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+jane fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp cursor round 2 code 0, whole 555 s
+== inp full round 3, limit 240 s, load { 2.25 2.78 3.58 }
+jane fr phone run 1: INP 88 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 10 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":64,"Prompt":88,"dock":16}
+jane fr computer run 1: INP 56 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 7 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":56,"Prompt":32,"navbar":16}
+… done 2 of 12 runs, 30 s
+jane en phone run 1: INP 72 ms, CLS 0.0000; episode tab 4/4, before/after 1/1, Prompt 2/2, dock 1/1, navbar 1/1 worked; 10 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"before/after":64,"Prompt":72,"dock":24}
+jane en computer run 1: INP 40 ms, CLS 0.0000; episode tab 4/4, Prompt 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"episode tab":40,"Prompt":32,"navbar":16}
+… done 4 of 12 runs, 60 s
+greenly fr phone run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48,"dock":16,"navbar":16}
+greenly fr computer run 1: INP 40 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":40,"navbar":16}
+greenly en phone run 1: INP 40 ms, CLS 0.0001; before/after 2/2, dock 1/1, navbar 1/1 worked; 4 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":40,"dock":24,"navbar":16}
+greenly en computer run 1: INP 48 ms, CLS 0.0002; before/after 2/2, dock 1/1, navbar 1/1 worked; 2 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"before/after":48}
+… done 8 of 12 runs, 90 s
+motion fr phone run 1: INP 24 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":24,"dock":24,"navbar":16}
+motion fr computer run 1: INP 40 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 3 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":40}
+motion en phone run 1: INP 16 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 6 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"video play":16,"dock":16,"navbar":16}
+motion en computer run 1: INP 48 ms, CLS 0.0000; video play 2/2, dock 1/1, navbar 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"dock":48}
+jane fr phone: median INP 88 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 56 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 72 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 40 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 48 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+greenly fr computer: median INP 40 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+greenly en phone: median INP 40 ms (target ≤ 200), median CLS 0.0001 (target ≤ 0.1)
+greenly en computer: median INP 48 ms (target ≤ 200), median CLS 0.0002 (target ≤ 0.1)
+motion fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 40 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 48 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp full round 3 code 0, whole 675 s
+== inp cursor round 3, limit 120 s, load { 1.54 2.33 3.29 }
+jane fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+jane fr computer run 1: INP 32 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":32}
+jane en phone run 1: INP 16 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":16}
+jane en computer run 1: INP 24 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":24}
+greenly fr phone run 1: INP 24 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":24}
+greenly fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+greenly en phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+greenly en computer run 1: INP 16 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover Scroll":16}
+… done 8 of 12 runs, 30 s
+motion fr phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+motion fr computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+motion en phone run 1: INP 32 ms, CLS 0.0000; cover tap 1/1, card on screen 1/1 worked; 1 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {"cover tap":32}
+motion en computer run 1: INP 0 ms, CLS 0.0000; cover Scroll 1/1, card cursor 1/1 worked; 0 interactions slower than 16 ms (faster ones the browser does not record); slowest per control {}
+jane fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane fr computer: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en phone: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+jane en computer: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr phone: median INP 24 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+greenly en computer: median INP 16 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion fr computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en phone: median INP 32 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+motion en computer: median INP 0 ms (target ≤ 200), median CLS 0.0000 (target ≤ 0.1)
+== inp cursor round 3 code 0, whole 717 s
+ALL DONE code 0 in 717 s

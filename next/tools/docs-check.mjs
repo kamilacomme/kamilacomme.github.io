@@ -14,6 +14,7 @@
 //      exactly those of next/base/motion/accent.mjs, and every type used in the data is in it;
 //   6. docs/catalog-vs-lab.md: numbers 1…N without a hole, a number used twice only as a continuation, every «№ N» it names exists;
 //   7. docs/rebuild-plan.md: every commit hash in the table of statuses exists in git.
+//   8. the palette: every colour of the brand palette (_ds/…/tokens/colors.css, 39) is in tokens.css with the same value (No 129).
 // Own deadline: 60 s for the whole run (it reads files only; no browser).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -103,6 +104,20 @@ const where = (n) => [...(usedIn.get(n) || [])].map((w) => w.replace(/^blocks\//
 const catAdded = JSON.parse(rd('next/tools/catalog-deviations.json')).added || {};
 const table = (head, rows) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.map(md).join(' | ')} |`)].join('\n');
 
+// the full palette of the brand (decision of Kamila 21-12, No 129): every colour of its source stands in the tokens with the same value
+const BRAND = {};
+for (const d of fs.readdirSync(path.join(REPO, '_ds'))) {
+  const f = path.join('_ds', d, 'tokens', 'colors.css');
+  if (!fs.existsSync(path.join(REPO, f))) continue;
+  for (const m of rd(f).matchAll(/^\s*--((?:pink|blue|lemon|neutral)-\d00|white|black|bg-light):\s*(#[0-9a-f]{6})/gim)) BRAND[m[1]] = m[2].toLowerCase();
+}
+if (Object.keys(BRAND).length !== 39) err('_ds', `the brand palette has ${Object.keys(BRAND).length} colours, 39 expected`);
+for (const [n, v] of Object.entries(BRAND)) {
+  const own = decl.get(`--p-color-${n}`)?.base;
+  if (own !== v) err('next/base/tokens.json', `colour ${n}: ${own || 'missing'}, the brand palette (_ds) has ${v}`);
+}
+log.tokens.push(`brand palette (_ds): ${Object.keys(BRAND).length} colours compared with tokens.css`);
+
 const gen = {};
 // palette: every colour primitive, the roles that take it
 {
@@ -110,7 +125,7 @@ const gen = {};
   const rows = PRIMS.filter((p) => p.startsWith('--p-color-')).map((p) => {
     const name = p.slice('--p-color-'.length);
     const roles = colourRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`)));
-    return [`\`${name}\``, decl.get(p).base, name in catAdded ? 'added by the base' : '12-12 catalogue', roles.length ? roles.map((r) => `\`${r.slice(2)}\``).join(', ') : 'no role (stays in the palette, Kamila 21-12)'];
+    return [`\`${name}\``, decl.get(p).base, name in catAdded ? (name in BRAND ? 'full brand palette' : 'added by the base') : '12-12 catalogue', roles.length ? roles.map((r) => `\`${r.slice(2)}\``).join(', ') : 'no role (stays in the palette, Kamila 21-12)'];
   });
   gen.palette = table(['colour', 'value', 'source', 'roles that take it'], rows);
   gen.colourRoles = table(['role', 'colour', 'value', 'where used'], colourRoles.map((r) => [`\`${r.slice(2)}\``, `\`${primOf(r).replace(/^color-/, '')}\``, valueAt(r, 'base'), where(r)]));

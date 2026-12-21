@@ -1,52 +1,53 @@
-# AGENTS.md — ветка `rebuild/cases` (новый сайт кейсов)
+# AGENTS.md — branch `rebuild/cases` (the new case pages)
 
-Короткая версия для этой ветки. Старый AGENTS.md остаётся в `main` и в истории git. Сначала прочитать `docs/rebuild-plan.md` (план этапа 4, приложение, журнал шагов).
+Short version for this branch. The old AGENTS.md stays in `main` and in the git history. First read `docs/rebuild-plan.md` (plan of stage 4, appendix, journal of steps; in Russian).
 
-## Цель
-Одна общая база (токены и блоки). Страница кейса = только содержание: тексты, картинки, выбор блоков. Вид меняется в одном файле базы, и все кейсы меняются сами.
+## Goal
+One shared base (tokens and blocks). A case page is content only: texts, pictures, the choice of blocks. The look changes in one file of the base, and every case changes with it.
 
-## Главное правило переноса
-Где лаба принята Камилой, переносим как в лабе, без своих исправлений. Увидели расхождение или проблему — показать Камиле, сами не меняем. Эталон вида: `artifacts/responsive-lab/` (ветка `lab-archive`, a74be87). Эталон чисел: «каталог блоков и токены 12-12».
+## Main rule of the transfer
+Where Kamila has accepted the lab, carry it over as it is in the lab, without fixes of your own. If you see a difference or a problem, show it to Kamila; do not change it yourself. Reference for the look: `artifacts/responsive-lab/` (branch `lab-archive`, a74be87). Reference for the numbers: «каталог блоков и токены 12-12».
 
 ## Git
-- `main` не трогать и не сливать без прямой команды Камилы. Работаем только в `rebuild/cases`.
-- Без force push (запрещён полностью), без `reset`, без удаления веток и тегов.
-- Перед запуском на сайт должна стоять метка (тег) старой версии сайта; её не двигать и не удалять.
-- Перед работой `git status --short`. Чужие несохранённые изменения не затирать: сообщить Камиле.
-- Коммитить только нужные файлы. Не коммитить: ключи, личные данные, телефоны, переписку, `.impeccable/config.json`, `claude/`, `artifacts/`, черновики.
-- Коммит и push ветки разрешены по правилу из `~/.claude/CLAUDE.md`: задача принята, проверки шага пройдены (цифры в отчёте), запись с хэшем в `docs/rebuild-plan.md`.
+- Do not touch or merge `main` without a direct command of Kamila. Work only in `rebuild/cases`.
+- No force push (forbidden completely), no `reset`, no deletion of branches or tags.
+- Before the launch on the site there must be a tag of the old version of the site; it is never moved or deleted.
+- Before work run `git status --short`. Do not overwrite uncommitted changes of others: tell Kamila.
+- Commit only the files needed. Never commit: keys, personal data, phone numbers, correspondence, `.impeccable/config.json`, `claude/`, `artifacts/`, drafts.
+- Commit and push of the branch are allowed by the rule in `~/.claude/CLAUDE.md`: the task is accepted, the checks of the step pass (figures in the report), an entry with the hash is in `docs/rebuild-plan.md`.
 
-## Запрещено в новом коде кейсов
+## Forbidden in the new code of the cases
 - `!important`;
-- `style=` в разметке;
-- `support.js` и `x-dc`;
-- код лабы (`index.html` лабы, `lab-motion.js`, патчи);
-- числа и цвета вне токенов (`next/base/tokens.json` → `tokens.css`);
-- поля вида в JSON кейсов (`span`, `ratio`, `ratioMobile`, `focus`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`). В JSON только содержание и имя варианта блока словом;
-- шрифты с Google, блоки только из `example`, боковое меню `split`, подвал на кейсах.
+- `style=` in the markup;
+- `support.js` and `x-dc`;
+- code of the lab (`index.html` of the lab, `lab-motion.js`, patches);
+- numbers and colours outside the tokens (`next/base/tokens.json` → `tokens.css`);
+- fields of the look in the JSON of the cases (`span`, `ratio`, `ratioMobile`, `focus`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`). The JSON holds only content and the name of a block variant as a word;
+- fonts from Google, blocks used only by `example`, the side menu `split`, a footer on the cases.
 
-## Приёмка
-Раздел 7 `docs/rebuild-plan.md` и проверки раздела 6. Между шагами только быстрые проверки шага; полный прогон один раз после одобрения Камилы, перед словом «вливай в main». Старые проверки (230 хэшей, матрица 492, релизный прогон в Linux-лабе) для этой ветки не критерий.
+## Acceptance
+Section 7 of `docs/rebuild-plan.md` and the checks of section 6. Between steps only the fast checks of the step; the full run once, after the approval of Kamila, before the words «вливай в main». The old checks (230 hashes, matrix 492, release run in the Linux lab) are not a criterion for this branch.
 
-## Правило сроков (Камила, 16-12, действует сразу)
-- Любая проверка, замер, сверка с лабой, снимки и браузерный тест запускаются **только с жёстким сроком**: общий лимит (timeout всего запуска), срок на шаг (снимок, загрузка страницы или картинки — 15 секунд), в консоль каждые 30 секунд «сделано N из M».
-- Перед долгой проверкой написать оценку времени. Если идёт дольше удвоенной оценки или больше 10 минут без вывода — остановить, найти причину, сообщить Камиле одной строкой.
-- Больше сотни снимков за запуск не снимать: сократить набор.
-- Все проверки разом — один скрипт `node next/tools/run-checks.mjs` с общим сроком 20 минут (24 с `--with-speed`, по фактам шага 4.8б) и таблицей «проверка, код, секунды»; у каждой проверки внутри свой срок. Тяжёлые браузерные проверки (`lab-compare`, `motion-latency`, `chrome-check`, `keyboard-check`, Lighthouse) идут по одной, когда больше ничего не запущено; замеры скорости — только на сервере как GitHub Pages (`npm run test:serve:pages`, `tests/runtime/pages-server.mjs`).
-- Чужие процессы (например, Chrome, оставленные старыми прогонами) не трогать: сказать Камиле, чьи они, и закрывать только с её согласия.
+## Deadlines of checks (Kamila, 16-12, in force)
+- Any check, measurement, comparison with the lab, screenshots and browser test runs **only with a hard deadline**: a limit for the whole run (timeout), a limit per step (a screenshot, loading a page or a picture: 15 seconds), and «done N of M» in the console every 30 seconds.
+- Before a long check write an estimate of its time. If it runs longer than twice the estimate, or more than 10 minutes without output: stop it, find the cause, tell Kamila in one line.
+- No more than a hundred screenshots per run: reduce the set.
+- All the checks together: one script, `node next/tools/run-checks.mjs`, with a deadline of 20 minutes for the whole run (24 with `--with-speed`, by the facts of step 4.8б) and a table «check, code, seconds»; every check has its own deadline inside. The heavy browser checks (`lab-compare`, `motion-latency`, `chrome-check`, `keyboard-check`, Lighthouse) run one at a time, with nothing else running; speed is measured only on the server that answers as GitHub Pages (`npm run test:serve:pages`, `tests/runtime/pages-server.mjs`).
+- Do not touch processes of others (for example a Chrome left by old runs): tell Kamila whose they are, and close them only with her consent.
 
-## Правила Камилы для кейсов
-- **Роли текста.** У каждого видимого текста есть роль из `docs/case-typography-roles.md`; одна роль = один размер и одна высота строки; заголовок крупнее текста под ним.
-- **Длина текста по контейнеру** (`docs/case-format.md`, «Text length by container»): больше места — больше текста, равные элементы — равная длина.
-- **Обрезка фото** как у фотографа (`docs/case-format.md`, «Photo crops»): воздух над головой 5–10 %, не резать по суставам, главный предмет целиком.
-- **Тон и запрещённые слова.** Ни «пилот», «проба», «упражнение», ни alternance, ни «реконструкция» и «приблизительно». Только факты кейса; неподтверждённые цифры остаются как дала Камила.
-- **Настоящие коды выхода.** В отчёте код выхода самого теста и числа; цепочки вроде `| tail`, прячущие код, запрещены. Красная проверка не остаётся без решения.
-- **Хранение вне чата** (правило 21): решения, правила, задания и отчёты лежат в `docs/` и копией в «Cases and Jane» на Маке. Репозиторий публичный: личное сюда не класть.
-- **Чистота данных** (Камила, 13-12). В новых данных (`next/content/cases/*.json`, `*.sources.json`) нет ничего, чего не видно на странице в лабе: ни `unused`, ни `facts`, ни неиспользуемых полей, картинок и текстов, ни «на потом». Лишнее удаляется (история остаётся в git). Остаётся только то, что часть самой страницы: текст для скринридера (`alt`, подписи видео), заголовок вкладки, служебные поля структуры. Если сомневаюсь, показать Камиле список, не удалять.
-- **Палитра и роли** (Камила, 21-12). В `tokens.json` вся палитра цветов каталога, даже неиспользуемые: это дизайн-система, их не удаляем. Пользуемся только цветами, у которых есть роль, и переиспользуем эти роли; новому содержанию, которому нужен цвет, сначала даём роль. Неиспользуемые роли и другие токены удаляются, как раньше (`token-usage-check`).
-- **Одни правила, без костылей** (Камила, 21-12). Новое число сначала ищем среди уже принятых правил (то же значение с тем же смыслом — та же роль или тот же примитив); отдельный токен «только для одной вещи» заводим, только если общего правила нет.
-- **Запись отличий** (Камила, 13-12). Любое значение, которое отличается по экранам или от каталога 12-12, и любое исключение записывается с датой, причиной и решением в `docs/catalog-vs-lab.md`. Такая же пометка (дата, причина, решение) стоит в `usage` этого токена в `next/base/tokens.json`, чтобы потом было видно, почему так. Токен, которого нет в каталоге, ещё и в `added` файла `next/tools/catalog-deviations.json`, удалённый — в `removed`; `tokens-catalog-check.mjs` падает, если запись не совпадает с `tokens.json`.
-- **Язык документов** (Камила, 21-12). Документы для ИИ (`DESIGN.md`, `next/base/catalog.md`, комментарии в коде и инструментах) пишутся на английском; имена токенов не переводятся. Отчёты, вопросы и объяснения для Камилы — по-русски.
-- Камила визуальный человек: показывать картинкой на настоящих текстах; элементы называть как они выглядят на странице. Объяснять простыми словами, по-русски.
-- `tests/runtime/server.mjs` слушает 0.0.0.0 намеренно: Камила открывает страницы с iPhone и iPad по домашнему Wi-Fi; не возвращать на 127.0.0.1.
-- Каждый отчёт заканчивается блоком «Для Камилы простыми словами» (что сделано, коммиты и пуши, что проверено, что ждёт её решения) и строкой «uncommitted files N, unpushed commits N».
+## Rules of Kamila for the cases
+- **Text roles.** Every visible text has a role from `docs/case-typography-roles.md`; one role = one size and one line height; a heading is larger than the text under it.
+- **Text length by container** (`docs/case-format.md`, «Text length by container»): more room, more text; equal elements, equal length.
+- **Photo crops** as a photographer would (`docs/case-format.md`, «Photo crops»): 5–10 % of air above the head, no cut at a joint, the main subject whole.
+- **Tone and forbidden words.** Never «пилот», «проба», «упражнение», nor alternance, nor «реконструкция», «приблизительно». Only facts of the case; unconfirmed figures stay as Kamila gave them.
+- **Real exit codes.** A report gives the exit code of the test itself and the figures; chains like `| tail` that hide the code are forbidden. A red check never stays without a decision.
+- **Kept outside the chat** (rule 21): decisions, rules, tasks and reports live in `docs/` and as a copy in «Cases and Jane» on the Mac. The repository is public: nothing personal goes here.
+- **Copies in «Cases and Jane»** (Kamila, 21-12). Before copying a file into `~/Downloads/AI files and projects (do not delete)/Cases and Jane/`, compare it with the file that is already there. If they differ, keep the old version next to it with a date suffix (for example `DESIGN 21-12.md`), never overwrite it.
+- **Clean data** (Kamila, 13-12). The new data (`next/content/cases/*.json`, `*.sources.json`) holds nothing that is not visible on the page in the lab: no `unused`, no `facts`, no unused fields, pictures or texts, nothing «for later». What is extra is deleted (the history stays in git). Only what is part of the page itself stays: the text for a screen reader (`alt`, captions of videos), the title of the tab, service fields of the structure. In doubt, show Kamila the list; do not delete.
+- **Palette and roles** (Kamila, 21-12). `tokens.json` holds the whole palette of the brand, even the unused colours: it is the design system, they are not deleted. Use only colours that have a role, and reuse those roles; new content that needs a colour first gets a role. Unused roles and other tokens are deleted as before (`token-usage-check`).
+- **One set of rules, no crutches** (Kamila, 21-12). A new number is first looked for among the accepted rules (the same value with the same meaning is the same role or the same primitive); a separate token «for one thing» only when no shared rule exists.
+- **Recording differences** (Kamila, 13-12). Any value that differs between screens or from the 12-12 catalogue, and any exception, is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md`. The same note (date, reason, decision) stands in the `usage` of that token in `next/base/tokens.json`, so that it is clear later why. A token that is not in the catalogue is also listed in `added` of `next/tools/catalog-deviations.json`, a removed one in `removed`; `tokens-catalog-check.mjs` fails when the record does not match `tokens.json`.
+- **Language of the documents** (Kamila, 21-12). Documents for AI (`AGENTS.md`, `DESIGN.md`, `next/base/catalog.md`, comments in the code and the tools) are written in English; names of tokens are not translated. Exception: the plan (`docs/rebuild-plan.md`) and the journal of decisions (`docs/catalog-vs-lab.md`) stay in Russian. Reports, questions and explanations for Kamila are in Russian.
+- Kamila is a visual person: show with a picture on real texts; call elements what they look like on the page. Explain in simple words, in Russian.
+- `tests/runtime/server.mjs` listens on 0.0.0.0 on purpose: Kamila opens the pages from her iPhone and iPad over the home Wi-Fi; do not put 127.0.0.1 back.
+- Every report ends with the block «Для Камилы простыми словами» (what is done, commits and pushes, what is checked, what waits for her decision) and the line «uncommitted files N, unpushed commits N».

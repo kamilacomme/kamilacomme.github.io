@@ -48,10 +48,10 @@ recorded here with its reason. CSS for one case only is allowed for a block that
 
 ## Branch `rebuild/cases`: new names (step 4.1, 2026-12-13)
 
-The new case JSON files in `next/content/cases/` use new block names and carry no field of appearance (plan `docs/rebuild-plan.md`, sections 1.6 and 1.7). The table
-above describes the **old** pages (old generator, old JSON on `main`) and stays as it is until step 4.9в; the catalogue of the new base is `next/base/catalog.md`.
+The new case JSON files in `content/cases/` use new block names and carry no field of appearance (plan `docs/rebuild-plan.md`, sections 1.6 and 1.7). The table
+above describes the **old** pages (old generator, old JSON on `main`) and stays as it is until step 4.9в; the catalogue of the new base is `base/catalog.md`.
 
-| Old type (this table) | New type in `next/content/cases/` | Note |
+| Old type (this table) | New type in `content/cases/` | Note |
 | --- | --- | --- |
 | `text-6` | `text` | left over from the 6-column grid; the block is 8 columns wide |
 | `columns-3` | `principles-list` with `"variant": "process"` | rows "name at the left, text at the right", not columns |

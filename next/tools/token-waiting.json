@@ -1,4 +1,0 @@
-{
-  "_note": "Tokens of tokens.css that no CSS of the base takes yet, with the block that will take each and its step (docs/rebuild-step-4.3a-proposals.md, section 5). token-usage-check.mjs fails when a token is unused and not listed, when a listed token is already used (remove the line), and when the listed block is already in the base (next/base/blocks/<block>/ or next/base/layout/<block>.css) but the token is still unused. The motion tokens of step 4.7 are not in tokens.json yet.",
-  "tokens": {}
-}

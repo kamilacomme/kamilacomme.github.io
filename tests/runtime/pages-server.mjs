@@ -1,6 +1,6 @@
 /** Local server that answers like GitHub Pages (step 4.8b, decision A of Kamila 20-12): the same files as tests/runtime/server.mjs,
  * with the content types, gzip and cache headers that kamilacomme.github.io really sends (read with curl on 20-12, list below).
- * For speed measurements (Lighthouse, next/tools/speed-check.mjs) and other measuring servers (glue-sets uses pagesHandler).
+ * For speed measurements (Lighthouse, scripts/cases/tools/speed-check.mjs) and other measuring servers (glue-sets uses pagesHandler).
  *   node tests/runtime/pages-server.mjs            (PORT=8000 by default; npm run test:serve:pages)
  * tests/runtime/server.mjs stays byte for byte as it is: its sha256 is written in the frozen references of the old site
  * (tests/qa/references/<profile>/capture-manifest.json, checked by tests/verify-lab.cjs), so this is a separate file.

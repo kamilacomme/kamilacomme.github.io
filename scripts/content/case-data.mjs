@@ -11,6 +11,9 @@ export async function loadCases() {
   const index = JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8'));
   const records = [];
   for (const record of index.cases) {
+    // A case of the new base (step 4.9б, 21-12): its page and its data belong to scripts/cases/build.mjs. Here only its card stays
+    // (`caseNext`: the tags of the homepage card), read by loadProjects and loadCaseCardTags.
+    if (record.builder === 'scripts/cases') continue;
     // The foundation route is a fixed technical page without a case file.
     const data = record.file ? JSON.parse(await readFile(path.join(root, 'content', record.file), 'utf8')) : null;
     records.push({ record, data });

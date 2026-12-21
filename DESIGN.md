@@ -1,6 +1,6 @@
 ---
 name: Kamila Comme — case pages, new base
-description: A neutral frame with one soft pink action; the work on the page carries the colour. Generated from next/base/tokens.css (node next/tools/docs-check.mjs --write).
+description: A neutral frame with one soft pink action; the work on the page carries the colour. Generated from base/tokens.css (node scripts/cases/tools/docs-check.mjs --write).
 colors:
   text-default: "#222022"
   text-muted: "#5c575c"
@@ -148,9 +148,9 @@ spacing:
 
 # Design system of the case pages: the new base
 
-**What it describes.** The shared base of the case pages in `next/base/` (branch `rebuild/cases`) as it is after step 4.7г (21-12): the tokens, roles and rules that Jane, Greenly and Motion are built from. At step 4.9б the base moves from `next/base/` to `base/`; the rules do not change.
+**What it describes.** The shared base of the case pages in `base/` (branch `rebuild/cases`) as it is after step 4.7г (21-12): the tokens, roles and rules that Jane, Greenly and Motion are built from. At step 4.9б the base moves from `base/` to `base/`; the rules do not change.
 **What it does not describe.** The home page and the project pages: they are still on the old system (`styles/`, `_ds/`). Their description stays in `DESIGN.md` of the branch `main` and in the git history (last edit of the old text: commit 8621adb). The home page moves to the new base in a separate stage.
-**Where the rest is.** Blocks and their variants: `next/base/catalog.md`. Differences from the 12-12 catalogue and from the lab, with the date and Kamila's decision: `docs/catalog-vs-lab.md`. Plan and statuses: `docs/rebuild-plan.md`.
+**Where the rest is.** Blocks and their variants: `base/catalog.md`. Differences from the 12-12 catalogue and from the lab, with the date and Kamila's decision: `docs/catalog-vs-lab.md`. Plan and statuses: `docs/rebuild-plan.md`.
 **Language.** This document is for AI tools and is written in English; reports and explanations for Kamila are in Russian (`AGENTS.md`).
 
 ## The main idea: the frame and the wall
@@ -161,15 +161,15 @@ The tone is calm, precise, a little playful: Figtree for headings, Inter for eve
 
 ## How the base works
 
-- **One source of numbers.** `next/base/tokens.json` → the script `next/tools/build-tokens.mjs` → `next/base/tokens.css`. `tokens.css` is never edited by hand.
+- **One source of numbers.** `base/tokens.json` → the script `scripts/cases/tools/build-tokens.mjs` → `base/tokens.css`. `tokens.css` is never edited by hand.
 - **Two layers.** Primitives (`--p-…`: palette, size scale, spacing scale, motion numbers) are taken only by roles. Blocks, navbar, dock and motion take only roles (`--text-default`, `--gap-block`, `--motion-mask` …). The look changes in one place, and every case changes with it.
 - **One set of rules, no crutches** (Kamila 21-12). A new number is first looked for among the accepted rules: the same value with the same meaning is the same role or the same step of the scale. A separate token «for one thing» only when no shared rule exists.
 - **Palette and roles** (Kamila 21-12). The palette is the full palette of the brand, even the unused colours: four families of 9 steps (`neutral`, `pink`, `blue`, `lemon`, 100–900), `white`, `black` (the same value as `neutral-900`) and `bg-light`, exactly as in `_ds/…/tokens/colors.css` (№ 129), plus `ink-72`, the dimming under the «Prompt» window. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
-- **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `next/tools/catalog-deviations.json`.
-- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `next/tools/run-checks.mjs`).
+- **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `scripts/cases/tools/catalog-deviations.json`.
+- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node next/tools/docs-check.mjs --write` from `next/base/tokens.css`; do not edit them by hand. Now 145 primitives (40 colours, 14 steps of the spacing scale, 51 of motion) and 325 role variables (17 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 30 of the grid, 37 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 145 primitives (40 colours, 14 steps of the spacing scale, 51 of motion) and 325 role variables (17 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 30 of the grid, 37 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -264,7 +264,7 @@ Rules:
 - Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
 - The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
 - Sub-properties of a role (column «more»): the second line of the cover title 400 italic, the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
-- Hyphenation and non-breaking spaces are set by the build (`next/scripts/typography.mjs`); the data has only ordinary spaces. Rules: `next/base/catalog.md`, section «Typography of the build».
+- Hyphenation and non-breaking spaces are set by the build (`scripts/cases/typography.mjs`); the data has only ordinary spaces. Rules: `base/catalog.md`, section «Typography of the build».
 
 <!-- gen:type -->
 | role | typeface | <630 | 630–1079 | ≥1080, mouse | 1080–1366, touch | line height | weight | style | tracking | case | more |
@@ -316,7 +316,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 - **Inner**: paddings of plates and windows, row ↔ row and frame ↔ frame inside a block: `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, gutter `grid-gutter` 16 / 24, `gap-row` 16, `gap-track` 24, `gap-tight` 8, `gap-inner` 4, `gap-inner-x` 8.
 - **Rhythm**: a pair inside one element: title → text `gap-title` 16, cover title → description `gap-cover-title` 16 / 24 (№ 103), text → list, table, grid `gap-list` 32, text → frame inside a block `gap-stack` 32, cover tags → title `gap-cover-tags` 24, frame → caption `gap-tight` 8.
 - The navbar, the dock and the Sommaire keep their own paddings (`nav-top`, `inset-pill-x`, `inset-nav-x`, `gap-nav`, `inset-control`, `inset-action`, `inset-dock`, `gap-dock-tab`, `inset-sommaire`, `inset-sommaire-end`).
-- Which distance stands between two blocks is decided by the base from the types of the two blocks (`next/base/layout/pairs.json`), not by the data.
+- Which distance stands between two blocks is decided by the base from the types of the two blocks (`base/layout/pairs.json`), not by the data.
 
 <!-- gen:space -->
 | role | value (from the narrow screen to the wide one) | where used |
@@ -408,9 +408,9 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 
 ## Lines, corners, focus
 
-- Every line of the base is `line-width` 1 px (Kamila 14-12, № 40). Two state indicators are not lines: the dock strip `line-indicator-width` 3 px (№ 65) and the focus ring `focus-width` 2 px at `focus-offset` 2 px from the element, keyboard only (`:focus-visible`), one rule in `next/base/layout/page.css`.
+- Every line of the base is `line-width` 1 px (Kamila 14-12, № 40). Two state indicators are not lines: the dock strip `line-indicator-width` 3 px (№ 65) and the focus ring `focus-width` 2 px at `focus-offset` 2 px from the element, keyboard only (`:focus-visible`), one rule in `base/layout/page.css`.
 - Corner `radius-case` 4 px on frames, plates, buttons and windows; circle `radius-round` on the stage dot, the play button, the slider handle and the cursor.
-- A thin outline `line-width` 1 px in `line-subtle` inside the frame, only on a picture with a light edge; the build finds it (`next/scripts/images.mjs`), the data has no field for it.
+- A thin outline `line-width` 1 px in `line-subtle` inside the frame, only on a picture with a light edge; the build finds it (`scripts/cases/images.mjs`), the data has no field for it.
 - No shadows, blur or filters in the base.
 
 <!-- gen:lines -->
@@ -426,7 +426,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 
 ## Media and sizes
 
-Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the layer above the page. Which file in which proportion stands on which screen is decided by one rule of the block (`next/scripts/media.mjs`, `next/base/layout/media.json`); the data holds only the picture, its alt and its caption.
+Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the layer above the page. Which file in which proportion stands on which screen is decided by one rule of the block (`scripts/cases/media.mjs`, `base/layout/media.json`); the data holds only the picture, its alt and its caption.
 
 <!-- gen:media -->
 | role | value | where used |
@@ -472,12 +472,12 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 
 ## Motion
 
-The old rule here was «only the carousel moves». Now motion is one rule of the base for the three cases: variant D of the lab (accepted by Kamila 13-12), built at step 4.7; the cursor and the stages accepted by Kamila 21-12. Code: `next/base/motion/` (style and script), numbers: the `--motion-*` tokens.
+The old rule here was «only the carousel moves». Now motion is one rule of the base for the three cases: variant D of the lab (accepted by Kamila 13-12), built at step 4.7; the cursor and the stages accepted by Kamila 21-12. Code: `base/motion/` (style and script), numbers: the `--motion-*` tokens.
 
 Rules:
 - **Once and without layout shift.** Only opacity, translation, scale and clipping change; the layout does not move (scroll CLS 0). An element appears once, when it reaches the line `motion-reveal-line` 75 % of the window height. The first screen is not hidden.
 - **Everything visible at once** with «reduce motion», in print and without the script. The hidden state exists only while the script holds the element.
-- **The block type decides where things move**: palette, frame series, bars, number tiles, large text, stages, the first slider of the page, the «Continuer» cards. The data may mark a single photo or list with the word `accent` (list of words: `next/base/motion/accent.mjs` and `next/base/catalog.md`, section «Accents»); the data holds no durations or numbers.
+- **The block type decides where things move**: palette, frame series, bars, number tiles, large text, stages, the first slider of the page, the «Continuer» cards. The data may mark a single photo or list with the word `accent` (list of words: `base/motion/accent.mjs` and `base/catalog.md`, section «Accents»); the data holds no durations or numbers.
 - **Techniques:**
   - in turn (`sequence`): the element rises by `motion-shift` 16 over `motion-sequence` 500; the step between elements by block type: `motion-step-palette` 120, `motion-step-sequence` 90, `motion-step-list` 180, `motion-step-list-summary` 150, `motion-step-list-process` 250, `motion-step-row` 200, `motion-step-pair` 250;
   - mask (`mask`): the photo opens from left to right over `motion-mask` 1000;

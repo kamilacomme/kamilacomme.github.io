@@ -1,16 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "jane",
   "numbering": "chapters",
-  "next": [
-    "greenly",
-    "motion",
-    "tour-de-parole"
-  ],
-  "approval": {
-    "en": true,
-    "fr": true
-  },
   "meta": {
     "pageTitle": {
       "en": "Trouve ta Jane — Kamila Comme",
@@ -21,6 +12,11 @@
       "fr": "Trouve ta Jane"
     }
   },
+  "next": [
+    "greenly",
+    "motion",
+    "tour-de-parole"
+  ],
   "chapters": [
     {
       "id": "reveal",
@@ -35,14 +31,18 @@
             "en": "Trouve ta Jane",
             "fr": "Trouve ta Jane"
           },
-          "subtitle": {
-            "en": "An accessories brand and its first bag, imagined from scratch with generative AI.",
-            "fr": "Une marque d’accessoires et son premier sac, imaginés de zéro avec l’IA générative."
+          "titleLine2": {
+            "fr": "une marque et son sac",
+            "en": "a brand and its bag"
+          },
+          "description": {
+            "fr": "Logo, identité et visuels, imaginés de zéro avec l’IA générative. La marque explore la féminité au-delà des définitions figées.",
+            "en": "Logo, identity and visuals, imagined from scratch with generative AI. The brand explores femininity beyond fixed definitions."
           },
           "tags": [
             {
-              "en": "Generative AI & prompting",
-              "fr": "IA générative & prompting"
+              "fr": "IA générative",
+              "en": "Generative AI"
             },
             {
               "en": "Art direction",
@@ -57,32 +57,52 @@
               "fr": "Design produit"
             }
           ],
-          "facts": [
+          "passport": [
             {
               "label": {
-                "en": "Disciplines",
-                "fr": "Disciplines"
+                "fr": "Type",
+                "en": "Type"
               },
               "value": {
-                "en": "Generative AI & prompting · Art direction · Brand identity · Product design",
-                "fr": "IA générative & prompting · Direction artistique · Identité de marque · Design produit"
+                "fr": "Projet personnel, concept de marque",
+                "en": "Personal project, brand concept"
               }
             },
             {
               "label": {
-                "en": "My role",
-                "fr": "Mon rôle"
+                "fr": "Année",
+                "en": "Year"
               },
               "value": {
-                "en": "Concept, identity, product design, art direction, retouching",
-                "fr": "Concept, identité, design produit, direction artistique, retouche"
+                "fr": "Novembre 2026, 3 semaines",
+                "en": "November 2026, 3 weeks"
+              }
+            },
+            {
+              "label": {
+                "fr": "Rôle",
+                "en": "Role"
+              },
+              "value": {
+                "fr": "Logo, direction artistique, design produit",
+                "en": "Logo, art direction, product design"
+              }
+            },
+            {
+              "label": {
+                "fr": "Outils",
+                "en": "Tools"
+              },
+              "value": {
+                "fr": "ChatGPT, Nano Banana, Photoshop",
+                "en": "ChatGPT, Nano Banana, Photoshop"
               }
             }
           ],
           "image": {
             "alt": {
               "en": "Jane looking out from behind the burgundy bag, her hands holding it across her face.",
-              "fr": "Jane regarde derrière le sac bordeaux, qu'elle tient des deux mains devant son visage."
+              "fr": "Jane regarde derrière le sac bordeaux, qu’elle tient des deux mains devant son visage."
             },
             "art": {
               "horizontal": "jane-reveal-photo-model-behind-bag-horizontal",
@@ -95,18 +115,10 @@
           }
         },
         {
-          "type": "lead",
-          "text": {
-            "en": "The jungle doesn’t follow rules. Neither does Jane. Trouve ta Jane is an accessories brand exploring femininity beyond fixed definitions. Its first piece is a sculptural bag inspired by lianas.",
-            "fr": "La jungle ne suit pas les règles. Jane non plus. Trouve ta Jane est une marque d’accessoires qui explore la féminité au-delà des définitions figées. Sa première pièce est un sac sculptural inspiré des lianes."
-          }
-        },
-        {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
             "en": "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept, the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make every decision: the art direction, the framing, the light, the choice of images and the final retouching.",
-            "fr": "Jane est un projet personnel que j’ai mené seule, de l’idée jusqu’au packaging : le concept de la marque, le logo, le sac, la campagne photo et la boîte. J’ai utilisé l’IA générative comme outil, mais c’est moi qui décide de tout : la direction artistique, le cadrage, la lumière, le tri des images et les retouches finales."
+            "fr": "Jane est un projet personnel que j’ai mené seule, de l’idée jusqu’au packaging : le concept de la marque, le logo, le sac, la campagne photo et la boîte. J’ai utilisé l’IA générative comme outil, mais c’est moi qui décide de tout : la direction artistique, le cadrage, la lumière, le tri des images et les retouches finales."
           }
         },
         {
@@ -119,61 +131,6 @@
             "en": "building a coherent world where the bag, the woman and the light stay the same from one image to the next.",
             "fr": "construire un univers cohérent, où le sac, la femme et la lumière restent les mêmes d’une image à l’autre."
           }
-        },
-        {
-          "type": "principles-list",
-          "items": [
-            {
-              "title": {
-                "en": "Type",
-                "fr": "Type"
-              },
-              "text": {
-                "en": "Personal project, brand concept",
-                "fr": "Projet personnel, concept de marque"
-              }
-            },
-            {
-              "title": {
-                "en": "Year",
-                "fr": "Année"
-              },
-              "text": {
-                "en": "November 2026, 3 weeks",
-                "fr": "Novembre 2026, 3 semaines"
-              }
-            },
-            {
-              "title": {
-                "en": "Role",
-                "fr": "Rôle"
-              },
-              "text": {
-                "en": "Concept, identity, product design, art direction, retouching",
-                "fr": "Concept, identité, design produit, direction artistique, retouche"
-              }
-            },
-            {
-              "title": {
-                "en": "Deliverables",
-                "fr": "Livrables"
-              },
-              "text": {
-                "en": "Logo, palette, bag, campaign, packaging",
-                "fr": "Logo, palette, sac, campagne, packaging"
-              }
-            },
-            {
-              "title": {
-                "en": "Tools",
-                "fr": "Outils"
-              },
-              "text": {
-                "en": "ChatGPT, Nano Banana, Photoshop",
-                "fr": "ChatGPT, Nano Banana, Photoshop"
-              }
-            }
-          ]
         },
         {
           "type": "chapter-menu"
@@ -189,45 +146,31 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
             "en": "Jane does not pose in nature, she takes it over: mossy roots, black basalt, a grey studio. Every image has one strong idea, decided before I start generating, and I never repeat it in the next one. The bag, the face and the light stay the same from one setting to the next: that is what makes the series coherent.",
-            "fr": "Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente."
+            "fr": "Jane ne pose pas dans la nature, elle s’en empare : racines moussues, basalte noir, studio gris. Chaque image a une idée forte, décidée avant de lancer la génération, et je ne la répète pas sur l’image suivante. Le sac, le visage et la lumière restent les mêmes d’un décor à l’autre : c’est ce qui rend la série cohérente."
           }
         },
         {
           "type": "image-full",
-          "side": "left",
+          "accent": "settle",
           "image": {
             "src": "jane-campaign-photo-tree-roots-improved",
             "alt": {
               "en": "Jane lying on moss-covered tree roots, seen from above, one arm raised, the bag beside her.",
-              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d'elle."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "headTop": 0.17
+              "fr": "Jane allongée sur des racines couvertes de mousse, vue de dessus, un bras levé, le sac à côté d’elle."
+            }
           }
         },
         {
           "type": "image-pair",
-          "ratio": "4:5",
           "images": [
             {
               "src": "jane-campaign-photo-proportions-basalt",
               "alt": {
                 "en": "Jane with the bag on black basalt, showing its proportions.",
                 "fr": "Jane avec le sac sur du basalte noir, qui montre ses proportions."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.15
-              },
-              "minVisible": 1,
-              "headTop": 0.08
+              }
             },
             {
               "src": "jane-campaign-photo-bag-in-roots",
@@ -240,19 +183,12 @@
         },
         {
           "type": "image-full",
-          "side": "right",
           "image": {
             "src": "jane-campaign-photo-back-blur",
             "alt": {
               "en": "Jane in a cream dress striding between black basalt rocks, the bag at her side, a soft blur of light trailing behind her.",
               "fr": "Jane en robe crème marchant entre des rochers de basalte noir, le sac à son côté, un léger flou de lumière dans son sillage."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0.5
-            },
-            "headTop": 0.18
+            }
           }
         }
       ]
@@ -266,10 +202,9 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
             "en": "The logo carries three ideas: nature, connection and movement. It comes in three versions, from the full name to the symbol alone. The palette holds in four colours (olive, burgundy, cream, basalt), repeated on the leather, the tissue paper and the hardware, so the brand stays recognisable from one item to the next.",
-            "fr": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre."
+            "fr": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre."
           }
         },
         {
@@ -277,8 +212,6 @@
           "images": [
             {
               "src": "jane-identity-logo-vertical",
-              "format": "svg",
-              "scale": 0.65,
               "alt": {
                 "en": "Trouve ta Jane logo, vertical version.",
                 "fr": "Logo Trouve ta Jane, version verticale."
@@ -286,12 +219,11 @@
               "caption": {
                 "en": "Vertical",
                 "fr": "Vertical"
-              }
+              },
+              "shape": "vertical"
             },
             {
               "src": "jane-identity-logo-horizontal",
-              "format": "svg",
-              "scale": 1.1,
               "alt": {
                 "en": "Trouve ta Jane logo, horizontal version.",
                 "fr": "Logo Trouve ta Jane, version horizontale."
@@ -299,12 +231,11 @@
               "caption": {
                 "en": "Horizontal",
                 "fr": "Horizontal"
-              }
+              },
+              "shape": "horizontal"
             },
             {
               "src": "jane-identity-logo-symbol",
-              "format": "svg",
-              "scale": 0.35,
               "alt": {
                 "en": "The sign: a heart and a tropical leaf in one.",
                 "fr": "Le signe : un cœur et une feuille tropicale en un seul trait."
@@ -312,7 +243,8 @@
               "caption": {
                 "en": "Symbol",
                 "fr": "Symbole"
-              }
+              },
+              "shape": "symbol"
             }
           ]
         },
@@ -398,28 +330,21 @@
               },
               "hex": "#201E19"
             }
-          ],
-          "span": 12
+          ]
         },
         {
           "type": "image-full",
-          "side": "left",
           "image": {
             "src": "jane-identity-detail-inner-patch",
             "alt": {
               "en": "Close-up of the inner leather patch with a tone-on-tone emboss.",
               "fr": "Gros plan sur le patch en cuir intérieur, au gaufrage ton sur ton."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0.5
             }
           }
         },
         {
           "type": "image-pair",
-          "ratio": "1:1",
+          "accent": "zoom",
           "images": [
             {
               "src": "jane-identity-detail-charm",
@@ -430,10 +355,6 @@
               "caption": {
                 "en": "The symbol becomes a charm.",
                 "fr": "Le symbole devient pendentif."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.6
               }
             },
             {
@@ -460,15 +381,14 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
-            "en": "Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds. The images follow this move from the liana to the handle, then to the whole bag.",
-            "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques. Les images suivent ce passage de la liane à l’anse, puis au sac complet."
+            "en": "Lianas twist and cross without any plan. I took the principle of the bag from them: tubular leather handles, worn parallel or intertwined, and a body with asymmetric folds.",
+            "fr": "Les lianes se tordent et se croisent sans aucun plan. J’en ai tiré le principe du sac : des anses tubulaires en cuir, portées parallèles ou entrelacées, et un corps aux plis asymétriques."
           }
         },
         {
           "type": "image-row-3",
-          "mobile": "pair",
+          "accent": "mask",
           "caption": {
             "en": "From liana to handle: worn parallel or intertwined.",
             "fr": "De la liane à l’anse : portée parallèle ou entrelacée."
@@ -479,45 +399,31 @@
               "alt": {
                 "en": "Twisting wild lianas.",
                 "fr": "Lianes sauvages enroulées."
-              },
-              "span": 3
+              }
             },
             {
               "src": "jane-nature-to-form-image-vines-bag",
               "alt": {
                 "en": "The bag with its intertwined burgundy leather handles.",
                 "fr": "Le sac et ses anses en cuir bordeaux entrelacées."
-              },
-              "span": 3
+              }
             },
             {
               "src": "jane-nature-to-form-sketch-vines-regular-intertwined",
               "alt": {
                 "en": "Two sketches of the same bag: parallel handles and intertwined handles.",
                 "fr": "Deux croquis du même sac : anses parallèles et anses entrelacées."
-              },
-              "span": 6
+              }
             }
           ]
         },
         {
           "type": "image-full",
-          "side": "right",
-          "ratioMobile": "3:4",
           "image": {
             "src": "jane-nature-to-form-image-final-vines",
             "alt": {
               "en": "The finished bag with its intertwined burgundy handles, resting on a gnarled branch.",
               "fr": "Le sac abouti, aux anses bordeaux entrelacées, posé sur une branche noueuse."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0.4
-            },
-            "focusMobile": {
-              "x": 0.5,
-              "y": 0.5
             }
           }
         }
@@ -532,10 +438,9 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
             "en": "Stylish shoulder bags soon tire you and elegant backpacks are rare. So I wanted a single bag, stylish and comfortable, for every occasion: it has four straps and can be carried three ways, on the shoulder, crossbody or as a backpack.",
-            "fr": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
+            "fr": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
           }
         },
         {
@@ -553,33 +458,24 @@
               "alt": {
                 "en": "Sketch of the ways of wearing the bag.",
                 "fr": "Croquis des façons de porter le sac."
-              },
-              "focusMobile": {
-                "x": 0.3,
-                "y": 0.5
               }
             }
           ]
         },
         {
           "type": "image-pair",
+          "accent": "zoom",
           "images": [
             {
               "src": "jane-multiple-forms-photo-one-shoulder",
               "alt": {
                 "en": "Jane in the studio wearing the bag on one shoulder.",
-                "fr": "Jane en studio, le sac porté à l'épaule."
+                "fr": "Jane en studio, le sac porté à l’épaule."
               },
               "caption": {
                 "en": "On the shoulder",
                 "fr": "Porté épaule"
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.15
-              },
-              "minVisible": 1,
-              "headTop": 0.1
+              }
             },
             {
               "src": "jane-multiple-forms-photo-backpack",
@@ -590,16 +486,9 @@
               "caption": {
                 "en": "Backpack",
                 "fr": "Sac à dos"
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.15
-              },
-              "minVisible": 1,
-              "headTop": 0.09
+              }
             }
-          ],
-          "ratio": "3:4"
+          ]
         }
       ]
     },
@@ -612,10 +501,9 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
-            "en": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder and takes a method. Mine has four steps: fix the references, decide the image, guide the generator, then correct one element at a time.",
-            "fr": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode. La mienne a quatre étapes : fixer les références, décider de l’image, guider le générateur, puis corriger un seul élément à la fois."
+            "en": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder, and it takes a method in four steps.",
+            "fr": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode en quatre étapes."
           }
         },
         {
@@ -665,7 +553,6 @@
         },
         {
           "type": "sequence",
-          "follows": true,
           "caption": {
             "en": "One face, one outfit and the same jewellery across the whole series.",
             "fr": "Un visage, une tenue et des bijoux identiques sur toute la série."
@@ -690,10 +577,6 @@
               "alt": {
                 "en": "The model standing in the full outfit: draped beige dress and burgundy boots.",
                 "fr": "Le modèle debout dans la tenue complète : robe drapée beige et bottes bordeaux."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.15
               }
             },
             {
@@ -703,8 +586,7 @@
                 "fr": "La main avec la bague unique de Jane."
               }
             }
-          ],
-          "span": 12
+          ]
         },
         {
           "type": "subheading",
@@ -714,10 +596,10 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "en": "For the light, I tested four geometries on the same piece: the portal, the crack, the cut-out shadow and the impact. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image.",
-            "fr": "Pour la lumière, j’ai testé quatre géométries sur la même pièce : le portail, la faille, l’ombre découpée et l’impact. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image."
+            "en": "For the light, I tested four geometries on the same piece. The bag and the material stay identical, only the light changes, and it is the light that decides the relief of the leather folds and the mood of the image.",
+            "fr": "Pour la lumière, j’ai testé quatre géométries sur la même pièce. Le sac et la matière restent identiques, seule la lumière change, et c’est elle qui décide du relief des plis du cuir et de l’ambiance de l’image."
           }
         },
         {
@@ -728,10 +610,9 @@
               "en": "Four lighting schemes of the same burgundy bag, A to D: in front of a lit opening, in a rock fissure, with a cut shadow on the ground, and from above with long shadows.",
               "fr": "Quatre géométries de lumière sur le même sac bordeaux, A à D : devant une ouverture éclairée, dans une faille, avec une ombre découpée au sol, et vue de dessus avec de longues ombres."
             },
-            "span": 12,
             "caption": {
-              "en": "A The portal · B The fissure · C Shadow cut · D The impact. One piece, four geometries of light.",
-              "fr": "A Le portail · B La faille · C L’ombre découpée · D L’impact. Une pièce, quatre géométries de lumière."
+              "en": "A The portal · B The fissure · C Shadow cut · D The impact.",
+              "fr": "A Le portail · B La faille · C L’ombre découpée · D L’impact."
             }
           }
         },
@@ -741,6 +622,10 @@
             "en": "From the prompt “Softness under pressure”",
             "fr": "Extrait du prompt « La douceur sous pression »"
           },
+          "keys": [
+            "subtle but unmistakable.",
+            "two rock-contact zones."
+          ],
           "text": "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones."
         },
         {
@@ -757,8 +642,8 @@
             "fr": "Anatomie d’un prompt"
           },
           "text": {
-            "en": "This is the full prompt of another shot in the series: the bag hanging between two rocks, “Softness under pressure”. Every line has a job: the references fix construction, composition and light, the locks protect the bag, the camera describes the photo and the bans rule out the rest.",
-            "fr": "Voici le prompt complet d’un autre plan de la série : le sac suspendu entre deux rochers, « La douceur sous pression ». Chaque ligne a un rôle : les références fixent construction, composition et lumière, les verrous protègent le sac, la caméra décrit la photo et les interdits écartent le reste."
+            "fr": "Voici le prompt complet du plan C : le sac suspendu entre deux rochers, « La douceur sous pression ».",
+            "en": "Here is the full prompt of shot C: the bag hanging between two rocks, “Softness under pressure”."
           },
           "rows": [
             {
@@ -829,7 +714,7 @@
           "prompt": {
             "title": {
               "en": "Softness under pressure",
-              "fr": "La douceur sous pression"
+              "fr": "La douceur sous pression"
             },
             "text": "Create a single photorealistic avant-garde luxury handbag campaign photograph.\n\nSHOT P02 — THE MONOLITH.\n\nCONCEPT: SOFTNESS UNDER PRESSURE.\n\nREFERENCE PRIORITY\n\nIMAGE 1 — ABSOLUTE HANDBAG CONSTRUCTION MASTER.\nReproduce the exact sculptural burgundy leather handbag in its compact, folded configuration. Preserve its distinctive diagonal leather folds, original silhouette, tubular leather elements along the sides and front, all attachment points, and the single bottom fastening tab with its metal rivet.\n\nIMAGE 2 — COMPOSITION AND LOCATION MASTER.\nUse the arrangement of the two enormous black basalt rock walls, the diagonal orientation of the handbag, the pale overcast sky visible through the gap, and the camera perspective.\n\nIMAGE 3 — LIGHTING REFERENCE ONLY.\nUse the dramatic backlighting and deep, controlled shadows of the experimental studio photograph. Do not copy its handbag, product placement or rock geometry.\n\nSCENE AND PHYSICAL INTERACTION\n\nThe handbag is suspended in midair between two enormous, irregular, near-black volcanic basalt rock formations.\n\nThe LEFT rock protrudes inward beneath the lower-left portion of the handbag.\n\nThe RIGHT rock presses inward against the upper-right portion of the handbag.\n\nThe handbag is trapped by these two opposing contact points, with no supporting rock beneath its center or bottom.\n\nThe handbag is tilted approximately 20 degrees counterclockwise: its left end is visibly lower than its right end.\n\nMake the physical compression subtle but unmistakable.\n\nThe soft leather yields only at the two rock-contact zones. Create local indentations, slightly tightened folds and believable compression wrinkles exactly where the rocks exert pressure.\n\nThe leather immediately outside these contact zones retains its original volume, sculptural silhouette and natural fullness.\n\nCRITICAL — HANDBAG CONSTRUCTION\n\nThe handbag must remain the exact same product as IMAGE 1.\n\nDo not stretch, flatten, elongate, twist, melt or redesign the handbag.\n\nPreserve the continuous tubular leather elements and their physical attachment points.\n\nThe front leather folds remain sculptural and full.\n\nDo not create additional handles, straps, seams, rivets, fasteners or decorative elements.\n\nDo not allow the rocks to conceal or destroy the recognizable construction of the handbag.\n\nThe visible body remains substantially undeformed, except for subtle local pressure at the two opposite side contact points.\n\nROCK ENVIRONMENT\n\nTwo monumental walls of authentic volcanic basalt frame the photograph vertically on the left and right.\n\nThe basalt is almost black, matte and naturally irregular, with rugged fractured surfaces, rough pores, broken edges and subtle tonal variation.\n\nThe rocks feel massive, cold, dense and physically real.\n\nTheir edges are asymmetric and organically fractured rather than smooth or architectural.\n\nThe center of the image opens onto a luminous pale-grey sky.\n\nNo visible ground, rock pedestal, horizon, vegetation, ocean or artificial structures.\n\nSTUDIO LIGHTING — CRITICAL\n\nPhotograph the scene as a controlled high-fashion studio installation with genuine basalt rocks and a large, neutral-white luminous background behind the narrow opening.\n\nThe studio ambient lights are switched off.\n\nPRIMARY BACKLIGHT:\n\nA broad, neutral daylight-balanced 5600 K source positioned behind the rock gap, producing a luminous pale-grey-to-white background.\n\nThe background source creates restrained rim illumination along the irregular basalt edges and the upper contours of the handbag.\n\nSECONDARY SCULPTING LIGHT:\n\nA small, controlled, neutral-white directional source positioned to camera-left and slightly above the handbag.\n\nThe light is carefully flagged so it illuminates only selected planes of the burgundy leather, especially the raised diagonal folds and portions of the tubular leather elements.\n\nCreate a deliberate transition from illuminated convex folds into deep, rich shadows.\n\nThe narrow source produces directional, moderately crisp highlights that reveal the sculptural form without creating artificial metallic gloss.\n\nSHADOWS AND CONTACT\n\nDeep occlusion shadows must appear exactly where the rocks press into the handbag.\n\nThe illuminated leather must transition gradually into shadow according to its curved geometry.\n\nRock faces remain predominantly dark but retain readable microtexture near the contact points.\n\nDo not illuminate the handbag evenly.\n\nDo not create an artificial glowing outline, blown-out leather highlights or flat digital shadow overlays.\n\nCOLOR AND MATERIAL FIDELITY\n\nHANDBAG:\n\nDeep muted oxblood-burgundy leather with a fine, irregular, natural pebble grain.\n\nSoft satin-matte finish with restrained, physically plausible specular highlights following the leather folds and rounded tubular elements.\n\nThe leather remains flexible, tactile and substantial.\n\nNo crocodile embossing, snakeskin pattern, large repeated geometric grain, lacquered finish or plastic shine.\n\nBASALT:\n\nNear-black charcoal with extremely low reflectivity, subtle surface texture and physically natural roughness.\n\nBACKGROUND:\n\nNeutral luminous cool-grey or off-white, without yellow, green or cyan coloration.\n\nKeep the original burgundy handbag color consistent between shadows and highlights.\n\nCAMERA AND COMPOSITION\n\nVertical 4:5 editorial photograph.\n\nNatural full-frame 50 mm lens perspective.\n\nCamera positioned approximately level with the center of the handbag, looking slightly upward through the rocky gap.\n\nThe handbag is the main subject, occupying approximately the central half of the image width, with the basalt walls forming a powerful irregular frame around it.\n\nPreserve generous negative space within the illuminated gap.\n\nAvoid symmetrical rock placement, centered catalog-style staging or a perfectly horizontal handbag.\n\nUse realistic optical rendering, clear product details, natural depth separation, refined contrast and subtle film-like tonal transitions.\n\nFINAL IMAGE\n\nA highly original, physically believable luxury fashion still life: a recognizable sculptural burgundy handbag caught diagonally between two gigantic black basalt formations, its soft leather gently compressed only at the points of contact, with carefully controlled neutral-white backlighting and expressive directional light revealing its natural folded form.\n\nNo text, watermark, labels, additional products, visible lighting equipment or decorative props."
           },
@@ -846,10 +731,10 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "en": "A series generated by AI never comes out clean the first time. Here are four errors from this series: what went wrong, how I fixed it and the prompt I used. Each time I correct one element only, starting from the validated image, so that I do not break the rest.",
-            "fr": "Une série générée par l’IA ne sort jamais propre du premier coup. Voici quatre erreurs de cette série : ce qui n’allait pas, comment je l’ai corrigé et le prompt utilisé. À chaque fois, je corrige un seul élément à partir de l’image validée, pour ne pas casser le reste."
+            "en": "A series generated by AI never comes out clean the first time. Here is what went wrong in this one and how I fixed it.",
+            "fr": "Une série générée par l’IA ne sort jamais propre du premier coup. Voici ce qui n’allait pas dans celle-ci et comment je l’ai corrigé."
           }
         },
         {
@@ -866,7 +751,7 @@
             "src": "jane-designing-with-ai-error-bag-changed",
             "alt": {
               "en": "The generated frame where the bag became a different bag.",
-              "fr": "L'image générée où le sac est devenu un autre sac."
+              "fr": "L’image générée où le sac est devenu un autre sac."
             }
           },
           "method": {
@@ -875,7 +760,7 @@
           },
           "steps": [
             {
-              "prompt": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
+              "prompt": "Replace the bag in image 1 with the bag from images 2–4 (three-quarter, front/back and side views). Keep the scene, lighting and composition.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-sketch-folded-three-quarter",
@@ -905,7 +790,7 @@
             "src": "jane-designing-with-ai-result-bag-corrected",
             "alt": {
               "en": "The corrected frame with the right bag.",
-              "fr": "L'image corrigée avec le bon sac."
+              "fr": "L’image corrigée avec le bon sac."
             }
           }
         },
@@ -923,7 +808,7 @@
             "src": "jane-designing-with-ai-error-basalt-texture",
             "alt": {
               "en": "The frame where the basalt shows flower-like patterns.",
-              "fr": "L'image où le basalte montre des motifs de fleurs."
+              "fr": "L’image où le basalte montre des motifs de fleurs."
             }
           },
           "method": {
@@ -932,14 +817,14 @@
           },
           "steps": [
             {
-              "prompt": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
+              "prompt": "Change only the texture of the basalt ground: fine-grained, dark charcoal, matte. Keep every crack, edge and shape exactly. No new cracks or stones; remove the flower-like patterns."
             }
           ],
           "after": {
             "src": "jane-designing-with-ai-result-basalt-texture",
             "alt": {
               "en": "The corrected frame with a fine-grained basalt surface.",
-              "fr": "L'image corrigée avec une surface de basalte à grain fin."
+              "fr": "L’image corrigée avec une surface de basalte à grain fin."
             }
           }
         },
@@ -957,7 +842,7 @@
             "src": "jane-designing-with-ai-error-face-vertical",
             "alt": {
               "en": "Frame with the wrong face, the wrong earring and two rings.",
-              "fr": "Image avec le mauvais visage, la mauvaise boucle d'oreille et deux bagues."
+              "fr": "Le modèle avec le mauvais visage, la mauvaise boucle d’oreille et deux bagues."
             }
           },
           "method": {
@@ -966,25 +851,25 @@
           },
           "steps": [
             {
-              "prompt": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.",
+              "prompt": "Replace the model's face and earring in image 1 with those from image 2. Keep everything else.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-model-front-face",
                   "alt": {
-                    "en": "Reference portrait: the model's face and earring.",
-                    "fr": "Portrait de référence : le visage et la boucle d'oreille du modèle."
+                    "en": "Reference portrait: the model’s face and earring.",
+                    "fr": "Portrait de référence : le visage et la boucle d’oreille du modèle."
                   }
                 }
               ]
             },
             {
-              "prompt": "Replace the two rings in image 1 with one ring on the ring finger, as in image 2.",
+              "prompt": "Replace the two rings in image 1 with one ring on the ring finger, as in image 2.",
               "refs": [
                 {
                   "src": "jane-designing-with-ai-ref-hand-with-ring",
                   "alt": {
-                    "en": "Reference photo: the hand with the single ring.",
-                    "fr": "Photo de référence : la main avec la bague unique."
+                    "en": "Reference hand: the single ring.",
+                    "fr": "Main de référence : la bague unique."
                   }
                 }
               ]
@@ -994,7 +879,7 @@
             "src": "jane-designing-with-ai-result-face-vertical",
             "alt": {
               "en": "Corrected frame with the right face, earring and a single ring.",
-              "fr": "Image corrigée avec le bon visage, la bonne boucle d'oreille et une seule bague."
+              "fr": "Le modèle corrigé, avec le bon visage, la bonne boucle d’oreille et une seule bague."
             }
           }
         },
@@ -1012,7 +897,7 @@
             "src": "jane-designing-with-ai-error-bag-in-box",
             "alt": {
               "en": "The frame where the bag floats tilted above the box with an extra strap.",
-              "fr": "L'image où le sac flotte, penché au-dessus de la boîte, avec une lanière en trop."
+              "fr": "L’image où le sac flotte, penché au-dessus de la boîte, avec une lanière en trop."
             }
           },
           "method": {
@@ -1021,17 +906,17 @@
           },
           "steps": [
             {
-              "prompt": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged."
+              "prompt": "Place the bag fully inside the box, flat on its back. Level and straight: no tilt, no floating. Keep the bag design unchanged."
             },
             {
-              "prompt": "Fix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
+              "prompt": "Fix only the straps: the two upper straps lie flat under the closure tab, the two side straps stay at the sides. Four separate straps, no crossing. Do not redesign the bag."
             }
           ],
           "after": {
             "src": "jane-designing-with-ai-result-bag-in-box",
             "alt": {
               "en": "The corrected frame with the bag lying flat in the box.",
-              "fr": "L'image corrigée avec le sac posé à plat dans la boîte."
+              "fr": "L’image corrigée avec le sac posé à plat dans la boîte."
             }
           }
         }
@@ -1046,31 +931,23 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
             "en": "The unboxing is part of the brand: a rigid olive box with a sliding tray, a burgundy inside, cream tissue paper, a dust bag and a wax seal. Jane’s symbol seals the tissue paper: the experience starts as soon as the box is opened, before the bag is even seen.",
-            "fr": "L’unboxing fait partie de la marque : une boîte rigide vert olive à tiroir, un intérieur bordeaux, du papier de soie crème, une housse et un sceau de cire. Le symbole de Jane scelle le papier de soie : l’expérience commence dès l’ouverture de la boîte, avant même de voir le sac."
+            "fr": "L’unboxing fait partie de la marque : une boîte rigide vert olive à tiroir, un intérieur bordeaux, du papier de soie crème, une housse et un sceau de cire. Le symbole de Jane scelle le papier de soie : l’expérience commence dès l’ouverture de la boîte, avant même de voir le sac."
           }
         },
         {
           "type": "image-full",
-          "side": "left",
           "image": {
             "src": "jane-beyond-the-product-photo-stacked-boxes-horizontal",
             "alt": {
               "en": "Stacked olive packaging boxes in the studio.",
               "fr": "Boîtes de packaging olive empilées en studio."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0.5
             }
           }
         },
         {
           "type": "image-pair",
-          "ratio": "6:5",
           "images": [
             {
               "src": "jane-beyond-the-product-photo-bag-in-box",
@@ -1084,38 +961,25 @@
               "alt": {
                 "en": "The soft dust bag beside the box.",
                 "fr": "La housse en tissu doux à côté de la boîte."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.08
               }
             }
           ]
         },
         {
           "type": "image-pair",
-          "ratio": "1:1",
           "images": [
             {
               "src": "jane-beyond-the-product-photo-tag-on-bag-horizontal",
               "alt": {
                 "en": "The hang tag on the bag, studio shot.",
-                "fr": "L'étiquette suspendue sur le sac, photo de studio."
-              },
-              "focus": {
-                "x": 0.4,
-                "y": 0.5
+                "fr": "L’étiquette suspendue sur le sac, photo de studio."
               }
             },
             {
               "src": "jane-beyond-the-product-detail-identity-tag",
               "alt": {
                 "en": "Close-up of the hang tag on a burgundy background.",
-                "fr": "Gros plan sur l'étiquette suspendue, sur fond bordeaux."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.6
+                "fr": "Gros plan sur l’étiquette suspendue, sur fond bordeaux."
               }
             }
           ]
@@ -1131,41 +995,33 @@
       "blocks": [
         {
           "type": "chapter-intro",
-          "span": 6,
           "text": {
-            "en": "A complete brand: identity, product, image and packaging come from the same world and can welcome the next pieces. Out of 90 generations I kept 24 images, and the same face, the same bag and the same light hold across the whole series.",
-            "fr": "Une marque complète : l’identité, le produit, l’image et le packaging viennent du même univers et peuvent accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images, et le même visage, le même sac et la même lumière tiennent sur toute la série."
+            "en": "A complete brand that can welcome the next pieces. Out of 90 generations I kept 24 images.",
+            "fr": "Une marque complète, qui peut accueillir les prochaines pièces. Sur 90 générations, j’ai gardé 24 images."
           }
         },
         {
           "type": "image-pair",
+          "accent": "mask",
           "images": [
             {
               "src": "jane-outcome-photo-forest-standing",
               "alt": {
                 "en": "Jane standing in the forest with the bag.",
                 "fr": "Jane debout dans la forêt avec le sac."
-              },
-              "focus": {
-                "x": 0.5,
-                "y": 0.7
-              },
-              "minVisible": 1,
-            "headTop": 0.17
+              }
             },
             {
               "src": "jane-outcome-photo-bag-on-heel",
               "alt": {
                 "en": "The bag hanging by its handles from the heel of a tall boot.",
-                "fr": "Le sac suspendu par ses anses au talon d'une botte."
-              },
-              "minVisible": 0.84
+                "fr": "Le sac suspendu par ses anses au talon d’une botte."
+              }
             }
           ]
         },
         {
           "type": "image-full",
-          "side": "right",
           "image": {
             "art": {
               "horizontal": "jane-outcome-photo-close-face",
@@ -1174,16 +1030,13 @@
             "alt": {
               "en": "Close portrait of Jane lying down, the burgundy bag resting above her face.",
               "fr": "Portrait serré de Jane allongée, le sac bordeaux posé au-dessus de son visage."
-            },
-            "span": 10,
-            "focus": {
-              "x": 0.5,
-              "y": 0
             }
           }
         },
         {
           "type": "principles-list",
+          "variant": "summary",
+          "accent": "sequence",
           "items": [
             {
               "title": {
@@ -1211,7 +1064,7 @@
                 "fr": "Image"
               },
               "text": {
-                "en": "A campaign in natural settings and in the studio, product shots and a light study. The bag, the face and the jewellery stay the same.",
+                "en": "A campaign in natural settings and in studio, product shots and a light study. The bag, the face and the jewellery stay the same.",
                 "fr": "Une campagne en décors naturels et en studio, des photos produit et une étude de lumière. Le sac, le visage et les bijoux restent les mêmes."
               }
             },
@@ -1224,29 +1077,19 @@
                 "en": "An olive drawer box, a burgundy interior, cream tissue, a dust bag, a hang tag and a wax seal that extend the brand.",
                 "fr": "Une boîte à tiroir vert olive, un intérieur bordeaux, du papier de soie crème, une housse, une étiquette et un sceau de cire qui prolongent la marque."
               }
-            },
-            {
-              "title": {
-                "en": "Skills",
-                "fr": "Compétences"
-              },
-              "text": {
-                "en": "Art direction, brand identity, product design, prompting, quality control and retouching: every stage of the project went through my hands.",
-                "fr": "Direction artistique, identité de marque, design produit, prompting, contrôle qualité et retouche : chaque étape du projet est passée entre mes mains."
-              }
-            },
-            {
-              "closing": true,
-              "title": {
-                "en": "Next steps",
-                "fr": "Prochaines étapes"
-              },
-              "text": {
-                "en": "Prototype the bag to check its volumes and the comfort of the straps, then develop the next two pieces of the collection.",
-                "fr": "Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection."
-              }
             }
           ]
+        },
+        {
+          "type": "callout",
+          "label": {
+            "en": "Next steps",
+            "fr": "Prochaines étapes"
+          },
+          "text": {
+            "en": "Prototype the bag to check its volumes and the comfort of the straps, then develop the next two pieces of the collection.",
+            "fr": "Prototyper le sac pour vérifier les volumes et le confort des anses, puis développer les deux pièces suivantes de la collection."
+          }
         }
       ]
     }

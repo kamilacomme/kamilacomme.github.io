@@ -29,6 +29,7 @@
       "id": "jane",
       "purpose": "Case study “Trouve ta Jane”. Draft: content is filled in the content chat; noindex until Kamila decides to publish.",
       "file": "cases/jane.json",
+      "builder": "scripts/cases",
       "status": "publish",
       "robots": "index, follow",
       "caseNext": {
@@ -74,6 +75,7 @@
       "id": "greenly",
       "purpose": "Case study “Workflow IA pour les présentations” (Greenly), sent to a recruiter. Draft: noindex, not linked from the site, not in the project list.",
       "file": "cases/greenly.json",
+      "builder": "scripts/cases",
       "layout": "split",
       "status": "publish",
       "robots": "index, follow",
@@ -112,6 +114,7 @@
       "id": "motion",
       "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; published in task 27.",
       "file": "cases/motion.json",
+      "builder": "scripts/cases",
       "layout": "split",
       "status": "publish",
       "robots": "index, follow",

@@ -1,5 +1,0 @@
-/* Single wide frame (catalogue 12-12, ImageFull; lab a74be87, measured 13-12): the whole media lane on every screen.
-   Its proportion by screen is in the files (next/scripts/media.mjs): from 1080 as high as a 10-column frame (as in the lab,
-   docs/catalog-vs-lab.md No 21), below its own; caption next/base/layout/media.css. */
-.kc-photo-full { grid-column: var(--grid-lane-media); margin: 0; }
-.kc-photo-full .kc-frame { width: var(--media-fill); }

@@ -1,3 +1,5 @@
+> Describes the old site; delete at step 4.9в (decision of Kamila 21-12, `docs/rebuild-plan.md`, step 4.9в).
+
 # Catalogue of case blocks (task 19, Kamila 2026-12-06)
 
 One base for every case: all projects take rules, distances, colours, tokens and components from the shared files. A variant of a block is

@@ -96,7 +96,7 @@ for (let pass = 0; pass < 4; pass++) for (const [n, d] of decl) for (const raw o
 // ---------- 1. generated parts of DESIGN.md ----------
 const SHOW = ['base', 'w500', 'w630', 'w740', 'w1000', 'w1080', 'touch'];
 const short = (v) => v.replace(/^calc\((.*)\)$/, 'calc($1)');
-const stepText = (name) => steps(name).map((s, i) => (i === 0 ? short(s.v) : `${short(s.v)} от ${s.label === '1080–1366 touch' ? '1080–1366 с касанием' : s.label.slice(1)}`)).join(' · ');
+const stepText = (name) => steps(name).map((s, i) => (i === 0 ? short(s.v) : `${short(s.v)} from ${s.label === '1080–1366 touch' ? '1080–1366 on touch' : s.label.slice(1)}`)).join(' · ');
 const primOf = (name) => { const m = /^var\((--p-[\w-]+)\)$/.exec(decl.get(name).base); return m ? m[1].slice(4) : ''; };
 const md = (s) => String(s).replace(/\|/g, '\\|');
 const where = (n) => [...(usedIn.get(n) || [])].map((w) => w.replace(/^blocks\//, '')).sort().join(', ') || '—';
@@ -110,10 +110,10 @@ const gen = {};
   const rows = PRIMS.filter((p) => p.startsWith('--p-color-')).map((p) => {
     const name = p.slice('--p-color-'.length);
     const roles = colourRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`)));
-    return [`\`${name}\``, decl.get(p).base, name in catAdded ? 'добавлен базой' : 'каталог 12-12', roles.length ? roles.map((r) => `\`${r.slice(2)}\``).join(', ') : 'роли нет (остаётся в палитре, Камила 21-12)'];
+    return [`\`${name}\``, decl.get(p).base, name in catAdded ? 'added by the base' : '12-12 catalogue', roles.length ? roles.map((r) => `\`${r.slice(2)}\``).join(', ') : 'no role (stays in the palette, Kamila 21-12)'];
   });
-  gen.palette = table(['цвет', 'значение', 'откуда', 'роли, которые его берут'], rows);
-  gen.colourRoles = table(['роль', 'цвет', 'значение', 'где используется'], colourRoles.map((r) => [`\`${r.slice(2)}\``, `\`${primOf(r).replace(/^color-/, '')}\``, valueAt(r, 'base'), where(r)]));
+  gen.palette = table(['colour', 'value', 'source', 'roles that take it'], rows);
+  gen.colourRoles = table(['role', 'colour', 'value', 'where used'], colourRoles.map((r) => [`\`${r.slice(2)}\``, `\`${primOf(r).replace(/^color-/, '')}\``, valueAt(r, 'base'), where(r)]));
 }
 // type roles
 {
@@ -128,31 +128,47 @@ const gen = {};
     const extra = [...decl.keys()].filter((n) => n.startsWith(`--type-${r}-`) && !own.has(n) && !roles.some((o) => o !== r && o.startsWith(r + '-') && (n === `--type-${o}` || n.startsWith(`--type-${o}-`)))).map((n) => `${n.slice(`--type-${r}-`.length)} ${valueAt(n, 'base')}`);
     return [`\`${r}\``, fam, ...sizes, lead, p('weight'), p('style'), p('tracking'), p('case'), extra.join('; ') || '—'];
   });
-  gen.type = table(['роль', 'шрифт', '<630', '630–1079', '≥1080, мышь', '1080–1366, касание', 'высота строки', 'вес', 'начертание', 'трекинг', 'регистр', 'ещё'], rows);
+  gen.type = table(['role', 'typeface', '<630', '630–1079', '≥1080, mouse', '1080–1366, touch', 'line height', 'weight', 'style', 'tracking', 'case', 'more'], rows);
 }
 // scale of spaces (primitives) and every role in px
 {
   const sp = PRIMS.filter((p) => p.startsWith('--p-space-'));
   const pxRoles = ROLES.filter((r) => !r.startsWith('--type-'));
-  gen.scale = table(['шаг', 'значение', 'роли, которые его берут'], sp.map((p) => [`\`space.${p.slice('--p-space-'.length)}\``, decl.get(p).base, pxRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`))).map((r) => `\`${r.slice(2)}\``).join(', ') || '—']));
+  gen.scale = table(['step', 'value', 'roles that take it'], sp.map((p) => [`\`space.${p.slice('--p-space-'.length)}\``, decl.get(p).base, pxRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`))).map((r) => `\`${r.slice(2)}\``).join(', ') || '—']));
   const group = (prefixes) => ROLES.filter((r) => prefixes.some((x) => r.startsWith(x)));
   const rowsOf = (list) => list.map((r) => [`\`${r.slice(2)}\``, stepText(r), where(r)]);
-  gen.space = table(['роль', 'значение (от узкого экрана к широкому)', 'где используется'], rowsOf(group(['--gap-', '--inset-', '--nav-space', '--nav-top'])));
-  gen.grid = table(['роль', 'значение', 'где используется'], rowsOf(group(['--grid-'])));
-  gen.media = table(['роль', 'значение', 'где используется'], rowsOf(group(['--media-'])));
-  gen.lines = table(['роль', 'значение', 'где используется'], rowsOf(group(['--line-width', '--line-indicator-width', '--radius-', '--focus-width', '--focus-offset'])));
-  gen.motion = table(['роль', 'значение', 'где используется'], rowsOf(group(['--motion-'])));
+  gen.space = table(['role', 'value (from the narrow screen to the wide one)', 'where used'], rowsOf(group(['--gap-', '--inset-', '--nav-space', '--nav-top'])));
+  gen.grid = table(['role', 'value', 'where used'], rowsOf(group(['--grid-'])));
+  gen.media = table(['role', 'value', 'where used'], rowsOf(group(['--media-'])));
+  gen.lines = table(['role', 'value', 'where used'], rowsOf(group(['--line-width', '--line-indicator-width', '--radius-', '--focus-width', '--focus-offset'])));
+  gen.motion = table(['role', 'value', 'where used'], rowsOf(group(['--motion-'])));
 }
 // breakpoints
 {
   const b = tokensJson.breakpoints;
-  gen.breakpoints = table(['имя', 'где', 'что меняется (из usage в tokens.json)'], Object.entries(b).filter(([k]) => k !== 'note').map(([k, v]) => [`\`${k}\``, v.value ? `${v.axis === 'height' ? 'высота окна ≤ ' : 'ширина ≥ '}${v.value}` : `ширина ${b[v.from].value}–${v.to}, касание (pointer: ${v.pointer})`, v.usage.split('. ')[0].replace(/\.$/, '')]));
+  // what changes, in English (DESIGN.md is for AI tools, decision of Kamila 21-12); the usage in tokens.json stays as written.
+  // A breakpoint without a line here is an error: the document would not say what it does.
+  const WHAT = {
+    phone: '<500: grid of 4 columns, margins 16, everything in 1 column',
+    compact: '<630: phone sizes and large phone spacing',
+    'two-col': '≥740: tables and logos go into 2–3 columns, compare on 12 columns',
+    ai: '≥1000: AI episode, text 4 columns on the left, photo on the right',
+    desktop: '≥1080: grid 960 in the centre',
+    'touch-wide': '1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest»)',
+    'anatomy-5': 'window height ≤688 (from 1080 wide): anatomy 7/5',
+    'anatomy-4': 'window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6)',
+    'anatomy-3': 'window height ≤447: anatomy 9/3 (photo 304 × 380; 380 / 0.85 = 447.1; the lab never has fewer than three columns)',
+  };
+  gen.breakpoints = table(['name', 'where', 'what changes'], Object.entries(b).filter(([k]) => k !== 'note').map(([k, v]) => {
+    if (!WHAT[k]) err('DESIGN.md', `breakpoint ${k}: no English line in WHAT of docs-check.mjs`);
+    return [`\`${k}\``, v.value ? `${v.axis === 'height' ? 'window height ≤ ' : 'width ≥ '}${v.value}` : `width ${b[v.from].value}–${v.to}, touch (pointer: ${v.pointer})`, WHAT[k] || ''];
+  }));
 }
 // counts
 {
   const n = (pre) => ROLES.filter((r) => r.startsWith(pre)).length;
   const np = (pre) => PRIMS.filter((r) => r.startsWith(pre)).length;
-  gen.counts = `Таблицы ниже собирает скрипт \`node next/tools/docs-check.mjs --write\` из \`next/base/tokens.css\`; руками их не править. Сейчас ${PRIMS.length} примитивов (${np('--p-color-')} цветов, ${np('--p-space-')} шагов шкалы отступов, ${np('--p-motion-')} движения) и ${ROLES.length} переменных ролей (${Object.keys(tokensJson.role.type).length} ролей текста со своими подсвойствами, ${n('--gap-') + n('--inset-') + 4} расстояний и полей, вместе с гаттером и полем сетки, ${n('--grid-')} сетки, ${n('--media-')} медиа и размеров, ${n('--motion-')} движения).`;
+  gen.counts = `The tables below are written by the script \`node next/tools/docs-check.mjs --write\` from \`next/base/tokens.css\`; do not edit them by hand. Now ${PRIMS.length} primitives (${np('--p-color-')} colours, ${np('--p-space-')} steps of the spacing scale, ${np('--p-motion-')} of motion) and ${ROLES.length} role variables (${Object.keys(tokensJson.role.type).length} text roles with their sub-properties, ${n('--gap-') + n('--inset-') + 4} distances and paddings including the gutter and the grid margin, ${n('--grid-')} of the grid, ${n('--media-')} of media and sizes, ${n('--motion-')} of motion).`;
 }
 // front matter: the roles as the design tools read them (DESIGN.md format), from tokens.css
 {

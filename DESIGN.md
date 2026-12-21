@@ -146,67 +146,68 @@ spacing:
   space-half: "4px"
 ---
 
-# Дизайн-система кейсов: новая база
+# Design system of the case pages: the new base
 
-**Что описывает.** Общую базу страниц кейсов в `next/base/` (ветка `rebuild/cases`) в том виде, в каком она есть после шага 4.7г (21-12): токены, роли и правила, по которым собраны Jane, Greenly и Motion. На шаге 4.9б база переедет из `next/base/` в `base/`; правила не меняются.
-**Чего не описывает.** Главную страницу и страницы проектов: они пока на старой системе (`styles/`, `_ds/`). Их описание осталось в `DESIGN.md` ветки `main` и в истории git (последняя правка старого текста — коммит 8621adb). Главная переходит на новую базу отдельным этапом.
-**Где остальное.** Блоки и их варианты — `next/base/catalog.md`. Отличия от каталога 12-12 и от лабы, с датой и решением Камилы — `docs/catalog-vs-lab.md`. План и статусы — `docs/rebuild-plan.md`.
+**What it describes.** The shared base of the case pages in `next/base/` (branch `rebuild/cases`) as it is after step 4.7г (21-12): the tokens, roles and rules that Jane, Greenly and Motion are built from. At step 4.9б the base moves from `next/base/` to `base/`; the rules do not change.
+**What it does not describe.** The home page and the project pages: they are still on the old system (`styles/`, `_ds/`). Their description stays in `DESIGN.md` of the branch `main` and in the git history (last edit of the old text: commit 8621adb). The home page moves to the new base in a separate stage.
+**Where the rest is.** Blocks and their variants: `next/base/catalog.md`. Differences from the 12-12 catalogue and from the lab, with the date and Kamila's decision: `docs/catalog-vs-lab.md`. Plan and statuses: `docs/rebuild-plan.md`.
+**Language.** This document is for AI tools and is written in English; reports and explanations for Kamila are in Russian (`AGENTS.md`).
 
-## Главная мысль: рама и стена
+## The main idea: the frame and the wall
 
-Сайт — рама, работа — стена. Рама (текст, плашки, навбар, док) нейтральная и тихая: белый, светло-серый, графит. Цвет на странице — цвет проектов. У рамы одно мягкое розовое действие: плашка «Me recruter» в навбаре (роль `action`). Розовая ещё полоса-результат в блоке полос (`bar-accent`): это данные кейса, а не украшение.
+The site is the frame, the work is the wall. The frame (text, plates, navbar, dock) is neutral and quiet: white, light grey, graphite. The colour on the page is the colour of the projects. The frame has one soft pink action: the «Me recruter» plate in the navbar (role `action`). The result bar in the bars block (`bar-accent`) is pink too: it is case data, not decoration.
 
-Тон спокойный, точный, немного игривый: Figtree для заголовков, Inter для всего остального, крупные паузы между главами, ничто не отбрасывает тень.
+The tone is calm, precise, a little playful: Figtree for headings, Inter for everything else, large pauses between chapters, nothing casts a shadow.
 
-## Как устроена база
+## How the base works
 
-- **Один источник чисел.** `next/base/tokens.json` → скрипт `next/tools/build-tokens.mjs` → `next/base/tokens.css`. Руками `tokens.css` не правится.
-- **Два слоя.** Примитивы (`--p-…`: палитра, шкала размеров, шкала отступов, числа движения) берут только роли. Блоки, навбар, док и движение берут только роли (`--text-default`, `--gap-block`, `--motion-mask` …). Вид меняется в одном месте, и все кейсы меняются сами.
-- **Одни правила, без костылей** (Камила 21-12). Новое число сначала ищем среди принятых правил: то же значение с тем же смыслом — та же роль или тот же шаг шкалы. Отдельный токен «для одной вещи» — только если общего правила нет.
-- **Палитра и роли** (Камила 21-12). В палитре все 12 цветов каталога 12-12, даже неиспользуемые, и 4 цвета, которые добавила база. Страница берёт только цвета, у которых есть роль. Новому содержанию, которому нужен цвет, сначала дают роль.
-- **Запись отличий** (Камила 13-12). Любое значение, которое отличается по экранам или от каталога 12-12, записано с датой, причиной и решением в `docs/catalog-vs-lab.md` и в `usage` токена в `tokens.json`; токен, которого нет в каталоге, — ещё и в `added` файла `next/tools/catalog-deviations.json`.
-- **Проверки.** `tokens-catalog-check` (значения каталога 12-12: 153 из 153 равны), `token-usage-check` (каждая роль используется; неиспользуемые цвета палитры перечисляются, это не ошибка), `css-check` (в CSS базы нет чисел и цветов вне токенов, нет `!important`), `motion-check` (длительности и кривые только из токенов), `docs-check` (этот документ и каталог совпадают с кодом).
+- **One source of numbers.** `next/base/tokens.json` → the script `next/tools/build-tokens.mjs` → `next/base/tokens.css`. `tokens.css` is never edited by hand.
+- **Two layers.** Primitives (`--p-…`: palette, size scale, spacing scale, motion numbers) are taken only by roles. Blocks, navbar, dock and motion take only roles (`--text-default`, `--gap-block`, `--motion-mask` …). The look changes in one place, and every case changes with it.
+- **One set of rules, no crutches** (Kamila 21-12). A new number is first looked for among the accepted rules: the same value with the same meaning is the same role or the same step of the scale. A separate token «for one thing» only when no shared rule exists.
+- **Palette and roles** (Kamila 21-12). The palette holds all 12 colours of the 12-12 catalogue, even unused ones, plus 4 colours added by the base. A page takes only colours that have a role. New content that needs a colour first gets a role.
+- **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `next/tools/catalog-deviations.json`.
+- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `next/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-Таблицы ниже собирает скрипт `node next/tools/docs-check.mjs --write` из `next/base/tokens.css`; руками их не править. Сейчас 121 примитивов (16 цветов, 14 шагов шкалы отступов, 51 движения) и 325 переменных ролей (17 ролей текста со своими подсвойствами, 30 расстояний и полей, вместе с гаттером и полем сетки, 30 сетки, 37 медиа и размеров, 61 движения).
+The tables below are written by the script `node next/tools/docs-check.mjs --write` from `next/base/tokens.css`; do not edit them by hand. Now 121 primitives (16 colours, 14 steps of the spacing scale, 51 of motion) and 325 role variables (17 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 30 of the grid, 37 of media and sizes, 61 of motion).
 <!-- /gen -->
 
-## Цвета
+## Colours
 
-Правила:
-- Текст двух цветов: `text-default` (графит) и `text-muted` (серый для второстепенного). Светлее серого текста нет.
-- Фон страницы `surface-page` (белый), серые плашки и окна `surface-panel`, белые плашки на фото и круг курсора `surface-plate`, пилюля навбара `nav-pill-light`, тёмный язычок дока `surface-dock` с текстом `text-on-dark`.
-- Линии: обычная `line-subtle`, выбранная и активная `line-active`, линия выноски `line-callout`, прочитанная часть полоски дока `line-progress`.
-- Розовый: только действие `action` («Me recruter») и полоса-результат `bar-accent`; остальные полосы `bar-base` (голубой).
-- Кольцо фокуса `focus-ring` — графит, не розовое.
-- Плашки «Avant / Après» и ручка шторки берут цвет по яркости своей картинки: `plate-on-dark`, `plate-on-light`. Вариант Б (`plate-on-dark-soft`, `plate-on-light-soft`) включается одним токеном `media-plate-soft`; сейчас 0 %, то есть вариант А, как решила Камила (№ 79).
-- Затемнение под окном «Prompt» — `backdrop`.
+Rules:
+- Text has two colours: `text-default` (graphite) and `text-muted` (grey for secondary text). No text is lighter than the grey.
+- Page background `surface-page` (white), grey plates and windows `surface-panel`, white plates on photos and the cursor circle `surface-plate`, the navbar pill `nav-pill-light`, the dark tab of the dock `surface-dock` with the text `text-on-dark`.
+- Lines: ordinary `line-subtle`, selected and active `line-active`, the callout line `line-callout`, the read part of the dock strip `line-progress`.
+- Pink: only the action `action` («Me recruter») and the result bar `bar-accent`; the other bars are `bar-base` (blue).
+- The focus ring `focus-ring` is graphite, not pink.
+- The «Avant / Après» plates and the handle of the slider take their colour from the brightness of their picture: `plate-on-dark`, `plate-on-light`. Variant B (`plate-on-dark-soft`, `plate-on-light-soft`) is switched on by one token, `media-plate-soft`; it is 0 % now, that is variant A, as Kamila decided (№ 79).
+- The dimming under the «Prompt» window: `backdrop`.
 
-### Палитра (примитивы)
+### Palette (primitives)
 <!-- gen:palette -->
-| цвет | значение | откуда | роли, которые его берут |
+| colour | value | source | roles that take it |
 | --- | --- | --- | --- |
-| `white` | #ffffff | каталог 12-12 | `surface-page`, `surface-plate`, `text-on-dark`, `plate-on-dark` |
-| `neutral-200` | #f6f4f6 | каталог 12-12 | `surface-panel`, `nav-pill-light` |
-| `neutral-300` | #f2eef2 | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
-| `neutral-400` | #e6e0e6 | каталог 12-12 | `line-subtle`, `plate-on-dark-soft` |
-| `neutral-700` | #9e9a9e | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
-| `neutral-800` | #5c575c | каталог 12-12 | `text-muted`, `line-callout`, `plate-on-light-soft` |
-| `neutral-900` | #222022 | каталог 12-12 | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
-| `pink-200` | #ffebfd | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
-| `pink-300` | #ffdcfb | добавлен базой | роли нет (остаётся в палитре, Камила 21-12) |
-| `pink-500` | #fdb4f5 | каталог 12-12 | `action` |
-| `pink-600` | #f589ea | добавлен базой | `bar-accent` |
-| `pink-800` | #821c78 | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
-| `ink-72` | rgba(8, 8, 10, 0.72) | добавлен базой | `backdrop` |
-| `blue-200` | #e1f5ff | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
-| `blue-300` | #b0e5fd | добавлен базой | `bar-base` |
-| `lemon-200` | #f8fee7 | каталог 12-12 | роли нет (остаётся в палитре, Камила 21-12) |
+| `white` | #ffffff | 12-12 catalogue | `surface-page`, `surface-plate`, `text-on-dark`, `plate-on-dark` |
+| `neutral-200` | #f6f4f6 | 12-12 catalogue | `surface-panel`, `nav-pill-light` |
+| `neutral-300` | #f2eef2 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-400` | #e6e0e6 | 12-12 catalogue | `line-subtle`, `plate-on-dark-soft` |
+| `neutral-700` | #9e9a9e | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-800` | #5c575c | 12-12 catalogue | `text-muted`, `line-callout`, `plate-on-light-soft` |
+| `neutral-900` | #222022 | 12-12 catalogue | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
+| `pink-200` | #ffebfd | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `pink-300` | #ffdcfb | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `pink-500` | #fdb4f5 | 12-12 catalogue | `action` |
+| `pink-600` | #f589ea | added by the base | `bar-accent` |
+| `pink-800` | #821c78 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `ink-72` | rgba(8, 8, 10, 0.72) | added by the base | `backdrop` |
+| `blue-200` | #e1f5ff | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `blue-300` | #b0e5fd | added by the base | `bar-base` |
+| `lemon-200` | #f8fee7 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
 <!-- /gen -->
 
-### Роли цвета
+### Colour roles
 <!-- gen:colourRoles -->
-| роль | цвет | значение | где используется |
+| role | colour | value | where used |
 | --- | --- | --- | --- |
 | `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, chrome, code-box, hero-reveal, layout/page, lead, motion, next-cards, numbered-rows, palette-swatches, parts/compare, parts/drawer, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
 | `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, chrome, hero-reveal, layout/media, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
@@ -231,18 +232,18 @@ spacing:
 | `plate-on-light-soft` | `neutral-800` | #5c575c | parts/compare |
 <!-- /gen -->
 
-## Текст
+## Text
 
-Два шрифта, свои файлы woff2 (Figtree и Inter, переменные, лицензия OFL 1.1), без Google. Пока Figtree грузится, заголовки рисуются шрифтом «Figtree fallback»: это Arial устройства, подогнанный по ширине, поэтому строки не прыгают (№ 120). Третий шрифт только у кода: системный моноширинный, без файла (роль `code`).
+Two typefaces, own woff2 files (Figtree and Inter, variable, OFL 1.1 licence), no Google. While Figtree loads, headings are drawn in «Figtree fallback»: the device's Arial adjusted to the width, so lines do not jump (№ 120). A third typeface only for code: the system monospace, no file (role `code`).
 
-Правила:
-- У каждого видимого текста есть роль (`docs/case-typography-roles.md`). Одна роль = один размер и одна высота строки на каждом экране; заголовок крупнее текста под ним.
-- Размер зависит от ширины окна: <630, 630–1079, ≥1080. Одно исключение: на касании 1080–1366 (горизонтальный iPad) крупные роли `cover` и `display` 48, а не 56 (№ 16; точка `touch-wide`). Раскладка от касания не зависит.
-- Подсвойства роли (столбец «ещё»): вторая строка названия обложки 400 курсив, ключевые слова крупного текста 700 прямые, цифра в названии главы 700, метка выноски 600.
-- Переносы и неразрывные пробелы ставит сборка (`next/scripts/typography.mjs`); в данных только обычные пробелы. Правила — `next/base/catalog.md`, раздел «Typography of the build».
+Rules:
+- Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
+- The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
+- Sub-properties of a role (column «more»): the second line of the cover title 400 italic, the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
+- Hyphenation and non-breaking spaces are set by the build (`next/scripts/typography.mjs`); the data has only ordinary spaces. Rules: `next/base/catalog.md`, section «Typography of the build».
 
 <!-- gen:type -->
-| роль | шрифт | <630 | 630–1079 | ≥1080, мышь | 1080–1366, касание | высота строки | вес | начертание | трекинг | регистр | ещё |
+| role | typeface | <630 | 630–1079 | ≥1080, mouse | 1080–1366, touch | line height | weight | style | tracking | case | more |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cover` | Figtree | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic |
 | `display` | Figtree | 32px | 48px | 56px | 48px | 1.2 | 400 | italic | -0.03em | none | key-weight 700; key-style normal |
@@ -263,12 +264,12 @@ spacing:
 | `stat` | Figtree | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.03em | none | — |
 <!-- /gen -->
 
-## Расстояния
+## Spacing
 
-Все расстояния — шаги одной шкалы. Одна связь = одна роль: после шага 4.6б (Камила 15-12) осталось 30 ролей расстояний и полей вместо 48.
+Every distance is a step of one scale. One relation = one role: after step 4.6б (Kamila 15-12) there are 30 roles of distances and paddings instead of 48.
 
 <!-- gen:scale -->
-| шаг | значение | роли, которые его берут |
+| step | value | roles that take it |
 | --- | --- | --- |
 | `space.1` | 8px | `gap-inner-x`, `inset-plate`, `inset-pill-x`, `inset-nav-x`, `inset-control`, `gap-dock-tab`, `inset-sommaire-end`, `gap-tight`, `motion-scroll-top` |
 | `space.2` | 16px | `gap-title`, `gap-cover-title`, `gap-row`, `inset-plate`, `inset-drawer-y`, `nav-top`, `inset-control`, `inset-action`, `inset-dock`, `inset-sommaire`, `inset-panel`, `grid-gutter`, `grid-margin`, `media-dock-arrow`, `media-track-dot`, `motion-shift` |
@@ -286,81 +287,81 @@ spacing:
 | `space.half` | 4px | `gap-inner`, `inset-pill-x`, `gap-nav`, `gap-dock-tab`, `motion-scroll-step` |
 <!-- /gen -->
 
-Три группы (проверка `spacing-groups`: самое маленькое внешнее расстояние не меньше самого большого внутреннего):
-- **Внешние** — между блоками, главами и в конце страницы: `gap-block` 48 / 64, `gap-section` 80 / 128, `gap-chapter` 128 / 192, `gap-page-end` 80; место под навбаром над обложкой `nav-space` 72; край страницы `grid-margin`.
-- **Внутренние** — поля плашек и окон, ряд ↔ ряд и кадр ↔ кадр внутри блока: `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, гаттер `grid-gutter` 16 / 24, `gap-row` 16, `gap-track` 24, `gap-tight` 8, `gap-inner` 4, `gap-inner-x` 8.
-- **Ритм** — пара одного элемента: название → текст `gap-title` 16, название обложки → описание `gap-cover-title` 16 / 24 (№ 103), текст → список, таблица, сетка `gap-list` 32, текст → кадр внутри блока `gap-stack` 32, теги обложки → название `gap-cover-tags` 24, кадр → подпись `gap-tight` 8.
-- Навбар, док и Sommaire держат свои поля (`nav-top`, `inset-pill-x`, `inset-nav-x`, `gap-nav`, `inset-control`, `inset-action`, `inset-dock`, `gap-dock-tab`, `inset-sommaire`, `inset-sommaire-end`).
-- Какое расстояние стоит между двумя блоками, решает база по типам двух блоков (`next/base/layout/pairs.json`), не данные.
+Three groups (check `spacing-groups`: the smallest outer distance is not smaller than the largest inner one):
+- **Outer**: between blocks, chapters and at the end of the page: `gap-block` 48 / 64, `gap-section` 80 / 128, `gap-chapter` 128 / 192, `gap-page-end` 80; the room under the navbar above the cover `nav-space` 72; the page edge `grid-margin`.
+- **Inner**: paddings of plates and windows, row ↔ row and frame ↔ frame inside a block: `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, gutter `grid-gutter` 16 / 24, `gap-row` 16, `gap-track` 24, `gap-tight` 8, `gap-inner` 4, `gap-inner-x` 8.
+- **Rhythm**: a pair inside one element: title → text `gap-title` 16, cover title → description `gap-cover-title` 16 / 24 (№ 103), text → list, table, grid `gap-list` 32, text → frame inside a block `gap-stack` 32, cover tags → title `gap-cover-tags` 24, frame → caption `gap-tight` 8.
+- The navbar, the dock and the Sommaire keep their own paddings (`nav-top`, `inset-pill-x`, `inset-nav-x`, `gap-nav`, `inset-control`, `inset-action`, `inset-dock`, `gap-dock-tab`, `inset-sommaire`, `inset-sommaire-end`).
+- Which distance stands between two blocks is decided by the base from the types of the two blocks (`next/base/layout/pairs.json`), not by the data.
 
 <!-- gen:space -->
-| роль | значение (от узкого экрана к широкому) | где используется |
+| role | value (from the narrow screen to the wide one) | where used |
 | --- | --- | --- |
 | `gap-title` | 16px | ai-episode, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
-| `gap-cover-title` | 16px · 24px от 630 | hero-reveal |
+| `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
 | `gap-list` | 32px | ai-episode, layout/flow, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
-| `gap-block` | 48px · 64px от 630 | hero-reveal, layout/flow, next-cards, two-columns |
-| `gap-section` | 80px · 128px от 630 | layout/flow, video |
-| `gap-chapter` | 128px · 192px от 630 | layout/flow |
+| `gap-block` | 48px · 64px from 630 | hero-reveal, layout/flow, next-cards, two-columns |
+| `gap-section` | 80px · 128px from 630 | layout/flow, video |
+| `gap-chapter` | 128px · 192px from 630 | layout/flow |
 | `nav-space` | 72px | layout/page |
 | `gap-inner` | 4px | ai-episode, chrome, hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
 | `gap-inner-x` | 8px | hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
 | `gap-cover-tags` | 24px | hero-reveal |
 | `gap-stack` | 32px | ai-episode, prompt-anatomy, video |
-| `inset-plate` | 8px · 16px от 500 | next-cards, parts/compare, prompt-anatomy |
+| `inset-plate` | 8px · 16px from 500 | next-cards, parts/compare, prompt-anatomy |
 | `inset-drawer-y` | 16px | parts/drawer |
 | `nav-top` | 16px | chrome |
-| `inset-pill-x` | 8px · 4px от 630 | chrome |
-| `inset-nav-x` | 8px · 24px от 500 | chrome |
-| `gap-nav` | 4px · 24px от 630 | chrome |
-| `inset-control` | 8px · 16px от 630 | chrome |
-| `inset-action` | 16px · 24px от 630 | chrome |
-| `inset-dock` | 16px · 32px от 500 | chrome |
-| `gap-dock-tab` | 4px · 8px от 630 | chrome |
+| `inset-pill-x` | 8px · 4px from 630 | chrome |
+| `inset-nav-x` | 8px · 24px from 500 | chrome |
+| `gap-nav` | 4px · 24px from 630 | chrome |
+| `inset-control` | 8px · 16px from 630 | chrome |
+| `inset-action` | 16px · 24px from 630 | chrome |
+| `inset-dock` | 16px · 32px from 500 | chrome |
+| `gap-dock-tab` | 4px · 8px from 630 | chrome |
 | `inset-sommaire` | 16px | chrome |
 | `inset-sommaire-end` | 8px | chrome |
 | `gap-page-end` | 80px | next-cards |
 | `gap-tight` | 8px | ai-episode, chapter-title, hero-reveal, layout/media, motion, next-cards, parts/drawer, stat-bars, track, two-columns |
 | `gap-track` | 24px | track |
-| `inset-panel` | 16px · 24px от 500 | code-box, parts/drawer, stat-grid |
+| `inset-panel` | 16px · 24px from 500 | code-box, parts/drawer, stat-grid |
 <!-- /gen -->
 
-## Сетка и экраны
+## Grid and screens
 
-- Колонки `grid-columns` 4 / 12 (12 от 500), гаттер `grid-gutter` 16 / 24 (24 от 500), поля `grid-margin` 16 / 32 (32 от 500); от 1080 сетка шириной `grid-width` 960 по центру.
-- Две полосы: полоса медиа `grid-lane-media` — вся сетка; полоса текста `grid-lane-text` — вся сетка ниже 500, 10 колонок на 500–629, 8 колонок от 630.
-- Раскладка зависит только от ширины окна (горизонтальный iPad 1180 и 1366 получает компьютерную раскладку сам). От высоты окна зависит одно место — колонки анатомии промпта (точки `anatomy-5`, `anatomy-4`, `anatomy-3`).
+- Columns `grid-columns` 4 / 12 (12 from 500), gutter `grid-gutter` 16 / 24 (24 from 500), margins `grid-margin` 16 / 32 (32 from 500); from 1080 a grid `grid-width` 960 wide in the centre.
+- Two lanes: the media lane `grid-lane-media` is the whole grid; the text lane `grid-lane-text` is the whole grid below 500, 10 columns at 500–629, 8 columns from 630.
+- The layout depends only on the window width (a landscape iPad at 1180 and 1366 gets the computer layout by itself). One place depends on the window height: the columns of the prompt anatomy (breakpoints `anatomy-5`, `anatomy-4`, `anatomy-3`).
 
 <!-- gen:breakpoints -->
-| имя | где | что меняется (из usage в tokens.json) |
+| name | where | what changes |
 | --- | --- | --- |
-| `phone` | ширина ≥ 500px | <500: сетка 4 колонки, поля 16, всё в 1 колонку |
-| `compact` | ширина ≥ 630px | <630: размеры и крупные отступы телефона |
-| `two-col` | ширина ≥ 740px | ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок |
-| `ai` | ширина ≥ 1000px | ≥1000: эпизод ИИ — текст 4 колонки слева, фото справа |
-| `desktop` | ширина ≥ 1080px | ≥1080: сетка 960 по центру |
-| `touch-wide` | ширина 1080px–1366px, касание (pointer: coarse) | 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный») |
-| `anatomy-5` | высота окна ≤ 688px | Высота окна ≤688 (от 1080 в ширину): анатомия 7/5 |
-| `anatomy-4` | высота окна ≤ 567px | Высота окна ≤567: анатомия 8/4 (фото 386 × 482,5; 482,5 / 0,85 = 567,6) |
-| `anatomy-3` | высота окна ≤ 447px | Высота окна ≤447: анатомия 9/3 (фото 304 × 380; 380 / 0,85 = 447,1; меньше трёх колонок в лабе не бывает) |
+| `phone` | width ≥ 500px | <500: grid of 4 columns, margins 16, everything in 1 column |
+| `compact` | width ≥ 630px | <630: phone sizes and large phone spacing |
+| `two-col` | width ≥ 740px | ≥740: tables and logos go into 2–3 columns, compare on 12 columns |
+| `ai` | width ≥ 1000px | ≥1000: AI episode, text 4 columns on the left, photo on the right |
+| `desktop` | width ≥ 1080px | ≥1080: grid 960 in the centre |
+| `touch-wide` | width 1080px–1366px, touch (pointer: coarse) | 1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest») |
+| `anatomy-5` | window height ≤ 688px | window height ≤688 (from 1080 wide): anatomy 7/5 |
+| `anatomy-4` | window height ≤ 567px | window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6) |
+| `anatomy-3` | window height ≤ 447px | window height ≤447: anatomy 9/3 (photo 304 × 380; 380 / 0.85 = 447.1; the lab never has fewer than three columns) |
 <!-- /gen -->
 
 <!-- gen:grid -->
-| роль | значение | где используется |
+| role | value | where used |
 | --- | --- | --- |
-| `grid-columns` | 4 · 12 от 500 | layout/grid |
+| `grid-columns` | 4 · 12 from 500 | layout/grid |
 | `grid-track` | minmax(0, 1fr) | ai-episode, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
-| `grid-gutter` | 16px · 24px от 500 | ai-episode, hero-reveal, image-pair, image-row-3, layout/flow, layout/grid, layout/page, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
-| `grid-margin` | 16px · 32px от 500 · auto от 1080 | chrome, layout/grid |
-| `grid-width` | auto · 960px от 1080 | chrome, layout/grid |
-| `grid-lane-text` | 1 / -1 · 2 / 12 от 500 · 3 / 11 от 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
+| `grid-gutter` | 16px · 24px from 500 | ai-episode, hero-reveal, image-pair, image-row-3, layout/flow, layout/grid, layout/page, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
+| `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
+| `grid-width` | auto · 960px from 1080 | chrome, layout/grid |
+| `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
 | `grid-lane-media` | 1 / -1 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
 | `grid-passport` | repeat(8, minmax(0, 1fr)) | hero-reveal |
 | `grid-passport-label` | 1 / 3 | hero-reveal |
 | `grid-passport-value` | 3 / -1 | hero-reveal |
 | `grid-anatomy-row` | 112px minmax(0, 1fr) | prompt-anatomy |
-| `grid-ai-tabs` | repeat(2, minmax(0, 1fr)) · repeat(4, minmax(0, 1fr)) от 1000 | ai-episode |
+| `grid-ai-tabs` | repeat(2, minmax(0, 1fr)) · repeat(4, minmax(0, 1fr)) from 1000 | ai-episode |
 | `grid-ai-copy` | 1 / 5 | ai-episode |
 | `grid-ai-media` | 5 / -1 | ai-episode |
 | `grid-anatomy-text-6` | 1 / 7 | prompt-anatomy |
@@ -373,23 +374,23 @@ spacing:
 | `grid-anatomy-media-3` | 10 / -1 | prompt-anatomy |
 | `grid-refs` | repeat(3, minmax(0, 1fr)) | ai-episode |
 | `grid-stack` | "stack" | parts/compare, video |
-| `grid-nav` | 1 / -1 · 2 / 12 от 740 · 3 / 11 от 1080 | chrome |
-| `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) от 630 | chrome |
+| `grid-nav` | 1 / -1 · 2 / 12 from 740 · 3 / 11 from 1080 | chrome |
+| `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) from 630 | chrome |
 | `grid-sommaire` | 32px minmax(0, 1fr) | chrome |
-| `grid-card` | 1 / -1 · span 6 от 500 · span 4 от 1080 | next-cards |
-| `grid-lane-clips` | 1 / -1 · 3 / 11 от 630 | video |
+| `grid-card` | 1 / -1 · span 6 from 500 · span 4 from 1080 | next-cards |
+| `grid-lane-clips` | 1 / -1 · 3 / 11 from 630 | video |
 | `grid-clip-cell` | span 3 | video |
 <!-- /gen -->
 
-## Линии, углы, фокус
+## Lines, corners, focus
 
-- Все линии базы `line-width` 1 px (Камила 14-12, № 40). Два индикатора состояния — не линии: полоска дока `line-indicator-width` 3 px (№ 65) и кольцо фокуса `focus-width` 2 px на расстоянии `focus-offset` 2 px от элемента, только с клавиатуры (`:focus-visible`), одно правило в `next/base/layout/page.css`.
-- Угол `radius-case` 4 px у кадров, плашек, кнопок и окон; круг `radius-round` у точки этапа, кнопки play, ручки шторки и курсора.
-- Тонкая обводка толщиной `line-width` 1 px цветом `line-subtle` внутрь кадра — только у картинки со светлым краем; её находит сборка (`next/scripts/images.mjs`), в данных поля нет.
-- Теней, размытия и фильтров в базе нет.
+- Every line of the base is `line-width` 1 px (Kamila 14-12, № 40). Two state indicators are not lines: the dock strip `line-indicator-width` 3 px (№ 65) and the focus ring `focus-width` 2 px at `focus-offset` 2 px from the element, keyboard only (`:focus-visible`), one rule in `next/base/layout/page.css`.
+- Corner `radius-case` 4 px on frames, plates, buttons and windows; circle `radius-round` on the stage dot, the play button, the slider handle and the cursor.
+- A thin outline `line-width` 1 px in `line-subtle` inside the frame, only on a picture with a light edge; the build finds it (`next/scripts/images.mjs`), the data has no field for it.
+- No shadows, blur or filters in the base.
 
 <!-- gen:lines -->
-| роль | значение | где используется |
+| role | value | where used |
 | --- | --- | --- |
 | `line-width` | 1px | ai-episode, callout, chrome, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
 | `line-indicator-width` | 3px | chrome |
@@ -399,30 +400,30 @@ spacing:
 | `focus-offset` | 2px | layout/page, parts/compare |
 <!-- /gen -->
 
-## Медиа и размеры
+## Media and sizes
 
-Пропорции кадров, размеры логотипов, высота полос, размеры навбара и дока, слой над страницей. Какой файл и в какой пропорции стоит на каком экране, решает одно правило блока (`next/scripts/media.mjs`, `next/base/layout/media.json`); в данных только картинка, её alt и подпись.
+Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the layer above the page. Which file in which proportion stands on which screen is decided by one rule of the block (`next/scripts/media.mjs`, `next/base/layout/media.json`); the data holds only the picture, its alt and its caption.
 
 <!-- gen:media -->
-| роль | значение | где используется |
+| role | value | where used |
 | --- | --- | --- |
 | `media-fill` | 100% | ai-episode, hero-reveal, image-full, image-pair, image-row-3, motion, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, sequence, stat-bars, video |
 | `media-focus` | 50% 35% | hero-reveal, image-row-3 |
-| `media-logo-frame` | 16 / 7 · 4 / 3 от 740 | logo-showcase |
-| `media-logo-vertical` | 37% · 46% от 1080 | logo-showcase |
-| `media-logo-horizontal` | 70% · 86.4% от 1080 | logo-showcase |
-| `media-logo-symbol` | 13% · 15.8% от 1080 | logo-showcase |
+| `media-logo-frame` | 16 / 7 · 4 / 3 from 740 | logo-showcase |
+| `media-logo-vertical` | 37% · 46% from 1080 | logo-showcase |
+| `media-logo-horizontal` | 70% · 86.4% from 1080 | logo-showcase |
+| `media-logo-symbol` | 13% · 15.8% from 1080 | logo-showcase |
 | `media-swatch-height` | 128px | palette-swatches |
-| `media-cover` | 4 / 5 · 16 / 9 от 500 | hero-reveal |
+| `media-cover` | 4 / 5 · 16 / 9 from 500 | hero-reveal |
 | `media-drawer-width` | 560px | parts/drawer |
 | `media-tap` | 44px | chrome, parts/compare, parts/drawer |
 | `media-tap-mark` | 32px | parts/drawer |
 | `media-episode-phone` | 3 / 4 | ai-episode |
 | `media-compare-start` | 50% | parts/compare |
-| `media-nav-action` | 32px · 44px от 630 | chrome |
-| `media-dock-tab` | 32px · 44px от 630 | chrome |
-| `media-dock-tab-min` | 48px · 64px от 630 | chrome |
-| `media-dock-arrow` | 12px · 16px от 630 | chrome |
+| `media-nav-action` | 32px · 44px from 630 | chrome |
+| `media-dock-tab` | 32px · 44px from 630 | chrome |
+| `media-dock-tab-min` | 48px · 64px from 630 | chrome |
+| `media-dock-arrow` | 12px · 16px from 630 | chrome |
 | `media-sommaire-width` | 304px | chrome |
 | `media-sommaire-max` | calc(100svh - 160px) | chrome |
 | `media-window-reserve` | 160px | motion |
@@ -445,31 +446,31 @@ spacing:
 | `media-cursor` | 80px | motion |
 <!-- /gen -->
 
-## Движение
+## Motion
 
-Раньше здесь было правило «двигается только карусель». Теперь движение — одно правило базы для трёх кейсов: вариант D лабы (принят Камилой 13-12), сделано на шаге 4.7; курсор и этапы приняты Камилой 21-12. Код: `next/base/motion/` (стиль и скрипт), числа — токены `--motion-*`.
+The old rule here was «only the carousel moves». Now motion is one rule of the base for the three cases: variant D of the lab (accepted by Kamila 13-12), built at step 4.7; the cursor and the stages accepted by Kamila 21-12. Code: `next/base/motion/` (style and script), numbers: the `--motion-*` tokens.
 
-Правила:
-- **Один раз и без сдвига раскладки.** Меняются только прозрачность, сдвиг, масштаб и обрезка; раскладка не двигается (CLS прокрутки 0). Элемент появляется один раз, когда доходит до линии `motion-reveal-line` 75 % высоты окна. Первый экран не прячется.
-- **Всё видно сразу** при «уменьшить движение», в печати и без скрипта. Скрытое состояние есть, только пока скрипт держит элемент.
-- **Где двигается, решает тип блока**: палитра, серия кадров, полосы, плитки с цифрами, крупный текст, этапы, первая шторка страницы, карточки «Continuer». Отдельное фото или список данные могут отметить словом `accent` (список слов — `next/base/motion/accent.mjs` и `next/base/catalog.md`, раздел «Accents»); длительностей и чисел в данных нет.
-- **Приёмы:**
-  - по очереди (`sequence`): элемент поднимается на `motion-shift` 16 за `motion-sequence` 500; шаг между элементами по типу блока: `motion-step-palette` 120, `motion-step-sequence` 90, `motion-step-list` 180, `motion-step-list-summary` 150, `motion-step-list-process` 250, `motion-step-row` 200, `motion-step-pair` 250;
-  - маска (`mask`): фото открывается слева направо за `motion-mask` 1000;
-  - отъезд (`settle`): фото возвращается к своему размеру из `motion-settle-scale` 1.15 за `motion-settle` 1600;
-  - заполнение (`fill`): полоса заполняется слева за `motion-fill` 1100, шаг `motion-step-bars` 600;
-  - выскакивание (`pop`): плитка поднимается на `motion-pop-shift` 32 из `motion-pop-scale` 0.95 за `motion-pop` 550, шаг `motion-step-stats` 120;
-  - за скроллом (`follow`): слова крупного текста проявляются между `motion-follow-start` 90 % и `motion-follow-end` 35 % высоты окна, бледность `motion-follow-dim` 0.5, в обе стороны;
-  - этапы (`track`): загораются по очереди за прокруткой, начиная с `motion-track-start` 80 % на пути `motion-track-span` 30 % окна; ещё не дошедший этап бледнее (`motion-track-dim` 0.82); в обе стороны (№ 124);
-  - качание первой шторки: один раз, когда она на экране; касание, клик или клавиша его останавливают (`motion-nudge` 1900);
-  - наведение мышью: фото с `accent` `zoom` растёт до `motion-zoom-scale` 1.05 за `motion-zoom` 300; картинка карточки «Continuer» — до `motion-hover-scale` 1.03 за `motion-hover` 400; круг play сереет за `motion-state` 240;
-  - смена состояния за `motion-state` 240: навбар прячется и возвращается, эпизод ИИ проявляется после выбора вкладки.
-- **Курсор** (только мышь и тачпад): белый круг `media-cursor` 80 с подписью ролью `label`, на 12 ниже и правее стрелки (`gap-tight` 8 + `gap-inner` 4), появляется за `motion-cursor` 120. Над обложкой «SCROLL», пока страница прокручена не больше `motion-scroll-away` 40; клик прокручивает на высоту окна минус `media-window-reserve` 160. Над карточкой «Continuer» — «VOIR» / «VIEW». Курсор только картинка: экранный диктор его не читает, клики проходят сквозь него (№ 123, 126).
-- **Навбар и док** (все пороги — токены с шага 4.7г, № 127): навбар прячется при прокрутке вниз больше `motion-scroll-step` 4 и возвращается при прокрутке вверх; у самого верха (до `motion-scroll-top` 8) виден всегда. Док появляется после `motion-dock-show` 45 % высоты окна и уходит, когда карточки «Continuer» поднялись в окно на `motion-dock-end` 80. Глава текущая, когда её верх выше `motion-chapter-line` 200 от верха окна (номер на язычке, пункт Sommaire, ссылка языка). Sommaire закрывается после прокрутки больше `motion-scroll-away` 40 и не выше окна минус `media-window-reserve` 160 (`media-sommaire-max`).
-- Кривые и шаги оставлены как в лабе (6 кривых, 9 шагов «по очереди»); свести их к меньшему числу можно только решением Камилы (№ 118, открыт).
+Rules:
+- **Once and without layout shift.** Only opacity, translation, scale and clipping change; the layout does not move (scroll CLS 0). An element appears once, when it reaches the line `motion-reveal-line` 75 % of the window height. The first screen is not hidden.
+- **Everything visible at once** with «reduce motion», in print and without the script. The hidden state exists only while the script holds the element.
+- **The block type decides where things move**: palette, frame series, bars, number tiles, large text, stages, the first slider of the page, the «Continuer» cards. The data may mark a single photo or list with the word `accent` (list of words: `next/base/motion/accent.mjs` and `next/base/catalog.md`, section «Accents»); the data holds no durations or numbers.
+- **Techniques:**
+  - in turn (`sequence`): the element rises by `motion-shift` 16 over `motion-sequence` 500; the step between elements by block type: `motion-step-palette` 120, `motion-step-sequence` 90, `motion-step-list` 180, `motion-step-list-summary` 150, `motion-step-list-process` 250, `motion-step-row` 200, `motion-step-pair` 250;
+  - mask (`mask`): the photo opens from left to right over `motion-mask` 1000;
+  - settle (`settle`): the photo returns to its size from `motion-settle-scale` 1.15 over `motion-settle` 1600;
+  - fill (`fill`): the bar fills from the left over `motion-fill` 1100, step `motion-step-bars` 600;
+  - pop (`pop`): the tile rises by `motion-pop-shift` 32 from `motion-pop-scale` 0.95 over `motion-pop` 550, step `motion-step-stats` 120;
+  - follow the scroll (`follow`): the words of the large text light up between `motion-follow-start` 90 % and `motion-follow-end` 35 % of the window height, dimness `motion-follow-dim` 0.5, in both directions;
+  - stages (`track`): light up in turn with the scroll, starting at `motion-track-start` 80 % over a path of `motion-track-span` 30 % of the window; a stage not yet reached is paler (`motion-track-dim` 0.82); in both directions (№ 124);
+  - nudge of the first slider: once, when it is on screen; a touch, a click or a key stops it (`motion-nudge` 1900);
+  - mouse hover: a photo with `accent` `zoom` grows to `motion-zoom-scale` 1.05 over `motion-zoom` 300; the picture of a «Continuer» card to `motion-hover-scale` 1.03 over `motion-hover` 400; the play circle turns grey over `motion-state` 240;
+  - state change over `motion-state` 240: the navbar hides and returns, an AI episode appears after a tab is chosen.
+- **Cursor** (mouse and trackpad only): a white circle `media-cursor` 80 with a caption in the role `label`, 12 below and to the right of the arrow (`gap-tight` 8 + `gap-inner` 4), appears over `motion-cursor` 120. Over the cover «SCROLL», while the page is scrolled no more than `motion-scroll-away` 40; a click scrolls by the window height minus `media-window-reserve` 160. Over a «Continuer» card «VOIR» / «VIEW». The cursor is only a picture: the screen reader does not read it, clicks pass through it (№ 123, 126).
+- **Navbar and dock** (every threshold a token since step 4.7г, № 127): the navbar hides when scrolling down more than `motion-scroll-step` 4 and returns when scrolling up; at the very top (up to `motion-scroll-top` 8) it is always visible. The dock appears after `motion-dock-show` 45 % of the window height and leaves when the «Continuer» cards have risen into the window by `motion-dock-end` 80. A chapter is current when its top is above `motion-chapter-line` 200 from the top of the window (number on the tab, Sommaire item, language link). The Sommaire closes after a scroll of more than `motion-scroll-away` 40 and is no taller than the window minus `media-window-reserve` 160 (`media-sommaire-max`).
+- Curves and steps are kept as in the lab (6 curves, 9 «in turn» steps); reducing them is a separate step after 4.9 (№ 118, plan section 5).
 
 <!-- gen:motion -->
-| роль | значение | где используется |
+| role | value | where used |
 | --- | --- | --- |
 | `motion-state` | 240ms | ai-episode, chrome, video |
 | `motion-ease` | cubic-bezier(0.2, 0, 0, 1) | ai-episode, chrome, next-cards, video |
@@ -534,8 +535,8 @@ spacing:
 | `motion-dock-end` | 80px | chrome |
 <!-- /gen -->
 
-## Чего в базе нет
+## What the base does not have
 
-- `!important`, `style=` в разметке, числа и цвета вне токенов, шрифты с Google (проверка `css-check`); ссылки на файлы старого сайта (`old-site-check`); `support.js`, `x-dc` и код лабы (своей проверки нет: поиск по ветке на приёмке, раздел 7 плана, пункт 3).
-- Поля вида в данных кейсов (`span`, `ratio`, `tone`, `layout` и другие): в JSON только содержание и имя варианта словом (`case-json-check`).
-- Тени, подвал на кейсах, боковое меню `split`, блоки только из `example`.
+- `!important`, `style=` in the markup, numbers and colours outside the tokens, fonts from Google (check `css-check`); links to files of the old site (`old-site-check`); `support.js`, `x-dc` and lab code (no check of its own: a search of the branch at acceptance, plan section 7, point 3).
+- Layout fields in the case data (`span`, `ratio`, `tone`, `layout` and others): the JSON holds only content and the variant name as a word (`case-json-check`).
+- Shadows, a footer on the cases, the side menu `split`, blocks only from `example`.

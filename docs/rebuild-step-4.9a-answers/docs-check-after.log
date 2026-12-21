@@ -1,0 +1,93 @@
+  tokens: generated parts: 12, equal to tokens.css
+  tokens: DESIGN.md: 118 token names, 85 numbers after a name, 22 paths checked
+  tokens: next/base/catalog.md: `gap-photo` named as removed
+  tokens: next/base/catalog.md: 73 token names, 36 numbers after a name, 40 paths checked
+  blocks: hero-reveal: variants catalogue [] / validator []
+  blocks: chapter-menu: variants catalogue [] / validator []
+  blocks: lead: variants catalogue [] / validator []
+  blocks: chapter-intro: variants catalogue [] / validator []
+  blocks: text: variants catalogue [] / validator []
+  blocks: subheading: variants catalogue [] / validator []
+  blocks: callout: variants catalogue [] / validator []
+  blocks: principles-list: variants catalogue [process,summary] / validator [process,summary]
+  blocks: numbered-rows: variants catalogue [] / validator []
+  blocks: title-table: variants catalogue [wide] / validator [wide]
+  blocks: two-columns: variants catalogue [compare] / validator [compare]
+  blocks: track: variants catalogue [grid] / validator [grid]
+  blocks: stat-bars: variants catalogue [] / validator []
+  blocks: stat-grid: variants catalogue [] / validator []
+  blocks: code-box: variants catalogue [] / validator []
+  blocks: quote: variants catalogue [] / validator []
+  blocks: prompt-anatomy: variants catalogue [] / validator []
+  blocks: ai-episode: variants catalogue [] / validator []
+  blocks: image-full: variants catalogue [] / validator []
+  blocks: image-pair: variants catalogue [slider] / validator [slider]
+  blocks: image-row-3: variants catalogue [] / validator []
+  blocks: sequence: variants catalogue [] / validator []
+  blocks: logo-showcase: variants catalogue [] / validator []
+  blocks: palette-swatches: variants catalogue [] / validator []
+  blocks: video: variants catalogue [inline,link,loop] / validator [inline,link,loop]
+  blocks: accent image-full: catalogue [mask,settle,zoom] / accent.mjs [mask,settle,zoom]
+  blocks: accent image-pair: catalogue [mask,settle,zoom] / accent.mjs [mask,settle,zoom]
+  blocks: accent image-row-3: catalogue [mask,settle,zoom] / accent.mjs [mask,settle,zoom]
+  blocks: accent principles-list: catalogue [sequence] / accent.mjs [sequence]
+  blocks: jane: 16 types used, all in the table: true
+  blocks: greenly: 18 types used, all in the table: true
+  blocks: motion: 6 types used, all in the table: true
+  blocks: chapter-menu: no folder in next/base/blocks (said in the table)
+  vsLab: № 16 on lines 49, 105: continuation
+  vsLab: № 32 on lines 103, 114: continuation
+  vsLab: № 33 on lines 104, 261: continuation
+  vsLab: № 77 on lines 165, 262: continuation
+  vsLab: № 114 on lines 237, 263: continuation
+  vsLab: № 119 on lines 242, 264: continuation
+  vsLab: № 127 on lines 255, 265: continuation
+  vsLab: line 153: 5 of 8 cells (the last cells are empty)
+  vsLab: line 154: 5 of 8 cells (the last cells are empty)
+  vsLab: line 155: 5 of 8 cells (the last cells are empty)
+  vsLab: line 156: 5 of 8 cells (the last cells are empty)
+  vsLab: line 157: 5 of 8 cells (the last cells are empty)
+  vsLab: line 158: 5 of 8 cells (the last cells are empty)
+  vsLab: line 159: 5 of 8 cells (the last cells are empty)
+  vsLab: line 160: 5 of 8 cells (the last cells are empty)
+  vsLab: line 161: 5 of 8 cells (the last cells are empty)
+  vsLab: line 162: 5 of 8 cells (the last cells are empty)
+  vsLab: line 163: 5 of 8 cells (the last cells are empty)
+  vsLab: line 164: 5 of 8 cells (the last cells are empty)
+  vsLab: line 165: 5 of 8 cells (the last cells are empty)
+  vsLab: line 166: 5 of 8 cells (the last cells are empty)
+  vsLab: line 167: 6 of 8 cells (the last cells are empty)
+  vsLab: line 168: 6 of 8 cells (the last cells are empty)
+  vsLab: line 169: 6 of 8 cells (the last cells are empty)
+  vsLab: line 170: 6 of 8 cells (the last cells are empty)
+  vsLab: line 171: 6 of 8 cells (the last cells are empty)
+  vsLab: line 172: 6 of 8 cells (the last cells are empty)
+  vsLab: line 173: 6 of 8 cells (the last cells are empty)
+  vsLab: line 174: 6 of 8 cells (the last cells are empty)
+  vsLab: line 175: 6 of 8 cells (the last cells are empty)
+  vsLab: line 176: 6 of 8 cells (the last cells are empty)
+  vsLab: line 177: 6 of 8 cells (the last cells are empty)
+  vsLab: numbers 1…128: 128 distinct, holes 0
+  plan: 84c2235: commit exists
+  plan: ed01cd6: commit exists
+  plan: 86ef92e: commit exists
+  plan: d4dc393: commit exists
+  plan: de7b173: commit exists
+  plan: 96484a8: commit exists
+  plan: 74a2dea: commit exists
+  plan: 27b3f66: commit exists
+  plan: ddf9bef: commit exists
+  plan: d2ee5be: commit exists
+  plan: c7d7722: commit exists
+  plan: d4d4475: commit exists
+  plan: 161bbcc: commit exists
+  plan: b36d2eb: commit exists
+  plan: 15b4fff: commit exists
+  plan: bf57897: commit exists
+  plan: 473203f: commit exists
+  plan: d27529f: commit exists
+  plan: 653496d: commit exists
+  plan: section 5.2: 19 hashes checked
+  numbers after a token name: 121 checked, 121 equal to tokens.css
+  paths named: 62 checked
+docs-check: 0 differences between documents and code

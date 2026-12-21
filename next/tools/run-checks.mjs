@@ -40,6 +40,7 @@ const CHECKS = [
   ['font-glyphs --check', ['node', T + 'font-glyphs.mjs', '--check'], 60, 'fast'],
   ['old-site-check', ['node', T + 'old-site-check.mjs'], 60, 'fast'],
   ['next:build:check', ['node', 'next/scripts/build.mjs', '--check'], 120, 'fast'],
+  ['docs-check', ['node', T + 'docs-check.mjs'], 60, 'fast'],   // step 4.9а, decision of Kamila 21-12: documents against the code (DESIGN.md, catalog, catalog-vs-lab, plan 5.2)
   ['content:check', ['node', 'scripts/content/validate-project-data.mjs'], 60, 'fast'],
   ['content:build:check', ['node', 'scripts/content/build.mjs', '--check'], 120, 'fast'],
   ['lab-text-check', ['node', T + 'lab-text-check.mjs'], 120, 'browser'],

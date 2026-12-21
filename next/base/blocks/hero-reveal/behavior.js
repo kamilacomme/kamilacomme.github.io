@@ -1,6 +1,6 @@
 /* Loop of the cover (block hero-reveal, step 4.3г; as the loop of the lab and of the site now).
    One file loads, by the width of the window: the wide one from the media query of data-wide-from (500, from tokens.json),
-   the tall one below; a .webm first and a .mp4 after it. The file loads only after the poster of the cover is shown (next/base/load/behavior.js, step 4.4б) and when the cover is on the screen, and the loop plays
+   the tall one below; MP4 only, No 130. The file loads only after the poster of the cover is shown (next/base/load/behavior.js, step 4.4б) and when the cover is on the screen, and the loop plays
    only there. With «reduce motion» no file loads and the poster (the photo under the video) stays; when the setting changes,
    the loop stops and hides, or starts again. Without this script the poster stays. */
 (function () {
@@ -15,12 +15,10 @@
     if (k === kind) return;
     kind = k;
     while (video.firstChild) video.removeChild(video.firstChild);
-    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (x) {
-      var s = document.createElement('source');
-      s.src = video.getAttribute('data-' + k + '-' + x[0]);
-      s.type = x[1];
-      video.appendChild(s);
-    });
+    var s = document.createElement('source');
+    s.src = video.getAttribute('data-' + k + '-mp4');
+    s.type = 'video/mp4';
+    video.appendChild(s);
     video.load();
   }
   function update() {

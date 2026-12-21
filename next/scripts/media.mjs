@@ -143,7 +143,7 @@ export function videosOf(c, blocks) {
   for (const ch of c.chapters) for (const b of ch.blocks) if (b.type === 'hero-reveal' && b.loop && blocks.has(b.type)) out.push(b.loop.wide, b.loop.tall);
   return out;
 }
-export const VIDEO_TYPES = [['webm', 'video/webm'], ['mp4', 'video/mp4']];
+export const VIDEO_TYPES = [['mp4', 'video/mp4']];   // loops are MP4 only, no WebM (Kamila 21-12, No 130)
 // Videos of the block video (step 4.6): the files the variants inline and loop play (one MP4 each, the rule «clip» of
 // media.json), with the kind that decides the sound (inline keeps it, a loop has none). Key = the «file» of the data.
 export function clipsOf(c, blocks) {

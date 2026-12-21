@@ -8,10 +8,10 @@
 //   --targets  page:profile pairs; pages new-fr, new-en, old-fr, old-en, lab-fr; profiles phone, computer
 //              (default new-fr and new-en, phone and computer)
 //   --origin   the server (default :8000, where tests/runtime/pages-server.mjs should run); step 4.8 served the build before motion on :8001
-//   --block    diagnosis only: URL patterns Lighthouse does not load, comma separated (e.g. '*.webm,*.mp4'); the page is not changed
+//   --block    diagnosis only: URL patterns Lighthouse does not load, comma separated (e.g. '*.mp4'); the page is not changed
 //   --plain-server  allow a server that does not answer like GitHub Pages (to compare with the figures of 4.8, made on
 //              tests/runtime/server.mjs without gzip); by default the call checks the server first and stops (exit 2) when the
-//              page is not gzipped or .webm is not video/webm: measure on tests/runtime/pages-server.mjs (step 4.8b, decision A)
+//              page is not gzipped or .mp4 is not video/mp4: measure on tests/runtime/pages-server.mjs (step 4.8b, decision A)
 // Deadlines (rule of Kamila 16-12): at most 12 Lighthouse runs per call (more is refused, split the call); the whole call
 // --timeout seconds (default 600; exit 1 when over); each run waits for the load and the first paint 15 s at most and is
 // cut at 90 s; «done N of M» every 30 s.
@@ -40,12 +40,12 @@ const RUNS = 3, MAX_RUNS = 12, RUN_CUT = 90000;
 const out = args[0] && !args[0].startsWith('--') ? args[0] : 'speed.json';
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 for (const [p, prof] of TARGETS) if (!ROUTES[p] || !['phone', 'computer'].includes(prof)) { console.error(`unknown target ${p}:${prof}`); process.exit(2); }
-// How the server answers (step 4.8b): the figures mean «as GitHub Pages» only when the page is gzipped and the video is video/webm
+// How the server answers (step 4.8b): the figures mean «as GitHub Pages» only when the page is gzipped and the video is video/mp4
 const probe = async (url, head) => { const r = await fetch(ORIGIN + url, { method: head ? 'HEAD' : 'GET', headers: { 'Accept-Encoding': 'gzip' } }); return { status: r.status, type: r.headers.get('content-type'), encoding: r.headers.get('content-encoding'), cache: r.headers.get('cache-control') }; };
-const webm = fs.readdirSync(new URL('../out/media/', import.meta.url), { recursive: true }).find((f) => f.endsWith('.webm'));
-const SERVER = { page: await probe(ROUTES['new-fr'](CASES[0])), webm: await probe('/next/out/media/' + webm, true) };
-SERVER.asPages = SERVER.page.encoding === 'gzip' && SERVER.webm.type === 'video/webm' && SERVER.page.cache === 'max-age=600';
-console.log(`server ${ORIGIN}: page ${SERVER.page.encoding || 'not compressed'}, ${SERVER.page.cache}; .webm ${SERVER.webm.type} → ${SERVER.asPages ? 'as GitHub Pages' : 'NOT as GitHub Pages'}`);
+const mp4 = fs.readdirSync(new URL('../out/media/', import.meta.url), { recursive: true }).find((f) => f.endsWith('.mp4'));
+const SERVER = { page: await probe(ROUTES['new-fr'](CASES[0])), mp4: await probe('/next/out/media/' + mp4, true) };
+SERVER.asPages = SERVER.page.encoding === 'gzip' && SERVER.mp4.type === 'video/mp4' && SERVER.page.cache === 'max-age=600';
+console.log(`server ${ORIGIN}: page ${SERVER.page.encoding || 'not compressed'}, ${SERVER.page.cache}; .mp4 ${SERVER.mp4.type} → ${SERVER.asPages ? 'as GitHub Pages' : 'NOT as GitHub Pages'}`);
 if (!SERVER.asPages && !args.includes('--plain-server')) { console.error('the server does not answer like GitHub Pages: start tests/runtime/pages-server.mjs (npm run test:serve:pages) or pass --plain-server'); process.exit(2); }
 const planned = CASES.length * TARGETS.length * RUNS;
 if (planned > MAX_RUNS) { console.error(`${planned} Lighthouse runs planned, at most ${MAX_RUNS} per call: split the call`); process.exit(2); }

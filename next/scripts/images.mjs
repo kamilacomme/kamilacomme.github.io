@@ -5,8 +5,8 @@
 //   node next/scripts/images.mjs --check [jane]    images.json lists exactly the files the blocks need, every file is
 //                                                  there, and no other file is (rule of cleanliness); no sources needed
 // Videos of the block video (step 4.6): «videos» of sources.json, key = the «file» of the data; one MP4 each (media.json «clip»).
-// Videos (the loop of the cover): «videos» of <id>.sources.json names the source file of each loop; it is encoded to WebM and
-// MP4 with the rule «video» of next/base/layout/media.json (ffmpeg; step 4.3ж: no file of the old site), its size read with ffprobe.
+// Videos (the loop of the cover): «videos» of <id>.sources.json names the source file of each loop; it is encoded to
+// MP4 (no WebM: Kamila 21-12, No 130) with the rule «video» of next/base/layout/media.json (ffmpeg; step 4.3ж: no file of the old site), its size read with ffprobe.
 // Cards «Continuer à explorer»: the source of the cover of the target case (its own sources.json and folder), or of a project
 // in next/content/projects.sources.json.
 // Source folder: $CASE_SOURCES/<folder of SOURCE_DIRS>, default «~/Downloads/AI files and projects (do not delete)/Cases and Jane».
@@ -143,7 +143,7 @@ for (const id of ids.length ? ids : Object.keys(PROJECT)) {
     const scale = sw > maxW ? ['-vf', `scale=${maxW}:-2`] : [];
     for (const [e] of VIDEO_TYPES) {
       const out = path.join(dir, `${name}.${e}`);
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...scale, ...((tall.has(name) && rules.video.tall?.[e]) || rules.video[e]), out]);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...scale, ...rules.video[e], out]);
       n++; bytes += fs.statSync(out).size;
     }
     const [width, height] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(dir, `${name}.mp4`)], { encoding: 'utf8' }).trim().split(',').map(Number);

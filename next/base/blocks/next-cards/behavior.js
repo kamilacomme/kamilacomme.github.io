@@ -1,6 +1,6 @@
 /* Loops on the cards «Continuer» (step 4.7, decision of Kamila 16-12, No 55): a card of a case plays the loop of the cover of
    that case, the very files of that cover (one file by the width of the window: the wide one from data-wide-from, 500 from
-   tokens.json, the tall one below; a .webm first and a .mp4 after it), so nothing new is downloaded when the visitor has seen
+   tokens.json, the tall one below; MP4 only, No 130), so nothing new is downloaded when the visitor has seen
    that cover. A loop loads only after the first screen (window.kcFirstScreen), when its card comes within
    --media-defer-ahead of the window, as the images below the first screen; it plays only while the card is on the screen.
    With «reduce motion» no file loads and the picture stays; when the setting changes, the loop stops and hides, or starts
@@ -16,12 +16,10 @@
     if (kind.get(v) === k) return;
     kind.set(v, k);
     while (v.firstChild) v.removeChild(v.firstChild);
-    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (x) {
-      var s = document.createElement('source');
-      s.src = v.getAttribute('data-' + k + '-' + x[0]);
-      s.type = x[1];
-      v.appendChild(s);
-    });
+    var s = document.createElement('source');
+    s.src = v.getAttribute('data-' + k + '-mp4');
+    s.type = 'video/mp4';
+    v.appendChild(s);
     v.load();
   }
   function update(v) {

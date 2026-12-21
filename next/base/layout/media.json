@@ -33,33 +33,12 @@
       "-movflags",
       "+faststart"
     ],
-    "webm": [
-      "-an",
-      "-c:v",
-      "libvpx-vp9",
-      "-crf",
-      "32",
-      "-b:v",
-      "0"
-    ],
-    "why": "14-12, step 4.3ж: the loop of a cover is encoded from its source by next/scripts/images.mjs, no file of the old site. MP4 as the recipe of the site (docs/homepage-cards.md: H.264 crf 26, preset slow): the Jane loop comes out byte for byte the file of the site. WebM VP9 crf 32: within 0.2 % of the size of the file of the site. No sound.",
+    "why": "14-12, step 4.3ж: the loop of a cover is encoded from its source by next/scripts/images.mjs, no file of the old site. MP4 as the recipe of the site (docs/homepage-cards.md: H.264 crf 26, preset slow): the Jane loop comes out byte for byte the file of the site. No sound. 21-12, step 4.9б (decision of Kamila): MP4 only, no WebM. WebM VP9 was heavier in 4 loops of 6 (6 295 KB against 5 394 KB in all) and MP4 plays everywhere; the lighter WebM of the phone (No 64) goes with it. docs/catalog-vs-lab.md No 130.",
     "width": {
       "wide": 1280,
       "tall": 720
     },
-    "widthWhy": "14-12, step 4.5: a loop is never wider than the files of the site (1280 for the wide loop, 720 for the tall one; docs/homepage-cards.md). A wider source is scaled down to that width before encoding (Greenly: 2816 → 1280, 2250 → 720, the size of the site files 1280 × 840 and 720 × 902). A source of that width or narrower is encoded as it is, with no filter: the Jane loops (1280 × 720, 720 × 1280) stay byte for byte.",
-    "tall": {
-      "webm": [
-        "-an",
-        "-c:v",
-        "libvpx-vp9",
-        "-crf",
-        "36",
-        "-b:v",
-        "0"
-      ],
-      "why": "14-12, step 4.4б (decision of Kamila 14-12: lighter loop for the phone, no visible loss): the tall loop of a cover (below 500) as WebM VP9 crf 36 instead of 32, same size of frame (720 × 1280; on a phone the frame is ~1070 device pixels wide, so the size stays). Jane: 913 → 661 KB (−28 %), SSIM to the source 0.964 → 0.961; crf 38 already a little smoother on the skin at ×1.6, crf 40 and 44 visibly. The MP4 stays crf 26: without visible loss (crf 27) it gains only 12 % (802 → 703 KB). Snapshots: docs/rebuild-step-4.4b/video-*.jpg. Any setting missing here comes from the rule above."
-    }
+    "widthWhy": "14-12, step 4.5: a loop is never wider than the files of the site (1280 for the wide loop, 720 for the tall one; docs/homepage-cards.md). A wider source is scaled down to that width before encoding (Greenly: 2816 → 1280, 2250 → 720, the size of the site files 1280 × 840 and 720 × 902). A source of that width or narrower is encoded as it is, with no filter: the Jane loops (1280 × 720, 720 × 1280) stay byte for byte."
   },
   "look": {
     "toneLight": 0.5,

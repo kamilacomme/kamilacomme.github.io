@@ -13,6 +13,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'next', 'out');
 const NEXT = path.join(ROOT, 'next');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+// files of the root of the site the new pages share with the home page on purpose (step 4.9б): they must exist
+const SHARED = new Set(['/assets/favicon.png']);
 let bad = 0, files = 0, refs = 0;
 const pages = new Set();
 const err = (m) => { bad++; console.log('  ✗ ' + m); };
@@ -32,6 +34,7 @@ for (const f of walk(OUT).filter((x) => /\.(html|css|js)$/.test(x))) {
     const isFile = /\.[a-z0-9]{2,5}$/i.test(clean);
     if (!isFile) { if (u.includes('/')) pages.add(u); continue; }
     refs++;
+    if (SHARED.has(clean)) { if (!fs.existsSync(path.join(ROOT, clean))) err(`${path.relative(ROOT, f)}: «${u}» is missing`); continue; }
     const abs = clean.startsWith('/') ? path.join(OUT, clean) : path.resolve(path.dirname(f), clean);
     const rel = path.relative(ROOT, abs);
     if (!abs.startsWith(OUT + path.sep)) err(`${path.relative(ROOT, f)}: «${u}» → ${rel} is outside next/out${/^(assets|content)\//.test(rel) ? ' (a file of the old site)' : ''}`);

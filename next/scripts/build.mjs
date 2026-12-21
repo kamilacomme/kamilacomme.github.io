@@ -188,6 +188,27 @@ function mediaOf(c, depth, usedFiles) {
   };
 }
 
+// ---- lines of <head> for search engines and the browser tab (step 4.9б, decision of Kamila 21-12) ----
+// One place for every case, the values of the old pages: robots, og:locale, canonical, hreflang fr and en (plus x-default on the
+// French page), theme-color, icon. Addresses here are full (or from the root for the icon): they name the page on the site.
+const SITE = 'https://kamilacomme.github.io';
+const ICON = '/assets/favicon.png';   // shared with the home page: never deleted with the old cases (step 4.9в)
+const LOCALE = { fr: 'fr_FR', en: 'en_US' };
+export const address = (id, lang) => `${SITE}${lang === 'fr' ? '' : `/${lang}`}/cases/${id}/`;
+function headLines(id, lang) {
+  const page = /^\{color\.([\w-]+)\}$/.exec(tokens.role.color['surface-page'].value)[1];   // the browser bar takes the colour of the page
+  return [
+    '<meta name="robots" content="index, follow">',
+    `<meta property="og:locale" content="${LOCALE[lang]}">`,
+    `<link rel="canonical" href="${address(id, lang)}">`,
+    ...LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${address(id, x)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${address(id, 'fr')}">`,
+    `<meta name="theme-color" content="${tokens.primitive.color[page].value}">`,
+    `<link rel="icon" type="image/png" href="${ICON}">`,
+    `<link rel="apple-touch-icon" href="${ICON}">`,
+  ].join('\n');
+}
+
 // ---- one page ----
 function renderPage(c, lang, blocks, report, depth, usedFiles) {
   const l = (o) => {
@@ -249,6 +270,7 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t(title)}</title>
+${headLines(c.id, lang)}
 <link rel="stylesheet" href="style.css">${pageJs(used, blocks) ? '\n<script src="script.js" defer></script>' : ''}
 </head>
 <body>

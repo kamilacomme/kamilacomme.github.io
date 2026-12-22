@@ -39,8 +39,9 @@ function expected(c, W) {
   let lastWritten = true;     // was the previous block of the data written on the page?
   for (const ch of c.chapters) {
     const head = ch.blocks.findIndex((b) => b.type !== 'hero-reveal');
+    const title = () => { out.push({ kind: 'chapter-title', adj: lastWritten && out.length > 0 }); lastWritten = true; };
     ch.blocks.forEach((b, i) => {
-      if (i === head) { out.push({ kind: 'chapter-title', adj: lastWritten && out.length > 0 }); lastWritten = true; }
+      if (i === head) title();
       if (!BLOCKS.has(b.type)) { lastWritten = false; return; }
       const first = { adj: lastWritten && out.length > 0 };
       const seq = (kinds) => kinds.forEach((kind, k) => out.push({ kind, ...(k ? { adj: true } : first) }));
@@ -90,6 +91,8 @@ function expected(c, W) {
       else out.push({ kind: b.type, ...first });
       lastWritten = true;
     });
+    if (head < 0) title();   // a chapter with the cover only (Motion): the title comes from the data of the chapter, as in the build
+    if (ch === c.chapters[0]) lastWritten = false;   // the lab still has its menu block (chapter-menu) after the first chapter; ours left the data at step 4.9в: that distance stays not compared, as before
   }
   // cards «Continuer à explorer» (step 4.3е): the title, then per visible card its picture, name and description;
   // three cards from 1080, two below (the lab: from 1100; no width of the run lies between); one per row below 500

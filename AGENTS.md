@@ -43,8 +43,8 @@ Section 7 of `docs/rebuild-plan.md` and the checks of section 6. Between steps o
 
 ## Rules of Kamila for the cases
 - **Text roles.** Every visible text has a role from `docs/case-typography-roles.md`; one role = one size and one line height; a heading is larger than the text under it.
-- **Text length by container** (`docs/case-format.md`, «Text length by container»): more room, more text; equal elements, equal length.
-- **Photo crops** as a photographer would (`docs/case-format.md`, «Photo crops»): 5–10 % of air above the head, no cut at a joint, the main subject whole.
+- **Text length by container** (`docs/content-rules.md`, «Text length by container»): more room, more text; equal elements, equal length.
+- **Photo crops** as a photographer would (`docs/content-rules.md`, «Photo crops»): 5–10 % of air above the head, no cut at a joint, the main subject whole.
 - **Tone and forbidden words.** Never «пилот», «проба», «упражнение», nor alternance, nor «реконструкция», «приблизительно». Only facts of the case; unconfirmed figures stay as Kamila gave them.
 - **Real exit codes.** A report gives the exit code of the test itself and the figures; chains like `| tail` that hide the code are forbidden. A red check never stays without a decision.
 - **Kept outside the chat** (rule 21): decisions, rules, tasks and reports live in `docs/` and as a copy in «Cases and Jane» on the Mac. The repository is public: nothing personal goes here.

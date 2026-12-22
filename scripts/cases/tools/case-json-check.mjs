@@ -15,7 +15,7 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['jane', 'gre
 const VIEW_FIELDS = ['follows', 'span', 'ratio', 'ratioMobile', 'focus', 'focusMobile', 'headTop', 'minVisible', 'scale', 'tone', 'layout', 'side', 'grid', 'mobile', 'mode', 'plates', 'slider', 'format', 'facts', 'subtitle', 'approval'];
 // block types of the new base (base/catalog.md) and the variants each may name
 const TYPES = {
-  'hero-reveal': [], lead: [], 'chapter-intro': [], text: [], subheading: [], callout: [], 'chapter-menu': [],
+  'hero-reveal': [], lead: [], 'chapter-intro': [], text: [], subheading: [], callout: [],
   'principles-list': ['process', 'summary'], 'numbered-rows': [], 'title-table': ['wide'], 'two-columns': ['compare'], track: ['grid'],
   'stat-bars': [], 'stat-grid': [], 'code-box': [], quote: [], 'prompt-anatomy': [], 'ai-episode': [],
   'image-full': [], 'image-pair': ['slider'], 'image-row-3': [], sequence: [], 'logo-showcase': [], 'palette-swatches': [],

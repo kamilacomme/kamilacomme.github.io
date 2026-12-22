@@ -240,15 +240,16 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
   const toc = [];                        // numbered chapters: the Sommaire of the dock, from 01
   for (const ch of c.chapters) {
     const html = [];
-    const head = ch.blocks.findIndex((b) => b.type !== 'hero-reveal');   // the title of a chapter stands after the cover
+    const head = ch.blocks.findIndex((b) => b.type !== 'hero-reveal');   // the title of a chapter stands after the cover; -1: only the cover in it
     const number = c.numbering === 'chapters' && !unnumbered.has(ch.id) ? String(++num).padStart(2, '0') : '';
     if (number) toc.push({ id: ch.id, num: number, title: l(ch.title) });
+    const addTitle = () => {
+      used.add('chapter-title');
+      html.push(blocks['chapter-title'].render(ch, { lang, l, t, number, hidden: unnumbered.has(ch.id), cls: place('chapter-title') }));
+    };
     ch.blocks.forEach((b, i) => {
       if (blocks[b.type]?.group && i > 0 && ch.blocks[i - 1].type === b.type && i !== head) return;   // rendered with the first of its group
-      if (i === head) {
-        used.add('chapter-title');
-        html.push(blocks['chapter-title'].render(ch, { lang, l, t, number, hidden: unnumbered.has(ch.id), cls: place('chapter-title') }));
-      }
+      if (i === head) addTitle();
       const blk = blocks[b.type];
       if (!blk || b.type === 'chapter-title') { skipped[b.type] = (skipped[b.type] || 0) + 1; return; }
       used.add(b.type);
@@ -256,6 +257,7 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
       if (blk.group) { item = []; for (let j = i; j < ch.blocks.length && ch.blocks[j].type === b.type; j++) item.push(ch.blocks[j]); }
       html.push(blk.render(item, { lang, l, t, cls: place(b.type), slots, picture: media.picture, svg: media.svg, video: media.video, tone: media.tone, clip: media.clip, site }));
     });
+    if (head < 0) addTitle();   // the title comes from the data of the chapter, not from a block after the cover (Motion, step 4.9в)
     sections.push(`<section class="kc-chapter kc-grid" id="chapter-${ch.id}" aria-labelledby="chapter-${ch.id}-title">\n${html.join('\n')}\n</section>`);
   }
   // cards «Continuer à explorer» after the last chapter (step 4.3е): from «next» of the case

@@ -89,7 +89,6 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |
 | `hero-reveal` | `title`, `titleLine2`, `description` (at most 130 signs), `tags` (the most important first), `passport` (required: exactly four rows `label` + `value`, labels fixed), `image` (`alt`, `art`), `loop` | | `subtitle` → `description`; `facts` removed; title in two fields | jane, greenly, motion |
-| `chapter-menu` | none | | | jane, greenly, motion — **not drawn**: no folder in `base/blocks`, the build skips it (`scripts/cases/build.mjs` lists it as «not in the base yet»); the Sommaire is part of the dock (`base/chrome/`). Whether it stays in the data waits for Kamila (step 4.9а report) |
 | `lead` | `text`, `keys` (words in bold, the rest light italic) | | `span` removed | greenly |
 | `chapter-intro` | `text` | | `span` removed | jane, greenly, motion |
 | `text` | `text` | | was `text-6` | jane, greenly, motion |

@@ -1,0 +1,46 @@
+// Acceptance 4.10: own look at the 6 case pages, 4 widths, Chrome and WebKit. Changes nothing.
+import fs from 'node:fs'; import { createRequire } from 'node:module';
+const { chromium, webkit } = createRequire('/Users/admin/kamilacomme.github.io/package.json')('playwright');
+const OUT=process.argv[2], eng=process.argv[3]; fs.mkdirSync(OUT,{recursive:true});
+const T0=Date.now(), LIMIT=420000; const S=[[393,852],[768,1024],[1440,900],[1920,1080]];
+const jobs=[]; for(const id of ['jane','greenly','motion']) for(const l of ['fr','en']) for(const s of S) jobs.push([id,l,s]);
+let done=0; const res=[]; const save=()=>fs.writeFileSync(`${OUT}/audit-${eng}.json`,JSON.stringify(res,null,1));
+setInterval(()=>console.log(`${eng}: done ${done} of ${jobs.length}, ${Math.round((Date.now()-T0)/1000)} s`),30000).unref();
+setTimeout(()=>{console.log(`DEADLINE done ${done} of ${jobs.length}`);save();process.exit(2)},LIMIT).unref();
+const b= eng==='webkit'? await webkit.launch(): await chromium.launch({channel:'chrome'});
+for(const [id,l,[w,h]] of jobs){
+ const r={id,l,w,bad:[]};
+ try{
+ const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...(w<1000?{hasTouch:true}:{}),...(w<500?{isMobile:true,deviceScaleFactor:1}:{})});
+ const p=await c.newPage(); p.setDefaultTimeout(15000);
+ p.on('console',m=>['error','warning'].includes(m.type())&&r.bad.push('console '+m.text().slice(0,200)));
+ p.on('pageerror',e=>r.bad.push('pageerror '+e.message)); p.on('response',x=>x.status()>=400&&r.bad.push(x.status()+' '+x.url()));
+ p.on('requestfailed',x=>{const t=x.failure()?.errorText||'';if(!/mp4/.test(x.url()))r.bad.push('failed '+x.url()+' '+t)});
+ await p.goto(`http://localhost:8000/${l==='en'?'en/':''}cases/${id}/`,{waitUntil:'load',timeout:15000});
+ await p.waitForTimeout(400);
+ r.first=await p.evaluate(()=>{ // reduced motion: everything visible at once, before any scroll
+  const hid=[]; for(const e of document.querySelectorAll('main *, footer .kc-footer-page *')){ if(e.closest('dialog,[hidden],noscript,.kc-visually-hidden'))continue; const s=getComputedStyle(e); if(!e.getClientRects().length)continue; if((+s.opacity<1&&e.className&&!/range|handle/.test(e.className)))hid.push(String(e.className).slice(0,40)+' o'+s.opacity); if(e.matches('[data-motion]')&&(s.clipPath!=='none'&&!/inset\(0/.test(s.clipPath)||s.translate!=='none'&&!/^0px/.test(s.translate)))hid.push(e.className+' moved')}
+  return {hid:[...new Set(hid)],anim:document.getAnimations().filter(a=>a.playState==='running').length,playing:[...document.querySelectorAll('video')].filter(v=>!v.paused).length}});
+ const H=await p.evaluate(()=>document.documentElement.scrollHeight);
+ for(let y=0;y<H;y+=Math.round(h*0.8)){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await p.waitForTimeout(60)}
+ await p.waitForTimeout(700);
+ Object.assign(r,await p.evaluate(()=>{const W=document.documentElement.clientWidth,o={};
+  o.overflow=document.documentElement.scrollWidth-W;
+  o.imgBad=[...document.images].filter(i=>i.getClientRects().length&&(!i.complete||!i.naturalWidth||i.src.startsWith('data:'))).map(i=>i.src.slice(-60));
+  o.imgs=document.images.length; o.noAlt=[...document.images].filter(i=>!i.hasAttribute('alt')).length;
+  o.outside=[...document.querySelectorAll('main *,footer .kc-footer-page *')].filter(e=>{if(e.closest('dialog,[hidden],.kc-code,.kc-slider,.kc-compare'))return false;const q=e.getBoundingClientRect();return q.width&&(q.right>W+1||q.left<-1)}).map(e=>e.className).slice(0,8);
+  o.cut=[...document.querySelectorAll('main p,main h1,main h2,main h3,main li,main span,main dd,main a')].filter(e=>e.getClientRects().length&&!e.closest('dialog,.kc-code')&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&getComputedStyle(e).overflowX!=='visible').map(e=>e.className).slice(0,8);
+  const roles={};for(const e of document.querySelectorAll('main [class]')){if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue;const s=getComputedStyle(e),k=e.classList[0];(roles[k]??=new Set()).add(s.fontSize+'/'+s.lineHeight)}
+  o.mixed=Object.entries(roles).filter(([,v])=>v.size>1).map(([k,v])=>k+' '+[...v]); o.sizes=[...new Set(Object.values(roles).flatMap(v=>[...v]))];
+  o.fonts=[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.style).join(', ');
+  const f=document.querySelector('.kc-footer').getBoundingClientRect(),n=document.querySelector('.kc-next').getBoundingClientRect(); o.footer={h:Math.round(f.height),gap:Math.round(f.top-n.bottom),canvas:!!document.querySelector('.kc-footer canvas'),bg:getComputedStyle(document.querySelector('.kc-footer')).backgroundColor};
+  o.playing=[...document.querySelectorAll('video')].filter(v=>!v.paused).length; o.height=document.documentElement.scrollHeight; o.h1=document.querySelectorAll('h1').length;
+  o.small=innerWidth<800?[...document.querySelectorAll('a,button')].filter(e=>e.getClientRects().length&&!e.closest('dialog:not([open]),[hidden]')).filter(e=>{const q=e.getBoundingClientRect(),a=getComputedStyle(e,'::after');const hh=Math.max(q.height,parseFloat(a.height)||0),ww=Math.max(q.width,parseFloat(a.width)||0);return hh<43.5||ww<43.5}).map(e=>e.className+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)):[];
+  return o}));
+ r.png=`${id}-${l}-${w}-${eng}.jpg`; await p.evaluate(()=>scrollTo({top:0,behavior:'instant'})); await p.waitForTimeout(150);
+ await p.screenshot({path:`${OUT}/${r.png}`,fullPage:true,type:'jpeg',quality:70,timeout:15000}).catch(e=>r.bad.push('screenshot '+e.message.slice(0,100)));
+ await c.close();
+ }catch(e){r.bad.push('EXC '+e.message.slice(0,200))}
+ res.push(r);done++;
+}
+save(); await b.close(); console.log(`${eng}: done ${done} of ${jobs.length} in ${Math.round((Date.now()-T0)/1000)} s`); process.exit(0);

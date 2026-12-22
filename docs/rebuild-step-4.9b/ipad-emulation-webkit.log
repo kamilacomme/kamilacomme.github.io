@@ -1,0 +1,12 @@
+WebKit 26.5
+OK  iPad Pro 11 landscape /cases/jane/ {"w":1194,"h":834,"pageW":1194,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"jane-hero-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad Pro 11 landscape /en/cases/motion/ {"w":1194,"h":834,"pageW":1194,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"hero-loop-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad Pro 11 /cases/jane/ {"w":834,"h":1194,"pageW":834,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"jane-hero-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad Pro 11 /en/cases/motion/ {"w":834,"h":1194,"pageW":834,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"hero-loop-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad (gen 7) landscape /cases/jane/ {"w":1080,"h":810,"pageW":1080,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"jane-hero-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad (gen 7) landscape /en/cases/motion/ {"w":1080,"h":810,"pageW":1080,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"hero-loop-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+OK  iPad Mini /cases/jane/ {"w":768,"h":1024,"pageW":768,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"jane-hero-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+сделано 7 из 8
+OK  iPad Mini /en/cases/motion/ {"w":768,"h":1024,"pageW":768,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"coverPx":"48px","video":{"src":"hero-loop-wide.mp4","plays":true,"error":null},"errors":[],"missing":[]}
+итог: 8 из 8, 32.1 с
+exit=0

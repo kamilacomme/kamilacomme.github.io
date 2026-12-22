@@ -3,7 +3,9 @@
   "private": true,
   "description": "Bilingual static portfolio build and regression tooling",
   "scripts": {
+    "lab:serve": "node scripts/cases/tools/lab-server.mjs",
     "test:serve": "node tests/runtime/server.mjs",
+    "test:serve:pages": "node tests/runtime/pages-server.mjs",
     "dev:grid": "KC_GRID=1 node tests/runtime/server.mjs",
     "test:qa": "playwright test --config tests/qa/playwright.config.cjs",
     "test:visual:historical": "RUN_HISTORICAL_VISUAL_COMPARISONS=1 playwright test --config tests/qa/playwright.config.cjs --grep \"current animation timeline|current project geometry\"",
@@ -14,16 +16,15 @@
     "test:baseline-integrity": "node tests/artifact-lock.mjs",
     "test:performance:compare": "node tests/performance/compare.mjs",
     "content:check": "node scripts/content/validate-project-data.mjs",
-    "case:publish-check": "node scripts/content/case-publish-check.mjs",
-    "case:shared-check": "node scripts/content/case-shared-check.mjs",
-    "case:layout-check": "node scripts/content/case-layout-check.mjs",
-    "case:images": "node scripts/content/build-case-images.mjs",
-    "test:case-format": "node --test tests/content/case-format.test.mjs",
+    "case:images": "node scripts/cases/images.mjs",
     "build:content:preview": "node scripts/content/build.mjs",
     "content:build": "node scripts/content/build.mjs --site",
     "content:build:check": "node scripts/content/build.mjs --check",
     "test:ticket-contract": "node --test tests/phase-5/shared-ticket-validation.test.mjs && node scripts/content/build.mjs --check && playwright test --config tests/phase-5/playwright.config.cjs tests/phase-5/radius-check.spec.cjs",
-    "test:responsive": "node tests/phase-5/run-responsive-qa.mjs"
+    "test:responsive": "node tests/phase-5/run-responsive-qa.mjs",
+    "case:build": "node scripts/cases/build.mjs",
+    "case:build:check": "node scripts/cases/build.mjs --check",
+    "case:checks": "node scripts/cases/tools/run-checks.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

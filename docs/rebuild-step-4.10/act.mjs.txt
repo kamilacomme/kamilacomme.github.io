@@ -1,0 +1,63 @@
+// Acceptance 4.10: actions, motion ON unless said. 6 pages, Chrome and WebKit, 393 touch and 1440 mouse. Changes nothing.
+import fs from 'node:fs'; import { createRequire } from 'node:module';
+const { chromium, webkit } = createRequire('/Users/admin/kamilacomme.github.io/package.json')('playwright');
+const OUT=process.argv[2]; const T0=Date.now(); let done=0,n=0,bad=[]; const notes=[];
+const jobs=[];for(const e of [process.argv[3]])for(const id of ['jane','greenly','motion'])for(const l of ['fr','en'])for(const w of [393,1440])jobs.push([e,id,l,w]);
+setInterval(()=>console.log(`act: done ${done} of ${jobs.length}, ${Math.round((Date.now()-T0)/1000)} s, last ${where}`),30000).unref();
+setTimeout(()=>{console.log('DEADLINE at '+where);fin(2)},540000).unref(); let where='';
+const fin=c=>{fs.writeFileSync(OUT,JSON.stringify({checks:n,bad,notes},null,1));console.log(`act: ${n-bad.length} of ${n} ok`);bad.forEach(b=>console.log(' x '+b));process.exit(c)};
+const br=process.argv[3]==='chrome'?{chrome:await chromium.launch({channel:'chrome'})}:{webkit:await webkit.launch()};
+for(const [e,id,l,w] of jobs){ const tag=`${e} ${id} ${l} ${w}`; where=tag; const ok=(c,m)=>{n++;if(!c)bad.push(tag+': '+m)};
+ const c=await br[e].newContext({viewport:{width:w,height:w===393?852:900},...(w===393?{hasTouch:true,isMobile:true}:{})}); const p=await c.newPage(); p.setDefaultTimeout(8000);
+ const url=`http://localhost:8000/${l==='en'?'en/':''}cases/${id}/`; const S=f=>p.evaluate(f);
+ try{
+ await p.goto(url,{waitUntil:'load',timeout:15000}); await p.waitForTimeout(1500);
+ // cover loop
+ const v=await S(()=>{const x=document.querySelector('.kc-cover-loop');return x&&{paused:x.paused,t:x.currentTime,src:x.currentSrc.split('/').pop()}}); await p.waitForTimeout(700);
+ const t2=await S(()=>document.querySelector('.kc-cover-loop')?.currentTime); if(v)ok(!v.paused&&t2!==v.t,'cover loop does not play '+JSON.stringify([v,t2])); else notes.push(tag+' no cover loop');
+ // navbar and dock
+ const st=()=>S(()=>({hid:document.documentElement.hasAttribute('data-nav-hidden'),dock:document.querySelector('.kc-dock').hasAttribute('data-visible')}));
+ let s=await st(); ok(!s.hid&&!s.dock,'top: navbar shown, dock hidden');
+ const go=y=>p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);
+ for(let y=200;y<=1600;y+=200){await go(y);await p.waitForTimeout(40)} await p.waitForTimeout(300); s=await st(); ok(s.hid&&s.dock,'down: navbar hidden, dock shown '+JSON.stringify(s));
+ await go(1400);await p.waitForTimeout(400);s=await st();ok(!s.hid,'up: navbar back');
+ await p.locator('.kc-dock-tab').click();await p.waitForTimeout(300);ok(await S(()=>!document.querySelector('.kc-sommaire').hidden),'Sommaire opens');
+ const lk=p.locator('.kc-sommaire-link'); const cnt=await lk.count(); const href=await lk.nth(cnt-1).getAttribute('href'); await lk.nth(cnt-1).click(); await p.waitForTimeout(1500);
+ const top=await p.evaluate(h=>document.querySelector(h).getBoundingClientRect().top,href); ok(Math.abs(top)<200,'Sommaire jumps to the last chapter, top '+Math.round(top)); ok(await S(()=>document.querySelector('.kc-sommaire').hidden),'Sommaire closed after the jump');
+ // all anchors exist
+ ok(await S(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))),'anchor targets');
+ // scroll all: everything appears
+ const H=await S(()=>document.documentElement.scrollHeight); for(let y=0;y<H;y+=400){await go(y);await p.waitForTimeout(50)} await go(H); await p.waitForTimeout(2600);
+ const left=await S(()=>({wait:document.querySelectorAll('[data-motion-wait]').length,dim:[...document.querySelectorAll('[data-motion]')].filter(x=>getComputedStyle(x).opacity<1).length,canvas:!!document.querySelector('.kc-footer canvas')})); ok(!left.wait&&!left.dim,'all appeared after the scroll '+JSON.stringify(left)); ok(left.canvas,'curtain drawn');
+ s=await st(); ok(!s.dock,'dock hidden at the end');
+ // footer
+ const f=await S(()=>({mail:document.querySelector('.kc-footer-mail').getAttribute('href'),tel:document.querySelector('.kc-footer-tel').getAttribute('href'),hire:document.querySelector('.kc-nav-hire').getAttribute('href')})); const subj=l==='en'?'A%20permanent%20role%20with%20us%3F':'Un%20CDI%20chez%20nous%20%3F'; ok(f.mail===`mailto:comme.kamila@gmail.com?subject=${subj}`&&f.hire===f.mail,'mail links '+JSON.stringify(f)); ok(f.tel==='tel:+33745670383','tel');
+ // every drawer
+ const btn=p.locator('main button[data-drawer], .kc-footer button[data-drawer]');
+ for(let i=0;i<await btn.count();i++){const q=btn.nth(i); if(!await q.isVisible())continue; await q.scrollIntoViewIfNeeded(); await q.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(350); const d=await q.getAttribute('data-drawer'); const o=await p.evaluate(d=>{const x=document.getElementById(d),r=x.getBoundingClientRect();return x.open&&r.width>0&&r.right<=innerWidth+1},d); ok(o,'drawer opens '+d);
+  for(let k=0;k<4;k++)await p.keyboard.press('Tab'); ok(await p.evaluate(d=>document.getElementById(d).contains(document.activeElement)||document.activeElement===document.body,d),'focus stays in '+d);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(350); ok(await p.evaluate(d=>!document.getElementById(d).open&&document.activeElement?.dataset.drawer===d,d),'Esc closes, focus back '+d);}
+ // episode tabs, slider by keyboard
+ const tabs=p.locator('.kc-episode-tab'); for(let i=0;i<await tabs.count();i++){await tabs.nth(i).click();await p.waitForTimeout(80);ok(await tabs.nth(i).getAttribute('aria-selected')==='true','episode '+i)}
+ const rng=p.locator('.kc-compare-range'); for(let i=0;i<await rng.count();i++){if(!await rng.nth(i).isVisible())continue;await rng.nth(i).scrollIntoViewIfNeeded();await rng.nth(i).focus();const a=await rng.nth(i).inputValue();await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowRight');ok(await rng.nth(i).inputValue()!==a,'slider '+i)}
+ // content videos: play
+ const vids=p.locator('main video:not(.kc-cover-loop):not(.kc-next-loop)'); for(let i=0;i<await vids.count();i++){const q=vids.nth(i);await q.scrollIntoViewIfNeeded();await p.waitForTimeout(900);const r=await q.evaluate(async x=>{const auto=!x.paused;if(x.paused){x.muted=true;try{await Promise.race([x.play(),new Promise((_,n)=>setTimeout(()=>n(new Error('6s')),6000))])}catch(e){return{err:e.message}}}const t=x.currentTime;await new Promise(r=>setTimeout(r,600));const o={auto,loop:x.loop,moved:x.currentTime!==t,controls:x.controls,sub:x.querySelectorAll('track').length};x.pause();return o});ok(r.moved&&(r.controls||r.auto),'video '+i+' '+JSON.stringify(r))}
+ // card loops
+ const cl=p.locator('.kc-next-loop'); for(let i=0;i<await cl.count();i++){await cl.nth(i).scrollIntoViewIfNeeded();await p.waitForTimeout(1200);const x=await cl.nth(i).evaluate(x=>({p:x.paused,t:x.currentTime}));ok(!x.p&&x.t>0,'card loop '+i+' '+JSON.stringify(x))}
+ // cursor
+ if(w===1440){await go(0);await p.waitForTimeout(300);await p.mouse.move(700,700);await p.mouse.move(720,720,{steps:4});await p.waitForTimeout(350);const k=await S(()=>{const x=document.querySelector('.kc-cursor');return x&&[x.hasAttribute('data-on'),x.textContent]});ok(k&&k[0]&&k[1].trim()==='Scroll','cursor on the cover '+JSON.stringify(k));
+  const card=p.locator('.kc-next-card').first();await card.scrollIntoViewIfNeeded();const bb=await card.boundingBox();await p.mouse.move(bb.x+60,bb.y+60);await p.mouse.move(bb.x+90,bb.y+90,{steps:4});await p.waitForTimeout(350);const k2=await S(()=>document.querySelector('.kc-cursor')?.textContent.trim());ok(k2===(l==='en'?'View':'Voir'),'cursor on a card '+k2)}
+ else ok(!await S(()=>document.querySelector('.kc-cursor[data-on]')),'no cursor on touch');
+ // Tab through the page: ring visible
+ await p.goto(url,{waitUntil:'load'});await p.waitForTimeout(600);const seen=[];let nor=[];for(let i=0;i<70;i++){await p.keyboard.press(e==='webkit'?'Alt+Tab':'Tab');const a=await S(()=>{const x=document.activeElement;if(!x||x===document.body)return null;const t=x.classList.contains('kc-compare-range')?x.closest('.kc-compare').querySelector('.kc-compare-handle'):x,s=getComputedStyle(t),r=x.getBoundingClientRect();return{k:x.className||x.tagName,ring:s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0||s.boxShadow!=='none',vis:r.bottom>0&&r.top<innerHeight}});if(!a){if(seen.length>3)break;continue}seen.push(a.k);if(!a.ring||!a.vis)nor.push(a.k+(a.ring?' out of window':' no ring'))}
+ const all=await S(()=>[...document.querySelectorAll('a[href],button,input,video[controls]')].filter(x=>x.getClientRects().length&&!x.closest('dialog,[hidden]')&&x.tabIndex>=0).length); notes.push(`${tag} tab stops ${seen.length} of ${all}`);ok(!nor.length,'Tab: '+[...new Set(nor)]);ok(seen.length>=all,'Tab reaches everything '+seen.length+' of '+all);
+ // language
+ await p.goto(url,{waitUntil:'load'});await p.locator('[data-nav-lang]').click();await p.waitForURL(u=>u.pathname===(l==='en'?'/':'/en/')+`cases/${id}/`,{timeout:8000}).then(()=>ok(true),()=>ok(false,'language link '+p.url()));
+ // reduced motion: curtain and loops
+ await c.close(); const c2=await br[e].newContext({viewport:{width:w,height:w===393?852:900},reducedMotion:'reduce',...(w===393?{hasTouch:true,isMobile:true}:{})});const q=await c2.newPage();await q.goto(url,{waitUntil:'load'});await q.waitForTimeout(800);
+ const rm=await q.evaluate(()=>({play:[...document.querySelectorAll('video')].filter(x=>!x.paused).length,wait:document.querySelectorAll('[data-motion-wait]').length}));ok(!rm.play&&!rm.wait,'reduce: nothing plays or waits '+JSON.stringify(rm));
+ await q.evaluate(()=>scrollTo({top:1e6,behavior:'instant'}));await q.waitForTimeout(1800);const a=await q.screenshot();await q.waitForTimeout(900);const b2=await q.screenshot();ok(a.equals(b2),'reduce: footer still moves (two pictures differ)');
+ const pl=await q.evaluate(()=>[...document.querySelectorAll('video')].filter(x=>!x.paused).length);ok(!pl,'reduce: videos playing after scroll '+pl); await c2.close();
+ }catch(x){ok(false,'EXC '+x.message.split('\n')[0]);await c.close().catch(()=>{})}
+ done++;}
+for(const x of Object.values(br))await x.close(); fin(0);

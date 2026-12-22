@@ -1,0 +1,54 @@
+/* List of items (catalogue 12-12, PrinciplesList; measured in the lab 13-12 on 1920…390).
+   Title item-title 16/22 600 (balanced, as in the lab: deviation 10), text body 14/21 text-muted, title → text gap-title.
+   long and summary: title above text, item ↔ item gap-list, no lines; summary 2 × 2 from 1080 (row gap gap-list).
+   short: below 1080 like long (column, no lines: catalogue 12-12; the lines of the lab on 500–1079 are a mistake of the lab,
+   Kamila 13-12, deviation 14); from 1080 title and text side by side, two equal columns of the text lane,
+   item ↔ item gap-row · line · gap-row. */
+.kc-list { grid-column: var(--grid-lane-text); margin: 0; }
+.kc-list-title {
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+  color: var(--text-default);
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.kc-list-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}
+.kc-list-item + .kc-list-item { margin-top: var(--gap-list); }
+@media (min-width: bp(desktop)) {
+  .kc-list--short .kc-list-item + .kc-list-item {
+    margin-top: var(--gap-row);
+    padding-top: var(--gap-row);
+    border-top: var(--line-width) solid var(--line-subtle);
+  }
+  .kc-list--short .kc-list-item {
+    display: grid;
+    grid-template-columns: var(--grid-track) var(--grid-track);
+    column-gap: var(--grid-gutter);
+    align-items: baseline;
+  }
+  .kc-list--short .kc-list-text { margin-top: 0; }
+  .kc-list--summary {
+    display: grid;
+    grid-template-columns: var(--grid-track) var(--grid-track);
+    column-gap: var(--grid-gutter);
+    row-gap: var(--gap-list);
+  }
+  .kc-list--summary .kc-list-item + .kc-list-item { margin-top: 0; }
+}
+
+/* Motion (step 4.7, base/motion/style.css): with the accent «sequence» of the data the items appear one after another; the step goes by the variant:
+   plain motion-step-list (180 ms), summary motion-step-list-summary (150), process motion-step-list-process (250), as in the lab.  Only on a screen without «reduce motion»: a delay
+   alone would hold the element back in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list)); }
+  .kc-list--summary .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-summary)); }
+  .kc-list--process .kc-list-item { transition-delay: calc(var(--motion-order) * var(--motion-step-list-process)); }
+}

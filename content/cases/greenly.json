@@ -1,10 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "greenly",
-  "approval": {
-    "en": true,
-    "fr": true
-  },
+  "numbering": "chapters",
   "meta": {
     "pageTitle": {
       "fr": "Workflow Claude pour Google Slides (Greenly) — Kamila Comme",
@@ -15,6 +12,11 @@
       "en": "Workflow Claude for Google Slides"
     }
   },
+  "next": [
+    "motion",
+    "jane",
+    "tour-de-parole"
+  ],
   "chapters": [
     {
       "id": "reveal",
@@ -26,12 +28,16 @@
         {
           "type": "hero-reveal",
           "title": {
-            "fr": "Workflow Claude\npour Google Slides",
-            "en": "Workflow Claude\nfor Google Slides"
+            "fr": "Workflow Claude",
+            "en": "Workflow Claude"
           },
-          "subtitle": {
-            "fr": "Du Google Slides hétérogène à un workflow Claude documenté, que toute l’équipe peut reprendre.",
-            "en": "From messy Google Slides to a documented Claude workflow the whole team can take over."
+          "titleLine2": {
+            "fr": "pour Google Slides",
+            "en": "for Google Slides"
+          },
+          "description": {
+            "fr": "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
+            "en": "A documented process to rework or create a presentation, with human review."
           },
           "tags": [
             {
@@ -55,15 +61,45 @@
               "en": "Apps Script"
             }
           ],
-          "facts": [
+          "passport": [
+            {
+              "label": {
+                "fr": "Type",
+                "en": "Type"
+              },
+              "value": {
+                "fr": "Projet en entreprise, Greenly",
+                "en": "In-house project, Greenly"
+              }
+            },
+            {
+              "label": {
+                "fr": "Année",
+                "en": "Year"
+              },
+              "value": {
+                "fr": "2026, 2 à 3 semaines",
+                "en": "2026, 2 to 3 weeks"
+              }
+            },
             {
               "label": {
                 "fr": "Rôle",
                 "en": "Role"
               },
               "value": {
-                "fr": "Brand Designer chez Greenly",
-                "en": "Brand Designer at Greenly"
+                "fr": "Brand Designer",
+                "en": "Brand Designer"
+              }
+            },
+            {
+              "label": {
+                "fr": "Outils",
+                "en": "Tools"
+              },
+              "value": {
+                "fr": "Claude Design, Google Slides, Apps Script, Notion",
+                "en": "Claude Design, Google Slides, Apps Script, Notion"
               }
             }
           ],
@@ -83,21 +119,16 @@
           }
         },
         {
-          "type": "lead",
-          "text": {
-            "fr": "Une présentation simple de 20 slides : 6 h à la main, 1 h à 1 h 30 avec le workflow. J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.",
-            "en": "A simple 20-slide presentation takes 6 hours by hand and 1 to 1.5 hours with the workflow. I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits."
-          }
-        },
-        {
           "type": "chapter-intro",
           "text": {
-            "fr": "C’est le projet qui a clos mon poste de Brand Designer chez Greenly (septembre 2024 – août 2026). J’avais 2 à 3 semaines pour construire un système que d’autres, y compris des non-designers, puissent reprendre : des règles écrites, des blocs de mise en page prêts à l’emploi et un mode d’emploi documenté pour toute l’équipe.",
+            "fr": "C’est le projet qui a clos mon poste de Brand Designer chez Greenly (septembre 2024 – août 2026). J’avais 2 à 3 semaines pour construire un système que d’autres, y compris des non-designers, puissent reprendre : des règles écrites, des blocs de mise en page prêts à l’emploi et un mode d’emploi documenté pour toute l’équipe.",
             "en": "This was the project that closed my time as Brand Designer at Greenly (September 2024 – August 2026). I had 2 to 3 weeks to build a system that others, including non-designers, could take over: written rules, ready-to-use layout blocks and documented instructions for the whole team."
           }
         },
         {
-          "type": "columns-3",
+          "type": "principles-list",
+          "variant": "process",
+          "accent": "sequence",
           "items": [
             {
               "title": {
@@ -139,24 +170,21 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "fr": "Voici une même slide avant et après passage dans le workflow. Le contenu ne change pas, mot pour mot : seules la mise en page, les tailles de texte, la palette et les icônes passent à la charte Greenly. C’est ce que le workflow fait sur chaque slide, et ce que je contrôle ensuite à l’œil, slide par slide.",
+            "fr": "Voici une même slide avant et après passage dans le workflow. Le contenu ne change pas, mot pour mot : seules la mise en page, les tailles de texte, la palette et les icônes passent à la charte Greenly. C’est ce que le workflow fait sur chaque slide, et ce que je contrôle ensuite à l’œil, slide par slide.",
             "en": "Here is the same slide before and after going through the workflow. The content does not change, word for word: only the layout, the text sizes, the palette and the icons move to the Greenly brand guidelines. This is what the workflow does on every slide, and what I then check by eye, slide by slide."
           }
         },
         {
           "type": "image-pair",
+          "variant": "slider",
           "images": [
             {
               "src": "greenly-reveal-photo-governance-before-slide",
               "alt": {
                 "fr": "Slide « Une gouvernance de projet efficace » avant : deux colonnes de puces sur fond blanc.",
                 "en": "“Effective project governance” slide, before: two columns of bullet points on a white background."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -164,17 +192,9 @@
               "alt": {
                 "fr": "Slide « Une gouvernance de projet efficace » après : deux colonnes numérotées, l’une claire, l’autre vert foncé.",
                 "en": "“Effective project governance” slide, after: two numbered columns, one light and the other dark green."
-              },
-              "caption": {
-                "fr": "Après",
-                "en": "After"
               }
             }
-          ],
-          "slider": true
-        },
-        {
-          "type": "chapter-menu"
+          ]
         }
       ]
     },
@@ -194,6 +214,7 @@
         },
         {
           "type": "principles-list",
+          "accent": "sequence",
           "items": [
             {
               "title": {
@@ -226,8 +247,7 @@
           "text": {
             "fr": "obtenir non pas un beau deck une fois, mais un système précis que d’autres, y compris des non-designers, puissent reprendre.",
             "en": "getting not just one good-looking deck once, but a precise system that others, including non-designers, can pick up."
-          },
-          "follows": true
+          }
         },
         {
           "type": "subheading",
@@ -237,10 +257,10 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "fr": "J’ai testé en trois étapes pour voir où Claude était utile et où il ne suffisait pas. D’abord le chat avec des artefacts : utile pour réfléchir, mais pas pour produire de vraies présentations. Ensuite Claude Design avec le design system existant : nettement mieux. Enfin un premier cas réel, avec une ancienne présentation et une demande simple.",
-            "en": "I tested in three steps to see where Claude was useful and where it was not enough. First the chat with artifacts: useful for thinking, but not for producing real presentations. Then Claude Design with the existing design system: clearly better. Finally a first real case, with an old presentation and a simple request."
+            "fr": "J’ai testé en trois étapes pour voir où Claude était utile et où il ne suffisait pas.",
+            "en": "I tested in three steps to see where Claude was useful and where it was not enough."
           }
         },
         {
@@ -279,12 +299,11 @@
           ]
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "fr": "Le résultat était prometteur, mais pas livrable : tailles de texte mélangées, titres qui changeaient de place, slides trop vides ou trop pleines.",
-            "en": "The result was promising but not deliverable: mixed text sizes, titles that moved around, slides that were too empty or too full."
-          },
-          "follows": true
+            "fr": "Le résultat était prometteur, mais pas livrable.",
+            "en": "The result was promising, but not deliverable."
+          }
         },
         {
           "type": "callout",
@@ -309,12 +328,13 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Le design system décrivait la marque, mais pas comment composer une slide. Je l’ai écrit : tailles de texte, palette et icônes fermées, aucun filet décoratif, slides trop denses découpées, texte d’origine intact, lignes alignées dans les comparatifs. Avec ces règles, j’ai ensuite construit les blocs récurrents, de la couverture à la clôture.",
-            "en": "The design system described the brand, but not how to compose a slide. I wrote that down: fixed text sizes, palette and icons, no decorative lines, dense slides split, original text left intact, rows aligned in comparisons. With these rules I then built the recurring blocks, from the cover to the closing slide."
+            "fr": "J’ai donc écrit ces règles en six points, puis construit les blocs récurrents.",
+            "en": "So I wrote these rules in six points, then built the recurring blocks."
           }
         },
         {
-          "type": "columns-3",
+          "type": "principles-list",
+          "variant": "process",
           "items": [
             {
               "title": {
@@ -386,7 +406,7 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
             "fr": "J’ai repéré les slides qui reviennent d’une présentation à l’autre (couverture, présentation de l’entreprise, sommaire, 2, 3 ou 4 points, tableaux, planning, clôture) et je les ai designées avec leur composition et leurs photos. Pour une nouvelle présentation, il reste surtout à changer le texte.",
             "en": "I spotted the slides that come back from one presentation to the next (cover, company introduction, contents, 2, 3 or 4 points, tables, schedule, closing) and designed each one with its layout and photos. For a new presentation, mostly the text is left to change."
@@ -394,7 +414,6 @@
         },
         {
           "type": "sequence",
-          "span": 12,
           "images": [
             {
               "src": "greenly-blocs-photo-cover",
@@ -402,7 +421,6 @@
                 "fr": "Bloc récurrent « Couverture » de la présentation Greenly.",
                 "en": "Recurring block “Cover” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Couverture",
                 "en": "Cover"
@@ -414,7 +432,6 @@
                 "fr": "Bloc récurrent « Sommaire » de la présentation Greenly.",
                 "en": "Recurring block “Contents” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Sommaire",
                 "en": "Contents"
@@ -426,7 +443,6 @@
                 "fr": "Bloc récurrent « Chapitre » de la présentation Greenly.",
                 "en": "Recurring block “Chapter” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Chapitre",
                 "en": "Chapter"
@@ -438,7 +454,6 @@
                 "fr": "Bloc récurrent « Deux colonnes » de la présentation Greenly.",
                 "en": "Recurring block “Two columns” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Deux colonnes",
                 "en": "Two columns"
@@ -450,7 +465,6 @@
                 "fr": "Bloc récurrent « Trois cartes » de la présentation Greenly.",
                 "en": "Recurring block “Three cards” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Trois cartes",
                 "en": "Three cards"
@@ -462,7 +476,6 @@
                 "fr": "Bloc récurrent « Quatre cartes » de la présentation Greenly.",
                 "en": "Recurring block “Four cards” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Quatre cartes",
                 "en": "Four cards"
@@ -474,7 +487,6 @@
                 "fr": "Bloc récurrent « Grille de six » de la présentation Greenly.",
                 "en": "Recurring block “Grid of six” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Grille de six",
                 "en": "Grid of six"
@@ -486,7 +498,6 @@
                 "fr": "Bloc récurrent « Tableau » de la présentation Greenly.",
                 "en": "Recurring block “Table” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Tableau",
                 "en": "Table"
@@ -498,7 +509,6 @@
                 "fr": "Bloc récurrent « Planning » de la présentation Greenly.",
                 "en": "Recurring block “Schedule” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Planning",
                 "en": "Schedule"
@@ -510,13 +520,29 @@
                 "fr": "Bloc récurrent « Clôture » de la présentation Greenly.",
                 "en": "Recurring block “Closing” from the Greenly presentation."
               },
-              "span": 6,
               "caption": {
                 "fr": "Clôture",
                 "en": "Closing"
               }
             }
           ]
+        },
+        {
+          "type": "lead",
+          "text": {
+            "fr": "J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.",
+            "en": "I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits."
+          },
+          "keys": {
+            "fr": [
+              "années de Google Slides hétérogènes",
+              "workflow Claude documenté"
+            ],
+            "en": [
+              "years of mismatched Google Slides",
+              "documented Claude workflow"
+            ]
+          }
         }
       ]
     },
@@ -530,13 +556,13 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Voici le workflow, du design system jusqu’à l’export, avec une relecture humaine au milieu. Claude produit, je relis chaque slide et je corrige avant l’export. Quand une erreur revient, j’en fais une nouvelle règle écrite, comme ça je ne corrige pas deux fois la même chose.",
-            "en": "Here is the workflow, from the design system to the export, with a human review in the middle. Claude produces, I read through each slide and fix it before the export. When an error comes back, I turn it into a new written rule, so I never fix the same thing twice."
+            "fr": "Voici le workflow, du design system jusqu’à l’export, avec une relecture humaine au milieu. Une erreur qui revient devient une règle écrite : je ne corrige jamais deux fois la même chose.",
+            "en": "Here is the workflow, from the design system to the export, with a human review in the middle. An error that comes back becomes a written rule: I never fix the same thing twice."
           }
         },
         {
           "type": "track",
-          "grid": true,
+          "variant": "grid",
           "stages": [
             {
               "title": {
@@ -577,8 +603,8 @@
                 "en": "Production and review"
               },
               "text": {
-                "fr": "Claude Design produit, je relis chaque slide et je corrige, puis chaque erreur récurrente devient une nouvelle règle.",
-                "en": "Claude Design produces, I read each slide and fix it, then every recurring mistake becomes a new rule."
+                "fr": "Claude Design produit, je relis chaque slide et je corrige.",
+                "en": "Claude Design produces, I read each slide and fix it."
               },
               "done": true
             },
@@ -626,10 +652,6 @@
         },
         {
           "type": "code-box",
-          "label": {
-            "fr": "Prompt de refonte",
-            "en": "Redesign prompt"
-          },
           "code": "Contexte : refonte d’une présentation existante avec le design system joint.\n\nAvant de produire :\n1. Inventorie les slides et associe chacune à un bloc existant.\n2. Signale les slides sans bloc adapté et celles à découper. Attends ma validation.\n\nRègles :\n- Texte source repris tel quel, placeholders compris. Rien d’ajouté, rien de supprimé.\n- 4 tailles et 2 graisses uniquement. Titre toujours à la même position.\n- Trop de texte : découpe par idée, ne réduis jamais la police.\n- Slide trop vide : réserve un emplacement photo horizontal.\n- Graphiques : reproduis toutes les séries, zones, axes et légendes de l’original.\n\nAvant de livrer, liste : texte coupé, éléments qui débordent, graphiques à comparer\nà la source, photos à placer, points dont tu n’es pas sûr."
         }
       ]
@@ -655,12 +677,12 @@
             "alt": {
               "fr": "Le bloc « 3 cartes » annoté : textes modifiables en vert, icônes au choix en bleu, pied de page et logo verrouillés en rouge.",
               "en": "The annotated “3 cards” block: editable text in green, icons chosen from the set in blue, footer and logo locked in red."
-            },
-            "span": 12
+            }
           }
         },
         {
           "type": "title-table",
+          "variant": "wide",
           "title": {
             "fr": "Libre, au choix ou verrouillé",
             "en": "Editable, selectable or locked"
@@ -706,9 +728,7 @@
                 "en": "Locked"
               }
             }
-          ],
-          "follows": true,
-          "layout": "wide"
+          ]
         },
         {
           "type": "callout",
@@ -719,8 +739,7 @@
           "text": {
             "fr": "dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas.",
             "en": "in Claude, define for each block what is free to change and what is not."
-          },
-          "follows": true
+          }
         }
       ]
     },
@@ -734,14 +753,13 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Claude exécute et propose, je contrôle et je décide. Chaque tâche a un responsable clair et la décision finale reste toujours humaine. Claude applique les règles et recompose les contenus dans les blocs ; moi, je relis chaque slide, je place les photos et je valide les découpages.",
-            "en": "Claude carries out and proposes, I check and decide. Every task has a clear owner and the final decision is always human. Claude applies the rules and recomposes the content in the blocks; I read every slide, place the photos and approve the splits."
+            "fr": "Claude exécute et propose, je contrôle et je décide : la décision finale reste toujours humaine.",
+            "en": "Claude carries out and proposes, I check and decide: the final decision always stays human."
           }
         },
         {
           "type": "two-columns",
-          "mode": "compare",
-          "plates": true,
+          "variant": "compare",
           "groups": [
             {
               "label": {
@@ -789,8 +807,7 @@
                     "en": "Claude rebuilds the tables and charts from the old presentation in line with the new brand guidelines."
                   }
                 }
-              ],
-              "tone": "neutral"
+              ]
             },
             {
               "label": {
@@ -838,8 +855,7 @@
                     "en": "I compare each table and each chart that was rebuilt with its source before I approve it."
                   }
                 }
-              ],
-              "tone": "blue"
+              ]
             }
           ]
         }
@@ -855,8 +871,8 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Voici ce qui a coincé, ce que j’ai changé dans les règles et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège. Les plus parlants : les slides trop denses, les colonnes mal alignées, un graphique « propre » mais faux et l’export vers Google Slides.",
-            "en": "Here is what got stuck, what I changed in the rules and what is still open. Every blocker became a rule or a check, so I would not fall into the same trap again. The most telling: slides that were too dense, misaligned columns, a “clean” but wrong chart and the export to Google Slides."
+            "fr": "Voici ce qui a coincé, ce que j’ai changé dans les règles et ce qui reste ouvert. Chaque blocage est devenu une règle ou une vérification, pour ne pas retomber dans le même piège.",
+            "en": "Here is what got stuck, what I changed in the rules and what is still open. Every blocker became a rule or a check, so I would not fall into the same trap again."
           }
         },
         {
@@ -878,7 +894,7 @@
                 "en": "Too empty or too full"
               },
               "text": {
-                "fr": "Des slides tantôt trop vides, tantôt trop pleines. Réponse : un découpage par idée pour les slides longues, une photo horizontale pour les slides aérées.",
+                "fr": "Des slides tantôt trop vides, tantôt trop pleines. Réponse : un découpage par idée pour les slides longues, une photo horizontale pour les slides aérées.",
                 "en": "Slides that were sometimes too empty, sometimes too full. Answer: splitting by idea for long slides, a horizontal photo for airy slides."
               }
             }
@@ -886,16 +902,13 @@
         },
         {
           "type": "image-pair",
+          "variant": "slider",
           "images": [
             {
               "src": "greenly-blocages-photo-dense-table-before",
               "alt": {
                 "fr": "Un tableau dense de 20 lignes sur une seule slide, avant refonte.",
                 "en": "A dense 20-row table on a single slide, before the redesign."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -909,9 +922,7 @@
                 "en": "After: one dense table turned into 4 readable slides"
               }
             }
-          ],
-          "follows": true,
-          "slider": true
+          ]
         },
         {
           "type": "principles-list",
@@ -950,16 +961,13 @@
         },
         {
           "type": "image-pair",
+          "variant": "slider",
           "images": [
             {
               "src": "greenly-blocages-photo-trajectory-before",
               "alt": {
                 "fr": "Slide « S’engager en faveur d’une trajectoire Net Zéro » d’origine : courbes, zones et liste des réglementations.",
                 "en": "Original slide “Committing to a Net Zero trajectory”: curves, areas and a list of the regulations that apply."
-              },
-              "caption": {
-                "fr": "Avant",
-                "en": "Before"
               }
             },
             {
@@ -967,15 +975,9 @@
               "alt": {
                 "fr": "La même slide refaite : toutes les courbes et les zones, sur fond vert foncé.",
                 "en": "The same slide redone: all the curves and areas, on a dark green background."
-              },
-              "caption": {
-                "fr": "Après",
-                "en": "After"
               }
             }
-          ],
-          "follows": true,
-          "slider": true
+          ]
         },
         {
           "type": "principles-list",
@@ -996,8 +998,8 @@
                 "en": "The export to Google Slides"
               },
               "text": {
-                "fr": "Les icônes absentes de Google Slides sont intégrées en PNG. Les icônes et les ligatures altérées sont à contrôler après chaque export. Le semi-bold altéré est corrigé par un script Apps Script écrit avec Claude.",
-                "en": "Icons missing from Google Slides are embedded as PNG. Altered icons and ligatures need checking after each export. The altered semi-bold is fixed by an Apps Script written with Claude."
+                "fr": "Les icônes manquantes sont intégrées en PNG. Après chaque export, je contrôle les icônes et les ligatures altérées. Le semi-bold est corrigé par un script Apps Script écrit avec Claude.",
+                "en": "Missing icons are embedded as PNG. After each export, I check for altered icons and ligatures. The semi-bold is fixed by an Apps Script written with Claude."
               }
             },
             {
@@ -1014,16 +1016,11 @@
         },
         {
           "type": "code-box",
-          "label": {
-            "fr": "Extrait du script d’export",
-            "en": "Excerpt of the export script"
-          },
-          "note": {
-            "fr": "Le style appliqué pour retrouver le semi-bold.",
-            "en": "The style applied to get the semi-bold back."
-          },
           "code": "style: {\n  fontFamily: 'Inter',\n  weightedFontFamily: { fontFamily: 'Inter', weight: 600 },\n  bold: false,\n}",
-          "follows": true
+          "caption": {
+            "fr": "Extrait du script d’export. Le style appliqué pour retrouver le semi-bold.",
+            "en": "Excerpt of the export script. The style applied to get the semi-bold back."
+          }
         }
       ]
     },
@@ -1037,7 +1034,7 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Sur le deck de référence, le kick-off : 48 slides devenues plus de 60, 52 sous-titres harmonisés, 12 filets supprimés et 72 icônes passées sur un jeu cohérent. Sur une présentation simple de 20 slides, je passe de 6 h à la main à 1 h à 1 h 30 avec le workflow.",
+            "fr": "Sur le deck de référence, le kick-off : 48 slides devenues plus de 60, 52 sous-titres harmonisés, 12 filets supprimés et 72 icônes passées sur un jeu cohérent. Sur une présentation simple de 20 slides, je passe de 6 h à la main à 1 h à 1 h 30 avec le workflow.",
             "en": "On the reference deck, the kick-off: 48 slides became more than 60, 52 subtitles harmonised, 12 lines removed and 72 icons moved onto one consistent set. On a simple 20-slide presentation, I go from 6 hours by hand to 1 to 1.5 hours with the workflow."
           }
         },
@@ -1068,7 +1065,6 @@
                 "fr": "1 h à 1 h 30",
                 "en": "1 h to 1 h 30"
               },
-              "min": 60,
               "max": 90
             }
           ]
@@ -1134,13 +1130,6 @@
           "text": {
             "fr": "La version finale a été remise à ma manager et au responsable marketing, qui ont confirmé vouloir l’utiliser. Le workflow ne repose plus sur moi : les règles, les blocs et les prompts sont documentés et accessibles à toute l’équipe, avec le détail de chaque étape et des limites connues.",
             "en": "The final version was handed to my manager and to the head of marketing, who confirmed they wanted to use it. The workflow no longer depends on me: the rules, the blocks and the prompts are documented and available to the whole team, with the detail of every step and the known limits."
-          },
-          "photo": {
-            "src": "greenly-resultats-photo-small-case",
-            "alt": {
-              "fr": "Deux logos côte à côte, l’un noir sur fond rose, l’autre orange sur fond blanc, sur un fond rose clair.",
-              "en": "Two logos side by side: one black on pink, the other orange on white, set on a light pink background."
-            }
           }
         },
         {
@@ -1151,7 +1140,7 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
             "fr": "J’ai conservé mes tests dans Claude Design, partagé l’accès au projet et rédigé une page Notion pour l’équipe : le mode d’emploi pour une refonte et pour une création, le prompt de chaque cas, les blocs prêts à l’emploi, les limites connues (icônes, photos, graisse), le prompt du script de correction et les recommandations d’export.",
             "en": "I kept my tests in Claude Design, shared access to the project and wrote a Notion page for the team: instructions for a redesign and for a new creation, the prompt for each case, ready-to-use blocks, known limits (icons, photos, weight), the prompt for the correction script and export recommendations."
@@ -1169,14 +1158,13 @@
         {
           "type": "chapter-intro",
           "text": {
-            "fr": "Voici ce que le workflow ne fait pas encore, et ce que je proposerais ensuite. Trois limites : les photos placées à la main, le verrouillage absent de Claude et une cohérence testée sur un petit échantillon seulement. Pour chacune, j’ai une étape concrète à tester.",
-            "en": "Here is what the workflow does not do yet, and what I would suggest next. Three limits: photos placed by hand, locking that is missing in Claude and consistency tested on a small sample only. For each one, I have a concrete step to test."
+            "fr": "Voici ce que le workflow ne fait pas encore, et ce que je proposerais ensuite.",
+            "en": "Here is what the workflow does not do yet, and what I would suggest next."
           }
         },
         {
           "type": "two-columns",
-          "mode": "compare",
-          "plates": true,
+          "variant": "compare",
           "groups": [
             {
               "label": {
@@ -1214,8 +1202,7 @@
                     "en": "Consistency between presentations was tested on a small sample only, and without a shared checking grid."
                   }
                 }
-              ],
-              "tone": "pink"
+              ]
             },
             {
               "label": {
@@ -1253,8 +1240,7 @@
                     "en": "Test a batch of presentations with a shared checking grid to measure consistency."
                   }
                 }
-              ],
-              "tone": "neutral"
+              ]
             }
           ]
         },
@@ -1266,10 +1252,10 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
-            "fr": "J’ai aussi utilisé Claude en dehors de ce workflow, pour automatiser des tâches de design qui se répètent : la mise en forme de graphiques dans des documents Google Docs, avec un modèle réutilisable et un skill que j’ai proposé, et la refonte de la roadmap design, utilisée ensuite par l’équipe design et d’autres équipes.",
-            "en": "I also used Claude outside this workflow, to automate design tasks that keep coming back: chart formatting in Google Docs documents, with a reusable template and a skill that I proposed, and the redesign of the design roadmap, later used by the design team and other teams."
+            "fr": "J’ai aussi utilisé Claude en dehors de ce workflow, pour automatiser des tâches de design qui se répètent.",
+            "en": "I also used Claude outside this workflow, to automate design tasks that keep coming back."
           }
         },
         {
@@ -1281,8 +1267,8 @@
                 "en": "Charts inside Google Docs"
               },
               "text": {
-                "fr": "Des documents ne contenaient que du texte et des captures de graphiques. J’ai amélioré la mise en forme (couverture, séparateurs, numéros de chapitre) et créé un modèle réutilisable. J’ai ensuite proposé un skill : d’abord lui apprendre nos types de graphiques, puis lui faire repérer dans un document les chiffres à visualiser. Les erreurs concernaient surtout le design, par exemple les annotations de parts trop étroites. La vérification des chiffres restait visuelle : c’est le premier point que je renforcerais. Une personne d’une autre équipe l’a utilisé.",
-                "en": "Some documents contained only text and screenshots of charts. I improved the layout (cover, dividers, chapter numbers) and created a reusable template. I then proposed a skill: first teach it our chart types, then have it spot the figures worth visualising in a document. The mistakes were mostly about design, for example share annotations that were too narrow. Checking the figures was still done visually: that is the first point I would strengthen. Someone from another team used it."
+                "fr": "Un modèle réutilisable et un skill qui repère dans un document les chiffres à visualiser, déjà utilisé par une autre équipe.",
+                "en": "A reusable template and a skill that spots the figures to visualise in a document, already used by another team."
               }
             },
             {
@@ -1305,7 +1291,7 @@
           }
         },
         {
-          "type": "text-6",
+          "type": "text",
           "text": {
             "fr": "Si votre équipe produit régulièrement des présentations, des supports ou des déclinaisons, je peux documenter vos règles de marque, en faire des blocs réutilisables et mettre en place un workflow IA qui garde le contrôle humain là où il compte.",
             "en": "If your team regularly produces presentations, materials or adaptations, I can document your brand rules, turn them into reusable blocks and set up an AI workflow that keeps human control where it matters most."
@@ -1320,7 +1306,7 @@
                 "en": "Reports and studies"
               },
               "text": {
-                "fr": "Un contenu validé en entrée, des déclinaisons en sortie : deck, visuels sociaux, one-pager, avec les mêmes règles de marque et les mêmes blocs.",
+                "fr": "Un contenu validé en entrée, des déclinaisons en sortie : deck, visuels sociaux, one-pager, avec les mêmes règles de marque et les mêmes blocs.",
                 "en": "Validated content goes in, variations come out: deck, social visuals, one-pager, with the same brand rules and the same blocks."
               }
             },
@@ -1360,19 +1346,13 @@
                 "en": "Creative and regulatory approval"
               },
               "text": {
-                "fr": "La validation créative et la validation réglementaire restent toujours humaines : l’IA prépare et propose, l’équipe décide.",
-                "en": "Creative and regulatory approval always stay human: the AI prepares and proposes, the team decides."
+                "fr": "Les deux restent toujours humaines : l’IA prépare et propose, l’équipe décide.",
+                "en": "Both always stay human: the AI prepares and proposes, the team decides."
               }
             }
           ]
         }
       ]
     }
-  ],
-  "numbering": "chapters",
-  "next": [
-    "motion",
-    "trouve-ta-jane",
-    "tour-de-parole"
   ]
 }

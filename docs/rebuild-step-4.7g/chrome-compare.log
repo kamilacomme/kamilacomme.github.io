@@ -1,0 +1,3 @@
+chrome-thresholds: done 10 of 18, 30 s
+chrome-thresholds: 18 pages, 52 s, written docs/rebuild-step-4.7g/chrome-after.json
+chrome-thresholds: compared 18 pages × 21 values, 0 difference(s)

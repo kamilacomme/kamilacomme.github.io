@@ -1,0 +1,16 @@
+/* Grid of the cases (catalogue 12-12, section 2). Every value comes from tokens.css; the breakpoints switch the roles there.
+   Below 500: 4 columns, margins 16, gutter 16, text lane = full width.
+   500–629: 12 columns, margins 32, gutter 24, text lane = columns 2–11.
+   630–1079: same grid, text lane = columns 3–10.
+   From 1080: 960 in the centre (12 × 58, gutter 24), margins grow; a touch tablet 1180 or 1366 wide gets this by its width. */
+.kc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), var(--grid-track));
+  column-gap: var(--grid-gutter);
+  width: var(--grid-width);
+  margin-inline: var(--grid-margin);
+}
+
+/* Lanes: a block takes the text lane or the media lane, never a number of columns. */
+.kc-lane-text { grid-column: var(--grid-lane-text); }
+.kc-lane-media { grid-column: var(--grid-lane-media); }

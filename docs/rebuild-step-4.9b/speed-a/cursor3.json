@@ -1,0 +1,349 @@
+{
+ "tool": "Event Timing in Chrome (Playwright)",
+ "note": "lab figures, not data of real visitors",
+ "seconds": 42,
+ "results": [
+  {
+   "case": "jane",
+   "lang": "fr",
+   "page": "jane fr",
+   "profile": "phone",
+   "medianInp": 24,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 24,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 24
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "jane",
+   "lang": "fr",
+   "page": "jane fr",
+   "profile": "computer",
+   "medianInp": 32,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 32,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover Scroll": 32
+     },
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "jane",
+   "lang": "en",
+   "page": "jane en",
+   "profile": "phone",
+   "medianInp": 16,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 16,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 16
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "jane",
+   "lang": "en",
+   "page": "jane en",
+   "profile": "computer",
+   "medianInp": 24,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 24,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover Scroll": 24
+     },
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "fr",
+   "page": "greenly fr",
+   "profile": "phone",
+   "medianInp": 24,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 24,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 24
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "fr",
+   "page": "greenly fr",
+   "profile": "computer",
+   "medianInp": 0,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 0,
+     "cls": 0,
+     "slowerThan16ms": 0,
+     "worst": {},
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "en",
+   "page": "greenly en",
+   "profile": "phone",
+   "medianInp": 32,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 32,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 32
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "greenly",
+   "lang": "en",
+   "page": "greenly en",
+   "profile": "computer",
+   "medianInp": 16,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 16,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover Scroll": 16
+     },
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "fr",
+   "page": "motion fr",
+   "profile": "phone",
+   "medianInp": 32,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 32,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 32
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "fr",
+   "page": "motion fr",
+   "profile": "computer",
+   "medianInp": 0,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 0,
+     "cls": 0,
+     "slowerThan16ms": 0,
+     "worst": {},
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "en",
+   "page": "motion en",
+   "profile": "phone",
+   "medianInp": 32,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 32,
+     "cls": 0,
+     "slowerThan16ms": 1,
+     "worst": {
+      "cover tap": 32
+     },
+     "acted": {
+      "cover tap": [
+       1,
+       1
+      ],
+      "card on screen": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "case": "motion",
+   "lang": "en",
+   "page": "motion en",
+   "profile": "computer",
+   "medianInp": 0,
+   "medianCls": 0,
+   "runs": [
+    {
+     "inp": 0,
+     "cls": 0,
+     "slowerThan16ms": 0,
+     "worst": {},
+     "acted": {
+      "cover Scroll": [
+       1,
+       1
+      ],
+      "card cursor": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+const { chromium, devices } = require('playwright');
+const http = require('http');
+const BASE = 'http://127.0.0.1:8011';
+const DEVS = ['iPad Pro 11 landscape', 'iPad Pro 11', 'iPad (gen 7) landscape', 'iPad Mini'];
+const PAGES = ['/next/out/cases/jane/', '/next/out/en/cases/motion/'];
+const KILL = setTimeout(() => { console.log('TIMEOUT 150 s'); process.exit(2); }, 150000);
+(async () => {
+  const { pagesHandler } = await import(process.cwd() + '/tests/runtime/pages-server.mjs');
+  const srv = http.createServer(pagesHandler(process.cwd())).listen(8011);
+  const b = await chromium.launch();
+  const total = DEVS.length * PAGES.length; let n = 0, bad = 0; const t0 = Date.now();
+  const tick = setInterval(() => console.log(`сделано ${n} из ${total}`), 30000);
+  for (const d of DEVS) for (const p of PAGES) {
+    const ctx = await b.newContext({ ...devices[d] });
+    const pg = await ctx.newPage(); pg.setDefaultTimeout(15000);
+    await pg.goto(BASE + p, { waitUntil: 'load', timeout: 15000 });
+    await pg.touchscreen.tap(200, 300).catch(() => {});
+    await pg.evaluate(() => window.scrollTo(0, 600)); await pg.waitForTimeout(100);
+    const r = await pg.evaluate(() => {
+      const m = q => matchMedia(q).matches;
+      const cover = document.querySelector('.kc-cover-title');
+      return { w: innerWidth, h: innerHeight, hoverHover: m('(hover: hover)'), pointerFine: m('(pointer: fine)'), coarse: m('(pointer: coarse)'),
+        cursorEls: document.querySelectorAll('.kc-cursor').length,
+        cursorOn: document.querySelectorAll('.kc-cursor[data-on]').length,
+        coverPx: cover ? getComputedStyle(cover).fontSize : null };
+    });
+    const ok = !r.hoverHover && !r.pointerFine && r.cursorEls === 0;
+    if (!ok) bad++;
+    n++; console.log(`${ok ? 'OK ' : 'BAD'} ${d} ${p} ${JSON.stringify(r)}`);
+    await ctx.close();
+  }
+  clearInterval(tick); await b.close(); srv.close(); clearTimeout(KILL);
+  console.log(`итог: ${total - bad} из ${total}, ${((Date.now() - t0) / 1000).toFixed(1)} с`);
+  process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(3); });

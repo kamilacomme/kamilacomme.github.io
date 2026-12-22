@@ -1,0 +1,176 @@
+[
+ {
+  "id": "p1-anatomy-photo",
+  "width": 390,
+  "before": 48,
+  "after": 32
+ },
+ {
+  "id": "p1-anatomy-photo",
+  "width": 744,
+  "before": 56,
+  "after": 32
+ },
+ {
+  "id": "p2-anatomy-action",
+  "width": 390,
+  "before": 24,
+  "after": 32
+ },
+ {
+  "id": "p2-anatomy-action",
+  "width": 744,
+  "before": 24,
+  "after": 32
+ },
+ {
+  "id": "p3-plate",
+  "width": 390,
+  "before": 8,
+  "after": 8
+ },
+ {
+  "id": "p3-plate",
+  "width": 744,
+  "before": 8,
+  "after": 16
+ },
+ {
+  "id": "p3-plate",
+  "width": 1440,
+  "before": 8,
+  "after": 16
+ },
+ {
+  "id": "p4-tabs",
+  "width": 744,
+  "before": 16,
+  "after": 24
+ },
+ {
+  "id": "p4-tabs",
+  "width": 1440,
+  "before": 0,
+  "after": 0
+ },
+ {
+  "id": "p4-panels",
+  "width": 390,
+  "before": 24,
+  "after": 16
+ },
+ {
+  "id": "p4-panels",
+  "width": 744,
+  "before": 24,
+  "after": 24
+ },
+ {
+  "id": "p5-code",
+  "width": 390,
+  "before": 24,
+  "after": 16
+ },
+ {
+  "id": "p5-code",
+  "width": 744,
+  "before": 24,
+  "after": 24
+ },
+ {
+  "id": "p5-drawer",
+  "width": 390,
+  "before": 24,
+  "after": 16
+ },
+ {
+  "id": "p5-drawer",
+  "width": 744,
+  "before": 24,
+  "after": 24
+ },
+ {
+  "id": "p6-photo",
+  "width": 390,
+  "before": 24,
+  "after": 16
+ },
+ {
+  "id": "p6-photo",
+  "width": 744,
+  "before": 24,
+  "after": 24
+ },
+ {
+  "id": "p7-cover",
+  "width": 390,
+  "before": [
+   48,
+   64
+  ],
+  "after": [
+   48,
+   48
+  ]
+ },
+ {
+  "id": "p7-cover",
+  "width": 744,
+  "before": [
+   48,
+   64
+  ],
+  "after": [
+   64,
+   64
+  ]
+ },
+ {
+  "id": "p7-cover",
+  "width": 1440,
+  "before": [
+   48,
+   64
+  ],
+  "after": [
+   64,
+   64
+  ]
+ },
+ {
+  "id": "p8-group",
+  "width": 390,
+  "before": 48,
+  "after": 48
+ },
+ {
+  "id": "p8-group",
+  "width": 744,
+  "before": 48,
+  "after": 64
+ },
+ {
+  "id": "p8-group",
+  "width": 1440,
+  "before": 48,
+  "after": 64
+ },
+ {
+  "id": "p9-next",
+  "width": 390,
+  "before": 24,
+  "after": 32
+ },
+ {
+  "id": "p9-next",
+  "width": 744,
+  "before": 24,
+  "after": 32
+ },
+ {
+  "id": "p9-next",
+  "width": 1440,
+  "before": 24,
+  "after": 32
+ }
+]

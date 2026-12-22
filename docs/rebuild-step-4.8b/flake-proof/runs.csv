@@ -1,0 +1,31 @@
+check,code,late_ms,run,exit,result
+keyboard,old,300,1,1,keyboard: 30 passed, 2 failed
+keyboard,old,300,2,1,keyboard: 31 passed, 1 failed
+keyboard,old,300,3,1,keyboard: 31 passed, 1 failed
+keyboard,old,300,4,1,keyboard: 30 passed, 2 failed
+keyboard,old,300,5,1,keyboard: 30 passed, 2 failed
+keyboard,new,300,1,0,keyboard: 34 passed, 0 failed
+keyboard,new,300,2,0,keyboard: 34 passed, 0 failed
+keyboard,new,300,3,0,keyboard: 34 passed, 0 failed
+keyboard,new,300,4,0,keyboard: 34 passed, 0 failed
+keyboard,new,300,5,0,keyboard: 34 passed, 0 failed
+chrome,old,300,1,1,navbar and dock: 84 passed, 5 failed
+chrome,old,300,2,1,navbar and dock: 85 passed, 4 failed
+chrome,old,300,3,1,navbar and dock: 85 passed, 4 failed
+chrome,old,300,4,1,navbar and dock: 84 passed, 5 failed
+chrome,old,300,5,1,navbar and dock: 85 passed, 4 failed
+chrome,new,300,1,0,navbar and dock: 89 passed, 0 failed
+chrome,new,300,2,0,navbar and dock: 89 passed, 0 failed
+chrome,new,300,3,0,navbar and dock: 89 passed, 0 failed
+chrome,new,300,4,0,navbar and dock: 89 passed, 0 failed
+chrome,new,300,5,0,navbar and dock: 89 passed, 0 failed
+keyboard,new,-1,1,0,keyboard: 34 passed, 0 failed
+keyboard,new,-1,2,0,keyboard: 34 passed, 0 failed
+keyboard,new,-1,3,0,keyboard: 34 passed, 0 failed
+keyboard,new,-1,4,0,keyboard: 34 passed, 0 failed
+keyboard,new,-1,5,0,keyboard: 34 passed, 0 failed
+chrome,new,-1,1,0,navbar and dock: 89 passed, 0 failed
+chrome,new,-1,2,0,navbar and dock: 89 passed, 0 failed
+chrome,new,-1,3,0,navbar and dock: 89 passed, 0 failed
+chrome,new,-1,4,0,navbar and dock: 89 passed, 0 failed
+chrome,new,-1,5,0,navbar and dock: 89 passed, 0 failed

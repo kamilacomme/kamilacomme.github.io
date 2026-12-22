@@ -1,5 +1,7 @@
 # Typography roles of the case pages
 
+> **22-12:** the tests `tests/case/*` named below checked the old case pages and were removed with them (step 4.9в, decision of Kamila). The rules stay. The new pages are checked by `scripts/cases/tools/`.
+
 Every visible text on a case page (`/cases/<id>/`, `/en/cases/<id>/`) has one role from this table. A new block first gets its role here, then its CSS.
 One size and one role means one line height. The table is enforced by `tests/case/roles-check.cjs` (table and dictionary: `tests/case/typography-roles.cjs`).
 Sizes are desktop / tablet / phone (profile in `<html data-kc-profile>`). Ink = `--text-default` (#222022), Muted = `--text-muted` (#5c575c).

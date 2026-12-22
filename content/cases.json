@@ -1,13 +1,5 @@
 {
   "schemaVersion": 1,
-  "dock": {
-    "projectsLink": false,
-    "projectsHref": {
-      "fr": "",
-      "en": ""
-    },
-    "navMode": "hide"
-  },
   "cases": [
     {
       "id": "_foundation",
@@ -29,82 +21,54 @@
       "id": "jane",
       "purpose": "Case study “Trouve ta Jane”. Draft: content is filled in the content chat; noindex until Kamila decides to publish.",
       "file": "cases/jane.json",
+      "builder": "scripts/cases",
       "status": "publish",
       "robots": "index, follow",
       "caseNext": {
         "id": "trouve-ta-jane",
-        "image": "assets/cases/jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp",
         "locales": {
           "fr": {
-            "title": "Trouve ta Jane",
-            "description": "Une marque et un sac, imaginés de zéro avec l’IA générative : logo, identité et visuels.",
             "tags": [
               "IA générative",
               "Direction artistique",
               "Identité de marque"
-            ],
-            "label": "Voir le projet Trouve ta Jane"
+            ]
           },
           "en": {
-            "title": "Trouve ta Jane",
-            "description": "A brand and a bag, imagined from scratch with generative AI: logo, identity and visuals.",
             "tags": [
               "Generative AI",
               "Art direction",
               "Brand identity"
-            ],
-            "label": "View the Trouve ta Jane project"
+            ]
           }
-        },
-        "video": {
-          "webm": "assets/cases/jane/jane-hero-wide.webm",
-          "mp4": "assets/cases/jane/jane-hero-wide.mp4"
         }
       }
-    },
-    {
-      "id": "example",
-      "purpose": "Example page with every case block on real frames, for block prototypes. Draft: not linked from the site, not in the project list, noindex.",
-      "file": "cases/example.json",
-      "layout": "dock",
-      "status": "draft",
-      "robots": "noindex, nofollow"
     },
     {
       "id": "greenly",
       "purpose": "Case study “Workflow IA pour les présentations” (Greenly), sent to a recruiter. Draft: noindex, not linked from the site, not in the project list.",
       "file": "cases/greenly.json",
+      "builder": "scripts/cases",
       "layout": "split",
       "status": "publish",
       "robots": "index, follow",
       "caseNext": {
         "id": "greenly",
-        "image": "assets/cases/greenly/greenly-reveal-photo-cover-horizontal-1024.webp",
         "locales": {
           "fr": {
-            "title": "Workflow Claude",
-            "description": "Un workflow Claude documenté pour refondre ou créer des présentations Google Slides.",
             "tags": [
               "Claude",
               "Design system",
               "Google Slides"
-            ],
-            "label": "Voir le projet Workflow Claude"
+            ]
           },
           "en": {
-            "title": "Workflow Claude",
-            "description": "A documented Claude workflow to redesign or build Google Slides presentations.",
             "tags": [
               "Claude",
               "Design system",
               "Google Slides"
-            ],
-            "label": "View the Workflow Claude project"
+            ]
           }
-        },
-        "video": {
-          "webm": "assets/cases/greenly/greenly-card.webm",
-          "mp4": "assets/cases/greenly/greenly-card.mp4"
         }
       }
     },
@@ -112,37 +76,27 @@
       "id": "motion",
       "purpose": "Case page “Motion design”: a selection of animations. French and English (English added in task 26). Task 21; published in task 27.",
       "file": "cases/motion.json",
+      "builder": "scripts/cases",
       "layout": "split",
       "status": "publish",
       "robots": "index, follow",
       "caseNext": {
         "id": "motion",
-        "image": "assets/cases/motion/motion-reveal-photo-inside-out-horizontal-1024.webp",
         "locales": {
           "fr": {
-            "title": "Motion design",
-            "description": "Animations narratives, mobiles et web, illustration animée et promos courtes, sous After Effects.",
             "tags": [
               "After Effects",
               "Animation d'interface",
               "Animation web"
-            ],
-            "label": "Voir le projet Motion design"
+            ]
           },
           "en": {
-            "title": "Motion design",
-            "description": "Narrative, mobile and web animation, animated illustration and short promos, made in After Effects.",
             "tags": [
               "After Effects",
               "Interface animation",
               "Web animation"
-            ],
-            "label": "View the Motion design project"
+            ]
           }
-        },
-        "video": {
-          "webm": "assets/cases/motion/motion-card-loop.webm",
-          "mp4": "assets/cases/motion/motion-card-loop.mp4"
         }
       }
     }

@@ -4,8 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { layoutOf, loadCaseCardTags, loadCases, loadDock, loadProjects, nextErrors } from './case-data.mjs';
-import { renderCaseContent } from './case-render.mjs';
+import { loadCaseCardTags, loadCases } from './case-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -336,18 +335,14 @@ async function buildPage(templatePath, cardSlots, locale, layoutKind) {
   return `${html.trimEnd()}\n`;
 }
 
-// Case-study pages: shared Navbar, Footer and language link around a page-owned <main>.
-// They never load the homepage controller; see scripts/static-page/static-page.js.
-const casesData = { cases: await loadCases() };
-const dockSetting = await loadDock();
-const hasLocale = ({ data }, locale) => !Array.isArray(data?.locales) || data.locales.includes(locale);
+// The technical foundation page (content/cases.json, `_foundation`): shared Navbar, Footer and language link around an empty grid.
+// The case pages themselves are built by scripts/cases/build.mjs (step 4.9в, 22-12: the old case builder is gone; it is in the git history).
+// The page never loads the homepage controller; see scripts/static-page/static-page.js.
+const caseRecords = await loadCases();
 const caseRoute = (id, locale) => `${locale === 'fr' ? '' : '/en'}/cases/${id}/`;
 
-async function buildCasePage({ record, data }, locale) {
-  // Case files keep their page text in meta {pageTitle, title}; the foundation route keeps it in the index.
-  const text = data
-    ? { pageTitle: data.meta.pageTitle[locale] || data.meta.pageTitle.en, title: data.meta.title[locale] || data.meta.title.en }
-    : record.locales[locale];
+async function buildFoundationPage(record, locale) {
+  const text = record.locales[locale];
   if (!text?.title || !text?.pageTitle) throw new Error(`Case ${record.id} is missing ${locale} text`);
   let html = await readFile(path.join(root, 'templates/case.html'), 'utf8');
   const homeRoute = locale === 'fr' ? '/' : '/en/';
@@ -373,11 +368,6 @@ async function buildCasePage({ record, data }, locale) {
   const languageSwitch = (await readFile(path.join(root, 'templates/partials/language-switch.html'), 'utf8')).trimEnd();
   html = html.replace('{{languageSwitch}}', () => languageSwitch);
   const other = locale === 'fr' ? 'en' : 'fr';
-  // Canonical, hreflang and og:locale of case pages built from a case file (the foundation route stays byte-identical).
-  const site = 'https://kamilacomme.github.io';
-  html = html.replace('{{seoLinks}}', () => data
-    ? `\n<meta property="og:locale" content="${locale === 'fr' ? 'fr_FR' : 'en_US'}">\n<link rel="canonical" href="${site}${caseRoute(record.id, locale)}">\n<link rel="alternate" hreflang="fr" href="${site}${caseRoute(record.id, 'fr')}">\n<link rel="alternate" hreflang="en" href="${site}${caseRoute(record.id, 'en')}">`
-    : '');
   const fields = {
     pageLocale: locale,
     pageTitle: text.pageTitle,
@@ -388,67 +378,10 @@ async function buildCasePage({ record, data }, locale) {
     languageSwitchLocale: other,
     languageSwitchText: other.toUpperCase(),
   };
-  // The layout setting is on <html> (data-kc-layout) so the stylesheets and scripts can read it; the foundation route has none.
-  html = html.replace('{{htmlAttrs}}', data ? ` data-kc-layout="${layoutOf(record)}"` : '');
   for (const [key, value] of Object.entries(fields)) html = html.replaceAll(`{{${key}}}`, escapeAttribute(value));
-  // Pages built from a case file add the case tokens; the foundation route stays byte-identical.
-  const has = type => !!data?.chapters.some(c => c.blocks.some(block => block.type === type));
-  // Styles and behaviour of the reusable blocks (slider, accordion, side window) only where a block that uses them is
-  // on the page.
-  // The prompt-anatomy block (task 11) only needs the side window; its stylesheet and script are its own (case-prompt, anatomy).
-  const hasSlider = !!data?.chapters.some(c => c.blocks.some(block => block.type === 'image-pair' && block.slider));
-  const modules = has('ai-episode') ? ['compare', 'accordion', 'drawer'] : has('prompt-anatomy') ? ['drawer'] : hasSlider ? ['compare'] : [];
-  const promptModule = has('prompt-anatomy') || has('quote') ? ['prompt'] : [];
-  const lead = has('lead') || has('quote') ? ['lead'] : [];
-  const dockModule = has('chapter-menu') ? ['dock'] : [];
-  // Layout of the page (content/cases.json, `layout`): "split" adds the fixed column and the AI tabs; "dock" is the page with the bottom dock only.
-  const layout = data ? layoutOf(record) : null;
-  const splitModule = layout === 'split' ? ['split'] : [];
-  const nextModule = data?.next ? ['next'] : [];
-  // The video block (task 21) has a stylesheet of its own; its script only runs the silent loops.
-  const videoModule = has('video') ? ['video'] : [];
-  const hasLoop = !!data?.chapters.some(c => c.blocks.some(block => block.type === 'video' && block.mode === 'loop'));
-  // The Greenly case (2026-12-04) is mostly text: chapter numbers, an outline on its white slides and the end of the scroll have a stylesheet of its own.
-  const caseModule = data?.id === 'greenly' ? ['greenly'] : [];
-  // The conclusion blocks (task 29) have a stylesheet of their own, only where one of them is on the page.
-  const conclusions = ['columns-3', 'title-table', 'numbered-rows', 'two-columns', 'cards-photo', 'track', 'stat-bars', 'stat-grid'].some(has) ? ['conclusions'] : [];
-  html = html.replace('{{caseStyles}}', () => data
-    ? '\n<link rel="stylesheet" href="/styles/case-tokens.css">\n<link rel="stylesheet" href="/styles/case-content.css">\n<link rel="stylesheet" href="/styles/case-blocks.css">'
-      + [...modules, ...promptModule, ...lead, ...dockModule, ...conclusions, ...videoModule, ...nextModule, ...splitModule, ...caseModule].map(name => `\n<link rel="stylesheet" href="/styles/case-${name}.css">`).join('') : '');
-  // Behavior scripts only where their block is on the page.
-  const scripts = [...(has('hero-reveal') || data?.next ? ['hero'] : []), ...(has('carousel') || (has('ai-episode') && layout !== 'split') ? ['carousel'] : []), ...modules, ...(has('prompt-anatomy') ? ['anatomy'] : []), ...(data?.chapters?.some(ch => ch.blocks.some(b => b.type === 'track' && b.grid)) ? ['track'] : []), ...lead, ...dockModule,
-    ...(hasLoop ? ['video'] : []),
-    ...(layout === 'split' ? ['side', ...(has('ai-episode') ? ['ai-tabs'] : [])] : [])];
-  html = html.replace('{{caseScripts}}', () => scripts.map(name => `\n<script src="/scripts/case/${name}.js"></script>`).join(''));
-  // The grid container for case content. The foundation route shows its column tracks.
-  const grid = record.preview
-    ? `<div class="kc-case-grid kc-case-grid--preview" data-kc-case-grid>${'<span aria-hidden="true"></span>'.repeat(12)}</div>`
-    : '<div class="kc-case-grid" data-kc-case-grid></div>';
-  let manifest = {};
-  if (data) try { manifest = JSON.parse(await readFile(path.join(root, 'assets/cases', data.id, 'images.json'), 'utf8')).images; } catch {}
-  // The chapter dock reuses the Navbar's "Me recruter" address and the language link of the page (task 28).
-  const dock = {
-    ...dockSetting,
-    hire: { href: (navbarPartial.match(/href="(mailto:[^"]+)"/) ?? [])[1], label: hireLabel },
-    // The dock shows the language it goes to, like the round switch (Kamila, 2026-12-04).
-    lang: { href: caseRoute(record.id, other), label: locale === 'fr' ? 'EN — Switch to English' : 'FR — Passer en français', text: other.toUpperCase(), locale: other },
-  };
-  if (!dock.hire.href) throw new Error('The Navbar partial has no mailto link for the chapter dock');
-  // The "keep exploring" cards: the two projects named by `next`, their title, tags, link, accessible name and photo from content/projects.json.
-  const projects = data?.next ? await loadProjects() : [];
-  if (data?.next) { const bad = nextErrors(data, projects); if (bad.length) throw new Error(bad.join('\n')); }
-  // The accessible name of a card starts with the visible name (WCAG 2.5.3): "Voir le projet" + the card's own title, e.g. "Voir le projet Napoli caffè".
-  const cardLabel = (label, projectTitle, cardTitle) => label.includes(cardTitle) ? label : (label.endsWith(projectTitle) ? label.slice(0, -projectTitle.length) + cardTitle : `${label} ${cardTitle}`);
-  const nextProjects = (data?.next ?? []).map(id => {
-    const project = projects.find(item => item.id === id);
-    const text = project.locales[locale];
-    const card = text.caseNext;
-    // A case page of the site (a project without a place on the homepage, `caseNext` in content/cases.json) opens in the same tab.
-    return { id, title: card.title, description: card.description, tags: card.tags, internal: project.internal === true && !project.nextUrl, href: project.nextUrl ?? (project.internal ? caseRoute(project.caseId, locale) : project.url), label: cardLabel(text.accessibility.card, text.title, card.title), video: project.nextVideo, image: project.image ?? project.presentations.mobile.media.find(item => item.element === 'img').src };
-  });
-  const rendered = data ? renderCaseContent(data, locale, { escapeText, escapeAttribute, manifest, dock, layout, nextProjects }) : null;
-  const header = rendered?.ownsTitle ? '' : `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`;
-  const content = `${header}${rendered ? rendered.html : grid}`;
+  // The page shows the column tracks of the grid.
+  const content = `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`
+    + `<div class="kc-case-grid kc-case-grid--preview" data-kc-case-grid>${'<span aria-hidden="true"></span>'.repeat(12)}</div>`;
   html = html.replace('{{caseContent}}', () => content);
   if (/\{\{[^}]+\}\}/.test(html)) throw new Error(`Unfilled template token in case ${record.id}/${locale}`);
   // Shared copy (Navbar, Footer, dialogs) uses the same localization path as the homepage.
@@ -467,11 +400,10 @@ for (const locale of requestedLocales) {
   validateGeneratedHTML({ pageHTML: page, desktopHTML: desktop, locale, canonicalOrder, css: layeredTicketCSS });
   await writeFile(path.join(folder, 'index.html'), page);
   await writeFile(path.join(folder, 'desktop-project-embedded.html'), desktop);
-  for (const entry of casesData.cases) {
-    if (!hasLocale(entry, locale)) continue; // a French-only case (`locales: ["fr"]`) has no page in the other language: its address answers with the 404
-    const caseFolder = path.join(folder, 'cases', entry.record.id);
+  for (const record of caseRecords) {
+    const caseFolder = path.join(folder, 'cases', record.id);
     await mkdir(caseFolder, { recursive: true });
-    await writeFile(path.join(caseFolder, 'index.html'), await buildCasePage(entry, locale));
+    await writeFile(path.join(caseFolder, 'index.html'), await buildFoundationPage(record, locale));
   }
 }
 const notFound = await buildPage(path.join(root, 'templates/404.html'), {}, 'fr', '404');
@@ -480,7 +412,7 @@ if (checkOnly) {
   const outputs = requestedLocales.flatMap(locale => {
     const folder = locale === 'fr' ? '' : 'en/';
     return [`${folder}index.html`, `${folder}desktop-project-embedded.html`,
-      ...casesData.cases.filter(entry => hasLocale(entry, locale)).map(({ record }) => `${folder}cases/${record.id}/index.html`)];
+      ...caseRecords.map(record => `${folder}cases/${record.id}/index.html`)];
   });
   outputs.push('404.html');
   for (const relative of outputs) {

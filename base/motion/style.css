@@ -1,0 +1,107 @@
+/* Motion of every page (step 4.7; variant D, accepted by Kamila 13-12; lab a74be87, lab-motion.js). One rule of the base for
+   the three cases: a block names a way of moving in its markup (data-motion, written by its render.mjs: by the type of the
+   block, or by the word «accent» of the data for a single photo or list), and base/motion/behavior.js decides when.
+   Only opacity, translate, scale and clip-path change: the layout never moves (CLS 0). Every duration, curve, scale and shift
+   is a token (role motion-*). The hidden state exists only while the script holds an element back (data-motion-wait), only
+   on a screen and only without «reduce motion»: without scripts, with «reduce motion» and in print everything is seen at once.
+   The delay of an element in its block: its number (--motion-order, written by the script) × the step of the block (the
+   style.css of the block). The ways:
+   sequence  appears from 16 below (motion-shift), one after another;
+   mask      opens from left to right (clip-path);
+   settle    the photo comes back to its size from 1.15 inside its frame (data-motion on the frame .kc-frame-clip);
+   fill      the bar of stat-bars fills from the left;
+   pop       the tile of stat-grid comes up from 32 below, from 0.95, with a small overshoot;
+   follow    the words of the large text follow the scroll in both directions (the script writes --motion-follow per word);
+   track     the stages of a track follow the scroll in both directions (step 4.7в, as on the site now): a stage not reached yet has an
+             empty dot, a grey line and its title and text at motion-track-dim (0.82); reached, it takes its real look (only while the script drives the block: data-motion-live) (a done stage:
+             full dot, its line drawn dark from the dot onwards by the share --motion-track the script writes), in motion-track-state.
+   zoom      only with a mouse: the photo grows 1.05 under the pointer (data-motion-zoom on the frame .kc-frame-clip).
+   cursor    only with a mouse or a trackpad: a white circle (media-cursor, 80) with its label follows the pointer over the cover
+             («Scroll») and over a card «Continuer» («Voir» / «View»), down and right of the arrow by gap-tight + gap-inner (12);
+             it fades in and out in motion-cursor (120 ms), at once with «reduce motion». The script makes it (behavior.js, 4);
+             it is a picture only (aria-hidden, no pointer events), under the navbar and the dock (no layer of its own). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion="sequence"] {
+    transition-property: opacity, translate;
+    transition-duration: var(--motion-sequence);
+    transition-timing-function: var(--motion-ease-out);
+  }
+  [data-motion="sequence"][data-motion-wait] { opacity: 0; translate: 0 var(--motion-shift); }
+
+  [data-motion="mask"] {
+    clip-path: var(--motion-mask-to);
+    transition-property: clip-path;
+    transition-duration: var(--motion-mask);
+    transition-timing-function: var(--motion-ease-in-out);
+  }
+  [data-motion="mask"][data-motion-wait] { clip-path: var(--motion-mask-from); }
+
+  [data-motion="settle"] .kc-frame { transition: scale var(--motion-settle) var(--motion-ease-out); }
+  [data-motion="settle"][data-motion-wait] .kc-frame { scale: var(--motion-settle-scale); }
+
+  [data-motion="fill"] .kc-bar-fill {
+    transform-origin: left center;
+    transition-property: scale;
+    transition-duration: var(--motion-fill);
+    transition-timing-function: var(--motion-ease-in-out);
+  }
+  [data-motion="fill"][data-motion-wait] .kc-bar-fill { scale: var(--motion-fill-from); }
+
+  [data-motion="pop"] {
+    transition-property: opacity, translate, scale;
+    transition-duration: var(--motion-pop-fade), var(--motion-pop), var(--motion-pop);
+    transition-timing-function: var(--motion-ease-fade), var(--motion-ease-pop), var(--motion-ease-pop);
+  }
+  [data-motion="pop"][data-motion-wait] { opacity: 0; translate: 0 var(--motion-pop-shift); scale: var(--motion-pop-scale); }
+
+  .kc-word { opacity: var(--motion-follow); }
+
+  [data-motion="track"][data-motion-live] .kc-stage-dot { transition: background-color var(--motion-track-state); }
+  [data-motion="track"][data-motion-live] .kc-stage:not([data-motion-on]) .kc-stage-dot { background: none; }
+  [data-motion="track"][data-motion-live] :is(.kc-stage-title, .kc-stage-text) { transition: opacity var(--motion-track-state); }
+  [data-motion="track"][data-motion-live] .kc-stage:not([data-motion-on]) :is(.kc-stage-title, .kc-stage-text) { opacity: var(--motion-track-dim); }
+  [data-motion="track"][data-motion-live] .kc-stage--done .kc-stage-line {
+    background: linear-gradient(var(--line-active) calc(var(--motion-track) * var(--media-fill)), var(--line-subtle) calc(var(--motion-track) * var(--media-fill)));
+  }
+  @media (min-width: bp(two-col)) {
+    [data-motion="track"][data-motion-live] .kc-stage--done .kc-stage-line {
+      background: linear-gradient(to right, var(--line-active) calc(var(--motion-track) * var(--media-fill)), var(--line-subtle) calc(var(--motion-track) * var(--media-fill)));
+    }
+  }
+
+  /* shown at once, without a transition: an element jumped over (Sommaire), one that gets the keyboard focus, or one already
+     on the screen when the page came back to a scrolled position */
+  [data-motion][data-motion-now], [data-motion][data-motion-now] .kc-frame, [data-motion][data-motion-now] .kc-bar-fill { transition: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-motion-zoom] .kc-frame { transition: scale var(--motion-zoom) var(--motion-ease-hover); }
+  [data-motion-zoom]:hover .kc-frame { scale: var(--motion-zoom-scale); }
+}
+
+/* The round cursor (step 4.7в; lab a74be87, styles/case-blocks.css .kc-case-cursor): made by behavior.js only for a mouse or a trackpad. */
+.kc-cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--media-cursor);
+  block-size: var(--media-cursor);
+  margin: calc(var(--gap-tight) + var(--gap-inner)) 0 0 calc(var(--gap-tight) + var(--gap-inner));
+  padding: 0 var(--gap-inner-x);
+  border-radius: var(--radius-round);
+  background: var(--surface-plate);
+  color: var(--text-default);
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: var(--type-label-case);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--motion-cursor) linear;
+}
+.kc-cursor:not([data-on]) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .kc-cursor { transition: none; } }

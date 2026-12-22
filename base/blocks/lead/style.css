@@ -1,0 +1,12 @@
+/* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role display 56 / 48 / 32
+   (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 400 italic, key words 700 upright.
+   As in the lab: no balanced lines and no trim of the line box (the distance above is measured from the line, like the quote). */
+.kc-lead {
+  grid-column: var(--grid-lane-media);
+  margin: 0;
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  text-transform: var(--type-display-case);
+  color: var(--text-default);
+}
+.kc-lead-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }

@@ -1,0 +1,346 @@
+{
+ "tool": "Event Timing in Chrome (Playwright)",
+ "note": "lab figures, not data of real visitors",
+ "results": [
+  {
+   "page": "new FR",
+   "profile": "phone",
+   "medianInp": 88,
+   "runs": [
+    {
+     "inp": 168,
+     "slowerThan16ms": 10,
+     "worst": {
+      "episode tab": 168,
+      "before/after": 72,
+      "Prompt": 112,
+      "dock": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 72,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 32,
+      "before/after": 72,
+      "Prompt": 72,
+      "dock": 16
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 88,
+     "slowerThan16ms": 8,
+     "worst": {
+      "episode tab": 88,
+      "before/after": 56,
+      "Prompt": 80,
+      "dock": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "page": "new FR",
+   "profile": "computer",
+   "medianInp": 72,
+   "runs": [
+    {
+     "inp": 72,
+     "slowerThan16ms": 5,
+     "worst": {
+      "episode tab": 72,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 5,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 72,
+     "slowerThan16ms": 5,
+     "worst": {
+      "episode tab": 72,
+      "Prompt": 24
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "page": "new EN",
+   "profile": "phone",
+   "medianInp": 80,
+   "runs": [
+    {
+     "inp": 72,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 24,
+      "before/after": 56,
+      "Prompt": 72,
+      "dock": 16
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 80,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 32,
+      "before/after": 48,
+      "Prompt": 80,
+      "dock": 16
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 80,
+     "slowerThan16ms": 9,
+     "worst": {
+      "episode tab": 24,
+      "before/after": 64,
+      "Prompt": 80,
+      "dock": 16
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "before/after": [
+       1,
+       1
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  },
+  {
+   "page": "new EN",
+   "profile": "computer",
+   "medianInp": 64,
+   "runs": [
+    {
+     "inp": 64,
+     "slowerThan16ms": 5,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 4,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    },
+    {
+     "inp": 64,
+     "slowerThan16ms": 4,
+     "worst": {
+      "episode tab": 64,
+      "Prompt": 48
+     },
+     "acted": {
+      "episode tab": [
+       4,
+       4
+      ],
+      "Prompt": [
+       2,
+       2
+      ],
+      "dock": [
+       1,
+       1
+      ]
+     },
+     "missed": []
+    }
+   ]
+  }
+ ]
+}

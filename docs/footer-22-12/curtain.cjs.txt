@@ -1,0 +1,9 @@
+// the curtain: not asked for at the top of the page; waves with motion on, still with «reduce motion»; black without the network; weight
+const {chromium}=require('playwright');const c=require('crypto');setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},60000);
+(async()=>{const b=await chromium.launch({channel:'chrome'});let bad=0;await Promise.all([['on','no-preference'],['reduce','reduce'],['offline','no-preference']].map(async([n,rm])=>{const x=await b.newContext({viewport:{width:1440,height:900},reducedMotion:rm});if(n=='offline')await x.route('https://esm.sh/**',r=>r.abort());const p=await x.newPage();const q=[],er=[];let kb=0;p.on('response',async r=>{if(/esm\.sh|media\/footer/.test(r.url())){q.push(r.url());const s=await r.request().sizes().catch(()=>0);kb+=(s.responseBodySize||0)/1024}});p.on('pageerror',e=>er.push(''+e));
+await p.goto('http://localhost:8000/cases/jane/');await p.waitForTimeout(1500);const top=q.length;
+for(let i=0;i<5;i++){await p.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await p.waitForTimeout(500)}
+const snap=async()=>c.createHash('md5').update(await p.screenshot({clip:{x:700,y:300,width:700,height:400}})).digest('hex');
+if(n!='on')await p.waitForTimeout(6000);const a=await snap();await p.waitForTimeout(700);const d=await snap();
+const bg=await p.evaluate(()=>getComputedStyle(document.querySelector('.kc-footer')).backgroundColor);
+const ok=top===0&&!er.length&&bg==='rgb(0, 0, 0)'&&(n=='on'?a!==d:a===d);if(!ok)bad++;console.log(n,ok?'ok':'BAD',{atTop:top,requests:q.length,kb:Math.round(kb),moves:a!==d,er})}));process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(3)});

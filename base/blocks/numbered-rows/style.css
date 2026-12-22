@@ -1,0 +1,24 @@
+/* Numbered rows (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the text lane; «1. » before the title
+   (a counter of the base), title item-title 16/22 600, title → text gap-title, text body 14/21 text-muted, row ↔ row gap-list;
+   the same on every screen, no lines. */
+.kc-rows { grid-column: var(--grid-lane-text); margin: 0; padding: 0; list-style: none; counter-reset: kc-row; }
+.kc-rows-item { counter-increment: kc-row; }
+.kc-rows-item + .kc-rows-item { margin-top: var(--gap-list); }
+.kc-rows-title {
+  margin: 0;
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+  color: var(--text-default);
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.kc-rows-title::before { content: counter(kc-row) ". "; }
+.kc-rows-text {
+  margin: var(--gap-title) 0 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  color: var(--text-muted);
+  text-box: trim-both cap alphabetic;
+}

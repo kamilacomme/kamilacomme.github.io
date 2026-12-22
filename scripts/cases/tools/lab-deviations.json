@@ -1,0 +1,61 @@
+{
+ "_note": "Differences from the lab that Kamila approved (13-12, answers to step 4.1). The check treats exactly these as allowed; an entry that no longer occurs is an error (stale). Everything else is a difference.",
+ "jane": {
+  "fr": {
+   "jsonOnly": [
+    "Rôle",
+    "Logo, direction artistique, design produit"
+   ],
+   "labOnly": [
+    "Livrables",
+    "Logo, palette, sac, campagne, packaging"
+   ]
+  },
+  "en": {
+   "jsonOnly": [
+    "Role",
+    "Logo, art direction, product design"
+   ],
+   "labOnly": [
+    "Deliverables",
+    "Logo, palette, bag, campaign, packaging"
+   ]
+  }
+ },
+ "greenly": {
+  "fr": {
+   "jsonOnly": [
+    "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
+    "Outils",
+    "Claude Design, Google Slides, Apps Script, Notion"
+   ],
+   "labOnly": [
+    "Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.",
+    "Livrables",
+    "Workflow Claude, règles, blocs de mise en page, mode d’emploi"
+   ]
+  },
+  "en": {
+   "jsonOnly": [
+    "A documented process to rework or create a presentation, with human review.",
+    "Tools",
+    "Claude Design, Google Slides, Apps Script, Notion"
+   ],
+   "labOnly": [
+    "Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits.",
+    "Deliverables",
+    "Claude workflow, written rules, layout blocks, user guide"
+   ]
+  }
+ },
+ "motion": {
+  "fr": {
+   "jsonOnly": [],
+   "labOnly": []
+  },
+  "en": {
+   "jsonOnly": [],
+   "labOnly": []
+  }
+ }
+}

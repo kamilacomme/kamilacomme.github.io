@@ -1,0 +1,991 @@
+[
+ {
+  "file": "w-jane-fr-390-generer-une-belle.jpg",
+  "key": "jane fr 390",
+  "text": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode en quatre étapes.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode",
+     "en quatre étapes."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode en quatre",
+     "étapes."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode en",
+     "quatre étapes."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-jane-fr-1440-make-the-physical.jpg",
+  "key": "jane fr 1440",
+  "text": "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 3,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock-",
+     "contact zones."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock- contact",
+     "zones."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 3,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock-",
+     "contact zones."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-jane-en-1440-jane-is-a.jpg",
+  "key": "jane en 1440",
+  "text": "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept, the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make every decision: the art direction, the framing, the light, the choice of images and the final retouching.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept,",
+     "the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make",
+     "every decision: the art direction, the framing, the light, the choice of images",
+     "and the final retouching."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept,",
+     "the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make",
+     "every decision: the art direction, the framing, the light, the choice of images and the final",
+     "retouching."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Jane is a personal project that I led alone, from the first idea to the packaging: the brand concept,",
+     "the logo, the bag, the photo campaign and the box. I used generative AI as a tool, but I make",
+     "every decision: the art direction, the framing, the light, the choice of images and the",
+     "final retouching."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-jane-en-744-generating-a-good.jpg",
+  "key": "jane en 744",
+  "text": "Generating a good image is easy. Keeping the same art direction across a whole series is much harder, and it takes a method in four steps.",
+  "sets": {
+   "before": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Generating a good image is easy. Keeping the same art direction",
+     "across a whole series is much harder, and it takes a method",
+     "in four steps."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Generating a good image is easy. Keeping the same art direction",
+     "across a whole series is much harder, and it takes a method in four",
+     "steps."
+    ]
+   },
+   "minF": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Generating a good image is easy. Keeping the same art direction",
+     "across a whole series is much harder, and it takes a method in",
+     "four steps."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-greenly-fr-390-comment-je-peux.jpg",
+  "key": "greenly fr 390",
+  "text": "Comment je peux automatiser vos processus",
+  "sets": {
+   "before": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Comment je peux automatiser",
+     "vos processus"
+    ]
+   },
+   "now": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Comment je peux automatiser vos",
+     "processus"
+    ]
+   },
+   "minF": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Comment je peux automatiser",
+     "vos processus"
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-greenly-fr-390-jai-transforme-des.jpg",
+  "key": "greenly fr 390",
+  "text": "J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.",
+  "sets": {
+   "before": {
+    "lines": 9,
+    "lab": null,
+    "holes": 4,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai transformé",
+     "des années de Google",
+     "Slides hétérogènes",
+     "en un workflow Claude",
+     "documenté : règles",
+     "de marque, blocs de mise",
+     "en page réutilisables,",
+     "relecture humaine,",
+     "limites claires."
+    ]
+   },
+   "now": {
+    "lines": 9,
+    "lab": null,
+    "holes": 4,
+    "ragged": 1,
+    "hang": 2,
+    "hangShort": 4,
+    "widow": true,
+    "over": false,
+    "text": [
+     "J’ai transformé des",
+     "années de Google Slides",
+     "hétérogènes en un",
+     "workflow Claude",
+     "documenté : règles de",
+     "marque, blocs de mise en",
+     "page réutilisables,",
+     "relecture humaine, limites",
+     "claires."
+    ]
+   },
+   "minF": {
+    "lines": 9,
+    "lab": null,
+    "holes": 4,
+    "ragged": 1,
+    "hang": 2,
+    "hangShort": 4,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai transformé des",
+     "années de Google Slides",
+     "hétérogènes en un",
+     "workflow Claude",
+     "documenté : règles de",
+     "marque, blocs de mise en",
+     "page réutilisables,",
+     "relecture humaine,",
+     "limites claires."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-greenly-en-1440-i-turned-years.jpg",
+  "key": "greenly en 1440",
+  "text": "I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits.",
+  "sets": {
+   "before": {
+    "lines": 5,
+    "lab": null,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "I turned years of mismatched Google",
+     "Slides into one documented Claude",
+     "workflow : brand rules, reusable page-",
+     "layout blocks, human review",
+     "and clear limits."
+    ]
+   },
+   "now": {
+    "lines": 5,
+    "lab": null,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "I turned years of mismatched Google",
+     "Slides into one documented Claude",
+     "workflow : brand rules, reusable page-",
+     "layout blocks, human review and clear",
+     "limits."
+    ]
+   },
+   "minF": {
+    "lines": 5,
+    "lab": null,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "I turned years of mismatched Google",
+     "Slides into one documented Claude",
+     "workflow : brand rules, reusable page-",
+     "layout blocks, human review and",
+     "clear limits."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-greenly-en-1440-this-was-the.jpg",
+  "key": "greenly en 1440",
+  "text": "This was the project that closed my time as Brand Designer at Greenly (September 2024 – August 2026). I had 2 to 3 weeks to build a system that others, including non-designers, could take over: written rules, ready-to-use layout blocks and documented instructions for the whole team.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "This was the project that closed my time as Brand Designer at Greenly (September 2024 –",
+     "August 2026). I had 2 to 3 weeks to build a system that others, including non- designers, could",
+     "take over: written rules, ready- to- use layout blocks and documented instructions",
+     "for the whole team."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "This was the project that closed my time as Brand Designer at Greenly (September 2024 –",
+     "August 2026). I had 2 to 3 weeks to build a system that others, including non- designers, could",
+     "take over: written rules, ready- to- use layout blocks and documented instructions for the whole",
+     "team."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "This was the project that closed my time as Brand Designer at Greenly (September 2024 –",
+     "August 2026). I had 2 to 3 weeks to build a system that others, including non- designers, could",
+     "take over: written rules, ready- to- use layout blocks and documented instructions for the",
+     "whole team."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-motion-fr-1440-animations-narratives-mobiles.jpg",
+  "key": "motion fr 1440",
+  "text": "Animations narratives, mobiles et web, illustration animée et promos courtes.",
+  "sets": {
+   "before": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Animations narratives, mobiles et web, illustration animée",
+     "et promos courtes."
+    ]
+   },
+   "now": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Animations narratives, mobiles et web, illustration animée et promos",
+     "courtes."
+    ]
+   },
+   "minF": {
+    "lines": 2,
+    "lab": 2,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Animations narratives, mobiles et web, illustration animée et",
+     "promos courtes."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-motion-fr-1440-typographie-cinetique-de.jpg",
+  "key": "motion fr 1440",
+  "text": "Typographie cinétique de 40 secondes, dans le cadre d’un brief imposé de 7 heures : il fallait imaginer l’univers visuel, écrire le scénario, dessiner le logo et animer l’ensemble dans le temps imparti.",
+  "sets": {
+   "before": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Typographie cinétique de 40 secondes, dans le cadre d’un brief imposé de 7 heures : il fallait",
+     "imaginer l’univers visuel, écrire le scénario, dessiner le logo et animer l’ensemble dans",
+     "le temps imparti."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Typographie cinétique de 40 secondes, dans le cadre d’un brief imposé de 7 heures : il fallait",
+     "imaginer l’univers visuel, écrire le scénario, dessiner le logo et animer l’ensemble dans le temps",
+     "imparti."
+    ]
+   },
+   "minF": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Typographie cinétique de 40 secondes, dans le cadre d’un brief imposé de 7 heures : il fallait",
+     "imaginer l’univers visuel, écrire le scénario, dessiner le logo et animer l’ensemble dans le",
+     "temps imparti."
+    ]
+   }
+  }
+ },
+ {
+  "file": "w-motion-en-390-a-40second-kinetic.jpg",
+  "key": "motion en 390",
+  "text": "A 40-second kinetic typography piece, for a set 7-hour brief: I had to invent the visual world, write the script, draw the logo and animate everything within the time limit.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "A 40- second kinetic typography piece, for a set 7- hour",
+     "brief: I had to invent the visual world, write the script,",
+     "draw the logo and animate everything within",
+     "the time limit."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "A 40- second kinetic typography piece, for a set 7- hour",
+     "brief: I had to invent the visual world, write the script,",
+     "draw the logo and animate everything within the time",
+     "limit."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "A 40- second kinetic typography piece, for a set 7- hour",
+     "brief: I had to invent the visual world, write the script,",
+     "draw the logo and animate everything within the",
+     "time limit."
+    ]
+   }
+  }
+ },
+ {
+  "file": "h-greenly-en-744-the-presentation-comes.jpg",
+  "key": "greenly en 744",
+  "text": "The presentation comes out in Google Slides, with a correction script for the icons and the font weight.",
+  "sets": {
+   "before": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 1,
+    "ragged": 1,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "The presentation comes out in Google Slides, with",
+     "a correction script for the icons",
+     "and the font weight."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "The presentation comes out in Google Slides, with",
+     "a correction script for the icons and the font",
+     "weight."
+    ]
+   },
+   "minF": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 2,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "The presentation comes out in Google Slides, with",
+     "a correction script for the icons and the",
+     "font weight."
+    ]
+   }
+  }
+ },
+ {
+  "file": "h-jane-fr-390-generer-une-belle.jpg",
+  "key": "jane fr 390",
+  "text": "Générer une belle image, c’est facile. Garder la même direction artistique sur toute une série, c’est beaucoup plus dur, et ça demande une méthode en quatre étapes.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode",
+     "en quatre étapes."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode en quatre",
+     "étapes."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Générer une belle image, c’est facile. Garder la même",
+     "direction artistique sur toute une série, c’est beaucoup",
+     "plus dur, et ça demande une méthode en",
+     "quatre étapes."
+    ]
+   }
+  }
+ },
+ {
+  "file": "h-motion-en-390-two-square-loops.jpg",
+  "key": "motion en 390",
+  "text": "Two square loops: one product, one idea, understood within the first seconds. They run without sound, so they read at a glance in a feed or on a product page.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 1,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound,",
+     "so they read at a glance in a feed",
+     "or on a product page."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound, so",
+     "they read at a glance in a feed or on a product page."
+    ]
+   },
+   "minF": {
+    "lines": 3,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Two square loops: one product, one idea, understood",
+     "within the first seconds. They run without sound, so",
+     "they read at a glance in a feed or on a product page."
+    ]
+   }
+  }
+ },
+ {
+  "file": "h-jane-fr-390-une-serif-elegante.jpg",
+  "key": "jane fr 390",
+  "text": "Une serif élégante, un « ta » manuscrit et un interlettrage très serré. Le « ta » casse la rigueur de l’ensemble, évoque une liane qui s’enroule et annonce les anses du sac.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Une serif élégante, un « ta » manuscrit",
+     "et un interlettrage très serré. Le « ta » casse la rigueur",
+     "de l’ensemble, évoque une liane qui s’enroule",
+     "et annonce les anses du sac."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 2,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Une serif élégante, un « ta » manuscrit et un",
+     "interlettrage très serré. Le « ta » casse la rigueur de",
+     "l’ensemble, évoque une liane qui s’enroule et annonce",
+     "les anses du sac."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 2,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Une serif élégante, un « ta » manuscrit et un",
+     "interlettrage très serré. Le « ta » casse la rigueur de",
+     "l’ensemble, évoque une liane qui s’enroule et annonce",
+     "les anses du sac."
+    ]
+   }
+  }
+ },
+ {
+  "file": "h-greenly-fr-744-jai-transforme-des.jpg",
+  "key": "greenly fr 744",
+  "text": "J’ai transformé des années de Google Slides hétérogènes en un workflow Claude documenté : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.",
+  "sets": {
+   "before": {
+    "lines": 7,
+    "lab": null,
+    "holes": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai transformé des années",
+     "de Google Slides hétérogènes",
+     "en un workflow Claude",
+     "documenté : règles de marque,",
+     "blocs de mise en page",
+     "réutilisables, relecture humaine,",
+     "limites claires."
+    ]
+   },
+   "now": {
+    "lines": 6,
+    "lab": null,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 2,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai transformé des années de",
+     "Google Slides hétérogènes en un",
+     "workflow Claude documenté :",
+     "règles de marque, blocs de mise",
+     "en page réutilisables, relecture",
+     "humaine, limites claires."
+    ]
+   },
+   "minF": {
+    "lines": 6,
+    "lab": null,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 2,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai transformé des années de",
+     "Google Slides hétérogènes en un",
+     "workflow Claude documenté :",
+     "règles de marque, blocs de mise",
+     "en page réutilisables, relecture",
+     "humaine, limites claires."
+    ]
+   }
+  }
+ },
+ {
+  "file": "k-1-dun-support-fr-1440.jpg",
+  "key": "jane fr 1440",
+  "text": "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte), reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un support à l’autre.",
+  "sets": {
+   "before": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom",
+     "complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte),",
+     "reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable",
+     "d’un support à l’autre."
+    ]
+   },
+   "now": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom",
+     "complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte),",
+     "reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un",
+     "support à l’autre."
+    ]
+   },
+   "minF": {
+    "lines": 4,
+    "lab": 4,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Le logo porte trois idées : la nature, le lien et le mouvement. Il existe en trois versions, du nom",
+     "complet au symbole seul. La palette tient en quatre couleurs (olive, bordeaux, crème, basalte),",
+     "reprises sur le cuir, le papier de soie et la quincaillerie : la marque reste reconnaissable d’un",
+     "support à l’autre."
+    ]
+   }
+  }
+ },
+ {
+  "file": "k-2-se-porte-de-fr-1440.jpg",
+  "key": "jane fr 1440",
+  "text": "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de trois façons, à l’épaule, en bandoulière ou comme un sac à dos.",
+  "sets": {
+   "before": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu",
+     "un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte",
+     "de trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu",
+     "un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de",
+     "trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
+    ]
+   },
+   "minF": {
+    "lines": 3,
+    "lab": 3,
+    "holes": 0,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Les beaux sacs d’épaule fatiguent vite et les sacs à dos élégants sont rares. Du coup, j’ai voulu",
+     "un seul sac, élégant et confortable, pour toutes les occasions : il a quatre anses et se porte de",
+     "trois façons, à l’épaule, en bandoulière ou comme un sac à dos."
+    ]
+   }
+  }
+ }
+]

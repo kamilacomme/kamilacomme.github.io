@@ -1,0 +1,432 @@
+[
+ {
+  "file": "p4-1-rock-contact-fr-1440.jpg",
+  "key": "jane fr 1440",
+  "text": "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock‑contact zones.",
+  "sets": {
+   "was": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two",
+     "rock‑contact zones."
+    ]
+   },
+   "F4": {
+    "lines": 4,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Make the physical compression subtle",
+     "but unmistakable. The soft leather",
+     "yields only at the two rock-",
+     "contact zones."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p4-2-contre-plongee-fr-744.jpg",
+  "key": "jane fr 744",
+  "text": "Format 4:5, objectif 50 mm, légère contre‑plongée",
+  "sets": {
+   "was": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Format 4:5, objectif 50 mm,",
+     "légère contre‑plongée"
+    ]
+   },
+   "F4": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Format 4:5, objectif 50 mm, légère contre-",
+     "plongée"
+    ]
+   }
+  }
+ },
+ {
+  "file": "p4-3-page-layout-en-744.jpg",
+  "key": "greenly en 744",
+  "text": "I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page‑layout blocks, human review and clear limits.",
+  "sets": {
+   "was": {
+    "lines": 6,
+    "lab": null,
+    "ragged": 1,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "I turned years of mismatched",
+     "Google Slides into one",
+     "documented Claude workflow :",
+     "brand rules, reusable",
+     "page‑layout blocks, human",
+     "review and clear limits."
+    ]
+   },
+   "F4": {
+    "lines": 6,
+    "lab": null,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "I turned years of mismatched",
+     "Google Slides into one",
+     "documented Claude workflow :",
+     "brand rules, reusable page-",
+     "layout blocks, human review",
+     "and clear limits."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p4-4-personnage-logo-fr-390.jpg",
+  "key": "motion fr 390",
+  "text": "Animation de 27 secondes pour l’Atelier Gargantua, qui réunit cuisine et céramique à Paris. Le personnage‑logo, dessiné d’abord en croquis puis à la main, change d’accessoires selon les activités : atelier, bistrot, boutique. Storyboard, illustrations et animation, de ma main.",
+  "sets": {
+   "was": {
+    "lines": 6,
+    "lab": 6,
+    "ragged": 0,
+    "hang": 1,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Animation de 27 secondes pour l’Atelier Gargantua,",
+     "qui réunit cuisine et céramique à Paris.",
+     "Le personnage‑logo, dessiné d’abord en croquis puis",
+     "à la main, change d’accessoires selon les activités :",
+     "atelier, bistrot, boutique. Storyboard, illustrations",
+     "et animation, de ma main."
+    ]
+   },
+   "F4": {
+    "lines": 6,
+    "lab": 6,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Animation de 27 secondes pour l’Atelier Gargantua,",
+     "qui réunit cuisine et céramique à Paris. Le personnage-",
+     "logo, dessiné d’abord en croquis puis à la main,",
+     "change d’accessoires selon les activités : atelier,",
+     "bistrot, boutique. Storyboard, illustrations",
+     "et animation, de ma main."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p5-1-automatiser-fr-390.jpg",
+  "key": "greenly fr 390",
+  "text": "Comment je peux automatiser vos processus",
+  "sets": {
+   "F4": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Comment je peux",
+     "automatiser vos processus"
+    ]
+   },
+   "F45": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Comment je peux automatiser",
+     "vos processus"
+    ]
+   }
+  }
+ },
+ {
+  "file": "p5-2-best-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "Je choisis et je place les photos moi‑même, faute d’une solution qui ne consomme pas trop de tokens.",
+  "sets": {
+   "F4": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Je choisis et je place les photos moi‑même, faute",
+     "d’une solution qui ne consomme",
+     "pas trop de tokens."
+    ]
+   },
+   "F45": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Je choisis et je place les photos moi‑même, faute",
+     "d’une solution qui ne consomme pas trop",
+     "de tokens."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p5-3-best-en-1440.jpg",
+  "key": "greenly en 1440",
+  "text": "On comparison slides, the rows of both columns sit at the same level so the eye doesn’t jump.",
+  "sets": {
+   "F4": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "On comparison slides, the rows of both",
+     "columns sit at the same level",
+     "so the eye doesn’t jump."
+    ]
+   },
+   "F45": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "On comparison slides, the rows of both",
+     "columns sit at the same level so the eye",
+     "doesn’t jump."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p6-1-ce-que-j-ai-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "Ce qui manquait : le design system décrivait la marque, il ne disait pas assez comment composer une slide. C’est ce que j’ai dû écrire.",
+  "sets": {
+   "F45": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 1,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide.",
+     "C’est ce que j’ai dû écrire."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Ce qui manquait : le design system décrivait la marque, il ne disait",
+     "pas assez comment composer une slide. C’est ce que j’ai",
+     "dû écrire."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p6-2-hang-ne-fr-390.jpg",
+  "key": "greenly fr 390",
+  "text": "Prochaine itération (proposition) : dans Claude, définir pour chaque bloc ce qui est libre et ce qui ne l’est pas.",
+  "sets": {
+   "F45": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Prochaine itération (proposition) : dans Claude,",
+     "définir pour chaque bloc ce qui est libre",
+     "et ce qui ne l’est pas."
+    ]
+   },
+   "now": {
+    "lines": 3,
+    "lab": 3,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Prochaine itération (proposition) : dans Claude,",
+     "définir pour chaque bloc ce qui est libre et ce qui ne",
+     "l’est pas."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p6-3-hang-ne-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "J’ai testé en trois étapes pour voir où Claude était utile et où il ne suffisait pas.",
+  "sets": {
+   "F45": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai testé en trois étapes pour voir où Claude était utile",
+     "et où il ne suffisait pas."
+    ]
+   },
+   "now": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "J’ai testé en trois étapes pour voir où Claude était utile et où il ne",
+     "suffisait pas."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p6-4-hang-je-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "Voici ce que le workflow ne fait pas encore, et ce que je proposerais ensuite.",
+  "sets": {
+   "F45": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": true,
+    "over": false,
+    "text": [
+     "Voici ce que le workflow ne fait pas encore, et ce que je proposerais",
+     "ensuite."
+    ]
+   },
+   "now": {
+    "lines": 2,
+    "lab": 2,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Voici ce que le workflow ne fait pas encore, et ce que je",
+     "proposerais ensuite."
+    ]
+   }
+  }
+ },
+ {
+  "file": "p6-5-hang-je-fr-744.jpg",
+  "key": "greenly fr 744",
+  "text": "Voici une même slide avant et après passage dans le workflow. Le contenu ne change pas, mot pour mot : seules la mise en page, les tailles de texte, la palette et les icônes passent à la charte Greenly. C’est ce que le workflow fait sur chaque slide, et ce que je contrôle ensuite à l’œil, slide par slide.",
+  "sets": {
+   "F45": {
+    "lines": 5,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 0,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Voici une même slide avant et après passage dans le workflow.",
+     "Le contenu ne change pas, mot pour mot : seules la mise en page,",
+     "les tailles de texte, la palette et les icônes passent à la charte",
+     "Greenly. C’est ce que le workflow fait sur chaque slide,",
+     "et ce que je contrôle ensuite à l’œil, slide par slide."
+    ]
+   },
+   "now": {
+    "lines": 5,
+    "lab": 5,
+    "ragged": 0,
+    "hang": 0,
+    "hangShort": 1,
+    "widow": false,
+    "over": false,
+    "text": [
+     "Voici une même slide avant et après passage dans le workflow.",
+     "Le contenu ne change pas, mot pour mot : seules la mise en page,",
+     "les tailles de texte, la palette et les icônes passent à la charte",
+     "Greenly. C’est ce que le workflow fait sur chaque slide, et ce que je",
+     "contrôle ensuite à l’œil, slide par slide."
+    ]
+   }
+  }
+ }
+]

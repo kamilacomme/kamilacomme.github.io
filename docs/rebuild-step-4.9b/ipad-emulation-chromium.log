@@ -1,0 +1,10 @@
+OK  iPad Pro 11 landscape /next/out/cases/jane/ {"w":1194,"h":834,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad Pro 11 landscape /next/out/en/cases/motion/ {"w":1194,"h":834,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad Pro 11 /next/out/cases/jane/ {"w":834,"h":1194,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad Pro 11 /next/out/en/cases/motion/ {"w":834,"h":1194,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad (gen 7) landscape /next/out/cases/jane/ {"w":1080,"h":810,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad (gen 7) landscape /next/out/en/cases/motion/ {"w":1080,"h":810,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad Mini /next/out/cases/jane/ {"w":768,"h":1024,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+OK  iPad Mini /next/out/en/cases/motion/ {"w":768,"h":1024,"hoverHover":false,"pointerFine":false,"coarse":true,"cursorEls":0,"cursorOn":0,"coverPx":"48px"}
+итог: 8 из 8, 2.2 с
+exit=0

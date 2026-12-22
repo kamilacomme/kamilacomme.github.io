@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаг 4.6б, 3б — три места для решения Камилы</title>
+<style>
+body { margin: 0; padding: 24px; font: 15px/1.45 -apple-system, system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; }
+h1 { font-size: 22px; margin: 0 0 8px; } h2 { font-size: 18px; margin: 0 0 6px; }
+section { background: #fff; border-radius: 12px; padding: 20px; margin: 20px 0; }
+img { display: block; max-width: 100%; height: auto; outline: 1px solid #ddd; margin-top: 12px; }
+.narrow img { max-width: 390px; }
+</style></head><body>
+<h1>Шаг 4.6б, пункт 3б — где правило «внешнее ≥ внутреннего» или «одно отношение — одно число» не выполняется</h1>
+<p>Настоящие страницы после принятых П1–П9 и Н1–Н2 (FR). Ничего не исправлено: решать Камиле. Полная таблица мест — <code>spacing-groups.md</code>.</p>
+
+<section class="narrow"><h2>1. Motion, 390 (ниже 500): видео ↔ видео 80, а блок ↔ блок 48</h2>
+<p>Два вертикальных видео столбиком стоят на 80 друг от друга (<code>gap-section</code>, как в лабе, № 83), а шаг между блоками страницы на телефоне 48. Внутреннее расстояние больше внешнего. От 500 видео рядом (гаттер 24) — правило выполняется.</p>
+<img src="f1-motion-390-videos.jpg" alt="">
+</section>
+
+<section><h2>2. Заголовок → текст: обложка 16 / 24 / 32, везде остальное 16</h2>
+<p>Название обложки → описание: 16 ниже 630, 24 на 630–1079, 32 от 1080 (<code>gap-cover-title</code>, растёт вместе с размером названия). Любой другой заголовок → свой текст — 16 (<code>gap-title</code>). Снимок: Jane, 1440, название → описание 32.</p>
+<img src="f2-jane-1440-cover.jpg" alt="">
+</section>
+
+<section><h2>3. Метка → название: теги обложки 24, номер главы 8</h2>
+<p>Теги над названием обложки — 24 (<code>gap-cover-tags</code>, снимок выше); номер главы над её названием — 8 (<code>gap-tight</code>, снимок ниже). На всех ширинах.</p>
+<img src="f3-jane-1440-chapter.jpg" alt="">
+</section>
+</body></html>

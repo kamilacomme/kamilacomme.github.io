@@ -1,0 +1,30 @@
+/* Logos (catalogue 12-12, LogoShowcase; lab a74be87, measured 13-12). Frame surface-panel, radius-case, logo in the centre,
+   caption under the frame. From 740 three in a row on the media lane (4 columns each); 500–739 one under the other on the
+   text lane; below 500 one under the other on the whole width; logo ↔ logo the gutter.
+   Frame 16:7 in a column (below 740), 4:3 in the row (from 740); logo widths 37 / 70 / 13 % below 1080 (catalogue and lab),
+   46 / 86.4 / 15.8 % from 1080
+   (the lab; docs/catalog-vs-lab.md No 25). */
+.kc-logos {
+  grid-column: var(--grid-lane-media);
+  display: grid;
+  grid-template-columns: var(--grid-track);
+  gap: var(--grid-gutter);
+}
+.kc-logo { margin: 0; min-width: 0; }
+.kc-logo-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--media-logo-frame);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-logo-art { display: block; height: auto; }
+.kc-logo-art--vertical { width: var(--media-logo-vertical); }
+.kc-logo-art--horizontal { width: var(--media-logo-horizontal); }
+.kc-logo-art--symbol { width: var(--media-logo-symbol); }
+@media (min-width: bp(phone)) {
+  .kc-logos { grid-column: var(--grid-lane-text); }
+}
+@media (min-width: bp(two-col)) {
+  .kc-logos { grid-column: var(--grid-lane-media); grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track); }
+}

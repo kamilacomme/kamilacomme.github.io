@@ -1,8 +1,6 @@
 {
-  "schemaVersion": 1,
-  "note": "Source frames of the Motion case: the posters taken from the videos (web/), the YouTube thumbnail of Inside out and the first screen of the Perfectionnisme longread (source/, captured once at 1920x1080). Sources are read only.",
-  "sourceFolder": "~/Downloads/motion",
-  "unused": {},
+  "schemaVersion": 2,
+  "note": "Source frame of every image, relative to the source folder of the project (~/Downloads/motion). Read only: scripts/cases/images.mjs makes the files of the site from them (content/media/motion/). An entry is a path or {file, crop, frame}: crop = fractions {x, y, w, h} of the source, applied first; frame = only fields a rule of the block reads (scripts/cases/media.mjs; case-json-check). The poster of a video takes the proportion of its variant (16:9, 9:16, 1:1; step 4.6), so no frame here. videos: the loops of the cover and the videos of the block video (key = the «file» of the data), encoded by images.mjs (media.json «video» and «clip»). The two cover loops are the files of task 29/33 (1280 × 720 and 720 × 900, «GO SURF» at the end of the tall one): no other source of these montages exists, so the files the lab and the site show were copied to source/ (15-12, step 4.6, as Tour de parole in 4.3ж); the other videos come from the original exports.",
   "images": {
     "motion-reveal-photo-inside-out-horizontal": "source/inside-out-youtube.jpg",
     "motion-reveal-photo-inside-out-vertical": {
@@ -22,5 +20,25 @@
     "motion-mobile-poster-surf": "source/surf-frame.png",
     "motion-promos-poster-d-lab": "web/d-lab-poster.jpg",
     "motion-promos-poster-mon-marche": "web/mon-marche-poster.jpg"
+  },
+  "videos": {
+    "hero-loop-wide": {
+      "file": "source/hero-loop-wide-v2.mp4"
+    },
+    "hero-loop-tall": {
+      "file": "source/hero-loop-tall-go-surf.mp4"
+    },
+    "tour-de-parole-interface.mp4": {
+      "file": "interface animation motion.mp4"
+    },
+    "surf.mp4": {
+      "file": "motion surf.mov"
+    },
+    "d-lab.mp4": {
+      "file": "motion d lab.mp4"
+    },
+    "mon-marche.mp4": {
+      "file": "motion mon marche.mp4"
+    }
   }
 }

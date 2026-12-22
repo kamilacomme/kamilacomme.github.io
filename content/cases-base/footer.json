@@ -1,0 +1,238 @@
+{
+  "lead": {
+    "fr": "Un CDI ? Écrivez-moi.",
+    "en": "A full-time opportunity? Let's talk."
+  },
+  "email": "comme.kamila@gmail.com",
+  "emailHref": {
+    "fr": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F",
+    "en": "mailto:comme.kamila@gmail.com?subject=A%20permanent%20role%20with%20us%3F"
+  },
+  "emailLabel": {
+    "fr": "M’écrire à comme.kamila@gmail.com",
+    "en": "Email me at comme.kamila@gmail.com"
+  },
+  "contacts": [
+    {
+      "fr": "+33 (0) 7 45 67 03 83",
+      "en": "+33 (0) 7 45 67 03 83",
+      "href": "tel:+33745670383"
+    },
+    {
+      "fr": "Paris, France",
+      "en": "Paris, France"
+    }
+  ],
+  "close": {
+    "fr": "Fermer",
+    "en": "Close"
+  },
+  "legal": [
+    {
+      "id": "mentions-legales",
+      "title": {
+        "fr": "Mentions légales",
+        "en": "Legal notice"
+      },
+      "sections": [
+        {
+          "text": [
+            {
+              "fr": "Ce site est un portfolio personnel. Voici les informations légales qui s’y rapportent.",
+              "en": "This is a personal portfolio. Below is the legal information relating to this website."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Éditeur du site",
+            "en": "Website publisher"
+          },
+          "text": [
+            {
+              "fr": "Ce site est édité par Kamila Comme, à titre personnel et non professionnel (portfolio, aucune vente de produit ou service en ligne). Contact : comme.kamila@gmail.com",
+              "en": "This website is published by Kamila Comme in a personal, non-commercial capacity (portfolio only; no products or services are sold online). Contact: comme.kamila@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Directeur de la publication",
+            "en": "Publication director"
+          },
+          "text": [
+            {
+              "fr": "Kamila Comme",
+              "en": "Kamila Comme"
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Hébergement",
+            "en": "Hosting"
+          },
+          "text": [
+            {
+              "fr": "Ce site est hébergé par : GitHub, Inc.",
+              "en": "This website is hosted by GitHub, Inc."
+            },
+            {
+              "fr": "Adresse : 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis",
+              "en": "Address: 88 Colin P Kelly Jr St, San Francisco, CA 94107, United States"
+            },
+            {
+              "fr": "Contact : https://support.github.com/contact",
+              "en": "Contact: https://support.github.com/contact"
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Propriété intellectuelle",
+            "en": "Intellectual property"
+          },
+          "text": [
+            {
+              "fr": "Le design, les textes, la structure et le code de ce site sont une création originale de Kamila Comme et sont protégés par le droit d’auteur. Toute reproduction, même partielle, sans autorisation préalable est interdite.",
+              "en": "The design, text, structure and code of this website are original creations by Kamila Comme and are protected by copyright. Reproduction, even in part, without prior authorization is prohibited."
+            },
+            {
+              "fr": "Certains visuels (mockups) présentés sur ce site sont des ressources tierces utilisées sous licence. Leurs droits restent la propriété de leurs auteurs respectifs.",
+              "en": "Some visuals (mockups) displayed on this website are licensed third-party resources. Their rights remain with their respective creators."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Liens externes",
+            "en": "External links"
+          },
+          "text": [
+            {
+              "fr": "Ce site contient des liens vers des projets et sites tiers. Kamila Comme n’est pas responsable du contenu de ces sites externes.",
+              "en": "This website links to third-party projects and websites. Kamila Comme is not responsible for the content of these external sites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "politique-de-confidentialite",
+      "title": {
+        "fr": "Politique de confidentialité",
+        "en": "Privacy policy"
+      },
+      "sections": [
+        {
+          "title": {
+            "fr": "Responsable du traitement",
+            "en": "Data controller"
+          },
+          "text": [
+            {
+              "fr": "Kamila Comme — comme.kamila@gmail.com",
+              "en": "Kamila Comme — comme.kamila@gmail.com"
+            },
+            {
+              "fr": "Ce site est un portfolio. Il ne contient aucun formulaire, aucune création de compte, et ne collecte aucune donnée personnelle directement auprès des visiteurs.",
+              "en": "This website is a portfolio. It has no forms or account registration and does not collect personal data directly from visitors."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Données collectées : uniquement via Google Analytics 4",
+            "en": "Data collected: only through Google Analytics 4"
+          },
+          "text": [
+            {
+              "fr": "Ce site utilise Google Analytics 4, un outil de mesure d’audience fourni par Google Ireland Limited. Les données collectées (adresse IP anonymisée, pages consultées, durée de visite, type d’appareil et navigateur) permettent de comprendre la fréquentation du site et l’intérêt porté aux différents projets présentés.",
+              "en": "This website uses Google Analytics 4, an audience measurement tool provided by Google Ireland Limited. The data collected (anonymized IP address, pages viewed, visit duration, device type and browser) helps understand site traffic and visitors' interest in the projects presented."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Finalité",
+            "en": "Purpose"
+          },
+          "text": [
+            {
+              "fr": "Mesurer l’audience du site et améliorer le contenu proposé aux visiteurs.",
+              "en": "To measure website traffic and improve the content offered to visitors."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Base légale",
+            "en": "Legal basis"
+          },
+          "text": [
+            {
+              "fr": "Le dépôt de ces cookies repose exclusivement sur le consentement du visiteur, recueilli via le bandeau cookies affiché à l’arrivée sur le site. Aucune donnée n’est collectée avant ce consentement.",
+              "en": "These cookies are placed only with the visitor's consent, obtained through the cookie banner displayed upon arrival. No data is collected before consent is given."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Cookies utilisés",
+            "en": "Cookies used"
+          },
+          "text": [
+            {
+              "fr": "Seuls des cookies de mesure d’audience (Google Analytics) sont utilisés. Ce site n’utilise aucun cookie publicitaire, marketing ou de réseau social.",
+              "en": "Only audience measurement cookies (Google Analytics) are used. This website does not use advertising, marketing or social media cookies."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Durée de conservation",
+            "en": "Retention period"
+          },
+          "text": [
+            {
+              "fr": "Les données sont conservées 14 mois maximum, conformément aux recommandations de la CNIL.",
+              "en": "Data is retained for a maximum of 14 months, in line with CNIL recommendations."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Transfert de données hors Union européenne",
+            "en": "Transfer of data outside the European Union"
+          },
+          "text": [
+            {
+              "fr": "Google Analytics peut transférer certaines données vers les États-Unis. Ce transfert est encadré par le cadre juridique EU-US Data Privacy Framework, garantissant un niveau de protection adéquat.",
+              "en": "Google Analytics may transfer certain data to the United States. This transfer is covered by the EU–US Data Privacy Framework, which provides an adequate level of protection."
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Vos droits",
+            "en": "Your rights"
+          },
+          "text": [
+            {
+              "fr": "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition concernant vos données. Vous pouvez retirer votre consentement à tout moment en modifiant votre choix via le bandeau cookies ou en supprimant les cookies de votre navigateur.",
+              "en": "Under the GDPR, you have the right to access, correct, erase and object to the processing of your data. You can withdraw your consent at any time by changing your choice in the cookie banner or deleting your browser cookies."
+            },
+            {
+              "fr": "Pour exercer ces droits, vous pouvez contacter : comme.kamila@gmail.com",
+              "en": "To exercise these rights, contact: comme.kamila@gmail.com"
+            },
+            {
+              "fr": "Vous disposez également du droit d’introduire une réclamation auprès de la CNIL (www.cnil.fr) si vous estimez que vos droits ne sont pas respectés.",
+              "en": "You may also lodge a complaint with the CNIL (www.cnil.fr) if you believe your rights have not been respected."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

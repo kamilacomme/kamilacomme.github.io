@@ -1,0 +1,31 @@
+/* Table with a title (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 1180 touch, 744, 390): the text lane;
+   title in the subheading role 20/26, title → table gap-list; rows gap-row · line · gap-row (line-subtle), none above the first;
+   from 500 name and value side by side (the name the rest, the value its own width at the end, the gutter between); below 500
+   the value under its name (gap-title). Name body text-muted, value body text-default. */
+.kc-table-block { grid-column: var(--grid-lane-text); }
+.kc-table-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+  color: var(--text-default);
+  text-box: trim-both cap alphabetic;
+}
+.kc-table { margin: var(--gap-list) 0 0; }
+.kc-table-row { padding-block: var(--gap-row); }
+.kc-table-row:first-child { padding-block-start: 0; }
+.kc-table-row:last-child { padding-block-end: 0; }
+.kc-table-row + .kc-table-row { border-top: var(--line-width) solid var(--line-subtle); }
+.kc-table-name, .kc-table-value {
+  margin: 0;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  text-box: trim-both cap alphabetic;
+}
+.kc-table-name { color: var(--text-muted); }
+.kc-table-value { margin-top: var(--gap-title); color: var(--text-default); }
+@media (min-width: bp(phone)) {
+  .kc-table-row { display: grid; grid-template-columns: var(--grid-track) auto; column-gap: var(--grid-gutter); align-items: baseline; }
+  .kc-table-value { margin-top: 0; }
+}

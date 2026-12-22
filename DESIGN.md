@@ -1,302 +1,582 @@
 ---
-name: Kamila Comme — Portfolio
-description: A neutral frame with one soft pink accent, so the work on the wall carries the colour.
+name: Kamila Comme — case pages, new base
+description: A neutral frame with one soft pink action; the work on the page carries the colour. Generated from base/tokens.css (node scripts/cases/tools/docs-check.mjs --write).
 colors:
-  primary: "#FDB4F5"
-  primary-deep: "#821C78"
-  primary-dark: "#330F2F"
-  secondary: "#3ABAF3"
-  secondary-deep: "#1C6D92"
-  accent: "#CAE56C"
-  accent-deep: "#687E15"
-  page: "#FFFFFF"
-  page-warm: "#FFFAFE"
-  surface-muted: "#F6F4F6"
-  surface-panel: "#F2EEF2"
-  border-subtle: "#E6E0E6"
-  border-functional: "#5C575C"
-  ink: "#222022"
-  ink-muted: "#5C575C"
-  on-dark: "#FFFFFF"
+  text-default: "#222022"
+  text-muted: "#5c575c"
+  surface-page: "#ffffff"
+  surface-panel: "#f6f4f6"
+  line-subtle: "#e6e0e6"
+  line-callout: "#5c575c"
+  line-active: "#222022"
+  action: "#fdb4f5"
+  nav-pill-light: "#f6f4f6"
+  backdrop: "rgba(8, 8, 10, 0.72)"
+  surface-plate: "#ffffff"
+  surface-dock: "#222022"
+  surface-footer: "#000000"
+  text-on-dark-muted: "#9e9a9e"
+  text-on-dark: "#ffffff"
+  line-progress: "#222022"
+  focus-ring: "#222022"
+  bar-base: "#b0e5fd"
+  bar-accent: "#f589ea"
+  plate-on-dark: "#ffffff"
+  plate-on-light: "#222022"
+  plate-on-dark-soft: "#e6e0e6"
+  plate-on-light-soft: "#5c575c"
 typography:
-  headline:
-    fontFamily: "Figtree, system-ui, sans-serif"
+  cover:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.03em"
-  title:
-    fontFamily: "Figtree, system-ui, sans-serif"
-    fontSize: "40px"
-    fontWeight: 700
+  display:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "56px"
+    fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.03em"
-  body:
+  chapter:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: "34px"
+    letterSpacing: "-0.03em"
+  subheading:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: "26px"
+    letterSpacing: "-0.03em"
+  chapter-num:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "18px"
+    letterSpacing: "normal"
+  cover-desc:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "-0.01em"
+  item-title:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.6
+    fontWeight: 600
+    lineHeight: "22px"
     letterSpacing: "-0.01em"
-  caption:
+  body:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: "21px"
+    letterSpacing: "-0.01em"
+  ui:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  caption:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: "18px"
     letterSpacing: "-0.01em"
   label:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 400
-    lineHeight: 1.67
+    lineHeight: "18px"
     letterSpacing: "0.04em"
+  code:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "21px"
+    letterSpacing: "normal"
+  logo:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  logo-mark:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.45em"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "normal"
+  ui-nav:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  card:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  stat:
+    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: "22px"
+    letterSpacing: "-0.03em"
 rounded:
-  sm: "4px"
-  ticket: "8px"
+  case: "4px"
   round: "50%"
 spacing:
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "32px"
-  xl: "48px"
-  xxl: "96px"
-components:
-  button-hire:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "12px 24px"
-    height: "44px"
-  nav-availability-pill:
-    backgroundColor: "#F8F7F8"
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.sm}"
-    padding: "10px 24px"
-    height: "44px"
-  language-switch:
-    backgroundColor: "{colors.page}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.round}"
-    size: "44px"
-  language-switch-hover:
-    backgroundColor: "{colors.ink-muted}"
-    textColor: "{colors.on-dark}"
-  ticket:
-    backgroundColor: "{colors.surface-panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.ticket}"
-    padding: "20px"
-  case-prompt:
-    backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.ink}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.sm}"
-    padding: "16px"
+  space-1: "8px"
+  space-2: "16px"
+  space-3: "24px"
+  space-4: "32px"
+  space-5: "40px"
+  space-6: "48px"
+  space-8: "64px"
+  space-9: "72px"
+  space-10: "80px"
+  space-16: "128px"
+  space-20: "160px"
+  space-24: "192px"
+  space-25: "200px"
+  space-half: "4px"
 ---
 
-# Design System: Kamila Comme — Portfolio
+# Design system of the case pages: the new base
 
-## Overview
+**What it describes.** The shared base of the case pages in `base/` (branch `rebuild/cases`) as it is after step 4.7г (21-12): the tokens, roles and rules that Jane, Greenly and Motion are built from. At step 4.9б the base moves from `base/` to `base/`; the rules do not change.
+**What it does not describe.** The home page and the project pages: they are still on the old system (`styles/`, `_ds/`). Their description stays in `DESIGN.md` of the branch `main` and in the git history (last edit of the old text: commit 8621adb). The home page moves to the new base in a separate stage.
+**Where the rest is.** Blocks and their variants: `base/catalog.md`. Differences from the 12-12 catalogue and from the lab, with the date and Kamila's decision: `docs/catalog-vs-lab.md`. Plan and statuses: `docs/rebuild-plan.md`.
+**Language.** This document is for AI tools and is written in English; reports and explanations for Kamila are in Russian (`AGENTS.md`).
 
-**Creative North Star: "The Frame and the Wall"**
+## The main idea: the frame and the wall
 
-The site is a frame; the work is the wall. The frame (navigation, text, panels, footer) stays neutral and quiet, with exactly one soft accent, so that the colour on the page is the colour of the projects: the burgundy of a leather bag, the moss of a campaign, the pink of a wellness brand. This is the system's own founding principle, written into its colour tokens ("the frame stays neutral plus one accent; the wall carries the real colour"), and everything below follows from it.
+The site is the frame, the work is the wall. The frame (text, plates, navbar, dock) is neutral and quiet: white, light grey, graphite. The colour on the page is the colour of the projects. The frame has one soft pink action: the «Me recruter» plate in the navbar (role `action`). The result bar in the bars block (`bar-accent`) is pink too: it is case data, not decoration.
 
-The mood is calm, exact and a little playful. Figtree Bold gives short, tightly tracked statements; Inter keeps everything else small and plain. Space is generous and structural: a 12-column grid, a 32px page margin, large vertical gaps between chapters. The interface recedes in front of the images and never competes with them. It is bilingual by structure: French and English carry the same weight and the same layout.
+The tone is calm, precise, a little playful: Figtree for headings, Inter for everything else, large pauses between chapters, nothing casts a shadow.
 
-**Key Characteristics:**
-- Neutral surfaces (white, off-white, two pale greys) with ink-black text; one pink accent, used for the single call to action and for focus.
-- Two typefaces only: Figtree Bold for display, Inter Regular for everything else.
-- Almost flat: no shadows except one on the floating language switch; depth comes from pale tonal panels laid over images.
-- Small radius (4px) everywhere, 8px only on the layered project ticket.
-- Images are cropped, never decorated: no frames, borders or filters of the interface's own.
+## How the base works
 
-## Colors
+- **One source of numbers.** `base/tokens.json` → the script `scripts/cases/tools/build-tokens.mjs` → `base/tokens.css`. `tokens.css` is never edited by hand.
+- **Two layers.** Primitives (`--p-…`: palette, size scale, spacing scale, motion numbers) are taken only by roles. Blocks, navbar, dock and motion take only roles (`--text-default`, `--gap-block`, `--motion-mask` …). The look changes in one place, and every case changes with it.
+- **One set of rules, no crutches** (Kamila 21-12). A new number is first looked for among the accepted rules: the same value with the same meaning is the same role or the same step of the scale. A separate token «for one thing» only when no shared rule exists.
+- **Palette and roles** (Kamila 21-12). The palette is the full palette of the brand, even the unused colours: four families of 9 steps (`neutral`, `pink`, `blue`, `lemon`, 100–900), `white`, `black` (the same value as `neutral-900`) and `bg-light`, exactly as in `_ds/…/tokens/colors.css` (№ 129), plus `ink-72`, the dimming under the «Prompt» window. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
+- **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `scripts/cases/tools/catalog-deviations.json`.
+- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
-A restrained neutral palette with one pink accent and two rarely used supporting hues; the projects' imagery supplies all other colour.
+<!-- gen:counts -->
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 146 primitives (41 colours, 14 steps of the spacing scale, 51 of motion) and 327 role variables (17 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 30 of the grid, 38 of media and sizes, 61 of motion).
+<!-- /gen -->
 
-### Primary
-- **Soft Orchid Pink** (#FDB4F5): the fill of the one call-to-action button ("Hire me") and the focus ring. Text on it is always ink (10.04:1).
-- **Deep Plum** (#821C78): pink when it must be text on white (8.80:1). The only pink allowed as text.
-- **Night Plum** (#330F2F): the dark section cover (Hero, Footer curtain).
+## Colours
 
-### Secondary
-- **Clear Sky Blue** (#3ABAF3) and **Harbour Blue** (#1C6D92): defined in the colour tokens but not used by any current page or stylesheet. Treat them as reserved until a case study needs them.
+Rules:
+- Text has two colours: `text-default` (graphite) and `text-muted` (grey for secondary text). No text is lighter than the grey.
+- Page background `surface-page` (white), grey plates and windows `surface-panel`, white plates on photos and the cursor circle `surface-plate`, the navbar pill `nav-pill-light`, the dark tab of the dock `surface-dock` with the text `text-on-dark`.
+- Lines: ordinary `line-subtle`, selected and active `line-active`, the callout line `line-callout`, the read part of the dock strip `line-progress`.
+- Pink: only the action `action` («Me recruter») and the result bar `bar-accent`; the other bars are `bar-base` (blue).
+- The footer stands on `surface-footer` (full black) with the text in `text-on-dark` and the legal links in `text-on-dark-muted`; this grey is never text on white.
+- The focus ring `focus-ring` is graphite, not pink; on the dark footer it takes `text-on-dark`.
+- The «Avant / Après» plates and the handle of the slider take their colour from the brightness of their picture: `plate-on-dark`, `plate-on-light`. Variant B (`plate-on-dark-soft`, `plate-on-light-soft`) is switched on by one token, `media-plate-soft`; it is 0 % now, that is variant A, as Kamila decided (№ 79).
+- The dimming under the «Prompt» window: `backdrop`.
 
-### Tertiary
-- **Lemon Spark** (#CAE56C): the "available for work" dot and focus on dark project rails only. **Moss Lemon** (#687E15, 4.58:1) is its text-safe form.
+### Palette (primitives)
+<!-- gen:palette -->
+| colour | value | source | roles that take it |
+| --- | --- | --- | --- |
+| `white` | #ffffff | 12-12 catalogue | `surface-page`, `surface-plate`, `text-on-dark`, `plate-on-dark` |
+| `black-full` | #000000 | added by the base | `surface-footer` |
+| `black` | #222022 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `bg-light` | #fffafe | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-100` | #fdfcfd | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-200` | #f6f4f6 | 12-12 catalogue | `surface-panel`, `nav-pill-light` |
+| `neutral-300` | #f2eef2 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-400` | #e6e0e6 | 12-12 catalogue | `line-subtle`, `plate-on-dark-soft` |
+| `neutral-500` | #d6d1d6 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-600` | #bdb7bd | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-700` | #9e9a9e | 12-12 catalogue | `text-on-dark-muted` |
+| `neutral-800` | #5c575c | 12-12 catalogue | `text-muted`, `line-callout`, `plate-on-light-soft` |
+| `neutral-900` | #222022 | 12-12 catalogue | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
+| `pink-100` | #fff5fe | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-200` | #ffebfd | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `pink-300` | #ffdcfb | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-400` | #fecdf9 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-500` | #fdb4f5 | 12-12 catalogue | `action` |
+| `pink-600` | #f589ea | full brand palette | `bar-accent` |
+| `pink-700` | #e44ed5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-800` | #821c78 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `pink-900` | #330f2f | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `ink-72` | rgba(8, 8, 10, 0.72) | added by the base | `backdrop` |
+| `blue-100` | #f5fcff | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-200` | #e1f5ff | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `blue-300` | #b0e5fd | full brand palette | `bar-base` |
+| `blue-400` | #80d4f9 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-500` | #3abaf3 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-600` | #1992c8 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-700` | #1c6d92 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-800` | #184559 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `blue-900` | #112731 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-100` | #fcfff5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-200` | #f8fee7 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `lemon-300` | #f1fbd0 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-400` | #e1f3a5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-500` | #cae56c | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-600` | #b1c832 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-700` | #687e15 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-800` | #4e5926 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `lemon-900` | #272b17 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+<!-- /gen -->
 
-### Neutral
-- **White** (#FFFFFF): the page surface. **Off-white Bloom** (#FFFAFE): the warm brand background.
-- **Mist** (#F6F4F6) and **Pale Lilac Grey** (#F2EEF2): quiet panels (prompt box, ticket panel).
-- **Hairline Grey** (#E6E0E6): subtle borders and dividers.
-- **Ink** (#222022): default text and the default dark. **Slate** (#5C575C): secondary text, functional borders and hover fills (7.06:1, the lightest grey allowed for text).
+### Colour roles
+<!-- gen:colourRoles -->
+| role | colour | value | where used |
+| --- | --- | --- | --- |
+| `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, chrome, code-box, hero-reveal, layout/page, lead, motion, next-cards, numbered-rows, palette-swatches, parts/compare, parts/drawer, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
+| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, chrome, footer, hero-reveal, layout/media, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
+| `surface-page` | `white` | #ffffff | chrome, layout/page, parts/drawer |
+| `surface-panel` | `neutral-200` | #f6f4f6 | ai-episode, chrome, code-box, hero-reveal, logo-showcase, next-cards, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid, video |
+| `line-subtle` | `neutral-400` | #e6e0e6 | ai-episode, chrome, hero-reveal, layout/media, motion, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
+| `line-callout` | `neutral-800` | #5c575c | callout |
+| `line-active` | `neutral-900` | #222022 | ai-episode, motion, track |
+| `action` | `pink-500` | #fdb4f5 | chrome |
+| `nav-pill-light` | `neutral-200` | #f6f4f6 | chrome |
+| `backdrop` | `ink-72` | rgba(8, 8, 10, 0.72) | parts/drawer |
+| `surface-plate` | `white` | #ffffff | motion, next-cards, prompt-anatomy, video |
+| `surface-dock` | `neutral-900` | #222022 | chrome |
+| `surface-footer` | `black-full` | #000000 | footer |
+| `text-on-dark-muted` | `neutral-700` | #9e9a9e | footer |
+| `text-on-dark` | `white` | #ffffff | chrome, footer, parts/compare |
+| `line-progress` | `neutral-900` | #222022 | chrome |
+| `focus-ring` | `neutral-900` | #222022 | layout/page, parts/compare |
+| `bar-base` | `blue-300` | #b0e5fd | stat-bars |
+| `bar-accent` | `pink-600` | #f589ea | stat-bars |
+| `plate-on-dark` | `white` | #ffffff | parts/compare |
+| `plate-on-light` | `neutral-900` | #222022 | parts/compare |
+| `plate-on-dark-soft` | `neutral-400` | #e6e0e6 | parts/compare |
+| `plate-on-light-soft` | `neutral-800` | #5c575c | parts/compare |
+<!-- /gen -->
 
-### Named Rules
-**The One Accent Rule.** Pink marks the single action and the focus state. If a second thing on a screen is pink, one of them is wrong.
-**The Real Colour Rule.** Interface colour never competes with project colour. Do not tint panels, captions or menus to match an image.
-**The Text Grey Rule.** Text is Ink or Slate, never a lighter grey. Lighter greys (#D6D1D6, #BDB7BD, #9E9A9E) are for lines and fills only; a reduced-opacity Ink may stand in for Slate only where the result stays above 4.5:1.
+## Text
 
-## Typography
+Two typefaces, own woff2 files (Figtree and Inter, variable, OFL 1.1 licence), no Google. While Figtree loads, headings are drawn in «Figtree fallback»: the device's Arial adjusted to the width, so lines do not jump (№ 120). A third typeface only for code: the system monospace, no file (role `code`).
 
-**Display Font:** Figtree (with system-ui)
-**Body Font:** Inter (with system-ui)
+Rules:
+- Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
+- The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
+- Sub-properties of a role (column «more»): the second line of the cover title 400 italic, the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
+- Hyphenation and non-breaking spaces are set by the build (`scripts/cases/typography.mjs`); the data has only ordinary spaces. Rules: `base/catalog.md`, section «Typography of the build».
 
-**Character:** A binary hierarchy: a big, tight, bold Figtree against a small, plain Inter, with little in between. Tracking tightens as text grows (−0.03em) and opens as it shrinks (+0.04em on uppercase labels).
+<!-- gen:type -->
+| role | typeface | <630 | 630–1079 | ≥1080, mouse | 1080–1366, touch | line height | weight | style | tracking | case | more |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cover` | Figtree | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic |
+| `display` | Figtree | 32px | 48px | 56px | 48px | 1.2 | 400 | italic | -0.03em | none | key-weight 700; key-style normal |
+| `chapter` | Figtree | 24px | 28px | 28px | 28px | 1.2 / 34px | 600 | normal | -0.03em | none | figure-weight 700 |
+| `subheading` | Figtree | 20px | 20px | 20px | 20px | 26px | 600 | normal | -0.03em | none | — |
+| `chapter-num` | Figtree | 14px | 14px | 14px | 14px | 18px | 400 | normal | normal | none | — |
+| `cover-desc` | Inter | 16px | 20px | 20px | 20px | 1.5 | 400 | normal | -0.01em | none | — |
+| `item-title` | Inter | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.01em | none | — |
+| `body` | Inter | 14px | 14px | 14px | 14px | 21px | 400 | normal | -0.01em | none | label-weight 600 |
+| `ui` | Inter | 14px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
+| `caption` | Inter | 12px | 12px | 12px | 12px | 18px | 400 | normal | -0.01em | none | — |
+| `label` | Inter | 12px | 12px | 12px | 12px | 18px | 400 | normal | 0.04em | uppercase | — |
+| `code` | monospace | 14px | 14px | 14px | 14px | 21px | 400 | normal | normal | none | — |
+| `logo` | Figtree | 16px | 20px | 20px | 20px | 1.2 | 700 | normal | -0.02em | none | — |
+| `logo-mark` | Inter | 0.45em | 0.45em | 0.45em | 0.45em | 1.4 | 400 | normal | normal | none | — |
+| `ui-nav` | Inter | 12px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
+| `card` | Figtree | 24px | 24px | 24px | 24px | 1.2 | 700 | normal | -0.03em | none | — |
+| `stat` | Figtree | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.03em | none | — |
+<!-- /gen -->
 
-### Hierarchy
-- **Headline** (Figtree 700, 56px desktop, 48px tablet, 32px mobile, 1.1, −0.03em): the case title on the cover and in the Footer, and, as a trial of 2026-12-02 (its own commit, `git revert` returns it to Title), the opening statement ("lead") of a case page: it keeps its own line height 1.2, tracking, full width and scroll reveal. The 48px token stays as the tablet step of the title.
-- **Title** (Figtree 700, 40px desktop, 32px tablet, 24px mobile, 1.2, −0.03em): the titles of all case chapters (changed from Headline on 2026-12-01), project and episode titles.
-- **Body** (Inter 400, 16px, 1.6 in running text, −0.01em, Slate): descriptions and About text; keep lines to about 40rem.
-- **Caption** (Inter 400, 14px, 1.5, Slate): captions, card descriptions, the prompt box.
-- **Label** (Inter 400, 12px, +0.04em, uppercase, Slate): navigation links, tags, section labels.
-- **Item title** (Inter 600, `--fw-semibold`, body tracking; Kamila 2026-12-04): the titles of the items of principles-list and the card and row titles of the conclusion blocks; the only weight between Body 400 and Figtree 700.
-- **Code** (system monospace stack `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`, 400, 14px, 1.6, no tracking): only the text of the `code-box` block (an excerpt of rules, a prompt or code on a grey plate); the lines wrap, no sideways scroll. It is the one place outside Figtree and Inter, and no font file is loaded for it.
-- **Accent italic** (Figtree 400 italic): the one emphasised word inside a heading, and the case accent quote.
+## Spacing
 
-### Named Rules
-**The Two Voices Rule.** Figtree for structure, Inter for everything else. No third family, and no Figtree in running text.
-**The Unused Font Note.** Epilogue was removed from the page head on 2026-11-28 by Kamila's decision; the system has no third family.
-**The Chapter Text Rule (2026-12-01, variant C).** All ordinary chapter text is Body, Inter 400 16px, 1.6, Slate; 24px is not used for running text (the 24px idea is in the Reserve). On the 12-column grid: a chapter container from 640px (window about 704px, an iPad portrait; changed from 896px on 2026-12-02) puts the title in columns 1–6 and the text in 7–12, from 1176px (window about 1240px) in 7–10 (4 columns; the 11th and 12th stay empty and limit the line; task 7, 2026-12-02); a text without a title at its left stands in columns 1–4; a narrower container (windows under about 704px) stands in columns 1–8, one under the other (the old tablet-portrait stack is kept in `styles/reserve/chapter-text-column-1-8.css`); a phone takes all 4 columns. Photos, tiles and rows keep all 12 columns. Short words are tied to the next one with a no-break space, no syllable hyphenation, `text-wrap: pretty`. The tops of the title and the text align on the cap height (`text-box: trim-start cap alphabetic`).
-**The Pair Rule (replaces The Support Rule, Kamila 2026-12-04).** A short small text never stands alone at the left. A heading with its description is a pair: on a tablet (a chapter container from 40rem) the heading is at the left (columns 1–6) and the description at the right (7–12) on one first baseline (task 19, 2026-12-06; it was the tops of the letters, whose bottom lines differ by 2.4px for 20 and 16); on a desktop and in a narrow container they stack (heading, 24px, description). A lone text stands at the right (columns 7–12, 7–10 from 73.5rem) or is the caption under its own block. A heading without a description is 48px from the next block. Do not set 24px and 16px text side by side.
-**The Baseline Rule (task 19, Kamila 2026-12-06).** Text next to text stands on the first baseline of its first line, a short and a long text alike and whatever the sizes (no exception for a large size difference) (`align-items: first baseline`): the title and the text of a principle, the number, title and text of a numbered row, the name and the value of a table row, a heading and its description on a tablet, the chapter title and its intro. The cap top (`text-box: trim-start cap alphabetic`) stays only where a text stands beside the edge of a photo or a plate. In rows with a line the name, the value and the number are cut at both ends (`trim-both cap alphabetic`; without support a negative margin in em: Figtree 0.25em, Inter 0.475em under), so a row's line is `--kc-case-gap-row` (16, every screen) from the letters above and under it. The visible steps: 24 pair (heading to description) < 32 row to row < 48 intro < 96 block.
-**The One Base Rule (Kamila 2026-12-06).** Every case takes its rules, distances, colours, tokens and components from the one shared base. A rule is never written for one case. A component that needs variants has them recorded in the shared base (`docs/case-components.md`) and takes them from there. CSS for one case only is allowed for a block that no other case has (`npm run case:shared-check`). A change in one project that touches the others is named in the report on a line of its own and waits for Kamila's answer before the edit.
-**The No-Scaling Rule.** Text keeps its approved size per profile (desktop, tablet, mobile); layouts reflow around it instead of shrinking it.
-**The Line-End Rule (task 11, 2026-12-03).** No short article, preposition or conjunction (every word of one or two letters, and `le la les un une des de du au aux en et ou ni que qui sur sous par pour dans avec sans mais car donc dont chez vers`, `the and for with from into but nor that than then this`, in French and English) stays at the end of a line: the page build ties it to the next word with a no-break space (`tieShortWords` in `scripts/content/case-blocks.mjs`), for every text of a case page: titles, running text, captions, rows, tables, plates, side windows and the "keep exploring" cards. French has a no-break space before `:` `;` `?` `!` and inside « » (set for the whole French page by the build). Headings, leads and titles wrap balanced (`text-wrap: balance`), running text and captions `pretty`; no hyphenation by syllables anywhere (`hyphens: manual`); a hyphenated word of the opening statement is never broken at its hyphen. English prompts and the quotation from a prompt are shown word for word, only their short words are tied.
+Every distance is a step of one scale. One relation = one role: after step 4.6б (Kamila 15-12) there are 30 roles of distances and paddings instead of 48.
 
-## Reserve
+<!-- gen:scale -->
+| step | value | roles that take it |
+| --- | --- | --- |
+| `space.1` | 8px | `gap-inner-x`, `inset-plate`, `inset-pill-x`, `inset-nav-x`, `inset-control`, `gap-dock-tab`, `inset-sommaire-end`, `gap-tight`, `motion-scroll-top` |
+| `space.2` | 16px | `gap-title`, `gap-cover-title`, `gap-row`, `inset-plate`, `inset-drawer-y`, `nav-top`, `inset-control`, `inset-action`, `inset-dock`, `inset-sommaire`, `inset-panel`, `grid-gutter`, `grid-margin`, `media-dock-arrow`, `media-track-dot`, `motion-shift` |
+| `space.3` | 24px | `gap-cover-title`, `gap-cover-tags`, `inset-nav-x`, `gap-nav`, `inset-action`, `gap-track`, `inset-panel`, `grid-gutter` |
+| `space.4` | 32px | `gap-list`, `gap-stack`, `inset-dock`, `grid-margin`, `media-tap-mark`, `media-nav-action`, `media-dock-tab`, `motion-pop-shift` |
+| `space.5` | 40px | `motion-scroll-away` |
+| `space.6` | 48px | `gap-block`, `media-dock-tab-min`, `media-bar` |
+| `space.8` | 64px | `gap-block`, `media-dock-tab-min`, `media-play` |
+| `space.9` | 72px | `nav-space` |
+| `space.10` | 80px | `gap-section`, `media-cursor`, `motion-dock-end` |
+| `space.16` | 128px | `gap-section`, `gap-chapter`, `media-swatch-height` |
+| `space.20` | 160px | `media-sommaire-max`, `media-window-reserve` |
+| `space.24` | 192px | `gap-chapter` |
+| `space.25` | 200px | `motion-chapter-line` |
+| `space.half` | 4px | `gap-inner`, `inset-pill-x`, `gap-nav`, `gap-dock-tab`, `motion-scroll-step` |
+<!-- /gen -->
 
-Tokens kept on the shelf: not used by any page and not linked.
-- **Display** (Figtree 700, 88px = `--display-size` 5.5rem, 1.1, −0.03em): used neither on the homepage nor on a case page. It stays in the shared token file of the design system (`_ds/…/tokens/typography.css`, not edited) and is left out of the hierarchy above.
-- **Chapter intro 24** (`--kc-case-type-intro` 24px, 20px on a phone; `--kc-case-intro-line` 1.4): the idea of larger chapter text (Kamila's note, 2026-12-01). The reserve file `styles/reserve/case-type-intro.css` was deleted on 2026-12-05.
+Three groups (check `spacing-groups`: the smallest outer distance is not smaller than the largest inner one):
+- **Outer**: between blocks, chapters and at the end of the page: `gap-block` 48 / 64, `gap-section` 80 / 128, `gap-chapter` 128 / 192; the cards «Continuer» → the footer `gap-block`; the room under the navbar above the cover `nav-space` 72; the page edge `grid-margin`.
+- **Inner**: paddings of plates and windows, row ↔ row and frame ↔ frame inside a block: `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, gutter `grid-gutter` 16 / 24, `gap-row` 16, `gap-track` 24, `gap-tight` 8, `gap-inner` 4, `gap-inner-x` 8.
+- **Rhythm**: a pair inside one element: title → text `gap-title` 16, cover title → description `gap-cover-title` 16 / 24 (№ 103), text → list, table, grid `gap-list` 32, text → frame inside a block `gap-stack` 32, cover tags → title `gap-cover-tags` 24, frame → caption `gap-tight` 8.
+- The navbar, the dock and the Sommaire keep their own paddings (`nav-top`, `inset-pill-x`, `inset-nav-x`, `gap-nav`, `inset-control`, `inset-action`, `inset-dock`, `gap-dock-tab`, `inset-sommaire`, `inset-sommaire-end`).
+- Which distance stands between two blocks is decided by the base from the types of the two blocks (`base/layout/pairs.json`), not by the data.
 
-## Layout
+<!-- gen:space -->
+| role | value (from the narrow screen to the wide one) | where used |
+| --- | --- | --- |
+| `gap-title` | 16px | ai-episode, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
+| `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
+| `gap-list` | 32px | ai-episode, footer, layout/flow, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
+| `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
+| `gap-block` | 48px · 64px from 630 | hero-reveal, layout/flow, next-cards, two-columns |
+| `gap-section` | 80px · 128px from 630 | layout/flow, video |
+| `gap-chapter` | 128px · 192px from 630 | layout/flow |
+| `nav-space` | 72px | footer, layout/page |
+| `gap-inner` | 4px | ai-episode, chrome, footer, hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
+| `gap-inner-x` | 8px | hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
+| `gap-cover-tags` | 24px | footer, hero-reveal |
+| `gap-stack` | 32px | ai-episode, prompt-anatomy, video |
+| `inset-plate` | 8px · 16px from 500 | next-cards, parts/compare, prompt-anatomy |
+| `inset-drawer-y` | 16px | parts/drawer |
+| `nav-top` | 16px | chrome |
+| `inset-pill-x` | 8px · 4px from 630 | chrome |
+| `inset-nav-x` | 8px · 24px from 500 | chrome |
+| `gap-nav` | 4px · 24px from 630 | chrome |
+| `inset-control` | 8px · 16px from 630 | chrome |
+| `inset-action` | 16px · 24px from 630 | chrome |
+| `inset-dock` | 16px · 32px from 500 | chrome, footer |
+| `gap-dock-tab` | 4px · 8px from 630 | chrome |
+| `inset-sommaire` | 16px | chrome |
+| `inset-sommaire-end` | 8px | chrome |
+| `gap-tight` | 8px | ai-episode, chapter-title, footer, hero-reveal, layout/media, motion, next-cards, parts/drawer, stat-bars, track, two-columns |
+| `gap-track` | 24px | track |
+| `inset-panel` | 16px · 24px from 500 | code-box, parts/drawer, stat-grid |
+<!-- /gen -->
 
-A 12-column grid with a 24px gutter on desktop and tablet, 4 columns and a 16px gutter on mobile, inside a 32px page margin (16px on mobile; on the homepage desktop the margin scales slightly with the scene, 23–35px). Content stops growing at 1584px (`--layout-max`, the content without the margins: 12 columns of 110px; not in the case `split` layout, which follows the window). On a case page, above it only the margins grow and the content stays centred; the margin is still 32px times the scene scale (at most 34.56px), the rest is empty space on both sides. On case pages the Navbar and the language circle follow the edges of the content; on the homepage and the project pages they stay at the window edges (to be changed later). Spacing steps are 8, 16, 24, 32, 40, 48, 64, 80, 96 and 128px; case pages follow a spacing ladder of doubling steps (caption 8, pair 24, group 48, block 96, chapter 192; phone 8, 16, 32, 64, 128), defined in `docs/case-format.md`, "Spacing ladder".
+## Grid and screens
 
-Responsive behaviour follows the active profile (mobile under 500px; tablet up to 1080px or touch devices up to 1366px; otherwise desktop), not width alone. A composition that cannot fit grows and scrolls; it does not shrink its text. Case-study blocks are laid out from the width of their own container (one column, two, then one per frame), so they behave the same in any column; only the full-screen hero follows the screen.
+- Columns `grid-columns` 4 / 12 (12 from 500), gutter `grid-gutter` 16 / 24 (24 from 500), margins `grid-margin` 16 / 32 (32 from 500); from 1080 a grid `grid-width` 960 wide in the centre.
+- Two lanes: the media lane `grid-lane-media` is the whole grid; the text lane `grid-lane-text` is the whole grid below 500, 10 columns at 500–629, 8 columns from 630.
+- The layout depends only on the window width (a landscape iPad at 1180 and 1366 gets the computer layout by itself). One place depends on the window height: the columns of the prompt anatomy (breakpoints `anatomy-5`, `anatomy-4`, `anatomy-3`).
 
-On a case page the logo in the Navbar is a link to the homepage. A fixed navigation bar (72px) sits above everything, with a fixed 44px language switch at the bottom-right gutter. Tap targets are at least 44px.
+<!-- gen:breakpoints -->
+| name | where | what changes |
+| --- | --- | --- |
+| `phone` | width ≥ 500px | <500: grid of 4 columns, margins 16, everything in 1 column |
+| `compact` | width ≥ 630px | <630: phone sizes and large phone spacing |
+| `two-col` | width ≥ 740px | ≥740: tables and logos go into 2–3 columns, compare on 12 columns |
+| `ai` | width ≥ 1000px | ≥1000: AI episode, text 4 columns on the left, photo on the right |
+| `desktop` | width ≥ 1080px | ≥1080: grid 960 in the centre |
+| `touch-wide` | width 1080px–1366px, touch (pointer: coarse) | 1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest») |
+| `anatomy-5` | window height ≤ 688px | window height ≤688 (from 1080 wide): anatomy 7/5 |
+| `anatomy-4` | window height ≤ 567px | window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6) |
+| `anatomy-3` | window height ≤ 447px | window height ≤447: anatomy 9/3 (photo 304 × 380; 380 / 0.85 = 447.1; the lab never has fewer than three columns) |
+<!-- /gen -->
 
-## Elevation & Depth
+<!-- gen:grid -->
+| role | value | where used |
+| --- | --- | --- |
+| `grid-columns` | 4 · 12 from 500 | layout/grid |
+| `grid-track` | minmax(0, 1fr) | ai-episode, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
+| `grid-gutter` | 16px · 24px from 500 | ai-episode, hero-reveal, image-pair, image-row-3, layout/flow, layout/grid, layout/page, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
+| `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
+| `grid-width` | auto · 960px from 1080 | chrome, layout/grid |
+| `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
+| `grid-lane-media` | 1 / -1 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
+| `grid-passport` | repeat(8, minmax(0, 1fr)) | hero-reveal |
+| `grid-passport-label` | 1 / 3 | hero-reveal |
+| `grid-passport-value` | 3 / -1 | hero-reveal |
+| `grid-anatomy-row` | 112px minmax(0, 1fr) | prompt-anatomy |
+| `grid-ai-tabs` | repeat(2, minmax(0, 1fr)) · repeat(4, minmax(0, 1fr)) from 1000 | ai-episode |
+| `grid-ai-copy` | 1 / 5 | ai-episode |
+| `grid-ai-media` | 5 / -1 | ai-episode |
+| `grid-anatomy-text-6` | 1 / 7 | prompt-anatomy |
+| `grid-anatomy-media-6` | 7 / -1 | prompt-anatomy |
+| `grid-anatomy-text-5` | 1 / 8 | prompt-anatomy |
+| `grid-anatomy-media-5` | 8 / -1 | prompt-anatomy |
+| `grid-anatomy-text-4` | 1 / 9 | prompt-anatomy |
+| `grid-anatomy-media-4` | 9 / -1 | prompt-anatomy |
+| `grid-anatomy-text-3` | 1 / 10 | prompt-anatomy |
+| `grid-anatomy-media-3` | 10 / -1 | prompt-anatomy |
+| `grid-refs` | repeat(3, minmax(0, 1fr)) | ai-episode |
+| `grid-stack` | "stack" | parts/compare, video |
+| `grid-nav` | 1 / -1 · 2 / 12 from 740 · 3 / 11 from 1080 | chrome |
+| `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) from 630 | chrome, footer |
+| `grid-sommaire` | 32px minmax(0, 1fr) | chrome |
+| `grid-card` | 1 / -1 · span 6 from 500 · span 4 from 1080 | next-cards |
+| `grid-lane-clips` | 1 / -1 · 3 / 11 from 630 | video |
+| `grid-clip-cell` | span 3 | video |
+<!-- /gen -->
 
-Flat. Surfaces sit on the page without shadows; hierarchy comes from tone (white page, pale panels) and from imagery. The only shadow is on the floating language switch, because it sits over arbitrary content.
+## Lines, corners, focus
 
-### Shadow Vocabulary
-- **Floating control** (`box-shadow: 0 1px 5px rgba(8, 8, 10, 0.22)`): the language switch only.
-- **Glass pill** (`backdrop-filter: blur(16px) saturate(1.4)`): the availability pill in the navigation, over imagery.
+- Every line of the base is `line-width` 1 px (Kamila 14-12, № 40). Two state indicators are not lines: the dock strip `line-indicator-width` 3 px (№ 65) and the focus ring `focus-width` 2 px at `focus-offset` 2 px from the element, keyboard only (`:focus-visible`), one rule in `base/layout/page.css`.
+- Corner `radius-case` 4 px on frames, plates, buttons and windows; circle `radius-round` on the stage dot, the play button, the slider handle and the cursor.
+- A thin outline `line-width` 1 px in `line-subtle` inside the frame, only on a picture with a light edge; the build finds it (`scripts/cases/images.mjs`), the data has no field for it.
+- No shadows, blur or filters in the base.
 
-### Named Rules
-**The Flat-By-Default Rule.** Nothing casts a shadow at rest except the language switch. New components stay flat; they do not borrow a shadow to look important.
+<!-- gen:lines -->
+| role | value | where used |
+| --- | --- | --- |
+| `line-width` | 1px | ai-episode, callout, chrome, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
+| `line-indicator-width` | 3px | chrome |
+| `radius-case` | 4px | ai-episode, chrome, code-box, hero-reveal, layout/media, logo-showcase, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid, video |
+| `radius-round` | 50% | motion, parts/compare, track, video |
+| `focus-width` | 2px | layout/page, parts/compare |
+| `focus-offset` | 2px | layout/page, parts/compare |
+<!-- /gen -->
 
-## Shapes
+## Media and sizes
 
-Gently rounded: a 4px radius on buttons, pills, panels, images and prompt boxes; 8px on the outer edge of the layered project ticket; a full circle on the round language switch. A hairline (1px Hairline Grey) is used only where it separates or outlines items: discipline tags, the rows of the chapter list. No borders as decoration, no thick lines. Numbers appear only in the chapter dock and its list. Images are cropped to their cell with the subject kept in view (focus point), never distorted.
+Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the layer above the page. Which file in which proportion stands on which screen is decided by one rule of the block (`scripts/cases/media.mjs`, `base/layout/media.json`); the data holds only the picture, its alt and its caption.
 
-## Components
+<!-- gen:media -->
+| role | value | where used |
+| --- | --- | --- |
+| `media-fill` | 100% | ai-episode, hero-reveal, image-full, image-pair, image-row-3, motion, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, sequence, stat-bars, video |
+| `media-focus` | 50% 35% | hero-reveal, image-row-3 |
+| `media-logo-frame` | 16 / 7 · 4 / 3 from 740 | logo-showcase |
+| `media-logo-vertical` | 37% · 46% from 1080 | logo-showcase |
+| `media-logo-horizontal` | 70% · 86.4% from 1080 | logo-showcase |
+| `media-logo-symbol` | 13% · 15.8% from 1080 | logo-showcase |
+| `media-swatch-height` | 128px | palette-swatches |
+| `media-cover` | 4 / 5 · 16 / 9 from 500 | hero-reveal |
+| `media-drawer-width` | 560px | parts/drawer |
+| `media-tap` | 44px | chrome, footer, parts/compare, parts/drawer |
+| `media-tap-mark` | 32px | parts/drawer |
+| `media-episode-phone` | 3 / 4 | ai-episode |
+| `media-compare-start` | 50% | parts/compare |
+| `media-nav-action` | 32px · 44px from 630 | chrome |
+| `media-dock-tab` | 32px · 44px from 630 | chrome |
+| `media-dock-tab-min` | 48px · 64px from 630 | chrome |
+| `media-dock-arrow` | 12px · 16px from 630 | chrome |
+| `media-sommaire-width` | 304px | chrome |
+| `media-footer` | 100svh | footer |
+| `media-sommaire-max` | calc(100svh - 160px) | chrome |
+| `media-window-reserve` | 160px | motion |
+| `media-nav-shift` | 0 -100% | chrome |
+| `media-turn` | 0.5turn | chrome |
+| `media-progress` | 0 | chrome |
+| `media-card` | 4 / 3 | next-cards |
+| `media-layer` | 520 | chrome |
+| `media-defer-ahead` | 100% 0px | footer, load, next-cards |
+| `media-track-dot` | 16px | track |
+| `media-bar` | 48px | stat-bars |
+| `media-plate-soft` | 0% | parts/compare |
+| `media-edge-offset` | calc(-1 * 1px) | layout/media |
+| `media-video-link` | 16 / 9 | video |
+| `media-video-inline` | 9 / 16 | video |
+| `media-video-loop` | 1 / 1 | video |
+| `media-play` | 64px | video |
+| `media-hidden` | 1px | chapter-title |
+| `media-hidden-clip` | inset(50%) | chapter-title |
+| `media-cursor` | 80px | motion |
+<!-- /gen -->
 
-### Hire button
-- **Shape:** 4px radius, 44px high, 12px 24px padding.
-- **Primary:** Soft Orchid Pink fill, Ink Inter 14px label ("Hire me" / "Me recruter").
-- **Hover / Focus:** reduced opacity on hover (links and buttons never change colour); 2px pink focus ring with 3px offset.
+## Motion
 
-### Availability pill
-- **Style:** pale grey fill with hairline border and glass blur, a pulsing Lemon Spark dot and a 12px uppercase Slate label. Hidden on narrow profiles.
+The old rule here was «only the carousel moves». Now motion is one rule of the base for the three cases: variant D of the lab (accepted by Kamila 13-12), built at step 4.7; the cursor and the stages accepted by Kamila 21-12. Code: `base/motion/` (style and script), numbers: the `--motion-*` tokens.
 
-### Navigation
-- **Style:** Figtree Bold wordmark at the left, three 12px uppercase links centred, pill and button at the right. Link colour never changes; opacity drops to 0.7 on hover. Ink flips to white over dark surfaces.
+Rules:
+- **Once and without layout shift.** Only opacity, translation, scale and clipping change; the layout does not move (scroll CLS 0). An element appears once, when it reaches the line `motion-reveal-line` 75 % of the window height. The first screen is not hidden.
+- **Everything visible at once** with «reduce motion», in print and without the script. The hidden state exists only while the script holds the element.
+- **The block type decides where things move**: palette, frame series, bars, number tiles, large text, stages, the first slider of the page, the «Continuer» cards. The data may mark a single photo or list with the word `accent` (list of words: `base/motion/accent.mjs` and `base/catalog.md`, section «Accents»); the data holds no durations or numbers.
+- **Techniques:**
+  - in turn (`sequence`): the element rises by `motion-shift` 16 over `motion-sequence` 500; the step between elements by block type: `motion-step-palette` 120, `motion-step-sequence` 90, `motion-step-list` 180, `motion-step-list-summary` 150, `motion-step-list-process` 250, `motion-step-row` 200, `motion-step-pair` 250;
+  - mask (`mask`): the photo opens from left to right over `motion-mask` 1000;
+  - settle (`settle`): the photo returns to its size from `motion-settle-scale` 1.15 over `motion-settle` 1600;
+  - fill (`fill`): the bar fills from the left over `motion-fill` 1100, step `motion-step-bars` 600;
+  - pop (`pop`): the tile rises by `motion-pop-shift` 32 from `motion-pop-scale` 0.95 over `motion-pop` 550, step `motion-step-stats` 120;
+  - follow the scroll (`follow`): the words of the large text light up between `motion-follow-start` 90 % and `motion-follow-end` 35 % of the window height, dimness `motion-follow-dim` 0.5, in both directions;
+  - stages (`track`): light up in turn with the scroll, starting at `motion-track-start` 80 % over a path of `motion-track-span` 30 % of the window; a stage not yet reached is paler (`motion-track-dim` 0.82); in both directions (№ 124);
+  - nudge of the first slider: once, when it is on screen; a touch, a click or a key stops it (`motion-nudge` 1900);
+  - mouse hover: a photo with `accent` `zoom` grows to `motion-zoom-scale` 1.05 over `motion-zoom` 300; the picture of a «Continuer» card to `motion-hover-scale` 1.03 over `motion-hover` 400; the play circle turns grey over `motion-state` 240;
+  - state change over `motion-state` 240: the navbar hides and returns, an AI episode appears after a tab is chosen.
+- **Cursor** (mouse and trackpad only): a white circle `media-cursor` 80 with a caption in the role `label`, 12 below and to the right of the arrow (`gap-tight` 8 + `gap-inner` 4), appears over `motion-cursor` 120. Over the cover «SCROLL», while the page is scrolled no more than `motion-scroll-away` 40; a click scrolls by the window height minus `media-window-reserve` 160. Over a «Continuer» card «VOIR» / «VIEW». The cursor is only a picture: the screen reader does not read it, clicks pass through it (№ 123, 126).
+- **Navbar and dock** (every threshold a token since step 4.7г, № 127): the navbar hides when scrolling down more than `motion-scroll-step` 4 and returns when scrolling up; at the very top (up to `motion-scroll-top` 8) it is always visible. The dock appears after `motion-dock-show` 45 % of the window height and leaves when the «Continuer» cards have risen into the window by `motion-dock-end` 80. A chapter is current when its top is above `motion-chapter-line` 200 from the top of the window (number on the tab, Sommaire item, language link). The Sommaire closes after a scroll of more than `motion-scroll-away` 40 and is no taller than the window minus `media-window-reserve` 160 (`media-sommaire-max`).
+- Curves and steps are kept as in the lab (6 curves, 9 «in turn» steps); reducing them is a separate step after 4.9 (№ 118, plan section 5).
 
-### Language switch
-- **Shape:** 44px white circle with a soft shadow, "FR"/"EN" in 12px Inter. It shows the current language.
-- **In the chapter dock:** a 44px square (4px radius) on a white 7% plate (16% on hover) with the 12px label of the language it switches to ("EN" on a French page). It is the same link and the same behaviour as the round switch, and it also carries the current chapter to the paired page.
-- **Hover / Focus:** Slate fill with white text; 3px pink focus ring (inside the plate in the dock).
+<!-- gen:motion -->
+| role | value | where used |
+| --- | --- | --- |
+| `motion-state` | 240ms | ai-episode, chrome, video |
+| `motion-ease` | cubic-bezier(0.2, 0, 0, 1) | ai-episode, chrome, next-cards, video |
+| `motion-hover` | 400ms | next-cards |
+| `motion-hover-scale` | 1.03 | next-cards |
+| `motion-zoom` | 300ms | motion |
+| `motion-zoom-scale` | 1.05 | motion |
+| `motion-ease-hover` | ease | motion |
+| `motion-mask` | 1000ms | motion |
+| `motion-mask-from` | inset(0 100% 0 0) | motion |
+| `motion-mask-to` | inset(0) | motion |
+| `motion-ease-in-out` | cubic-bezier(0.65, 0, 0.35, 1) | motion |
+| `motion-settle` | 1600ms | motion |
+| `motion-settle-scale` | 1.15 | motion |
+| `motion-ease-out` | cubic-bezier(0.165, 0.84, 0.44, 1) | motion |
+| `motion-sequence` | 500ms | motion |
+| `motion-fill` | 1100ms | motion |
+| `motion-fill-from` | 0 1 | motion |
+| `motion-pop` | 550ms | motion |
+| `motion-pop-fade` | 300ms | motion |
+| `motion-ease-fade` | ease-out | motion |
+| `motion-ease-pop` | cubic-bezier(0.34, 1.25, 0.64, 1) | motion |
+| `motion-pop-scale` | 0.95 | motion |
+| `motion-step-palette` | 120ms | palette-swatches |
+| `motion-step-list` | 180ms | principles-list |
+| `motion-step-list-summary` | 150ms | principles-list |
+| `motion-step-list-process` | 250ms | principles-list |
+| `motion-step-sequence` | 90ms | sequence |
+| `motion-step-row` | 200ms | image-row-3 |
+| `motion-step-pair` | 250ms | image-pair |
+| `motion-step-bars` | 600ms | stat-bars |
+| `motion-step-stats` | 120ms | stat-grid |
+| `motion-order` | 0 | image-pair, image-row-3, motion, palette-swatches, principles-list, sequence, stat-bars, stat-grid |
+| `motion-reveal-line` | 75% | motion |
+| `motion-follow-start` | 90% | motion |
+| `motion-follow-end` | 35% | motion |
+| `motion-follow-dim` | 0.5 | motion |
+| `motion-follow` | 1 | motion |
+| `motion-track-start` | 80% | motion |
+| `motion-track-span` | 30% | motion |
+| `motion-track-dim` | 0.82 | motion |
+| `motion-track-state` | 250ms | motion |
+| `motion-track` | 1 | motion |
+| `motion-nudge-wait` | 300ms | motion |
+| `motion-nudge-out` | 500ms | motion |
+| `motion-nudge-back` | 1300ms | motion |
+| `motion-nudge` | 1900ms | motion |
+| `motion-nudge-left` | 30% | motion |
+| `motion-nudge-right` | 70% | motion |
+| `motion-nudge-top` | 55% | motion |
+| `motion-nudge-bottom` | 40% | motion |
+| `motion-scroll-settle` | 300ms | chrome |
+| `motion-jump-lock` | 1000ms | chrome |
+| `motion-shift` | 16px | motion |
+| `motion-pop-shift` | 32px | motion |
+| `motion-cursor` | 120ms | motion |
+| `motion-scroll-away` | 40px | chrome, motion |
+| `motion-scroll-step` | 4px | chrome |
+| `motion-scroll-top` | 8px | chrome |
+| `motion-chapter-line` | 200px | chrome |
+| `motion-dock-show` | 45% | chrome |
+| `motion-dock-end` | 80px | chrome |
+<!-- /gen -->
 
-### Layered project ticket
-- **Corner Style:** 8px outer, 4px for the panel and image.
-- **Background:** the project's own poster fills the ticket; a Pale Lilac Grey panel sits on it with the title (Figtree 700, 40px), a 14px description, uppercase tags and a barcode strip.
-- **Shadow Strategy:** none.
+## Footer
 
-### Case title block (cover)
-- **Layout:** laid out from the window width, on the page grid. From 1100px the text stands in columns 1–4 and the photo in columns 5–12, both `clamp(460px, 100svh − 192px, 780px)` high: tags (and the back link, when it exists) at the top edge of the photo, title and description at its bottom edge. On 600–1099px a 6 + 6 grid: title in columns 1–6, description and tags in 7–12, then the photo across 12 columns (3:2). Under 600px one column: tags, title, description, photo (4:5 when the case has a vertical frame, else 4:3).
-- **Text:** the case title is Headline 56 / 48 / 32 by these same widths, from the tokens, no fluid scale. The description is Body 16, Slate, `text-wrap: pretty`. Text takes whole columns, never a width in pixels. On 600–1099px the tops of the title and the description line up.
+One shared part of every page (`base/footer/`, texts and links in `content/cases-base/footer.json`), as the navbar and the dock: a new look or a new text changes only there. **The look is the old footer of the site, on purpose** (Kamila 22-12, No 136): a new one is designed together with the new home page and replaces it here.
 
-### Discipline tags
-- **Style:** outlined Label chips (Inter 400, 12px/20px, +0.04em, uppercase, Slate), 1px Hairline Grey border, 4px radius, padding 5px 11px (5px 7px and a 6px gap up to 1279px, 8px gap above). Each chip is as wide as its text; the group is as wide as its text columns, always at the left, wrapping with equal gaps. Never aligned to the grid, never of equal width.
-- **"+N":** at most two rows are shown (three on a 600-1099px tablet, one in a desktop window under 761px high; the tags never disappear). The rest hide behind a "+N" chip of the same size: a real button inside, a 44px hit area, Mist fill with Ink text on hover, `aria-expanded`. Pressing it shows every tag for good (no collapse) and moves the focus to the list. It is recounted on resize and when the fonts load.
+- A black screen across the window (`surface-footer`), as high as the window (`media-footer`), with the moving curtain under the text. The curtain is the file of the home page (`curtain-cloth.js`, three.js from esm.sh), copied by the build to `media/footer/`; it loads only near the footer and closes with the scroll. With «reduce motion» it does not wave; without the network the footer is plain black.
+- Top: the phrase and the e-mail in the role `display` (400 italic, 700 upright), under the navbar. Bottom: contacts in `body`, legal links in `caption`, colour `text-on-dark-muted`; from 1080 the links in the middle of the row, below 1080 under the contacts.
+- It stands on the edge of the window (`inset-dock`), not on the grid of the case.
+- A legal link opens its text in the side window `base/parts/drawer/`.
+- The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).
 
-### Scroll cursor
-- **Style:** a white 80px circle with "Scroll" in Label type, Ink, no arrow, 12px right of and below the pointer, following it with no lag.
-- **Behaviour:** only over the case's main photo, only for a mouse or trackpad, only while the page is not scrolled (up to 40px). A click scrolls down by the window height minus 160px (instantly with reduced motion). Never on touch screens, never for keyboard users (the photo is not focusable).
+## What the base does not have
 
-### Case split layout
-- **Setting:** `layout` of the case in `content/cases.json`, `split` (default) or `dock`. `dock` is the page with the chapter dock below; `split` is the desktop layout from a 1100px window in the desktop profile (a tablet, a phone and anything narrower keep the dock page). Details: `docs/case-format.md`, "Layout".
-- **Split:** a fixed column of 4 of the 12 columns at the page margin (cover tags, page title 40px (the same at every height), description, chapter list; no hire button) and the chapters in the other 8. The 1584px ceiling (`--layout-max`) does not apply: the page follows the window. The Navbar is always on top and white. The top of the cover photo is the top of the first tag (Navbar bottom + 24px); the photo is `100svh - top - 128px` high, the opening statement is 64px under it and 40px.
-- **Case lead text (task 3, 2026-12-05):** chapter intros, `text-6`, the callout and the description in the column are the body size, ONE size on every screen and width: 16px, weight 400, `text-muted`, line 1.5 (no growth from 1600). Tokens `--kc-case-lead-size`, `--kc-case-lead-line` (`styles/case-tokens.css`). Group names (`--kc-case-h-group`) are 24 / 20 / 22, open items (`--kc-case-h-item`) 20 / 20 / 16, compact items 16; phone chapter 28, subheading 22 (`docs/case-layout-rules.md`); Body stays 16px for captions, episode texts, cards and tables.
-- **Chapter list:** a visible name above it ("Sommaire" / "Contents", Label type, Slate; not a heading). The current chapter is weight 600, Ink, on `--kc-case-toc-current-bg` (#f8f7f8, the Navbar pill's value, a case token); rows and the name 12px in, hairline dividers over the full column, hover and focus kept; no line under the current one.
-- **AI episodes in split:** four tabs under 1600px (two columns each), a 2 x 2 grid from 1600px (episode title 24px); Problem and Method as text.
-
-### Case "keep exploring" block
-- Before the Footer of a case page that has `next`: a heading "Continuer à explorer." (Title 32px, phone 24) and three project cards on a desktop (4 + 4 + 4 columns), two on a tablet (6 + 6) and a phone (one column). A card is one link: a 4:3 photo with the 4px radius, three tag plates lying on the photo at its top left (16px in, 8px on a phone; in a row that wraps; white plate, 4px radius, Label 12px in capitals, Ink: the plate of the before/after labels), under the photo the name in Title 24px and the description at Body 16px. The earlier line of tags under the name is gone. Name, description and tags are the fields `caseNext` of `content/projects.json`; the homepage keeps its own description and tags. Distances follow the case ladder (chapter step above the block; heading to cards 24px (phone 16); 80px above the Footer). In the split layout it takes all 12 columns. No hover effect on a card (no underline, no dimming): a mouse shows the white round cursor of the cover with "Voir" / "View".
-
-### Case rows, passport, plate, quotation and anatomy of a prompt (task 11, 2026-12-03)
-- **Rows "name | text" and the passport:** the name in Figtree 700 at `--kc-type-project-mobile` (24px), the text Body 16px (`--body-size`), the name at the left line and the text in the right half: from column 5 of the 8 page columns (columns 7–12 of the block's 12). Strictly one row under the other, read from top to bottom; on a phone (and in a narrow block) the text under its name, in one column. The passport of the project, the three explanations of the logo, the four steps of the method and the six points of the outcome are these rows (block `principles-list`).
-- **Plate of the challenge:** `--surface-muted` with the radius of the prompt box (4px), 24px padding (16px on a phone), a bold label and one sentence at the running size of the page.
-- **Quotation (task 12):** the opening statement over again (block `lead`: Figtree 700 at the size of the opening statement, all 8 columns, `pretty`, no italic, words coming up with the scroll), English word for word. Its source stands above it in the Label style (12px, capitals, `--text-default`), without a plate, a frame or a border, so it does not read as a button; 16px between source and quotation. The text in the data keeps its ordinary case; the capitals come from CSS only.
-- **Anatomy of a prompt:** the photo (4 of 8 columns) with its label as a plate lying on it at the top left (the shared plate of the tags of the cards: white, 4px radius, Label 12px capitals, Ink; 16px in, 8px on a phone; no caption under the photo) and a column of the same width: a title (24px), a text, the lines of the prompt as name / value rows with hairlines, and at the bottom of the photo the row "Prompt complet" / "Full prompt" with "+" that opens the side window (the full English prompt).
-- **THE RULE (task 11): a column beside a photo never runs lower than the bottom of the photo, at every size, in French and in English.** For the anatomy of a prompt `scripts/case/anatomy.js` moves the last rows into the side window, in front of the full prompt, until the column fits, and the row of the window stands on the bottom line of the photo. The AI episodes and the text beside a photo keep their text no taller than the photo (checked, not cut). Stacked (a phone), the column stands under the photo with every row. Without JavaScript every row and the prompt are in the page. Tests: `tests/case/jane-task11-check.cjs`, `tests/case/blocks-check.cjs`.
-
-### Case chapter dock
-- **Style:** a dark panel (Ink fill, 8px radius), fixed at the bottom centre, 24px above the window edge, 58px high. Its width is whole columns of the page grid and never depends on the chapter title: 4 columns (5–8) from 1280px, 6 columns (4–9) from 768px, 8 columns (3–10) from 600px, all 4 columns on a phone. Left to right: the current chapter (number in white at 65%, tabular figures, then the title on one line, cut with an ellipsis; one button that opens the list), a 44px square language button, the pink "Me recruter" button (not on a phone), and a 2px reading-progress line along the bottom edge. A 16px chevron after the title shows that the button opens the list, and turns over while the list is open. Every control is 44px high.
-- **List:** opens above the dock at its width: white, 1px Hairline Grey border, 8px radius, 16px padding; "Sommaire" in Label type, then one 44px row per chapter (number in Slate in a 36px column, title on one line, hairline above each row, Mist on hover, the current chapter in 600 with an Ink number). An optional last row "← Tous les projets / Retour en haut" in Label type, off until the projects page exists. Closes with Esc, a click outside, a scroll of more than 40px, or a choice.
-- **Behaviour:** hidden while the first screen is in view; appears after the page is scrolled by more than 45% of the window height and goes away when the top of the Footer comes within 80px of the bottom edge. The top Navbar slides up while the dock is visible and returns in the Footer. The Navbar rule is a setting; two alternative modes are kept: always on top, and hidden only while scrolling down. Fade and 16px slide in 240ms (`--kc-case-motion-duration`), none with reduced motion.
-
-### Case carousel
-- **Row:** on a tablet and desktop frames of one height in their own proportions, never cropped (verticals up to about 5 of 12 columns, horizontals up to 8; 7 and 11 in a portrait window; the whole carousel at most 80% of the window height, Kamila 2026-11-30); on a phone same-size frames as wide as the column minus 20px (at least 3 of 4 columns, within 80% of the window). The row runs to the screen edge; small captions under the frames.
-- **Buttons:** 44px squares, 4px radius, above the row on the right. Mist with an Ink arrow; Slate on hover, Ink when pressed (white arrow); pink focus ring; a `--neutral-600` arrow at an edge. No border, no shadow.
-- **Motion (the only motion tokens of the case pages, Kamila 2026-11-29):** `--kc-case-motion-duration` 240ms and `--kc-case-motion-ease` `cubic-bezier(0.2, 0, 0, 1)` in `styles/case-tokens.css`, used only for the button state change and the scroll after a button or key press. Instant with reduced motion. No autoplay, no loop.
-
-### Case video (case pages, task 21, Kamila 2026-12-06)
-- **One block, three modes:** `link` (poster, white play disc, one link that opens the video's page in a new tab; no player on the page), `inline` (a file of the site with the browser's controls; sound only when the visitor plays it), `loop` (a pair of silent 10 s squares). The frame keeps the video's own proportions, the radius of every frame and the shared caption. One scheme in every chapter (task 22): subheading + description above, then the video; the block has no text or link of its own. A single video takes the whole field (8 columns on the split desktop, 12 on a tablet); a pair of tall videos with sound is 4 + 4 (6 + 6 on a tablet), the frame at most 90svh high as a photo, narrowing with 9:16 kept, at the left edge of its cell; a pair of loops 4 + 4. A phone is one column.
-- **Card loop (task 27):** an optional (field `zoom`, 1.12 for Tour de parole: grows the subject from the bottom edge, phones stay below the tags) silent loop over the photo of a "keep exploring" card; loads and plays only near the window, paused outside, the photo is the poster, none with `prefers-reduced-motion`, `object-fit: cover` in the unchanged 4:3 frame. Why: the cards show the motion of the project they point to. Affects the cards on example, greenly, jane and motion. Jane and Greenly covers also take the loop (webm + mp4 pair) like Motion.
-- **Cover loop (task 22; Jane and Greenly too since task 27):** a silent loop of at most 8 s over the cover photo; the photo is its poster and fallback; one file by window width (wide from 1100px, 4:5 below); none with `prefers-reduced-motion`. Why: the cover of a motion page shows motion, in 0.5–0.6 MB.
-- **Motion:** a loop plays only while it is in view and stands still (poster) with `prefers-reduced-motion`. Nothing autoplays with sound, nothing else on the page moves because of the video. Every video has a French `aria-label`; the play disc is the only colour change (Mist on hover, `--kc-case-motion-*`).
-
-### Before/after slider (case pages)
-- **Frame:** 3:4, 4px radius, two photos cropped at their focus; "before" left of a 2px white line, "after" right; a 44px round white handle with an Ink ↔ arrow.
-- **Labels:** Avant / Après (Before / After), 12px label, Ink on a white plate with a 4px radius, in the top corners.
-- **Behaviour:** click, drag, sideways swipe or tap; up and down swipes scroll the page; arrows on a hidden range input; pink focus ring on the frame. No motion.
-
-### Accordion (case pages)
-- Rows at least 44px, Inter 400 16px Ink (was 500 until 2026-12-02), "+" or "−" at the right (an arrow "→" on a row that opens a window), Hairline Grey lines between rows. No shadow, no fill. All closed at first.
-
-### Side window (case pages)
-- A modal panel at the right edge, 560px or the whole screen if narrower, white, the page shaded as behind the legal windows. A fixed head with the title (Figtree 700, 24px) and the ✕ of the legal windows (32px Mist square in a 44px target); only the content scrolls. No slide-in motion.
-
-### AI episodes (case pages)
-- Under the chapter title and intro. On a wide screen (from about 1400px) two episodes per row, each a photo of 3 columns and its text of 3; narrower, one per row (photo 6 + text 6), and one column on a phone. Never centred between wide empty fields. In the paired rows every gap is 24px.
-
-### Palette (case pages)
-- Four colours in a row on a desktop and a tablet, two per line on a phone. Under each strip, 16px down: the role (Inter 400 16px Ink, may take two lines), then one line "name · code" (Inter 400 14px Slate; no-break spaces around the dot, the code never breaks). No long caption. Guide for new cases: a name up to about 14 characters, a role up to about 20.
-
-### Case frames and prompt box
-- **Frames:** 4px radius, Mist placeholder while loading, image cropped with its focus point.
-- **Photo layout (task 7, 2026-12-02):** size gives the frame its role. A key, strong frame is wide: 10 columns, 3:2, in turn at the left (columns 1–10) and right (3–12) of the desktop grid, with no visible caption. Frames of equal weight are a pair, 6 + 6; secondary frames are 4 + 4 + 4 (3 + 3 + 3 + 3 only for the very small, and only with Kamila's agreement); sketches, schemes and failed attempts stay 3–6 columns. Good details are not hidden in a carousel and not smaller than 6 columns; a weak frame does not get the size of a strong one (and is left out if the story does not need it). Frames of one row have one width and one height; a frame that does not fit is cropped to the common proportion, never a 4 + 8 pair of two photos. Frames of a similar plan or background do not stand next to each other; frames that belong together do; a frame is never repeated. A crop never cuts a face or the main object: the position is the `focus` of the frame, and a frame that is cut anyway is narrowed. On the desktop profile (window from 1100px) a wide frame or a row is at most 90% of the window height high (the width stays, the rest is cropped); `minVisible` on a frame is the share of it that stays visible even then, so a face or the main object wins over the 90% limit. Tablet and phone keep their layouts.
-- **Prompt box:** 14px Inter on Mist, 16px padding, line breaks kept.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** keep the interface neutral (white, Mist, Pale Lilac Grey, Ink, Slate) and let the projects carry colour.
-- **Do** use Soft Orchid Pink only for the one call to action and for focus.
-- **Do** keep text at its approved size per profile and let layouts reflow around it.
-- **Do** keep every tap target at 44px or more and every focus state visible.
-- **Do** crop images with a focus point so faces stay in view, and keep readable text as text, never inside an image.
-- **Do** give French and English the same facts, layout and visual weight.
-
-### Don't:
-- **Don't** introduce a third typeface or a new colour; extend the existing tokens or ask first.
-- **Don't** use greys lighter than Slate for text.
-- **Don't** change a link's colour on hover; weight or opacity is the signal.
-- **Don't** add shadows, thick black lines or decorative borders to the interface; numbers are used only as chapter numbers.
-- **Don't** scale text with the viewport to make a composition fit.
-- **Don't** fabricate facts, figures, clients or quotes in case studies; leave the gap instead.
+- `!important`, `style=` in the markup, numbers and colours outside the tokens, fonts from Google (check `css-check`); links to files of the old site (`old-site-check`); `support.js`, `x-dc` and lab code (no check of its own: a search of the branch at acceptance, plan section 7, point 3).
+- Layout fields in the case data (`span`, `ratio`, `tone`, `layout` and others): the JSON holds only content and the variant name as a word (`case-json-check`).
+- Shadows, the side menu `split`, blocks only from `example`.

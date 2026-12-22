@@ -1,0 +1,50 @@
+// Step 4.9б: the iPad emulation in WebKit (the engine of Safari), after the switch.
+// Run from the root: cp docs/rebuild-step-4.9b/ipad-emulation-webkit.cjs.txt ./_ipad.cjs && node _ipad.cjs; rm _ipad.cjs   (--mouse: control with a mouse, must give code 1)
+// Emulation only: a real iPad was not used.
+const { webkit, devices } = require('playwright');
+const http = require('http');
+const MOUSE = process.argv.includes('--mouse');
+const BASE = 'http://127.0.0.1:8011';
+const DEVS = ['iPad Pro 11 landscape', 'iPad Pro 11', 'iPad (gen 7) landscape', 'iPad Mini'];
+const PAGES = ['/cases/jane/', '/en/cases/motion/'];
+const KILL = setTimeout(() => { console.log('TIMEOUT 150 s'); process.exit(2); }, 150000);
+(async () => {
+  const { pagesHandler } = await import(process.cwd() + '/tests/runtime/pages-server.mjs');
+  const srv = http.createServer(pagesHandler(process.cwd())).listen(8011);
+  const b = await webkit.launch({ timeout: 15000 });
+  console.log(`WebKit ${b.version()}${MOUSE ? ', control with a mouse' : ''}`);
+  const total = DEVS.length * PAGES.length; let n = 0, bad = 0; const t0 = Date.now();
+  const tick = setInterval(() => console.log(`сделано ${n} из ${total}`), 30000);
+  for (const d of DEVS) for (const p of PAGES) {
+    const dev = { ...devices[d] };
+    if (MOUSE) { dev.hasTouch = false; dev.isMobile = false; }
+    const ctx = await b.newContext(dev);
+    const pg = await ctx.newPage(); pg.setDefaultTimeout(15000);
+    const errors = [], missing = [];
+    pg.on('pageerror', e => errors.push(String(e)));
+    pg.on('response', r => { if (r.status() >= 400) missing.push(r.status() + ' ' + r.url()); });
+    await pg.goto(BASE + p, { waitUntil: 'load', timeout: 15000 });
+    await pg.waitForTimeout(2500);
+    const video = await pg.evaluate(async () => {
+      const v = document.querySelector('.kc-cover-media video');
+      if (!v) return null;
+      const a = v.currentTime; await new Promise(r => setTimeout(r, 700));
+      return { src: v.currentSrc.split('/').pop(), plays: !v.paused && v.currentTime !== a, error: v.error && v.error.message };
+    });
+    if (MOUSE) await pg.mouse.move(300, 300); else await pg.touchscreen.tap(200, 300);
+    await pg.evaluate(() => window.scrollTo(0, 600)); await pg.waitForTimeout(200);
+    const r = await pg.evaluate(() => {
+      const m = q => matchMedia(q).matches;
+      const cover = document.querySelector('.kc-cover-title');
+      return { w: innerWidth, h: innerHeight, pageW: document.documentElement.scrollWidth, hoverHover: m('(hover: hover)'), pointerFine: m('(pointer: fine)'), coarse: m('(pointer: coarse)'),
+        cursorEls: document.querySelectorAll('.kc-cursor').length, coverPx: cover ? getComputedStyle(cover).fontSize : null };
+    });
+    const ok = !r.hoverHover && !r.pointerFine && r.cursorEls === 0 && r.pageW <= r.w && !errors.length && !missing.length;
+    if (!ok) bad++;
+    n++; console.log(`${ok ? 'OK ' : 'BAD'} ${d} ${p} ${JSON.stringify({ ...r, video, errors, missing })}`);
+    await ctx.close();
+  }
+  clearInterval(tick); await b.close(); srv.close(); clearTimeout(KILL);
+  console.log(`итог: ${total - bad} из ${total}, ${((Date.now() - t0) / 1000).toFixed(1)} с`);
+  process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(3); });

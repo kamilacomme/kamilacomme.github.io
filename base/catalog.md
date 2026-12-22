@@ -2,7 +2,7 @@
 
 Source of the block list: the three case JSON files in `content/cases/` (Jane, Greenly, Motion). This is the content contract: what a page may say and which
 named variant it may pick. How a block looks (columns, sizes, colours, spacing) is **not** here and **not** in the JSON: it is one rule in `base/blocks/<block>/style.css`
-taking numbers from `tokens.css` (the tokens and their roles: `DESIGN.md`). The old catalogue `docs/case-components.md` stays valid for the old pages until step 4.9в.
+taking numbers from `tokens.css` (the tokens and their roles: `DESIGN.md`).
 
 Checked by `node scripts/cases/tools/docs-check.mjs` against the code: the types and variants of the table of blocks equal those of `case-json-check.mjs`, the accents those of
 `base/motion/accent.mjs`, every token named here exists and every number written right after a token name is its value.
@@ -192,7 +192,7 @@ Everything appears once, the first screen is never held back, the layout never m
 | `stat-bars` | the bars fill from the left one after another (`fill`) |
 | `stat-grid` | the tiles come up one after another with a small overshoot (`pop`) |
 | `lead`, `quote` | the words follow the scroll in both directions (`follow`) |
-| `track` | the stages light up one after another with the scroll, in both directions, as on the site now and in the lab (`scripts/case/track.js` of a74be87): a stage not reached has an empty dot, a grey line (`line-subtle`) and its text paler; a reached one takes its real look (a done stage: dark dot and line drawn dark) (No 124, accepted by Kamila 21-12) |
+| `track` | the stages light up one after another with the scroll, in both directions, as on the site now and in the lab (a74be87, the old script `track.js`): a stage not reached has an empty dot, a grey line (`line-subtle`) and its text paler; a reached one takes its real look (a done stage: dark dot and line drawn dark) (No 124, accepted by Kamila 21-12) |
 | `image-pair` `slider`, the first of the page | the curtain swings once when it is on the screen; a touch, a click or a key stops it |
 | `ai-episode` | the episode chosen with a tab fades in |
 | `video` `link` | the play disc turns grey under the mouse |

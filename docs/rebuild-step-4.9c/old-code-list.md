@@ -5,7 +5,7 @@
 | № | Группа | Что в ней | Кто от неё зависит | Решение |
 |---|---|---|---|---|
 | 1 | `chapter-menu` | пустой блок в данных трёх кейсов | скрытый заголовок первой главы Motion (сборка ставила его перед этим блоком) | сначала правка сборки, потом удалить |
-| 2 | Картинки и видео старых кейсов | `assets/cases/jane`, `greenly`, `motion`: 234 файла, 29,1 МБ | **7 файлов берёт главная** (список ниже); остальные никто | удалить всё, кроме этих 7 |
+| 2 | Картинки и видео старых кейсов | `assets/cases/jane`, `greenly`, `motion`: 234 файла, 29,1 МБ | **5 файлов берёт главная** (список ниже); остальные никто | удалить всё, кроме этих 5 |
 | 3 | Страница `example` | `cases/example/`, `en/cases/example/`, её данные, 99 картинок: 5,5 МБ | никто на сайте; старые тесты | удалить |
 | 4 | Стили и скрипты старых кейсов | `styles/case-*.css`, `styles/reserve/`, `scripts/case/*`: 27 файлов, 227 КБ | только `example`; старые тесты; новая база упоминает их в комментариях, но не читает | удалить после группы 3 |
 | 5 | Старая сборка кейсов | части `scripts/content/` (блоки, раскладка, проверки, картинки) | `scripts/content/build.mjs` (собирает главную) и `content:check`; старые тесты | разделить: часть главной остаётся, остальное удалить |
@@ -16,7 +16,7 @@
 ## Не удаляется никогда на этом шаге
 - **Футер** (кейсы и главная): `templates/partials/footer.html`, `scripts/footer/site-footer.js`, `curtain-cloth.js`, `assets/about/footer-curtain.webp`.
 - **Google Analytics и баннер cookies**: `scripts/analytics/*`, `styles/hire-cookie-overrides.css` (строка, которая прячет баннер), разметка баннера в `templates/page.html`, код согласия в `portfolio-controller.js`.
-- **Главная из `assets/cases/`**, 7 файлов: `jane/jane-hero-wide.mp4`, `jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp`, `greenly/greenly-hero-wide.mp4`, `motion/hero-loop-wide.mp4`, `motion/motion-reveal-photo-inside-out-horizontal-1024.webp`, `tour-de-parole/` (2 файла, названы в данных главной `content/projects.json`).
+- **Главная из `assets/cases/`**, 5 файлов и 2 файла `tour-de-parole`: `jane/jane-hero-wide.mp4`, `jane/jane-reveal-photo-model-behind-bag-horizontal-1024.webp`, `greenly/greenly-hero-wide.mp4`, `motion/hero-loop-wide.mp4`, `motion/motion-reveal-photo-inside-out-horizontal-1024.webp`, `tour-de-parole/` (2 файла, названы в данных главной `content/projects.json`).
 - `assets/favicon.png`, `_ds/`, `support.js`, `portfolio-controller.js`, остальные `styles/` и `assets/`: главная и 404.
 - Замороженные эталоны `tests/baseline/`, `tests/qa/references/`.
 

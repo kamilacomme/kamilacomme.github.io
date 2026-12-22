@@ -64,14 +64,6 @@
       }
     },
     {
-      "id": "example",
-      "purpose": "Example page with every case block on real frames, for block prototypes. Draft: not linked from the site, not in the project list, noindex.",
-      "file": "cases/example.json",
-      "layout": "dock",
-      "status": "draft",
-      "robots": "noindex, nofollow"
-    },
-    {
       "id": "greenly",
       "purpose": "Case study “Workflow IA pour les présentations” (Greenly), sent to a recruiter. Draft: noindex, not linked from the site, not in the project list.",
       "file": "cases/greenly.json",

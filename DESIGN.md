@@ -179,7 +179,8 @@ Rules:
 - Page background `surface-page` (white), grey plates and windows `surface-panel`, white plates on photos and the cursor circle `surface-plate`, the navbar pill `nav-pill-light`, the dark tab of the dock `surface-dock` with the text `text-on-dark`.
 - Lines: ordinary `line-subtle`, selected and active `line-active`, the callout line `line-callout`, the read part of the dock strip `line-progress`.
 - Pink: only the action `action` («Me recruter») and the result bar `bar-accent`; the other bars are `bar-base` (blue).
-- The focus ring `focus-ring` is graphite, not pink.
+- The footer stands on `surface-dock`, the dark surface of the interface, with all its text in `text-on-dark`; levels differ by size, not by colour.
+- The focus ring `focus-ring` is graphite, not pink; on the dark footer it takes `text-on-dark`.
 - The «Avant / Après» plates and the handle of the slider take their colour from the brightness of their picture: `plate-on-dark`, `plate-on-light`. Variant B (`plate-on-dark-soft`, `plate-on-light-soft`) is switched on by one token, `media-plate-soft`; it is 0 % now, that is variant A, as Kamila decided (№ 79).
 - The dimming under the «Prompt» window: `backdrop`.
 
@@ -234,7 +235,7 @@ Rules:
 | role | colour | value | where used |
 | --- | --- | --- | --- |
 | `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, chrome, code-box, hero-reveal, layout/page, lead, motion, next-cards, numbered-rows, palette-swatches, parts/compare, parts/drawer, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
-| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, chrome, hero-reveal, layout/media, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
+| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, chrome, footer, hero-reveal, layout/media, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
 | `surface-page` | `white` | #ffffff | chrome, layout/page, parts/drawer |
 | `surface-panel` | `neutral-200` | #f6f4f6 | ai-episode, chrome, code-box, hero-reveal, logo-showcase, next-cards, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid, video |
 | `line-subtle` | `neutral-400` | #e6e0e6 | ai-episode, chrome, hero-reveal, layout/media, motion, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
@@ -244,8 +245,8 @@ Rules:
 | `nav-pill-light` | `neutral-200` | #f6f4f6 | chrome |
 | `backdrop` | `ink-72` | rgba(8, 8, 10, 0.72) | parts/drawer |
 | `surface-plate` | `white` | #ffffff | motion, next-cards, prompt-anatomy, video |
-| `surface-dock` | `neutral-900` | #222022 | chrome |
-| `text-on-dark` | `white` | #ffffff | chrome, parts/compare |
+| `surface-dock` | `neutral-900` | #222022 | chrome, footer |
+| `text-on-dark` | `white` | #ffffff | chrome, footer, parts/compare |
 | `line-progress` | `neutral-900` | #222022 | chrome |
 | `focus-ring` | `neutral-900` | #222022 | layout/page, parts/compare |
 | `bar-base` | `blue-300` | #b0e5fd | stat-bars |
@@ -321,11 +322,11 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 <!-- gen:space -->
 | role | value (from the narrow screen to the wide one) | where used |
 | --- | --- | --- |
-| `gap-title` | 16px | ai-episode, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
+| `gap-title` | 16px | ai-episode, footer, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
 | `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
-| `gap-list` | 32px | ai-episode, layout/flow, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
+| `gap-list` | 32px | ai-episode, footer, layout/flow, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
-| `gap-block` | 48px · 64px from 630 | hero-reveal, layout/flow, next-cards, two-columns |
+| `gap-block` | 48px · 64px from 630 | footer, hero-reveal, layout/flow, next-cards, two-columns |
 | `gap-section` | 80px · 128px from 630 | layout/flow, video |
 | `gap-chapter` | 128px · 192px from 630 | layout/flow |
 | `nav-space` | 72px | layout/page |
@@ -346,7 +347,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `inset-sommaire` | 16px | chrome |
 | `inset-sommaire-end` | 8px | chrome |
 | `gap-page-end` | 80px | next-cards |
-| `gap-tight` | 8px | ai-episode, chapter-title, hero-reveal, layout/media, motion, next-cards, parts/drawer, stat-bars, track, two-columns |
+| `gap-tight` | 8px | ai-episode, chapter-title, footer, hero-reveal, layout/media, motion, next-cards, parts/drawer, stat-bars, track, two-columns |
 | `gap-track` | 24px | track |
 | `inset-panel` | 16px · 24px from 500 | code-box, parts/drawer, stat-grid |
 <!-- /gen -->
@@ -380,7 +381,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
 | `grid-width` | auto · 960px from 1080 | chrome, layout/grid |
 | `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
-| `grid-lane-media` | 1 / -1 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
+| `grid-lane-media` | 1 / -1 | ai-episode, footer, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
 | `grid-passport` | repeat(8, minmax(0, 1fr)) | hero-reveal |
 | `grid-passport-label` | 1 / 3 | hero-reveal |
 | `grid-passport-value` | 3 / -1 | hero-reveal |
@@ -440,7 +441,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-swatch-height` | 128px | palette-swatches |
 | `media-cover` | 4 / 5 · 16 / 9 from 500 | hero-reveal |
 | `media-drawer-width` | 560px | parts/drawer |
-| `media-tap` | 44px | chrome, parts/compare, parts/drawer |
+| `media-tap` | 44px | chrome, footer, parts/compare, parts/drawer |
 | `media-tap-mark` | 32px | parts/drawer |
 | `media-episode-phone` | 3 / 4 | ai-episode |
 | `media-compare-start` | 50% | parts/compare |
@@ -559,8 +560,18 @@ Rules:
 | `motion-dock-end` | 80px | chrome |
 <!-- /gen -->
 
+## Footer
+
+One shared part of every page (`base/footer/`, texts and links in `content/cases-base/footer.json`), as the navbar and the dock: a new look or a new text changes only there.
+
+- A dark surface across the window, the content on the media lane of the grid, as high as its content (no full screen, no curtain).
+- Top: the phrase and the e-mail in the role `display` (400 italic, 700 upright). Bottom: contacts in `body` on the left, legal links in `caption` on the right; on a phone one under the other.
+- Distances: `gap-block` over the phrase and between the phrase and the lower row, `gap-list` under the row and between the legal links, `gap-title` between the contacts.
+- A legal link opens its text in the side window `base/parts/drawer/`; the area to tap is `media-tap` 44 high.
+- No motion of its own. The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).
+
 ## What the base does not have
 
 - `!important`, `style=` in the markup, numbers and colours outside the tokens, fonts from Google (check `css-check`); links to files of the old site (`old-site-check`); `support.js`, `x-dc` and lab code (no check of its own: a search of the branch at acceptance, plan section 7, point 3).
 - Layout fields in the case data (`span`, `ratio`, `tone`, `layout` and others): the JSON holds only content and the variant name as a word (`case-json-check`).
-- Shadows, a footer on the cases, the side menu `split`, blocks only from `example`.
+- Shadows, the side menu `split`, blocks only from `example`.

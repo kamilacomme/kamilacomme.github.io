@@ -1,0 +1,34 @@
+const {chromium,webkit}=require('playwright');setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},100000);let n=0;setInterval(()=>console.log('done '+n),30000).unref();
+const bad=[];const gaps={};
+const run=async(eng,name,c)=>{const b=await eng.launch(name=='chrome'?{channel:'chrome'}:{});
+ for(const l of ['','en/'])for(const [w,h] of [[320,640],[393,852],[768,1024],[1440,900]])for(const rm of w==393?['no-preference','reduce']:['no-preference']){
+  const x=await b.newContext({viewport:{width:w,height:h},isMobile:w<1000,hasTouch:w<1000,reducedMotion:rm});const p=await x.newPage();p.setDefaultTimeout(15000);const id=`${name} ${c} ${l||'fr'} ${w} ${rm}`,no=(q,m)=>{if(!q)bad.push(id+': '+m)};
+  p.on('pageerror',e=>bad.push(id+': '+e));
+  await p.addInitScript(()=>{window.__cls=0;try{new PerformanceObserver(z=>{for(const e of z.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}});
+  await p.goto(`http://localhost:8000/${l}cases/${c}/`);await p.evaluate(()=>document.fonts.ready);
+  let over=0,last=-1;
+  for(let i=0;i<90;i++){const r=await p.evaluate(()=>{const e=document.documentElement;scrollBy({top:innerHeight*.45,behavior:'instant'});return scrollY});await p.waitForTimeout(30);
+   if(r===last)break;last=r;}
+  // footer entering the window: step back one screen and go down slowly; the dock must stay hidden while the footer is seen
+  await p.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight-innerHeight-document.querySelector('.kc-footer').offsetHeight,behavior:'instant'}));await p.waitForTimeout(400);
+  for(let i=0;i<8;i++){await p.evaluate(()=>scrollBy({top:document.querySelector('.kc-footer').offsetHeight/7,behavior:'instant'}));await p.waitForTimeout(40);
+   if(await p.evaluate(()=>{const f=document.querySelector('.kc-footer').getBoundingClientRect(),d=document.querySelector('.kc-dock');return f.top<innerHeight-1&&d.hasAttribute('data-visible')}))over++;}
+  await p.waitForTimeout(500);
+  const g=await p.evaluate(()=>{const R=q=>document.querySelector(q).getBoundingClientRect(),f=R('.kc-footer'),u=R('.kc-next-list'),end=document.documentElement.scrollHeight-scrollY;
+   const an=document.querySelector('.kc-footer').getAnimations({subtree:true}).length,d=getComputedStyle(document.querySelector('.kc-dock'));
+   const ds=[...document.querySelectorAll('.kc-footer-contacts li,.kc-footer-link')].map(e=>e.getBoundingClientRect().bottom);
+   return {cardFooter:Math.round(f.top-u.bottom),footer:Math.round(f.height),footerEnd:Math.round(end-f.bottom),topIn:Math.round(R('.kc-footer-lead').top-f.top),textEnd:Math.round(end-Math.max(...ds)),ox:document.documentElement.scrollWidth-innerWidth,cls:window.__cls,an,dock:d.opacity,tap:getComputedStyle(document.querySelector('.kc-footer-link'),'::before').height,linkMid:(()=>{const e=document.querySelector('.kc-footer-link').getBoundingClientRect();return [0,-20,20].every(k=>document.elementFromPoint(e.left+5,e.top+e.height/2+k)?.closest('.kc-footer-link'))})(),foots:document.querySelectorAll('footer').length}});
+  no(!over,'dock over footer '+over);no(g.dock=='0','dock opacity '+g.dock);no(g.ox<=0,'overflow '+g.ox);no(!g.an,'animations');no(g.footerEnd===0,'after footer '+g.footerEnd);no(g.cls<.1,'cls '+g.cls);no(g.tap=='44px','tap '+g.tap);no(g.linkMid,'tap area');
+  no(await p.getByRole('contentinfo').count()===1,'contentinfo');
+  if(rm=='no-preference'){ // keyboard
+   const T=name=='webkit'?'Alt+Tab':'Tab';await p.evaluate(()=>[...document.querySelectorAll('.kc-next-card')].filter(e=>e.getClientRects().length).pop().focus());
+   const seq=[];for(let i=0;i<3;i++){await p.keyboard.press(T);seq.push(await p.evaluate(()=>document.activeElement.className))}
+   no(seq.join()==='kc-footer-mail,kc-footer-link,kc-footer-link','tab '+seq);
+   const ring=await p.evaluate(()=>getComputedStyle(document.activeElement).outlineColor);no(ring==='rgb(255, 255, 255)','ring '+ring);
+   await p.keyboard.press('Enter');await p.waitForTimeout(100);const o=await p.evaluate(()=>({id:document.querySelector('dialog[open]')?.id,inn:!!document.activeElement.closest('dialog')}));no(o.id==='politique-de-confidentialite'&&o.inn,'dialog '+JSON.stringify(o));
+   await p.keyboard.press('Escape');await p.waitForTimeout(100);const q=await p.evaluate(()=>[document.querySelector('dialog[open]')===null,document.activeElement.dataset.drawer]);no(q[0]&&q[1]==='politique-de-confidentialite','esc '+q);
+   for(const s of await p.$$eval('.kc-footer-link',e=>e.map(x=>x.dataset.drawer))){await p.click(`[data-drawer="${s}"]`);const ok=await p.evaluate(s=>{const d=document.getElementById(s);return d.open&&d.scrollWidth<=d.clientWidth},s);no(ok,'open '+s);await p.click(`#${s} .kc-drawer-close`)}
+  }
+  (gaps[`${w}`]??=new Set()).add(`${g.cardFooter}/${g.footer}/${g.footerEnd} inside ${g.topIn}, last text → end ${g.textEnd}`);(gaps.cls??=[]).push(g.cls);n++;await x.close();}
+ await b.close();};
+Promise.all([...['jane','greenly','motion'].map(c=>run(chromium,'chrome',c)),run(webkit,'webkit','jane')]).then(()=>{for(const k in gaps)console.log(k,k=='cls'?'max '+Math.max(...gaps[k]):[...gaps[k]].join(' | '));console.log('views',n,'errors',bad.length);[...new Set(bad)].slice(0,25).forEach(e=>console.log(' ✗ '+e));process.exit(bad.length?1:0)}).catch(e=>{console.error(e);process.exit(3)});

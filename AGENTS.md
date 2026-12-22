@@ -29,7 +29,7 @@ Where Kamila has accepted the lab, carry it over as it is in the lab, without fi
 - code of the lab (`index.html` of the lab, `lab-motion.js`, patches);
 - numbers and colours outside the tokens (`base/tokens.json` → `tokens.css`);
 - fields of the look in the JSON of the cases (`span`, `ratio`, `ratioMobile`, `focus`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`). The JSON holds only content and the name of a block variant as a word;
-- fonts from Google, blocks used only by `example`, the side menu `split`, a footer on the cases.
+- fonts from Google, blocks used only by `example`, the side menu `split`. The footer of the cases is the one shared component `base/footer/` (Kamila 22-12, No 134): never a footer of one page.
 
 ## Acceptance
 Section 7 of `docs/rebuild-plan.md` and the checks of section 6. Between steps only the fast checks of the step; the full run once, after the approval of Kamila, before the words «вливай в main». The old checks (230 hashes, matrix 492, release run in the Linux lab) are not a criterion for this branch.

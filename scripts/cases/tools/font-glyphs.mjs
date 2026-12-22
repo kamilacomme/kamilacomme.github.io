@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads the character map (cmap) of woff2 files and says which characters they draw.
 //   node scripts/cases/tools/font-glyphs.mjs <file.woff2> [...]          list each file: glyph count and whether it has →
-//   node scripts/cases/tools/font-glyphs.mjs --check                        every character of the case texts (content/cases/*.json)
+//   node scripts/cases/tools/font-glyphs.mjs --check                        every character of the case texts (content/cases/*.json) and of the footer (content/cases-base/footer.json)
 //                                                                  must be in every own text font file of tokens.json; exit 1 names the missing ones
 // No dependency: woff2 = header + table directory + one Brotli stream (node:zlib); the cmap table is never transformed.
 import fs from 'node:fs';
@@ -76,13 +76,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   } else {
     const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'base', 'tokens.json'), 'utf8'));
     const text = new Set();
-    for (const f of fs.readdirSync(path.join(repo, 'content', 'cases')).filter((f) => /^[a-z]+\.json$/.test(f))) {
+    for (const f of [...fs.readdirSync(path.join(repo, 'content', 'cases')).filter((f) => /^[a-z]+\.json$/.test(f)).map((f) => 'cases/' + f), 'cases-base/footer.json']) {
       const walk = (v, key) => {
         if (typeof v === 'string') { if (!['src', 'file', 'poster', 'href', 'id', 'type', 'variant', 'hex', 'code'].includes(key)) for (const ch of v) text.add(ch.codePointAt(0)); }
         else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
         else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
       };
-      walk(JSON.parse(fs.readFileSync(path.join(repo, 'content', 'cases', f), 'utf8')), '');
+      walk(JSON.parse(fs.readFileSync(path.join(repo, 'content', f), 'utf8')), '');
     }
     for (const c of [...text]) if (c < 0x20 || c === 0x7f) text.delete(c);
     let missing = 0;

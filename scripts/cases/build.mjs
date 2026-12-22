@@ -16,15 +16,25 @@ import vm from 'node:vm';
 import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mjs';
 import { ROOT, CASES, LANGS, PAGE_DIRS, pageDir } from './paths.mjs';
 import * as chrome from '../../base/chrome/render.mjs';   // navbar and dock of every page (step 4.3д)
+import * as foot from '../../base/footer/render.mjs';     // footer of every page (22-12, No 134)
 
 const BASE = path.join(ROOT, 'base');
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const tokens = JSON.parse(read(path.join(BASE, 'tokens.json')));
 const site = JSON.parse(read(path.join(ROOT, 'content', 'cases-base', 'site.json')));   // texts of the navbar, the dock, the cards and the round cursor
+const footerData = JSON.parse(read(path.join(ROOT, 'content', 'cases-base', 'footer.json')));   // texts, links and legal texts of the footer
 const pairs = JSON.parse(read(path.join(BASE, 'layout', 'pairs.json')));
 
 // ---- blocks of the base ----
+// a part of the base (base/parts/<name>/) asked for by a block or by the footer
+function partFiles(names, who) {
+  return (names || []).map((n) => {
+    const d = path.join(BASE, 'parts', n), pc = path.join(d, 'style.css'), pj = path.join(d, 'behavior.js');
+    if (!fs.existsSync(pc)) throw new Error(`${who}: part ${n} has no style.css`);
+    return { name: n, css: pc, js: fs.existsSync(pj) ? pj : null };
+  });
+}
 async function loadBlocks() {
   const dir = path.join(BASE, 'blocks');
   const blocks = {};
@@ -36,11 +46,7 @@ async function loadBlocks() {
     const mod = await import(pathToFileURL(r).href);
     // parts: shared pieces of the base the block needs (base/parts/<name>/style.css and behavior.js; step 4.3г);
     // group: consecutive blocks of this type render once, together (render gets the list)
-    const parts = (mod.parts || []).map((n) => {
-      const d = path.join(BASE, 'parts', n), pc = path.join(d, 'style.css'), pj = path.join(d, 'behavior.js');
-      if (!fs.existsSync(pc)) throw new Error(`block ${name}: part ${n} has no style.css`);
-      return { name: n, css: pc, js: fs.existsSync(pj) ? pj : null };
-    });
+    const parts = partFiles(mod.parts, `block ${name}`);
     blocks[name] = { render: mod.render, group: !!mod.group, parts, css: c, js: fs.existsSync(js) ? js : null };
   }
   return blocks;
@@ -61,9 +67,10 @@ function bp(css, file) {
     return b.value;
   });
 }
-// the parts the used blocks need, each once, by name
+// the parts the used blocks and the footer need, each once, by name
 function partsOf(usedBlocks, blocks) {
   const m = new Map();
+  for (const p of partFiles(foot.parts, 'footer')) m.set(p.name, p);
   for (const n of [...usedBlocks].sort()) for (const p of blocks[n].parts || []) m.set(p.name, p);
   return [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -79,6 +86,7 @@ function pageCss(usedBlocks, blocks, depth) {
   for (const name of [...usedBlocks].sort()) add(blocks[name].css);
   add(path.join(BASE, 'layout', 'flow.css'));        // last: the distance wins over a block's margin: 0
   add(path.join(BASE, 'chrome', 'style.css'));       // navbar and dock of every page (step 4.3д)
+  add(path.join(BASE, 'footer', 'style.css'));       // footer of every page (22-12)
   add(path.join(BASE, 'motion', 'style.css'));       // motion of every page (step 4.7): the ways of moving, after the blocks
   return parts.join('\n');
 }
@@ -275,6 +283,7 @@ ${chrome.dock(site, cctx)}
 <main class="kc-case">
 ${sections.join('\n')}
 </main>
+${foot.footer(footerData, cctx)}
 </body>
 </html>
 `;

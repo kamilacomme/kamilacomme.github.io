@@ -39,7 +39,7 @@ const PLACES = [
   ['outer', 'обложка: описание → видео, видео → паспорт (шаг блока, П7)', 'gap-block', '.kc-passport'],
   ['outer', 'перед блоком с заголовком или большим текстом', 'gap-section', '.kc-gap-section'],
   ['outer', 'глава → глава; последний блок → «Continuer»', 'gap-chapter', '.kc-gap-chapter'],
-  ['outer', 'карточки «Continuer» → конец страницы', 'gap-page-end', '.kc-next'],
+  ['outer', 'карточки «Continuer» → футер', 'gap-page-end', '.kc-next'],
   ['edge', 'поле страницы слева и справа', 'grid-margin', '.kc-grid'],
   ['edge', 'верх обложки: навбар 72 + гаттер + 24 → теги', 'gap-cover-tags', '.kc-cover'],
   // rhythm: a pair of one element
@@ -68,6 +68,10 @@ const PLACES = [
   ['inner', 'рядом в строке: подпись ↔ «+», заголовок окна ↔ крестик, название ↔ значение, референс ↔ референс', 'gap-title', '.kc-anatomy-row'],
   ['inner', 'рядом в строке: подпись ↔ «+», заголовок окна ↔ крестик, название ↔ значение, референс ↔ референс', 'gap-title', '.kc-refs', 'gap'],   // row-gap and column-gap: references in a row
 
+  // footer of every page (22-12, No 134)
+  ['inner', 'футер: верх футера → фраза; фраза с почтой → контакты', 'gap-block', '.kc-footer'],
+  ['inner', 'футер: верх футера → фраза; фраза с почтой → контакты', 'gap-block', '.kc-footer-end'],
+  ['inner', 'футер: телефон ↔ город', 'gap-title', '.kc-footer-contacts'],
   ['rhythm', 'заголовок → текст', 'gap-title', '*'],
   // inner: inside a block
   // Kamila 15-12, decision (1) on 3б: below 500 each cell of the pair of tall videos is a block with its own subheading,

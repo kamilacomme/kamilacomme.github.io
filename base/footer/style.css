@@ -1,0 +1,82 @@
+/* Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134). Only existing roles, no token of its own.
+   A dark surface across the window (surface-dock, the dark surface of the interface), the content on the grid, as high as its content.
+   Inside: gap-block (48 / 64) over the phrase and between the phrase and the lower row, gap-list (32) under the row.
+   Letters are trimmed to cap height and baseline, so every number is the distance by eye. */
+.kc-footer {
+  padding-block: var(--gap-block) var(--gap-list);
+  background: var(--surface-dock);
+  color: var(--text-on-dark);
+}
+.kc-footer-lead {
+  grid-column: var(--grid-lane-media);
+  margin: 0;
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  text-transform: var(--type-display-case);
+  text-box: trim-both cap alphabetic;
+}
+.kc-footer-mail {
+  display: block;
+  inline-size: fit-content;
+  color: inherit;
+  font-weight: var(--type-display-key-weight);
+  font-style: var(--type-display-key-style);
+  text-decoration: none;
+}
+.kc-footer-end {
+  grid-column: var(--grid-lane-media);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-list);
+  margin-top: var(--gap-block);
+}
+.kc-footer-contacts, .kc-footer-legal { display: flex; margin: 0; padding: 0; list-style: none; }
+.kc-footer-contacts {
+  flex-direction: column;
+  gap: var(--gap-title);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  white-space: nowrap;
+}
+.kc-footer-contacts > li { text-box: trim-both cap alphabetic; }
+.kc-footer-legal { flex-wrap: wrap; gap: var(--gap-list); }
+.kc-footer-legal > li { display: flex; }
+.kc-footer-link {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  text-transform: var(--type-caption-case);
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* the area to tap is 44 high, the letters keep their distances */
+.kc-footer-link::before { content: ""; position: absolute; inset: 0; block-size: var(--media-tap); margin-block: auto; }
+/* the ring of the base is dark: on the dark surface it takes the colour of the text */
+:is(.kc-footer-mail, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
+
+/* the legal texts in the side window */
+.kc-legal-group + .kc-legal-group { margin-top: var(--gap-list); }
+.kc-legal-title, .kc-legal-text { margin: 0; }
+.kc-legal-title {
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+}
+.kc-legal-text {
+  color: var(--text-muted);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+:is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }

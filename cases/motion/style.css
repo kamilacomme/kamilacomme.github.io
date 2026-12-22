@@ -675,6 +675,106 @@ picture > source { display: none; }
   picture[data-later] { display: none; }
 }
 
+/* base/parts/drawer/style.css */
+/* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
+   A part of the base, not a block: the blocks that open such a window (prompt-anatomy, ai-episode) name it in `parts`.
+   Row: 44 high (tap), lines over and under it, the label in the ui role, «+» at the right.
+   Window: on the right, 560 wide from 500, the whole screen below 500; the page under it darkened (backdrop);
+   head: title (subheading role) and the close button 44 with a grey square 32; body: the prompt in the code role on grey. */
+.kc-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-title);
+  inline-size: var(--media-fill);
+  min-block-size: var(--media-tap);
+  margin: 0;
+  padding: var(--gap-tight) 0;
+  border: 0;
+  border-block: var(--line-width) solid var(--line-subtle);
+  background: transparent;
+  color: var(--text-default);
+  font: var(--type-ui);
+  letter-spacing: var(--type-ui-tracking);
+  text-transform: var(--type-ui-case);
+  text-align: start;
+  cursor: pointer;
+}
+.kc-action::after { content: "+"; }
+.kc-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  background: var(--surface-page);
+  color: var(--text-default);
+}
+.kc-drawer::backdrop { background: var(--backdrop); }
+.kc-drawer[open] { display: flex; flex-direction: column; }
+.kc-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-title);
+  padding: var(--inset-drawer-y) var(--inset-panel);
+  border-block-end: var(--line-width) solid transparent;
+}
+.kc-drawer[data-scrolled] .kc-drawer-head { border-block-end-color: var(--line-subtle); }
+.kc-drawer-title {
+  margin: 0;
+  font: var(--type-subheading);
+  letter-spacing: var(--type-subheading-tracking);
+  text-transform: var(--type-subheading-case);
+}
+.kc-drawer-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--media-tap);
+  block-size: var(--media-tap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-default);
+  font: var(--type-ui);
+  cursor: pointer;
+}
+.kc-drawer-close span {
+  display: grid;
+  place-items: center;
+  inline-size: var(--media-tap-mark);
+  block-size: var(--media-tap-mark);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+}
+.kc-drawer-body {
+  flex: auto;
+  overflow: auto;
+  padding: var(--inset-panel);
+}
+.kc-prompt {
+  margin: 0;
+  padding: var(--inset-panel);
+  border-radius: var(--radius-case);
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font: var(--type-code);
+  letter-spacing: var(--type-code-tracking);
+  text-transform: var(--type-code-case);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 500px) {
+  .kc-drawer { inline-size: var(--media-drawer-width); inset-inline: auto 0; }
+}
+
 /* base/blocks/chapter-intro/style.css */
 /* Intro of a chapter: body 14/21, text-muted, text lane. */
 .kc-intro {
@@ -821,7 +921,7 @@ picture > source { display: none; }
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-case, surface-panel under it), the tags on it inset-plate from the corner
    (label on a white plate, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
-   gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-page-end (80) to the end of the page. */
+   gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-page-end (80) to the footer. */
 .kc-next { padding-bottom: var(--gap-page-end); }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
@@ -1213,6 +1313,90 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
 @media (prefers-reduced-motion: reduce) {
   .kc-nav, .kc-dock, .kc-dock-arrow { transition: none; }
 }
+
+/* base/footer/style.css */
+/* Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134). Only existing roles, no token of its own.
+   A dark surface across the window (surface-dock, the dark surface of the interface), the content on the grid, as high as its content.
+   Inside: gap-block (48 / 64) over the phrase and between the phrase and the lower row, gap-list (32) under the row.
+   Letters are trimmed to cap height and baseline, so every number is the distance by eye. */
+.kc-footer {
+  padding-block: var(--gap-block) var(--gap-list);
+  background: var(--surface-dock);
+  color: var(--text-on-dark);
+}
+.kc-footer-lead {
+  grid-column: var(--grid-lane-media);
+  margin: 0;
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  text-transform: var(--type-display-case);
+  text-box: trim-both cap alphabetic;
+}
+.kc-footer-mail {
+  display: block;
+  inline-size: fit-content;
+  color: inherit;
+  font-weight: var(--type-display-key-weight);
+  font-style: var(--type-display-key-style);
+  text-decoration: none;
+}
+.kc-footer-end {
+  grid-column: var(--grid-lane-media);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-list);
+  margin-top: var(--gap-block);
+}
+.kc-footer-contacts, .kc-footer-legal { display: flex; margin: 0; padding: 0; list-style: none; }
+.kc-footer-contacts {
+  flex-direction: column;
+  gap: var(--gap-title);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  white-space: nowrap;
+}
+.kc-footer-contacts > li { text-box: trim-both cap alphabetic; }
+.kc-footer-legal { flex-wrap: wrap; gap: var(--gap-list); }
+.kc-footer-legal > li { display: flex; }
+.kc-footer-link {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  text-transform: var(--type-caption-case);
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* the area to tap is 44 high, the letters keep their distances */
+.kc-footer-link::before { content: ""; position: absolute; inset: 0; block-size: var(--media-tap); margin-block: auto; }
+/* the ring of the base is dark: on the dark surface it takes the colour of the text */
+:is(.kc-footer-mail, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
+
+/* the legal texts in the side window */
+.kc-legal-group + .kc-legal-group { margin-top: var(--gap-list); }
+.kc-legal-title, .kc-legal-text { margin: 0; }
+.kc-legal-title {
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+  text-transform: var(--type-item-title-case);
+}
+.kc-legal-text {
+  color: var(--text-muted);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-transform: var(--type-body-case);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+:is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }
 
 /* base/motion/style.css */
 /* Motion of every page (step 4.7; variant D, accepted by Kamila 13-12; lab a74be87, lab-motion.js). One rule of the base for

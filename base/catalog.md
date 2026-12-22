@@ -163,9 +163,10 @@ The build writes them on every case page; the data has no field for them. One fo
 | --- | --- | --- |
 | title of a chapter | `base/blocks/chapter-title/` | number (two digits, as in the Sommaire) and name, from `chapter.title`; a chapter marked `unnumbered` has no number and its title is for screen readers only (Motion, No 85) |
 | navbar, dock, Sommaire | `base/chrome/` | section «The cover and the card» below; texts in `content/cases-base/site.json` (`nav`, `dock`) |
+| footer | `base/footer/` | the phrase, the e-mail, contacts and legal links after `<main>` (landmark `contentinfo`, `id="contact"`); the legal texts open in the window `base/parts/drawer/`; every text and link in `content/cases-base/footer.json`; no script of its own, no token of its own (docs/catalog-vs-lab.md No 134) |
 | cards «Continuer à explorer» | `base/blocks/next-cards/` | from `next` of the case and `content/cases-base/projects.json`; section below |
 | curtain «before / after» | `base/parts/compare/` | shared by the AI episode of Jane and `image-pair` `slider` |
-| window «Prompt» | `base/parts/drawer/` | shared by the anatomy of a prompt and the AI episodes |
+| side window | `base/parts/drawer/` | shared by the anatomy of a prompt, the AI episodes («Prompt») and the footer (legal texts) |
 | motion and the round cursor | `base/motion/` | section «Motion of the base» below; the labels of the cursor in `content/cases-base/site.json` (`cursor`) |
 | first screen first | `base/load/` | the first screen loads first, the rest near the window (`media-defer-ahead`, No 61) |
 

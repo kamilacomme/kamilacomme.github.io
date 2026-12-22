@@ -1895,6 +1895,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   text-transform: var(--type-body-case);
   white-space: nowrap;
 }
+.kc-footer-tel { position: relative; color: inherit; text-decoration: none; }
 .kc-footer-legal > li { display: flex; }
 .kc-footer-link {
   position: relative;
@@ -1917,12 +1918,13 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   .kc-footer-legal { flex-direction: row; gap: var(--gap-list); }
 }
 /* the area to tap: links one under the other share the space between them, so the areas never overlap; in one row it is 44 high */
-.kc-footer-link::before { content: "\a0"; position: absolute; inset: 0; block-size: fit-content; margin-block: auto; padding-block: var(--gap-inner); }
+:is(.kc-footer-link, .kc-footer-tel)::before { content: "\a0"; position: absolute; inset: 0; block-size: fit-content; margin-block: auto; padding-block: var(--gap-inner); }
 @media (min-width: 1080px) {
   .kc-footer-link::before { box-sizing: border-box; block-size: var(--media-tap); }
 }
+.kc-footer-tel::before { box-sizing: border-box; block-size: var(--media-tap); }   /* its neighbour is plain text: 44 high on every screen */
 /* the ring of the base is dark: on the dark surface it takes the colour of the text */
-:is(.kc-footer-mail, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
+:is(.kc-footer-mail, .kc-footer-tel, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
 
 /* the legal texts in the side window */
 .kc-legal-group + .kc-legal-group { margin-top: var(--gap-list); }

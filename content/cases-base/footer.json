@@ -4,7 +4,10 @@
     "en": "A full-time opportunity? Let's talk."
   },
   "email": "comme.kamila@gmail.com",
-  "emailHref": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F",
+  "emailHref": {
+    "fr": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F",
+    "en": "mailto:comme.kamila@gmail.com?subject=A%20permanent%20role%20with%20us%3F"
+  },
   "emailLabel": {
     "fr": "M’écrire à comme.kamila@gmail.com",
     "en": "Email me at comme.kamila@gmail.com"
@@ -12,7 +15,8 @@
   "contacts": [
     {
       "fr": "+33 (0) 7 45 67 03 83",
-      "en": "+33 (0) 7 45 67 03 83"
+      "en": "+33 (0) 7 45 67 03 83",
+      "href": "tel:+33745670383"
     },
     {
       "fr": "Paris, France",
@@ -79,7 +83,7 @@
             },
             {
               "fr": "Contact : https://support.github.com/contact",
-              "en": "Contact : https://support.github.com/contact"
+              "en": "Contact: https://support.github.com/contact"
             }
           ]
         },

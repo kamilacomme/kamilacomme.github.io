@@ -21,10 +21,10 @@ ${s.title ? `<h3 class="kc-legal-title">${text(s.title)}</h3>\n` : ''}${s.text.m
   return `<footer class="kc-footer" id="contact">
 <div class="kc-footer-curtain" data-curtain="${ctx.up}media/footer/curtain-cloth.js" data-texture="${ctx.up}media/footer/footer-curtain.webp" aria-hidden="true"></div>
 <div class="kc-footer-page">
-<p class="kc-footer-lead">${text(data.lead)} <a class="kc-footer-mail" href="${esc(data.emailHref)}" aria-label="${esc(ctx.l(data.emailLabel))}">${email}</a></p>
+<p class="kc-footer-lead">${text(data.lead)} <a class="kc-footer-mail" href="${esc(ctx.l(data.emailHref))}" aria-label="${esc(ctx.l(data.emailLabel))}">${email}</a></p>
 <div class="kc-footer-end">
 <ul class="kc-footer-contacts">
-${data.contacts.map((c) => `<li>${text(c)}</li>`).join('\n')}
+${data.contacts.map((c) => `<li>${c.href ? `<a class="kc-footer-tel" href="${esc(c.href)}">${text(c)}</a>` : text(c)}</li>`).join('\n')}
 </ul>
 <ul class="kc-footer-legal">
 ${data.legal.map((x) => `<li><button type="button" class="kc-footer-link" data-drawer="${x.id}" aria-haspopup="dialog">${text(x.title)}</button></li>`).join('\n')}

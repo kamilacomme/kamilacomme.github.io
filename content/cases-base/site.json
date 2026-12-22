@@ -36,7 +36,10 @@
       "fr": "Me recruter — m’écrire à comme.kamila@gmail.com",
       "en": "Hire me — email comme.kamila@gmail.com"
     },
-    "hireHref": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F"
+    "hireHref": {
+      "fr": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F",
+      "en": "mailto:comme.kamila@gmail.com?subject=A%20permanent%20role%20with%20us%3F"
+    }
   },
   "dock": {
     "label": {

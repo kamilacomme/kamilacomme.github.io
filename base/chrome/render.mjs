@@ -13,7 +13,7 @@ export function nav(site, ctx) {
 <div class="kc-nav-pill">
 <div class="kc-nav-start"><a class="kc-nav-link" href="${esc(ctx.l(n.projectsHref))}">${esc(ctx.l(n.projects))}</a></div>
 <a class="kc-nav-logo" href="${esc(ctx.l(n.home))}" aria-label="${esc(ctx.l(n.homeLabel))}"><span class="kc-nav-logo-text" aria-hidden="true">Kamila Comme<span class="kc-nav-logo-mark">®</span></span></a>
-<div class="kc-nav-end"><a class="kc-nav-link" href="${esc(ctx.pair)}" lang="${other}" hreflang="${other}" aria-label="${esc(ctx.l(n.langLabel))}" data-nav-lang>${esc(ctx.l(n.lang))}</a><a class="kc-nav-hire" href="${esc(n.hireHref)}" aria-label="${esc(ctx.l(n.hireLabel))}"><span>${esc(ctx.l(n.hire))}</span></a></div>
+<div class="kc-nav-end"><a class="kc-nav-link" href="${esc(ctx.pair)}" lang="${other}" hreflang="${other}" aria-label="${esc(ctx.l(n.langLabel))}" data-nav-lang>${esc(ctx.l(n.lang))}</a><a class="kc-nav-hire" href="${esc(ctx.l(n.hireHref))}" aria-label="${esc(ctx.l(n.hireLabel))}"><span>${esc(ctx.l(n.hire))}</span></a></div>
 </div>
 </nav>
 </header>`;

@@ -1,5 +1,7 @@
 # Case pages: layout rules (v1.6, 2026-12-05)
 
+> **22-12:** the tests `tests/case/*` named below checked the old case pages and were removed with them (step 4.9в, decision of Kamila). The rules stay. The new pages are checked by `scripts/cases/tools/`.
+
 Decisions of Kamila. Earlier versions (v1.0-v1.5) lived outside the repository (the Claude project); this file is the copy that coding assistants and the text-writing chat read. The code owner of every size below is `styles/case-tokens.css`; `tests/case/hierarchy-check.cjs` checks them.
 
 ## 1. Roles and sizes (desktop / tablet / phone)

@@ -14,6 +14,8 @@ colors:
   backdrop: "rgba(8, 8, 10, 0.72)"
   surface-plate: "#ffffff"
   surface-dock: "#222022"
+  surface-footer: "#000000"
+  text-on-dark-muted: "#9e9a9e"
   text-on-dark: "#ffffff"
   line-progress: "#222022"
   focus-ring: "#222022"
@@ -169,7 +171,7 @@ The tone is calm, precise, a little playful: Figtree for headings, Inter for eve
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 145 primitives (40 colours, 14 steps of the spacing scale, 51 of motion) and 325 role variables (17 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 30 of the grid, 37 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 146 primitives (41 colours, 14 steps of the spacing scale, 51 of motion) and 327 role variables (17 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 30 of the grid, 38 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -179,7 +181,7 @@ Rules:
 - Page background `surface-page` (white), grey plates and windows `surface-panel`, white plates on photos and the cursor circle `surface-plate`, the navbar pill `nav-pill-light`, the dark tab of the dock `surface-dock` with the text `text-on-dark`.
 - Lines: ordinary `line-subtle`, selected and active `line-active`, the callout line `line-callout`, the read part of the dock strip `line-progress`.
 - Pink: only the action `action` («Me recruter») and the result bar `bar-accent`; the other bars are `bar-base` (blue).
-- The footer stands on `surface-dock`, the dark surface of the interface, with all its text in `text-on-dark`; levels differ by size, not by colour.
+- The footer stands on `surface-footer` (full black) with the text in `text-on-dark` and the legal links in `text-on-dark-muted`; this grey is never text on white.
 - The focus ring `focus-ring` is graphite, not pink; on the dark footer it takes `text-on-dark`.
 - The «Avant / Après» plates and the handle of the slider take their colour from the brightness of their picture: `plate-on-dark`, `plate-on-light`. Variant B (`plate-on-dark-soft`, `plate-on-light-soft`) is switched on by one token, `media-plate-soft`; it is 0 % now, that is variant A, as Kamila decided (№ 79).
 - The dimming under the «Prompt» window: `backdrop`.
@@ -189,6 +191,7 @@ Rules:
 | colour | value | source | roles that take it |
 | --- | --- | --- | --- |
 | `white` | #ffffff | 12-12 catalogue | `surface-page`, `surface-plate`, `text-on-dark`, `plate-on-dark` |
+| `black-full` | #000000 | added by the base | `surface-footer` |
 | `black` | #222022 | full brand palette | no role (stays in the palette, Kamila 21-12) |
 | `bg-light` | #fffafe | full brand palette | no role (stays in the palette, Kamila 21-12) |
 | `neutral-100` | #fdfcfd | full brand palette | no role (stays in the palette, Kamila 21-12) |
@@ -197,7 +200,7 @@ Rules:
 | `neutral-400` | #e6e0e6 | 12-12 catalogue | `line-subtle`, `plate-on-dark-soft` |
 | `neutral-500` | #d6d1d6 | full brand palette | no role (stays in the palette, Kamila 21-12) |
 | `neutral-600` | #bdb7bd | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `neutral-700` | #9e9a9e | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-700` | #9e9a9e | 12-12 catalogue | `text-on-dark-muted` |
 | `neutral-800` | #5c575c | 12-12 catalogue | `text-muted`, `line-callout`, `plate-on-light-soft` |
 | `neutral-900` | #222022 | 12-12 catalogue | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
 | `pink-100` | #fff5fe | full brand palette | no role (stays in the palette, Kamila 21-12) |
@@ -245,7 +248,9 @@ Rules:
 | `nav-pill-light` | `neutral-200` | #f6f4f6 | chrome |
 | `backdrop` | `ink-72` | rgba(8, 8, 10, 0.72) | parts/drawer |
 | `surface-plate` | `white` | #ffffff | motion, next-cards, prompt-anatomy, video |
-| `surface-dock` | `neutral-900` | #222022 | chrome, footer |
+| `surface-dock` | `neutral-900` | #222022 | chrome |
+| `surface-footer` | `black-full` | #000000 | footer |
+| `text-on-dark-muted` | `neutral-700` | #9e9a9e | footer |
 | `text-on-dark` | `white` | #ffffff | chrome, footer, parts/compare |
 | `line-progress` | `neutral-900` | #222022 | chrome |
 | `focus-ring` | `neutral-900` | #222022 | layout/page, parts/compare |
@@ -304,7 +309,7 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 | `space.6` | 48px | `gap-block`, `media-dock-tab-min`, `media-bar` |
 | `space.8` | 64px | `gap-block`, `media-dock-tab-min`, `media-play` |
 | `space.9` | 72px | `nav-space` |
-| `space.10` | 80px | `gap-section`, `gap-page-end`, `media-cursor`, `motion-dock-end` |
+| `space.10` | 80px | `gap-section`, `media-cursor`, `motion-dock-end` |
 | `space.16` | 128px | `gap-section`, `gap-chapter`, `media-swatch-height` |
 | `space.20` | 160px | `media-sommaire-max`, `media-window-reserve` |
 | `space.24` | 192px | `gap-chapter` |
@@ -313,7 +318,7 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 <!-- /gen -->
 
 Three groups (check `spacing-groups`: the smallest outer distance is not smaller than the largest inner one):
-- **Outer**: between blocks, chapters and at the end of the page: `gap-block` 48 / 64, `gap-section` 80 / 128, `gap-chapter` 128 / 192, `gap-page-end` 80; the room under the navbar above the cover `nav-space` 72; the page edge `grid-margin`.
+- **Outer**: between blocks, chapters and at the end of the page: `gap-block` 48 / 64, `gap-section` 80 / 128, `gap-chapter` 128 / 192; the cards «Continuer» → the footer `gap-block`; the room under the navbar above the cover `nav-space` 72; the page edge `grid-margin`.
 - **Inner**: paddings of plates and windows, row ↔ row and frame ↔ frame inside a block: `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, gutter `grid-gutter` 16 / 24, `gap-row` 16, `gap-track` 24, `gap-tight` 8, `gap-inner` 4, `gap-inner-x` 8.
 - **Rhythm**: a pair inside one element: title → text `gap-title` 16, cover title → description `gap-cover-title` 16 / 24 (№ 103), text → list, table, grid `gap-list` 32, text → frame inside a block `gap-stack` 32, cover tags → title `gap-cover-tags` 24, frame → caption `gap-tight` 8.
 - The navbar, the dock and the Sommaire keep their own paddings (`nav-top`, `inset-pill-x`, `inset-nav-x`, `gap-nav`, `inset-control`, `inset-action`, `inset-dock`, `gap-dock-tab`, `inset-sommaire`, `inset-sommaire-end`).
@@ -322,17 +327,17 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 <!-- gen:space -->
 | role | value (from the narrow screen to the wide one) | where used |
 | --- | --- | --- |
-| `gap-title` | 16px | ai-episode, footer, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
+| `gap-title` | 16px | ai-episode, hero-reveal, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
 | `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
 | `gap-list` | 32px | ai-episode, footer, layout/flow, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
-| `gap-block` | 48px · 64px from 630 | footer, hero-reveal, layout/flow, next-cards, two-columns |
+| `gap-block` | 48px · 64px from 630 | hero-reveal, layout/flow, next-cards, two-columns |
 | `gap-section` | 80px · 128px from 630 | layout/flow, video |
 | `gap-chapter` | 128px · 192px from 630 | layout/flow |
-| `nav-space` | 72px | layout/page |
-| `gap-inner` | 4px | ai-episode, chrome, hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
+| `nav-space` | 72px | footer, layout/page |
+| `gap-inner` | 4px | ai-episode, chrome, footer, hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
 | `gap-inner-x` | 8px | hero-reveal, motion, next-cards, parts/compare, prompt-anatomy |
-| `gap-cover-tags` | 24px | hero-reveal |
+| `gap-cover-tags` | 24px | footer, hero-reveal |
 | `gap-stack` | 32px | ai-episode, prompt-anatomy, video |
 | `inset-plate` | 8px · 16px from 500 | next-cards, parts/compare, prompt-anatomy |
 | `inset-drawer-y` | 16px | parts/drawer |
@@ -342,11 +347,10 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `gap-nav` | 4px · 24px from 630 | chrome |
 | `inset-control` | 8px · 16px from 630 | chrome |
 | `inset-action` | 16px · 24px from 630 | chrome |
-| `inset-dock` | 16px · 32px from 500 | chrome |
+| `inset-dock` | 16px · 32px from 500 | chrome, footer |
 | `gap-dock-tab` | 4px · 8px from 630 | chrome |
 | `inset-sommaire` | 16px | chrome |
 | `inset-sommaire-end` | 8px | chrome |
-| `gap-page-end` | 80px | next-cards |
 | `gap-tight` | 8px | ai-episode, chapter-title, footer, hero-reveal, layout/media, motion, next-cards, parts/drawer, stat-bars, track, two-columns |
 | `gap-track` | 24px | track |
 | `inset-panel` | 16px · 24px from 500 | code-box, parts/drawer, stat-grid |
@@ -381,7 +385,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
 | `grid-width` | auto · 960px from 1080 | chrome, layout/grid |
 | `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
-| `grid-lane-media` | 1 / -1 | ai-episode, footer, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
+| `grid-lane-media` | 1 / -1 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
 | `grid-passport` | repeat(8, minmax(0, 1fr)) | hero-reveal |
 | `grid-passport-label` | 1 / 3 | hero-reveal |
 | `grid-passport-value` | 3 / -1 | hero-reveal |
@@ -400,7 +404,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-refs` | repeat(3, minmax(0, 1fr)) | ai-episode |
 | `grid-stack` | "stack" | parts/compare, video |
 | `grid-nav` | 1 / -1 · 2 / 12 from 740 · 3 / 11 from 1080 | chrome |
-| `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) from 630 | chrome |
+| `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) from 630 | chrome, footer |
 | `grid-sommaire` | 32px minmax(0, 1fr) | chrome |
 | `grid-card` | 1 / -1 · span 6 from 500 · span 4 from 1080 | next-cards |
 | `grid-lane-clips` | 1 / -1 · 3 / 11 from 630 | video |
@@ -450,6 +454,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-dock-tab-min` | 48px · 64px from 630 | chrome |
 | `media-dock-arrow` | 12px · 16px from 630 | chrome |
 | `media-sommaire-width` | 304px | chrome |
+| `media-footer` | 100svh | footer |
 | `media-sommaire-max` | calc(100svh - 160px) | chrome |
 | `media-window-reserve` | 160px | motion |
 | `media-nav-shift` | 0 -100% | chrome |
@@ -457,7 +462,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-progress` | 0 | chrome |
 | `media-card` | 4 / 3 | next-cards |
 | `media-layer` | 520 | chrome |
-| `media-defer-ahead` | 100% 0px | load, next-cards |
+| `media-defer-ahead` | 100% 0px | footer, load, next-cards |
 | `media-track-dot` | 16px | track |
 | `media-bar` | 48px | stat-bars |
 | `media-plate-soft` | 0% | parts/compare |
@@ -562,13 +567,13 @@ Rules:
 
 ## Footer
 
-One shared part of every page (`base/footer/`, texts and links in `content/cases-base/footer.json`), as the navbar and the dock: a new look or a new text changes only there.
+One shared part of every page (`base/footer/`, texts and links in `content/cases-base/footer.json`), as the navbar and the dock: a new look or a new text changes only there. **The look is the old footer of the site, on purpose** (Kamila 22-12, No 136): a new one is designed together with the new home page and replaces it here.
 
-- A dark surface across the window, the content on the media lane of the grid, as high as its content (no full screen, no curtain).
-- Top: the phrase and the e-mail in the role `display` (400 italic, 700 upright). Bottom: contacts in `body` on the left, legal links in `caption` on the right; on a phone one under the other.
-- Distances: `gap-block` over the phrase and between the phrase and the lower row, `gap-list` under the row and between the legal links, `gap-title` between the contacts.
-- A legal link opens its text in the side window `base/parts/drawer/`; the area to tap is `media-tap` 44 high.
-- No motion of its own. The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).
+- A black screen across the window (`surface-footer`), as high as the window (`media-footer`), with the moving curtain under the text. The curtain is the file of the home page (`curtain-cloth.js`, three.js from esm.sh), copied by the build to `media/footer/`; it loads only near the footer and closes with the scroll. With «reduce motion» it does not wave; without the network the footer is plain black.
+- Top: the phrase and the e-mail in the role `display` (400 italic, 700 upright), under the navbar. Bottom: contacts in `body`, legal links in `caption`, colour `text-on-dark-muted`; from 1080 the links in the middle of the row, below 1080 under the contacts.
+- It stands on the edge of the window (`inset-dock`), not on the grid of the case.
+- A legal link opens its text in the side window `base/parts/drawer/`.
+- The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).
 
 ## What the base does not have
 

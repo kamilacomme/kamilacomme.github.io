@@ -1,19 +1,32 @@
-/* Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134). Only existing roles, no token of its own.
-   A dark surface across the window (surface-dock, the dark surface of the interface), the content on the grid, as high as its content.
-   Inside: gap-block (48 / 64) over the phrase and between the phrase and the lower row, gap-list (32) under the row.
-   Letters are trimmed to cap height and baseline, so every number is the distance by eye. */
+/* Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134, 136): the old footer of the site, measured 22-12 on the lab a74be87.
+   A black screen across the window, as high as the window (more when the content needs it), the curtain under the text.
+   The phrase stands under the navbar (72 + 24, from 630 72 + 48), contacts and legal links at the bottom, on the margin of the window
+   (inset-dock 16 / 32, the edge the dock stands on), not on the grid of the case: as in the old footer. From 1080 the legal links in the middle of the row. */
 .kc-footer {
-  padding-block: var(--gap-block) var(--gap-list);
-  background: var(--surface-dock);
+  position: relative;
+  isolation: isolate;
+  min-block-size: var(--media-footer);
+  background: var(--surface-footer);
   color: var(--text-on-dark);
 }
+.kc-footer-curtain { position: absolute; inset: 0; overflow: hidden; }
+.kc-footer-page {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap-list);
+  min-block-size: var(--media-footer);
+  padding: calc(var(--nav-space) + var(--gap-cover-tags)) var(--inset-dock) var(--gap-cover-tags);
+  pointer-events: none;   /* the mouse moves the curtain; the links take it back */
+}
+.kc-footer-page :is(a, button) { pointer-events: auto; }
 .kc-footer-lead {
-  grid-column: var(--grid-lane-media);
   margin: 0;
   font: var(--type-display);
   letter-spacing: var(--type-display-tracking);
   text-transform: var(--type-display-case);
-  text-box: trim-both cap alphabetic;
 }
 .kc-footer-mail {
   display: block;
@@ -23,26 +36,14 @@
   font-style: var(--type-display-key-style);
   text-decoration: none;
 }
-.kc-footer-end {
-  grid-column: var(--grid-lane-media);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--gap-list);
-  margin-top: var(--gap-block);
-}
-.kc-footer-contacts, .kc-footer-legal { display: flex; margin: 0; padding: 0; list-style: none; }
+.kc-footer-end { display: grid; gap: var(--gap-list); align-items: end; }
+.kc-footer-contacts, .kc-footer-legal { display: flex; flex-direction: column; gap: var(--gap-tight); margin: 0; padding: 0; list-style: none; }
 .kc-footer-contacts {
-  flex-direction: column;
-  gap: var(--gap-title);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   text-transform: var(--type-body-case);
   white-space: nowrap;
 }
-.kc-footer-contacts > li { text-box: trim-both cap alphabetic; }
-.kc-footer-legal { flex-wrap: wrap; gap: var(--gap-list); }
 .kc-footer-legal > li { display: flex; }
 .kc-footer-link {
   position: relative;
@@ -50,16 +51,25 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--text-on-dark-muted);
   font: var(--type-caption);
   letter-spacing: var(--type-caption-tracking);
   text-transform: var(--type-caption-case);
-  text-box: trim-both cap alphabetic;
   white-space: nowrap;
   cursor: pointer;
 }
-/* the area to tap is 44 high, the letters keep their distances */
-.kc-footer-link::before { content: ""; position: absolute; inset: 0; block-size: var(--media-tap); margin-block: auto; }
+@media (min-width: bp(compact)) {
+  .kc-footer-page { padding-block: calc(var(--nav-space) + var(--gap-cover-tags) + var(--gap-cover-tags)) var(--gap-list); }
+}
+@media (min-width: bp(desktop)) {
+  .kc-footer-end { grid-template-columns: var(--grid-nav-pill); /* the middle one in the centre, as the logo in the navbar */ }
+  .kc-footer-legal { flex-direction: row; gap: var(--gap-list); }
+}
+/* the area to tap: links one under the other share the space between them, so the areas never overlap; in one row it is 44 high */
+.kc-footer-link::before { content: "\a0"; position: absolute; inset: 0; block-size: fit-content; margin-block: auto; padding-block: var(--gap-inner); }
+@media (min-width: bp(desktop)) {
+  .kc-footer-link::before { box-sizing: border-box; block-size: var(--media-tap); }
+}
 /* the ring of the base is dark: on the dark surface it takes the colour of the text */
 :is(.kc-footer-mail, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
 

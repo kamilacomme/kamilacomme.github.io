@@ -1,13 +1,17 @@
 // Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134): one shared part of the base, as the navbar and the dock.
 // A new look changes base/footer/, a new text changes content/cases-base/footer.json; no page and no block knows what is inside.
-// Top: the phrase and the e-mail (role display, as the lead of a case: 400 italic and 700 upright). Bottom: contacts | legal links.
+// The look is the old footer of the site (Kamila 22-12, No 136), until the new home page brings a new one: a black screen with the curtain,
+// top: the phrase and the e-mail (role display: 400 italic and 700 upright), bottom: contacts | legal links.
 // A legal link opens its text in the side window of the base (part «drawer», as «Prompt»): focus, Esc and the way back are the browser's.
 // id="contact": the address of the footer of the old pages (/cases/jane/#contact) keeps working.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const parts = ['drawer'];
 
-// data: content/cases-base/footer.json; ctx: { l (text of the language), t (typeset) }
+// files the footer shares with the home page: the build copies them to media/footer/ (one source, no second copy in the repository)
+export const files = { 'curtain-cloth.js': 'curtain-cloth.js', 'footer-curtain.webp': 'assets/about/footer-curtain.webp' };
+
+// data: content/cases-base/footer.json; ctx: { l (text of the language), t (typeset), up (path to the root of the site) }
 export function footer(data, ctx) {
   const text = (x) => ctx.t(ctx.l(x), { last: false });
   const email = esc(data.email).replace('@', '<wbr>@');   // on a phone the address may break before the @
@@ -15,7 +19,8 @@ export function footer(data, ctx) {
 ${s.title ? `<h3 class="kc-legal-title">${text(s.title)}</h3>\n` : ''}${s.text.map((p) => `<p class="kc-legal-text">${text(p)}</p>`).join('\n')}
 </div>`;
   return `<footer class="kc-footer" id="contact">
-<div class="kc-grid">
+<div class="kc-footer-curtain" data-curtain="${ctx.up}media/footer/curtain-cloth.js" data-texture="${ctx.up}media/footer/footer-curtain.webp" aria-hidden="true"></div>
+<div class="kc-footer-page">
 <p class="kc-footer-lead">${text(data.lead)} <a class="kc-footer-mail" href="${esc(data.emailHref)}" aria-label="${esc(ctx.l(data.emailLabel))}">${email}</a></p>
 <div class="kc-footer-end">
 <ul class="kc-footer-contacts">

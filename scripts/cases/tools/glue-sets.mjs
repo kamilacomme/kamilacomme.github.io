@@ -126,6 +126,10 @@ async function buildSet(set, tmp) {
   const dir = path.join(tmp, set);
   fs.mkdirSync(dir, { recursive: true });
   for (const d of ['base', 'content', 'scripts/cases']) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true });
+  for (const from of Object.values((await import(pathToFileURL(path.join(ROOT, 'base/footer/render.mjs')).href)).files)) {   // files the footer shares with the home page (No 136)
+    fs.mkdirSync(path.dirname(path.join(dir, from)), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, from), path.join(dir, from));
+  }
   fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'));
   const pretty = set.includes('+pretty'), fine = set.includes('+fine'), rules = set.replace(/\+(pretty|fine)/g, '');
   let typo = typographyOf(rules);

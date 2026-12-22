@@ -58,6 +58,7 @@
 :root {
   /* Primitives: only this file and the tokens page use them. */
   --p-color-white: #ffffff;
+  --p-color-black-full: #000000;
   --p-color-black: #222022;
   --p-color-bg-light: #fffafe;
   --p-color-neutral-100: #fdfcfd;
@@ -215,6 +216,8 @@
   --backdrop: var(--p-color-ink-72);
   --surface-plate: var(--p-color-white);
   --surface-dock: var(--p-color-neutral-900);
+  --surface-footer: var(--p-color-black-full);
+  --text-on-dark-muted: var(--p-color-neutral-700);
   --text-on-dark: var(--p-color-white);
   --line-progress: var(--p-color-neutral-900);
   --focus-ring: var(--p-color-neutral-900);
@@ -252,7 +255,6 @@
   --gap-dock-tab: var(--p-space-half);
   --inset-sommaire: var(--p-space-2);
   --inset-sommaire-end: var(--p-space-1);
-  --gap-page-end: var(--p-space-10);
   --gap-tight: var(--p-space-1);
   --gap-track: var(--p-space-3);
   --inset-panel: var(--p-space-2);
@@ -304,6 +306,7 @@
   --media-dock-tab-min: var(--p-space-6);
   --media-dock-arrow: 12px;
   --media-sommaire-width: 304px;
+  --media-footer: 100svh;
   --media-sommaire-max: calc(100svh - var(--p-space-20));
   --media-window-reserve: var(--p-space-20);
   --media-nav-shift: 0 -100%;

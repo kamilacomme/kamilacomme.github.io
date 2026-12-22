@@ -50,7 +50,7 @@ Short list (`principles-list`, every text ≤ 160 signs): below 1080 a column wi
 
 ## Distances: 30 roles in three groups (step 4.6б, Kamila 15-12)
 All numbers come from the scale 4 / 8 / 16 / 24 / 32 / 48 / 64 / 72 / 80 / 128 / 192 (`tokens.json`); one relation has one role (48 roles → 30 after the merges P1–P9, N1, N2, `docs/catalog-vs-lab.md` No 90–101).
-- **Outer** (between blocks, chapters, the intro and the content): `gap-block` 48 / 64 (also inside the cover: description → loop → passport), `gap-section` 80 / 128, `gap-chapter` 128 / 192, `gap-page-end` 80; the edge of the page: `grid-margin`, `nav-space`.
+- **Outer** (between blocks, chapters, the intro and the content): `gap-block` 48 / 64 (also inside the cover: description → loop → passport), `gap-section` 80 / 128, `gap-chapter` 128 / 192; the cards «Continuer» → the footer `gap-block`; the edge of the page: `grid-margin`, `nav-space`.
 - **Inner** (padding of plates and windows, the corner of a frame, row ↔ row and frame ↔ frame inside a block): `inset-panel` 16 / 24, `inset-plate` 8 / 16, `inset-drawer-y` 16, the gutter 16 / 24 (`grid-gutter`: frame ↔ frame, photo block ↔ photo block, cells of a grid), `gap-row` 16, `gap-tight` 8, `gap-track` 24, `gap-inner` 4, `gap-inner-x` 8.
 - **Rhythm** (a pair of one element): title → text `gap-title` 16 (the cover: `gap-cover-title` 16 below 630, 24 from 630, two steps, its own relation of the rhythm; **decided by Kamila 16-12**, No 103; the line height 1.1 of the cover title is not reduced: descenders g, y, p, q and accents of two lines would come too close), title or text → list, table, grid `gap-list` 32, text → frame inside a block `gap-stack` 32, frame → caption `gap-tight` 8.
 - **Label → title, two relations (decided by Kamila 15-12, No 104):** a group of plates (the tags of the cover) → title 24 (`gap-cover-tags`); a small label (the number of a chapter) → title 8 (`gap-tight`).
@@ -163,7 +163,7 @@ The build writes them on every case page; the data has no field for them. One fo
 | --- | --- | --- |
 | title of a chapter | `base/blocks/chapter-title/` | number (two digits, as in the Sommaire) and name, from `chapter.title`; a chapter marked `unnumbered` has no number and its title is for screen readers only (Motion, No 85) |
 | navbar, dock, Sommaire | `base/chrome/` | section «The cover and the card» below; texts in `content/cases-base/site.json` (`nav`, `dock`) |
-| footer | `base/footer/` | the phrase, the e-mail, contacts and legal links after `<main>` (landmark `contentinfo`, `id="contact"`); the legal texts open in the window `base/parts/drawer/`; every text and link in `content/cases-base/footer.json`; no script of its own, no token of its own (docs/catalog-vs-lab.md No 134) |
+| footer | `base/footer/` | the phrase, the e-mail, contacts and legal links after `<main>` (landmark `contentinfo`, `id="contact"`); the legal texts open in the window `base/parts/drawer/`; every text and link in `content/cases-base/footer.json`; the look is the old footer with its curtain until the new home page (behavior.js loads the curtain near the footer; docs/catalog-vs-lab.md No 134, 136) |
 | cards «Continuer à explorer» | `base/blocks/next-cards/` | from `next` of the case and `content/cases-base/projects.json`; section below |
 | curtain «before / after» | `base/parts/compare/` | shared by the AI episode of Jane and `image-pair` `slider` |
 | side window | `base/parts/drawer/` | shared by the anatomy of a prompt, the AI episodes («Prompt») and the footer (legal texts) |

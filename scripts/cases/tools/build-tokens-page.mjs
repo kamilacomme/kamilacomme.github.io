@@ -126,7 +126,6 @@ const gapDemo = {
   'inset-sommaire': [`<div class="demo-photo"><span class="t-caption">край Sommaire</span></div>`, `<p class="t-label">${site.dock.title.fr}</p>`],
   'inset-sommaire-end': [`<p class="t-label">${site.dock.title.fr}</p>`, `<p class="t-ui">01 &nbsp; ${fr(chapter2.title)}</p>`],
   'gap-inner-x': [`<p class="t-label" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-label" lang="fr">${fr(hero.tags[1])}</p>`],
-  'gap-page-end': [`<p class="t-body" lang="fr">${fr(hero.description)}</p>`, `<div class="demo-photo"><span class="t-caption">конец страницы</span></div>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
   if (!gapDemo[k]) throw new Error(`no demo for space role ${k}`);

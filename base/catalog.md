@@ -168,6 +168,7 @@ The build writes them on every case page; the data has no field for them. One fo
 | side window | `base/parts/drawer/` | shared by the anatomy of a prompt, the AI episodes («Prompt») and the footer (legal texts) |
 | motion and the round cursor | `base/motion/` | section «Motion of the base» below; the labels of the cursor in `content/cases-base/site.json` (`cursor`) |
 | first screen first | `base/load/` | the first screen loads first, the rest near the window (`media-defer-ahead`, No 61) |
+| Google Analytics | `base/analytics/` | the counter of the home page (same ID, consent granted, no banner), only on kamilacomme.github.io, asked after the cover is painted and the page is loaded (docs/catalog-vs-lab.md No 139) |
 
 ## Accents (step 4.7; plan 3.2)
 A photo block or a list may name one way of moving with the field `accent`, a word, never a number or a duration. Exactly these words on exactly these blocks

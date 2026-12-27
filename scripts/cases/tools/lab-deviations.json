@@ -1,61 +1,67 @@
 {
- "_note": "Differences from the lab that Kamila approved (13-12, answers to step 4.1). The check treats exactly these as allowed; an entry that no longer occurs is an error (stale). Everything else is a difference.",
- "jane": {
-  "fr": {
-   "jsonOnly": [
-    "Rôle",
-    "Logo, direction artistique, design produit"
-   ],
-   "labOnly": [
-    "Livrables",
-    "Logo, palette, sac, campagne, packaging"
-   ]
+  "_note": "Differences from the lab that Kamila approved (13-12, answers to step 4.1). The check treats exactly these as allowed; an entry that no longer occurs is an error (stale). Everything else is a difference. 27-12: the quote of Jane and the lead of Greenly EN have new texts, decision of Kamila (docs/catalog-vs-lab.md No 147).",
+  "jane": {
+    "fr": {
+      "jsonOnly": [
+        "Rôle",
+        "Logo, direction artistique, design produit",
+        "Do not stretch, flatten, elongate, twist, melt or redesign the handbag."
+      ],
+      "labOnly": [
+        "Livrables",
+        "Logo, palette, sac, campagne, packaging",
+        "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones."
+      ]
+    },
+    "en": {
+      "jsonOnly": [
+        "Role",
+        "Logo, art direction, product design",
+        "Do not stretch, flatten, elongate, twist, melt or redesign the handbag."
+      ],
+      "labOnly": [
+        "Deliverables",
+        "Logo, palette, bag, campaign, packaging",
+        "Make the physical compression subtle but unmistakable. The soft leather yields only at the two rock-contact zones."
+      ]
+    }
   },
-  "en": {
-   "jsonOnly": [
-    "Role",
-    "Logo, art direction, product design"
-   ],
-   "labOnly": [
-    "Deliverables",
-    "Logo, palette, bag, campaign, packaging"
-   ]
-  }
- },
- "greenly": {
-  "fr": {
-   "jsonOnly": [
-    "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
-    "Outils",
-    "Claude Design, Google Slides, Apps Script, Notion"
-   ],
-   "labOnly": [
-    "Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.",
-    "Livrables",
-    "Workflow Claude, règles, blocs de mise en page, mode d’emploi"
-   ]
+  "greenly": {
+    "fr": {
+      "jsonOnly": [
+        "Un process documenté pour refondre ou créer une présentation, avec relecture humaine.",
+        "Outils",
+        "Claude Design, Google Slides, Apps Script, Notion"
+      ],
+      "labOnly": [
+        "Refondre ou créer une présentation en suivant un process documenté : règles de marque, blocs réutilisables, relecture humaine et limites claires.",
+        "Livrables",
+        "Workflow Claude, règles, blocs de mise en page, mode d’emploi"
+      ]
+    },
+    "en": {
+      "jsonOnly": [
+        "A documented process to rework or create a presentation, with human review.",
+        "Tools",
+        "Claude Design, Google Slides, Apps Script, Notion",
+        "I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable layout blocks, human review, clear limits."
+      ],
+      "labOnly": [
+        "Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits.",
+        "Deliverables",
+        "Claude workflow, written rules, layout blocks, user guide",
+        "I turned years of mismatched Google Slides into one documented Claude workflow: brand rules, reusable page-layout blocks, human review and clear limits."
+      ]
+    }
   },
-  "en": {
-   "jsonOnly": [
-    "A documented process to rework or create a presentation, with human review.",
-    "Tools",
-    "Claude Design, Google Slides, Apps Script, Notion"
-   ],
-   "labOnly": [
-    "Rework or create a presentation by following a documented process: brand rules, reusable blocks, human review and clear limits.",
-    "Deliverables",
-    "Claude workflow, written rules, layout blocks, user guide"
-   ]
+  "motion": {
+    "fr": {
+      "jsonOnly": [],
+      "labOnly": []
+    },
+    "en": {
+      "jsonOnly": [],
+      "labOnly": []
+    }
   }
- },
- "motion": {
-  "fr": {
-   "jsonOnly": [],
-   "labOnly": []
-  },
-  "en": {
-   "jsonOnly": [],
-   "labOnly": []
-  }
- }
 }

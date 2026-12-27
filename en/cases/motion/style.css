@@ -118,7 +118,6 @@
   --p-leading-22: 22px;
   --p-leading-26: 26px;
   --p-leading-34: 34px;
-  --p-leading-tight: 1.1;
   --p-leading-snug: 1.2;
   --p-leading-ui: 1.3;
   --p-leading-loose: 1.5;
@@ -402,7 +401,7 @@
   --focus-offset: var(--p-focus-offset);
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
-  --type-cover-leading: var(--p-leading-tight);
+  --type-cover-leading: var(--p-leading-snug);
   --type-cover-weight: var(--p-weight-bold);
   --type-cover-style: normal;
   --type-cover-tracking: var(--p-tracking-display);
@@ -907,13 +906,13 @@ picture > source { display: none; }
   color: var(--text-default);
   text-wrap: pretty;
 }
-.kc-cover-line2 {   /* the second line in the accent typeface, as on the home page (Kamila 27-12, No 144) */
-  display: block;
+.kc-cover-line2 {   /* the second line in the accent typeface (No 144), inline after a <br>: it stands on the baseline of the title (No 147) */
   font-family: var(--type-cover-line2-family);
   font-weight: var(--type-cover-line2-weight);
   font-style: var(--type-cover-line2-style);
   font-variation-settings: var(--type-cover-line2-axes);
   letter-spacing: var(--type-cover-line2-tracking);
+  line-height: 0;   /* the italic does not push the lines apart */
 }
 .kc-cover-desc {
   margin: var(--gap-cover-title) 0 0;

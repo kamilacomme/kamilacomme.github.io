@@ -15,7 +15,7 @@ export function render(b, ctx) {
   const rows = b.passport.map((r) => `<div class="kc-passport-row"><dt class="kc-passport-label">${ctx.t(ctx.l(r.label), { last: false })}</dt><dd class="kc-passport-value">${ctx.t(ctx.l(r.value))}</dd></div>`).join('');
   return `<header class="kc-cover${ctx.cls}">
 <ul class="kc-cover-tags" aria-label="${ui.tags}">${tags}</ul>
-<h1 class="kc-cover-title">${ctx.t(ctx.l(b.title))} <span class="kc-cover-line2">${ctx.t(ctx.l(b.titleLine2), { last: false })}</span></h1>
+<h1 class="kc-cover-title">${ctx.t(ctx.l(b.title))} <br><span class="kc-cover-line2">${ctx.t(ctx.l(b.titleLine2), { last: false })}</span></h1>
 <p class="kc-cover-desc">${ctx.t(ctx.l(b.description))}</p>
 <div class="kc-cover-media" data-cursor="${ctx.l(ctx.site.cursor.scroll)}" data-cursor-top>${ctx.picture(slot, { desktop: 12, phone: 12, base: 12 }, { eager: true, outline: false })}${b.loop ? ctx.video(b.loop, 'kc-cover-loop') : ''}</div>
 <dl class="kc-passport" aria-label="${ui.passport}">${rows}</dl>

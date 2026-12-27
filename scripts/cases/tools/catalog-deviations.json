@@ -132,6 +132,21 @@
     "radius-pill": "role 99 px: the pill, tags of the cover and of the cards (were 4, radius-case). 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
   },
   "changed": {
+    "cover-d line-height": {
+      "catalogue": "1.1",
+      "ours": "1.2",
+      "note": "27-12, decision of Kamila: the second line of the cover stood too close to the first; the same line height as the role phrase. The primitive leading tight 1.1 is removed, no role takes it. docs/catalog-vs-lab.md No 147."
+    },
+    "cover-t line-height": {
+      "catalogue": "1.1",
+      "ours": "1.2",
+      "note": "the same decision as cover-d line-height. docs/catalog-vs-lab.md No 147."
+    },
+    "cover-p line-height": {
+      "catalogue": "1.1",
+      "ours": "1.2",
+      "note": "the same decision as cover-d line-height. docs/catalog-vs-lab.md No 147."
+    },
     "display-t size": {
       "catalogue": "40px",
       "ours": "48px",

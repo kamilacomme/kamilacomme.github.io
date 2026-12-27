@@ -30,7 +30,7 @@ typography:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 700
-    lineHeight: 1.1
+    lineHeight: 1.2
     letterSpacing: "-0.03em"
   display:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
@@ -185,7 +185,7 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 163 primitives (50 colours, 14 steps of the spacing scale, 51 of motion) and 354 role variables (19 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 38 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 162 primitives (50 colours, 14 steps of the spacing scale, 51 of motion) and 354 role variables (19 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 38 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -301,7 +301,7 @@ Rules:
 <!-- gen:type -->
 | role | typeface | <630 | 630–1079 | ≥1080, mouse | 1080–1366, touch | line height | weight | style | tracking | case | more |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cover` | Host Grotesk | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic; line2-family Newsreader, "Newsreader fallback", Georgia, serif; line2-tracking -0.01em; line2-axes "opsz" 18 |
+| `cover` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic; line2-family Newsreader, "Newsreader fallback", Georgia, serif; line2-tracking -0.01em; line2-axes "opsz" 18 |
 | `display` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 400 | normal | -0.03em | none | key-weight 700; key-style normal |
 | `phrase` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 600 | normal | -0.03em | none | key-family Newsreader, "Newsreader fallback", Georgia, serif; key-weight 400; key-style italic; key-tracking -0.01em; key-axes "opsz" 18 |
 | `chapter` | Host Grotesk | 24px | 28px | 28px | 28px | 1.2 / 34px | 600 | normal | -0.03em | none | figure-weight 700 |

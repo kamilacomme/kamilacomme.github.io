@@ -57,6 +57,7 @@ const CHECKS = [
   ['motion-latency', ['node', T + 'motion-latency-check.mjs', '--timeout', '240'], 260, 'heavy'],   // No 119: every held element is seen within 1.5 s of the line (Chrome and WebKit, style.css late too)
   ['chrome-check', ['node', T + 'chrome-check.mjs'], 180, 'heavy'],
   ['keyboard-check', ['node', T + 'keyboard-check.mjs'], 180, 'heavy'],
+  ['home-check', ['node', T + 'home-check.mjs'], 180, 'heavy'],   // the new home page (28-12, No 149): texts without scripts, nothing sideways, keyboard, motion, «reduce motion»; its own server, 45 s in the cloud
   ['track-check', ['node', T + 'track-check.mjs'], 180, 'browser'],   // step 4.7в: the stages of a track follow the scroll, as on the site now (20 s alone on the Mac)
   ['cursor-check', ['node', T + 'cursor-check.mjs'], 240, 'heavy'],   // step 4.7в: the round cursor of the cover and the cards (mouse only), 32–35 s alone on the Mac
   ...(WITH_SPEED ? [

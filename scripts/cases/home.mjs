@@ -8,7 +8,7 @@ import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { esc } from './typography.mjs';
 import { homeBreakpoints } from './tools/build-tokens.mjs';
-import { ROOT, LANGS, homeDir } from './paths.mjs';
+import { ROOT, CASES, LANGS, homeDir, pageDir } from './paths.mjs';
 
 const HOME = path.join(ROOT, 'base', 'home');
 const DATA = path.join(ROOT, 'content', 'home');
@@ -63,6 +63,10 @@ export async function buildHome(outDir, { tokens, bp }) {
         if (!fs.existsSync(from)) throw new Error(`home: no file ${rel(from)}`);
         used.set(name, from);
         return `${up}media/home/${name}`;
+      },
+      caseLink: (id) => {   // relative and in the language of the page
+        if (!CASES.includes(id)) throw new Error(`home: no case ${id} (content/cases/)`);
+        return `${up}${pageDir(id, lang).split(path.sep).join('/')}/`;
       },
       pause: ({ circle = false } = {}) => `<button class="pause" type="button" aria-label="${esc(l(data.page.pause))}" hidden>${circle ? '<i></i>' : ''}${PAUSE}</button>`,
     };

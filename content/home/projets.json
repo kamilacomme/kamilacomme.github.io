@@ -1,10 +1,10 @@
 {
-  "_note": "All projects in the order of the page: one record = one card. text: 60–72 signs (one line on a desktop, two on a phone). tags: three; phone and tablet show the first two. link: where the card goes. files: content/media/home/. start: second from which the video begins (its poster is that very frame). turn: seconds of the video in the relay, when not 4. role: the profession the first screen shows while this project is in the drop. film: the reel of the drop; order: how the projects are cut together in that file.",
+  "_note": "All projects in the order of the page: one record = one card. text: 60–72 signs (one line on a desktop, two on a phone). tags: three; phone and tablet show the first two. case: a case of this site by its id (the French page leads to the French case, the English one to the English case, in the same tab); link: any other address, opened in a new tab. files: content/media/home/. start: second from which the video begins (its poster is that very frame). turn: seconds of the video in the relay, when not 4. role: the profession the first screen shows while this project is in the drop. film: the reel of the drop; order: how the projects are cut together in that file.",
   "projects": [
     {
       "id": "jane",
       "name": "Trouve ta Jane",
-      "link": { "fr": "https://kamilacomme.github.io/cases/jane/", "en": "https://kamilacomme.github.io/en/cases/jane/" },
+      "case": "jane",
       "text": { "fr": "Une marque de mode et son sac, imaginés de zéro avec l’IA générative.", "en": "A fashion brand and its bag, imagined from scratch with generative AI." },
       "tags": [
         { "fr": "IA générative", "en": "Generative AI" },
@@ -19,7 +19,7 @@
     {
       "id": "claude",
       "name": "Workflow Claude",
-      "link": { "fr": "https://kamilacomme.github.io/cases/greenly/", "en": "https://kamilacomme.github.io/en/cases/greenly/" },
+      "case": "greenly",
       "text": { "fr": "Pour Greenly : une présentation en 1 h 30 environ, au lieu de 6 heures.", "en": "For Greenly: a presentation in about an hour and a half, down from six." },
       "tags": [
         { "fr": "Automatisation IA", "en": "AI automation" },
@@ -81,7 +81,7 @@
     {
       "id": "motion",
       "name": "Motion design",
-      "link": { "fr": "https://kamilacomme.github.io/cases/motion/", "en": "https://kamilacomme.github.io/en/cases/motion/" },
+      "case": "motion",
       "text": { "fr": "Films, interfaces et promos, dont Inside out, 2e\u00a0place\u00a0du\u00a0jury.", "en": "Films, interfaces and promos, including Inside out, 2nd\u00a0place\u00a0jury\u00a0award." },
       "tags": [
         { "fr": "After Effects", "en": "After Effects" },

@@ -1,0 +1,31 @@
+{
+  "_note": "The new home page. «blocks»: the order of the blocks, top to bottom, one name = one folder in base/home/blocks/; to add or remove a block, change this one line. Texts of the page and of its interface, FR and EN side by side.",
+  "blocks": [
+    "nav",
+    "hero",
+    "projets",
+    "apropos",
+    "pied"
+  ],
+  "meta": {
+    "title": { "fr": "Kamila Comme, web et brand designer", "en": "Kamila Comme, web and brand designer" },
+    "description": { "fr": "Portfolio de Kamila Comme, web et brand designer : identités, sites et animations, avec l’IA. En recherche de CDI partout en France.", "en": "Portfolio of Kamila Comme, web and brand designer: identities, websites and motion, with AI. Open to a permanent role anywhere in France." }
+  },
+  "name": "Kamila Comme",
+  "intro": { "fr": "Web et brand designer, en recherche de CDI. Je\u00a0conçois des identités, des sites et des animations pour les\u00a0marques. L’IA\u00a0accélère, la direction reste la mienne.", "en": "Web and brand designer, open to a new role. I design identities, websites and motion for brands. AI sets the pace, I set the direction." },
+  "projets": {
+    "menu": { "fr": "Projets", "en": "Projects" },
+    "title": { "fr": "Projets choisis", "en": "Selected work" }
+  },
+  "apropos": {
+    "menu": { "fr": "À propos", "en": "About" }
+  },
+  "contact": { "fr": "Contact", "en": "Contact" },
+  "lang": {
+    "text": { "fr": "EN", "en": "FR" },
+    "name": { "fr": "English version", "en": "Version française" }
+  },
+  "menu": { "fr": "Navigation principale", "en": "Main navigation" },
+  "pause": { "fr": "Mettre les animations en pause", "en": "Pause the animations" },
+  "top": { "fr": "Haut de page", "en": "Back to top" }
+}

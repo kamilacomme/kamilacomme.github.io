@@ -1,0 +1,57 @@
+{
+  "_note": "«À propos». phrase: _words_ in italic, one place per sentence. stages: one record = one folder; color: a pair of the palette (peach, sky, coral, mint, pink); contact: the folder leads to the contacts.",
+  "phrase": { "fr": "Je\u00a0suis Kamila, _web et brand designer_ avec 5\u00a0ans d’expérience. Marque sage ou folle, je\u00a0sais faire les\u00a0deux. Contenu et automatisation _avec\u00a0l’IA_. Disponible _en\u00a0CDI_ partout en\u00a0France.", "en": "I’m Kamila, a\u00a0_web and brand designer_ with 5\u00a0years’ experience. Quiet or bold brands, I\u00a0can do both. Content and automation _with\u00a0AI_. Open to a\u00a0_permanent role_ anywhere in\u00a0France." },
+  "stages": [
+    {
+      "year": "2018",
+      "name": { "fr": "Université Lumière Lyon 2", "en": "Université Lumière Lyon 2" },
+      "role": { "fr": "Licence, 2018\u2060-\u206021", "en": "Bachelor’s, 2018\u2060-\u206021" },
+      "text": [
+        { "fr": "Information-Communication.", "en": "Information and Communication." },
+        { "fr": "Trois ans d’études\u00a0à\u00a0Lyon.", "en": "Three years of study in Lyon." }
+      ],
+      "color": "peach"
+    },
+    {
+      "year": "2021",
+      "name": { "fr": "Freelance", "en": "Freelance" },
+      "role": { "fr": "Designer, 2021\u2060-\u206023", "en": "Designer, 2021\u2060-\u206023" },
+      "text": [
+        { "fr": "Branding, packaging et logos pour des clients à\u00a0l’international.", "en": "Branding, packaging and logos for international clients." },
+        { "fr": "Deux labels Behance, en\u00a0illustration et\u00a0en\u00a0packaging.", "en": "Two Behance features, in illustration and packaging." }
+      ],
+      "color": "sky"
+    },
+    {
+      "year": "2023",
+      "name": { "fr": "Bene Bono", "en": "Bene Bono" },
+      "role": { "fr": "Brand Designer, 2023\u2060-\u206024", "en": "Brand Designer, 2023\u2060-\u206024" },
+      "text": [
+        { "fr": "Print, web et packaging pour la France et\u00a0l’Espagne.", "en": "Print, web and packaging for France and Spain." },
+        { "fr": "En\u00a0parallèle, un Bachelor Print\u00a0&\u00a0Digital.", "en": "Alongside it, a BA in Print & Digital." }
+      ],
+      "color": "coral"
+    },
+    {
+      "year": "2024",
+      "name": { "fr": "Greenly", "en": "Greenly" },
+      "role": { "fr": "Brand Designer, 2024\u2060-\u206026", "en": "Brand Designer, 2024\u2060-\u206026" },
+      "text": [
+        { "fr": "Identité, campagnes et automatisation avec\u00a0l’IA.", "en": "Identity, campaigns and automation with AI." },
+        { "fr": "En\u00a0parallèle, un Mastère à la LISAA.", "en": "Alongside it, a Master’s at LISAA." }
+      ],
+      "color": "mint"
+    },
+    {
+      "year": "2027",
+      "name": { "fr": "La suite", "en": "What’s next" },
+      "role": { "fr": "En CDI, à Paris ou ailleurs", "en": "A permanent role, in France" },
+      "text": [
+        { "fr": "Une marque à construire, un site à\u00a0repenser\u00a0?", "en": "A brand to build, a website to rethink?" },
+        { "fr": "On\u00a0en\u00a0parle.", "en": "Let’s talk." }
+      ],
+      "color": "pink",
+      "contact": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "_note": "The footer. contacts: one record = one plate that falls; color: a pair of the palette. phrase: the second line in italic. The CV leads to LinkedIn for now (Kamila 27-12).",
+  "phrase": [
+    { "fr": "Le site s’arrête ici.", "en": "The site ends here." },
+    { "fr": "On commence quand\u00a0?", "en": "When do we start?" }
+  ],
+  "contacts": [
+    {
+      "id": "in",
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com/in/commekamila/",
+      "color": "sky"
+    },
+    {
+      "id": "mail",
+      "text": "comme.kamila@gmail.com",
+      "href": "mailto:comme.kamila@gmail.com",
+      "color": "pink"
+    },
+    {
+      "id": "cv",
+      "text": "CV",
+      "href": "https://www.linkedin.com/in/commekamila/",
+      "color": "peach"
+    },
+    {
+      "id": "tel",
+      "text": "+33 7 45 67 03 83",
+      "href": "tel:+33745670383",
+      "color": "mint"
+    }
+  ],
+  "legal": [
+    { "fr": "Mentions légales", "en": "Legal notice" },
+    { "fr": "Politique de confidentialité", "en": "Privacy policy" }
+  ]
+}

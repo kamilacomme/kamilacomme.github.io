@@ -408,8 +408,8 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 <!-- gen:grid -->
 | role | value | where used |
 | --- | --- | --- |
-| `grid-columns` | 12 | layout/grid |
-| `grid-track` | minmax(0, 1fr) | ai-episode, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
+| `grid-columns` | 12 | home/blocks/projets, layout/grid |
+| `grid-track` | minmax(0, 1fr) | ai-episode, home/blocks/apropos, home/blocks/projets, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-gutter` | 16px · 24px from 500 | ai-episode, hero-reveal, image-pair, image-row-3, layout/flow, layout/grid, layout/page, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
 | `grid-margin-wide` | 16px · 32px from 500 · 64px from 1080 | layout/grid |
@@ -432,7 +432,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-anatomy-text-3` | 1 / 10 | prompt-anatomy |
 | `grid-anatomy-media-3` | 10 / -1 | prompt-anatomy |
 | `grid-refs` | repeat(3, minmax(0, 1fr)) | ai-episode |
-| `grid-stack` | "stack" | parts/compare, video |
+| `grid-stack` | "stack" | home/page, parts/compare, video |
 | `grid-nav` | 1 / -1 · 2 / 12 from 740 · 3 / 11 from 1080 | chrome |
 | `grid-nav-pill` | auto minmax(0, 1fr) · minmax(0, 1fr) auto minmax(0, 1fr) from 630 | chrome, footer |
 | `grid-sommaire` | 32px minmax(0, 1fr) | chrome |
@@ -454,10 +454,10 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `line-width` | 1px | ai-episode, callout, chrome, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
 | `line-indicator-width` | 3px | chrome |
 | `radius-media` | 0px | ai-episode, hero-reveal, layout/media, next-cards, parts/compare, prompt-anatomy, video |
-| `radius-pill` | 99px | hero-reveal, next-cards |
+| `radius-pill` | 99px | hero-reveal, home/blocks/nav, home/blocks/projets, next-cards |
 | `radius-case` | 4px | chrome, code-box, logo-showcase, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid |
-| `radius-round` | 50% | motion, parts/compare, track, video |
-| `focus-width` | 2px | layout/page, parts/compare |
+| `radius-round` | 50% | home/page, motion, parts/compare, track, video |
+| `focus-width` | 2px | home/page, layout/page, parts/compare |
 | `focus-offset` | 2px | layout/page, parts/compare |
 <!-- /gen -->
 
@@ -468,7 +468,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 <!-- gen:media -->
 | role | value | where used |
 | --- | --- | --- |
-| `media-fill` | 100% | ai-episode, hero-reveal, image-full, image-pair, image-row-3, motion, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, sequence, stat-bars, video |
+| `media-fill` | 100% | ai-episode, hero-reveal, home/blocks/hero, home/blocks/projets, home/page, image-full, image-pair, image-row-3, motion, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, sequence, stat-bars, video |
 | `media-focus` | 50% 35% | hero-reveal, image-row-3 |
 | `media-logo-frame` | 16 / 7 · 4 / 3 from 740 | logo-showcase |
 | `media-logo-vertical` | 37% · 46% from 1080 | logo-showcase |
@@ -477,8 +477,8 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-swatch-height` | 128px | palette-swatches |
 | `media-cover` | 4 / 5 · 16 / 9 from 500 | hero-reveal |
 | `media-drawer-width` | 560px | parts/drawer |
-| `media-tap` | 44px | chrome, footer, parts/compare, parts/drawer |
-| `media-tap-mark` | 32px | parts/drawer |
+| `media-tap` | 44px | chrome, footer, home/page, parts/compare, parts/drawer |
+| `media-tap-mark` | 32px | home/page, parts/drawer |
 | `media-episode-phone` | 3 / 4 | ai-episode |
 | `media-compare-start` | 50% | parts/compare |
 | `media-nav-action` | 32px · 44px from 630 | chrome |
@@ -493,7 +493,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-turn` | 0.5turn | chrome |
 | `media-progress` | 0 | chrome |
 | `media-card` | 4 / 3 | next-cards |
-| `media-layer` | 520 | chrome |
+| `media-layer` | 520 | chrome, home/blocks/nav |
 | `media-defer-ahead` | 100% 0px | footer, load, next-cards |
 | `media-track-dot` | 16px | track |
 | `media-bar` | 48px | stat-bars |
@@ -503,8 +503,8 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-video-inline` | 9 / 16 | video |
 | `media-video-loop` | 1 / 1 | video |
 | `media-play` | 64px | video |
-| `media-hidden` | 1px | chapter-title |
-| `media-hidden-clip` | inset(50%) | chapter-title |
+| `media-hidden` | 1px | chapter-title, home/page |
+| `media-hidden-clip` | inset(50%) | chapter-title, home/page |
 | `media-cursor` | 80px | motion |
 <!-- /gen -->
 
@@ -539,7 +539,7 @@ Rules:
 | `motion-hover` | 400ms | next-cards |
 | `motion-hover-scale` | 1.03 | next-cards |
 | `motion-zoom` | 300ms | motion |
-| `motion-zoom-scale` | 1.05 | motion |
+| `motion-zoom-scale` | 1.05 | home/blocks/projets, motion |
 | `motion-ease-hover` | ease | motion |
 | `motion-mask` | 1000ms | motion |
 | `motion-mask-from` | inset(0 100% 0 0) | motion |

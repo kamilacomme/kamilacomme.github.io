@@ -1,0 +1,28 @@
+/* NAVBAR. The plate appears once the page is scrolled; «Contact» stands 8 from its top, bottom and end. */
+.b-nav {
+  position: fixed;
+  z-index: var(--media-layer);
+  top: calc(var(--home-edge) - var(--home-gap-chip));
+  left: calc(var(--home-margin) - var(--home-gap-chip));
+  right: calc(var(--home-margin) - var(--home-gap-chip));
+  display: grid;
+  grid-template-columns: var(--home-nav-grid);
+  align-items: center;
+  padding: var(--home-gap-chip);
+  border-radius: var(--radius-pill);
+  color: var(--home-paper);
+  white-space: nowrap;
+  transition: transform var(--motion-home-quick) var(--motion-home-ease), background-color var(--motion-home-quick), color var(--motion-home-quick), box-shadow var(--motion-home-quick);
+}
+.b-nav.down { background: var(--home-paper); color: var(--home-ink); box-shadow: var(--home-nav-shadow); }
+.b-nav.cache:not(:focus-within) { transform: var(--home-nav-away); }
+.b-nav nav { display: none; }
+.b-nav .end { display: flex; grid-column: var(--home-nav-end); justify-self: end; gap: var(--home-gap-text); }
+.b-nav a { display: flex; align-items: center; height: var(--home-nav-item); padding: 0 var(--home-nav-inset); border-radius: var(--radius-pill); }
+.b-nav .me { justify-self: start; padding: 0; font-weight: var(--home-weight-title); transition: translate var(--motion-home-quick) var(--motion-home-ease); }
+.b-nav.down .me { translate: var(--home-nav-shift); }
+.b-nav .ct { padding: 0 var(--home-nav-inset-action); background: var(--home-paper); color: var(--home-deep); transition: background-color var(--motion-home-quick), color var(--motion-home-quick); }
+.b-nav.down .ct { background: var(--home-ink); color: var(--home-paper); }
+@media (min-width: bp(home-two)) {
+  .b-nav nav { display: flex; }
+}

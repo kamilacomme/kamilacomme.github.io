@@ -1,0 +1,52 @@
+/* The new home page (28-12, No 148): what every block of it shares. Numbers: base/home/tokens.css, built from «home» of base/tokens.json.
+   Rule of distances: the parent sets the inner margins and the step between its children; a child has no outer margin of its own.
+   The reset touches only the page (.page): the side window of the base that stands after it keeps its own look. */
+html { background: var(--home-paper); -webkit-text-size-adjust: var(--media-fill); text-size-adjust: var(--media-fill); }
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--home-ink);
+  font: var(--home-weight-text) var(--home-size-small)/var(--home-leading-small) var(--home-font-text);
+  letter-spacing: var(--home-tracking-text);
+}
+.page, .page *, .page ::after { box-sizing: border-box; }
+.page :where(h1, h2, p) { margin: 0; font: inherit; }
+.page :where(button) { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.page :where(a) { color: inherit; text-decoration: none; }
+:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--home-focus-offset); }
+
+/* TEXT: the name .nom, large .gros, medium .moyen, small without a class. No other size. .it is the italic of key words. */
+.nom { font-size: var(--home-size-name); line-height: var(--home-leading-name); font-weight: var(--home-weight-name); letter-spacing: var(--home-tracking-name); }
+.gros { font-size: var(--home-size-large); line-height: var(--home-leading-large); font-weight: var(--home-weight-title); letter-spacing: var(--home-tracking-large); }
+h2.gros { margin-left: var(--home-optical); }
+.moyen { font-size: var(--home-size-medium); line-height: var(--home-leading-medium); font-weight: var(--home-weight-title); letter-spacing: var(--home-tracking-text); }
+.it { font-family: var(--home-font-accent); font-style: italic; font-weight: var(--home-weight-text); letter-spacing: var(--home-tracking-name); font-variation-settings: var(--home-font-axes); font-optical-sizing: none; }
+
+/* a heading for screen readers only */
+.lu { position: absolute; width: var(--media-hidden); height: var(--media-hidden); overflow: hidden; clip-path: var(--media-hidden-clip); }
+
+/* PAGE: a plain block .bloc; a dark block .fonce (large text pink, small text .petit white).
+   The footer lies under the page and opens like a curtain, except with the folders of «À propos»: two layered movements in a row are too many. */
+.bloc { display: grid; gap: var(--home-gap-head); padding: var(--home-gap-section) var(--home-margin) 0; background: var(--home-paper); }
+main > .bloc:last-child { padding-bottom: var(--home-gap-section); }
+main > * { position: relative; z-index: var(--home-layer-page); }
+.fonce { background: var(--home-deep); color: var(--home-bright); }
+.fonce .petit { color: var(--home-paper); }
+.page > footer { position: sticky; bottom: 0; }
+.page:has(.b-apropos) > footer { position: relative; }
+
+/* A pair of the palette: background and the text on it (field color of the data) */
+.ton-peach { background: var(--home-tone-peach); color: var(--home-tone-peach-ink); }
+.ton-sky { background: var(--home-tone-sky); color: var(--home-tone-sky-ink); }
+.ton-coral { background: var(--home-tone-coral); color: var(--home-tone-coral-ink); }
+.ton-mint { background: var(--home-tone-mint); color: var(--home-tone-mint-ink); }
+.ton-pink { background: var(--home-tone-pink); color: var(--home-tone-pink-ink); }
+
+/* PAUSE: icon 12, circle 32, area to press 44. One for the whole page: any of them stops every movement at once (WCAG 2.2.2) */
+.pause { position: absolute; z-index: var(--home-layer-top); display: grid; grid-template-areas: var(--grid-stack); place-items: center; width: var(--media-tap); height: var(--media-tap); }
+.pause[hidden] { display: none; }
+.pause > * { grid-area: stack; }
+.pause i { width: var(--media-tap-mark); height: var(--media-tap-mark); border-radius: var(--radius-round); background: var(--home-paper); }
+.pause svg { z-index: var(--home-layer-page); width: var(--home-pause-icon); height: var(--home-pause-icon); fill: currentColor; }
+.pause .lire, .pause[aria-pressed="true"] .stop { display: none; }
+.pause[aria-pressed="true"] .lire { display: block; }

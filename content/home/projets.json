@@ -1,0 +1,110 @@
+{
+  "_note": "All projects in the order of the page: one record = one card. text: 60–72 signs (one line on a desktop, two on a phone). tags: three; phone and tablet show the first two. link: where the card goes. files: content/media/home/. start: second from which the video begins (its poster is that very frame). turn: seconds of the video in the relay, when not 4. role: the profession the first screen shows while this project is in the drop. film: the reel of the drop; order: how the projects are cut together in that file.",
+  "projects": [
+    {
+      "id": "jane",
+      "name": "Trouve ta Jane",
+      "link": { "fr": "https://kamilacomme.github.io/cases/jane/", "en": "https://kamilacomme.github.io/en/cases/jane/" },
+      "text": { "fr": "Une marque de mode et son sac, imaginés de zéro avec l’IA générative.", "en": "A fashion brand and its bag, imagined from scratch with generative AI." },
+      "tags": [
+        { "fr": "IA générative", "en": "Generative AI" },
+        { "fr": "Direction artistique", "en": "Art direction" },
+        { "fr": "Identité de marque", "en": "Brand identity" }
+      ],
+      "role": { "fr": "directrice artistique", "en": "art director" },
+      "poster": "v-jane.jpg",
+      "video": "v-jane.mp4",
+      "small": "v-jane-s.mp4"
+    },
+    {
+      "id": "claude",
+      "name": "Workflow Claude",
+      "link": { "fr": "https://kamilacomme.github.io/cases/greenly/", "en": "https://kamilacomme.github.io/en/cases/greenly/" },
+      "text": { "fr": "Pour Greenly : une présentation en 1 h 30 environ, au lieu de 6 heures.", "en": "For Greenly: a presentation in about an hour and a half, down from six." },
+      "tags": [
+        { "fr": "Automatisation IA", "en": "AI automation" },
+        { "fr": "Design system", "en": "Design system" },
+        { "fr": "Google Slides", "en": "Google Slides" }
+      ],
+      "role": { "fr": "designer IA", "en": "AI designer" },
+      "poster": "v-claude.jpg",
+      "video": "v-claude.mp4",
+      "small": "v-claude-s.mp4"
+    },
+    {
+      "id": "cel",
+      "name": "Celimax",
+      "link": { "fr": "https://kamilacomme.github.io/celimax/", "en": "https://kamilacomme.github.io/celimax/" },
+      "text": { "fr": "Un écrin pour cotons de soin, pensé comme une platine vinyle.", "en": "A case for skincare pads, designed to look like a record player." },
+      "tags": [
+        { "fr": "Modélisation 3D", "en": "3D modelling" },
+        { "fr": "Landing page", "en": "Landing page" },
+        { "fr": "IA générative", "en": "Generative AI" }
+      ],
+      "role": { "fr": "web designer", "en": "web designer" },
+      "poster": "v-cel.jpg",
+      "video": "v-cel.mp4",
+      "small": "v-cel-s.mp4",
+      "turn": 5.7
+    },
+    {
+      "id": "tdp",
+      "name": "Tour de parole",
+      "link": { "fr": "https://www.behance.net/gallery/256783201/Tour-de-parole-Negotiation-school-for-GenZ", "en": "https://www.behance.net/gallery/256783201/Tour-de-parole-Negotiation-school-for-GenZ" },
+      "text": { "fr": "Une application qui apprend aux jeunes à négocier, comme dans\u00a0un\u00a0jeu.", "en": "An app that teaches young people to negotiate, as if it were a\u00a0game." },
+      "tags": [
+        { "fr": "UX/UI design", "en": "UX/UI design" },
+        { "fr": "Identité complète", "en": "Full identity" },
+        { "fr": "Design produit", "en": "Product design" }
+      ],
+      "role": { "fr": "designer UX/\u2060UI", "en": "UX/UI designer" },
+      "poster": "v-tdp.jpg",
+      "video": "v-tdp.mp4",
+      "small": "v-tdp-s.mp4",
+      "start": 3
+    },
+    {
+      "id": "napoli",
+      "name": "Napoli",
+      "link": { "fr": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding", "en": "https://www.behance.net/gallery/257282669/Napoli-caffe-branding" },
+      "text": { "fr": "Proposition d’identité et de site web pour un café italien\u00a0de\u00a0Montreuil.", "en": "A proposed identity and website for an Italian café in\u00a0Montreuil, near\u00a0Paris." },
+      "tags": [
+        { "fr": "Identité de marque", "en": "Brand identity" },
+        { "fr": "Web design", "en": "Web design" },
+        { "fr": "Design graphique", "en": "Graphic design" }
+      ],
+      "role": { "fr": "brand designer", "en": "brand designer" },
+      "poster": "v-napoli.jpg",
+      "video": "v-napoli.mp4",
+      "small": "v-napoli-s.mp4"
+    },
+    {
+      "id": "motion",
+      "name": "Motion design",
+      "link": { "fr": "https://kamilacomme.github.io/cases/motion/", "en": "https://kamilacomme.github.io/en/cases/motion/" },
+      "text": { "fr": "Films, interfaces et promos, dont Inside out, 2e\u00a0place\u00a0du\u00a0jury.", "en": "Films, interfaces and promos, including Inside out, 2nd\u00a0place\u00a0jury\u00a0award." },
+      "tags": [
+        { "fr": "After Effects", "en": "After Effects" },
+        { "fr": "Animation d’interface", "en": "Interface animation" },
+        { "fr": "Animation web", "en": "Web animation" }
+      ],
+      "role": { "fr": "motion designer", "en": "motion designer" },
+      "poster": "v-motion.jpg",
+      "video": "v-motion.mp4",
+      "small": "v-motion-s.mp4"
+    }
+  ],
+  "film": {
+    "poster": "reel.jpg",
+    "video": "reel.mp4",
+    "small": "reel-s.mp4",
+    "order": [
+      "jane",
+      "claude",
+      "motion",
+      "cel",
+      "tdp",
+      "napoli"
+    ]
+  }
+}

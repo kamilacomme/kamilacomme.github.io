@@ -1,0 +1,15 @@
+/* FOOTER: the phrase, the contacts as plates, the last line. The plates fall (behavior.js); without the script they stand in rows at the bottom. */
+.b-pied { display: flex; flex-direction: column; height: var(--home-screen); overflow: hidden; padding: var(--home-gap-rows) 0 var(--home-edge); }
+.b-pied > * { padding: 0 var(--home-margin); }
+.b-pied h2 span { display: block; }
+.b-pied .tas { flex: var(--home-one); position: relative; display: flex; flex-wrap: wrap; align-content: flex-end; gap: var(--home-gap-chip); }
+.b-pied .tag { padding: var(--home-contact-inset); border-radius: var(--home-contact-radius); font-size: var(--home-size-contact); line-height: var(--home-leading-name); white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.b-pied.attend .tag { opacity: 0; }
+.b-pied.vole .tag { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
+.b-pied .petit { z-index: var(--home-layer-top); display: flex; gap: var(--home-edge); padding-top: var(--home-edge); }
+.b-pied .petit > * { position: relative; }
+.b-pied .petit > ::after { content: ""; position: absolute; inset: var(--home-tap-around); }   /* easy to press, the look stays */
+.b-pied .haut-page { display: none; margin-left: auto; }   /* phone: the name in the navbar leads to the top */
+@media (min-width: bp(home-two)) {
+  .b-pied .haut-page { display: block; }
+}

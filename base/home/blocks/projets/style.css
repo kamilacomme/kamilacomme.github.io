@@ -1,0 +1,29 @@
+/* PROJECTS: phone one per row; from the tablet a grid of 7+5, 5+7, 7+5 columns. --home-reveal of a card goes 0 → 1 with the scroll (behavior.js); without scripts it is 1. */
+.b-projets .grid { display: grid; grid-template-columns: repeat(var(--grid-columns), var(--grid-track)); gap: var(--home-gap-rows) var(--home-gutter); }
+.b-projets .card { grid-column: var(--home-card-row); display: grid; gap: var(--home-gap-near); align-content: start; }
+.b-projets .pic { order: var(--home-first); position: relative; height: var(--home-card-frame); overflow: hidden; }
+.b-projets .shot, .b-projets .shot :is(img, video) { position: absolute; inset: 0; width: var(--media-fill); height: var(--media-fill); object-fit: cover; }
+.b-projets .shot { overflow: hidden; }
+.b-projets .shot:not(.on) video { opacity: 0; }
+.b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-home-ease); }
+.b-projets .tags { position: absolute; left: var(--home-gap-near); top: var(--home-gap-near); display: flex; flex-wrap: wrap; gap: var(--home-gap-chip); }
+.b-projets .tags span { padding: var(--home-tag-inset); border-radius: var(--radius-pill); background: var(--home-paper); color: var(--home-ink); line-height: var(--home-leading-tag); white-space: nowrap; }
+.b-projets .tags > :nth-child(3) { display: none; }   /* two tags stand in one line */
+.b-projets .legende { display: grid; gap: var(--home-gap-text); }
+@media (hover: hover) {
+  .b-projets .card:hover .shot :is(img, video) { transform: scale(var(--motion-zoom-scale)); }
+}
+/* phone: the frame is seen at once, the picture inside slowly moves away */
+@media not all and (min-width: bp(home-two)) {
+  .b-projets .shot { transform: scale(calc(var(--home-reveal-zoom-from) - var(--home-reveal-zoom-by) * var(--home-reveal))); }
+}
+@media (min-width: bp(home-two)) {
+  .b-projets .card { grid-column: var(--home-card-narrow); }
+  .b-projets .card:is(:nth-child(4n+1), :nth-child(4n)) { grid-column: var(--home-card-wide); }
+  .b-projets .card:last-child:nth-child(odd) { grid-column: var(--home-card-row); }   /* an odd number of projects: the last one across the page, no hole */
+  .b-projets .pic { clip-path: inset(0 calc(var(--media-fill) - var(--home-reveal) * var(--media-fill)) 0 0); }
+  .b-projets :is(.tags, .legende) { opacity: calc((var(--home-reveal) - var(--home-reveal-text-from)) * var(--home-reveal-text-rate)); }
+}
+@media (min-width: bp(home-wide)) {
+  .b-projets .tags > :nth-child(3) { display: inline; }
+}

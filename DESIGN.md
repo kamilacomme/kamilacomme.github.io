@@ -287,14 +287,14 @@ Rules:
 
 ## Text
 
-Two typefaces, own woff2 files (Host Grotesk and Newsreader, variable, OFL 1.1 licence, latin files of `@fontsource-variable`), no Google; the same as on the home page (Kamila 27-12, № 144). Host Grotesk draws headings and text; Newsreader italic (`opsz` 18, tracking −1 %) the second line of the cover title and the key words of a long phrase (№ 145). While a file loads, the text is drawn in its «fallback»: a font of the device adjusted to the width, so lines do not jump (№ 120). The arrow → comes from a second small file of Host Grotesk, loaded only where it stands. A third typeface only for code: the system monospace, no file (role `code`).
+Two typefaces, own woff2 files (Host Grotesk and Newsreader, variable, OFL 1.1 licence, latin files of `@fontsource-variable`), no Google; the same as on the home page (Kamila 27-12, № 144). Host Grotesk draws headings and text; Newsreader italic (`opsz` 18, tracking −1 %) the second line of the cover title and the key words of a long phrase (№ 145); its file is drawn at `size-adjust` 114 % (`sizeAdjust` of `fontFiles`, one place), so its small letters are as high as those of Host Grotesk (№ 146). While a file loads, the text is drawn in its «fallback»: a font of the device adjusted to the width, so lines do not jump (№ 120). The arrow → comes from a second small file of Host Grotesk, loaded only where it stands. A third typeface only for code: the system monospace, no file (role `code`).
 
 Rules:
 - Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
 - The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
 - Sub-properties of a role (column «more»): the second line of the cover title (own family, 400 italic), the key words of a long phrase (Newsreader 400 italic), the number in a chapter title 700, the callout label 600.
 - Small text is one number: `size.small` 14, taken by `body`, `code`, `ui`, `tag` and `chapter-num`; its line height is a share (1.5), never pixels, so 14 → 16 is one edit (№ 144).
-- A large phrase (role `phrase`, № 145, rule of the home page): a short title stands in one weight, 600, with no change of style («Continuer à explorer.»); in a long phrase (lead, quote) the text is 600 and the key words are in the accent italic. The role `display` is left only to the footer.
+- A large phrase (role `phrase`, № 145, rule of the home page): a short title stands in one weight, 600, with no change of style («Continuer à explorer.»); in a long phrase (lead, quote) the text is 600 and the key words are in the accent italic, at most one accent per sentence, the main one by its meaning (№ 146). The role `display` is left only to the footer.
 - A tag (role `tag`): 14, plain letters, a pill `radius-pill` without outline; `surface-panel` on white, `surface-plate` on a photo.
 - Hyphenation and non-breaking spaces are set by the build (`scripts/cases/typography.mjs`); the data has only ordinary spaces. Rules: `base/catalog.md`, section «Typography of the build».
 

@@ -23,6 +23,7 @@
   font-weight: 200 800;
   font-display: swap;
   src: url("../../base/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
+  size-adjust: 114%;
 }
 @font-face {
   font-family: "Host Grotesk fallback";
@@ -43,7 +44,7 @@
   font-style: italic;
   font-weight: 100 900;
   src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
-  size-adjust: 90.94%;
+  size-adjust: 103.91%;
 }
 :root {
   /* Primitives: only this file and the tokens page use them. */

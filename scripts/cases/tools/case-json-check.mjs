@@ -1,6 +1,6 @@
 // Schema check of content/cases/*.json (step 4.1; plan section 6, row "JSON contains no view fields", and section 7 point 2).
 // Fails (exit 1) when a case JSON has: a field of appearance, an old block name, an unknown block type or variant,
-// a straight apostrophe in a text, an untranslated string, an image id missing from <id>.sources.json, a leftover of the lab edits,
+// a straight apostrophe in a text, an untranslated string, an image id missing from <id>.sources.json, a leftover of the lab edits, two key words in one sentence of a large phrase (No 146),
 // or an accent (step 4.7) that is not a way of moving of its block.
 // Usage: node scripts/cases/tools/case-json-check.mjs [jane greenly motion]
 import fs from 'node:fs';
@@ -91,6 +91,22 @@ for (const id of ids) {
     // the cover description also stands in the card "Continuer à explorer" (3 lines at most on 1440): at most DESC_MAX signs
     for (const lang of ['fr', 'en']) if (hero.description && hero.description[lang].length > DESC_MAX) fail(id, `cover description ${lang}: ${hero.description[lang].length} signs, the limit is ${DESC_MAX}`);
     if (!Array.isArray(hero.tags) || hero.tags.length < 1) fail(id, 'the cover has no tags (the card takes the first three, the most important first)');
+  }
+  // Key words of a large phrase (lead, quote): at most one per sentence, the main one by its meaning (Kamila 27-12, No 146).
+  // A key stands inside one sentence; keys go in the order of the text. A sentence ends with . ! ? or … before a space or the end.
+  for (const b of c.chapters.flatMap((ch) => ch.blocks)) if (b.keys) for (const lang of typeof b.text === 'string' ? [''] : ['fr', 'en']) {
+    const text = lang ? b.text[lang] : b.text, keys = (lang ? b.keys[lang] : b.keys) || [], where = `${b.type}${lang && ' ' + lang}`;
+    const ends = [...text.matchAll(/[.!?…]+(?=\s|$)/g)].map((m) => m.index + m[0].length), taken = new Map();
+    let from = 0;
+    for (const k of keys) {
+      const at = text.indexOf(k, from);
+      if (at < 0) { fail(id, `${where}: key «${k}» is not in the text, or not in its order`); continue; }
+      from = at + k.length;
+      const n = ends.filter((e) => e <= at).length;
+      if (ends.some((e) => e > at && e < from)) fail(id, `${where}: key «${k}» runs over the end of a sentence`);
+      if (taken.has(n)) fail(id, `${where}: two key words in one sentence, «${taken.get(n)}» and «${k}»: keep the main one`);
+      taken.set(n, k);
+    }
   }
   // Images (step 4.3в): the alt text is part of the page (a screen reader reads it): every frame has one in FR and EN, a
   // sentence of at least 3 words that says what is in the frame, not its caption and not a file name; in a pair the

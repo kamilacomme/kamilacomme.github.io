@@ -102,7 +102,8 @@ export function buildCss(tokens) {
   const faces = [];
   for (const f of tokens.fontFiles.faces) {
     if (!/^fonts\/[\w-]+\.woff2$/.test(f.file)) fail(`fontFiles: bad file ${f.file}`);
-    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, '  font-display: swap;', `  src: url("${f.file}") format("woff2");`, ...(f.unicodeRange ? [`  unicode-range: ${f.unicodeRange};`] : []), '}');
+    if (f.sizeAdjust && !/^\d+(\.\d+)?%$/.test(f.sizeAdjust)) fail(`fontFiles: ${f.family} bad sizeAdjust ${f.sizeAdjust}`);
+    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, '  font-display: swap;', `  src: url("${f.file}") format("woff2");`, ...(f.sizeAdjust ? [`  size-adjust: ${f.sizeAdjust};`] : []), ...(f.unicodeRange ? [`  unicode-range: ${f.unicodeRange};`] : []), '}');
   }
   // Fallback of the same width while the own font loads (step 4.8, No 120): a font of the device only, nothing is downloaded.
   for (const f of tokens.fontFallbacks?.faces || []) {

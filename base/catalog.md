@@ -13,6 +13,7 @@ Checked by `node scripts/cases/tools/case-json-check.mjs` (unknown type or varia
 - Every visible text is `{ "fr": "...", "en": "..." }`. Typographic apostrophe `’` in texts; the straight `'` only in code and prompts.
 - No field of appearance: `follows`, `span`, `ratio`, `ratioMobile`, `focus`, `focusMobile`, `headTop`, `minVisible`, `scale`, `tone`, `layout`, `side`, `grid`, `mobile`, `mode`, `plates`, `slider`, `format`.
   The old values of `ratio`, `focus`, `headTop`, `minVisible` moved to `<id>.sources.json`, key `frame` of the image (the intended proportion and focus; the pixel crop is computed in step 4.3).
+- **Key words of a large phrase (`keys` of `lead` and `quote`): at most one per sentence, the main one by its meaning, the same one in FR and EN** (Kamila 27-12, No 146). Two sentences may have one each (the quote of Jane). Checked by `case-json-check.mjs`.
 - A variant is a word from the table below, never a number.
 - No `follows` (Kamila 13-12, step 4.3a, question 7): in the lab it changes no distance (8 of 8 places stand like the same pairs without it). The distance between two blocks comes from the base, by the types of the two blocks (table in `docs/rebuild-step-4.3a-proposals.md`, section 6). `case-json-check.mjs` rejects the field.
 - No `approval` field. `sources.json` has no `unused` list.
@@ -89,7 +90,7 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | Type | Fields (content) | Variants | Was | Used in |
 | --- | --- | --- | --- | --- |
 | `hero-reveal` | `title`, `titleLine2`, `description` (at most 130 signs), `tags` (the most important first), `passport` (required: exactly four rows `label` + `value`, labels fixed), `image` (`alt`, `art`), `loop` | | `subtitle` → `description`; `facts` removed; title in two fields | jane, greenly, motion |
-| `lead` | `text`, `keys` (words in the accent italic, the rest 600; No 145) | | `span` removed | greenly |
+| `lead` | `text`, `keys` (words in the accent italic, the rest 600; No 145; one per sentence, No 146) | | `span` removed | greenly |
 | `chapter-intro` | `text` | | `span` removed | jane, greenly, motion |
 | `text` | `text` | | was `text-6` | jane, greenly, motion |
 | `subheading` | `title` | | | jane, greenly, motion |
@@ -102,7 +103,7 @@ Alt text (checked by `case-json-check.mjs`): FR and EN, at least 3 words, what i
 | `stat-bars` | `title`, `bars` (`label`, `value`, `max`) | | `max` is data | greenly |
 | `stat-grid` | `title`, `items` (`value`, `label`), `text` | | `photo` removed (as in the lab) | greenly |
 | `code-box` | `code`, `caption` | | `label` + `note` → one `caption` | greenly |
-| `quote` | `source`, `text` (the English prompt), `keys` | | | jane |
+| `quote` | `source`, `text` (the English prompt), `keys` (one per sentence, No 146) | | | jane |
 | `prompt-anatomy` | `image`, `title`, `text`, `rows` (`name`, `value`), `label`, `prompt` (`title`, `text`), `plate` | | | jane |
 | `ai-episode` | `title`, `problem`, `before`, `method`, `steps` (`prompt`, `refs`), `after` | | | jane |
 | `image-full` | `image` (`src` or `art` {`horizontal`, `vertical`}, `alt`, `caption`), `accent` (optional) | | `side`, `span` removed | jane, greenly |

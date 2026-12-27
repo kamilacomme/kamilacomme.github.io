@@ -6,7 +6,7 @@
    The time of the fall comes from the physics, not from a token: the one element.animate() of the base (motion-check, No 149). */
 kcHome.block('.b-pied', (root, T) => {
   const tas = root.querySelector('.tas'), tags = [...tas.querySelectorAll('.tag')], vitesse = 1.35;
-  root.addEventListener('click', e => { const a = e.target.closest('a[href="#"], .haut-page'); if (!a) return; e.preventDefault(); if (a.classList.contains('haut-page')) T.aller(0); });
+  root.querySelector('.haut-page').addEventListener('click', e => { e.preventDefault(); T.aller(0); });
   if (T.calm) return;
   // THROWS, found by trying many: the mail lands first and flat, the others stand at angles. [who, place from left 0 to right 1, height, tilt, spin].
   // The first one is taken where the mail lies flat and the pile does not reach the heading

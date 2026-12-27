@@ -102,6 +102,24 @@ function pageJs(usedBlocks, blocks) {
   return js;
 }
 
+// ---- what the new home page takes from here (28-12, No 149) ----
+// The part «legal»: the side windows of the footer of the cases, as that footer renders them (its texts, its look, its script), without the footer itself.
+const homeKit = {
+  tokens, bp, legal: footerData.legal.map(({ id, title }) => ({ id, title })),
+  parts: {
+    legal: {
+      css: [...partFiles(foot.parts, 'footer').map((p) => p.css), path.join(BASE, 'footer', 'style.css')],
+      js: partFiles(foot.parts, 'footer').map((p) => p.js).filter(Boolean),
+      html(lang, up) {
+        const html = foot.footer(footerData, { l: (o) => (typeof o === 'string' ? o : o[lang]), t: typeset, up });
+        const windows = html.match(/<dialog[\s\S]*<\/dialog>/);
+        if (!windows) throw new Error('home: the footer of the cases has no side windows');
+        return windows[0];
+      },
+    },
+  },
+};
+
 // ---- images of a page (step 4.3в): files from content/media/<id>/ (scripts/cases/images.mjs), <picture> by screen ----
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Images below the first screen (step 4.4б, decision of Kamila 14-12: they load after the poster of the cover; one rule for
@@ -348,7 +366,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (args.includes('--check')) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'case-build-'));
     const A = path.join(tmp, 'a'), B = path.join(tmp, 'b');
-    for (const d of [A, B]) { await build(d); await buildHome(d, { tokens, bp }); }
+    for (const d of [A, B]) { await build(d); await buildHome(d, homeKit); }
     const ab = diff(A, B), ao = diff(A, ROOT, built());
     const fonts = tokens.fontFiles.faces.filter((f) => { const b = fs.readFileSync(path.join(BASE, f.file)); return b.length < 2000 || b.toString('latin1', 0, 4) !== 'wOF2'; });
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -363,5 +381,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const s = Object.entries(x.skipped).map(([k, v]) => `${k} ${v}`).join(', ');
     console.log(`${id} ${lang}: written; blocks not in the base yet: ${s || 'none'}`);
   }
-  if (!ids.length || ids.includes('home')) { const h = await buildHome(ROOT, { tokens, bp }); console.log(`home ${LANGS.join(', ')}: written; blocks: ${h.blocks.join(', ')}; ${h.files} files in media/home/`); }
+  if (!ids.length || ids.includes('home')) { const h = await buildHome(ROOT, homeKit); console.log(`home ${LANGS.join(', ')}: written; blocks: ${h.blocks.join(', ')}; ${h.files} files in media/home/`); }
 }

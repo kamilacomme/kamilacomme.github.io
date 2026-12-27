@@ -100,6 +100,21 @@ window.kcHome = (() => {
   const pret = window.kcStyled.then(() => { void document.body.offsetHeight; return document.fonts.ready; });
   return { block(sel, start) { const root = document.querySelector(sel); if (root) pret.then(() => { try { start(root, T); } catch (e) { console.error(sel, e); } }); } };
 })();
+/* base/parts/drawer/behavior.js */
+/* Window «Prompt» (step 4.3г): a row with data-drawer opens the <dialog> it names; the close button, Esc and a click on
+   the darkened page close it. The line under the head shows once the text is scrolled (as in the lab). */
+(function () {
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-drawer]');
+    if (open) { var d = document.getElementById(open.getAttribute('data-drawer')); if (d && !d.open) d.showModal(); return; }
+    var close = e.target.closest('.kc-drawer-close');
+    if (close) { close.closest('dialog').close(); return; }
+    if (e.target.matches && e.target.matches('dialog.kc-drawer')) e.target.close();   // a click outside the sheet lands on the dialog itself
+  });
+  document.querySelectorAll('.kc-drawer-body').forEach(function (b) {
+    b.addEventListener('scroll', function () { b.closest('dialog').toggleAttribute('data-scrolled', b.scrollTop > 0); }, { passive: true });
+  });
+})();
 /* base/home/blocks/nav/behavior.js */
 /* Navbar: hides on the way down, comes back on the way up; over the footer it is gone, the contacts are already seen.
    The link of the language leads to the same section of the other page. */
@@ -247,7 +262,7 @@ kcHome.block('.b-apropos a', (a, T) => { a.onclick = (e) => { e.preventDefault()
    The time of the fall comes from the physics, not from a token: the one element.animate() of the base (motion-check, No 149). */
 kcHome.block('.b-pied', (root, T) => {
   const tas = root.querySelector('.tas'), tags = [...tas.querySelectorAll('.tag')], vitesse = 1.35;
-  root.addEventListener('click', e => { const a = e.target.closest('a[href="#"], .haut-page'); if (!a) return; e.preventDefault(); if (a.classList.contains('haut-page')) T.aller(0); });
+  root.querySelector('.haut-page').addEventListener('click', e => { e.preventDefault(); T.aller(0); });
   if (T.calm) return;
   // THROWS, found by trying many: the mail lands first and flat, the others stand at angles. [who, place from left 0 to right 1, height, tilt, spin].
   // The first one is taken where the mail lies flat and the pile does not reach the heading

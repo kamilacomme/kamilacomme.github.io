@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buildCss, buildHomeCss, loadTokens} from './build-tokens.mjs';
-import {ROOT, PAGE_DIRS} from '../paths.mjs';
+import {ROOT, PAGE_DIRS, HOME_DIRS} from '../paths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = ROOT;
@@ -75,7 +75,7 @@ for (const file of cssFiles) {
 }
 
 // 5. HTML of the new pages: no style= and no <style>.
-const htmlFiles = [...OWN, ...PAGE_DIRS.map((d) => path.join(repo, d))].flatMap((d) => walk(d, '.html'));
+const htmlFiles = [...OWN, ...[...PAGE_DIRS, ...HOME_DIRS].map((d) => path.join(repo, d))].flatMap((d) => walk(d, '.html'));
 for (const file of htmlFiles) {
   const text = fs.readFileSync(file, 'utf8');
   for (const m of text.matchAll(/<[a-z][^>]*\sstyle\s*=/gi)) errors.push(`${rel(file)}:${lineOf(text, m.index)}: style= in the markup`);

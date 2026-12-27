@@ -10,3 +10,6 @@ export const CASES = ['jane', 'greenly', 'motion'];   // cases built (4.3: Jane;
 export const LANGS = ['fr', 'en'];
 export const pageDir = (id, lang) => (lang === 'fr' ? path.join('cases', id) : path.join(lang, 'cases', id));
 export const PAGE_DIRS = LANGS.flatMap((lang) => CASES.map((id) => pageDir(id, lang)));
+// The new home page (28-12, No 149): a temporary address until Kamila accepts it; the page of the site (index.html, en/index.html) is not touched.
+export const homeDir = (lang) => (lang === 'fr' ? 'home' : path.join(lang, 'home'));
+export const HOME_DIRS = LANGS.map(homeDir);

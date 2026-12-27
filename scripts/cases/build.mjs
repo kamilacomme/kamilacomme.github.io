@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // New generator of the case pages (plan, sections 2–3; step 4.3).
-//   node scripts/cases/build.mjs [jane ...]   build cases/<id>/ and en/cases/<id>/
+//   node scripts/cases/build.mjs [jane ...]   build cases/<id>/ and en/cases/<id>/; «home»: the new home page (home.mjs); no name: everything
 //   node scripts/cases/build.mjs --check      two builds in a row give the same files, and the pages of the repository equal them (exit 1 otherwise)
 // One CSS file per page (tokens, layout, the blocks of the page, the flow), own fonts read from base/fonts/ (not copied: they live there),
 // the image files the pages use copied from content/media/<id>/ to media/<id>/ (step 4.3в).
@@ -14,7 +14,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { typeset } from './typography.mjs';
 import vm from 'node:vm';
 import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mjs';
-import { ROOT, CASES, LANGS, PAGE_DIRS, pageDir } from './paths.mjs';
+import { ROOT, CASES, LANGS, PAGE_DIRS, HOME_DIRS, pageDir } from './paths.mjs';
+import { buildHome } from './home.mjs';
 import * as chrome from '../../base/chrome/render.mjs';   // navbar and dock of every page (step 4.3д)
 import * as foot from '../../base/footer/render.mjs';     // footer of every page (22-12, No 134)
 
@@ -60,9 +61,9 @@ export function gapFor(from, to) {
 }
 
 // ---- CSS of a page ----
-function bp(css, file) {
+function bp(css, file, points = tokens.breakpoints) {
   return css.replace(/bp\(([a-z0-9-]+)\)/g, (m, name) => {
-    const b = tokens.breakpoints[name];
+    const b = points[name];
     if (!b || name === 'note' || !b.value) throw new Error(`${file}: unknown breakpoint ${name} (bp() takes a width; a range with a pointer lives in tokens.json only)`);
     return b.value;
   });
@@ -340,14 +341,14 @@ function diff(a, b, inB = list(b)) {
 }
 
 // every built file in the root of the repository: the folders of the pages, the whole of media/ and the fonts the pages read
-const built = () => [...[...PAGE_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
+const built = () => [...[...PAGE_DIRS, ...HOME_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
   if (args.includes('--check')) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'case-build-'));
     const A = path.join(tmp, 'a'), B = path.join(tmp, 'b');
-    await build(A); await build(B);
+    for (const d of [A, B]) { await build(d); await buildHome(d, { tokens, bp }); }
     const ab = diff(A, B), ao = diff(A, ROOT, built());
     const fonts = tokens.fontFiles.faces.filter((f) => { const b = fs.readFileSync(path.join(BASE, f.file)); return b.length < 2000 || b.toString('latin1', 0, 4) !== 'wOF2'; });
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -356,9 +357,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     process.exit(ab.out.length || ao.out.length || fonts.length ? 1 : 0);
   }
   const ids = args.filter((a) => !a.startsWith('-'));
-  const report = await build(ROOT, ids.length ? ids : CASES);
+  const cases = ids.length ? ids.filter((id) => id !== 'home') : CASES;
+  const report = cases.length ? await build(ROOT, cases) : {};
   for (const [id, r] of Object.entries(report)) for (const [lang, x] of Object.entries(r)) {
     const s = Object.entries(x.skipped).map(([k, v]) => `${k} ${v}`).join(', ');
     console.log(`${id} ${lang}: written; blocks not in the base yet: ${s || 'none'}`);
   }
+  if (!ids.length || ids.includes('home')) { const h = await buildHome(ROOT, { tokens, bp }); console.log(`home ${LANGS.join(', ')}: written; blocks: ${h.blocks.join(', ')}; ${h.files} files in media/home/`); }
 }

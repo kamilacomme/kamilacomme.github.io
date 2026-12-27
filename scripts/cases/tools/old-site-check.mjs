@@ -8,9 +8,9 @@
 // Usage: node scripts/cases/tools/old-site-check.mjs        exit 1 when a dependency is found
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, PAGE_DIRS } from '../paths.mjs';
+import { ROOT, PAGE_DIRS, HOME_DIRS } from '../paths.mjs';
 
-const NEW = [...PAGE_DIRS, 'media', path.join('base', 'fonts')].map((d) => path.join(ROOT, d) + path.sep);   // what the new pages may name
+const NEW = [...PAGE_DIRS, ...HOME_DIRS, 'media', path.join('base', 'fonts')].map((d) => path.join(ROOT, d) + path.sep);   // what the new pages may name
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 // files of the root of the site the new pages share with the home page on purpose (step 4.9б): they must exist
 const SHARED = new Set(['/assets/favicon.png']);
@@ -18,7 +18,7 @@ let bad = 0, files = 0, refs = 0;
 const pages = new Set();
 const err = (m) => { bad++; console.log('  ✗ ' + m); };
 
-for (const f of PAGE_DIRS.flatMap((d) => walk(path.join(ROOT, d))).filter((x) => /\.(html|css|js)$/.test(x))) {
+for (const f of [...PAGE_DIRS, ...HOME_DIRS].flatMap((d) => walk(path.join(ROOT, d))).filter((x) => /\.(html|css|js)$/.test(x))) {
   files++;
   const t = fs.readFileSync(f, 'utf8');
   const found = [];
@@ -41,7 +41,7 @@ for (const f of PAGE_DIRS.flatMap((d) => walk(path.join(ROOT, d))).filter((x) =>
   }
 }
 // the data of the new base names no file of the old site
-const DATA = [...PAGE_DIRS.filter((d) => d.startsWith('cases')).flatMap((d) => [`content/${d}.json`, `content/${d}.sources.json`]).map((f) => path.join(ROOT, f)), ...walk(path.join(ROOT, 'content', 'cases-base')), ...walk(path.join(ROOT, 'content', 'media'))];
+const DATA = [...PAGE_DIRS.filter((d) => d.startsWith('cases')).flatMap((d) => [`content/${d}.json`, `content/${d}.sources.json`]).map((f) => path.join(ROOT, f)), ...walk(path.join(ROOT, 'content', 'cases-base')), ...walk(path.join(ROOT, 'content', 'home')), ...walk(path.join(ROOT, 'content', 'media'))];
 for (const f of DATA.filter((x) => x.endsWith('.json'))) {
   const walkJson = (o, at) => {
     if (typeof o === 'string') { if (/(^|\/)(assets|content)\/[^\s]*\.[a-z0-9]{2,5}$/i.test(o) || /^(assets|content)\//.test(o)) err(`${path.relative(ROOT, f)} ${at}: «${o}» is a file of the old site`); }

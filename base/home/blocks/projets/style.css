@@ -14,16 +14,16 @@
   .b-projets .card:hover .shot :is(img, video) { transform: scale(var(--motion-zoom-scale)); }
 }
 /* phone: the frame is seen at once, the picture inside slowly moves away */
-@media not all and (min-width: bp(home-two)) {
+@media not all and (min-width: bp(two-col)) {
   .b-projets .shot { transform: scale(calc(var(--home-reveal-zoom-from) - var(--home-reveal-zoom-by) * var(--home-reveal))); }
 }
-@media (min-width: bp(home-two)) {
+@media (min-width: bp(two-col)) {
   .b-projets .card { grid-column: var(--home-card-narrow); }
   .b-projets .card:is(:nth-child(4n+1), :nth-child(4n)) { grid-column: var(--home-card-wide); }
   .b-projets .card:last-child:nth-child(odd) { grid-column: var(--home-card-row); }   /* an odd number of projects: the last one across the page, no hole */
   .b-projets .pic { clip-path: inset(0 calc(var(--media-fill) - var(--home-reveal) * var(--media-fill)) 0 0); }
   .b-projets :is(.tags, .legende) { opacity: calc((var(--home-reveal) - var(--home-reveal-text-from)) * var(--home-reveal-text-rate)); }
 }
-@media (min-width: bp(home-wide)) {
+@media (min-width: bp(desktop)) {
   .b-projets .tags > :nth-child(3) { display: inline; }
 }

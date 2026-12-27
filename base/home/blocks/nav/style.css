@@ -23,6 +23,6 @@
 .b-nav.down .me { translate: var(--home-nav-shift); }
 .b-nav .ct { padding: 0 var(--home-nav-inset-action); background: var(--home-paper); color: var(--home-deep); transition: background-color var(--motion-home-quick), color var(--motion-home-quick); }
 .b-nav.down .ct { background: var(--home-ink); color: var(--home-paper); }
-@media (min-width: bp(home-two)) {
+@media (min-width: bp(two-col)) {
   .b-nav nav { display: flex; }
 }

@@ -651,7 +651,7 @@
 /* base/home/tokens.css */
 /* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
 :root {
-  --home-ink: #111;
+  --home-ink: var(--p-color-neutral-900);
   --home-paper: var(--p-color-white);
   --home-deep: var(--p-color-bordeaux);
   --home-bright: var(--p-color-pink-500);
@@ -748,7 +748,7 @@
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
 }
-@media (min-width: 701px) {
+@media (min-width: 740px) {
   :root {
     --home-margin: var(--p-grid-margin-tablet);
     --home-gutter: var(--p-grid-gutter);
@@ -769,7 +769,7 @@
     --home-sheet-text: block;
   }
 }
-@media (min-width: 1001px) {
+@media (min-width: 1080px) {
   :root {
     --home-margin: var(--p-grid-margin-wide);
   }
@@ -1057,7 +1057,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-nav.down .me { translate: var(--home-nav-shift); }
 .b-nav .ct { padding: 0 var(--home-nav-inset-action); background: var(--home-paper); color: var(--home-deep); transition: background-color var(--motion-home-quick), color var(--motion-home-quick); }
 .b-nav.down .ct { background: var(--home-ink); color: var(--home-paper); }
-@media (min-width: 701px) {
+@media (min-width: 740px) {
   .b-nav nav { display: flex; }
 }
 
@@ -1102,17 +1102,17 @@ main > * { position: relative; z-index: var(--home-layer-page); }
   .b-projets .card:hover .shot :is(img, video) { transform: scale(var(--motion-zoom-scale)); }
 }
 /* phone: the frame is seen at once, the picture inside slowly moves away */
-@media not all and (min-width: 701px) {
+@media not all and (min-width: 740px) {
   .b-projets .shot { transform: scale(calc(var(--home-reveal-zoom-from) - var(--home-reveal-zoom-by) * var(--home-reveal))); }
 }
-@media (min-width: 701px) {
+@media (min-width: 740px) {
   .b-projets .card { grid-column: var(--home-card-narrow); }
   .b-projets .card:is(:nth-child(4n+1), :nth-child(4n)) { grid-column: var(--home-card-wide); }
   .b-projets .card:last-child:nth-child(odd) { grid-column: var(--home-card-row); }   /* an odd number of projects: the last one across the page, no hole */
   .b-projets .pic { clip-path: inset(0 calc(var(--media-fill) - var(--home-reveal) * var(--media-fill)) 0 0); }
   .b-projets :is(.tags, .legende) { opacity: calc((var(--home-reveal) - var(--home-reveal-text-from)) * var(--home-reveal-text-rate)); }
 }
-@media (min-width: 1001px) {
+@media (min-width: 1080px) {
   .b-projets .tags > :nth-child(3) { display: inline; }
 }
 
@@ -1143,6 +1143,6 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-pied .petit > * { position: relative; }
 .b-pied .petit > ::after { content: ""; position: absolute; inset: var(--home-tap-around); }   /* easy to press, the look stays */
 .b-pied .haut-page { display: none; margin-left: auto; }   /* phone: the name in the navbar leads to the top */
-@media (min-width: 701px) {
+@media (min-width: 740px) {
   .b-pied .haut-page { display: block; }
 }

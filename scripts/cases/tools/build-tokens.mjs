@@ -132,12 +132,9 @@ export function buildCss(tokens) {
   return lines.join('\n') + '\n';
 }
 
-// breakpoints of the home page: the shared ones, then its own (when it has any)
-export const homeBreakpoints = (tokens) => ({...tokens.breakpoints, ...tokens.home.breakpoints});
-
-// The names of «home» are the names of the variables. «reduce»: the value with «reduce motion».
+// The home page: the breakpoints are those of the cases. The names of «home» are the names of the variables. «reduce»: the value with «reduce motion».
 export function buildHomeCss(tokens) {
-  const all = {...tokens, breakpoints: {...homeBreakpoints(tokens), reduce: {}}};
+  const all = {...tokens, breakpoints: {...tokens.breakpoints, reduce: {}}};
   const by = {base: []};
   for (const [name, t] of Object.entries(tokens.home.role)) {
     if (!/^(home|motion-home)-[a-z0-9-]+$/.test(name)) fail(`home.role: bad name ${name}`);

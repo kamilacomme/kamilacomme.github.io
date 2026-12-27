@@ -10,6 +10,6 @@
 .b-pied .petit > * { position: relative; }
 .b-pied .petit > ::after { content: ""; position: absolute; inset: var(--home-tap-around); }   /* easy to press, the look stays */
 .b-pied .haut-page { display: none; margin-left: auto; }   /* phone: the name in the navbar leads to the top */
-@media (min-width: bp(home-two)) {
+@media (min-width: bp(two-col)) {
   .b-pied .haut-page { display: block; }
 }

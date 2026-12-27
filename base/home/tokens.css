@@ -1,6 +1,6 @@
 /* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
 :root {
-  --home-ink: #111;
+  --home-ink: var(--p-color-neutral-900);
   --home-paper: var(--p-color-white);
   --home-deep: var(--p-color-bordeaux);
   --home-bright: var(--p-color-pink-500);
@@ -97,7 +97,7 @@
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
 }
-@media (min-width: 701px) {
+@media (min-width: 740px) {
   :root {
     --home-margin: var(--p-grid-margin-tablet);
     --home-gutter: var(--p-grid-gutter);
@@ -118,7 +118,7 @@
     --home-sheet-text: block;
   }
 }
-@media (min-width: 1001px) {
+@media (min-width: 1080px) {
   :root {
     --home-margin: var(--p-grid-margin-wide);
   }

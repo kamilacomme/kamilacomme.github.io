@@ -61,9 +61,9 @@ export function gapFor(from, to) {
 }
 
 // ---- CSS of a page ----
-function bp(css, file, points = tokens.breakpoints) {
+function bp(css, file) {
   return css.replace(/bp\(([a-z0-9-]+)\)/g, (m, name) => {
-    const b = points[name];
+    const b = tokens.breakpoints[name];
     if (!b || name === 'note' || !b.value) throw new Error(`${file}: unknown breakpoint ${name} (bp() takes a width; a range with a pointer lives in tokens.json only)`);
     return b.value;
   });

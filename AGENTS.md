@@ -9,6 +9,7 @@ One shared base (tokens and blocks). A case page is content only: texts, picture
 - Base: `base/`. Data: `content/cases/<id>.json` and `<id>.sources.json`; shared files of the cases `content/cases-base/` (`content/projects.json` is another file: the home page). Source pictures and videos: `content/media/<id>/`.
 - Generator `scripts/cases/`, checks `scripts/cases/tools/`. Built, never edited by hand: `cases/<id>/`, `en/cases/<id>/`, `media/<id>/`.
 - Commands: `npm run case:build`, `case:build:check`, `case:images`, `case:checks`.
+- After any edit of the look: `npm run case:changed` (builds, then names the blocks and pages that differ from the last commit on 1440, 834, 390).
 - The old generator (`npm run content:build`) builds only the home page, the 404 page and the closed page `_foundation`; it skips the cases marked `"builder": "scripts/cases"` in `content/cases.json`.
 
 ## Main rule of the transfer

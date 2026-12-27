@@ -1,14 +1,14 @@
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
    On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
-   A card: the picture 4:3 (media-card, radius-case, surface-panel under it), the tags on it inset-plate from the corner
-   (label on a white plate, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
+   A card: the picture 4:3 (media-card, radius-media, surface-panel under it), the tags on it inset-plate from the corner
+   (role tag on a white pill, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
    gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-block (48 / 64) to the footer (Kamila 22-12, No 135). */
 .kc-next { padding-bottom: var(--gap-block); }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400 italic, key words 700 upright (Kamila 14-12, No 57) */
+  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400, key words 700 (Kamila 14-12, No 57; upright since 27-12, No 144) */
   letter-spacing: var(--type-display-tracking);
   text-transform: var(--type-display-case);
 }
@@ -24,13 +24,13 @@
 }
 .kc-next-item { grid-column: var(--grid-card); min-width: 0; }
 .kc-next-extra { display: none; }
-.kc-next-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius-case); }
+.kc-next-card { display: block; color: inherit; text-decoration: none; border-radius: var(--radius-media); }
 .kc-next-media {
   position: relative;
   display: block;
   aspect-ratio: var(--media-card);
   overflow: hidden;
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-media);
   background: var(--surface-panel);
 }
 .kc-next-media .kc-frame {
@@ -48,16 +48,16 @@
   align-content: flex-start;
   gap: var(--gap-tight);
   overflow: hidden;
-  max-block-size: calc(var(--type-label-leading) + var(--gap-inner) + var(--gap-inner));
+  max-block-size: calc(var(--type-tag-size) * var(--type-tag-leading) + var(--gap-inner) + var(--gap-inner));
 }
 .kc-next-tag {
   padding: var(--gap-inner) var(--gap-inner-x);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-pill);
   background: var(--surface-plate);
   color: var(--text-default);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
+  font: var(--type-tag);
+  letter-spacing: var(--type-tag-tracking);
+  text-transform: var(--type-tag-case);
   white-space: nowrap;
 }
 .kc-next-name {

@@ -1,59 +1,46 @@
 /* GENERATED from base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
 @font-face {
-  font-family: "Figtree";
+  font-family: "Host Grotesk";
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 300 800;
   font-display: swap;
-  src: url("fonts/figtree-wght-normal.woff2") format("woff2");
+  src: url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Figtree";
-  font-style: italic;
-  font-weight: 300 900;
-  font-display: swap;
-  src: url("fonts/figtree-wght-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Inter";
+  font-family: "Host Grotesk";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 800;
   font-display: swap;
-  src: url("fonts/inter-wght-normal.woff2") format("woff2");
+  src: url("fonts/host-grotesk-extra-wght-normal.woff2") format("woff2");
+  unicode-range: U+2192;
 }
 @font-face {
-  font-family: "Inter";
+  font-family: "Newsreader";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("fonts/inter-wght-italic.woff2") format("woff2");
+  src: url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Figtree fallback";
+  font-family: "Host Grotesk fallback";
   font-style: normal;
   font-weight: 100 549;
   src: local("Arial"), local("ArialMT");
-  size-adjust: 100.35%;
+  size-adjust: 103.65%;
 }
 @font-face {
-  font-family: "Figtree fallback";
+  font-family: "Host Grotesk fallback";
   font-style: normal;
   font-weight: 550 900;
   src: local("Arial Bold"), local("Arial-BoldMT");
-  size-adjust: 96.08%;
+  size-adjust: 96.16%;
 }
 @font-face {
-  font-family: "Figtree fallback";
+  font-family: "Newsreader fallback";
   font-style: italic;
-  font-weight: 100 549;
-  src: local("Arial Italic"), local("Arial-ItalicMT");
-  size-adjust: 101.66%;
-}
-@font-face {
-  font-family: "Figtree fallback";
-  font-style: italic;
-  font-weight: 550 900;
-  src: local("Arial Bold Italic"), local("Arial-BoldItalicMT");
-  size-adjust: 97.3%;
+  font-weight: 100 900;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  size-adjust: 90.94%;
 }
 :root {
   /* Primitives: only this file and the tokens page use them. */
@@ -98,8 +85,18 @@
   --p-color-lemon-700: #687e15;
   --p-color-lemon-800: #4e5926;
   --p-color-lemon-900: #272b17;
-  --p-font-display: Figtree, "Figtree fallback", system-ui, sans-serif;
-  --p-font-text: Inter, system-ui, sans-serif;
+  --p-color-bordeaux: #4b0f1d;
+  --p-color-peach: #ffd2a6;
+  --p-color-peach-ink: #4a1f06;
+  --p-color-sky: #a9dffb;
+  --p-color-sky-ink: #17324d;
+  --p-color-coral: #ff6a4d;
+  --p-color-coral-ink: #2b0a10;
+  --p-color-mint: #c9f7d9;
+  --p-color-mint-ink: #0c4a37;
+  --p-font-display: "Host Grotesk", "Host Grotesk fallback", system-ui, sans-serif;
+  --p-font-text: "Host Grotesk", "Host Grotesk fallback", system-ui, sans-serif;
+  --p-font-accent: Newsreader, "Newsreader fallback", Georgia, serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --p-size-12: 12px;
   --p-size-14: 14px;
@@ -110,9 +107,9 @@
   --p-size-32: 32px;
   --p-size-48: 48px;
   --p-size-56: 56px;
+  --p-size-small: 14px;
   --p-size-mark: 0.45em;
   --p-leading-18: 18px;
-  --p-leading-21: 21px;
   --p-leading-22: 22px;
   --p-leading-26: 26px;
   --p-leading-34: 34px;
@@ -146,10 +143,16 @@
   --p-line-thin: 1px;
   --p-line-indicator: 3px;
   --p-radius-4: 4px;
+  --p-radius-none: 0px;
+  --p-radius-pill: 99px;
   --p-radius-round: 50%;
-  --p-grid-columns-4: 4;
   --p-grid-columns-12: 12;
   --p-grid-content-d: 960px;
+  --p-grid-gutter-phone: 16px;
+  --p-grid-gutter: 24px;
+  --p-grid-margin-phone: 16px;
+  --p-grid-margin-tablet: 32px;
+  --p-grid-margin-wide: 64px;
   --p-motion-state: 240ms;
   --p-motion-state-ease: cubic-bezier(0.2, 0, 0, 1);
   --p-motion-hover: 400ms;
@@ -229,6 +232,8 @@
   --plate-on-light-soft: var(--p-color-neutral-800);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
+  --radius-media: var(--p-radius-none);
+  --radius-pill: var(--p-radius-pill);
   --radius-case: var(--p-radius-4);
   --radius-round: var(--p-radius-round);
   --gap-title: var(--p-space-2);
@@ -247,21 +252,22 @@
   --inset-drawer-y: var(--p-space-2);
   --nav-top: var(--p-space-2);
   --inset-pill-x: var(--p-space-1);
-  --inset-nav-x: var(--p-space-1);
+  --inset-nav-x: calc(var(--p-grid-margin-phone) - var(--p-space-1));
   --gap-nav: var(--p-space-half);
   --inset-control: var(--p-space-1);
   --inset-action: var(--p-space-2);
-  --inset-dock: var(--p-space-2);
+  --inset-dock: var(--p-grid-margin-phone);
   --gap-dock-tab: var(--p-space-half);
   --inset-sommaire: var(--p-space-2);
   --inset-sommaire-end: var(--p-space-1);
   --gap-tight: var(--p-space-1);
   --gap-track: var(--p-space-3);
   --inset-panel: var(--p-space-2);
-  --grid-columns: var(--p-grid-columns-4);
+  --grid-columns: var(--p-grid-columns-12);
   --grid-track: minmax(0, 1fr);
-  --grid-gutter: var(--p-space-2);
-  --grid-margin: var(--p-space-2);
+  --grid-gutter: var(--p-grid-gutter-phone);
+  --grid-margin: var(--p-grid-margin-phone);
+  --grid-margin-wide: var(--p-grid-margin-phone);
   --grid-width: auto;
   --grid-lane-text: 1 / -1;
   --grid-lane-media: 1 / -1;
@@ -398,12 +404,15 @@
   --type-cover-case: none;
   --type-cover-line2-weight: var(--p-weight-regular);
   --type-cover-line2-style: italic;
+  --type-cover-line2-family: var(--p-font-accent);
+  --type-cover-line2-tracking: var(--p-tracking-text);
+  --type-cover-line2-axes: "opsz" 18;
   --type-cover: var(--type-cover-style) var(--type-cover-weight) var(--type-cover-size)/var(--type-cover-leading) var(--type-cover-family);
   --type-display-family: var(--p-font-display);
   --type-display-size: var(--p-size-32);
   --type-display-leading: var(--p-leading-snug);
   --type-display-weight: var(--p-weight-regular);
-  --type-display-style: italic;
+  --type-display-style: normal;
   --type-display-tracking: var(--p-tracking-display);
   --type-display-case: none;
   --type-display-key-weight: var(--p-weight-bold);
@@ -427,7 +436,7 @@
   --type-subheading-case: none;
   --type-subheading: var(--type-subheading-style) var(--type-subheading-weight) var(--type-subheading-size)/var(--type-subheading-leading) var(--type-subheading-family);
   --type-chapter-num-family: var(--p-font-display);
-  --type-chapter-num-size: var(--p-size-14);
+  --type-chapter-num-size: var(--p-size-small);
   --type-chapter-num-leading: var(--p-leading-18);
   --type-chapter-num-weight: var(--p-weight-regular);
   --type-chapter-num-style: normal;
@@ -451,8 +460,8 @@
   --type-item-title-case: none;
   --type-item-title: var(--type-item-title-style) var(--type-item-title-weight) var(--type-item-title-size)/var(--type-item-title-leading) var(--type-item-title-family);
   --type-body-family: var(--p-font-text);
-  --type-body-size: var(--p-size-14);
-  --type-body-leading: var(--p-leading-21);
+  --type-body-size: var(--p-size-small);
+  --type-body-leading: var(--p-leading-loose);
   --type-body-weight: var(--p-weight-regular);
   --type-body-style: normal;
   --type-body-tracking: var(--p-tracking-text);
@@ -460,7 +469,7 @@
   --type-body-label-weight: var(--p-weight-semibold);
   --type-body: var(--type-body-style) var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family);
   --type-ui-family: var(--p-font-text);
-  --type-ui-size: var(--p-size-14);
+  --type-ui-size: var(--p-size-small);
   --type-ui-leading: var(--p-leading-ui);
   --type-ui-weight: var(--p-weight-regular);
   --type-ui-style: normal;
@@ -483,9 +492,17 @@
   --type-label-tracking: var(--p-tracking-label);
   --type-label-case: uppercase;
   --type-label: var(--type-label-style) var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family);
+  --type-tag-family: var(--p-font-text);
+  --type-tag-size: var(--p-size-small);
+  --type-tag-leading: var(--p-leading-loose);
+  --type-tag-weight: var(--p-weight-regular);
+  --type-tag-style: normal;
+  --type-tag-tracking: var(--p-tracking-text);
+  --type-tag-case: none;
+  --type-tag: var(--type-tag-style) var(--type-tag-weight) var(--type-tag-size)/var(--type-tag-leading) var(--type-tag-family);
   --type-code-family: var(--p-font-mono);
-  --type-code-size: var(--p-size-14);
-  --type-code-leading: var(--p-leading-21);
+  --type-code-size: var(--p-size-small);
+  --type-code-leading: var(--p-leading-loose);
   --type-code-weight: var(--p-weight-regular);
   --type-code-style: normal;
   --type-code-tracking: var(--p-tracking-none);
@@ -532,16 +549,16 @@
   --type-stat-case: none;
   --type-stat: var(--type-stat-style) var(--type-stat-weight) var(--type-stat-size)/var(--type-stat-leading) var(--type-stat-family);
 }
-/* phone: <500: сетка 4 колонки, поля 16, всё в 1 колонку. */
+/* phone: <500: поля 16, гаттер 16, всё в 1 колонку. */
 @media (min-width: 500px) {
   :root {
     --inset-plate: var(--p-space-2);
-    --inset-nav-x: var(--p-space-3);
-    --inset-dock: var(--p-space-4);
+    --inset-nav-x: calc(var(--p-grid-margin-tablet) - var(--p-space-1));
+    --inset-dock: var(--p-grid-margin-tablet);
     --inset-panel: var(--p-space-3);
-    --grid-columns: var(--p-grid-columns-12);
-    --grid-gutter: var(--p-space-3);
-    --grid-margin: var(--p-space-4);
+    --grid-gutter: var(--p-grid-gutter);
+    --grid-margin: var(--p-grid-margin-tablet);
+    --grid-margin-wide: var(--p-grid-margin-tablet);
     --grid-lane-text: 2 / 12;
     --grid-card: span 6;
     --media-cover: 16 / 9;
@@ -592,6 +609,7 @@
 @media (min-width: 1080px) {
   :root {
     --grid-margin: auto;
+    --grid-margin-wide: var(--p-grid-margin-wide);
     --grid-width: var(--p-grid-content-d);
     --grid-nav: 3 / 11;
     --grid-card: span 4;

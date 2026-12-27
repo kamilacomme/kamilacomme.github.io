@@ -2,7 +2,8 @@
 // Reads the character map (cmap) of woff2 files and says which characters they draw.
 //   node scripts/cases/tools/font-glyphs.mjs <file.woff2> [...]          list each file: glyph count and whether it has →
 //   node scripts/cases/tools/font-glyphs.mjs --check                        every character of the case texts (content/cases/*.json) and of the footer (content/cases-base/footer.json)
-//                                                                  must be in every own text font file of tokens.json; exit 1 names the missing ones
+//                                                                  must be in every own font of tokens.json (all the files of one family and style together; a font with
+//                                                                  «only»: the texts of that field, e.g. the second line of the cover); exit 1 names the missing ones
 // No dependency: woff2 = header + table directory + one Brotli stream (node:zlib); the cmap table is never transformed.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,24 +76,29 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     for (const f of args) { const cps = codepoints(f); console.log(`${path.basename(f)}: ${cps.size} characters, → ${cps.has(0x2192) ? 'yes' : 'no'}`); }
   } else {
     const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'base', 'tokens.json'), 'utf8'));
-    const text = new Set();
+    const text = new Set(), byField = {};   // byField: the same characters by the field of the data they stand in
     for (const f of [...fs.readdirSync(path.join(repo, 'content', 'cases')).filter((f) => /^[a-z]+\.json$/.test(f)).map((f) => 'cases/' + f), 'cases-base/footer.json']) {
-      const walk = (v, key) => {
-        if (typeof v === 'string') { if (!['src', 'file', 'poster', 'href', 'id', 'type', 'variant', 'hex', 'code'].includes(key)) for (const ch of v) text.add(ch.codePointAt(0)); }
-        else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
-        else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
+      const walk = (v, key, field = '') => {
+        if (typeof v === 'string') { if (!['src', 'file', 'poster', 'href', 'id', 'type', 'variant', 'hex', 'code'].includes(key)) for (const ch of v) { text.add(ch.codePointAt(0)); (byField[field] ||= new Set()).add(ch.codePointAt(0)); } }
+        else if (Array.isArray(v)) v.forEach((x) => walk(x, key, field));
+        else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k, /^(fr|en)$/.test(k) ? field : k);
       };
       walk(JSON.parse(fs.readFileSync(path.join(repo, 'content', f), 'utf8')), '');
     }
     for (const c of [...text]) if (c < 0x20 || c === 0x7f) text.delete(c);
     let missing = 0;
-    for (const face of tokens.fontFiles.faces) {
-      const cps = codepoints(path.join(repo, 'base', face.file));
-      const lack = [...text].filter((c) => !cps.has(c)).sort((a, b) => a - b);
+    const fonts = {};
+    for (const f of tokens.fontFiles.faces) (fonts[`${f.family} ${f.style}`] ||= []).push(f);
+    for (const [name, faces] of Object.entries(fonts)) {
+      const { only } = faces[0];
+      if (only && !byField[only]) throw new Error(`fontFiles: ${name} is for the field «${only}», which no case has`);
+      const want = only ? byField[only] : text;
+      const cps = new Set(faces.flatMap((f) => [...codepoints(path.join(repo, 'base', f.file))]));
+      const lack = [...want].filter((c) => !cps.has(c)).sort((a, b) => a - b);
       missing += lack.length;
-      console.log(`${face.file}: ${cps.size} characters; case texts use ${text.size}; missing ${lack.length}${lack.length ? ': ' + lack.map((c) => `${String.fromCodePoint(c)} ${hex(c)}`).join(', ') : ''}`);
+      console.log(`${name}: ${faces.length} file(s), ${cps.size} characters; ${only ? `the field ${only} uses` : 'case texts use'} ${want.size}; missing ${lack.length}${lack.length ? ': ' + lack.map((c) => `${String.fromCodePoint(c)} ${hex(c)}`).join(', ') : ''}`);
     }
     if (missing) { console.error(`font-glyphs: ${missing} missing character(s)`); process.exit(1); }
-    console.log('font-glyphs: every character of the case texts is in every own font file');
+    console.log('font-glyphs: every character of the case texts is in its own font');
   }
 }

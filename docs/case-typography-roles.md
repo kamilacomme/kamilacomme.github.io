@@ -18,7 +18,8 @@ Sizes are desktop / tablet / phone (profile in `<html data-kc-profile>`). Ink = 
 | label (as a heading element) | 5 | item | 12 / 12 / 12 | 400, capitals | 1.67 | Muted | `--label-size` | passport label of the cover, column label |
 | text | – | – | 16 / 16 / 16 | 400 | 1.6 (`--body-line`) | Ink or Muted | `--body-size`, `--kc-case-lead-size` | running text, lead/intro, description, values, code, prompt (Greenly code block and the prompt of an AI episode: one look, monospace on the plate); the link "Voir le projet complet" of a video (`.kc-video-more`, underlined) |
 | text, strong | – | – | 16 / 16 / 16 | 600 | 1.6 | Ink | `--fw-semibold` | "Le défi :", label of a code block, the name of a colour of `palette-swatches` (task 20) |
-| label | – | – | 12 / 12 / 12 | 400, capitals | 1.67 (`--label-line`) | Ink, Muted or white | `--label-size` | tags, plates, column labels, quote source, notes' label ("Problème", "Méthode") |
+| label | – | – | 12 / 12 / 12 | 400, capitals | 1.67 (`--label-line`) | Ink, Muted or white | `--label-size` | plates, column labels, quote source, notes' label ("Problème", "Méthode") |
+| tag | – | – | 14 / 14 / 14 | 400, plain letters | 1.5 | Ink | `--type-tag` | tags of the cover and of the cards: a pill without outline (Kamila 27-12, No 144) |
 | caption | – | – | 14 / 14 / 14 | 400 | 1.5 (`--kc-case-caption-line`, for 14px) | Muted | `--kc-case-caption-line` | captions, the line "role · code" under a colour |
 | interface 14 | – | – | 14 / 14 / 14 | 400, 500 or 600 | 1.3 (`--kc-case-ui-line`, 18.2px) | Ink, Muted or white | `--kc-case-ui-size`, `--kc-case-ui-line` | the Sommaire list (desktop), tabs of the AI episode, the chapter dock bar, list and its hire button, the back link |
 

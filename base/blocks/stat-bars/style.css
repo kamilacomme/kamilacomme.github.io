@@ -1,6 +1,6 @@
 /* Bars (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390; docs/catalog-vs-lab.md No 67): the text lane;
    title in the subheading role → bars gap-list, bar ↔ bar the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4). A bar: the label (body text-muted) and the value at the end
-   of the row (role stat, Figtree 16/22 600), the bar gap-tight under them: media-bar high, grey (surface-panel), radius-case;
+   of the row (role stat, 16/22 600), the bar gap-tight under them: media-bar high, grey (surface-panel), radius-case;
    the reference bar bar-base, the result bar-accent up to its max (two colours: Kamila 20-12, step 4.7в, No 122). */
 .kc-bars { grid-column: var(--grid-lane-text); }
 .kc-bars-title {

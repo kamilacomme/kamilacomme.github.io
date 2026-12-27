@@ -1,4 +1,4 @@
-/* Intro of a chapter: body 14/21, text-muted, text lane. */
+/* Intro of a chapter: body, text-muted, text lane. */
 .kc-intro {
   grid-column: var(--grid-lane-text);
   margin: 0;

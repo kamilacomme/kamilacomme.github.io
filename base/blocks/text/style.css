@@ -1,4 +1,4 @@
-/* Paragraph: body 14/21, text-muted, the same lane as the intro. */
+/* Paragraph: body, text-muted, the same lane as the intro. */
 .kc-text {
   grid-column: var(--grid-lane-text);
   margin: 0;

@@ -12,11 +12,11 @@ export function render(b, ctx) {
     const ui = UI[ctx.lang];
     const caps = [before, after].filter((s) => s.img.caption).map((s) => ctx.l(s.img.caption));   // the words «Avant» / «Après» come from the base (No 69)
     const cap = caps.length ? `<figcaption class="kc-caption">${caps.map((c) => ctx.t(c)).join(' ')}</figcaption>` : '';
-    return `<figure class="kc-slider${ctx.cls}">${compare(before, after, ui, ctx, { desktop: 12, phone: 12, base: 4 })}${cap}</figure>`;
+    return `<figure class="kc-slider${ctx.cls}">${compare(before, after, ui, ctx, { desktop: 12, phone: 12, base: 12 })}${cap}</figure>`;
   }
   const cells = ctx.slots(b).map((s) => {
     const cap = s.img.caption ? `<figcaption class="kc-caption">${ctx.t(ctx.l(s.img.caption))}</figcaption>` : '';
-    return `<figure class="kc-photo-pair-cell">${ctx.picture(s, { desktop: 6, phone: 6, base: 4 }, photo(b))}${cap}</figure>`;
+    return `<figure class="kc-photo-pair-cell">${ctx.picture(s, { desktop: 6, phone: 6, base: 12 }, photo(b))}${cap}</figure>`;
   });
   return `<div class="kc-photo-pair${ctx.cls}">${cells.join('')}</div>`;
 }

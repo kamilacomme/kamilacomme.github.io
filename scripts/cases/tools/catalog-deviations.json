@@ -118,7 +118,18 @@
     "lemon-600": "primitive color \"#b1c832\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
     "lemon-700": "primitive color \"#687e15\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
     "lemon-800": "primitive color \"#4e5926\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-900": "primitive color \"#272b17\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129."
+    "lemon-900": "primitive color \"#272b17\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
+    "bordeaux": "primitive color \"#4b0f1d\", no role yet; pair «background / text» with pink-500. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "peach": "primitive color \"#ffd2a6\", no role yet; pair «background / text» with peach-ink. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "peach-ink": "primitive color \"#4a1f06\", no role yet; pair «background / text» with —. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "sky": "primitive color \"#a9dffb\", no role yet; pair «background / text» with sky-ink. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "sky-ink": "primitive color \"#17324d\", no role yet; pair «background / text» with —. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "coral": "primitive color \"#ff6a4d\", no role yet; pair «background / text» with coral-ink. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "coral-ink": "primitive color \"#2b0a10\", no role yet; pair «background / text» with —. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "mint": "primitive color \"#c9f7d9\", no role yet; pair «background / text» with mint-ink. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "mint-ink": "primitive color \"#0c4a37\", no role yet; pair «background / text» with —. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "radius-media": "role 0 px: photos and videos have no rounding (were 4, radius-case). 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
+    "radius-pill": "role 99 px: the pill, tags of the cover and of the cards (were 4, radius-case). 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
   },
   "changed": {
     "display-t size": {
@@ -133,8 +144,38 @@
     },
     "family display": {
       "catalogue": "Figtree, system-ui, sans-serif",
-      "ours": "Figtree, \"Figtree fallback\", system-ui, sans-serif",
-      "note": "20-12, step 4.8 (No 120, task of Kamila «найди причину и, если безопасно, исправь в базе»): a width-matched fallback (Arial with size-adjust, fontFallbacks of tokens.json; Figtree only, Inter keeps the catalogue: its fallback moved the cover tags by a fraction of a pixel) stands before system-ui while the own font loads; system-ui is 1–8 % narrower than Figtree, the cover lines wrapped otherwise and the cover jumped when the font came (Motion FR 390: 36 px, CLS 0.026). With the own font nothing changes. docs/catalog-vs-lab.md No 120; waits for the look of Kamila."
+      "ours": "\"Host Grotesk\", \"Host Grotesk fallback\", system-ui, sans-serif",
+      "note": "headings in Host Grotesk, with its width-matched fallback (before: Figtree with «Figtree fallback», No 120). 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "family text": {
+      "catalogue": "Inter, system-ui, sans-serif",
+      "ours": "\"Host Grotesk\", \"Host Grotesk fallback\", system-ui, sans-serif",
+      "note": "text in Host Grotesk. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "body line-height": {
+      "catalogue": "21px",
+      "ours": "1.5",
+      "note": "a share of the size instead of pixels (14 × 1.5 = 21, no pixel moves): the small size changes in one place. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "code line-height": {
+      "catalogue": "21px",
+      "ours": "1.5",
+      "note": "a share of the size instead of pixels (14 × 1.5 = 21, no pixel moves): the small size changes in one place. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "display-d style": {
+      "catalogue": "italic",
+      "ours": "normal",
+      "note": "Host Grotesk has no italic among its files; the light part of a large phrase is upright 400, the key words 700. Waits for the look of Kamila. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "display-t style": {
+      "catalogue": "italic",
+      "ours": "normal",
+      "note": "Host Grotesk has no italic among its files; the light part of a large phrase is upright 400, the key words 700. Waits for the look of Kamila. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
+    },
+    "display-p style": {
+      "catalogue": "italic",
+      "ours": "normal",
+      "note": "Host Grotesk has no italic among its files; the light part of a large phrase is upright 400, the key words 700. Waits for the look of Kamila. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
     }
   }
 }

@@ -11,7 +11,7 @@
 .kc-compare-stage {
   display: grid;
   grid-template-areas: var(--grid-stack);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-media);
   overflow: hidden;
 }
 .kc-compare-layer, .kc-compare-line { grid-area: stack; }
@@ -64,7 +64,7 @@
   position: relative;
   margin: 0;
   min-width: 0;
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-media);
   overflow: hidden;
   background: var(--surface-panel);
 }

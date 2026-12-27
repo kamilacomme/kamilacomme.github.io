@@ -349,7 +349,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const A = path.join(tmp, 'a'), B = path.join(tmp, 'b');
     await build(A); await build(B);
     const ab = diff(A, B), ao = diff(A, ROOT, built());
-    const fonts = tokens.fontFiles.faces.filter((f) => { const b = fs.readFileSync(path.join(BASE, f.file)); return b.length < 10000 || b.toString('latin1', 0, 4) !== 'wOF2'; });
+    const fonts = tokens.fontFiles.faces.filter((f) => { const b = fs.readFileSync(path.join(BASE, f.file)); return b.length < 2000 || b.toString('latin1', 0, 4) !== 'wOF2'; });
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(`case:build:check: build 1 = build 2: ${ab.out.length ? 'NO' : 'yes'} (${ab.files} files); pages of the repository = fresh build: ${ao.out.length ? 'NO' : 'yes'}; fonts whole: ${fonts.length ? 'NO' : 'yes'} (${tokens.fontFiles.faces.length})`);
     [...ab.out.map((x) => `build 1 / build 2: ${x}`), ...ao.out.map((x) => `repository: ${x}`), ...fonts.map((f) => `font broken: ${f.file}`)].forEach((x) => console.error('  ✗ ' + x));

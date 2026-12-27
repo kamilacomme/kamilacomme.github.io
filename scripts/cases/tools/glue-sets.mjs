@@ -12,7 +12,7 @@
 //       («D20»: 20 signs);
 //   L — (found while measuring) A + only the prepositions of 3–4 letters (L_WORDS), without the number rules of B;
 //   «+fine» after a set: the narrow non-breaking space U+202F before : ; ? ! » and after «, as in the lab (our fonts have no U+202F:
-//       the browser draws it with the system font; to use it, the fonts would need it, scripts/cases/tools/subset-fonts.py);
+//       the browser draws it with the system font; the fonts come whole from npm, base/tokens.json «fontFiles»);
 //   was — the rules before the decisions of Kamila 16-12 (typography.mjs of commit 8d1cbe0);
 //   F4 — was + point 4 (a hyphen word longer than 10 signs may break after its hyphen); F45 — F4 + point 5 (variant F of the last word);
 //   now — the base as it is (points 4, 5, 6: a chain of short words at most 3);

@@ -19,7 +19,7 @@ export function render(b, ctx) {
 <dl class="kc-anatomy-rows">${rows}</dl>
 <button type="button" class="kc-action" data-drawer="${id}" aria-haspopup="dialog"><span>${ctx.t(ctx.l(b.label), { last: false })}</span></button>
 </div>
-<figure class="kc-anatomy-photo">${ctx.picture(slot, { desktop: 6, phone: 10, base: 4 })}<span class="kc-plate">${ctx.t(ctx.l(b.plate), { last: false })}</span></figure>
+<figure class="kc-anatomy-photo">${ctx.picture(slot, { desktop: 6, phone: 10, base: 12 })}<span class="kc-plate">${ctx.t(ctx.l(b.plate), { last: false })}</span></figure>
 <dialog class="kc-drawer" id="${id}" aria-labelledby="${id}-title">
 <div class="kc-drawer-head"><h4 class="kc-drawer-title" id="${id}-title">${ctx.t(ctx.l(b.prompt.title), { last: false })} · ${ui.prompt}</h4><button type="button" class="kc-drawer-close" aria-label="${ui.close}"><span aria-hidden="true">✕</span></button></div>
 <div class="kc-drawer-body"><pre class="kc-prompt">${esc(ctx.l(b.prompt.text))}</pre></div>

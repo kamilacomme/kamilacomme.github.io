@@ -137,7 +137,7 @@ const gen = {};
     const p = (k) => (decl.has(`--type-${r}-${k}`) ? valueAt(`--type-${r}-${k}`, 'base') : '');
     const sizes = ['base', 'w630', 'w1080', 'touch'].map((s) => sizeCell(r, s));
     const lead = steps(`--type-${r}-leading`).map((s) => s.v).join(' / ');
-    const fam = /Figtree/.test(p('family')) ? 'Figtree' : /Inter/.test(p('family')) ? 'Inter' : 'monospace';
+    const fam = /monospace/.test(p('family')) ? 'monospace' : p('family').split(',')[0].replace(/"/g, '');
     const own = new Set(['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'].map((k) => `--type-${r}-${k}`));
     const extra = [...decl.keys()].filter((n) => n.startsWith(`--type-${r}-`) && !own.has(n) && !roles.some((o) => o !== r && o.startsWith(r + '-') && (n === `--type-${o}` || n.startsWith(`--type-${o}-`)))).map((n) => `${n.slice(`--type-${r}-`.length)} ${valueAt(n, 'base')}`);
     return [`\`${r}\``, fam, ...sizes, lead, p('weight'), p('style'), p('tracking'), p('case'), extra.join('; ') || '—'];
@@ -163,7 +163,7 @@ const gen = {};
   // what changes, in English (DESIGN.md is for AI tools, decision of Kamila 21-12); the usage in tokens.json stays as written.
   // A breakpoint without a line here is an error: the document would not say what it does.
   const WHAT = {
-    phone: '<500: grid of 4 columns, margins 16, everything in 1 column',
+    phone: '<500: margins 16, gutter 16, everything in 1 column (12 columns on every screen)',
     compact: '<630: phone sizes and large phone spacing',
     'two-col': '≥740: tables and logos go into 2–3 columns, compare on 12 columns',
     ai: '≥1000: AI episode, text 4 columns on the left, photo on the right',
@@ -197,7 +197,7 @@ const gen = {};
     y.push(`    lineHeight: ${/px$/.test(valueAt(`--type-${r}-leading`, 'w1080')) ? `"${valueAt(`--type-${r}-leading`, 'w1080')}"` : valueAt(`--type-${r}-leading`, 'w1080')}`);
     y.push(`    letterSpacing: "${valueAt(`--type-${r}-tracking`, 'base')}"`);
   }
-  y.push('rounded:', `  case: "${valueAt('--radius-case', 'base')}"`, `  round: "${valueAt('--radius-round', 'base')}"`, 'spacing:');
+  y.push('rounded:', ...Object.keys(tokensJson.role.radius).map((k) => `  ${k}: "${valueAt(`--radius-${k}`, 'base')}"`), 'spacing:');
   for (const p of PRIMS.filter((p) => p.startsWith('--p-space-'))) y.push(`  space-${p.slice('--p-space-'.length)}: "${decl.get(p).base}"`);
   y.push('---');
   gen.frontmatter = y.join('\n');

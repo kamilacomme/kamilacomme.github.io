@@ -6,12 +6,12 @@
            text → frame gap-stack 32 on every screen (decision of Kamila 15-12, No 82; the lab had 24/40);
    loop    the media lane, two square frames side by side from 500 (gutter), one under the other below (gutter);
            frame → caption 8 (the caption of every photo block).
-   Frame: the grey of a panel under the poster, radius-case; the poster is the picture of the frame and the video stands over it. */
+   Frame: the grey of a panel under the poster, radius-media; the poster is the picture of the frame and the video stands over it. */
 .kc-clip-frame {
   display: grid;
   grid-template-areas: var(--grid-stack);
   grid-template-columns: var(--grid-track);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-media);
   background: var(--surface-panel);
 }
 .kc-clip-frame :is(.kc-frame, video, .kc-clip-play) { grid-area: stack; }   /* the poster is a grid item through <picture> (display: contents) */
@@ -21,7 +21,7 @@
   block-size: var(--media-fill);
   min-width: 0;
   object-fit: cover;
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-media);
 }
 /* a loop is seen only while it plays (behavior.js); before, with «reduce motion» and without scripts the poster under it shows */
 .kc-clip-frame video[data-loop]:not([data-playing]) { opacity: 0; }

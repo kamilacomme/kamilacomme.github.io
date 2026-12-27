@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // All the checks of the branch rebuild/cases in one run, with hard deadlines (rule of Kamila 16-12, AGENTS.md «Правило сроков»):
 // the whole run 20 minutes (24 with --with-speed), every check its own deadline, «done N of M» in the console every 30 seconds, a table «check, code, seconds».
-//   node scripts/cases/tools/run-checks.mjs [--only name,name] [--with-speed] [--logs dir] [--md table.md] [--catalog <tokens каталог 12-12.json>]
+//   node scripts/cases/tools/run-checks.mjs [--only name,name] [--with-speed] [--with-lab] [--logs dir] [--md table.md] [--catalog <tokens каталог 12-12.json>]
 // Order (step 4.8b, decision of Kamila 20-12): the fast checks four side by side, then the light browser checks two side by side,
-// then the heavy browser checks (lab-compare, motion-latency, chrome-check, keyboard-check and, with --with-speed, Lighthouse)
+// then the heavy browser checks (lab-compare with --with-lab, motion-latency, chrome-check, keyboard-check and, with --with-speed, Lighthouse)
 // one at a time with nothing else running: side by side they slowed each other (4.8: lab-compare past 480 s, the navbar of
 // keyboard-check and chrome-check late). --with-speed adds the Lighthouse phone figures of the 3 cases, FR and EN (speed-check,
 // two calls: at most 12 runs per call) on tests/runtime/pages-server.mjs, which this script starts on :8003 and stops.
@@ -20,6 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const WITH_SPEED = args.includes('--with-speed');
+const WITH_LAB = args.includes('--with-lab');   // the look compared with the lab: since 27-12 the lab is not the reference of the look (No 144), so only on request; its texts are still checked (lab-text-check)
 // seconds, the whole run, set by the facts (step 4.8b, docs/rebuild-step-4.8b-report.md): in the cloud the run took 431 s (548 s
 // with Lighthouse); the Mac is 1.28 times slower (lab-compare 394 s there, 308 s in the cloud) → about 552 s, plus motion-latency
 // (needs WebKit, not in the cloud) up to its 260 s → at most about 812 s; × 1.5 → 20 minutes. Lighthouse 117 s × 1.28 × 1.5 → 4 more
@@ -51,8 +52,8 @@ const CHECKS = [
   ['ragged-check', ['node', T + 'ragged-check.mjs', 'jane', 'greenly', 'motion'], 300, 'browser'],
   ['glue-sets now', ['node', T + 'glue-sets.mjs', '--sets', 'now', '--timeout', '280'], 300, 'browser'],
   ['motion-check', ['node', T + 'motion-check.mjs', '--timeout', '240'], 260, 'browser'],   // step 4.7: «reduce motion», print, no scripts, CLS of the scroll, no duration outside tokens
-  ['font-fallback-widths --check', ['node', T + 'font-fallback-widths.mjs', '--check'], 100, 'browser'],   // No 120: the fallback of Figtree keeps the width of Figtree
-  ['lab-compare', ['node', T + 'lab-compare.mjs', 'jane', 'greenly', 'motion'], 591, 'heavy'],   // alone it took 394 s on the Mac (4.8); 394 × 1.5
+  ['font-fallback-widths --check', ['node', T + 'font-fallback-widths.mjs', '--check'], 100, 'browser'],   // No 120: the fallback fonts keep the width of our own
+  ...(WITH_LAB ? [['lab-compare', ['node', T + 'lab-compare.mjs', 'jane', 'greenly', 'motion'], 591, 'heavy']] : []),   // alone it took 394 s on the Mac (4.8); 394 × 1.5
   ['motion-latency', ['node', T + 'motion-latency-check.mjs', '--timeout', '240'], 260, 'heavy'],   // No 119: every held element is seen within 1.5 s of the line (Chrome and WebKit, style.css late too)
   ['chrome-check', ['node', T + 'chrome-check.mjs'], 180, 'heavy'],
   ['keyboard-check', ['node', T + 'keyboard-check.mjs'], 180, 'heavy'],

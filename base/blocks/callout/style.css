@@ -1,4 +1,4 @@
-/* Callout (catalogue 12-12): body 14/21 text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
+/* Callout (catalogue 12-12): body text-default, label 600; line line-callout 2px on the left, line → text gap-row. */
 .kc-callout {
   grid-column: var(--grid-lane-text);
   margin: 0;

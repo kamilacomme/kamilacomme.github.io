@@ -27,108 +27,116 @@ colors:
   plate-on-light-soft: "#5c575c"
 typography:
   cover:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.03em"
   display:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   chapter:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "28px"
     fontWeight: 600
     lineHeight: "34px"
     letterSpacing: "-0.03em"
   subheading:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: "26px"
     letterSpacing: "-0.03em"
   chapter-num:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: "18px"
     letterSpacing: "normal"
   cover-desc:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "-0.01em"
   item-title:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 600
     lineHeight: "22px"
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: "21px"
+    lineHeight: 1.5
     letterSpacing: "-0.01em"
   ui:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "normal"
   caption:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: "18px"
     letterSpacing: "-0.01em"
   label:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: "18px"
     letterSpacing: "0.04em"
+  tag:
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "-0.01em"
   code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: "21px"
+    lineHeight: 1.5
     letterSpacing: "normal"
   logo:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   logo-mark:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "0.45em"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "normal"
   ui-nav:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "normal"
   card:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   stat:
-    fontFamily: "Figtree, Figtree fallback, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 600
     lineHeight: "22px"
     letterSpacing: "-0.03em"
 rounded:
+  media: "0px"
+  pill: "99px"
   case: "4px"
   round: "50%"
 spacing:
@@ -159,19 +167,19 @@ spacing:
 
 The site is the frame, the work is the wall. The frame (text, plates, navbar, dock) is neutral and quiet: white, light grey, graphite. The colour on the page is the colour of the projects. The frame has one soft pink action: the «Me recruter» plate in the navbar (role `action`). The result bar in the bars block (`bar-accent`) is pink too: it is case data, not decoration.
 
-The tone is calm, precise, a little playful: Figtree for headings, Inter for everything else, large pauses between chapters, nothing casts a shadow.
+The tone is calm, precise, a little playful: Host Grotesk for headings and text, Newsreader italic for the second line of the cover title only, large pauses between chapters, nothing casts a shadow.
 
 ## How the base works
 
 - **One source of numbers.** `base/tokens.json` → the script `scripts/cases/tools/build-tokens.mjs` → `base/tokens.css`. `tokens.css` is never edited by hand.
 - **Two layers.** Primitives (`--p-…`: palette, size scale, spacing scale, motion numbers) are taken only by roles. Blocks, navbar, dock and motion take only roles (`--text-default`, `--gap-block`, `--motion-mask` …). The look changes in one place, and every case changes with it.
 - **One set of rules, no crutches** (Kamila 21-12). A new number is first looked for among the accepted rules: the same value with the same meaning is the same role or the same step of the scale. A separate token «for one thing» only when no shared rule exists.
-- **Palette and roles** (Kamila 21-12). The palette is the full palette of the brand, even the unused colours: four families of 9 steps (`neutral`, `pink`, `blue`, `lemon`, 100–900), `white`, `black` (the same value as `neutral-900`) and `bg-light`, exactly as in `_ds/…/tokens/colors.css` (№ 129), plus `ink-72`, the dimming under the «Prompt» window. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
+- **Palette and roles** (Kamila 21-12). The palette is the full palette of the brand, even the unused colours: four families of 9 steps (`neutral`, `pink`, `blue`, `lemon`, 100–900), `white`, `black` (the same value as `neutral-900`) and `bg-light`, exactly as in `_ds/…/tokens/colors.css` (№ 129), plus `ink-72`, the dimming under the «Prompt» window, and since 27-12 (№ 144) the pairs «background / text» of the home page: `peach`, `sky`, `coral`, `mint` with their `-ink`, `pink-500` with `bordeaux` and back. The field `pair` of a colour in `tokens.json` names the colour of the text on it; the build checks that it exists. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
 - **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `scripts/cases/tools/catalog-deviations.json`.
-- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
+- **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 146 primitives (41 colours, 14 steps of the spacing scale, 51 of motion) and 327 role variables (17 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 30 of the grid, 38 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 162 primitives (50 colours, 14 steps of the spacing scale, 51 of motion) and 341 role variables (18 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 38 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -231,6 +239,15 @@ Rules:
 | `lemon-700` | #687e15 | full brand palette | no role (stays in the palette, Kamila 21-12) |
 | `lemon-800` | #4e5926 | full brand palette | no role (stays in the palette, Kamila 21-12) |
 | `lemon-900` | #272b17 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `bordeaux` | #4b0f1d | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `peach` | #ffd2a6 | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `peach-ink` | #4a1f06 | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `sky` | #a9dffb | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `sky-ink` | #17324d | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `coral` | #ff6a4d | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `coral-ink` | #2b0a10 | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `mint` | #c9f7d9 | added by the base | no role (stays in the palette, Kamila 21-12) |
+| `mint-ink` | #0c4a37 | added by the base | no role (stays in the palette, Kamila 21-12) |
 <!-- /gen -->
 
 ### Colour roles
@@ -264,34 +281,37 @@ Rules:
 
 ## Text
 
-Two typefaces, own woff2 files (Figtree and Inter, variable, OFL 1.1 licence), no Google. While Figtree loads, headings are drawn in «Figtree fallback»: the device's Arial adjusted to the width, so lines do not jump (№ 120). A third typeface only for code: the system monospace, no file (role `code`).
+Two typefaces, own woff2 files (Host Grotesk and Newsreader, variable, OFL 1.1 licence, latin files of `@fontsource-variable`), no Google; the same as on the home page (Kamila 27-12, № 144). Host Grotesk draws headings and text; Newsreader italic (`opsz` 18, tracking −1 %) only the second line of the cover title. While a file loads, the text is drawn in its «fallback»: a font of the device adjusted to the width, so lines do not jump (№ 120). The arrow → comes from a second small file of Host Grotesk, loaded only where it stands. A third typeface only for code: the system monospace, no file (role `code`).
 
 Rules:
 - Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
 - The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
-- Sub-properties of a role (column «more»): the second line of the cover title 400 italic, the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
+- Sub-properties of a role (column «more»): the second line of the cover title (own family, 400 italic), the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
+- Small text is one number: `size.small` 14, taken by `body`, `code`, `ui`, `tag` and `chapter-num`; its line height is a share (1.5), never pixels, so 14 → 16 is one edit (№ 144).
+- A tag (role `tag`): 14, plain letters, a pill `radius-pill` without outline; `surface-panel` on white, `surface-plate` on a photo.
 - Hyphenation and non-breaking spaces are set by the build (`scripts/cases/typography.mjs`); the data has only ordinary spaces. Rules: `base/catalog.md`, section «Typography of the build».
 
 <!-- gen:type -->
 | role | typeface | <630 | 630–1079 | ≥1080, mouse | 1080–1366, touch | line height | weight | style | tracking | case | more |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cover` | Figtree | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic |
-| `display` | Figtree | 32px | 48px | 56px | 48px | 1.2 | 400 | italic | -0.03em | none | key-weight 700; key-style normal |
-| `chapter` | Figtree | 24px | 28px | 28px | 28px | 1.2 / 34px | 600 | normal | -0.03em | none | figure-weight 700 |
-| `subheading` | Figtree | 20px | 20px | 20px | 20px | 26px | 600 | normal | -0.03em | none | — |
-| `chapter-num` | Figtree | 14px | 14px | 14px | 14px | 18px | 400 | normal | normal | none | — |
-| `cover-desc` | Inter | 16px | 20px | 20px | 20px | 1.5 | 400 | normal | -0.01em | none | — |
-| `item-title` | Inter | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.01em | none | — |
-| `body` | Inter | 14px | 14px | 14px | 14px | 21px | 400 | normal | -0.01em | none | label-weight 600 |
-| `ui` | Inter | 14px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
-| `caption` | Inter | 12px | 12px | 12px | 12px | 18px | 400 | normal | -0.01em | none | — |
-| `label` | Inter | 12px | 12px | 12px | 12px | 18px | 400 | normal | 0.04em | uppercase | — |
-| `code` | monospace | 14px | 14px | 14px | 14px | 21px | 400 | normal | normal | none | — |
-| `logo` | Figtree | 16px | 20px | 20px | 20px | 1.2 | 700 | normal | -0.02em | none | — |
-| `logo-mark` | Inter | 0.45em | 0.45em | 0.45em | 0.45em | 1.4 | 400 | normal | normal | none | — |
-| `ui-nav` | Inter | 12px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
-| `card` | Figtree | 24px | 24px | 24px | 24px | 1.2 | 700 | normal | -0.03em | none | — |
-| `stat` | Figtree | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.03em | none | — |
+| `cover` | Host Grotesk | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic; line2-family Newsreader, "Newsreader fallback", Georgia, serif; line2-tracking -0.01em; line2-axes "opsz" 18 |
+| `display` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 400 | normal | -0.03em | none | key-weight 700; key-style normal |
+| `chapter` | Host Grotesk | 24px | 28px | 28px | 28px | 1.2 / 34px | 600 | normal | -0.03em | none | figure-weight 700 |
+| `subheading` | Host Grotesk | 20px | 20px | 20px | 20px | 26px | 600 | normal | -0.03em | none | — |
+| `chapter-num` | Host Grotesk | 14px | 14px | 14px | 14px | 18px | 400 | normal | normal | none | — |
+| `cover-desc` | Host Grotesk | 16px | 20px | 20px | 20px | 1.5 | 400 | normal | -0.01em | none | — |
+| `item-title` | Host Grotesk | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.01em | none | — |
+| `body` | Host Grotesk | 14px | 14px | 14px | 14px | 1.5 | 400 | normal | -0.01em | none | label-weight 600 |
+| `ui` | Host Grotesk | 14px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
+| `caption` | Host Grotesk | 12px | 12px | 12px | 12px | 18px | 400 | normal | -0.01em | none | — |
+| `label` | Host Grotesk | 12px | 12px | 12px | 12px | 18px | 400 | normal | 0.04em | uppercase | — |
+| `tag` | Host Grotesk | 14px | 14px | 14px | 14px | 1.5 | 400 | normal | -0.01em | none | — |
+| `code` | monospace | 14px | 14px | 14px | 14px | 1.5 | 400 | normal | normal | none | — |
+| `logo` | Host Grotesk | 16px | 20px | 20px | 20px | 1.2 | 700 | normal | -0.02em | none | — |
+| `logo-mark` | Host Grotesk | 0.45em | 0.45em | 0.45em | 0.45em | 1.4 | 400 | normal | normal | none | — |
+| `ui-nav` | Host Grotesk | 12px | 14px | 14px | 14px | 1.3 | 400 | normal | normal | none | — |
+| `card` | Host Grotesk | 24px | 24px | 24px | 24px | 1.2 | 700 | normal | -0.03em | none | — |
+| `stat` | Host Grotesk | 16px | 16px | 16px | 16px | 22px | 600 | normal | -0.03em | none | — |
 <!-- /gen -->
 
 ## Spacing
@@ -302,9 +322,9 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 | step | value | roles that take it |
 | --- | --- | --- |
 | `space.1` | 8px | `gap-inner-x`, `inset-plate`, `inset-pill-x`, `inset-nav-x`, `inset-control`, `gap-dock-tab`, `inset-sommaire-end`, `gap-tight`, `motion-scroll-top` |
-| `space.2` | 16px | `gap-title`, `gap-cover-title`, `gap-row`, `inset-plate`, `inset-drawer-y`, `nav-top`, `inset-control`, `inset-action`, `inset-dock`, `inset-sommaire`, `inset-panel`, `grid-gutter`, `grid-margin`, `media-dock-arrow`, `media-track-dot`, `motion-shift` |
-| `space.3` | 24px | `gap-cover-title`, `gap-cover-tags`, `inset-nav-x`, `gap-nav`, `inset-action`, `gap-track`, `inset-panel`, `grid-gutter` |
-| `space.4` | 32px | `gap-list`, `gap-stack`, `inset-dock`, `grid-margin`, `media-tap-mark`, `media-nav-action`, `media-dock-tab`, `motion-pop-shift` |
+| `space.2` | 16px | `gap-title`, `gap-cover-title`, `gap-row`, `inset-plate`, `inset-drawer-y`, `nav-top`, `inset-control`, `inset-action`, `inset-sommaire`, `inset-panel`, `media-dock-arrow`, `media-track-dot`, `motion-shift` |
+| `space.3` | 24px | `gap-cover-title`, `gap-cover-tags`, `gap-nav`, `inset-action`, `gap-track`, `inset-panel` |
+| `space.4` | 32px | `gap-list`, `gap-stack`, `media-tap-mark`, `media-nav-action`, `media-dock-tab`, `motion-pop-shift` |
 | `space.5` | 40px | `motion-scroll-away` |
 | `space.6` | 48px | `gap-block`, `media-dock-tab-min`, `media-bar` |
 | `space.8` | 64px | `gap-block`, `media-dock-tab-min`, `media-play` |
@@ -343,7 +363,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `inset-drawer-y` | 16px | parts/drawer |
 | `nav-top` | 16px | chrome |
 | `inset-pill-x` | 8px · 4px from 630 | chrome |
-| `inset-nav-x` | 8px · 24px from 500 | chrome |
+| `inset-nav-x` | calc(16px - 8px) · calc(32px - 8px) from 500 | chrome |
 | `gap-nav` | 4px · 24px from 630 | chrome |
 | `inset-control` | 8px · 16px from 630 | chrome |
 | `inset-action` | 16px · 24px from 630 | chrome |
@@ -358,14 +378,15 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 
 ## Grid and screens
 
-- Columns `grid-columns` 4 / 12 (12 from 500), gutter `grid-gutter` 16 / 24 (24 from 500), margins `grid-margin` 16 / 32 (32 from 500); from 1080 a grid `grid-width` 960 wide in the centre.
+- Always 12 columns (`grid-columns`), gutter `grid-gutter` 16 / 24 (24 from 500), margins `grid-margin` 16 / 32 (32 from 500). Each of these numbers is written once, in the group `grid` of the primitives (`gutter-phone`, `gutter`, `margin-phone`, `margin-tablet`, `margin-wide`; № 144); from 1080 a grid `grid-width` 960 wide in the centre.
+- The grid «full width» is the variant `kc-grid--wide` of `base/layout/grid.css`: from 1080 margins `grid-margin-wide` 64 instead of 960 in the centre. It is for the home page; no case takes it.
 - Two lanes: the media lane `grid-lane-media` is the whole grid; the text lane `grid-lane-text` is the whole grid below 500, 10 columns at 500–629, 8 columns from 630.
 - The layout depends only on the window width (a landscape iPad at 1180 and 1366 gets the computer layout by itself). One place depends on the window height: the columns of the prompt anatomy (breakpoints `anatomy-5`, `anatomy-4`, `anatomy-3`).
 
 <!-- gen:breakpoints -->
 | name | where | what changes |
 | --- | --- | --- |
-| `phone` | width ≥ 500px | <500: grid of 4 columns, margins 16, everything in 1 column |
+| `phone` | width ≥ 500px | <500: margins 16, gutter 16, everything in 1 column (12 columns on every screen) |
 | `compact` | width ≥ 630px | <630: phone sizes and large phone spacing |
 | `two-col` | width ≥ 740px | ≥740: tables and logos go into 2–3 columns, compare on 12 columns |
 | `ai` | width ≥ 1000px | ≥1000: AI episode, text 4 columns on the left, photo on the right |
@@ -379,10 +400,11 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 <!-- gen:grid -->
 | role | value | where used |
 | --- | --- | --- |
-| `grid-columns` | 4 · 12 from 500 | layout/grid |
+| `grid-columns` | 12 | layout/grid |
 | `grid-track` | minmax(0, 1fr) | ai-episode, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-gutter` | 16px · 24px from 500 | ai-episode, hero-reveal, image-pair, image-row-3, layout/flow, layout/grid, layout/page, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-margin` | 16px · 32px from 500 · auto from 1080 | chrome, layout/grid |
+| `grid-margin-wide` | 16px · 32px from 500 · 64px from 1080 | layout/grid |
 | `grid-width` | auto · 960px from 1080 | chrome, layout/grid |
 | `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
 | `grid-lane-media` | 1 / -1 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, next-cards, palette-swatches, prompt-anatomy, quote, sequence, stat-grid, track, two-columns, video |
@@ -414,7 +436,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 ## Lines, corners, focus
 
 - Every line of the base is `line-width` 1 px (Kamila 14-12, № 40). Two state indicators are not lines: the dock strip `line-indicator-width` 3 px (№ 65) and the focus ring `focus-width` 2 px at `focus-offset` 2 px from the element, keyboard only (`:focus-visible`), one rule in `base/layout/page.css`.
-- Corner `radius-case` 4 px on frames, plates, buttons and windows; circle `radius-round` on the stage dot, the play button, the slider handle and the cursor.
+- Three corners (№ 144): photos and videos `radius-media` 0, tags `radius-pill` 99, panels `radius-case` 4 (plates, code, swatches, bars, windows, navbar and its button). The circle `radius-round` stands on the stage dot, the play button, the slider handle and the cursor.
 - A thin outline `line-width` 1 px in `line-subtle` inside the frame, only on a picture with a light edge; the build finds it (`scripts/cases/images.mjs`), the data has no field for it.
 - No shadows, blur or filters in the base.
 
@@ -423,7 +445,9 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | --- | --- | --- |
 | `line-width` | 1px | ai-episode, callout, chrome, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
 | `line-indicator-width` | 3px | chrome |
-| `radius-case` | 4px | ai-episode, chrome, code-box, hero-reveal, layout/media, logo-showcase, next-cards, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid, video |
+| `radius-media` | 0px | ai-episode, hero-reveal, layout/media, next-cards, parts/compare, prompt-anatomy, video |
+| `radius-pill` | 99px | hero-reveal, next-cards |
+| `radius-case` | 4px | chrome, code-box, logo-showcase, palette-swatches, parts/compare, parts/drawer, prompt-anatomy, stat-bars, stat-grid |
 | `radius-round` | 50% | motion, parts/compare, track, video |
 | `focus-width` | 2px | layout/page, parts/compare |
 | `focus-offset` | 2px | layout/page, parts/compare |
@@ -570,7 +594,7 @@ Rules:
 One shared part of every page (`base/footer/`, texts and links in `content/cases-base/footer.json`), as the navbar and the dock: a new look or a new text changes only there. **The look is the old footer of the site, on purpose** (Kamila 22-12, No 136): a new one is designed together with the new home page and replaces it here.
 
 - A black screen across the window (`surface-footer`), as high as the window (`media-footer`), with the moving curtain under the text. The curtain is the file of the home page (`curtain-cloth.js`, three.js from esm.sh), copied by the build to `media/footer/`; it loads only near the footer and closes with the scroll. With «reduce motion» it does not wave; without the network the footer is plain black.
-- Top: the phrase and the e-mail in the role `display` (400 italic, 700 upright), under the navbar. Bottom: contacts in `body`, legal links in `caption`, colour `text-on-dark-muted`; from 1080 the links in the middle of the row, below 1080 under the contacts.
+- Top: the phrase and the e-mail in the role `display` (400 and 700, upright since 27-12), under the navbar. Bottom: contacts in `body`, legal links in `caption`, colour `text-on-dark-muted`; from 1080 the links in the middle of the row, below 1080 under the contacts.
 - It stands on the edge of the window (`inset-dock`), not on the grid of the case.
 - A legal link opens its text in the side window `base/parts/drawer/`.
 - The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).

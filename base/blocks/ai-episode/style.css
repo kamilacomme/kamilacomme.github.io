@@ -61,7 +61,7 @@
 }
 .kc-episode-copy .kc-action { margin-top: var(--gap-list); }
 .kc-episode .kc-compare-layer .kc-frame { aspect-ratio: var(--media-episode-phone); object-fit: cover; }   /* below 500 the curtain frame is 3:4 (part compare) */
-.kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-case); overflow: hidden; background: var(--surface-panel); }
+.kc-ref { margin: 0; min-width: 0; border-radius: var(--radius-media); overflow: hidden; background: var(--surface-panel); }
 .kc-ref .kc-frame { display: block; width: var(--media-fill); height: auto; }
 .kc-refs { display: grid; grid-template-columns: var(--grid-refs); gap: var(--gap-title); margin-top: var(--gap-title); }
 .kc-step + .kc-step { margin-top: var(--gap-list); }

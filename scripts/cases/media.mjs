@@ -33,9 +33,9 @@ export const grid = {
   width: px(G.width.value.desktop),
   gutter: { base: px(G.gutter.value.base), phone: px(G.gutter.value.phone) },
   margin: { base: px(G.margin.value.base), phone: px(G.margin.value.phone) },
-  columns: { base: px(G.columns.value.base), phone: px(G.columns.value.phone) },
+  columns: px(G.columns.value),   // 12 on every screen (Kamila 27-12, No 144)
 };
-const col = (grid.width - (grid.columns.phone - 1) * grid.gutter.phone) / grid.columns.phone;
+const col = (grid.width - (grid.columns - 1) * grid.gutter.phone) / grid.columns;
 const spanD = (n) => n * col + (n - 1) * grid.gutter.phone;
 // From 1080 a single wide frame is cut to the height of a frame of rules.wide.columns columns.
 export const WIDE = grid.width / spanD(rules.wide.columns);
@@ -168,11 +168,11 @@ export function cut(w, h, r, focus) {
   return { left: 0, top: Math.round((h - nh) * focus.y), width: w, height: nh };
 }
 
-// sizes="" of an image: its width on the screen. spans = { desktop: of 12, phone: of 12 (500–1079), base: of 4 }.
+// sizes="" of an image: its width on the screen. spans = { desktop: of 12, phone (500–1079), base }, each out of 12 columns.
 export function sizesFor(spans) {
-  const m = grid.margin, g = grid.gutter, n = grid.columns;
-  const one = (s, N, mm, gg) => `calc((100vw - ${2 * mm + (N - 1) * gg}px) * ${s} / ${N} + ${(s - 1) * gg}px)`;
-  return `(min-width: ${grid.desktop}px) ${spanD(spans.desktop)}px, (min-width: ${grid.phone}px) ${one(spans.phone, n.phone, m.phone, g.phone)}, ${one(spans.base, n.base, m.base, g.base)}`;
+  const m = grid.margin, g = grid.gutter, N = grid.columns;
+  const one = (s, mm, gg) => `calc((100vw - ${2 * mm + (N - 1) * gg}px) * ${s} / ${N} + ${(s - 1) * gg}px)`;
+  return `(min-width: ${grid.desktop}px) ${spanD(spans.desktop)}px, (min-width: ${grid.phone}px) ${one(spans.phone, m.phone, g.phone)}, ${one(spans.base, m.base, g.base)}`;
 }
 
 // ---- cards «Continuer à explorer» (step 4.3е) ----

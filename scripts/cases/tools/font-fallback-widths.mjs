@@ -19,7 +19,7 @@ const kill = setTimeout(() => { console.error('font-fallback-widths: over the de
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage();
 p.setDefaultTimeout(15000);
-const axes = /^"opsz" (\d+)$/.exec(tokens.role.type.cover['line2-axes'])[1];   // the second line is drawn at this optical size
+const axes = /^"opsz" (\d+)$/.exec(tokens.primitive.font['accent-axes'].value)[1];   // Newsreader is drawn at this optical size
 let sample = '', line2 = '';
 for (const c of ['jane', 'greenly', 'motion']) for (const l of ['', 'en/']) {
   await p.goto(`http://localhost:8000/${l}cases/${c}/`, { waitUntil: 'load' });

@@ -62,9 +62,11 @@ const track = find(greenly, 'track');
 
 // Typography rows: role → sample markup.
 const site = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/site.json', import.meta.url), 'utf8'));   // texts of the navbar and the dock (step 4.3д)
+const footer = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/footer.json', import.meta.url), 'utf8'));
 const typeSamples = {
   cover: `<p class="t-cover" lang="fr">${fr(hero.title)}<br><span class="t-cover-line2">${fr(hero.titleLine2)}</span></p>`,
-  display: `<p class="t-display" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-display t-display--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
+  display: `<p class="t-display" lang="fr">${fr(footer.lead.fr)}</p>`,
+  phrase: `<p class="t-phrase" lang="fr">${fr(site.next.title)}</p><p class="t-phrase t-phrase--quote" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-phrase t-phrase--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
   chapter: `<p class="t-chapter" lang="fr">${fr(chapter2.title)}</p><p class="t-chapter t-chapter--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`,
   subheading: `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`,
   'chapter-num': `<p class="t-chapter-num">02</p>`,
@@ -83,7 +85,7 @@ const typeSamples = {
   stat: `<p class="t-stat" lang="fr">${bars.bars.map((b) => fr(b.value)).join(' &nbsp;·&nbsp; ')}</p>`,
 };
 const roleName = {
-  cover: 'Обложка', display: 'Самый крупный', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
+  cover: 'Обложка', display: 'Фраза футера', phrase: 'Большая фраза', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
   'cover-desc': 'Описание обложки', 'item-title': 'Название пункта', body: 'Текст', ui: 'Интерфейс', caption: 'Подпись', label: 'Метка', tag: 'Тег', code: 'Код',
   logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока', card: 'Название карточки «Continuer»', stat: 'Число у полосы',
 };

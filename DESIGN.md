@@ -38,6 +38,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.03em"
+  phrase:
+    fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
+    fontSize: "56px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
   chapter:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "28px"
@@ -167,7 +173,7 @@ spacing:
 
 The site is the frame, the work is the wall. The frame (text, plates, navbar, dock) is neutral and quiet: white, light grey, graphite. The colour on the page is the colour of the projects. The frame has one soft pink action: the «Me recruter» plate in the navbar (role `action`). The result bar in the bars block (`bar-accent`) is pink too: it is case data, not decoration.
 
-The tone is calm, precise, a little playful: Host Grotesk for headings and text, Newsreader italic for the second line of the cover title only, large pauses between chapters, nothing casts a shadow.
+The tone is calm, precise, a little playful: Host Grotesk for headings and text, Newsreader italic for the accents (the second line of the cover title, the key words of a long phrase), large pauses between chapters, nothing casts a shadow.
 
 ## How the base works
 
@@ -179,7 +185,7 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 162 primitives (50 colours, 14 steps of the spacing scale, 51 of motion) and 341 role variables (18 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 38 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 163 primitives (50 colours, 14 steps of the spacing scale, 51 of motion) and 354 role variables (19 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 38 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -281,13 +287,14 @@ Rules:
 
 ## Text
 
-Two typefaces, own woff2 files (Host Grotesk and Newsreader, variable, OFL 1.1 licence, latin files of `@fontsource-variable`), no Google; the same as on the home page (Kamila 27-12, № 144). Host Grotesk draws headings and text; Newsreader italic (`opsz` 18, tracking −1 %) only the second line of the cover title. While a file loads, the text is drawn in its «fallback»: a font of the device adjusted to the width, so lines do not jump (№ 120). The arrow → comes from a second small file of Host Grotesk, loaded only where it stands. A third typeface only for code: the system monospace, no file (role `code`).
+Two typefaces, own woff2 files (Host Grotesk and Newsreader, variable, OFL 1.1 licence, latin files of `@fontsource-variable`), no Google; the same as on the home page (Kamila 27-12, № 144). Host Grotesk draws headings and text; Newsreader italic (`opsz` 18, tracking −1 %) the second line of the cover title and the key words of a long phrase (№ 145). While a file loads, the text is drawn in its «fallback»: a font of the device adjusted to the width, so lines do not jump (№ 120). The arrow → comes from a second small file of Host Grotesk, loaded only where it stands. A third typeface only for code: the system monospace, no file (role `code`).
 
 Rules:
 - Every visible text has a role (`docs/case-typography-roles.md`). One role = one size and one line height on each screen; a heading is larger than the text under it.
 - The size depends on the window width: <630, 630–1079, ≥1080. One exception: on touch at 1080–1366 (landscape iPad) the large roles `cover` and `display` are 48, not 56 (№ 16; breakpoint `touch-wide`). The layout does not depend on touch.
-- Sub-properties of a role (column «more»): the second line of the cover title (own family, 400 italic), the key words of the large text 700 upright, the number in a chapter title 700, the callout label 600.
+- Sub-properties of a role (column «more»): the second line of the cover title (own family, 400 italic), the key words of a long phrase (Newsreader 400 italic), the number in a chapter title 700, the callout label 600.
 - Small text is one number: `size.small` 14, taken by `body`, `code`, `ui`, `tag` and `chapter-num`; its line height is a share (1.5), never pixels, so 14 → 16 is one edit (№ 144).
+- A large phrase (role `phrase`, № 145, rule of the home page): a short title stands in one weight, 600, with no change of style («Continuer à explorer.»); in a long phrase (lead, quote) the text is 600 and the key words are in the accent italic. The role `display` is left only to the footer.
 - A tag (role `tag`): 14, plain letters, a pill `radius-pill` without outline; `surface-panel` on white, `surface-plate` on a photo.
 - Hyphenation and non-breaking spaces are set by the build (`scripts/cases/typography.mjs`); the data has only ordinary spaces. Rules: `base/catalog.md`, section «Typography of the build».
 
@@ -296,6 +303,7 @@ Rules:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cover` | Host Grotesk | 32px | 48px | 56px | 48px | 1.1 | 700 | normal | -0.03em | none | line2-weight 400; line2-style italic; line2-family Newsreader, "Newsreader fallback", Georgia, serif; line2-tracking -0.01em; line2-axes "opsz" 18 |
 | `display` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 400 | normal | -0.03em | none | key-weight 700; key-style normal |
+| `phrase` | Host Grotesk | 32px | 48px | 56px | 48px | 1.2 | 600 | normal | -0.03em | none | key-family Newsreader, "Newsreader fallback", Georgia, serif; key-weight 400; key-style italic; key-tracking -0.01em; key-axes "opsz" 18 |
 | `chapter` | Host Grotesk | 24px | 28px | 28px | 28px | 1.2 / 34px | 600 | normal | -0.03em | none | figure-weight 700 |
 | `subheading` | Host Grotesk | 20px | 20px | 20px | 20px | 26px | 600 | normal | -0.03em | none | — |
 | `chapter-num` | Host Grotesk | 14px | 14px | 14px | 14px | 18px | 400 | normal | normal | none | — |

@@ -125,6 +125,7 @@
 .radius-box--round { border-radius: var(--radius-round); }
 .t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }
 .t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); text-transform: var(--type-display-case); }
+.t-phrase { font: var(--type-phrase); letter-spacing: var(--type-phrase-tracking); text-transform: var(--type-phrase-case); }
 .t-chapter { font: var(--type-chapter); letter-spacing: var(--type-chapter-tracking); text-transform: var(--type-chapter-case); }
 .t-subheading { font: var(--type-subheading); letter-spacing: var(--type-subheading-tracking); text-transform: var(--type-subheading-case); }
 .t-chapter-num { font: var(--type-chapter-num); letter-spacing: var(--type-chapter-num-tracking); text-transform: var(--type-chapter-num-case); }

@@ -1,4 +1,4 @@
-// Quote from a prompt: a label with the source, then the phrase in the largest size; key words in bold, the rest italic.
+// Quote from a prompt: a label with the source, then the phrase in the largest size; key words in the accent italic, the rest 600 (No 145).
 // The phrase is the English prompt in both languages (lang="en").
 export function render(b, ctx) {
   const text = typeof b.text === 'string' ? b.text : ctx.l(b.text);

@@ -3,7 +3,7 @@
 //   node scripts/cases/tools/font-glyphs.mjs <file.woff2> [...]          list each file: glyph count and whether it has →
 //   node scripts/cases/tools/font-glyphs.mjs --check                        every character of the case texts (content/cases/*.json) and of the footer (content/cases-base/footer.json)
 //                                                                  must be in every own font of tokens.json (all the files of one family and style together; a font with
-//                                                                  «only»: the texts of that field, e.g. the second line of the cover); exit 1 names the missing ones
+//                                                                  «only»: the texts of those fields, e.g. the second line of the cover); exit 1 names the missing ones
 // No dependency: woff2 = header + table directory + one Brotli stream (node:zlib); the cmap table is never transformed.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -91,12 +91,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     for (const f of tokens.fontFiles.faces) (fonts[`${f.family} ${f.style}`] ||= []).push(f);
     for (const [name, faces] of Object.entries(fonts)) {
       const { only } = faces[0];
-      if (only && !byField[only]) throw new Error(`fontFiles: ${name} is for the field «${only}», which no case has`);
-      const want = only ? byField[only] : text;
+      for (const k of only || []) if (!byField[k]) throw new Error(`fontFiles: ${name} is for the field «${k}», which no case has`);
+      const want = only ? new Set(only.flatMap((k) => [...byField[k]])) : text;
       const cps = new Set(faces.flatMap((f) => [...codepoints(path.join(repo, 'base', f.file))]));
       const lack = [...want].filter((c) => !cps.has(c)).sort((a, b) => a - b);
       missing += lack.length;
-      console.log(`${name}: ${faces.length} file(s), ${cps.size} characters; ${only ? `the field ${only} uses` : 'case texts use'} ${want.size}; missing ${lack.length}${lack.length ? ': ' + lack.map((c) => `${String.fromCodePoint(c)} ${hex(c)}`).join(', ') : ''}`);
+      console.log(`${name}: ${faces.length} file(s), ${cps.size} characters; ${only ? `the fields ${only.join(', ')} use` : 'case texts use'} ${want.size}; missing ${lack.length}${lack.length ? ': ' + lack.map((c) => `${String.fromCodePoint(c)} ${hex(c)}`).join(', ') : ''}`);
     }
     if (missing) { console.error(`font-glyphs: ${missing} missing character(s)`); process.exit(1); }
     console.log('font-glyphs: every character of the case texts is in its own font');

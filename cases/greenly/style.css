@@ -101,6 +101,7 @@
   --p-font-text: "Host Grotesk", "Host Grotesk fallback", system-ui, sans-serif;
   --p-font-accent: Newsreader, "Newsreader fallback", Georgia, serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --p-font-accent-axes: "opsz" 18;
   --p-size-12: 12px;
   --p-size-14: 14px;
   --p-size-16: 16px;
@@ -409,7 +410,7 @@
   --type-cover-line2-style: italic;
   --type-cover-line2-family: var(--p-font-accent);
   --type-cover-line2-tracking: var(--p-tracking-text);
-  --type-cover-line2-axes: "opsz" 18;
+  --type-cover-line2-axes: var(--p-font-accent-axes);
   --type-cover: var(--type-cover-style) var(--type-cover-weight) var(--type-cover-size)/var(--type-cover-leading) var(--type-cover-family);
   --type-display-family: var(--p-font-display);
   --type-display-size: var(--p-size-32);
@@ -421,6 +422,19 @@
   --type-display-key-weight: var(--p-weight-bold);
   --type-display-key-style: normal;
   --type-display: var(--type-display-style) var(--type-display-weight) var(--type-display-size)/var(--type-display-leading) var(--type-display-family);
+  --type-phrase-family: var(--p-font-display);
+  --type-phrase-size: var(--p-size-32);
+  --type-phrase-leading: var(--p-leading-snug);
+  --type-phrase-weight: var(--p-weight-semibold);
+  --type-phrase-style: normal;
+  --type-phrase-tracking: var(--p-tracking-display);
+  --type-phrase-case: none;
+  --type-phrase-key-family: var(--p-font-accent);
+  --type-phrase-key-weight: var(--p-weight-regular);
+  --type-phrase-key-style: italic;
+  --type-phrase-key-tracking: var(--p-tracking-text);
+  --type-phrase-key-axes: var(--p-font-accent-axes);
+  --type-phrase: var(--type-phrase-style) var(--type-phrase-weight) var(--type-phrase-size)/var(--type-phrase-leading) var(--type-phrase-family);
   --type-chapter-family: var(--p-font-display);
   --type-chapter-size: var(--p-size-24);
   --type-chapter-leading: var(--p-leading-snug);
@@ -588,6 +602,7 @@
     --media-dock-arrow: var(--p-space-2);
     --type-cover-size: var(--p-size-48);
     --type-display-size: var(--p-size-48);
+    --type-phrase-size: var(--p-size-48);
     --type-chapter-size: var(--p-size-28);
     --type-chapter-leading: var(--p-leading-34);
     --type-cover-desc-size: var(--p-size-20);
@@ -621,6 +636,7 @@
     --media-logo-symbol: 15.8%;
     --type-cover-size: var(--p-size-56);
     --type-display-size: var(--p-size-56);
+    --type-phrase-size: var(--p-size-56);
   }
 }
 /* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
@@ -628,6 +644,7 @@
   :root {
     --type-cover-size: var(--p-size-48);
     --type-display-size: var(--p-size-48);
+    --type-phrase-size: var(--p-size-48);
   }
 }
 
@@ -1106,22 +1123,29 @@ picture > source { display: none; }
 }
 
 /* base/blocks/lead/style.css */
-/* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role display 56 / 48 / 32
-   (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 400, key words 700 (both upright since 27-12, No 144).
+/* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role phrase 56 / 48 / 32
+   (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 600, key words in the accent italic (Kamila 27-12, No 145).
    As in the lab: no balanced lines and no trim of the line box (the distance above is measured from the line, like the quote). */
 .kc-lead {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);
-  letter-spacing: var(--type-display-tracking);
-  text-transform: var(--type-display-case);
+  font: var(--type-phrase);
+  letter-spacing: var(--type-phrase-tracking);
+  text-transform: var(--type-phrase-case);
   color: var(--text-default);
 }
-.kc-lead-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }
+.kc-lead-key {   /* the accent typeface, as the key words of a long phrase on the home page (No 145) */
+  font-family: var(--type-phrase-key-family);
+  font-weight: var(--type-phrase-key-weight);
+  font-style: var(--type-phrase-key-style);
+  font-variation-settings: var(--type-phrase-key-axes);
+  letter-spacing: var(--type-phrase-key-tracking);
+  line-height: 0;   /* the italic does not push the lines apart */
+}
 
 /* base/blocks/next-cards/style.css */
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
-   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
+   On the grid: the title (role phrase, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-media, surface-panel under it), the tags on it inset-plate from the corner
    (role tag on a white pill, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
@@ -1130,11 +1154,10 @@ picture > source { display: none; }
 .kc-next-title {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400, key words 700 (Kamila 14-12, No 57; upright since 27-12, No 144) */
-  letter-spacing: var(--type-display-tracking);
-  text-transform: var(--type-display-case);
+  font: var(--type-phrase);   /* a short title: one weight, 600, no change of style, as «Projets choisis» on the home page (Kamila 27-12, No 145) */
+  letter-spacing: var(--type-phrase-tracking);
+  text-transform: var(--type-phrase-case);
 }
-.kc-next-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }   /* key words: «keys» of next in site.json */
 .kc-next-list {
   grid-column: var(--grid-lane-media);
   display: grid;

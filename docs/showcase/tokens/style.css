@@ -4,8 +4,8 @@
 :is(.t-body, .t-cover-desc, .t-caption, .t-label, .t-chapter-num) { color: var(--text-muted); }
 .t-body strong { font-weight: var(--type-body-label-weight); color: var(--text-default); }
 .t-cover-line2 { font-family: var(--type-cover-line2-family); font-weight: var(--type-cover-line2-weight); font-style: var(--type-cover-line2-style); font-variation-settings: var(--type-cover-line2-axes); letter-spacing: var(--type-cover-line2-tracking); }
-.t-display strong { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }
-.t-display--quote { margin-top: var(--gap-title); text-wrap: balance; }
+.t-phrase strong { font-family: var(--type-phrase-key-family); font-weight: var(--type-phrase-key-weight); font-style: var(--type-phrase-key-style); font-variation-settings: var(--type-phrase-key-axes); letter-spacing: var(--type-phrase-key-tracking); line-height: 0; }
+.t-phrase--quote { margin-top: var(--gap-title); text-wrap: balance; }
 .t-chapter.t-chapter--figure { font-weight: var(--type-chapter-figure-weight); margin-top: var(--gap-title); }
 .t-code { white-space: pre-wrap; background: var(--surface-panel); border-radius: var(--radius-case); padding: var(--p-space-3); color: var(--text-default); }
 code { font-family: var(--type-code-family); }

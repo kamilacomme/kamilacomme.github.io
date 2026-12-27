@@ -98,6 +98,7 @@
   --p-font-text: "Host Grotesk", "Host Grotesk fallback", system-ui, sans-serif;
   --p-font-accent: Newsreader, "Newsreader fallback", Georgia, serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --p-font-accent-axes: "opsz" 18;
   --p-size-12: 12px;
   --p-size-14: 14px;
   --p-size-16: 16px;
@@ -406,7 +407,7 @@
   --type-cover-line2-style: italic;
   --type-cover-line2-family: var(--p-font-accent);
   --type-cover-line2-tracking: var(--p-tracking-text);
-  --type-cover-line2-axes: "opsz" 18;
+  --type-cover-line2-axes: var(--p-font-accent-axes);
   --type-cover: var(--type-cover-style) var(--type-cover-weight) var(--type-cover-size)/var(--type-cover-leading) var(--type-cover-family);
   --type-display-family: var(--p-font-display);
   --type-display-size: var(--p-size-32);
@@ -418,6 +419,19 @@
   --type-display-key-weight: var(--p-weight-bold);
   --type-display-key-style: normal;
   --type-display: var(--type-display-style) var(--type-display-weight) var(--type-display-size)/var(--type-display-leading) var(--type-display-family);
+  --type-phrase-family: var(--p-font-display);
+  --type-phrase-size: var(--p-size-32);
+  --type-phrase-leading: var(--p-leading-snug);
+  --type-phrase-weight: var(--p-weight-semibold);
+  --type-phrase-style: normal;
+  --type-phrase-tracking: var(--p-tracking-display);
+  --type-phrase-case: none;
+  --type-phrase-key-family: var(--p-font-accent);
+  --type-phrase-key-weight: var(--p-weight-regular);
+  --type-phrase-key-style: italic;
+  --type-phrase-key-tracking: var(--p-tracking-text);
+  --type-phrase-key-axes: var(--p-font-accent-axes);
+  --type-phrase: var(--type-phrase-style) var(--type-phrase-weight) var(--type-phrase-size)/var(--type-phrase-leading) var(--type-phrase-family);
   --type-chapter-family: var(--p-font-display);
   --type-chapter-size: var(--p-size-24);
   --type-chapter-leading: var(--p-leading-snug);
@@ -585,6 +599,7 @@
     --media-dock-arrow: var(--p-space-2);
     --type-cover-size: var(--p-size-48);
     --type-display-size: var(--p-size-48);
+    --type-phrase-size: var(--p-size-48);
     --type-chapter-size: var(--p-size-28);
     --type-chapter-leading: var(--p-leading-34);
     --type-cover-desc-size: var(--p-size-20);
@@ -618,6 +633,7 @@
     --media-logo-symbol: 15.8%;
     --type-cover-size: var(--p-size-56);
     --type-display-size: var(--p-size-56);
+    --type-phrase-size: var(--p-size-56);
   }
 }
 /* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
@@ -625,5 +641,6 @@
   :root {
     --type-cover-size: var(--p-size-48);
     --type-display-size: var(--p-size-48);
+    --type-phrase-size: var(--p-size-48);
   }
 }

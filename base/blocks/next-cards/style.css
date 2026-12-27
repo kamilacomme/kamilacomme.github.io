@@ -1,5 +1,5 @@
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
-   On the grid: the title (role display, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
+   On the grid: the title (role phrase, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-media, surface-panel under it), the tags on it inset-plate from the corner
    (role tag on a white pill, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
@@ -8,11 +8,10 @@
 .kc-next-title {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-display);   /* role display as the lead, the quote and the name of a case: 400, key words 700 (Kamila 14-12, No 57; upright since 27-12, No 144) */
-  letter-spacing: var(--type-display-tracking);
-  text-transform: var(--type-display-case);
+  font: var(--type-phrase);   /* a short title: one weight, 600, no change of style, as «Projets choisis» on the home page (Kamila 27-12, No 145) */
+  letter-spacing: var(--type-phrase-tracking);
+  text-transform: var(--type-phrase-case);
 }
-.kc-next-key { font-weight: var(--type-display-key-weight); font-style: var(--type-display-key-style); }   /* key words: «keys» of next in site.json */
 .kc-next-list {
   grid-column: var(--grid-lane-media);
   display: grid;

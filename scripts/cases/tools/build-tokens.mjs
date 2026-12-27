@@ -5,6 +5,8 @@
 // Names: primitives are --p-<group>-<key> (only tokens.css and the tokens page may use them);
 // roles are what blocks and layout use: --<colour role>, --line-width, --motion-<role>, --radius-<role>, --media-<role>,
 // --type-<role>-<property> and --type-<role> (font shorthand), --<space role>, --grid-<role>.
+// The roles of the home page only («home» of tokens.json; 28-12, No 148) go to their own file, base/home/tokens.css, on the same
+// primitives: the cases do not read it and stay byte for byte the same.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +15,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const base = path.resolve(here, '../../../base');
 const jsonPath = path.join(base, 'tokens.json');
 const cssPath = path.join(base, 'tokens.css');
+const homePath = path.join(base, 'home', 'tokens.css');
 
 export function loadTokens() {
   return JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
@@ -129,14 +132,34 @@ export function buildCss(tokens) {
   return lines.join('\n') + '\n';
 }
 
+// breakpoints of the home page: the shared ones, then its own (when it has any)
+export const homeBreakpoints = (tokens) => ({...tokens.breakpoints, ...tokens.home.breakpoints});
+
+// The names of «home» are the names of the variables. «reduce»: the value with «reduce motion».
+export function buildHomeCss(tokens) {
+  const all = {...tokens, breakpoints: {...homeBreakpoints(tokens), reduce: {}}};
+  const by = {base: []};
+  for (const [name, t] of Object.entries(tokens.home.role)) {
+    if (!/^(home|motion-home)-[a-z0-9-]+$/.test(name)) fail(`home.role: bad name ${name}`);
+    if (!t.usage) fail(`home.role.${name}: no usage`);
+    for (const [bp, v] of Object.entries(steps(t.value, all, `home.role.${name}`))) (by[bp] ||= []).push(`--${name}: ${v};`);
+  }
+  const lines = ['/* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */', ':root {', ...by.base.map((d) => '  ' + d), '}'];
+  for (const bp of Object.keys(all.breakpoints)) if (by[bp]) lines.push(`@media ${bp === 'reduce' ? '(prefers-reduced-motion: reduce)' : mediaOf(all, bp)} {`, '  :root {', ...by[bp].map((d) => '    ' + d), '  }', '}');
+  return lines.join('\n') + '\n';
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const css = buildCss(loadTokens());
-  if (process.argv.includes('--check')) {
-    const current = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
-    if (current !== css) { console.error('tokens.css differs from a fresh build of tokens.json: run node scripts/cases/tools/build-tokens.mjs'); process.exit(1); }
-    console.log('tokens.css matches tokens.json');
-  } else {
-    fs.writeFileSync(cssPath, css);
-    console.log(`wrote ${path.relative(process.cwd(), cssPath)} (${css.length} bytes)`);
+  for (const [file, css] of [[cssPath, buildCss(loadTokens())], [homePath, buildHomeCss(loadTokens())]]) {
+    const name = path.relative(base, file);
+    if (process.argv.includes('--check')) {
+      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      if (current !== css) { console.error(`${name} differs from a fresh build of tokens.json: run node scripts/cases/tools/build-tokens.mjs`); process.exit(1); }
+      console.log(`${name} matches tokens.json`);
+    } else {
+      fs.mkdirSync(path.dirname(file), {recursive: true});
+      fs.writeFileSync(file, css);
+      console.log(`wrote ${path.relative(process.cwd(), file)} (${css.length} bytes)`);
+    }
   }
 }

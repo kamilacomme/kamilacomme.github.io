@@ -1,0 +1,131 @@
+/* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
+:root {
+  --home-ink: #111;
+  --home-paper: var(--p-color-white);
+  --home-deep: var(--p-color-bordeaux);
+  --home-bright: var(--p-color-pink-500);
+  --home-tone-peach: var(--p-color-peach);
+  --home-tone-peach-ink: var(--p-color-peach-ink);
+  --home-tone-sky: var(--p-color-sky);
+  --home-tone-sky-ink: var(--p-color-sky-ink);
+  --home-tone-coral: var(--p-color-coral);
+  --home-tone-coral-ink: var(--p-color-coral-ink);
+  --home-tone-mint: var(--p-color-mint);
+  --home-tone-mint-ink: var(--p-color-mint-ink);
+  --home-tone-pink: var(--p-color-pink-500);
+  --home-tone-pink-ink: var(--p-color-bordeaux);
+  --home-nav-shadow: 0 2px 12px rgba(17, 17, 17, 0.06);
+  --home-margin: var(--p-grid-margin-phone);
+  --home-gutter: var(--p-grid-gutter-phone);
+  --home-gap-section: var(--p-space-10);
+  --home-gap-rows: var(--p-space-4);
+  --home-gap-head: var(--p-space-3);
+  --home-gap-near: var(--p-space-2);
+  --home-gap-text: var(--p-space-half);
+  --home-gap-chip: var(--p-space-1);
+  --home-edge: var(--p-space-2);
+  --home-top: 88px;
+  --home-screen: 100svh;
+  --home-optical: -0.055em;
+  --home-size-name: calc((100vw - 2 * var(--home-margin)) / 6.86);
+  --home-size-large: calc((100vw - 2 * var(--home-margin)) / 9.6);
+  --home-size-medium: clamp(20px, 1.95vw, 28px);
+  --home-size-small: var(--p-size-small);
+  --home-size-contact: min(var(--home-size-large), (100vw - 2 * var(--home-margin)) / 13);
+  --home-leading-name: 1;
+  --home-leading-large: 1.13;
+  --home-leading-medium: var(--p-leading-snug);
+  --home-leading-small: 1.4;
+  --home-leading-tag: 1.25;
+  --home-weight-name: var(--p-weight-bold);
+  --home-weight-title: var(--p-weight-semibold);
+  --home-weight-text: var(--p-weight-regular);
+  --home-tracking-name: var(--p-tracking-text);
+  --home-tracking-large: -0.035em;
+  --home-tracking-text: var(--p-tracking-display);
+  --home-font-text: var(--p-font-text);
+  --home-font-accent: var(--p-font-accent);
+  --home-font-axes: var(--p-font-accent-axes);
+  --home-one: 1;
+  --home-first: -1;
+  --home-layer-page: 1;
+  --home-layer-text: 2;
+  --home-layer-top: 5;
+  --home-focus-offset: 3px;
+  --home-nav-grid: 1fr auto 1fr;
+  --home-nav-end: 3;
+  --home-nav-item: var(--p-space-5);
+  --home-nav-inset: 14px;
+  --home-nav-inset-action: 20px;
+  --home-nav-away: translateY(-90px);
+  --home-nav-shift: 12px;
+  --home-hero-grid: auto 1fr auto;
+  --home-hero-end: var(--p-space-4);
+  --home-hero-text: 26em;
+  --home-hero-text-end: var(--p-space-4);
+  --home-hero-pause: 20px;
+  --home-hero-line: start;
+  --home-pause-icon: 12px;
+  --home-card-row: 1 / -1;
+  --home-card-wide: span 7;
+  --home-card-narrow: span 5;
+  --home-card-frame: 72vw;
+  --home-tag-inset: 5px 13px 6px;
+  --home-reveal: 1;
+  --home-reveal-text-from: 0.7;
+  --home-reveal-text-rate: 4;
+  --home-reveal-zoom-from: 1.16;
+  --home-reveal-zoom-by: 0.16;
+  --home-tab: calc(var(--home-leading-small) * var(--home-size-small) + 20px);
+  --home-tab-inset: 10px 0;
+  --home-tab-line: center;
+  --home-tab-radius: var(--p-space-1) var(--p-space-1) 0 0;
+  --home-tab-under: calc(-1px - var(--home-tab));
+  --home-sheet: clamp(220px, 36svh, 360px);
+  --home-sheet-grid: 1fr auto auto / none;
+  --home-sheet-gap: var(--p-space-half);
+  --home-sheet-text: inline;
+  --home-contact-inset: 0.28em 0.48em 0.36em;
+  --home-contact-radius: 99em;
+  --home-tap-around: -12px -8px;
+  --motion-home-quick: 300ms;
+  --motion-home-slow: 800ms;
+  --motion-home-swap: 620ms;
+  --motion-home-swap-from: translateY(130%);
+  --motion-home-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-home-film-wait: 250ms;
+  --motion-home-relay: 300ms;
+  --motion-home-calm: 60ms;
+}
+@media (min-width: 701px) {
+  :root {
+    --home-margin: var(--p-grid-margin-tablet);
+    --home-gutter: var(--p-grid-gutter);
+    --home-gap-section: var(--p-space-16);
+    --home-gap-rows: 56px;
+    --home-gap-head: var(--p-space-6);
+    --home-edge: var(--p-space-3);
+    --home-top: min(104px, 20svh);
+    --home-size-name: min(9.95vw, 19vh);
+    --home-size-large: min(5.7vw, 12vh);
+    --home-hero-text-end: 0px;
+    --home-hero-line: center;
+    --home-card-frame: 34vw;
+    --home-tab-inset: 10px var(--home-edge);
+    --home-tab-line: start;
+    --home-sheet-grid: 1fr auto / 1fr 1fr;
+    --home-sheet-gap: 0px;
+    --home-sheet-text: block;
+  }
+}
+@media (min-width: 1001px) {
+  :root {
+    --home-margin: var(--p-grid-margin-wide);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-home-quick: 0s;
+    --motion-home-slow: 0s;
+  }
+}

@@ -23,7 +23,8 @@ const walk = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, {withFileTypes: t
 const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '');
 const refs = (t) => new Set([...t.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1]));
 
-const tokensCss = strip(fs.readFileSync(tokensCssPath, 'utf8'));
+const homeCssPath = path.join(repo, 'base', 'home', 'tokens.css');   // the roles of the home page only (No 148): the same rule, every one is taken
+const tokensCss = strip(fs.readFileSync(tokensCssPath, 'utf8')) + strip(fs.readFileSync(homeCssPath, 'utf8'));
 const defs = new Map();           // name → set of variables its definitions refer to
 for (const m of tokensCss.matchAll(/(--[\w-]+)\s*:([^;]*);/g)) {
   if (!defs.has(m[1])) defs.set(m[1], new Set());
@@ -32,7 +33,7 @@ for (const m of tokensCss.matchAll(/(--[\w-]+)\s*:([^;]*);/g)) {
 const primitives = [...defs.keys()].filter((n) => n.startsWith('--p-'));
 const roles = [...defs.keys()].filter((n) => !n.startsWith('--p-'));
 
-const baseFiles = walk(path.join(repo, 'base')).filter((f) => f !== tokensCssPath);
+const baseFiles = walk(path.join(repo, 'base')).filter((f) => f !== tokensCssPath && f !== homeCssPath);
 const blockFiles = walk(path.join(repo, 'base', 'blocks'));
 const baseUses = new Set();
 const errors0 = [];
@@ -63,7 +64,7 @@ const noRole = waitingPrimitives.filter((p) => !takenByAnyRole.has(p));
 // Waiting list (step 4.3b): a token not taken yet must stand in scripts/cases/tools/token-waiting.json with its block and step.
 const waitingPath = path.join(here, 'token-waiting.json');
 const waiting = fs.existsSync(waitingPath) ? JSON.parse(fs.readFileSync(waitingPath, 'utf8')).tokens : {};
-const blockThere = (b) => fs.existsSync(path.join(repo, 'base', 'blocks', b)) || fs.existsSync(path.join(repo, 'base', 'layout', `${b}.css`));
+const blockThere = (b) => fs.existsSync(path.join(repo, 'base', 'blocks', b)) || fs.existsSync(path.join(repo, 'base', 'home', 'blocks', b)) || fs.existsSync(path.join(repo, 'base', 'layout', `${b}.css`));
 const palette = waitingPrimitives.filter((p) => p.startsWith('--p-color-'));
 const unused = [...waitingRoles, ...waitingPrimitives.filter((p) => !palette.includes(p))];
 if (blockFiles.length) {
@@ -79,7 +80,7 @@ if (blockFiles.length) {
 }
 
 for (const f of ['base', path.join('docs', 'showcase'), ...PAGE_DIRS].flatMap((d) => walk(path.join(repo, d)))) {
-  if (f === tokensCssPath) continue;
+  if (f === tokensCssPath || f === homeCssPath) continue;
   for (const r of refs(strip(fs.readFileSync(f, 'utf8')))) if (!defs.has(r)) errors.push(`${path.relative(repo, f)}: refers to ${r}, which tokens.css does not define`);
 }
 

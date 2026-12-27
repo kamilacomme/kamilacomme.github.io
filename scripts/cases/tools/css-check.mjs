@@ -11,12 +11,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildCss, loadTokens} from './build-tokens.mjs';
+import {buildCss, buildHomeCss, loadTokens} from './build-tokens.mjs';
 import {ROOT, PAGE_DIRS} from '../paths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = ROOT;
 const tokensCss = path.join(repo, 'base', 'tokens.css');
+const homeCss = path.join(repo, 'base', 'home', 'tokens.css');   // the roles of the home page only (No 148), built from the same tokens.json
 
 const walk = (dir, ext) => fs.readdirSync(dir, {withFileTypes: true}).flatMap((e) => {
   const p = path.join(dir, e.name);
@@ -35,6 +36,7 @@ const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 let tokensOk = true;
 try {
   if (fs.readFileSync(tokensCss, 'utf8') !== buildCss(loadTokens())) { tokensOk = false; errors.push(`${rel(tokensCss)}: differs from a fresh build of tokens.json (edited by hand?)`); }
+  if (fs.readFileSync(homeCss, 'utf8') !== buildHomeCss(loadTokens())) { tokensOk = false; errors.push(`${rel(homeCss)}: differs from a fresh build of tokens.json (edited by hand?)`); }
 } catch (e) { tokensOk = false; errors.push(String(e.message || e)); }
 
 // The new pages only: the base, the tokens page and the built pages (the old site has its own stylesheets until step 4.9в). Built pages: their CSS is a copy of the base with breakpoints filled in (checked by case:build:check);
@@ -48,8 +50,8 @@ for (const file of cssFiles) {
   const text = raw.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
   // 2. !important everywhere.
   for (const m of text.matchAll(/!\s*important/gi)) errors.push(`${rel(file)}:${lineOf(text, m.index)}: !important`);
-  if (file === tokensCss) continue;
-  const roleOnly = /[\\/]base[\\/](blocks|layout)[\\/]/.test(file);
+  if (file === tokensCss || file === homeCss) continue;
+  const roleOnly = /[\\/]base[\\/](blocks|layout|home)[\\/]/.test(file);
   // 3. Values of declarations and preludes of at-rules (@media 500px is a number too).
   const parts = [];
   for (const m of text.matchAll(/@[a-z-]+([^{;]*)/gi)) parts.push({kind: 'at-rule', value: m[1], index: m.index});

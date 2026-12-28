@@ -77,7 +77,7 @@ export async function buildHome(outDir, { tokens, bp }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${headLines({ lang, dirOf: homeDir, title: l(data.page.meta.title), description: l(data.page.meta.description), theme: tokens.primitive.color.bordeaux.value, index: false })}
+${headLines({ id: 'home', lang, dirOf: homeDir, title: l(data.page.meta.title), description: l(data.page.meta.description), theme: tokens.primitive.color.bordeaux.value, index: false })}
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>

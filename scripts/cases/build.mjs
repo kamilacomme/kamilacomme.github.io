@@ -17,7 +17,7 @@ import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mj
 import { ROOT, CASES, LANGS, PAGE_DIRS, HOME_DIRS, pageDir } from './paths.mjs';
 import { buildHome } from './home.mjs';
 import { site, esc, partFiles, commonParts, commonCss, commonJs, commonHtml, commonFiles } from './common.mjs';   // navbar, footer, legal windows of every page
-import { headLines, searchFiles, SEARCH_FILES } from './head.mjs';
+import { headLines, searchFiles, socialFiles, SEARCH_FILES } from './head.mjs';
 import { dock } from '../../base/dock/render.mjs';   // the dock of a case (step 4.3д)
 
 const BASE = path.join(ROOT, 'base');
@@ -243,7 +243,7 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
   report[lang] = { skipped };
   const pair = lang === 'fr' ? `${'../'.repeat(depth)}en/cases/${c.id}/` : `${'../'.repeat(depth)}cases/${c.id}/`;   // the same page in the other language
   const every = commonHtml({ lang, up: '../'.repeat(depth), pair, plate: true });   // a case is a white page: the navbar stands on its plate
-  const head = headLines({ lang, dirOf: (x) => pageDir(c.id, x), title: l(c.meta.pageTitle), description: l(c.chapters[0].blocks.find((b) => b.type === 'hero-reveal').description), theme: pageColor });   // the description: the words of the cover
+  const head = headLines({ id: c.id, lang, dirOf: (x) => pageDir(c.id, x), title: l(c.meta.pageTitle), description: l(c.chapters[0].blocks.find((b) => b.type === 'hero-reveal').description), theme: pageColor });   // the description: the words of the cover
   const page = `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -280,6 +280,7 @@ export async function build(outDir, ids = CASES) {
   }
   commonFiles(outDir);
   searchFiles(outDir);
+  socialFiles(outDir);
   for (const id of ids) {
     const c = JSON.parse(read(path.join(ROOT, 'content', 'cases', `${id}.json`)));
     report[id] = {};

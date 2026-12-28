@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { ROOT } from '../paths.mjs';
-const { parse } = createRequire(import.meta.url)('parse5');
+const require = createRequire(import.meta.url), { parse } = require('parse5'), sharp = require('sharp');
 
 const SITE = 'https://kamilacomme.github.io/';
 const HOME = { fr: 'home/', en: 'en/home/' }, HOME_ROBOTS = 'noindex';
@@ -34,6 +34,9 @@ for (const p of pages) for (const lang of ['fr', 'en']) {
   for (const [k, v] of [['fr', p.fr], ['en', p.en], ['x-default', p.fr]]) link(`hreflang ${k}`, (x) => x.rel === 'alternate' && x.hreflang === k, SITE + v);
   meta('og:type', 'website'); meta('og:site_name', 'Kamila Comme'); meta('og:locale', lang === 'fr' ? 'fr_FR' : 'en_US');
   meta('og:title', title); meta('og:description', description); meta('og:url', SITE + p[lang]);
+  const pic = meta('og:image', `${SITE}media/social/${p.cover ? `${p.fr.split('/')[1]}-${lang}` : 'home'}.jpg`).replace(SITE, '');
+  meta('og:image:width', '1200'); meta('og:image:height', '630'); meta('og:image:alt', title); meta('twitter:card', 'summary_large_image');
+  const size = await sharp(path.join(ROOT, pic)).metadata(); if (size.width !== 1200 || size.height !== 630) err(`${pic}: ${size.width} × ${size.height}`);
   for (const r of ['icon', 'apple-touch-icon']) link(r, (x) => x.rel === r, '/assets/favicon.png');
   if (!read(rel).startsWith(`<!DOCTYPE html>\n<html lang="${lang}">`)) err(`${rel}: lang is not ${lang}`);
 }

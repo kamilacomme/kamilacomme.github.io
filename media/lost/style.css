@@ -841,3 +841,4 @@ body {
   overflow-wrap: anywhere;
 }
 :is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }
+.kc-legal-text a { color: inherit; }

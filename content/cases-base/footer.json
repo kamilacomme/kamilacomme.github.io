@@ -1,5 +1,5 @@
 {
-  "_note": "The footer of every page (base/footer/). contacts: one record = one plate that falls; color: a pair of the palette. phrase: the second line in italic. The CV leads to LinkedIn for now (Kamila 27-12). legal: the texts of the side windows (base/legal/).",
+  "_note": "The footer of every page (base/footer/). contacts: one record = one plate that falls; color: a pair of the palette. phrase: the second line in italic. The CV leads to LinkedIn for now (Kamila 27-12). legal: the texts of the side windows (base/legal/). link: the words of the paragraph that lead to href.",
   "phrase": [
     {
       "fr": "Le site s’arrête ici.",
@@ -183,13 +183,18 @@
         },
         {
           "title": {
-            "fr": "Base légale",
-            "en": "Legal basis"
+            "fr": "Activation de la mesure",
+            "en": "When measurement starts"
           },
           "text": [
             {
-              "fr": "Le dépôt de ces cookies repose exclusivement sur le consentement du visiteur, recueilli via le bandeau cookies affiché à l’arrivée sur le site. Aucune donnée n’est collectée avant ce consentement.",
-              "en": "These cookies are placed only with the visitor's consent, obtained through the cookie banner displayed upon arrival. No data is collected before consent is given."
+              "fr": "La mesure d’audience démarre dès votre arrivée sur le site, sans bandeau cookies. Pour la refuser, bloquez les cookies dans votre navigateur ou installez le module de désactivation de Google Analytics.",
+              "en": "Audience measurement starts as soon as you arrive on the site, without a cookie banner. To refuse it, block cookies in your browser or install the Google Analytics opt-out add-on.",
+              "link": {
+                "fr": "module de désactivation",
+                "en": "opt-out add-on",
+                "href": "https://tools.google.com/dlpage/gaoptout"
+              }
             }
           ]
         },
@@ -236,8 +241,8 @@
           },
           "text": [
             {
-              "fr": "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition concernant vos données. Vous pouvez retirer votre consentement à tout moment en modifiant votre choix via le bandeau cookies ou en supprimant les cookies de votre navigateur.",
-              "en": "Under the GDPR, you have the right to access, correct, erase and object to the processing of your data. You can withdraw your consent at any time by changing your choice in the cookie banner or deleting your browser cookies."
+              "fr": "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition concernant vos données. Vous pouvez vous opposer à la mesure d’audience à tout moment en bloquant ou en supprimant les cookies dans votre navigateur.",
+              "en": "Under the GDPR, you have the right to access, correct, erase and object to the processing of your data. You can object to audience measurement at any time by blocking or deleting cookies in your browser."
             },
             {
               "fr": "Pour exercer ces droits, vous pouvez contacter : comme.kamila@gmail.com",

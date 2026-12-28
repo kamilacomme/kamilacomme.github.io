@@ -1275,6 +1275,7 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
   overflow-wrap: anywhere;
 }
 :is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }
+.kc-legal-text a { color: inherit; }
 
 /* base/motion/style.css */
 /* Motion of every page (step 4.7; variant D, accepted by Kamila 13-12; lab a74be87, lab-motion.js). One rule of the base for

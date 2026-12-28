@@ -198,7 +198,7 @@ kcPage.block('.kc-footer', (root, T) => {
 });
 /* base/analytics/behavior.js */
 /* Google Analytics of every page, the home page and the cases, FR and EN (Kamila 22-12, No 139; the home page 29-12): one place, set as on the old home page
-   (scripts/analytics/consent-defaults.js and init.js): the same ID, consent «granted» from the start, no cookie banner on the page.
+   (scripts/analytics/consent-defaults.js and init.js): the same ID, the measurement «granted» from the start, the advertising «denied» (29-12), no cookie banner on the page.
    It never delays the first screen: gtag.js is asked only after the first picture of the page is painted (window.kcFirstScreen, base/load/),
    the page is loaded and the browser is idle.
    Only on the real site: a local server, a check or a preview sends nothing, so the figures stay those of visitors. */
@@ -209,7 +209,7 @@ kcPage.block('.kc-footer', (root, T) => {
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
-  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted' });
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied' });
   gtag('js', new Date());
   gtag('config', ID);
   var loaded = new Promise(function (done) {

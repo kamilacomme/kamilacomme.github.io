@@ -106,6 +106,7 @@
   --p-size-12: 12px;
   --p-size-14: 14px;
   --p-size-16: 16px;
+  --p-size-18: 18px;
   --p-size-20: 20px;
   --p-size-24: 24px;
   --p-size-28: 28px;
@@ -481,7 +482,7 @@
   --type-item-title-case: none;
   --type-item-title: var(--type-item-title-style) var(--type-item-title-weight) var(--type-item-title-size)/var(--type-item-title-leading) var(--type-item-title-family);
   --type-body-family: var(--p-font-text);
-  --type-body-size: var(--p-size-small);
+  --type-body-size: var(--p-size-16);
   --type-body-leading: var(--p-leading-loose);
   --type-body-weight: var(--p-weight-regular);
   --type-body-style: normal;
@@ -660,15 +661,15 @@
     --type-subheading-size: var(--p-size-24);
     --type-chapter-num-size: var(--p-size-16);
     --type-cover-desc-size: var(--p-size-24);
-    --type-item-title-size: var(--p-size-20);
-    --type-body-size: var(--p-size-16);
+    --type-item-title-size: var(--p-size-18);
+    --type-body-size: var(--p-size-18);
     --type-ui-size: var(--p-size-16);
     --type-caption-size: var(--p-size-16);
     --type-label-size: var(--p-size-16);
     --type-tag-size: var(--p-size-16);
     --type-code-size: var(--p-size-16);
     --type-card-size: var(--p-size-32);
-    --type-stat-size: var(--p-size-20);
+    --type-stat-size: var(--p-size-18);
   }
 }
 /* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
@@ -745,8 +746,6 @@
   --home-hero-grid: auto 1fr auto;
   --home-hero-end: var(--p-space-4);
   --home-hero-text: 26em;
-  --home-hero-text-end: var(--p-space-4);
-  --home-hero-pause: var(--p-space-3);
   --home-hero-line: center;
   --home-pause-icon: 12px;
   --home-card-row: 1 / -1;
@@ -779,6 +778,7 @@
   --motion-home-film-wait: 250ms;
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
+  --home-size-text: var(--p-size-16);
 }
 @media (min-width: 500px) {
   :root {
@@ -799,7 +799,6 @@
 }
 @media (min-width: 740px) {
   :root {
-    --home-hero-text-end: 0px;
     --home-card-frame: calc((7 * (100vw - 2 * var(--home-margin) - 11 * var(--home-gutter)) / 12 + 6 * var(--home-gutter)) * 9 / 16);
     --home-tab-inset: var(--p-space-1) var(--home-edge);
     --home-tab-line: start;
@@ -822,6 +821,7 @@
     --home-size-large: var(--p-size-72);
     --home-size-medium: var(--p-size-32);
     --home-size-small: var(--p-size-16);
+    --home-size-text: var(--p-size-18);
   }
 }
 @media (min-width: 1080px) and (max-width: 1366px) and (pointer: coarse) {
@@ -845,7 +845,7 @@ body {
   margin: 0;
   overflow-x: clip;
   color: var(--home-ink);
-  font: var(--home-weight-text) var(--home-size-small)/var(--home-leading-small) var(--home-font-text);
+  font: var(--home-weight-text) var(--home-size-text)/var(--home-leading-small) var(--home-font-text);
   letter-spacing: var(--home-tracking-text);
 }
 .page, .page *, .page ::after { box-sizing: border-box; }
@@ -1090,6 +1090,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 /* base/home/blocks/nav/style.css */
 /* NAVBAR. The plate appears once the page is scrolled; «Contact» stands 8 from its top, bottom and end. */
 .b-nav {
+  font-size: var(--home-size-small);
   position: fixed;
   z-index: var(--media-layer);
   top: calc(var(--home-edge) - var(--home-gap-chip));
@@ -1137,9 +1138,9 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-hero .role span { display: block; }
 .b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
-.b-hero .goutte { width: var(--media-fill); }
-.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); padding-inline: var(--home-hero-text-end); text-wrap: balance; }
-.b-hero .pause { right: calc(var(--home-margin) - var(--home-gap-near)); bottom: var(--home-hero-pause); color: var(--home-paper); }
+.b-hero .goutte { position: relative; width: var(--media-fill); }
+.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); text-wrap: balance; }
+.b-hero .pause { right: calc(-1 * var(--home-gap-near)); bottom: calc(-1 * var(--home-gap-near)); color: var(--home-paper); }   /* the end of the drop row: the icon stands on the edge of the grid, the description below keeps the whole width */
 
 /* base/home/blocks/projets/style.css */
 /* PROJECTS: phone one per row; from the tablet a grid of 7+5, 5+7, 7+5 columns. --home-reveal of a card goes 0 → 1 with the scroll (behavior.js); without scripts it is 1. */
@@ -1151,7 +1152,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-projets .shot:not(.on) video { opacity: 0; }
 .b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-home-ease); }
 .b-projets .tags { position: absolute; left: var(--inset-plate); top: var(--inset-plate); display: flex; flex-wrap: wrap; gap: var(--home-gap-chip); }
-.b-projets .tags span { padding: var(--home-tag-inset); border-radius: var(--radius-pill); background: var(--home-paper); color: var(--home-ink); line-height: var(--home-leading-tag); white-space: nowrap; }
+.b-projets .tags span { font-size: var(--home-size-small); padding: var(--home-tag-inset); border-radius: var(--radius-pill); background: var(--home-paper); color: var(--home-ink); line-height: var(--home-leading-tag); white-space: nowrap; }
 .b-projets .tags > :nth-child(3) { display: none; }   /* two tags stand in one line */
 .b-projets .legende { display: grid; gap: var(--home-gap-text); }
 .b-projets .legende > :not(.moyen) { color: var(--text-muted); }
@@ -1180,7 +1181,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-apropos .it { line-height: 0; }   /* the italic does not push the lines apart */
 .b-apropos .dossier { display: block; position: sticky; top: var(--home-top); }
 .b-apropos .rang { display: grid; grid-auto-flow: column; grid-auto-columns: var(--grid-track); height: var(--home-tab); }
-.b-apropos .onglet { padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
+.b-apropos .onglet { font-size: var(--home-size-small); padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
 .b-apropos .feuille { display: grid; grid-template: var(--home-sheet-grid); column-gap: var(--home-gutter); row-gap: var(--home-sheet-gap); align-items: end; height: var(--home-sheet); padding: var(--home-edge); }
 .b-apropos .moyen { grid-column: var(--home-card-row); align-self: start; }
 .b-apropos .dossier + .dossier { margin-top: var(--home-tab-under); }   /* the tab of the next folder lies on the one before: a whole pile, no white strips */
@@ -1196,7 +1197,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-pied .tag { padding: var(--home-contact-inset); border-radius: var(--home-contact-radius); font-size: var(--home-size-contact); line-height: var(--home-leading-name); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .b-pied.attend .tag { opacity: 0; }
 .b-pied.vole .tag { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
-.b-pied .petit { z-index: var(--home-layer-top); display: flex; gap: var(--home-edge); padding-top: var(--home-edge); }
+.b-pied .petit { font-size: var(--home-size-small); z-index: var(--home-layer-top); display: flex; gap: var(--home-edge); padding-top: var(--home-edge); }
 .b-pied .petit > * { position: relative; }
 .b-pied .petit > ::after { content: ""; position: absolute; inset: var(--home-tap-around); }   /* easy to press, the look stays */
 .b-pied .haut-page { display: none; margin-left: auto; }   /* phone: the name in the navbar leads to the top */

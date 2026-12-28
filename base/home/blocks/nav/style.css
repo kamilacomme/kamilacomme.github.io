@@ -1,5 +1,6 @@
 /* NAVBAR. The plate appears once the page is scrolled; «Contact» stands 8 from its top, bottom and end. */
 .b-nav {
+  font-size: var(--home-size-small);
   position: fixed;
   z-index: var(--media-layer);
   top: calc(var(--home-edge) - var(--home-gap-chip));

@@ -17,6 +17,6 @@
 .b-hero .role span { display: block; }
 .b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
-.b-hero .goutte { width: var(--media-fill); }
-.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); padding-inline: var(--home-hero-text-end); text-wrap: balance; }
-.b-hero .pause { right: calc(var(--home-margin) - var(--home-gap-near)); bottom: var(--home-hero-pause); color: var(--home-paper); }
+.b-hero .goutte { position: relative; width: var(--media-fill); }
+.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); text-wrap: balance; }
+.b-hero .pause { right: calc(-1 * var(--home-gap-near)); bottom: calc(-1 * var(--home-gap-near)); color: var(--home-paper); }   /* the end of the drop row: the icon stands on the edge of the grid, the description below keeps the whole width */

@@ -4,7 +4,7 @@
 .b-apropos .it { line-height: 0; }   /* the italic does not push the lines apart */
 .b-apropos .dossier { display: block; position: sticky; top: var(--home-top); }
 .b-apropos .rang { display: grid; grid-auto-flow: column; grid-auto-columns: var(--grid-track); height: var(--home-tab); }
-.b-apropos .onglet { padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
+.b-apropos .onglet { font-size: var(--home-size-small); padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
 .b-apropos .feuille { display: grid; grid-template: var(--home-sheet-grid); column-gap: var(--home-gutter); row-gap: var(--home-sheet-gap); align-items: end; height: var(--home-sheet); padding: var(--home-edge); }
 .b-apropos .moyen { grid-column: var(--home-card-row); align-self: start; }
 .b-apropos .dossier + .dossier { margin-top: var(--home-tab-under); }   /* the tab of the next folder lies on the one before: a whole pile, no white strips */

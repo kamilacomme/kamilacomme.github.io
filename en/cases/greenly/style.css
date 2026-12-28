@@ -106,6 +106,7 @@
   --p-size-12: 12px;
   --p-size-14: 14px;
   --p-size-16: 16px;
+  --p-size-18: 18px;
   --p-size-20: 20px;
   --p-size-24: 24px;
   --p-size-28: 28px;
@@ -481,7 +482,7 @@
   --type-item-title-case: none;
   --type-item-title: var(--type-item-title-style) var(--type-item-title-weight) var(--type-item-title-size)/var(--type-item-title-leading) var(--type-item-title-family);
   --type-body-family: var(--p-font-text);
-  --type-body-size: var(--p-size-small);
+  --type-body-size: var(--p-size-16);
   --type-body-leading: var(--p-leading-loose);
   --type-body-weight: var(--p-weight-regular);
   --type-body-style: normal;
@@ -660,15 +661,15 @@
     --type-subheading-size: var(--p-size-24);
     --type-chapter-num-size: var(--p-size-16);
     --type-cover-desc-size: var(--p-size-24);
-    --type-item-title-size: var(--p-size-20);
-    --type-body-size: var(--p-size-16);
+    --type-item-title-size: var(--p-size-18);
+    --type-body-size: var(--p-size-18);
     --type-ui-size: var(--p-size-16);
     --type-caption-size: var(--p-size-16);
     --type-label-size: var(--p-size-16);
     --type-tag-size: var(--p-size-16);
     --type-code-size: var(--p-size-16);
     --type-card-size: var(--p-size-32);
-    --type-stat-size: var(--p-size-20);
+    --type-stat-size: var(--p-size-18);
   }
 }
 /* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
@@ -1103,7 +1104,7 @@ picture > source { display: none; }
 .kc-passport-row + .kc-passport-row { border-top: var(--line-width) solid var(--line-subtle); padding-top: var(--gap-row); }
 .kc-passport-row:not(:last-child) { padding-bottom: var(--gap-row); }
 .kc-passport-label {
-  font: var(--type-label);
+  font: var(--type-body);
   letter-spacing: var(--type-label-tracking);
   text-transform: var(--type-label-case);
   color: var(--text-muted);

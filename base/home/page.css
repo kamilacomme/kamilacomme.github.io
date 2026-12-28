@@ -6,7 +6,7 @@ body {
   margin: 0;
   overflow-x: clip;
   color: var(--home-ink);
-  font: var(--home-weight-text) var(--home-size-small)/var(--home-leading-small) var(--home-font-text);
+  font: var(--home-weight-text) var(--home-size-text)/var(--home-leading-small) var(--home-font-text);
   letter-spacing: var(--home-tracking-text);
 }
 .page, .page *, .page ::after { box-sizing: border-box; }

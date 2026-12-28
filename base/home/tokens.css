@@ -62,8 +62,6 @@
   --home-hero-grid: auto 1fr auto;
   --home-hero-end: var(--p-space-4);
   --home-hero-text: 26em;
-  --home-hero-text-end: var(--p-space-4);
-  --home-hero-pause: var(--p-space-3);
   --home-hero-line: center;
   --home-pause-icon: 12px;
   --home-card-row: 1 / -1;
@@ -96,6 +94,7 @@
   --motion-home-film-wait: 250ms;
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
+  --home-size-text: var(--p-size-16);
 }
 @media (min-width: 500px) {
   :root {
@@ -116,7 +115,6 @@
 }
 @media (min-width: 740px) {
   :root {
-    --home-hero-text-end: 0px;
     --home-card-frame: calc((7 * (100vw - 2 * var(--home-margin) - 11 * var(--home-gutter)) / 12 + 6 * var(--home-gutter)) * 9 / 16);
     --home-tab-inset: var(--p-space-1) var(--home-edge);
     --home-tab-line: start;
@@ -139,6 +137,7 @@
     --home-size-large: var(--p-size-72);
     --home-size-medium: var(--p-size-32);
     --home-size-small: var(--p-size-16);
+    --home-size-text: var(--p-size-18);
   }
 }
 @media (min-width: 1080px) and (max-width: 1366px) and (pointer: coarse) {

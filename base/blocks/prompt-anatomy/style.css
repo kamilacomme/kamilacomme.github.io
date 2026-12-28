@@ -62,7 +62,7 @@
   inset-block-start: var(--inset-plate);
   inset-inline-start: var(--inset-plate);
   padding: var(--gap-inner) var(--gap-inner-x);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-pill);
   background: var(--surface-plate);
   color: var(--text-default);
   font: var(--type-label);

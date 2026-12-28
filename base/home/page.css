@@ -19,8 +19,8 @@ body {
 .nom { font-size: var(--home-size-name); line-height: var(--home-leading-name); font-weight: var(--home-weight-name); letter-spacing: var(--home-tracking-name); }
 .gros { font-size: var(--home-size-large); line-height: var(--home-leading-large); font-weight: var(--home-weight-title); letter-spacing: var(--home-tracking-large); }
 h2.gros { margin-left: var(--home-optical); }
-.moyen { font-size: var(--home-size-medium); line-height: var(--home-leading-medium); font-weight: var(--home-weight-title); letter-spacing: var(--home-tracking-text); }
-.it { font-family: var(--home-font-accent); font-style: italic; font-weight: var(--home-weight-text); letter-spacing: var(--home-tracking-name); font-variation-settings: var(--home-font-axes); font-optical-sizing: none; }
+.moyen { font-size: var(--home-size-medium); line-height: var(--home-leading-medium); font-weight: var(--home-weight-title);  letter-spacing: var(--home-tracking-large); }
+.it { font-family: var(--home-font-accent); font-style: italic; font-weight: var(--home-weight-text); letter-spacing: var(--home-tracking-text); font-variation-settings: var(--home-font-axes); font-optical-sizing: none; }
 
 /* a heading for screen readers only */
 .lu { position: absolute; width: var(--media-hidden); height: var(--media-hidden); overflow: hidden; clip-path: var(--media-hidden-clip); }

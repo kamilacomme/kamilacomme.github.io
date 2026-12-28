@@ -112,6 +112,7 @@
   --p-size-32: 32px;
   --p-size-48: 48px;
   --p-size-56: 56px;
+  --p-size-72: 72px;
   --p-size-small: 14px;
   --p-size-mark: 0.45em;
   --p-leading-18: 18px;
@@ -125,7 +126,7 @@
   --p-weight-regular: 400;
   --p-weight-semibold: 600;
   --p-weight-bold: 700;
-  --p-tracking-display: -0.03em;
+  --p-tracking-display: -0.01em;
   --p-tracking-text: -0.01em;
   --p-tracking-label: 0.04em;
   --p-tracking-none: normal;
@@ -238,7 +239,7 @@
   --line-indicator-width: var(--p-line-indicator);
   --radius-media: var(--p-radius-none);
   --radius-pill: var(--p-radius-pill);
-  --radius-case: var(--p-radius-4);
+  --radius-case: var(--p-radius-none);
   --radius-round: var(--p-radius-round);
   --gap-title: var(--p-space-2);
   --gap-cover-title: var(--p-space-2);
@@ -402,7 +403,7 @@
   --type-cover-family: var(--p-font-display);
   --type-cover-size: var(--p-size-32);
   --type-cover-leading: var(--p-leading-snug);
-  --type-cover-weight: var(--p-weight-bold);
+  --type-cover-weight: var(--p-weight-semibold);
   --type-cover-style: normal;
   --type-cover-tracking: var(--p-tracking-display);
   --type-cover-case: none;
@@ -442,11 +443,11 @@
   --type-chapter-style: normal;
   --type-chapter-tracking: var(--p-tracking-display);
   --type-chapter-case: none;
-  --type-chapter-figure-weight: var(--p-weight-bold);
+  --type-chapter-figure-weight: var(--p-weight-semibold);
   --type-chapter: var(--type-chapter-style) var(--type-chapter-weight) var(--type-chapter-size)/var(--type-chapter-leading) var(--type-chapter-family);
   --type-subheading-family: var(--p-font-display);
   --type-subheading-size: var(--p-size-20);
-  --type-subheading-leading: var(--p-leading-26);
+  --type-subheading-leading: var(--p-leading-snug);
   --type-subheading-weight: var(--p-weight-semibold);
   --type-subheading-style: normal;
   --type-subheading-tracking: var(--p-tracking-display);
@@ -454,10 +455,10 @@
   --type-subheading: var(--type-subheading-style) var(--type-subheading-weight) var(--type-subheading-size)/var(--type-subheading-leading) var(--type-subheading-family);
   --type-chapter-num-family: var(--p-font-display);
   --type-chapter-num-size: var(--p-size-small);
-  --type-chapter-num-leading: var(--p-leading-18);
+  --type-chapter-num-leading: var(--p-leading-loose);
   --type-chapter-num-weight: var(--p-weight-regular);
   --type-chapter-num-style: normal;
-  --type-chapter-num-tracking: var(--p-tracking-none);
+  --type-chapter-num-tracking: var(--p-tracking-text);
   --type-chapter-num-case: none;
   --type-chapter-num: var(--type-chapter-num-style) var(--type-chapter-num-weight) var(--type-chapter-num-size)/var(--type-chapter-num-leading) var(--type-chapter-num-family);
   --type-cover-desc-family: var(--p-font-text);
@@ -470,7 +471,7 @@
   --type-cover-desc: var(--type-cover-desc-style) var(--type-cover-desc-weight) var(--type-cover-desc-size)/var(--type-cover-desc-leading) var(--type-cover-desc-family);
   --type-item-title-family: var(--p-font-text);
   --type-item-title-size: var(--p-size-16);
-  --type-item-title-leading: var(--p-leading-22);
+  --type-item-title-leading: var(--p-leading-loose);
   --type-item-title-weight: var(--p-weight-semibold);
   --type-item-title-style: normal;
   --type-item-title-tracking: var(--p-tracking-text);
@@ -487,27 +488,27 @@
   --type-body: var(--type-body-style) var(--type-body-weight) var(--type-body-size)/var(--type-body-leading) var(--type-body-family);
   --type-ui-family: var(--p-font-text);
   --type-ui-size: var(--p-size-small);
-  --type-ui-leading: var(--p-leading-ui);
+  --type-ui-leading: var(--p-leading-loose);
   --type-ui-weight: var(--p-weight-regular);
   --type-ui-style: normal;
-  --type-ui-tracking: var(--p-tracking-none);
+  --type-ui-tracking: var(--p-tracking-text);
   --type-ui-case: none;
   --type-ui: var(--type-ui-style) var(--type-ui-weight) var(--type-ui-size)/var(--type-ui-leading) var(--type-ui-family);
   --type-caption-family: var(--p-font-text);
-  --type-caption-size: var(--p-size-12);
-  --type-caption-leading: var(--p-leading-18);
+  --type-caption-size: var(--p-size-small);
+  --type-caption-leading: var(--p-leading-loose);
   --type-caption-weight: var(--p-weight-regular);
   --type-caption-style: normal;
   --type-caption-tracking: var(--p-tracking-text);
   --type-caption-case: none;
   --type-caption: var(--type-caption-style) var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-leading) var(--type-caption-family);
   --type-label-family: var(--p-font-text);
-  --type-label-size: var(--p-size-12);
-  --type-label-leading: var(--p-leading-18);
+  --type-label-size: var(--p-size-small);
+  --type-label-leading: var(--p-leading-loose);
   --type-label-weight: var(--p-weight-regular);
   --type-label-style: normal;
-  --type-label-tracking: var(--p-tracking-label);
-  --type-label-case: uppercase;
+  --type-label-tracking: var(--p-tracking-text);
+  --type-label-case: none;
   --type-label: var(--type-label-style) var(--type-label-weight) var(--type-label-size)/var(--type-label-leading) var(--type-label-family);
   --type-tag-family: var(--p-font-text);
   --type-tag-size: var(--p-size-small);
@@ -543,26 +544,26 @@
   --type-logo-mark: var(--type-logo-mark-style) var(--type-logo-mark-weight) var(--type-logo-mark-size)/var(--type-logo-mark-leading) var(--type-logo-mark-family);
   --type-ui-nav-family: var(--p-font-text);
   --type-ui-nav-size: var(--p-size-12);
-  --type-ui-nav-leading: var(--p-leading-ui);
+  --type-ui-nav-leading: var(--p-leading-loose);
   --type-ui-nav-weight: var(--p-weight-regular);
   --type-ui-nav-style: normal;
-  --type-ui-nav-tracking: var(--p-tracking-none);
+  --type-ui-nav-tracking: var(--p-tracking-text);
   --type-ui-nav-case: none;
   --type-ui-nav: var(--type-ui-nav-style) var(--type-ui-nav-weight) var(--type-ui-nav-size)/var(--type-ui-nav-leading) var(--type-ui-nav-family);
   --type-card-family: var(--p-font-display);
   --type-card-size: var(--p-size-24);
   --type-card-leading: var(--p-leading-snug);
-  --type-card-weight: var(--p-weight-bold);
+  --type-card-weight: var(--p-weight-semibold);
   --type-card-style: normal;
   --type-card-tracking: var(--p-tracking-display);
   --type-card-case: none;
   --type-card: var(--type-card-style) var(--type-card-weight) var(--type-card-size)/var(--type-card-leading) var(--type-card-family);
   --type-stat-family: var(--p-font-display);
   --type-stat-size: var(--p-size-16);
-  --type-stat-leading: var(--p-leading-22);
+  --type-stat-leading: var(--p-leading-loose);
   --type-stat-weight: var(--p-weight-semibold);
   --type-stat-style: normal;
-  --type-stat-tracking: var(--p-tracking-display);
+  --type-stat-tracking: var(--p-tracking-text);
   --type-stat-case: none;
   --type-stat: var(--type-stat-style) var(--type-stat-weight) var(--type-stat-size)/var(--type-stat-leading) var(--type-stat-family);
 }
@@ -604,10 +605,10 @@
     --type-display-size: var(--p-size-48);
     --type-phrase-size: var(--p-size-48);
     --type-chapter-size: var(--p-size-28);
-    --type-chapter-leading: var(--p-leading-34);
     --type-cover-desc-size: var(--p-size-20);
     --type-logo-size: var(--p-size-20);
     --type-ui-nav-size: var(--p-size-14);
+    --type-card-size: var(--p-size-28);
   }
 }
 /* two-col: ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок. */
@@ -637,6 +638,28 @@
     --type-cover-size: var(--p-size-56);
     --type-display-size: var(--p-size-56);
     --type-phrase-size: var(--p-size-56);
+  }
+}
+/* wide: ≥1800: большой монитор, текст на ступень крупнее. */
+@media (min-width: 1800px) {
+  :root {
+    --grid-width: 1200px;
+    --type-cover-size: var(--p-size-72);
+    --type-display-size: var(--p-size-72);
+    --type-phrase-size: var(--p-size-72);
+    --type-chapter-size: var(--p-size-32);
+    --type-subheading-size: var(--p-size-24);
+    --type-chapter-num-size: var(--p-size-16);
+    --type-cover-desc-size: var(--p-size-24);
+    --type-item-title-size: var(--p-size-20);
+    --type-body-size: var(--p-size-16);
+    --type-ui-size: var(--p-size-16);
+    --type-caption-size: var(--p-size-16);
+    --type-label-size: var(--p-size-16);
+    --type-tag-size: var(--p-size-16);
+    --type-code-size: var(--p-size-16);
+    --type-card-size: var(--p-size-32);
+    --type-stat-size: var(--p-size-20);
   }
 }
 /* touch-wide: 1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию. */
@@ -794,7 +817,7 @@ picture > source { display: none; }
   inset-inline-start: var(--inset-plate);
   margin: 0;
   padding: var(--gap-inner) var(--gap-inner-x);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
   color: var(--text-default);
   font: var(--type-label);
@@ -876,6 +899,7 @@ picture > source { display: none; }
   background: transparent;
   color: var(--text-default);
   font: var(--type-ui);
+  letter-spacing: var(--type-ui-tracking);
   cursor: pointer;
 }
 .kc-drawer-close span {
@@ -883,7 +907,7 @@ picture > source { display: none; }
   place-items: center;
   inline-size: var(--media-tap-mark);
   block-size: var(--media-tap-mark);
-  border-radius: var(--radius-case);
+  border-radius: var(--radius-round);
   background: var(--surface-panel);
 }
 .kc-drawer-body {
@@ -1015,7 +1039,7 @@ picture > source { display: none; }
   list-style: none;
 }
 .kc-cover-tag {
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) calc(var(--gap-inner-x) + var(--gap-inner));
   border-radius: var(--radius-pill);
   background: var(--surface-panel);
   font: var(--type-tag);
@@ -1198,7 +1222,7 @@ picture > source { display: none; }
   max-block-size: calc(var(--type-tag-size) * var(--type-tag-leading) + var(--gap-inner) + var(--gap-inner));
 }
 .kc-next-tag {
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) calc(var(--gap-inner-x) + var(--gap-inner));
   border-radius: var(--radius-pill);
   background: var(--surface-plate);
   color: var(--text-default);

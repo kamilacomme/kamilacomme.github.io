@@ -6,10 +6,11 @@
 .b-projets .shot { overflow: hidden; }
 .b-projets .shot:not(.on) video { opacity: 0; }
 .b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-home-ease); }
-.b-projets .tags { position: absolute; left: var(--home-gap-near); top: var(--home-gap-near); display: flex; flex-wrap: wrap; gap: var(--home-gap-chip); }
+.b-projets .tags { position: absolute; left: var(--inset-plate); top: var(--inset-plate); display: flex; flex-wrap: wrap; gap: var(--home-gap-chip); }
 .b-projets .tags span { padding: var(--home-tag-inset); border-radius: var(--radius-pill); background: var(--home-paper); color: var(--home-ink); line-height: var(--home-leading-tag); white-space: nowrap; }
 .b-projets .tags > :nth-child(3) { display: none; }   /* two tags stand in one line */
 .b-projets .legende { display: grid; gap: var(--home-gap-text); }
+.b-projets .legende > :not(.moyen) { color: var(--text-muted); }
 @media (hover: hover) {
   .b-projets .card:hover .shot :is(img, video) { transform: scale(var(--motion-zoom-scale)); }
 }

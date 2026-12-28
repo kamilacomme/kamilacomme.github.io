@@ -26,7 +26,7 @@
   list-style: none;
 }
 .kc-cover-tag {
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) calc(var(--gap-inner-x) + var(--gap-inner));
   border-radius: var(--radius-pill);
   background: var(--surface-panel);
   font: var(--type-tag);

@@ -50,7 +50,7 @@
   max-block-size: calc(var(--type-tag-size) * var(--type-tag-leading) + var(--gap-inner) + var(--gap-inner));
 }
 .kc-next-tag {
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) calc(var(--gap-inner-x) + var(--gap-inner));
   border-radius: var(--radius-pill);
   background: var(--surface-plate);
   color: var(--text-default);

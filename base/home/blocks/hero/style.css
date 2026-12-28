@@ -1,9 +1,9 @@
 /* FIRST SCREEN. Three rows on one axis: the name with the profession, the place of the drop, the description.
-   The drop takes the middle row by itself (behavior.js), so its coordinates are not here. Phone: the same rows from the left edge. */
+   The drop takes the middle row by itself (behavior.js), so its coordinates are not here. Phone: the same axis. Inside the name the lines stand closer than the profession under it. */
 .b-hero {
   display: grid;
   grid-template-rows: var(--home-hero-grid);
-  row-gap: var(--home-gap-near);
+  row-gap: var(--home-gap-head);
   justify-items: var(--home-hero-line);
   height: var(--home-screen);
   overflow: hidden;
@@ -12,11 +12,11 @@
   touch-action: pan-y;
 }
 .b-hero canvas { position: absolute; z-index: var(--home-layer-page); inset: 0; width: var(--media-fill); height: var(--media-fill); pointer-events: none; }
-.b-hero .titre { z-index: var(--home-layer-text); display: grid; justify-items: inherit; }
+.b-hero .titre { z-index: var(--home-layer-text); display: grid; gap: var(--home-gap-near); justify-items: inherit; }
 .b-hero .role { overflow-y: clip; white-space: nowrap; }
 .b-hero .role span { display: block; }
 .b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
 .b-hero .goutte { width: var(--media-fill); }
-.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); padding-right: var(--home-hero-text-end); text-wrap: balance; }
+.b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); padding-inline: var(--home-hero-text-end); text-wrap: balance; }
 .b-hero .pause { right: calc(var(--home-margin) - var(--home-gap-near)); bottom: var(--home-hero-pause); color: var(--home-paper); }

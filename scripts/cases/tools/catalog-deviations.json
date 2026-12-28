@@ -7,11 +7,12 @@
     "radius-ticket": "home page only",
     "gap-caption": "role 8 px (caption under a photo, chapter number → name). 15-12, decision of Kamila on step 4.6б (N1): merged into gap-tight (8 on every screen, same meaning: tight pair inside an element); no pixel moves. docs/catalog-vs-lab.md No 100.",
     "gap-photo": "role 24 px (photo block ↔ photo block). 15-12, decision of Kamila on step 4.6б (P6): the grid gutter (16 below 500, 24 from 500), as frame ↔ frame inside a block; −8 below 500. docs/catalog-vs-lab.md No 95.",
-    "gap-group": "role 48 px (chapter intro → table of pairs). 15-12, decision of Kamila on step 4.6б (P8): gap-block, as after any intro (48 below 630, 64 from 630); +16 from 630. docs/catalog-vs-lab.md No 97."
+    "gap-group": "role 48 px (chapter intro → table of pairs). 15-12, decision of Kamila on step 4.6б (P8): gap-block, as after any intro (48 below 630, 64 from 630); +16 from 630. docs/catalog-vs-lab.md No 97.",
+    "action": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "nav-pill-light": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "type-display": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154."
   },
   "added": {
-    "space-9": "72 px. 13-12, decision of Kamila (4.3a, question 1, variant A): the space under the navbar above the cover, as in the lab (72 + gutter).",
-    "nav-space": "role, {space.9}. 13-12, same decision: cover starts nav-space + gutter below the top (96 from 500, 88 below), as in the lab.",
     "gap-inner": "role, {space.half} 4 px. 13-12, decision of Kamila (4.3a, question 5, variant A): inside small elements (plates, AI tab number → title, navbar pill).",
     "gap-inner-x": "role, {space.1} 8 px. 13-12, same decision: sides of plates; navbar pill below 500.",
     "bp-touch-wide": "breakpoint 1080–1366 with touch (pointer: coarse). 13-12, decision of Kamila (answers to 4.3b polish, point 2; docs/catalog-vs-lab.md No 16): on the horizontal iPad every large role is 48 (cover and «самый крупный»), with a mouse 56 as in the catalogue and the lab. The lab chooses its tablet profile up to 1366 by touch; TABWIDE of the catalogue is about the layout only.",
@@ -38,31 +39,20 @@
     "media-tap-mark": "role media \"{space.4}\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "media-episode-phone": "role media \"3 / 4\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "media-compare-start": "role media \"50%\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
-    "nav-top": "role space \"{space.2}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "inset-pill-x": "role space {\"base\": \"{space.1}\", \"compact\": \"{space.half}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "inset-nav-x": "role space {\"base\": \"{space.1}\", \"phone\": \"{space.3}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "gap-nav": "role space {\"base\": \"{space.half}\", \"compact\": \"{space.3}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "inset-control": "role space {\"base\": \"{space.1}\", \"compact\": \"{space.2}\"}: side padding of the navbar links «Projets», «EN» and of the dock tab, 8 below 630, 16 from 630, as in the lab (a74be87, navbar and dock 6, measured 14-12). 15-12, decision of Kamila on step 4.6б (N2): one role instead of inset-nav-link and inset-dock-tab (same number, same meaning, no pixel moves); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41, No 101.",
-    "inset-action": "role space {\"base\": \"{space.2}\", \"compact\": \"{space.3}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "inset-dock": "role space {\"base\": \"{space.2}\", \"phone\": \"{space.4}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "gap-dock-tab": "role space {\"base\": \"{space.half}\", \"compact\": \"{space.1}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "inset-sommaire": "role space \"{space.2}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "inset-sommaire-end": "role space \"{space.1}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "black-full": "primitive color \"#000000\", role surface-footer. 22-12: the ground of the old footer, not a colour of the brand palette (its black is graphite and shows the edges of the curtain); it leaves with the old footer. docs/catalog-vs-lab.md No 136.",
-    "surface-footer": "role color \"{color.black-full}\". 22-12, decision of Kamila (the old footer stays on the cases until the new home page): as in the old footer (a74be87, measured 22-12); the catalogue 12-12 has no footer. docs/catalog-vs-lab.md No 136.",
-    "text-on-dark-muted": "role color \"{color.neutral-700}\". 22-12, decision of Kamila (the old footer stays on the cases until the new home page): as in the old footer (a74be87, measured 22-12); the catalogue 12-12 has no footer. docs/catalog-vs-lab.md No 136.",
-    "media-footer": "role media \"100svh\". 22-12, decision of Kamila (the old footer stays on the cases until the new home page): as in the old footer (a74be87, measured 22-12); the catalogue 12-12 has no footer. docs/catalog-vs-lab.md No 136.",
     "surface-dock": "role color \"{color.neutral-900}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "text-on-dark": "role color \"{color.white}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "line-progress": "role color \"{color.neutral-900}\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
-    "media-nav-action": "role media {\"base\": \"{space.4}\", \"compact\": \"44px\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-dock-tab": "role media {\"base\": \"{space.4}\", \"compact\": \"44px\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-dock-tab-min": "role media {\"base\": \"{space.6}\", \"compact\": \"{space.8}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-dock-arrow": "role media {\"base\": \"12px\", \"compact\": \"{space.2}\"}. 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-sommaire-width": "role media \"304px\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-sommaire-max": "role media \"calc(100svh - {space.20})\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. 21-12, step 4.7в: its 160 is the primitive space.20, shared with the click on the cover. docs/catalog-vs-lab.md No 41, 126.",
     "media-window-reserve": "role media \"{space.20}\". 21-12, step 4.7в: a click on the cover scrolls to the window − 160, as in the lab (a74be87, scripts/case/hero.js); the same number as the room the Sommaire leaves. docs/catalog-vs-lab.md No 123, 126.",
-    "media-nav-shift": "role media \"0 -100%\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-turn": "role media \"0.5turn\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "media-progress": "role media \"0\". 14-12, step 4.3д: as in the lab (a74be87, navbar and dock 6, measured 14-12 on 1440…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 41.",
     "focus-ring": "role color \"{color.neutral-900}\". 14-12, step 4.3е: the focus ring, decision of Kamila 14-12 (solid 2 px, dark, offset 2, :focus-visible only); the catalogue 12-12 names pink-500 for the focus. docs/catalog-vs-lab.md No 50.",
@@ -132,7 +122,29 @@
     "space-11": "88 px. 28-12, decision of Kamila (one system, No 151): the top of a page under the navbar on a phone, role page-top.",
     "page-top": "role, 88 below 500, 96 from 500. 28-12, same decision: one top of the page for the home page and the cases (was nav-space + gutter). No 151.",
     "inset-tag-x": "role, 8 + 4 = 12 px. 28-12, same decision: the sides of a tag, one look on the whole site. No 151.",
-    "bp-wide": "breakpoint 1800. 28-12, same decision: a large monitor gets every text one step larger. No 151."
+    "bp-wide": "breakpoint 1800. 28-12, same decision: a large monitor gets every text one step larger. No 151.",
+    "inset-contact": "role, \"0.28em 0.48em 0.36em\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "inset-nav": "role, \"{space.2}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "inset-nav-action": "role, \"{space.3}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-layer-top": "role, \"5\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-nav-away": "role, \"translateY(-90px)\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-nav-item": "role, \"{space.5}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-nav-shadow": "role, \"0 2px 12px rgba(17, 17, 17, 0.06)\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-screen": "role, \"100svh\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-tap-around": "role, \"-12px -8px\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "radius-contact": "role, \"99em\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "surface-deep": "role, \"{color.bordeaux}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "text-bright": "role, \"{color.pink-500}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-coral": "role, \"{color.coral}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-coral-ink": "role, \"{color.coral-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-mint": "role, \"{color.mint}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-mint-ink": "role, \"{color.mint-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-peach": "role, \"{color.peach}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-peach-ink": "role, \"{color.peach-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-pink": "role, \"{color.pink-500}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-pink-ink": "role, \"{color.bordeaux}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-sky": "role, \"{color.sky}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "tone-sky-ink": "role, \"{color.sky-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154."
   },
   "changed": {
     "cover-d line-height": {
@@ -149,11 +161,6 @@
       "catalogue": "1.1",
       "ours": "1.2",
       "note": "the same decision as cover-d line-height. docs/catalog-vs-lab.md No 147."
-    },
-    "display-t size": {
-      "catalogue": "40px",
-      "ours": "48px",
-      "note": "13-12, decision of Kamila (answers to 4.3b, point 3): on the tablet range 630–1079 the large text has one size, 48, like the cover; the catalogue and the lab had 40 for the role «самый крупный» (quote, lead, «Continuer à explorer»). docs/catalog-vs-lab.md No 18. Primitive size 40 removed: no role takes it."
     },
     "gap-cover-title (≥1080)": {
       "catalogue": "32px",
@@ -179,21 +186,6 @@
       "catalogue": "21px",
       "ours": "1.5",
       "note": "a share of the size instead of pixels (14 × 1.5 = 21, no pixel moves): the small size changes in one place. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
-    },
-    "display-d style": {
-      "catalogue": "italic",
-      "ours": "normal",
-      "note": "Host Grotesk has no italic among its files; the role is left only to the footer (upright 400, the e-mail 700); the large phrases of a case took the role phrase, No 145. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
-    },
-    "display-t style": {
-      "catalogue": "italic",
-      "ours": "normal",
-      "note": "Host Grotesk has no italic among its files; the role is left only to the footer (upright 400, the e-mail 700); the large phrases of a case took the role phrase, No 145. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
-    },
-    "display-p style": {
-      "catalogue": "italic",
-      "ours": "normal",
-      "note": "Host Grotesk has no italic among its files; the role is left only to the footer (upright 400, the e-mail 700); the large phrases of a case took the role phrase, No 145. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144."
     },
     "radius": {
       "catalogue": "4px",
@@ -231,21 +223,6 @@
       "note": "28-12 and 29-12, decision of Kamila (one system for the home page and the cases). docs/catalog-vs-lab.md No 151."
     },
     "cover-p tracking": {
-      "catalogue": "-0.03em",
-      "ours": "-0.01em",
-      "note": "28-12 and 29-12, decision of Kamila (one system for the home page and the cases). docs/catalog-vs-lab.md No 151."
-    },
-    "display-d tracking": {
-      "catalogue": "-0.03em",
-      "ours": "-0.01em",
-      "note": "28-12 and 29-12, decision of Kamila (one system for the home page and the cases). docs/catalog-vs-lab.md No 151."
-    },
-    "display-t tracking": {
-      "catalogue": "-0.03em",
-      "ours": "-0.01em",
-      "note": "28-12 and 29-12, decision of Kamila (one system for the home page and the cases). docs/catalog-vs-lab.md No 151."
-    },
-    "display-p tracking": {
       "catalogue": "-0.03em",
       "ours": "-0.01em",
       "note": "28-12 and 29-12, decision of Kamila (one system for the home page and the cases). docs/catalog-vs-lab.md No 151."

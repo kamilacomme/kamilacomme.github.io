@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const T = JSON.parse(read('base/tokens.json'));
-const OWN = { 'home-size-name': 'the name on the first screen', 'home-leading-name': 'its line, and the line of a contact plate', 'home-size-contact': 'a contact plate: large, on a phone as wide as the e-mail allows' };
+const OWN = { 'home-size-name': 'the name on the first screen', 'home-leading-name': 'its line' };
 const errors = [];
 
 const seen = new Map();

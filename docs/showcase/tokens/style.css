@@ -27,7 +27,7 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 .row-live span { color: var(--text-default); }
 .row-sample { margin-top: var(--gap-list); }
 
-.gap-band { background: var(--action); }
+.gap-band { background: var(--text-bright); }
 .demo-photo { display: flex; align-items: center; justify-content: center; height: var(--p-space-16); background: var(--surface-panel); border-radius: var(--radius-media); }
 .demo-line { border: 0; border-top: var(--line-width) solid var(--line-subtle); margin: var(--gap-row) 0 0; }
 .t-after-num { margin-top: var(--gap-tight); }
@@ -35,7 +35,7 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 .scale, .swatches, .bps, .fonts, .radius-list { list-style: none; padding: 0; }
 .scale { margin-top: var(--gap-list); }
 .scale-item { display: flex; align-items: center; gap: var(--p-space-2); margin-top: var(--p-space-1); }
-.scale-bar { flex: none; height: var(--p-space-2); background: var(--action); }
+.scale-bar { flex: none; height: var(--p-space-2); background: var(--text-bright); }
 
 .swatches { display: flex; flex-wrap: wrap; gap: var(--grid-gutter); margin-top: var(--gap-list); }
 .swatch { display: flex; flex-direction: column; gap: var(--gap-tight); width: var(--p-space-24); }
@@ -60,10 +60,10 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 
 .bps, .fonts { margin-top: var(--gap-list); }
 .bp, .fonts li { padding-block: var(--gap-row); border-bottom: var(--line-width) solid var(--line-subtle); }
-.bp--on .t-item-title { color: var(--text-default); background: var(--action); }
+.bp--on .t-item-title { color: var(--text-default); background: var(--text-bright); }
 .bp .t-item-title { color: var(--text-muted); }
 
-.toggle { border: 0; border-radius: var(--radius-case); background: var(--action); color: var(--text-default); padding: var(--p-space-1) var(--p-space-2); cursor: pointer; }
+.toggle { border: 0; border-radius: var(--radius-case); background: var(--text-bright); color: var(--text-default); padding: var(--p-space-1) var(--p-space-2); cursor: pointer; }
 .toggle:focus-visible { outline: var(--line-width) solid var(--text-default); }
 
 /* Grid overlay: the same .kc-grid, fixed over the page. */

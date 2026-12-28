@@ -111,17 +111,17 @@ for (const [c, lang, [profile, W, H, slow]] of plan) {
       const tab = await p.evaluate(() => { const r = document.querySelector('.kc-dock-tab').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
       await mark('dock'); await tap(tab); await p.waitForTimeout(400); did('dock', await p.evaluate(() => !document.getElementById('kc-sommaire').hidden)); await mark('dock'); await tap(tab); await p.waitForTimeout(600);
       // navbar: back to the top, a tap on the pill (not on a link), then Tab into its links with the keyboard
-      await p.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); }); await p.waitForTimeout(2000);   // the navbar comes back after the scroll settles (motion-scroll-settle 1.6 s)
+      await p.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); }); await p.waitForTimeout(2000);   // the navbar comes back after the scroll settles (No 154)
       const pill = await p.evaluate(() => {   // a point of the pill that is not on a link (a link would leave the page)
-        const r = document.querySelector('.kc-nav-pill').getBoundingClientRect(), y = r.top + r.height / 2;
-        for (let x = r.left + 4; x < r.right - 4; x += 2) { const e = document.elementFromPoint(x, y); if (e && e.closest('.kc-nav-pill') && !e.closest('a')) return { x, y }; }
+        const r = document.querySelector('.kc-nav').getBoundingClientRect(), y = r.top + r.height / 2;
+        for (let x = r.left + 4; x < r.right - 4; x += 2) { const e = document.elementFromPoint(x, y); if (e && e.closest('.kc-nav') && !e.closest('a')) return { x, y }; }
         return null;
       });
       const url = p.url();
       if (pill && profile === 'computer') { await mark('navbar'); await tap(pill); await p.waitForTimeout(400); }   // on the phone Chrome moves a tap near a link onto the link (touch adjustment) and the page would leave: Tab only
       if (profile === 'phone') await p.evaluate(() => { const s = document.createElement('span'); s.tabIndex = -1; s.dataset.inpStart = ''; document.body.prepend(s); s.focus({ preventScroll: true }); });   // Tab starts from the top of the page, not from the last control touched (on the computer the tap on the pill does that)
       await mark('navbar'); await p.keyboard.press('Tab'); await p.waitForTimeout(300);
-      const inNav = await p.evaluate(() => !!document.activeElement?.closest('.kc-nav-pill'));
+      const inNav = await p.evaluate(() => !!document.activeElement?.closest('.kc-nav'));
       if (!inNav) console.log(`  navbar: the first Tab went to ${await p.evaluate(() => document.activeElement.tagName + '.' + document.activeElement.className)}`);
       await p.evaluate(() => document.querySelector('[data-inp-start]')?.remove());
       for (let k = 0; k < 2; k++) { await mark('navbar'); await p.keyboard.press('Tab'); await p.waitForTimeout(300); }

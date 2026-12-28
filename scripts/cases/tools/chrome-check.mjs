@@ -1,6 +1,6 @@
-// Navbar and dock of the case pages (step 4.3д): hide / show on scroll, dock after the first screen, number of the chapter,
-// Sommaire from 01, Esc / click outside / scroll close it, keyboard focus, jump from the Sommaire, language link with the chapter,
-// pill inside the window with 44 to tap, no transition with «reduce motion». Needs tests/runtime/server.mjs on :8000.
+// Navbar and dock of the case pages (step 4.3д; the navbar of every page since No 154): the light plate from the start, hide / show on scroll, dock after the first screen, number of the chapter,
+// Sommaire from 01, Esc / click outside / scroll close it, keyboard focus, jump from the Sommaire, «Contact» to the footer, the links to the home page,
+// language link with the chapter, the plate inside the window with 40 to tap, no transition with «reduce motion». Needs tests/runtime/server.mjs on :8000.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch({ channel: 'chrome' });
@@ -14,13 +14,18 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   const url = `http://localhost:8000/${lang === 'en' ? 'en/' : ''}cases/jane/`;
   await p.goto(url, { waitUntil: 'networkidle' });
-  const st = () => p.evaluate(() => ({ hid: document.documentElement.hasAttribute('data-nav-hidden'), navVis: getComputedStyle(document.querySelector('.kc-nav')).visibility, dock: document.querySelector('.kc-dock').hasAttribute('data-visible'), num: document.querySelector('.kc-dock-num').textContent, open: !document.querySelector('.kc-sommaire').hidden, exp: document.querySelector('.kc-dock-tab').getAttribute('aria-expanded'), active: document.activeElement.className, y: scrollY, prog: getComputedStyle(document.querySelector('.kc-dock-read')).transform }));
+  const st = () => p.evaluate(() => ({ hid: document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0, navVis: getComputedStyle(document.querySelector('.kc-nav')).visibility, dock: document.querySelector('.kc-dock').hasAttribute('data-visible'), num: document.querySelector('.kc-dock-num').textContent, open: !document.querySelector('.kc-sommaire').hidden, exp: document.querySelector('.kc-dock-tab').getAttribute('aria-expanded'), active: document.activeElement.className, y: scrollY, prog: getComputedStyle(document.querySelector('.kc-dock-read')).transform }));
   let s = await st();
+  const plate = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('.kc-nav')); return [c.backgroundColor, c.color].join(' '); });
+  ok(plate === 'rgb(255, 255, 255) rgb(34, 32, 34)', `${W}: a white page: the navbar is light from the start (${plate})`);
+  const to = await p.evaluate(() => [...document.querySelectorAll('.kc-nav a:not([data-lang])')].map((a) => a.href.replace(location.origin, '')));
+  const home = lang === 'en' ? '/en/home/' : '/home/';
+  ok(to.join() === [home, home + '#projets', home + '#apropos', url.replace('http://localhost:8000', '') + '#contact'].join(), `${W}: links of the navbar: ${to}`);
   ok(!s.hid && s.navVis === 'visible' && !s.dock, `${W}: top: nav shown, dock hidden ${JSON.stringify(s)}`);
-  await p.mouse.wheel(0, 1500); await until(p, () => document.documentElement.hasAttribute('data-nav-hidden') && document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
+  await p.mouse.wheel(0, 1500); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0 && document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
   ok(s.hid && s.dock, `${W}: after scroll down: nav hidden, dock shown ${JSON.stringify(s)}`);
-  await until(p, () => document.querySelector('.kc-nav-pill').getBoundingClientRect().bottom <= 0); s = await st(); ok(await p.evaluate(() => document.querySelector('.kc-nav-pill').getBoundingClientRect().bottom <= 0), `${W}: hidden nav is above the window`);
-  await p.mouse.wheel(0, -200); await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')); s = await st();
+  await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0); s = await st(); ok(await p.evaluate(() => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0), `${W}: hidden nav is above the window`);
+  await p.mouse.wheel(0, -200); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0); s = await st();
   ok(!s.hid, `${W}: scroll up: nav back`);
   // jump to chapter 05 by scrolling
   await p.evaluate(() => { const s = document.querySelectorAll('.kc-chapter')[5]; scrollTo(0, s.getBoundingClientRect().top + scrollY + 10); });
@@ -48,19 +53,20 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   await until(p, () => { const a = document.querySelectorAll('.kc-sommaire-link')[2], still = window.kcCheckY === scrollY; window.kcCheckY = scrollY; return still && Math.abs(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top) <= 2 && document.querySelector('.kc-dock-num').textContent === '03'; }, undefined, 5000);
   s = await st();
   const top = await p.evaluate(() => { const a = document.querySelectorAll('.kc-sommaire-link')[2]; return Math.round(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top); });
-  ok(!s.open && s.hid && Math.abs(top) <= 2 && s.num === '03', `${W}: Sommaire link jumps to 03, nav stays hidden (top ${top}, num ${s.num}, hid ${s.hid})`);
+  const clear = await p.evaluate(() => { const a = document.querySelectorAll('.kc-sommaire-link')[2]; return document.getElementById(a.hash.slice(1)).firstElementChild.getBoundingClientRect().top >= document.querySelector('.kc-nav').getBoundingClientRect().bottom; });
+  ok(!s.open && Math.abs(top) <= 2 && s.num === '03' && clear, `${W}: Sommaire link jumps to 03, the navbar does not cover its first line (top ${top}, num ${s.num}, hid ${s.hid})`);
   // the open Sommaire closes on a scroll of more than 40
   await p.click('.kc-dock-tab'); await p.waitForTimeout(200); await p.mouse.wheel(0, 120); await until(p, () => document.querySelector('.kc-sommaire').hidden); s = await st();
   ok(!s.open, `${W}: scroll closes Sommaire`);
   // nav: focus shows it
-  await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')); s = await st();
+  await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0); s = await st();
   ok(!s.hid, `${W}: focus in nav shows it`);
   // language link keeps the chapter
-  const href = await p.evaluate(() => { const a = document.querySelector('[data-nav-lang]'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); return a.getAttribute('href'); });
-  ok(/#chapter-/.test(href) && (lang === 'fr' ? /en\/cases\/jane\/#/.test(href) : /\.\.\/\.\.\/\.\.\/cases\/jane\/#/.test(href)), `${W}: language link to pair page with chapter: ${href}`);
+  const href = await p.evaluate(() => { const a = document.querySelector('[data-lang]'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); return a.getAttribute('href'); });
+  ok(/#chapter-/.test(href) && (lang === 'fr' ? /en\/cases\/jane\/#/.test(href) : /8000\/cases\/jane\/#/.test(href)), `${W}: language link to pair page with chapter: ${href}`);
   // pill inside the window, nothing overflows
-  const over = await p.evaluate(() => { const r = document.querySelector('.kc-nav-pill').getBoundingClientRect(); const kids = [...document.querySelectorAll('.kc-nav-pill a')].filter((a) => a.offsetParent).map((a) => a.getBoundingClientRect()); return r.left >= 0 && r.right <= innerWidth && kids.every((k) => k.left >= r.left - 0.5 && k.right <= r.right + 0.5 && k.height >= 44) && kids.every((k, i) => i === 0 || k.left >= kids[i - 1].right - 0.5); });
-  ok(over, `${W}: pill in the window, links inside, no overlap, tap 44`);
+  const over = await p.evaluate(() => { const r = document.querySelector('.kc-nav').getBoundingClientRect(); const kids = [...document.querySelectorAll('.kc-nav a')].filter((a) => a.offsetParent).map((a) => a.getBoundingClientRect()); return r.left >= 0 && r.right <= innerWidth && kids.every((k) => k.left >= r.left - 0.5 && k.right <= r.right + 0.5 && k.height >= 40) && kids.every((k, i) => i === 0 || k.left >= kids[i - 1].right - 0.5); });
+  ok(over, `${W}: the plate in the window, links inside, no overlap, tap 40`);
   // the dock goes once the cards «Continuer» come 80 px into the window, as in the lab (step 4.3е, No 49); back above them
   const nextTop = await p.evaluate(() => document.querySelector('[data-next]').getBoundingClientRect().top + scrollY);
   await p.evaluate((y) => scrollTo(0, y - innerHeight + 120), nextTop); await until(p, () => !document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();
@@ -75,6 +81,11 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab');
   const ring = await p.evaluate(() => { const a = document.activeElement, c = getComputedStyle(a); return `${a.className} ${c.outlineStyle} ${c.outlineWidth} ${c.outlineOffset} ${c.outlineColor}`; });
   ok(/kc-next-card solid 2px 2px rgb\(34, 32, 34\)/.test(ring), `${W}: focus ring on a card: ${ring}`);
+  // «Contact» leads to the footer of this page, the contacts are seen
+  await p.evaluate(() => scrollTo(0, 0)); await until(p, () => scrollY === 0 && document.querySelector('.kc-nav').getBoundingClientRect().top > 0);
+  await p.click('.kc-nav-contact');
+  const seen = await until(p, () => { const f = document.querySelector('.kc-footer').getBoundingClientRect(); return Math.abs(f.bottom - innerHeight) < 3 && [...document.querySelectorAll('.kc-contact')].every((e) => { const r = e.getBoundingClientRect(); return getComputedStyle(e).opacity === '1' && r.top > 0 && r.bottom < innerHeight; }); }, undefined, 9000);
+  ok(seen, `${W}: «Contact» does not lead to the contacts of the footer`);
   ok(!errs.length, `${W}: page errors ${errs.join('|')}`);
   await ctx.close();
 }

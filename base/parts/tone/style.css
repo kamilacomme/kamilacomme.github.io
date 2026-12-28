@@ -1,0 +1,6 @@
+/* A pair of the palette: background and the text on it. The data names it by one word (field color): folders of «À propos», plates of the contacts. */
+.kc-tone-peach { background: var(--tone-peach); color: var(--tone-peach-ink); }
+.kc-tone-sky { background: var(--tone-sky); color: var(--tone-sky-ink); }
+.kc-tone-coral { background: var(--tone-coral); color: var(--tone-coral-ink); }
+.kc-tone-mint { background: var(--tone-mint); color: var(--tone-mint-ink); }
+.kc-tone-pink { background: var(--tone-pink); color: var(--tone-pink-ink); }

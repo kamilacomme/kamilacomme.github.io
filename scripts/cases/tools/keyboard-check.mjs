@@ -14,7 +14,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 // An explicit wait for a state of the page instead of a fixed pause (step 4.8b, decision of Kamila 20-12): under load the scroll
 // event can reach the page later than 300 ms. Waits at most 2 s; past it the check goes on and its own assertion reports the state.
 const until = (p, fn, arg, ms = 2000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 'raf' }).then(() => true, () => false);
-const navHidden = () => document.documentElement.hasAttribute('data-nav-hidden');
+const navHidden = () => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0;
 for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, reducedMotion: 'reduce' })).newPage();
   step = `${W} ${lang}: open the page`;
@@ -30,7 +30,7 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
       const ring = a.classList.contains('kc-compare-range') ? getComputedStyle(a.closest('.kc-compare').querySelector('.kc-compare-handle')) : c;
       const label = (a.getAttribute('aria-label') || a.textContent || a.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
       const dock = a.closest('.kc-dock');
-      return { cls: a.className.baseVal ?? a.className, tag: a.tagName, label, shown: dock ? getComputedStyle(dock).opacity === '1' : true, ring: `${ring.outlineStyle} ${ring.outlineWidth}`, visible: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight, y: r.top + scrollY, navHidden: document.documentElement.hasAttribute('data-nav-hidden'), inNav: !!a.closest('.kc-nav') };
+      return { cls: a.className.baseVal ?? a.className, tag: a.tagName, label, shown: dock ? getComputedStyle(dock).opacity === '1' : true, ring: `${ring.outlineStyle} ${ring.outlineWidth}`, visible: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight, y: r.top + scrollY, navHidden: document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0, inNav: !!a.closest('.kc-nav') };
     });
     if (!s) break;
     if (stops.length && stops[0].cls === s.cls && stops[0].label === s.label && stops.length > 3) break;   // wrapped round
@@ -41,6 +41,7 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   ok(stops.length >= 8, `${W}: page has Tab stops`);
   ok(stops[0].inNav, `${W}: the first Tab stop is the navbar, as in the lab (first: ${stops[0].cls})`);
   ok(stops.every((s) => s.ring === 'solid 2px'), `${W}: every stop has the ring 2 px solid: ${stops.filter((s) => s.ring !== 'solid 2px').map((s) => s.cls).join(', ')}`);
+  ok(stops.filter((s) => /kc-contact/.test(s.cls)).length === 4, `${W}: Tab reaches the four contacts of the footer`);
   ok(stops.every((s) => s.visible), `${W}: every stop is on the screen when focused: ${stops.filter((s) => !s.visible).map((s) => s.cls).join(', ')}`);
   ok(stops.filter((s) => s.inNav).every((s) => !s.navHidden), `${W}: nav shown when Tab reaches it`);
   // dock (No 60): its tab is a Tab stop right after the navbar, and the dock shows when the tab has the focus
@@ -54,15 +55,15 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [390, 844, 'en']]) {
   // nav comes back by Tab after scrolling down (Shift+Tab from the first stop of the page goes to the nav)
   // (step 4.8b) the navbar is first hidden by a scroll down, then a link of it that is on the screen gets the focus; before, at 390
   // the first link of the navbar is not shown, its focus did nothing, and the item passed only by the scroll up from the end of the page
-  await p.evaluate(() => scrollTo(0, innerHeight * 4)); await until(p, (y) => Math.abs(scrollY - y) < 2 && !document.documentElement.hasAttribute('data-nav-hidden'), await p.evaluate(() => innerHeight * 4));
+  await p.evaluate(() => scrollTo(0, innerHeight * 4)); await until(p, (y) => Math.abs(scrollY - y) < 2 && document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0, await p.evaluate(() => innerHeight * 4));
   await p.evaluate(() => scrollBy(0, 400));
   ok(await until(p, navHidden), `${W}: the navbar hides on a scroll down (before the focus)`);
   await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus());
-  ok(await until(p, () => !document.documentElement.hasAttribute('data-nav-hidden')), `${W}: nav comes back when a link in it gets the focus`);
+  ok(await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0), `${W}: nav comes back when a link in it gets the focus`);
   // the navbar stays while a link in it has the keyboard focus, even when the page scrolls after it (step 4.4б: the scroll event
   // that came after the focus hid it; found as the one red run of 4.3ж)
   step = `${W} ${lang}: navbar stays with the focus while the page scrolls`;
-  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await until(p, () => scrollY === 0 && !document.documentElement.hasAttribute('data-nav-hidden') && !document.querySelector('.kc-dock').hasAttribute('data-visible'));
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); }); await until(p, () => scrollY === 0 && document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0 && !document.querySelector('.kc-dock').hasAttribute('data-visible'));
   await p.keyboard.press('Tab');
   // (step 4.8b) the scroll counts as handled when the dock has come (the same scroll event shows it), not after 300 ms
   const inNav = await p.evaluate(() => { const inNav = !!document.activeElement.closest('.kc-nav'); scrollTo(0, innerHeight * 3); return inNav; });

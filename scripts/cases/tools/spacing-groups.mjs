@@ -69,10 +69,10 @@ const PLACES = [
   ['inner', 'рядом в строке: подпись ↔ «+», заголовок окна ↔ крестик, название ↔ значение, референс ↔ референс', 'gap-title', '.kc-anatomy-row'],
   ['inner', 'рядом в строке: подпись ↔ «+», заголовок окна ↔ крестик, название ↔ значение, референс ↔ референс', 'gap-title', '.kc-refs', 'gap'],   // row-gap and column-gap: references in a row
 
-  // footer of every page (22-12, No 134)
-  ['edge', 'футер: навбар 72 → фраза; последняя строка → край', 'gap-cover-tags', '.kc-footer-page'],
-  ['edge', 'футер: последняя строка → край', 'gap-list', '.kc-footer-page', 'padding'],
-  ['edge', 'футер: край окна слева и справа', 'inset-dock', '.kc-footer-page'],
+  // footer of every page (28-12, No 154)
+  ['edge', 'футер: верх → фраза', 'gap-block', '.kc-footer'],
+  ['edge', 'футер: край окна слева и справа', 'grid-margin', '.kc-footer > *'],
+  ['element', 'плашка контакта: поля', 'inset-contact', '.kc-contact'],
   ['rhythm', 'заголовок → текст', 'gap-title', '*'],
   // inner: inside a block
   // Kamila 15-12, decision (1) on 3б: below 500 each cell of the pair of tall videos is a block with its own subheading,

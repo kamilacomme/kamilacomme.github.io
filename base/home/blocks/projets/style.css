@@ -5,7 +5,7 @@
 .b-projets .shot, .b-projets .shot :is(img, video) { position: absolute; inset: 0; width: var(--media-fill); height: var(--media-fill); object-fit: cover; }
 .b-projets .shot { overflow: hidden; }
 .b-projets .shot:not(.on) video { opacity: 0; }
-.b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-home-ease); }
+.b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-ease-soft); }
 .b-projets .tags { position: absolute; top: var(--inset-plate); inset-inline: var(--inset-plate); }   /* one line: base/parts/tag */
 .b-projets .legende { display: grid; gap: var(--gap-tight); }
 .b-projets .legende > :not(.moyen) { color: var(--text-muted); }

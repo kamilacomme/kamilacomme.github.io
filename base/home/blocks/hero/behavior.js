@@ -1,7 +1,7 @@
 /* FIRST SCREEN: six liquid drops, all of them windows into one film of the projects. They stick together and part. Carried over from the mock
    as it is (home/blocks/hero/block.js, cd98613). The drop takes the middle row of the block (.goutte) on every screen: change a distance in the
    tokens and it stands right by itself; there are no coordinates for a phone or a tablet. Without WebGL the texts stay. */
-kcHome.block('.b-hero', (root, T) => {
+kcPage.block('.b-hero', (root, T) => {
   // WHERE THE DROPS ARE: [sideways, up and down, size] from the middle, in shares of the place; the first is the large one
   const PLACES = [[0, -.02, .41], [-.38, 0, .165], [.38, -.04, .165], [-.52, -.13, .065], [.52, -.13, .065], [-.13, -.4, .08]], ZOOM = 2;      // ZOOM: how large the film is seen through a drop
   // GAMES WITH THE CURSOR, mouse only: STICK how far a drop stretches (in radii, then it tears off), CUT how sharp a stroke knocks off a spray (screens per second)

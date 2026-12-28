@@ -1,7 +1,7 @@
 /* PROJECTS. The mask opens a row from left to right, after the scroll, both ways.
    Videos: one plays at a time, in a relay through the cards that are seen. The card under the mouse comes first; with one card in a row
    the one nearest to the middle of the screen plays. */
-kcHome.block('.b-projets', (root, T) => {
+kcPage.block('.b-projets', (root, T) => {
   const cards = [...root.querySelectorAll('.card')], pics = cards.map((c) => c.querySelector('.pic')), shots = cards.map((c) => c.querySelector('.shot')), bouton = root.querySelector('.pause'); let rangs = [];
   const tour = shots.map((s) => Number(s.querySelector('video').dataset.turn || 4) * 1000);      // the turn of one video
   const mesure = () => { rangs = []; const o = root.getBoundingClientRect().top; pics.forEach((p, i) => { const y = p.getBoundingClientRect().top - o, r = rangs.at(-1); if (r && Math.abs(r.y - y) < 4) r.c.push(i); else rangs.push({ y, c: [i], h: p.offsetHeight }); }); };

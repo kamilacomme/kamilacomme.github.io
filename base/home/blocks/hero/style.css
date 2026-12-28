@@ -5,7 +5,7 @@
   grid-template-rows: var(--home-hero-grid);
   row-gap: var(--gap-list);
   justify-items: center;
-  height: var(--home-screen);
+  height: var(--media-screen);
   overflow: hidden;
   padding: var(--home-top) var(--grid-margin) var(--gap-list);
   text-align: center;
@@ -15,7 +15,7 @@
 .b-hero .titre { z-index: var(--home-layer-text); display: grid; gap: var(--gap-title); justify-items: inherit; }
 .b-hero .role { overflow-y: clip; white-space: nowrap; }
 .b-hero .role span { display: block; }
-.b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
+.b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-ease-soft); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
 .b-hero .goutte { position: relative; width: var(--media-fill); }
 .b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); text-wrap: balance; }

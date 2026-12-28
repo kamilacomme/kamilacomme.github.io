@@ -45,6 +45,7 @@ const decl = new Map();        // name → { base: raw, <screen>: raw }
   for (const m of root[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) decl.set(m[1], { base: m[2].trim() });
   for (const m of stripped.matchAll(/@media\s*([^{]+)\{\s*:root\s*\{([\s\S]*?)\}\s*\}/g)) {
     const query = m[1].trim();
+    if (/reduced-motion/.test(query)) { for (const d of m[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) decl.get(d[1]).calm = d[2].trim(); continue; }   // not a screen: named after the steps
     const min = /min-width:\s*(\d+)px/.exec(query)?.[1];
     const touch = /pointer:\s*coarse/.test(query);
     const key = touch ? 'touch' : 'w' + min;
@@ -96,7 +97,7 @@ for (let pass = 0; pass < 4; pass++) for (const [n, d] of decl) for (const raw o
 // ---------- 1. generated parts of DESIGN.md ----------
 const SHOW = ['base', 'w500', 'w630', 'w740', 'w1000', 'w1080', 'w1800', 'touch'];
 const short = (v) => v.replace(/^calc\((.*)\)$/, 'calc($1)');
-const stepText = (name) => steps(name).map((s, i) => (i === 0 ? short(s.v) : `${short(s.v)} from ${s.label === '1080–1366 touch' ? '1080–1366 on touch' : s.label.slice(1)}`)).join(' · ');
+const stepText = (name) => steps(name).map((s, i) => (i === 0 ? short(s.v) : `${short(s.v)} from ${s.label === '1080–1366 touch' ? '1080–1366 on touch' : s.label.slice(1)}`)).join(' · ') + (decl.get(name).calm ? ` · «reduce motion»: ${decl.get(name).calm}` : '');
 const primOf = (name) => { const m = /^var\((--p-[\w-]+)\)$/.exec(decl.get(name).base); return m ? m[1].slice(4) : ''; };
 const md = (s) => String(s).replace(/\|/g, '\\|');
 const where = (n) => [...(usedIn.get(n) || [])].map((w) => w.replace(/^blocks\//, '')).sort().join(', ') || '—';
@@ -151,7 +152,7 @@ const gen = {};
   gen.scale = table(['step', 'value', 'roles that take it'], sp.map((p) => [`\`space.${p.slice('--p-space-'.length)}\``, decl.get(p).base, pxRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`))).map((r) => `\`${r.slice(2)}\``).join(', ') || '—']));
   const group = (prefixes) => ROLES.filter((r) => prefixes.some((x) => r.startsWith(x)));
   const rowsOf = (list) => list.map((r) => [`\`${r.slice(2)}\``, stepText(r), where(r)]);
-  gen.space = table(['role', 'value (from the narrow screen to the wide one)', 'where used'], rowsOf(group(['--gap-', '--inset-', '--nav-space', '--nav-top', '--page-top'])));
+  gen.space = table(['role', 'value (from the narrow screen to the wide one)', 'where used'], rowsOf(group(['--gap-', '--inset-', '--page-top'])));
   gen.grid = table(['role', 'value', 'where used'], rowsOf(group(['--grid-'])));
   gen.media = table(['role', 'value', 'where used'], rowsOf(group(['--media-'])));
   gen.lines = table(['role', 'value', 'where used'], rowsOf(group(['--line-width', '--line-indicator-width', '--radius-', '--focus-width', '--focus-offset'])));
@@ -187,7 +188,7 @@ const gen = {};
 }
 // front matter: the roles as the design tools read them (DESIGN.md format), from tokens.css
 {
-  const y = ['---', 'name: Kamila Comme — case pages, new base', 'description: A neutral frame with one soft pink action; the work on the page carries the colour. Generated from base/tokens.css (node scripts/cases/tools/docs-check.mjs --write).', 'colors:'];
+  const y = ['---', 'name: Kamila Comme — case pages, new base', 'description: A neutral frame, one navbar and one bordeaux footer on every page; the work on the page carries the colour. Generated from base/tokens.css (node scripts/cases/tools/docs-check.mjs --write).', 'colors:'];
   for (const r of ROLES.filter((r) => /^var\(--p-color-/.test(decl.get(r).base))) y.push(`  ${r.slice(2)}: "${valueAt(r, 'base')}"`);
   y.push('typography:');
   for (const r of Object.keys(tokensJson.role.type)) {

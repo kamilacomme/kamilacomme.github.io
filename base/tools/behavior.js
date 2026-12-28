@@ -1,12 +1,13 @@
-/* The new home page (28-12, No 148): tools shared by its blocks, carried over from the mock (home/base/core.js, cd98613).
+/* Tools shared by the navbar, the footer (every page) and the blocks of the home page (28-12, No 148, 154), from the mock (home/base/core.js, cd98613).
    The page is whole without this file: every text is in the HTML, the scripts only bring it to life.
-   kcHome.block('<selector>', function (root, T) { … }): starts a block once its fonts and styles are there; a block knows nothing of the others,
+   kcPage.block('<selector>', function (root, T) { … }): starts a block once its fonts and styles are there; a block knows nothing of the others,
    and a failure of one does not stop the rest. Durations are tokens, read when used. */
-window.kcHome = (() => {
+window.kcPage = (() => {
   const T = {
     calm: matchMedia('(prefers-reduced-motion:reduce)').matches,
     fine: matchMedia('(hover:hover) and (pointer:fine)').matches,      // there is a mouse: only then the games with the cursor
     ms: (name) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return parseFloat(v) * (/ms$/.test(v) ? 1 : 1000); },
+    px: (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)),
     clamp: (x) => Math.max(0, Math.min(1, x)),
     ease: (x) => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2,
     aller(y) { scrollTo({ top: y, behavior: this.calm ? 'auto' : 'smooth' }); },

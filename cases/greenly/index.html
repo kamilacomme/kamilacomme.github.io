@@ -17,14 +17,10 @@
 <script src="script.js" defer></script>
 </head>
 <body>
-<header class="kc-nav" data-nav>
-<nav class="kc-nav-grid kc-grid" aria-label="Navigation principale">
-<div class="kc-nav-pill">
-<div class="kc-nav-start"><a class="kc-nav-link" href="/#projets">Projets</a></div>
-<a class="kc-nav-logo" href="/" aria-label="Kamila Comme — retour à l’accueil"><span class="kc-nav-logo-text" aria-hidden="true">Kamila Comme<span class="kc-nav-logo-mark">®</span></span></a>
-<div class="kc-nav-end"><a class="kc-nav-link" href="../../en/cases/greenly/" lang="en" hreflang="en" aria-label="EN — Switch to English" data-nav-lang>EN</a><a class="kc-nav-hire" href="mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F" aria-label="Me recruter — m’écrire à comme.kamila@gmail.com"><span>Me recruter</span></a></div>
-</div>
-</nav>
+<header class="kc-nav kc-nav--plate" data-plate>
+<a class="kc-nav-name" href="../../home/">Kamila Comme</a>
+<nav class="kc-nav-sections" aria-label="Navigation principale"><a href="../../home/#projets">Projets</a><a href="../../home/#apropos">À propos</a></nav>
+<div class="kc-nav-end"><a href="../../en/cases/greenly/" lang="en" hreflang="en" aria-label="EN, English version" data-lang>EN</a><a class="kc-nav-contact" href="#contact">Contact</a></div>
 </header>
 <div class="kc-dock" data-dock data-tab-label="Sommaire, chapitre">
 <span class="kc-dock-line" aria-hidden="true"><span class="kc-dock-read"></span></span>
@@ -196,20 +192,15 @@ Avant de livrer, liste : texte coupé, éléments qui débordent, graphiques à
 </section>
 </main>
 <footer class="kc-footer" id="contact">
-<div class="kc-footer-curtain" data-curtain="../../media/footer/curtain-cloth.js" data-texture="../../media/footer/footer-curtain.webp" aria-hidden="true"></div>
-<div class="kc-footer-page">
-<p class="kc-footer-lead">Un CDI ? Écrivez-moi. <a class="kc-footer-mail" href="mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F" aria-label="M’écrire à comme.kamila@gmail.com">comme.kamila<wbr>@gmail.com</a></p>
-<div class="kc-footer-end">
-<ul class="kc-footer-contacts">
-<li><a class="kc-footer-tel" href="tel:+33745670383">+33 (0) 7 45 67 03 83</a></li>
-<li>Paris, France</li>
-</ul>
-<ul class="kc-footer-legal">
-<li><button type="button" class="kc-footer-link" data-drawer="mentions-legales" aria-haspopup="dialog">Mentions légales</button></li>
-<li><button type="button" class="kc-footer-link" data-drawer="politique-de-confidentialite" aria-haspopup="dialog">Politique de confidentialité</button></li>
-</ul>
+<h2 class="kc-footer-phrase"><span>Le site s’arrête ici.</span><span class="kc-footer-accent">On commence quand ?</span></h2>
+<div class="kc-contacts" data-engine="../../media/footer/matter.js">
+<a class="kc-contact kc-tone-sky" data-id="in" href="https://www.linkedin.com/in/commekamila/" draggable="false" target="_blank" rel="noopener">LinkedIn</a>
+<a class="kc-contact kc-tone-pink" data-id="mail" href="mailto:comme.kamila@gmail.com" draggable="false">comme.kamila@gmail.com</a>
+<a class="kc-contact kc-tone-peach" data-id="cv" href="https://www.linkedin.com/in/commekamila/" draggable="false" target="_blank" rel="noopener">CV</a>
+<a class="kc-contact kc-tone-mint" data-id="tel" href="tel:+33745670383" draggable="false">+33 7 45 67 03 83</a>
 </div>
-</div>
+<div class="kc-footer-end"><button type="button" data-drawer="mentions-legales" aria-haspopup="dialog">Mentions légales</button><button type="button" data-drawer="politique-de-confidentialite" aria-haspopup="dialog">Politique de confidentialité</button><a href="#top" class="kc-footer-top">Haut de page</a></div>
+</footer>
 <dialog class="kc-drawer" id="mentions-legales" aria-labelledby="mentions-legales-title">
 <div class="kc-drawer-head"><h2 class="kc-drawer-title" id="mentions-legales-title">Mentions légales</h2><button type="button" class="kc-drawer-close" aria-label="Fermer"><span aria-hidden="true">✕</span></button></div>
 <div class="kc-drawer-body">
@@ -281,6 +272,5 @@ Avant de livrer, liste : texte coupé, éléments qui débordent, graphiques à
 </div>
 </div>
 </dialog>
-</footer>
 </body>
 </html>

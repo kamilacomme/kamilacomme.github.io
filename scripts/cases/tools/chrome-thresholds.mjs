@@ -2,7 +2,7 @@
 // Thresholds and sizes of the navbar and the dock (step 4.7в, numbers of the navbar and the dock to tokens, No 127): a picture of how
 // they behave, to compare before and after a change that must not change the look. Jane, Greenly, Motion, FR and EN, 393 × 852,
 // 768 × 1024, 1440 × 900, on the local server :8000. For each page it records, on both sides of every threshold:
-//   navbar: a scroll down of 3 and of 5 px (hides from more than 4), up of 3 and of 5 px (comes back from more than 4), the top (shown at 8 or less);
+//   navbar: a scroll down of 5 and of 7 px (hides from more than 6), up of 5 and of 7 px (comes back from more than 6), the top (shown at 120 or less);
 //   dock: shown past 45 % of the window (just under and just over), hidden once the cards «Continuer» are 80 px into the window (78 and 82);
 //   the chapter number of the tab: a chapter is current once its top is at 200 px or above (202 and 198);
 //   the Sommaire closes after a scroll of more than 40 px (38 and 42);
@@ -28,17 +28,17 @@ for (const c of cases) for (const lang of langs) for (const [w, h] of sizes) {
   const p = await ctx.newPage(); p.setDefaultTimeout(STEP);
   await p.goto(`http://localhost:8000/${lang === 'en' ? 'en/' : ''}cases/${c}/`, { waitUntil: 'load' });
   const to = async (y) => { await p.evaluate((y) => scrollTo(0, y), y); await settle(p); };
-  const hidden = () => p.evaluate(() => document.documentElement.hasAttribute('data-nav-hidden'));
+  const hidden = () => p.evaluate(() => document.querySelector('.kc-nav').classList.contains('kc-nav--away'));
   const dockOn = () => p.evaluate(() => document.querySelector('.kc-dock').hasAttribute('data-visible'));
   const r = {};
   // navbar
   await to(600); await to(500); r.navTop500Up = await hidden();               // after going up: shown
-  await to(503); r.navDown3 = await hidden();
-  await to(500); await to(505); r.navDown5 = await hidden();
-  await to(502); r.navUp3 = await hidden();
-  await to(500); r.navUp5 = await hidden();
-  await to(600); await to(700); await to(9); r.navAt9 = await hidden();
-  await to(700); await to(800); await to(8); r.navAt8 = await hidden();
+  await to(505); r.navDown5 = await hidden();
+  await to(500); await to(507); r.navDown7 = await hidden();
+  await to(502); r.navUp5 = await hidden();
+  await to(500); r.navUp7 = await hidden();
+  await to(600); await to(700); await to(121); r.navAt121 = await hidden();
+  await to(700); await to(800); await to(120); r.navAt120 = await hidden();
   // dock: 45 % of the window
   const vh = await p.evaluate(() => innerHeight);
   await to(Math.floor(vh * 0.45) - 1); r.dockUnder45 = await dockOn();
@@ -61,7 +61,7 @@ for (const c of cases) for (const lang of langs) for (const [w, h] of sizes) {
   await to(y0 + 42); r.sommaireAfter42 = await p.evaluate(() => !document.querySelector('.kc-sommaire').hidden);
   // sizes: the pill at the top
   await to(0);
-  r.pill = await p.evaluate(() => { const x = document.querySelector('.kc-nav-pill').getBoundingClientRect(); return [x.left, x.top, x.width, x.height].map((v) => Math.round(v * 10) / 10); });
+  r.pill = await p.evaluate(() => { const x = document.querySelector('.kc-nav').getBoundingClientRect(); return [x.left, x.top, x.width, x.height].map((v) => Math.round(v * 10) / 10); });
   Object.assign(r, sz);
   res[key] = r;
   await ctx.close(); done++;

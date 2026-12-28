@@ -65,7 +65,6 @@ const site = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/sit
 const footer = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/footer.json', import.meta.url), 'utf8'));
 const typeSamples = {
   large: `<p class="t-large" lang="fr">${fr(hero.title)}<br><span class="t-large-accent">${fr(hero.titleLine2)}</span></p><p class="t-large t-large--quote" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-large t-large--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
-  display: `<p class="t-display" lang="fr">${fr(footer.lead.fr)}</p>`,
   medium: `<p class="t-medium" lang="fr">${fr(chapter2.title)}</p><p class="t-medium t-medium--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`,
   subheading: `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`,
   'cover-desc': `<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`,
@@ -73,14 +72,12 @@ const typeSamples = {
   'item-title': `<p class="t-item-title" lang="fr">${fr(principle.title)}</p><p class="t-item-title" lang="fr">${bars.bars.map((b) => fr(b.value)).join(' &nbsp;·&nbsp; ')}</p>`,
   small: `<p class="t-small" lang="fr">02 &nbsp;·&nbsp; ${episodes.map((e) => fr(e.title)).join(' &nbsp;·&nbsp; ')}</p><p class="t-small" lang="fr">${hero.tags.map((x) => fr(x)).join(' &nbsp; ')}</p><p class="t-small" lang="fr">${fr(rowCaption)}</p>`,
   code: `<pre class="t-code" lang="fr">${esc(code.code)}</pre>`,
-  logo: `<p class="t-logo">Kamila Comme<sup class="t-logo-mark">®</sup></p>`,
-  'logo-mark': `<p class="t-logo-mark">®</p>`,
-  'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr}</p>`,
+  contact: `<p class="t-contact">${esc(footer.contacts[0].text)}</p>`,
 };
 const roleName = {
-  large: 'Крупный текст', display: 'Фраза старого футера', medium: 'Средний текст', subheading: 'Подзаголовок', 'cover-desc': 'Описание обложки',
+  large: 'Крупный текст', medium: 'Средний текст', subheading: 'Подзаголовок', 'cover-desc': 'Описание обложки',
   body: 'Текст', 'item-title': 'Название пункта', small: 'Служебный текст', code: 'Код',
-  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка старого навбара',
+  contact: 'Плашка контакта',
 };
 const typeRows = Object.entries(T.role.type).map(([k, t]) => {
   if (!typeSamples[k]) throw new Error(`no sample for type role ${k}`);
@@ -102,7 +99,6 @@ const gapDemo = {
   'gap-block': [`<p class="t-body" lang="fr">${fr(chapterIntro.text)}</p>`, `<div class="demo-photo"><span class="t-small">фото</span></div>`],
   'gap-section': [`<div class="demo-photo"><span class="t-small">фото</span></div>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
   'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-small">02</p><p class="t-medium t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
-  'nav-space': [`<div class="demo-photo"><span class="t-small">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-large" lang="fr">${fr(hero.title)}</p>`],
   'gap-tight': [`<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`, `<p class="t-body" lang="fr">${fr(track.stages[0].text)}</p>`],
   'gap-track': [`<div class="demo-photo"><span class="t-small">точка трека</span></div>`, `<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`],
   'inset-panel': [`<div class="demo-photo"><span class="t-small">край серой плашки или окна</span></div>`, `<p class="t-medium t-medium--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`],
@@ -111,14 +107,12 @@ const gapDemo = {
   'gap-stack': [`<p class="t-body" lang="fr">${fr(episodes[0].problem)}</p>`, `<div class="demo-photo"><span class="t-small">кадры «до / после»</span></div>`],
   'inset-plate': [`<div class="demo-photo"><span class="t-small">край фото</span></div>`, `<p class="t-small" lang="fr">${fr(anatomy.plate)}</p>`],
   'inset-drawer-y': [`<div class="demo-photo"><span class="t-small">верх окна «Prompt»</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
-  'nav-top': [`<div class="demo-photo"><span class="t-small">верх окна</span></div>`, `<p class="t-logo">Kamila Comme</p>`],
-  'inset-pill-x': [`<div class="demo-photo"><span class="t-small">край пилюли навбара (слева и справа)</span></div>`, `<p class="t-small">${site.nav.projects.fr}</p>`],
-  'inset-nav-x': [`<div class="demo-photo"><span class="t-small">край окна (телефон)</span></div>`, `<p class="t-small">пилюля навбара</p>`],
-  'gap-nav': [`<p class="t-small">${site.nav.projects.fr}</p>`, `<p class="t-logo">Kamila Comme</p>`],
-  'inset-control': [`<div class="demo-photo"><span class="t-small">край ссылки «EN» или язычка дока</span></div>`, `<p class="t-small">${site.nav.lang.fr}</p>`],
-  'inset-action': [`<div class="demo-photo"><span class="t-small">край розовой кнопки</span></div>`, `<p class="t-ui-nav">${site.nav.hire.fr}</p>`],
-  'inset-dock': [`<div class="demo-photo"><span class="t-small">левый край окна</span></div>`, `<p class="t-ui-nav">03 ▴</p>`],
-  'gap-dock-tab': [`<p class="t-ui-nav">03</p>`, `<p class="t-ui-nav">▴</p>`],
+  'inset-control': [`<div class="demo-photo"><span class="t-small">край язычка дока</span></div>`, `<p class="t-small">03 ▴</p>`],
+  'inset-nav': [`<div class="demo-photo"><span class="t-small">край ссылки навбара</span></div>`, `<p class="t-small">${site.nav.lang.fr}</p>`],
+  'inset-nav-action': [`<div class="demo-photo"><span class="t-small">край кнопки «Contact»</span></div>`, `<p class="t-small">${site.nav.contact.fr}</p>`],
+  'inset-contact': [`<div class="demo-photo"><span class="t-small">поля плашки контакта, в долях её текста</span></div>`, `<p class="t-contact">${esc(footer.contacts[0].text)}</p>`],
+  'inset-dock': [`<div class="demo-photo"><span class="t-small">левый край окна</span></div>`, `<p class="t-small">03 ▴</p>`],
+  'gap-dock-tab': [`<p class="t-small">03</p>`, `<p class="t-small">▴</p>`],
   'inset-sommaire': [`<div class="demo-photo"><span class="t-small">край Sommaire</span></div>`, `<p class="t-small">${site.dock.title.fr}</p>`],
   'inset-sommaire-end': [`<p class="t-small">${site.dock.title.fr}</p>`, `<p class="t-small">01 &nbsp; ${fr(chapter2.title)}</p>`],
   'page-top': [`<div class="demo-photo"><span class="t-small">верх окна, здесь навбар</span></div>`, `<p class="t-large" lang="fr">${fr(hero.title)}</p>`],

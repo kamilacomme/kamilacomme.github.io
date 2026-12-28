@@ -1,28 +1,45 @@
 {
-  "lead": {
-    "fr": "Un CDI ? Écrivez-moi.",
-    "en": "A full-time opportunity? Let's talk."
-  },
-  "email": "comme.kamila@gmail.com",
-  "emailHref": {
-    "fr": "mailto:comme.kamila@gmail.com?subject=Un%20CDI%20chez%20nous%20%3F",
-    "en": "mailto:comme.kamila@gmail.com?subject=A%20permanent%20role%20with%20us%3F"
-  },
-  "emailLabel": {
-    "fr": "M’écrire à comme.kamila@gmail.com",
-    "en": "Email me at comme.kamila@gmail.com"
-  },
-  "contacts": [
+  "_note": "The footer of every page (base/footer/). contacts: one record = one plate that falls; color: a pair of the palette. phrase: the second line in italic. The CV leads to LinkedIn for now (Kamila 27-12). legal: the texts of the side windows (base/legal/).",
+  "phrase": [
     {
-      "fr": "+33 (0) 7 45 67 03 83",
-      "en": "+33 (0) 7 45 67 03 83",
-      "href": "tel:+33745670383"
+      "fr": "Le site s’arrête ici.",
+      "en": "The site ends here."
     },
     {
-      "fr": "Paris, France",
-      "en": "Paris, France"
+      "fr": "On commence quand ?",
+      "en": "When do we start?"
     }
   ],
+  "contacts": [
+    {
+      "id": "in",
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com/in/commekamila/",
+      "color": "sky"
+    },
+    {
+      "id": "mail",
+      "text": "comme.kamila@gmail.com",
+      "href": "mailto:comme.kamila@gmail.com",
+      "color": "pink"
+    },
+    {
+      "id": "cv",
+      "text": "CV",
+      "href": "https://www.linkedin.com/in/commekamila/",
+      "color": "peach"
+    },
+    {
+      "id": "tel",
+      "text": "+33 7 45 67 03 83",
+      "href": "tel:+33745670383",
+      "color": "mint"
+    }
+  ],
+  "top": {
+    "fr": "Haut de page",
+    "en": "Back to top"
+  },
   "close": {
     "fr": "Fermer",
     "en": "Close"

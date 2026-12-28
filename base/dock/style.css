@@ -1,82 +1,9 @@
-/* Navbar and dock (step 4.3д, lab a74be87 «navbar and dock 6» measured 14-12; docs/catalog-vs-lab.md No 41).
-   One shared part of every case page: the design changes here only.
-   Navbar: fixed at the top, nav-top (16) below the edge; the pill on the grid (grid-nav): the whole grid below 740,
-   10 columns on 740–1079, 8 from 1080; below 630 a little wider than the grid (8 each side) and without «Projets».
-   Hidden (html[data-nav-hidden]) it moves up by its height in 240 ms.
-   Dock: a bar at the bottom of the window (the indicator thickness, 3 px since step 4.5, Kamila 14-12; grey, the read part black) and a dark tab on the margin of the page
-   with the number of the chapter; the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
+/* Dock of a case (step 4.3д, lab a74be87 «navbar and dock 6» measured 14-12; docs/catalog-vs-lab.md No 41): a bar at the bottom of the window
+   (the indicator thickness, 3 px; grey, the read part black) and a dark tab on the margin of the page with the number of the chapter;
+   the Sommaire opens above the tab. Shown after the first screen (behavior.js). */
 
 html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommaire-end) + var(--line-indicator-width)); }
 
-/* ---- navbar ---- */
-.kc-nav {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: var(--media-layer);   /* first in the markup (No 59): above the page by the layer of the base */
-  padding-block-start: var(--nav-top);
-  pointer-events: none;
-  transition: translate var(--motion-state) var(--motion-ease);
-}
-/* hidden: above the window, but a link that gets the focus (Tab) brings it back (lab: visibility hidden, so Tab skipped it; No 41) */
-html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
-.kc-nav-grid { inline-size: auto; margin-inline: var(--inset-nav-x); }   /* below 630: 8 wider than the grid each side */
-.kc-nav-pill {
-  grid-column: var(--grid-nav);
-  display: grid;
-  grid-template-columns: var(--grid-nav-pill);
-  align-items: center;
-  column-gap: var(--gap-nav);
-  padding: var(--gap-inner) var(--inset-pill-x);
-  border-radius: var(--radius-case);
-  background: var(--nav-pill-light);
-  color: var(--text-default);
-  pointer-events: auto;
-}
-.kc-nav a { color: inherit; text-decoration: none; white-space: nowrap; }
-.kc-nav-start { display: none; justify-self: start; }
-.kc-nav-end { display: flex; align-items: center; justify-self: end; gap: var(--gap-inner); }
-.kc-nav-link {
-  display: inline-flex;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  min-block-size: var(--media-tap);
-  min-inline-size: var(--media-tap);
-  padding-inline: var(--inset-control);
-  border-radius: var(--radius-case);
-  font: var(--type-small);
-  letter-spacing: var(--type-small-tracking);
-}
-.kc-nav-logo { display: inline-flex; align-items: center; justify-self: start; min-block-size: var(--media-tap); }
-.kc-nav-logo-text {
-  display: inline-flex;
-  align-items: flex-start;   /* ® at the top of the name */
-  gap: var(--gap-inner);
-  font: var(--type-logo);
-  letter-spacing: var(--type-logo-tracking);
-}
-.kc-nav-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); }
-/* «Me recruter»: the plate is the inner span (32 below 630, 44 from 630); the link keeps the 44 to tap */
-.kc-nav-hire { display: inline-flex; align-items: center; min-block-size: var(--media-tap); }
-.kc-nav-hire > span {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--media-nav-action);
-  padding-inline: var(--inset-action);
-  border-radius: var(--radius-case);
-  background: var(--action);
-  color: var(--text-default);
-  font: var(--type-ui-nav);
-  letter-spacing: var(--type-ui-nav-tracking);
-}
-@media (min-width: bp(compact)) {
-  .kc-nav-grid { margin-inline: var(--grid-margin); }
-  .kc-nav-start { display: flex; }
-  .kc-nav-logo { justify-self: center; }
-}
-
-/* ---- dock ---- */
 .kc-dock {
   position: fixed;
   inset-block-end: 0;
@@ -178,5 +105,5 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kc-nav, .kc-dock, .kc-dock-arrow { transition: none; }
+  .kc-dock, .kc-dock-arrow { transition: none; }
 }

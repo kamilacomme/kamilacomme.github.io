@@ -49,16 +49,17 @@
     later.forEach(function (img) { io.observe(img); });
   });
 })();
-/* base/home/tools.js */
-/* The new home page (28-12, No 148): tools shared by its blocks, carried over from the mock (home/base/core.js, cd98613).
+/* base/tools/behavior.js */
+/* Tools shared by the navbar, the footer (every page) and the blocks of the home page (28-12, No 148, 154), from the mock (home/base/core.js, cd98613).
    The page is whole without this file: every text is in the HTML, the scripts only bring it to life.
-   kcHome.block('<selector>', function (root, T) { … }): starts a block once its fonts and styles are there; a block knows nothing of the others,
+   kcPage.block('<selector>', function (root, T) { … }): starts a block once its fonts and styles are there; a block knows nothing of the others,
    and a failure of one does not stop the rest. Durations are tokens, read when used. */
-window.kcHome = (() => {
+window.kcPage = (() => {
   const T = {
     calm: matchMedia('(prefers-reduced-motion:reduce)').matches,
     fine: matchMedia('(hover:hover) and (pointer:fine)').matches,      // there is a mouse: only then the games with the cursor
     ms: (name) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return parseFloat(v) * (/ms$/.test(v) ? 1 : 1000); },
+    px: (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)),
     clamp: (x) => Math.max(0, Math.min(1, x)),
     ease: (x) => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2,
     aller(y) { scrollTo({ top: y, behavior: this.calm ? 'auto' : 'smooth' }); },
@@ -100,6 +101,94 @@ window.kcHome = (() => {
   const pret = window.kcStyled.then(() => { void document.body.offsetHeight; return document.fonts.ready; });
   return { block(sel, start) { const root = document.querySelector(sel); if (root) pret.then(() => { try { start(root, T); } catch (e) { console.error(sel, e); } }); } };
 })();
+/* base/nav/behavior.js */
+/* Navbar: hides on the way down, comes back on the way up; over the footer it is gone, the contacts are already seen. Every distance is a token.
+   The link of the language leads to the same place of the other page: the section by its address. */
+kcPage.block('.kc-nav', (root, T) => {
+  const page = document.querySelector('main'), lang = root.querySelector('[data-lang]');
+  const here = [...root.querySelectorAll('a[href^="#"]')], bloc = (a) => document.getElementById(a.hash.slice(1));
+  const middle = (s) => { const r = s?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
+  const plate = T.px('--motion-nav-plate'), step = T.px('--motion-scroll-step'), start = T.px('--motion-nav-hide'), end = T.px('--motion-nav-end'), white = 'plate' in root.dataset;
+  lang.addEventListener('click', () => {
+    const s = [...page.children].find(middle); lang.hash = s && s !== page.firstElementChild ? s.id : '';
+  });
+  let before = scrollY;
+  const f = () => {
+    const y = scrollY, over = y > end && page.getBoundingClientRect().bottom < innerHeight / 2;
+    root.classList.toggle('kc-nav--plate', white || y > plate); if (over || Math.abs(y - before) > step) { root.classList.toggle('kc-nav--away', over || y > before && y > start); before = y; }
+    here.forEach((a) => root.querySelector('nav').contains(a) && (middle(bloc(a)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', f, { passive: true }); f();
+  here.forEach((a) => a.onclick = (e) => { e.preventDefault(); T.aller(a.hash === '#contact' ? 1e7 : a.hash === '#top' ? 0 : bloc(a).offsetTop); });
+});
+/* base/footer/behavior.js */
+/* FOOTER: the contacts fall as plates when the footer is open. They are plain links; with a mouse they can be picked up and thrown.
+   HOW IT WORKS (carried over from the mock as it is, home/blocks/pied/block.js, cd98613): the whole fall is worked out in advance, while the footer
+   is still closed, and then played as a ready animation. A phone counts nothing meanwhile, so it does not jerk.
+   Everything is in shares of the size of the text (100 = one em), so the pile is the same on every screen. The contacts, their number and colours:
+   content/cases-base/footer.json, nothing to change here. «Reduce motion»: the plates simply stand in rows at the bottom.
+   The time of the fall comes from the physics, not from a token: the one element.animate() of the base (motion-check, No 149). */
+kcPage.block('.kc-footer', (root, T) => {
+  const tas = root.querySelector('.kc-contacts'), tags = [...tas.querySelectorAll('.kc-contact')], vitesse = 1.35;
+  root.querySelector('.kc-footer-top').addEventListener('click', e => { e.preventDefault(); T.aller(0); });
+  if (T.calm) return;
+  // THROWS, found by trying many: the mail lands first and flat, the others stand at angles. [who, place from left 0 to right 1, height, tilt, spin].
+  // The first one is taken where the mail lies flat and the pile does not reach the heading
+  const jets = [
+    [['mail', 0, 9, .001, 0], ['in', .95, 13.26, -.51, .042], ['tel', .88, 16.43, -.95, .021], ['cv', .87, 20.66, -.72, .037]],
+    [['mail', 0, 9, .041, 0], ['in', .71, 14.09, .07, -.031], ['cv', .84, 17.66, -1.09, -.01], ['tel', .37, 20.36, -.4, .002]],
+    [['mail', 0, 9, .001, 0], ['cv', .14, 14.25, -.66, .023], ['in', .1, 17.31, -1.18, .024], ['tel', .46, 19.56, .43, -.009]],
+    [['mail', 0, 9, -.008, 0], ['tel', .95, 14.02, -.13, -.009], ['cv', .13, 18.1, .71, -.029], ['in', .09, 19.5, -.43, -.008]],
+  ];
+  let chute = null, joue = false, vif = false, calme = 0, reste = 0, prise = null;
+  root.classList.add('kc-footer--waits'); tas.addEventListener('focusin', () => { if (!joue) T.aller(1e7); });      // reached with Tab: the footer opens, the plates fall
+  const taille = () => tas.clientWidth + 'x' + tas.clientHeight, pose = (c, x, y, a) => `translate(${(chute.m + x * chute.k - c.w / 2).toFixed(1)}px,${(chute.h + y * chute.k - c.h / 2).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`;
+
+  // work out one throw to its end: the floor at y = 0, the walls at the margins of the page
+  // a contact taken out of the list: its throw is simply not there; a new one falls last
+  const essai = (jets4, W, box) => {
+    const jet = [...jets4.filter(([id]) => box[id]), ...Object.keys(box).filter(id => !jets4.some(j => j[0] === id)).map((id, i) => [id, (.3 + .4 * i) % 1, 24 + 5 * i, i % 2 ? .3 : -.3, 0])];
+    const { Engine, Bodies, Composite, Body } = Matter, monde = Engine.create(), mur = { isStatic: true, friction: .9, frictionStatic: 2 }, film = []; monde.gravity.y = 2.6;
+    Composite.add(monde.world, [Bodies.rectangle(W / 2, 200, W * 3, 400, mur), Bodies.rectangle(-200, -3000, 400, 9000, mur), Bodies.rectangle(W + 200, -3000, 400, 9000, mur)]);
+    const corps = jet.map(([id, u, haut, angle, v]) => { const c = box[id], w = c.w / c.k, h = c.h / c.k, b = Bodies.rectangle(w / 2 + Math.max(0, W - w) * u, -haut * 100, w, h, { restitution: .3, friction: .55, frictionStatic: 1.2, frictionAir: .006, density: .001, chamfer: { radius: h / 2 - 1 } }); Body.setAngle(b, angle); Body.setAngularVelocity(b, v); Composite.add(monde.world, b); return { ...c, id, b }; });
+    for (let n = 0, q = 0; n < 420 && q < 14; n++) { film.push(corps.map(({ b }) => [b.position.x, b.position.y, b.angle])); Engine.update(monde, 16); q = corps.every(({ b }) => b.speed < .35 && b.angularSpeed < .004) ? q + 1 : 0; }
+    const mail = corps[0].b; return { monde, corps, film, bon: Math.abs(mail.angle) < .03 && mail.position.y > -100, haut: -Math.min(...corps.map(c => c.b.bounds.min.y)) };
+  };
+  const calculer = () => {
+    const m = parseFloat(getComputedStyle(tas).paddingLeft), k = parseFloat(getComputedStyle(tags[0]).fontSize) / 100, W = (tas.clientWidth - 2 * m) / k, h = tas.clientHeight, box = Object.fromEntries(tags.map(e => [e.dataset.id, { e, w: e.offsetWidth, h: e.offsetHeight, k }]));
+    let choix = null; for (const j of jets) { const t = essai(j, W, box); if (!choix || (t.bon && t.haut * k <= h)) choix = t; if (t.bon && t.haut * k <= h) break; }
+    chute = { ...choix, m, k, h, t: taille() };
+  };
+  const jouer = () => {
+    joue = true; vif = false; root.classList.remove('kc-footer--waits'); root.classList.add('kc-footer--falls');
+    chute.corps.forEach((c, i) => { const im = chute.film.filter((_, n) => n % 2 === 0 || n === chute.film.length - 1).map(f => ({ transform: pose(c, ...f[i]) })); c.anim?.cancel();
+      c.e.style.transform = im.at(-1).transform; c.anim = c.e.animate(im, { duration: chute.film.length * 16 / vitesse, easing: 'linear' }); });
+  };
+  let lib = false; const near = new IntersectionObserver(e => {
+    if (!e.at(-1).isIntersecting) return; near.disconnect();
+    (window.Matter ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = tas.dataset.engine; s.onload = ok; s.onerror = no; document.head.append(s); })).then(() => document.fonts.ready).then(() => { lib = true; calculer(); }, () => root.classList.remove('kc-footer--waits'));
+  }, { rootMargin: '100%' }); near.observe(root);
+
+  T.loop(root, dt => {
+    if (!lib) return; if (chute.t !== taille()) { prise = null; joue = false; calculer(); }
+    const page = root.previousElementSibling; if (!joue && (!page || page.getBoundingClientRect().bottom < innerHeight * .12 || scrollY + innerHeight >= document.documentElement.scrollHeight - 3)) jouer();
+    if (!vif) return;      // further only while a plate is held by the mouse or still flies after a throw
+    calme = !prise && chute.corps.every(({ b }) => b.speed < .2 && b.angularSpeed < .003) ? calme + dt : 0; if (calme > 1) { vif = false; return; }
+    for (reste += dt * 1000 * vitesse; reste >= 16; reste -= 16) Matter.Engine.update(chute.monde, 16);
+    chute.corps.forEach(c => c.e.style.transform = pose(c, c.b.position.x, c.b.position.y, c.b.angle));
+  });
+
+  // a short press stays a link. A finger only presses: otherwise the plates would get in the way of scrolling
+  let bouge = 0, x0 = 0, y0 = 0; const la = v => { const r = tas.getBoundingClientRect(); return { x: (v.clientX - r.left - chute.m) / chute.k, y: (v.clientY - r.top - chute.h) / chute.k }; };
+  tas.addEventListener('pointerdown', v => {
+    bouge = 0; const c = chute && joue && chute.corps.find(c => c.e === v.target); if (!c || v.pointerType !== 'mouse' || v.button || c.anim.playState !== 'finished') return; const a = la(v);
+    x0 = v.clientX; y0 = v.clientY; vif = true; calme = 0; reste = 0; c.e.setPointerCapture(v.pointerId); c.e.style.zIndex = 2;
+    prise = { c, lien: Matter.Constraint.create({ pointA: a, bodyB: c.b, pointB: { x: a.x - c.b.position.x, y: a.y - c.b.position.y }, length: 0, stiffness: .12, damping: .08 }) }; Matter.Composite.add(chute.monde.world, prise.lien);
+  });
+  tas.addEventListener('pointermove', v => { if (!prise) return; bouge = Math.max(bouge, Math.hypot(v.clientX - x0, v.clientY - y0)); prise.lien.pointA = la(v); });
+  const poser = () => { if (!prise) return; Matter.Composite.remove(chute.monde.world, prise.lien); calme = 0; prise.c.e.style.zIndex = ''; prise = null; };
+  ['pointerup', 'pointercancel'].forEach(n => tas.addEventListener(n, poser)); tas.addEventListener('click', v => { if (bouge > 6) { v.preventDefault(); v.stopPropagation(); } });
+});
 /* base/parts/drawer/behavior.js */
 /* Window «Prompt» (step 4.3г): a row with data-drawer opens the <dialog> it names; the close button, Esc and a click on
    the darkened page close it. The line under the head shows once the text is scrolled (as in the lab). */
@@ -115,27 +204,11 @@ window.kcHome = (() => {
     b.addEventListener('scroll', function () { b.closest('dialog').toggleAttribute('data-scrolled', b.scrollTop > 0); }, { passive: true });
   });
 })();
-/* base/home/blocks/nav/behavior.js */
-/* Navbar: hides on the way down, comes back on the way up; over the footer it is gone, the contacts are already seen.
-   The link of the language leads to the same section of the other page. */
-kcHome.block('.b-nav', (root, T) => {
-  const page = document.querySelector('main'), bloc = (a) => document.getElementById(a.hash.slice(1)), lang = root.querySelector('[data-lang]');
-  const ici = (s) => { const r = s?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
-  let avant = scrollY;
-  const f = () => {
-    const y = scrollY, fin = y > 200 && page.getBoundingClientRect().bottom < innerHeight / 2;
-    root.classList.toggle('down', y > 24); if (fin || Math.abs(y - avant) > 6) { root.classList.toggle('cache', fin || y > avant && y > 120); avant = y; }
-    root.querySelectorAll('nav a').forEach((a) => ici(bloc(a)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  };
-  addEventListener('scroll', f, { passive: true }); f();
-  root.querySelectorAll('a:not([data-lang])').forEach((a) => a.onclick = (e) => { e.preventDefault(); T.aller(a.hash === '#contact' ? 1e7 : a.classList.contains('me') ? 0 : bloc(a).offsetTop); });
-  lang.addEventListener('click', () => { const s = [...page.children].find(ici); lang.hash = s && s !== page.firstElementChild ? s.id : ''; });
-});
 /* base/home/blocks/hero/behavior.js */
 /* FIRST SCREEN: six liquid drops, all of them windows into one film of the projects. They stick together and part. Carried over from the mock
    as it is (home/blocks/hero/block.js, cd98613). The drop takes the middle row of the block (.goutte) on every screen: change a distance in the
    tokens and it stands right by itself; there are no coordinates for a phone or a tablet. Without WebGL the texts stay. */
-kcHome.block('.b-hero', (root, T) => {
+kcPage.block('.b-hero', (root, T) => {
   // WHERE THE DROPS ARE: [sideways, up and down, size] from the middle, in shares of the place; the first is the large one
   const PLACES = [[0, -.02, .41], [-.38, 0, .165], [.38, -.04, .165], [-.52, -.13, .065], [.52, -.13, .065], [-.13, -.4, .08]], ZOOM = 2;      // ZOOM: how large the film is seen through a drop
   // GAMES WITH THE CURSOR, mouse only: STICK how far a drop stretches (in radii, then it tears off), CUT how sharp a stroke knocks off a spray (screens per second)
@@ -229,7 +302,7 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
 /* PROJECTS. The mask opens a row from left to right, after the scroll, both ways.
    Videos: one plays at a time, in a relay through the cards that are seen. The card under the mouse comes first; with one card in a row
    the one nearest to the middle of the screen plays. */
-kcHome.block('.b-projets', (root, T) => {
+kcPage.block('.b-projets', (root, T) => {
   const cards = [...root.querySelectorAll('.card')], pics = cards.map((c) => c.querySelector('.pic')), shots = cards.map((c) => c.querySelector('.shot')), bouton = root.querySelector('.pause'); let rangs = [];
   const tour = shots.map((s) => Number(s.querySelector('video').dataset.turn || 4) * 1000);      // the turn of one video
   const mesure = () => { rangs = []; const o = root.getBoundingClientRect().top; pics.forEach((p, i) => { const y = p.getBoundingClientRect().top - o, r = rangs.at(-1); if (r && Math.abs(r.y - y) < 4) r.c.push(i); else rangs.push({ y, c: [i], h: p.offsetHeight }); }); };
@@ -252,72 +325,4 @@ kcHome.block('.b-projets', (root, T) => {
 });
 /* base/home/blocks/apropos/behavior.js */
 /* The last folder leads to the contacts: smoothly, to the very end of the page. */
-kcHome.block('.b-apropos a', (a, T) => { a.onclick = (e) => { e.preventDefault(); T.aller(1e7); }; });
-/* base/home/blocks/pied/behavior.js */
-/* FOOTER: the contacts fall as plates when the footer is open. They are plain links; with a mouse they can be picked up and thrown.
-   HOW IT WORKS (carried over from the mock as it is, home/blocks/pied/block.js, cd98613): the whole fall is worked out in advance, while the footer
-   is still closed, and then played as a ready animation. A phone counts nothing meanwhile, so it does not jerk.
-   Everything is in shares of the size of the text (100 = one em), so the pile is the same on every screen. The contacts, their number and colours:
-   content/home/contacts.json, nothing to change here. «Reduce motion»: the plates simply stand in rows at the bottom.
-   The time of the fall comes from the physics, not from a token: the one element.animate() of the base (motion-check, No 149). */
-kcHome.block('.b-pied', (root, T) => {
-  const tas = root.querySelector('.tas'), tags = [...tas.querySelectorAll('.tag')], vitesse = 1.35;
-  root.querySelector('.haut-page').addEventListener('click', e => { e.preventDefault(); T.aller(0); });
-  if (T.calm) return;
-  // THROWS, found by trying many: the mail lands first and flat, the others stand at angles. [who, place from left 0 to right 1, height, tilt, spin].
-  // The first one is taken where the mail lies flat and the pile does not reach the heading
-  const jets = [
-    [['mail', 0, 9, .001, 0], ['in', .95, 13.26, -.51, .042], ['tel', .88, 16.43, -.95, .021], ['cv', .87, 20.66, -.72, .037]],
-    [['mail', 0, 9, .041, 0], ['in', .71, 14.09, .07, -.031], ['cv', .84, 17.66, -1.09, -.01], ['tel', .37, 20.36, -.4, .002]],
-    [['mail', 0, 9, .001, 0], ['cv', .14, 14.25, -.66, .023], ['in', .1, 17.31, -1.18, .024], ['tel', .46, 19.56, .43, -.009]],
-    [['mail', 0, 9, -.008, 0], ['tel', .95, 14.02, -.13, -.009], ['cv', .13, 18.1, .71, -.029], ['in', .09, 19.5, -.43, -.008]],
-  ];
-  let chute = null, joue = false, vif = false, calme = 0, reste = 0, prise = null;
-  root.classList.add('attend'); tas.addEventListener('focusin', () => { if (!joue) T.aller(1e7); });      // reached with Tab: the footer opens, the plates fall
-  const taille = () => tas.clientWidth + 'x' + tas.clientHeight, pose = (c, x, y, a) => `translate(${(chute.m + x * chute.k - c.w / 2).toFixed(1)}px,${(chute.h + y * chute.k - c.h / 2).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`;
-
-  // work out one throw to its end: the floor at y = 0, the walls at the margins of the page
-  // a contact taken out of the list: its throw is simply not there; a new one falls last
-  const essai = (jets4, W, box) => {
-    const jet = [...jets4.filter(([id]) => box[id]), ...Object.keys(box).filter(id => !jets4.some(j => j[0] === id)).map((id, i) => [id, (.3 + .4 * i) % 1, 24 + 5 * i, i % 2 ? .3 : -.3, 0])];
-    const { Engine, Bodies, Composite, Body } = Matter, monde = Engine.create(), mur = { isStatic: true, friction: .9, frictionStatic: 2 }, film = []; monde.gravity.y = 2.6;
-    Composite.add(monde.world, [Bodies.rectangle(W / 2, 200, W * 3, 400, mur), Bodies.rectangle(-200, -3000, 400, 9000, mur), Bodies.rectangle(W + 200, -3000, 400, 9000, mur)]);
-    const corps = jet.map(([id, u, haut, angle, v]) => { const c = box[id], w = c.w / c.k, h = c.h / c.k, b = Bodies.rectangle(w / 2 + Math.max(0, W - w) * u, -haut * 100, w, h, { restitution: .3, friction: .55, frictionStatic: 1.2, frictionAir: .006, density: .001, chamfer: { radius: h / 2 - 1 } }); Body.setAngle(b, angle); Body.setAngularVelocity(b, v); Composite.add(monde.world, b); return { ...c, id, b }; });
-    for (let n = 0, q = 0; n < 420 && q < 14; n++) { film.push(corps.map(({ b }) => [b.position.x, b.position.y, b.angle])); Engine.update(monde, 16); q = corps.every(({ b }) => b.speed < .35 && b.angularSpeed < .004) ? q + 1 : 0; }
-    const mail = corps[0].b; return { monde, corps, film, bon: Math.abs(mail.angle) < .03 && mail.position.y > -100, haut: -Math.min(...corps.map(c => c.b.bounds.min.y)) };
-  };
-  const calculer = () => {
-    const m = parseFloat(getComputedStyle(tas).paddingLeft), k = parseFloat(getComputedStyle(tags[0]).fontSize) / 100, W = (tas.clientWidth - 2 * m) / k, h = tas.clientHeight, box = Object.fromEntries(tags.map(e => [e.dataset.id, { e, w: e.offsetWidth, h: e.offsetHeight, k }]));
-    let choix = null; for (const j of jets) { const t = essai(j, W, box); if (!choix || (t.bon && t.haut * k <= h)) choix = t; if (t.bon && t.haut * k <= h) break; }
-    chute = { ...choix, m, k, h, t: taille() };
-  };
-  const jouer = () => {
-    joue = true; vif = false; root.classList.remove('attend'); root.classList.add('vole');
-    chute.corps.forEach((c, i) => { const im = chute.film.filter((_, n) => n % 2 === 0 || n === chute.film.length - 1).map(f => ({ transform: pose(c, ...f[i]) })); c.anim?.cancel();
-      c.e.style.transform = im.at(-1).transform; c.anim = c.e.animate(im, { duration: chute.film.length * 16 / vitesse, easing: 'linear' }); });
-  };
-  let lib = false; const near = new IntersectionObserver(e => {
-    if (!e.at(-1).isIntersecting) return; near.disconnect();
-    (window.Matter ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = tas.dataset.engine; s.onload = ok; s.onerror = no; document.head.append(s); })).then(() => document.fonts.ready).then(() => { lib = true; calculer(); }, () => root.classList.remove('attend'));
-  }, { rootMargin: '100%' }); near.observe(root);
-
-  T.loop(root, dt => {
-    if (!lib) return; if (chute.t !== taille()) { prise = null; joue = false; calculer(); }
-    const page = root.previousElementSibling; if (!joue && (!page || page.getBoundingClientRect().bottom < innerHeight * .12 || scrollY + innerHeight >= document.documentElement.scrollHeight - 3)) jouer();
-    if (!vif) return;      // further only while a plate is held by the mouse or still flies after a throw
-    calme = !prise && chute.corps.every(({ b }) => b.speed < .2 && b.angularSpeed < .003) ? calme + dt : 0; if (calme > 1) { vif = false; return; }
-    for (reste += dt * 1000 * vitesse; reste >= 16; reste -= 16) Matter.Engine.update(chute.monde, 16);
-    chute.corps.forEach(c => c.e.style.transform = pose(c, c.b.position.x, c.b.position.y, c.b.angle));
-  });
-
-  // a short press stays a link. A finger only presses: otherwise the plates would get in the way of scrolling
-  let bouge = 0, x0 = 0, y0 = 0; const la = v => { const r = tas.getBoundingClientRect(); return { x: (v.clientX - r.left - chute.m) / chute.k, y: (v.clientY - r.top - chute.h) / chute.k }; };
-  tas.addEventListener('pointerdown', v => {
-    bouge = 0; const c = chute && joue && chute.corps.find(c => c.e === v.target); if (!c || v.pointerType !== 'mouse' || v.button || c.anim.playState !== 'finished') return; const a = la(v);
-    x0 = v.clientX; y0 = v.clientY; vif = true; calme = 0; reste = 0; c.e.setPointerCapture(v.pointerId); c.e.style.zIndex = 2;
-    prise = { c, lien: Matter.Constraint.create({ pointA: a, bodyB: c.b, pointB: { x: a.x - c.b.position.x, y: a.y - c.b.position.y }, length: 0, stiffness: .12, damping: .08 }) }; Matter.Composite.add(chute.monde.world, prise.lien);
-  });
-  tas.addEventListener('pointermove', v => { if (!prise) return; bouge = Math.max(bouge, Math.hypot(v.clientX - x0, v.clientY - y0)); prise.lien.pointA = la(v); });
-  const poser = () => { if (!prise) return; Matter.Composite.remove(chute.monde.world, prise.lien); calme = 0; prise.c.e.style.zIndex = ''; prise = null; };
-  ['pointerup', 'pointercancel'].forEach(n => tas.addEventListener(n, poser)); tas.addEventListener('click', v => { if (bouge > 6) { v.preventDefault(); v.stopPropagation(); } });
-});
+kcPage.block('.b-apropos a', (a, T) => { a.onclick = (e) => { e.preventDefault(); T.aller(1e7); }; });

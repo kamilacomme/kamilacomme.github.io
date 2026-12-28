@@ -27,7 +27,7 @@ for(const b of cat.breakpoints.tokens){const k=b.name.slice(3);eq(b.value,t.brea
 eq('960px',res('{grid.content}'),'grid-content-d');eq('32px',res(t.role.grid.margin.value.phone),'grid-margin-t');eq('16px',res(t.role.grid.margin.value.base),'grid-margin-p');eq('24px',res(t.role.grid.gutter.value.phone),'grid-gutter');
 for(const [fk,fv] of Object.entries(cat.type.families))eq(fv,P.font[fk].value,'family '+fk);
 const roleOf={'cover-d':['large','desktop'],'cover-t':['large','compact'],'cover-p':['large','base'],'display-d':['display','desktop'],'display-t':['display','compact'],'display-p':['display','base'],'chapter':['medium','compact'],'chapter-p':['medium','base'],'chapter-num':['small','compact'],caption:['small','compact'],label:['small','compact'],tag:['small','compact'],ui:['small','compact']};   // the roles merged on 28-12 (No 151, 153)
-for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.name]||[s.name,'compact'];const o=t.role.type[r];
+for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.name]||[s.name,'compact'];const o=t.role.type[r];if(gone('type-'+r,!!o))continue;
   eq(s.fontSize,at(o.size,bp),s.name+' size');
   const lh=typeof s.lineHeight==='number'?String(s.lineHeight):s.lineHeight;eq(lh,at(o.leading,bp),s.name+' line-height');
   eq(String(s.fontWeight),res(o.weight),s.name+' weight');eq(s.fontStyle||'normal',o.style,s.name+' style');

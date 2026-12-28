@@ -36,7 +36,7 @@ async function open(url, w, h, calm, en) {
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(url, { waitUntil: 'load' });
-  await p.waitForSelector('.b-pied'); await p.evaluate(() => document.fonts.ready);
+  await p.waitForSelector('.kc-footer'); await p.evaluate(() => document.fonts.ready);
   if (en) await p.evaluate(() => Site.langue('en'));
   await p.addStyleTag({ content: `html{scroll-behavior:auto}${calm ? '' : '.b-projets .pause{visibility:hidden}'}` });
   await p.evaluate(() => document.fonts.ready);

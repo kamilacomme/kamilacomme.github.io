@@ -5,7 +5,7 @@
 //    - every transition / animation of a CSS file of base (tokens.css aside) takes its time from a role --motion-* (or is none);
 //    - no script of base holds a duration: no number as the delay of setTimeout / setInterval, no «300ms» or «1s» string,
 //      no cubic-bezier, no element.animate(). One exception (28-12, No 149): the fall of the contacts of the home page,
-//      base/home/blocks/pied/behavior.js: its frames and its time are worked out by the physics, there is no token to take.
+//      base/footer/behavior.js: its frames and its time are worked out by the physics, there is no token to take.
 // B. Browser (the local server on :8000, tests/runtime/server.mjs), the three cases:
 //    1. «reduce motion» (FR and EN, 1440 and 390): scrolled from top to bottom, nothing is ever held back, every moving element
 //       and every word is fully opaque, nothing is scaled, shifted or clipped, no transition or animation runs, the layout does
@@ -55,7 +55,7 @@ for (const f of walk(BASE, '.js')) {
     [/cubic-bezier/g, 'a curve'],
     [/\.animate\(/g, 'element.animate()'],
   ];
-  if (rel(f) === path.join('base', 'home', 'blocks', 'pied', 'behavior.js')) bad.pop();
+  if (rel(f) === path.join('base', 'footer', 'behavior.js')) bad.pop();
   for (const [re, what] of bad) for (const m of text.matchAll(re)) errors.push(`${rel(f)}: ${what}: ${m[0].slice(0, 60)}`);
 }
 console.log(`motion-check A: ${decl} transitions / animations in the CSS of the base, ${scripts} scripts; errors so far ${errors.length}`);

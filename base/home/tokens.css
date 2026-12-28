@@ -1,36 +1,11 @@
 /* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
 :root {
-  --home-deep: var(--p-color-bordeaux);
-  --home-bright: var(--p-color-pink-500);
-  --home-tone-peach: var(--p-color-peach);
-  --home-tone-peach-ink: var(--p-color-peach-ink);
-  --home-tone-sky: var(--p-color-sky);
-  --home-tone-sky-ink: var(--p-color-sky-ink);
-  --home-tone-coral: var(--p-color-coral);
-  --home-tone-coral-ink: var(--p-color-coral-ink);
-  --home-tone-mint: var(--p-color-mint);
-  --home-tone-mint-ink: var(--p-color-mint-ink);
-  --home-tone-pink: var(--p-color-pink-500);
-  --home-tone-pink-ink: var(--p-color-bordeaux);
-  --home-nav-shadow: 0 2px 12px rgba(17, 17, 17, 0.06);
   --home-top: min(var(--page-top), 20svh);
-  --home-screen: 100svh;
-  --home-optical: -0.055em;
   --home-size-name: min(var(--p-size-80), 19vh);
-  --home-size-contact: min(var(--type-medium-size), (100vw - 2 * var(--grid-margin)) / 13);
-  --home-leading-name: 0.9;
-  --home-one: 1;
+  --home-leading-name: var(--p-leading-tight);
   --home-first: -1;
   --home-layer-page: 1;
   --home-layer-text: 2;
-  --home-layer-top: 5;
-  --home-nav-grid: 1fr auto 1fr;
-  --home-nav-end: 3;
-  --home-nav-item: var(--p-space-5);
-  --home-nav-inset: var(--p-space-2);
-  --home-nav-inset-action: var(--p-space-3);
-  --home-nav-away: translateY(-90px);
-  --home-nav-shift: var(--p-space-2);
   --home-hero-grid: auto 1fr auto;
   --home-hero-text: 26em;
   --home-pause-icon: 12px;
@@ -52,22 +27,12 @@
   --home-sheet-grid: 1fr auto auto / none;
   --home-sheet-gap: var(--p-space-half);
   --home-sheet-text: inline;
-  --home-contact-inset: 0.28em 0.48em 0.36em;
-  --home-contact-radius: 99em;
-  --home-tap-around: -12px -8px;
-  --motion-home-quick: 300ms;
   --motion-home-slow: 800ms;
   --motion-home-swap: 620ms;
   --motion-home-swap-from: translateY(130%);
-  --motion-home-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-home-film-wait: 250ms;
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
-}
-@media (min-width: 630px) {
-  :root {
-    --home-size-contact: var(--type-large-size);
-  }
 }
 @media (min-width: 740px) {
   :root {
@@ -91,7 +56,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-home-quick: 0s;
     --motion-home-slow: 0s;
   }
 }

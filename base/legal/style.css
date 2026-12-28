@@ -1,0 +1,15 @@
+/* The legal texts in the side window (base/parts/drawer). */
+.kc-legal-group + .kc-legal-group { margin-top: var(--gap-list); }
+.kc-legal-title, .kc-legal-text { margin: 0; }
+.kc-legal-title {
+  font: var(--type-item-title);
+  letter-spacing: var(--type-item-title-tracking);
+}
+.kc-legal-text {
+  color: var(--text-muted);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+:is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }

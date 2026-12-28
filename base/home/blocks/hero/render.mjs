@@ -4,7 +4,7 @@ export const tone = 'fonce';
 export const render = (d, { l, esc, media, pause }) => {
   const { projects, film } = d.projets;
   const roles = film.order.map((k) => { const p = projects.find((x) => x.id === k); return p ? l(p.role) : ''; });   // in the order of the film
-  return `<div class="titre"><h1 class="nom">${esc(d.page.name)}</h1><p class="role gros it"><span>${esc(l(projects[0].role))}</span></p></div>
+  return `<div class="titre"><h1 class="nom">${esc(d.site.name)}</h1><p class="role gros it"><span>${esc(l(projects[0].role))}</span></p></div>
 <div class="goutte">${pause()}</div>
 <p class="intro clair">${esc(l(d.page.intro))}</p>
 <canvas aria-hidden="true" data-poster="${media(film.poster)}" data-video="${media(film.video)}" data-small="${media(film.small)}" data-roles="${esc(JSON.stringify(roles))}"></canvas>`;

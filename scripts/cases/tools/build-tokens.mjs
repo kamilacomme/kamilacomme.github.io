@@ -57,7 +57,12 @@ export function mediaOf(tokens, bp) {
   return `(min-width: ${tokens.breakpoints[b.from].value}) and (max-width: ${b.to}) and (pointer: ${b.pointer})`;
 }
 
-export function buildCss(tokens) {
+// «reduce» in a value: with «reduce motion» of the device
+const withReduce = (tokens) => ({...tokens, breakpoints: {...tokens.breakpoints, reduce: {usage: 'reduce motion'}}});
+const queryOf = (tokens, bp) => (bp === 'reduce' ? '(prefers-reduced-motion: reduce)' : mediaOf(tokens, bp));
+
+export function buildCss(source) {
+  const tokens = withReduce(source);
   const bpNames = Object.keys(tokens.breakpoints).filter((k) => k !== 'note');
   const root = [];           // declarations of :root
   const media = Object.fromEntries(bpNames.map((b) => [b, []]));
@@ -128,14 +133,14 @@ export function buildCss(tokens) {
   for (const bp of bpNames) {
     if (!media[bp].length) continue;
     lines.push(`/* ${bp}: ${tokens.breakpoints[bp].usage} */`);
-    lines.push(`@media ${mediaOf(tokens, bp)} {`, '  :root {', ...media[bp], '  }', '}');
+    lines.push(`@media ${queryOf(tokens, bp)} {`, '  :root {', ...media[bp], '  }', '}');
   }
   return lines.join('\n') + '\n';
 }
 
-// The home page: the breakpoints are those of the cases. The names of «home» are the names of the variables. «reduce»: the value with «reduce motion».
+// The home page: the breakpoints are those of the cases. The names of «home» are the names of the variables.
 export function buildHomeCss(tokens) {
-  const all = {...tokens, breakpoints: {...tokens.breakpoints, reduce: {}}};
+  const all = withReduce(tokens);
   const by = {base: []};
   for (const [name, t] of Object.entries(tokens.home.role)) {
     if (!/^(home|motion-home)-[a-z0-9-]+$/.test(name)) fail(`home.role: bad name ${name}`);
@@ -143,7 +148,7 @@ export function buildHomeCss(tokens) {
     for (const [bp, v] of Object.entries(steps(t.value, all, `home.role.${name}`))) (by[bp] ||= []).push(`--${name}: ${v};`);
   }
   const lines = ['/* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */', ':root {', ...by.base.map((d) => '  ' + d), '}'];
-  for (const bp of Object.keys(all.breakpoints)) if (by[bp]) lines.push(`@media ${bp === 'reduce' ? '(prefers-reduced-motion: reduce)' : mediaOf(all, bp)} {`, '  :root {', ...by[bp].map((d) => '    ' + d), '  }', '}');
+  for (const bp of Object.keys(all.breakpoints)) if (by[bp]) lines.push(`@media ${queryOf(all, bp)} {`, '  :root {', ...by[bp].map((d) => '    ' + d), '  }', '}');
   return lines.join('\n') + '\n';
 }
 

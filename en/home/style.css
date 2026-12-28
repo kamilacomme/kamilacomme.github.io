@@ -58,7 +58,6 @@
 :root {
   /* Primitives: only this file and the tokens page use them. */
   --p-color-white: #ffffff;
-  --p-color-black-full: #000000;
   --p-color-black: #222022;
   --p-color-bg-light: #fffafe;
   --p-color-neutral-100: #fdfcfd;
@@ -112,7 +111,6 @@
   --p-font-accent: Newsreader, "Newsreader fallback", Georgia, serif;
   --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --p-font-accent-axes: "opsz" 18;
-  --p-size-12: 12px;
   --p-size-14: 14px;
   --p-size-16: 16px;
   --p-size-18: 18px;
@@ -126,16 +124,13 @@
   --p-size-80: 80px;
   --p-size-128: 128px;
   --p-size-192: 192px;
-  --p-size-mark: 0.45em;
   --p-leading-snug: 1.2;
   --p-leading-loose: 1.5;
-  --p-leading-mark: 1.4;
+  --p-leading-tight: 0.9;
   --p-weight-regular: 400;
   --p-weight-semibold: 600;
-  --p-weight-bold: 700;
   --p-tracking-text: -0.01em;
   --p-tracking-none: normal;
-  --p-tracking-logo: -0.02em;
   --p-space-1: 8px;
   --p-space-2: 16px;
   --p-space-3: 24px;
@@ -143,7 +138,6 @@
   --p-space-5: 40px;
   --p-space-6: 48px;
   --p-space-8: 64px;
-  --p-space-9: 72px;
   --p-space-10: 80px;
   --p-space-11: 88px;
   --p-space-12: 96px;
@@ -214,8 +208,8 @@
   --p-motion-nudge-right: 70%;
   --p-motion-nudge-top: 55%;
   --p-motion-nudge-bottom: 40%;
-  --p-motion-scroll-settle: 300ms;
-  --p-motion-jump-lock: 1000ms;
+  --p-motion-quick: 300ms;
+  --p-motion-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --p-focus-width: 2px;
   --p-focus-offset: 2px;
   /* Roles: what the blocks and the layout use. */
@@ -226,13 +220,9 @@
   --line-subtle: var(--p-color-neutral-400);
   --line-callout: var(--p-color-neutral-800);
   --line-active: var(--p-color-neutral-900);
-  --action: var(--p-color-pink-500);
-  --nav-pill-light: var(--p-color-neutral-200);
   --backdrop: var(--p-color-ink-72);
   --surface-plate: var(--p-color-white);
   --surface-dock: var(--p-color-neutral-900);
-  --surface-footer: var(--p-color-black-full);
-  --text-on-dark-muted: var(--p-color-neutral-700);
   --text-on-dark: var(--p-color-white);
   --line-progress: var(--p-color-neutral-900);
   --focus-ring: var(--p-color-neutral-900);
@@ -242,12 +232,25 @@
   --plate-on-light: var(--p-color-neutral-900);
   --plate-on-dark-soft: var(--p-color-neutral-400);
   --plate-on-light-soft: var(--p-color-neutral-800);
+  --surface-deep: var(--p-color-bordeaux);
+  --text-bright: var(--p-color-pink-500);
+  --tone-peach: var(--p-color-peach);
+  --tone-peach-ink: var(--p-color-peach-ink);
+  --tone-sky: var(--p-color-sky);
+  --tone-sky-ink: var(--p-color-sky-ink);
+  --tone-coral: var(--p-color-coral);
+  --tone-coral-ink: var(--p-color-coral-ink);
+  --tone-mint: var(--p-color-mint);
+  --tone-mint-ink: var(--p-color-mint-ink);
+  --tone-pink: var(--p-color-pink-500);
+  --tone-pink-ink: var(--p-color-bordeaux);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-media: var(--p-radius-none);
   --radius-pill: var(--p-radius-pill);
   --radius-case: var(--p-radius-none);
   --radius-round: var(--p-radius-round);
+  --radius-contact: 99em;
   --gap-title: var(--p-space-2);
   --gap-cover-title: var(--p-space-2);
   --gap-list: var(--p-space-4);
@@ -255,19 +258,13 @@
   --gap-block: var(--p-space-6);
   --gap-section: var(--p-space-10);
   --gap-chapter: var(--p-space-16);
-  --nav-space: var(--p-space-9);
   --gap-inner: var(--p-space-half);
   --gap-inner-x: var(--p-space-1);
   --gap-cover-tags: var(--p-space-3);
   --gap-stack: var(--p-space-4);
   --inset-plate: var(--p-space-1);
   --inset-drawer-y: var(--p-space-2);
-  --nav-top: var(--p-space-2);
-  --inset-pill-x: var(--p-space-1);
-  --inset-nav-x: calc(var(--p-grid-margin-phone) - var(--p-space-1));
-  --gap-nav: var(--p-space-half);
   --inset-control: var(--p-space-1);
-  --inset-action: var(--p-space-2);
   --inset-dock: var(--p-grid-margin-phone);
   --gap-dock-tab: var(--p-space-half);
   --inset-sommaire: var(--p-space-2);
@@ -277,6 +274,9 @@
   --inset-panel: var(--p-space-2);
   --page-top: var(--p-space-11);
   --inset-tag-x: calc(var(--p-space-1) + var(--p-space-half));
+  --inset-nav: var(--p-space-2);
+  --inset-nav-action: var(--p-space-3);
+  --inset-contact: 0.28em 0.48em 0.36em;
   --grid-columns: var(--p-grid-columns-12);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-grid-gutter-phone);
@@ -300,14 +300,14 @@
   --grid-anatomy-media-3: 9 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
-  --grid-nav: 1 / -1;
-  --grid-nav-pill: auto minmax(0, 1fr);
   --grid-sommaire: 32px minmax(0, 1fr);
   --grid-card: 1 / -1;
   --grid-lane-clips: 1 / -1;
   --grid-clip-cell: span 3;
   --grid-lane-all: 1 / -1;
   --grid-lane-cover: 1 / -1;
+  --grid-nav: 1fr auto 1fr;
+  --grid-nav-end: 3;
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -321,15 +321,12 @@
   --media-tap-mark: var(--p-space-4);
   --media-episode-phone: 3 / 4;
   --media-compare-start: 50%;
-  --media-nav-action: var(--p-space-4);
   --media-dock-tab: var(--p-space-4);
   --media-dock-tab-min: var(--p-space-6);
   --media-dock-arrow: 12px;
   --media-sommaire-width: 304px;
-  --media-footer: 100svh;
   --media-sommaire-max: calc(100svh - var(--p-space-20));
   --media-window-reserve: var(--p-space-20);
-  --media-nav-shift: 0 -100%;
   --media-turn: 0.5turn;
   --media-progress: 0;
   --media-card: 4 / 3;
@@ -346,6 +343,12 @@
   --media-hidden: var(--p-line-thin);
   --media-hidden-clip: inset(50%);
   --media-cursor: var(--p-space-10);
+  --media-screen: 100svh;
+  --media-nav-item: var(--p-space-5);
+  --media-nav-away: translateY(-90px);
+  --media-nav-shadow: 0 2px 12px rgba(17, 17, 17, 0.06);
+  --media-tap-around: -12px -8px;
+  --media-layer-top: 5;
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --motion-hover: var(--p-motion-hover);
@@ -396,17 +399,19 @@
   --motion-nudge-right: var(--p-motion-nudge-right);
   --motion-nudge-top: var(--p-motion-nudge-top);
   --motion-nudge-bottom: var(--p-motion-nudge-bottom);
-  --motion-scroll-settle: var(--p-motion-scroll-settle);
-  --motion-jump-lock: var(--p-motion-jump-lock);
   --motion-shift: var(--p-space-2);
   --motion-pop-shift: var(--p-space-4);
   --motion-cursor: var(--p-motion-step-palette);
   --motion-scroll-away: var(--p-space-5);
-  --motion-scroll-step: var(--p-space-half);
-  --motion-scroll-top: var(--p-space-1);
+  --motion-scroll-step: 6px;
   --motion-chapter-line: var(--p-space-25);
   --motion-dock-show: var(--p-motion-dock-show);
   --motion-dock-end: var(--p-space-10);
+  --motion-nav-plate: var(--p-space-3);
+  --motion-nav-hide: 120px;
+  --motion-nav-end: var(--p-space-25);
+  --motion-quick: var(--p-motion-quick);
+  --motion-ease-soft: var(--p-motion-ease-soft);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-large-family: var(--p-font-display);
@@ -420,16 +425,8 @@
   --type-large-accent-style: italic;
   --type-large-accent-tracking: var(--p-tracking-text);
   --type-large-accent-axes: var(--p-font-accent-axes);
+  --type-large-optical: -0.055em;
   --type-large: var(--type-large-style) var(--type-large-weight) var(--type-large-size)/var(--type-large-leading) var(--type-large-family);
-  --type-display-family: var(--p-font-display);
-  --type-display-size: var(--type-large-size);
-  --type-display-leading: var(--p-leading-snug);
-  --type-display-weight: var(--p-weight-regular);
-  --type-display-style: normal;
-  --type-display-tracking: var(--p-tracking-text);
-  --type-display-key-weight: var(--p-weight-bold);
-  --type-display-key-style: normal;
-  --type-display: var(--type-display-style) var(--type-display-weight) var(--type-display-size)/var(--type-display-leading) var(--type-display-family);
   --type-medium-family: var(--p-font-display);
   --type-medium-size: var(--p-size-24);
   --type-medium-leading: var(--p-leading-snug);
@@ -480,33 +477,18 @@
   --type-code-style: normal;
   --type-code-tracking: var(--p-tracking-none);
   --type-code: var(--type-code-style) var(--type-code-weight) var(--type-code-size)/var(--type-code-leading) var(--type-code-family);
-  --type-logo-family: var(--p-font-display);
-  --type-logo-size: var(--p-size-16);
-  --type-logo-leading: var(--p-leading-snug);
-  --type-logo-weight: var(--p-weight-bold);
-  --type-logo-style: normal;
-  --type-logo-tracking: var(--p-tracking-logo);
-  --type-logo: var(--type-logo-style) var(--type-logo-weight) var(--type-logo-size)/var(--type-logo-leading) var(--type-logo-family);
-  --type-logo-mark-family: var(--p-font-text);
-  --type-logo-mark-size: var(--p-size-mark);
-  --type-logo-mark-leading: var(--p-leading-mark);
-  --type-logo-mark-weight: var(--p-weight-regular);
-  --type-logo-mark-style: normal;
-  --type-logo-mark-tracking: var(--p-tracking-none);
-  --type-logo-mark: var(--type-logo-mark-style) var(--type-logo-mark-weight) var(--type-logo-mark-size)/var(--type-logo-mark-leading) var(--type-logo-mark-family);
-  --type-ui-nav-family: var(--p-font-text);
-  --type-ui-nav-size: var(--p-size-12);
-  --type-ui-nav-leading: var(--p-leading-loose);
-  --type-ui-nav-weight: var(--p-weight-regular);
-  --type-ui-nav-style: normal;
-  --type-ui-nav-tracking: var(--p-tracking-text);
-  --type-ui-nav: var(--type-ui-nav-style) var(--type-ui-nav-weight) var(--type-ui-nav-size)/var(--type-ui-nav-leading) var(--type-ui-nav-family);
+  --type-contact-family: var(--p-font-display);
+  --type-contact-size: min(var(--type-medium-size), (100vw - 2 * var(--grid-margin)) / 13);
+  --type-contact-leading: var(--p-leading-tight);
+  --type-contact-weight: var(--p-weight-semibold);
+  --type-contact-style: normal;
+  --type-contact-tracking: var(--p-tracking-text);
+  --type-contact: var(--type-contact-style) var(--type-contact-weight) var(--type-contact-size)/var(--type-contact-leading) var(--type-contact-family);
 }
 /* phone: <500: поля 16, гаттер 16, всё в 1 колонку. */
 @media (min-width: 500px) {
   :root {
     --inset-plate: var(--p-space-2);
-    --inset-nav-x: calc(var(--p-grid-margin-tablet) - var(--p-space-1));
     --inset-dock: var(--p-grid-margin-tablet);
     --inset-panel: var(--p-space-3);
     --page-top: var(--p-space-12);
@@ -525,30 +507,23 @@
     --gap-block: var(--p-space-8);
     --gap-section: var(--p-space-16);
     --gap-chapter: var(--p-space-24);
-    --inset-pill-x: var(--p-space-half);
-    --gap-nav: var(--p-space-3);
     --inset-control: var(--p-space-2);
-    --inset-action: var(--p-space-3);
     --gap-dock-tab: var(--p-space-1);
     --grid-lane-text: 3 / 11;
-    --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
     --grid-lane-clips: 3 / 11;
     --grid-lane-cover: 3 / 11;
-    --media-nav-action: 44px;
     --media-dock-tab: 44px;
     --media-dock-tab-min: var(--p-space-8);
     --media-dock-arrow: var(--p-space-2);
     --type-large-size: var(--p-size-48);
     --type-medium-size: var(--p-size-28);
     --type-cover-desc-size: var(--p-size-20);
-    --type-logo-size: var(--p-size-20);
-    --type-ui-nav-size: var(--p-size-14);
+    --type-contact-size: var(--type-large-size);
   }
 }
 /* two-col: ≥740: таблицы и логотипы раскладываются в 2–3 колонки, compare на 12 колонок. */
 @media (min-width: 740px) {
   :root {
-    --grid-nav: 2 / 12;
     --media-logo-frame: 4 / 3;
   }
 }
@@ -566,7 +541,6 @@
     --grid-lane-text: 4 / 10;
     --grid-lane-media: 2 / 12;
     --grid-passport: repeat(6, minmax(0, 1fr));
-    --grid-nav: 3 / 11;
     --grid-card: span 4;
     --grid-lane-cover: 4 / 12;
     --media-logo-vertical: 46%;
@@ -592,41 +566,22 @@
     --type-large-size: var(--p-size-48);
   }
 }
+/* reduce: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-quick: 0s;
+  }
+}
 
 /* base/home/tokens.css */
 /* GENERATED from «home» of base/tokens.json by scripts/cases/tools/build-tokens.mjs. Do not edit by hand. */
 :root {
-  --home-deep: var(--p-color-bordeaux);
-  --home-bright: var(--p-color-pink-500);
-  --home-tone-peach: var(--p-color-peach);
-  --home-tone-peach-ink: var(--p-color-peach-ink);
-  --home-tone-sky: var(--p-color-sky);
-  --home-tone-sky-ink: var(--p-color-sky-ink);
-  --home-tone-coral: var(--p-color-coral);
-  --home-tone-coral-ink: var(--p-color-coral-ink);
-  --home-tone-mint: var(--p-color-mint);
-  --home-tone-mint-ink: var(--p-color-mint-ink);
-  --home-tone-pink: var(--p-color-pink-500);
-  --home-tone-pink-ink: var(--p-color-bordeaux);
-  --home-nav-shadow: 0 2px 12px rgba(17, 17, 17, 0.06);
   --home-top: min(var(--page-top), 20svh);
-  --home-screen: 100svh;
-  --home-optical: -0.055em;
   --home-size-name: min(var(--p-size-80), 19vh);
-  --home-size-contact: min(var(--type-medium-size), (100vw - 2 * var(--grid-margin)) / 13);
-  --home-leading-name: 0.9;
-  --home-one: 1;
+  --home-leading-name: var(--p-leading-tight);
   --home-first: -1;
   --home-layer-page: 1;
   --home-layer-text: 2;
-  --home-layer-top: 5;
-  --home-nav-grid: 1fr auto 1fr;
-  --home-nav-end: 3;
-  --home-nav-item: var(--p-space-5);
-  --home-nav-inset: var(--p-space-2);
-  --home-nav-inset-action: var(--p-space-3);
-  --home-nav-away: translateY(-90px);
-  --home-nav-shift: var(--p-space-2);
   --home-hero-grid: auto 1fr auto;
   --home-hero-text: 26em;
   --home-pause-icon: 12px;
@@ -648,22 +603,12 @@
   --home-sheet-grid: 1fr auto auto / none;
   --home-sheet-gap: var(--p-space-half);
   --home-sheet-text: inline;
-  --home-contact-inset: 0.28em 0.48em 0.36em;
-  --home-contact-radius: 99em;
-  --home-tap-around: -12px -8px;
-  --motion-home-quick: 300ms;
   --motion-home-slow: 800ms;
   --motion-home-swap: 620ms;
   --motion-home-swap-from: translateY(130%);
-  --motion-home-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-home-film-wait: 250ms;
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
-}
-@media (min-width: 630px) {
-  :root {
-    --home-size-contact: var(--type-large-size);
-  }
 }
 @media (min-width: 740px) {
   :root {
@@ -687,7 +632,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-home-quick: 0s;
     --motion-home-slow: 0s;
   }
 }
@@ -714,7 +658,7 @@ body {
    a size of its own. No other size. .it is the italic of key words, the same as in the cases. */
 .nom { font: var(--type-large); font-size: var(--home-size-name); line-height: var(--home-leading-name); letter-spacing: var(--type-large-tracking); }
 .gros { font: var(--type-large); letter-spacing: var(--type-large-tracking); }
-h2.gros { margin-left: var(--home-optical); }
+h2.gros { margin-left: var(--type-large-optical); }
 .moyen { font: var(--type-medium); letter-spacing: var(--type-medium-tracking); }
 .petit { font: var(--type-small); letter-spacing: var(--type-small-tracking); }
 .it { font-family: var(--type-large-accent-family); font-style: var(--type-large-accent-style); font-weight: var(--type-large-accent-weight); letter-spacing: var(--type-large-accent-tracking); font-variation-settings: var(--type-large-accent-axes); font-optical-sizing: none; }
@@ -723,53 +667,22 @@ h2.gros { margin-left: var(--home-optical); }
 .lu { position: absolute; width: var(--media-hidden); height: var(--media-hidden); overflow: hidden; clip-path: var(--media-hidden-clip); }
 
 /* PAGE: a plain block .bloc; a dark block .fonce (large text pink, small text .clair white).
-   The footer lies under the page and opens like a curtain, except with the folders of «À propos»: two layered movements in a row are too many. */
+   The footer (base/footer/) lies under the page and opens like a curtain, except with the folders of «À propos»: two layered movements in a row are too many. */
 .bloc { display: grid; gap: var(--gap-list); padding: var(--gap-section) var(--grid-margin) 0; background: var(--surface-page); }
 main > .bloc:last-child { padding-bottom: var(--gap-section); }
 main > * { position: relative; z-index: var(--home-layer-page); }
-.fonce { background: var(--home-deep); color: var(--home-bright); }
+.fonce { background: var(--surface-deep); color: var(--text-bright); }
 .clair { color: var(--text-on-dark); }
-.page > footer { position: sticky; bottom: 0; }
-.page:has(.b-apropos) > footer { position: relative; }
-
-/* A pair of the palette: background and the text on it (field color of the data) */
-.ton-peach { background: var(--home-tone-peach); color: var(--home-tone-peach-ink); }
-.ton-sky { background: var(--home-tone-sky); color: var(--home-tone-sky-ink); }
-.ton-coral { background: var(--home-tone-coral); color: var(--home-tone-coral-ink); }
-.ton-mint { background: var(--home-tone-mint); color: var(--home-tone-mint-ink); }
-.ton-pink { background: var(--home-tone-pink); color: var(--home-tone-pink-ink); }
+.page:not(:has(.b-apropos)) > .kc-footer { position: sticky; bottom: 0; }
 
 /* PAUSE: icon 12, circle 32, area to press 44. One for the whole page: any of them stops every movement at once (WCAG 2.2.2) */
-.pause { position: absolute; z-index: var(--home-layer-top); display: grid; grid-template-areas: var(--grid-stack); place-items: center; width: var(--media-tap); height: var(--media-tap); }
+.pause { position: absolute; z-index: var(--media-layer-top); display: grid; grid-template-areas: var(--grid-stack); place-items: center; width: var(--media-tap); height: var(--media-tap); }
 .pause[hidden] { display: none; }
 .pause > * { grid-area: stack; }
 .pause i { width: var(--media-tap-mark); height: var(--media-tap-mark); border-radius: var(--radius-round); background: var(--surface-page); }
 .pause svg { z-index: var(--home-layer-page); width: var(--home-pause-icon); height: var(--home-pause-icon); fill: currentColor; }
 .pause .lire, .pause[aria-pressed="true"] .stop { display: none; }
 .pause[aria-pressed="true"] .lire { display: block; }
-
-/* base/parts/tag/style.css */
-/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page.
-   A pill: small text, gap-inner above and below, inset-tag-x at the sides; grey on the page, white on a photo.
-   Tags stand in one line: one that does not fit is not seen (it wraps to a second line, which the row cuts off). */
-.kc-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: var(--gap-tight);
-  overflow: hidden;
-  max-block-size: calc(var(--type-small-size) * var(--type-small-leading) + var(--gap-inner) + var(--gap-inner));
-}
-.kc-tag {
-  padding: var(--gap-inner) var(--inset-tag-x);
-  border-radius: var(--radius-pill);
-  background: var(--surface-panel);
-  color: var(--text-default);
-  font: var(--type-small);
-  letter-spacing: var(--type-small-tracking);
-  white-space: nowrap;
-}
-.kc-tag--photo { background: var(--surface-plate); }
 
 /* base/parts/drawer/style.css */
 /* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
@@ -869,82 +782,112 @@ main > * { position: relative; z-index: var(--home-layer-page); }
   .kc-drawer { inline-size: var(--media-drawer-width); inset-inline: auto 0; }
 }
 
-/* base/footer/style.css */
-/* Footer of every page (Kamila 22-12, docs/catalog-vs-lab.md No 134, 136): the old footer of the site, measured 22-12 on the lab a74be87.
-   A black screen across the window, as high as the window (more when the content needs it), the curtain under the text.
-   The phrase stands under the navbar (72 + 24, from 630 72 + 48), contacts and legal links at the bottom, on the margin of the window
-   (inset-dock 16 / 32, the edge the dock stands on), not on the grid of the case: as in the old footer. From 1080 the legal links in the middle of the row. */
-.kc-footer {
-  position: relative;
-  isolation: isolate;
-  min-block-size: var(--media-footer);
-  background: var(--surface-footer);
-  color: var(--text-on-dark);
-}
-.kc-footer-curtain { position: absolute; inset: 0; overflow: hidden; }
-.kc-footer-page {
-  position: relative;
+/* base/parts/tag/style.css */
+/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page.
+   A pill: small text, gap-inner above and below, inset-tag-x at the sides; grey on the page, white on a photo.
+   Tags stand in one line: one that does not fit is not seen (it wraps to a second line, which the row cuts off). */
+.kc-tags {
   display: flex;
-  box-sizing: border-box;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--gap-list);
-  min-block-size: var(--media-footer);
-  padding: calc(var(--nav-space) + var(--gap-cover-tags)) var(--inset-dock) var(--gap-cover-tags);
-  pointer-events: none;   /* the mouse moves the curtain; the links take it back */
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--gap-tight);
+  overflow: hidden;
+  max-block-size: calc(var(--type-small-size) * var(--type-small-leading) + var(--gap-inner) + var(--gap-inner));
 }
-.kc-footer-page :is(a, button) { pointer-events: auto; }
-.kc-footer-lead {
-  margin: 0;
-  font: var(--type-display);
-  letter-spacing: var(--type-display-tracking);
-}
-.kc-footer-mail {
-  display: block;
-  inline-size: fit-content;
-  color: inherit;
-  font-weight: var(--type-display-key-weight);
-  font-style: var(--type-display-key-style);
-  text-decoration: none;
-}
-.kc-footer-end { display: grid; gap: var(--gap-list); align-items: end; }
-.kc-footer-contacts, .kc-footer-legal { display: flex; flex-direction: column; gap: var(--gap-tight); margin: 0; padding: 0; list-style: none; }
-.kc-footer-contacts {
-  font: var(--type-body);
-  letter-spacing: var(--type-body-tracking);
-  white-space: nowrap;
-}
-.kc-footer-tel { position: relative; color: inherit; text-decoration: none; }
-.kc-footer-legal > li { display: flex; }
-.kc-footer-link {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-on-dark-muted);
+.kc-tag {
+  padding: var(--gap-inner) var(--inset-tag-x);
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
+  color: var(--text-default);
   font: var(--type-small);
   letter-spacing: var(--type-small-tracking);
   white-space: nowrap;
-  cursor: pointer;
 }
-@media (min-width: 630px) {
-  .kc-footer-page { padding-block: calc(var(--nav-space) + var(--gap-cover-tags) + var(--gap-cover-tags)) var(--gap-list); }
-}
-@media (min-width: 1080px) {
-  .kc-footer-end { grid-template-columns: var(--grid-nav-pill); /* the middle one in the centre, as the logo in the navbar */ }
-  .kc-footer-legal { flex-direction: row; gap: var(--gap-list); }
-}
-/* the area to tap: links one under the other share the space between them, so the areas never overlap; in one row it is 44 high */
-:is(.kc-footer-link, .kc-footer-tel)::before { content: "\a0"; position: absolute; inset: 0; block-size: fit-content; margin-block: auto; padding-block: var(--gap-inner); }
-@media (min-width: 1080px) {
-  .kc-footer-link::before { box-sizing: border-box; block-size: var(--media-tap); }
-}
-.kc-footer-tel::before { box-sizing: border-box; block-size: var(--media-tap); }   /* its neighbour is plain text: 44 high on every screen */
-/* the ring of the base is dark: on the dark surface it takes the colour of the text */
-:is(.kc-footer-mail, .kc-footer-tel, .kc-footer-link):focus-visible { outline-color: var(--text-on-dark); }
+.kc-tag--photo { background: var(--surface-plate); }
 
-/* the legal texts in the side window */
+/* base/parts/tone/style.css */
+/* A pair of the palette: background and the text on it. The data names it by one word (field color): folders of «À propos», plates of the contacts. */
+.kc-tone-peach { background: var(--tone-peach); color: var(--tone-peach-ink); }
+.kc-tone-sky { background: var(--tone-sky); color: var(--tone-sky-ink); }
+.kc-tone-coral { background: var(--tone-coral); color: var(--tone-coral-ink); }
+.kc-tone-mint { background: var(--tone-mint); color: var(--tone-mint-ink); }
+.kc-tone-pink { background: var(--tone-pink); color: var(--tone-pink-ink); }
+
+/* base/nav/style.css */
+/* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
+   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» 8 from the top, bottom and end of the plate. */
+.kc-nav, .kc-nav * { box-sizing: border-box; }
+.kc-nav {
+  position: fixed;
+  z-index: var(--media-layer);
+  top: calc(var(--inset-panel) - var(--gap-tight));
+  left: calc(var(--grid-margin) - var(--gap-tight));
+  right: calc(var(--grid-margin) - var(--gap-tight));
+  display: grid;
+  grid-template-columns: var(--grid-nav);
+  align-items: center;
+  padding: var(--gap-tight);
+  border-radius: var(--radius-pill);
+  color: var(--text-on-dark);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
+  white-space: nowrap;
+  transition: transform var(--motion-quick) var(--motion-ease-soft), background-color var(--motion-quick), color var(--motion-quick), box-shadow var(--motion-quick);
+}
+.kc-nav--plate { background: var(--surface-page); color: var(--text-default); box-shadow: var(--media-nav-shadow); }
+.kc-nav--away:not(:focus-within) { transform: var(--media-nav-away); }
+.kc-nav a { display: flex; align-items: center; height: var(--media-nav-item); padding: 0 var(--inset-nav); border-radius: var(--radius-pill); color: inherit; text-decoration: none; }
+.kc-nav a:focus-visible { outline-color: currentColor; }
+.kc-nav-sections { display: none; }
+.kc-nav-end { display: flex; grid-column: var(--grid-nav-end); justify-self: end; gap: var(--gap-tight); }
+.kc-nav .kc-nav-name { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); transition: translate var(--motion-quick) var(--motion-ease-soft); }
+.kc-nav--plate .kc-nav-name { translate: var(--inset-nav); }   /* it leaves the round edge of the plate */
+.kc-nav .kc-nav-contact { padding: 0 var(--inset-nav-action); background: var(--surface-page); color: var(--surface-deep); transition: background-color var(--motion-quick), color var(--motion-quick); }
+.kc-nav--plate .kc-nav-contact { background: var(--text-default); color: var(--text-on-dark); }
+@media (min-width: 740px) {
+  .kc-nav-sections { display: flex; }
+}
+
+/* base/footer/style.css */
+/* Footer of every page (Kamila 28-12, No 154): one screen, the phrase, the contacts as plates, the last line, on the margins of the grid.
+   The plates fall (behavior.js); without the script and with «reduce motion» they stand in rows at the bottom. */
+.kc-footer, .kc-footer *, .kc-footer ::after { box-sizing: border-box; }
+.kc-footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--media-screen);
+  overflow: hidden;
+  padding: var(--gap-block) 0 var(--inset-panel);
+  background: var(--surface-deep);
+  color: var(--text-bright);
+}
+.kc-footer > * { padding: 0 var(--grid-margin); }
+.kc-footer :is(a, button):focus-visible { outline-color: currentColor; }
+.kc-footer-phrase { margin: 0 0 0 var(--type-large-optical); font: var(--type-large); letter-spacing: var(--type-large-tracking); }
+.kc-footer-phrase span { display: block; }
+.kc-footer-phrase .kc-footer-accent {
+  font-family: var(--type-large-accent-family);
+  font-weight: var(--type-large-accent-weight);
+  font-style: var(--type-large-accent-style);
+  font-variation-settings: var(--type-large-accent-axes);
+  font-optical-sizing: none;
+  letter-spacing: var(--type-large-accent-tracking);
+}
+.kc-contacts { flex: auto; position: relative; display: flex; flex-wrap: wrap; align-content: flex-end; gap: var(--gap-tight); }
+.kc-contact { padding: var(--inset-contact); border-radius: var(--radius-contact); font: var(--type-contact); letter-spacing: var(--type-contact-tracking); text-decoration: none; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.kc-footer--waits .kc-contact { opacity: 0; }
+.kc-footer--falls .kc-contact { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
+.kc-footer-end { position: relative; z-index: var(--media-layer-top); display: flex; gap: var(--inset-panel); padding-top: var(--inset-panel); color: var(--text-on-dark); font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.kc-footer-end > * { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer; }
+.kc-footer-end > ::after { content: ""; position: absolute; inset: var(--media-tap-around); }   /* easy to press, the look stays */
+.kc-footer-end .kc-footer-top { display: none; margin-left: auto; }   /* phone: the last line has room for the legal texts only */
+@media (min-width: 740px) {
+  .kc-footer-end .kc-footer-top { display: block; }
+}
+
+/* base/legal/style.css */
+/* The legal texts in the side window (base/parts/drawer). */
 .kc-legal-group + .kc-legal-group { margin-top: var(--gap-list); }
 .kc-legal-title, .kc-legal-text { margin: 0; }
 .kc-legal-title {
@@ -960,36 +903,6 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 }
 :is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }
 
-/* base/home/blocks/nav/style.css */
-/* NAVBAR. The plate appears once the page is scrolled; «Contact» stands 8 from its top, bottom and end. */
-.b-nav {
-  position: fixed;
-  z-index: var(--media-layer);
-  top: calc(var(--inset-panel) - var(--gap-tight));
-  left: calc(var(--grid-margin) - var(--gap-tight));
-  right: calc(var(--grid-margin) - var(--gap-tight));
-  display: grid;
-  grid-template-columns: var(--home-nav-grid);
-  align-items: center;
-  padding: var(--gap-tight);
-  border-radius: var(--radius-pill);
-  color: var(--text-on-dark);
-  white-space: nowrap;
-  transition: transform var(--motion-home-quick) var(--motion-home-ease), background-color var(--motion-home-quick), color var(--motion-home-quick), box-shadow var(--motion-home-quick);
-}
-.b-nav.down { background: var(--surface-page); color: var(--text-default); box-shadow: var(--home-nav-shadow); }
-.b-nav.cache:not(:focus-within) { transform: var(--home-nav-away); }
-.b-nav nav { display: none; }
-.b-nav .end { display: flex; grid-column: var(--home-nav-end); justify-self: end; gap: var(--gap-tight); }
-.b-nav a { display: flex; align-items: center; height: var(--home-nav-item); padding: 0 var(--home-nav-inset); border-radius: var(--radius-pill); }
-.b-nav .me { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); transition: translate var(--motion-home-quick) var(--motion-home-ease); }
-.b-nav.down .me { translate: var(--home-nav-shift); }
-.b-nav .ct { padding: 0 var(--home-nav-inset-action); background: var(--surface-page); color: var(--home-deep); transition: background-color var(--motion-home-quick), color var(--motion-home-quick); }
-.b-nav.down .ct { background: var(--text-default); color: var(--text-on-dark); }
-@media (min-width: 740px) {
-  .b-nav nav { display: flex; }
-}
-
 /* base/home/blocks/hero/style.css */
 /* FIRST SCREEN. Three rows on one axis: the name with the profession, the place of the drop, the description.
    The drop takes the middle row by itself (behavior.js), so its coordinates are not here. Phone: the same axis. Inside the name the lines stand closer than the profession under it. */
@@ -998,7 +911,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
   grid-template-rows: var(--home-hero-grid);
   row-gap: var(--gap-list);
   justify-items: center;
-  height: var(--home-screen);
+  height: var(--media-screen);
   overflow: hidden;
   padding: var(--home-top) var(--grid-margin) var(--gap-list);
   text-align: center;
@@ -1008,7 +921,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-hero .titre { z-index: var(--home-layer-text); display: grid; gap: var(--gap-title); justify-items: inherit; }
 .b-hero .role { overflow-y: clip; white-space: nowrap; }
 .b-hero .role span { display: block; }
-.b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
+.b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-ease-soft); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
 .b-hero .goutte { position: relative; width: var(--media-fill); }
 .b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); text-wrap: balance; }
@@ -1022,7 +935,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-projets .shot, .b-projets .shot :is(img, video) { position: absolute; inset: 0; width: var(--media-fill); height: var(--media-fill); object-fit: cover; }
 .b-projets .shot { overflow: hidden; }
 .b-projets .shot:not(.on) video { opacity: 0; }
-.b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-home-ease); }
+.b-projets .shot :is(img, video) { transition: transform var(--motion-home-slow) var(--motion-ease-soft); }
 .b-projets .tags { position: absolute; top: var(--inset-plate); inset-inline: var(--inset-plate); }   /* one line: base/parts/tag */
 .b-projets .legende { display: grid; gap: var(--gap-tight); }
 .b-projets .legende > :not(.moyen) { color: var(--text-muted); }
@@ -1054,20 +967,3 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .b-apropos .dossier + .dossier { margin-top: var(--home-tab-under); }   /* the tab of the next folder lies on the one before: a whole pile, no white strips */
 .b-apropos .dossier:not(:last-child) .feuille { padding-bottom: calc(var(--inset-panel) + var(--home-tab)); }   /* the place under that tab; the last one has none */
 .b-apropos .texte span { display: var(--home-sheet-text); }
-
-/* base/home/blocks/pied/style.css */
-/* FOOTER: the phrase, the contacts as plates, the last line. The plates fall (behavior.js); without the script they stand in rows at the bottom. */
-.b-pied { display: flex; flex-direction: column; height: var(--home-screen); overflow: hidden; padding: var(--gap-block) 0 var(--inset-panel); }
-.b-pied > * { padding: 0 var(--grid-margin); }
-.b-pied h2 span { display: block; }
-.b-pied .tas { flex: var(--home-one); position: relative; display: flex; flex-wrap: wrap; align-content: flex-end; gap: var(--gap-tight); }
-.b-pied .tag { padding: var(--home-contact-inset); border-radius: var(--home-contact-radius); font-size: var(--home-size-contact); line-height: var(--home-leading-name); white-space: nowrap; user-select: none; -webkit-user-select: none; }
-.b-pied.attend .tag { opacity: 0; }
-.b-pied.vole .tag { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; }
-.b-pied .fin { z-index: var(--home-layer-top); display: flex; gap: var(--inset-panel); padding-top: var(--inset-panel); }
-.b-pied .fin > * { position: relative; }
-.b-pied .fin > ::after { content: ""; position: absolute; inset: var(--home-tap-around); }   /* easy to press, the look stays */
-.b-pied .haut-page { display: none; margin-left: auto; }   /* phone: the name in the navbar leads to the top */
-@media (min-width: 740px) {
-  .b-pied .haut-page { display: block; }
-}

@@ -41,7 +41,8 @@ const PLACES = [
   ['outer', 'глава → глава; последний блок → «Continuer»', 'gap-chapter', '.kc-gap-chapter'],
   ['outer', 'карточки «Continuer» → футер', 'gap-block', '.kc-next'],
   ['edge', 'поле страницы слева и справа', 'grid-margin', '.kc-grid'],
-  ['edge', 'верх обложки: навбар 72 + гаттер + 24 → теги', 'gap-cover-tags', '.kc-cover'],
+  ['edge', 'верх страницы: край окна → место под навбаром (88 / 96, № 151)', 'page-top', '.kc-case'],
+  ['edge', 'верх обложки: место под навбаром + 24 → теги', 'gap-cover-tags', '.kc-cover'],
   // rhythm: a pair of one element
   ['rhythm', 'заголовок → текст', 'gap-title', '.kc-gap-title'],
   // its own relation (Kamila 16-12, decision 3 on 3б and 4.6в): the cover title → description has two steps, 24 from 630, 16 below (No 103)
@@ -89,6 +90,7 @@ const PLACES = [
   ['inner', 'поле шапки окна «Prompt» сверху и снизу', 'inset-drawer-y', '*'],
   ['inner', 'внутри мелкого элемента (плашка, тег, вкладка)', 'gap-inner', '*'],
   ['inner', 'внутри мелкого элемента (плашка, тег, вкладка)', 'gap-inner-x', '*'],
+  ['inner', 'тег: край пилюли → слово по бокам (12, № 151)', 'inset-tag-x', '.kc-tag'],
 ];
 const CHROME = /kc-nav|kc-dock|kc-sommaire|kc-pill|kc-lang|kc-hire|kc-skip/;   // navbar, dock, Sommaire
 

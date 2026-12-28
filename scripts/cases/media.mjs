@@ -2,7 +2,7 @@
 // read by scripts/cases/images.mjs (makes the files) and by the blocks through scripts/cases/build.mjs (writes <picture>).
 // The data never names a proportion by screen: <id>.sources.json holds the file, its crop, the intended ratio and the focus;
 // the block decides the rest (base/catalog.md, «Photos»; measured in the lab a74be87 13-12):
-//   image-full    from 1080: 960 wide, as high as a 10-column frame (base/layout/media.json, «wide»), unless the frame
+//   image-full    from 1080: its own proportion made wider by the rule «wide» of base/layout/media.json, unless the frame
 //                 has its own ratio; 500–1079: own proportion; below 500: the vertical file (art), ratioMobile, or own.
 //   image-pair    from 500: side by side, both in the proportion of the first frame (its ratio, or its own); below 500: each in its own.
 //                 Variant slider (step 4.5): both in the proportion of the first on every screen (one frame with the curtain).
@@ -28,15 +28,16 @@ export const PHOTO_BLOCKS = ['hero-reveal', 'image-full', 'image-pair', 'image-r
 const prim = (v) => { const m = /^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v); return m ? tokens.primitive[m[1]][m[2]].value : v; };
 const px = (v) => parseFloat(prim(v));
 const G = tokens.role.grid;
+const lane = (v) => { const [a, b] = v.split('/').map(Number); return b - a; };   // «2 / 12» → 10 columns
 export const grid = {
   desktop: px(tokens.breakpoints.desktop.value), phone: px(tokens.breakpoints.phone.value),
-  page: 1504, side: px(tokens.primitive.grid['margin-wide'].value), media: 10,   // the page grid: its widest content, the margin before it, columns of the photo lane
+  page: px('{grid.content}'), side: px('{grid.margin-wide}'), media: lane(G['lane-media'].value.desktop),   // from 1080: the widest content, the margin before it, columns of the photo lane
   gutter: { base: px(G.gutter.value.base), phone: px(G.gutter.value.phone), desktop: px(G.gutter.value.desktop) },
   margin: { base: px(G.margin.value.base), phone: px(G.margin.value.phone) },
   columns: px(G.columns.value),   // 12 on every screen (Kamila 27-12, No 144)
 };
-// From 1080 a single wide frame is cut to the height of a frame of rules.wide.columns columns.
-export const WIDE = 960 / 796;
+// From 1080 a single wide photo is cut: this much wider than its own proportion (base/layout/media.json, «wide»).
+export const WIDE = rules.wide.width / rules.wide.height;
 const [fx, fy] = tokens.role.media.focus.value.split(' ').map((s) => parseFloat(s) / 100);
 export const DEFAULT_FOCUS = { x: fx, y: fy };
 // The frame of the cover (step 4.3г): role media-cover, «w / h» below 500 (base) and from 500 (phone).

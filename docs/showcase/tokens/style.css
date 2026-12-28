@@ -1,12 +1,12 @@
 /* Summary page of the tokens (step 4.2). Hand-written layout of the page; every value is a token.
    The page shows primitives too (it is their showcase); blocks and layout of the cases use roles only. */
 :where(.kc-grid) :where(h1, h2, h3, p, ul, dl, dd, pre) { margin: 0; }
-:is(.t-body, .t-cover-desc, .t-caption, .t-label, .t-chapter-num) { color: var(--text-muted); }
+:is(.t-body, .t-cover-desc, .t-small) { color: var(--text-muted); }
 .t-body strong { font-weight: var(--type-body-label-weight); color: var(--text-default); }
-.t-cover-line2 { font-family: var(--type-cover-line2-family); font-weight: var(--type-cover-line2-weight); font-style: var(--type-cover-line2-style); font-variation-settings: var(--type-cover-line2-axes); letter-spacing: var(--type-cover-line2-tracking); }
-.t-phrase strong { font-family: var(--type-phrase-key-family); font-weight: var(--type-phrase-key-weight); font-style: var(--type-phrase-key-style); font-variation-settings: var(--type-phrase-key-axes); letter-spacing: var(--type-phrase-key-tracking); line-height: 0; }
-.t-phrase--quote { margin-top: var(--gap-title); text-wrap: balance; }
-.t-chapter.t-chapter--figure { font-weight: var(--type-chapter-figure-weight); margin-top: var(--gap-title); }
+.t-large-accent { font-family: var(--type-large-accent-family); font-weight: var(--type-large-accent-weight); font-style: var(--type-large-accent-style); font-variation-settings: var(--type-large-accent-axes); letter-spacing: var(--type-large-accent-tracking); }
+.t-large strong { font-family: var(--type-large-accent-family); font-weight: var(--type-large-accent-weight); font-style: var(--type-large-accent-style); font-variation-settings: var(--type-large-accent-axes); letter-spacing: var(--type-large-accent-tracking); line-height: 0; }
+.t-large--quote { margin-top: var(--gap-title); text-wrap: balance; }
+.t-medium.t-medium--figure { margin-top: var(--gap-title); }
 .t-code { white-space: pre-wrap; background: var(--surface-panel); border-radius: var(--radius-case); padding: var(--p-space-3); color: var(--text-default); }
 code { font-family: var(--type-code-family); }
 
@@ -23,7 +23,7 @@ main.kc-grid { padding-bottom: var(--gap-chapter); }
 .row { margin-top: var(--gap-block); padding-top: var(--gap-row); border-top: var(--line-width) solid var(--line-subtle); }
 .row-name { font: var(--type-item-title); letter-spacing: var(--type-item-title-tracking); }
 .row-name code { font-weight: var(--type-body-weight); color: var(--text-muted); }
-.row-spec, .row-live { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); color: var(--text-muted); margin-top: var(--gap-tight); }
+.row-spec, .row-live { font: var(--type-small); letter-spacing: var(--type-small-tracking); color: var(--text-muted); margin-top: var(--gap-tight); }
 .row-live span { color: var(--text-default); }
 .row-sample { margin-top: var(--gap-list); }
 

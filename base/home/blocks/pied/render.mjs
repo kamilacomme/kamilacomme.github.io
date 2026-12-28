@@ -12,5 +12,5 @@ export const render = (d, { l, esc, media, legal }) => {
 <div class="tas" data-engine="${media('matter.js')}">
 ${c.contacts.map(plate).join('\n')}
 </div>
-<div class="petit">${legal.map((x) => `<button type="button" data-drawer="${x.id}" aria-haspopup="dialog">${esc(l(x.title))}</button>`).join('')}<a href="#page" class="haut-page">${esc(l(d.page.top))}</a></div>`;
+<div class="fin petit clair">${legal.map((x) => `<button type="button" data-drawer="${x.id}" aria-haspopup="dialog">${esc(l(x.title))}</button>`).join('')}<a href="#page" class="haut-page">${esc(l(d.page.top))}</a></div>`;
 };

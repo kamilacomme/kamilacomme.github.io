@@ -2,6 +2,23 @@
 
 > **22-12:** the tests `tests/case/*` named below checked the old case pages and were removed with them (step 4.9в, decision of Kamila). The rules stay. The new pages are checked by `scripts/cases/tools/`.
 
+## The roles now (Kamila 28-12 and 29-12, `docs/catalog-vs-lab.md` No 151, 153)
+
+One set for the home page and the cases; the numbers stand in `base/tokens.json` and in the table «Sizes by screen» of `base/catalog.md`.
+
+| Role | What it is on the page |
+| --- | --- |
+| `large` | title of a cover, lead, quote, «Continuer à explorer», headings of the home page and of the footer |
+| `medium` | title of a chapter, figure of a panel, name of a card, folders of «À propos» |
+| `subheading` | subheading, table title, title of a window |
+| `cover-desc` | description under the title of a cover |
+| `body` | all text that is read: paragraphs, tables, passport, descriptions of the projects and of the first screen |
+| `item-title` | title of an item, value of a bar: the size of `body`, weight 600 |
+| `small` | service text: menu, tags, captions, numbers of chapters, labels, tabs, the last line of the page |
+| `code` | code and prompts: monospace, the size of `small` |
+
+## Before 28-12 (history: the old case pages)
+
 Every visible text on a case page (`/cases/<id>/`, `/en/cases/<id>/`) has one role from this table. A new block first gets its role here, then its CSS.
 One size and one role means one line height. The table is enforced by `tests/case/roles-check.cjs` (table and dictionary: `tests/case/typography-roles.cjs`).
 Sizes are desktop / tablet / phone (profile in `<html data-kc-profile>`). Ink = `--text-default` (#222022), Muted = `--text-muted` (#5c575c).

@@ -1,0 +1,21 @@
+/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page.
+   A pill: small text, gap-inner above and below, inset-tag-x at the sides; grey on the page, white on a photo.
+   Tags stand in one line: one that does not fit is not seen (it wraps to a second line, which the row cuts off). */
+.kc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--gap-tight);
+  overflow: hidden;
+  max-block-size: calc(var(--type-small-size) * var(--type-small-leading) + var(--gap-inner) + var(--gap-inner));
+}
+.kc-tag {
+  padding: var(--gap-inner) var(--inset-tag-x);
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
+  white-space: nowrap;
+}
+.kc-tag--photo { background: var(--surface-plate); }

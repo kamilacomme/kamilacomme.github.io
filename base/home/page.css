@@ -1,37 +1,39 @@
 /* The new home page (28-12, No 148): what every block of it shares. Numbers: base/home/tokens.css, built from «home» of base/tokens.json.
    Rule of distances: the parent sets the inner margins and the step between its children; a child has no outer margin of its own.
    The reset touches only the page (.page): the side window of the base that stands after it keeps its own look. */
-html { background: var(--home-paper); -webkit-text-size-adjust: var(--media-fill); text-size-adjust: var(--media-fill); }
+html { background: var(--surface-page); -webkit-text-size-adjust: var(--media-fill); text-size-adjust: var(--media-fill); }
 body {
   margin: 0;
   overflow-x: clip;
-  color: var(--home-ink);
-  font: var(--home-weight-text) var(--home-size-text)/var(--home-leading-small) var(--home-font-text);
-  letter-spacing: var(--home-tracking-text);
+  color: var(--text-default);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
 }
 .page, .page *, .page ::after { box-sizing: border-box; }
 .page :where(h1, h2, p) { margin: 0; font: inherit; }
 .page :where(button) { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
 .page :where(a) { color: inherit; text-decoration: none; }
-:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--home-focus-offset); }
+:focus-visible { outline: var(--focus-width) solid currentColor; outline-offset: var(--focus-offset); }
 
-/* TEXT: the name .nom, large .gros, medium .moyen, small without a class. No other size. .it is the italic of key words. */
-.nom { font-size: var(--home-size-name); line-height: var(--home-leading-name); font-weight: var(--home-weight-name); letter-spacing: var(--home-tracking-name); }
-.gros { font-size: var(--home-size-large); line-height: var(--home-leading-large); font-weight: var(--home-weight-title); letter-spacing: var(--home-tracking-large); }
+/* TEXT: the roles of the cases (No 151). Large .gros, medium .moyen, read text without a class, service text .petit; the name .nom has
+   a size of its own. No other size. .it is the italic of key words, the same as in the cases. */
+.nom { font: var(--type-large); font-size: var(--home-size-name); line-height: var(--home-leading-name); letter-spacing: var(--type-large-tracking); }
+.gros { font: var(--type-large); letter-spacing: var(--type-large-tracking); }
 h2.gros { margin-left: var(--home-optical); }
-.moyen { font-size: var(--home-size-medium); line-height: var(--home-leading-medium); font-weight: var(--home-weight-title);  letter-spacing: var(--home-tracking-large); }
-.it { font-family: var(--home-font-accent); font-style: italic; font-weight: var(--home-weight-text); letter-spacing: var(--home-tracking-text); font-variation-settings: var(--home-font-axes); font-optical-sizing: none; }
+.moyen { font: var(--type-medium); letter-spacing: var(--type-medium-tracking); }
+.petit { font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.it { font-family: var(--type-large-accent-family); font-style: var(--type-large-accent-style); font-weight: var(--type-large-accent-weight); letter-spacing: var(--type-large-accent-tracking); font-variation-settings: var(--type-large-accent-axes); font-optical-sizing: none; }
 
 /* a heading for screen readers only */
 .lu { position: absolute; width: var(--media-hidden); height: var(--media-hidden); overflow: hidden; clip-path: var(--media-hidden-clip); }
 
-/* PAGE: a plain block .bloc; a dark block .fonce (large text pink, small text .petit white).
+/* PAGE: a plain block .bloc; a dark block .fonce (large text pink, small text .clair white).
    The footer lies under the page and opens like a curtain, except with the folders of «À propos»: two layered movements in a row are too many. */
-.bloc { display: grid; gap: var(--home-gap-head); padding: var(--home-gap-section) var(--home-margin) 0; background: var(--home-paper); }
-main > .bloc:last-child { padding-bottom: var(--home-gap-section); }
+.bloc { display: grid; gap: var(--gap-list); padding: var(--gap-section) var(--grid-margin) 0; background: var(--surface-page); }
+main > .bloc:last-child { padding-bottom: var(--gap-section); }
 main > * { position: relative; z-index: var(--home-layer-page); }
 .fonce { background: var(--home-deep); color: var(--home-bright); }
-.fonce .petit { color: var(--home-paper); }
+.clair { color: var(--text-on-dark); }
 .page > footer { position: sticky; bottom: 0; }
 .page:has(.b-apropos) > footer { position: relative; }
 
@@ -46,7 +48,7 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .pause { position: absolute; z-index: var(--home-layer-top); display: grid; grid-template-areas: var(--grid-stack); place-items: center; width: var(--media-tap); height: var(--media-tap); }
 .pause[hidden] { display: none; }
 .pause > * { grid-area: stack; }
-.pause i { width: var(--media-tap-mark); height: var(--media-tap-mark); border-radius: var(--radius-round); background: var(--home-paper); }
+.pause i { width: var(--media-tap-mark); height: var(--media-tap-mark); border-radius: var(--radius-round); background: var(--surface-page); }
 .pause svg { z-index: var(--home-layer-page); width: var(--home-pause-icon); height: var(--home-pause-icon); fill: currentColor; }
 .pause .lire, .pause[aria-pressed="true"] .stop { display: none; }
 .pause[aria-pressed="true"] .lire { display: block; }

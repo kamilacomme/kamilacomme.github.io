@@ -1,12 +1,12 @@
 /* «À PROPOS» IN FOLDERS. Every folder sticks at the same height, so each one covers the one before it, and the tabs gather in one row.
    No script: one device on every screen. The place of a tab comes from the empty places before and after it in the markup. */
-.b-apropos { gap: var(--home-gap-rows); }
+.b-apropos { gap: var(--gap-block); }
 .b-apropos .it { line-height: 0; }   /* the italic does not push the lines apart */
 .b-apropos .dossier { display: block; position: sticky; top: var(--home-top); }
 .b-apropos .rang { display: grid; grid-auto-flow: column; grid-auto-columns: var(--grid-track); height: var(--home-tab); }
-.b-apropos .onglet { font-size: var(--home-size-small); padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
-.b-apropos .feuille { display: grid; grid-template: var(--home-sheet-grid); column-gap: var(--home-gutter); row-gap: var(--home-sheet-gap); align-items: end; height: var(--home-sheet); padding: var(--home-edge); }
-.b-apropos .moyen { grid-column: var(--home-card-row); align-self: start; }
+.b-apropos .onglet { padding: var(--home-tab-inset); border-radius: var(--home-tab-radius); text-align: var(--home-tab-line); }
+.b-apropos .feuille { display: grid; grid-template: var(--home-sheet-grid); column-gap: var(--grid-gutter); row-gap: var(--home-sheet-gap); align-items: end; height: var(--home-sheet); padding: var(--inset-panel); }
+.b-apropos .moyen { grid-column: var(--grid-lane-all); align-self: start; }
 .b-apropos .dossier + .dossier { margin-top: var(--home-tab-under); }   /* the tab of the next folder lies on the one before: a whole pile, no white strips */
-.b-apropos .dossier:not(:last-child) .feuille { padding-bottom: calc(var(--home-edge) + var(--home-tab)); }   /* the place under that tab; the last one has none */
+.b-apropos .dossier:not(:last-child) .feuille { padding-bottom: calc(var(--inset-panel) + var(--home-tab)); }   /* the place under that tab; the last one has none */
 .b-apropos .texte span { display: var(--home-sheet-text); }

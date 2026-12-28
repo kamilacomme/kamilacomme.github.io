@@ -8,7 +8,7 @@ export const render = (d, { l, esc }) => {
   const folder = (s, n) => {
     const el = s.contact ? 'a' : 'div', places = (k) => '<span></span>'.repeat(k), ton = `ton-${s.color}`;
     return `<${el} class="dossier"${s.contact ? ' href="#contact"' : ''}>
-<span class="rang">${places(n)}<span class="onglet ${ton}">${esc(s.year)}</span>${places(stages.length - 1 - n)}</span>
+<span class="rang">${places(n)}<span class="onglet petit ${ton}">${esc(s.year)}</span>${places(stages.length - 1 - n)}</span>
 <span class="feuille ${ton}"><span class="moyen">${esc(l(s.name))}</span><span>${esc(l(s.role))}</span><span class="texte">${s.text.map((t) => `<span>${esc(l(t))}</span>`).join(' ')}</span></span>
 </${el}>`;
   };

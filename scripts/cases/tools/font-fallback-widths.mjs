@@ -26,7 +26,7 @@ for (const c of ['jane', 'greenly', 'motion']) for (const l of ['', 'en/']) {
   const [s, t] = await p.evaluate(() => [[...document.querySelectorAll('h1,h2,h3,p,li')].slice(0, 80).map((e) => e.textContent).join(' '), document.querySelector('.kc-cover-line2').textContent + ' ']);
   sample += s; line2 += t;
 }
-const FACES = [['Host Grotesk', 'normal', 400, 'Arial', sample], ['Host Grotesk', 'normal', 700, 'Arial', sample], ['Newsreader', 'italic', 400, 'Times New Roman', line2]];
+const FACES = [['Host Grotesk', 'normal', 400, 'Arial', sample], ['Host Grotesk', 'normal', Number(tokens.primitive.weight.semibold.value), 'Arial', sample], ['Newsreader', 'italic', 400, 'Times New Roman', line2]];
 const ratios = await p.evaluate(async ([FACES, axes]) => {
   const width = (family, style, weight, text) => {   // a line of the page, not a canvas: only here the optical size can be set
     const e = document.createElement('span');

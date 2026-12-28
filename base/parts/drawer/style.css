@@ -1,6 +1,6 @@
 /* Window «Prompt» (step 4.3г; lab a74be87, measured 14-12): the row that opens it, and the window itself.
    A part of the base, not a block: the blocks that open such a window (prompt-anatomy, ai-episode) name it in `parts`.
-   Row: 44 high (tap), lines over and under it, the label in the ui role, «+» at the right.
+   Row: 44 high (tap), lines over and under it, the label in the role small, «+» at the right.
    Window: on the right, 560 wide from 500, the whole screen below 500; the page under it darkened (backdrop);
    head: title (subheading role) and the close button 44 with a grey square 32; body: the prompt in the code role on grey. */
 .kc-action {
@@ -16,9 +16,8 @@
   border-block: var(--line-width) solid var(--line-subtle);
   background: transparent;
   color: var(--text-default);
-  font: var(--type-ui);
-  letter-spacing: var(--type-ui-tracking);
-  text-transform: var(--type-ui-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   text-align: start;
   cursor: pointer;
 }
@@ -52,7 +51,6 @@
   margin: 0;
   font: var(--type-subheading);
   letter-spacing: var(--type-subheading-tracking);
-  text-transform: var(--type-subheading-case);
 }
 .kc-drawer-close {
   display: grid;
@@ -65,8 +63,8 @@
   border: 0;
   background: transparent;
   color: var(--text-default);
-  font: var(--type-ui);
-  letter-spacing: var(--type-ui-tracking);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   cursor: pointer;
 }
 .kc-drawer-close span {
@@ -90,7 +88,6 @@
   color: var(--text-default);
   font: var(--type-code);
   letter-spacing: var(--type-code-tracking);
-  text-transform: var(--type-code-case);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

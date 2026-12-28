@@ -26,6 +26,8 @@
 .gap-band--gap-tight { height: var(--gap-tight); }
 .gap-band--gap-track { height: var(--gap-track); }
 .gap-band--inset-panel { height: var(--inset-panel); }
+.gap-band--page-top { height: var(--page-top); }
+.gap-band--inset-tag-x { height: var(--inset-tag-x); }
 .scale-bar--1 { width: var(--p-space-1); }
 .scale-bar--2 { width: var(--p-space-2); }
 .scale-bar--3 { width: var(--p-space-3); }
@@ -35,6 +37,8 @@
 .scale-bar--8 { width: var(--p-space-8); }
 .scale-bar--9 { width: var(--p-space-9); }
 .scale-bar--10 { width: var(--p-space-10); }
+.scale-bar--11 { width: var(--p-space-11); }
+.scale-bar--12 { width: var(--p-space-12); }
 .scale-bar--16 { width: var(--p-space-16); }
 .scale-bar--20 { width: var(--p-space-20); }
 .scale-bar--24 { width: var(--p-space-24); }
@@ -123,25 +127,18 @@
 .radius-box--pill { border-radius: var(--radius-pill); }
 .radius-box--case { border-radius: var(--radius-case); }
 .radius-box--round { border-radius: var(--radius-round); }
-.t-cover { font: var(--type-cover); letter-spacing: var(--type-cover-tracking); text-transform: var(--type-cover-case); }
-.t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); text-transform: var(--type-display-case); }
-.t-phrase { font: var(--type-phrase); letter-spacing: var(--type-phrase-tracking); text-transform: var(--type-phrase-case); }
-.t-chapter { font: var(--type-chapter); letter-spacing: var(--type-chapter-tracking); text-transform: var(--type-chapter-case); }
-.t-subheading { font: var(--type-subheading); letter-spacing: var(--type-subheading-tracking); text-transform: var(--type-subheading-case); }
-.t-chapter-num { font: var(--type-chapter-num); letter-spacing: var(--type-chapter-num-tracking); text-transform: var(--type-chapter-num-case); }
-.t-cover-desc { font: var(--type-cover-desc); letter-spacing: var(--type-cover-desc-tracking); text-transform: var(--type-cover-desc-case); }
-.t-item-title { font: var(--type-item-title); letter-spacing: var(--type-item-title-tracking); text-transform: var(--type-item-title-case); }
-.t-body { font: var(--type-body); letter-spacing: var(--type-body-tracking); text-transform: var(--type-body-case); }
-.t-ui { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
-.t-caption { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
-.t-label { font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: var(--type-label-case); }
-.t-tag { font: var(--type-tag); letter-spacing: var(--type-tag-tracking); text-transform: var(--type-tag-case); }
-.t-code { font: var(--type-code); letter-spacing: var(--type-code-tracking); text-transform: var(--type-code-case); }
-.t-logo { font: var(--type-logo); letter-spacing: var(--type-logo-tracking); text-transform: var(--type-logo-case); }
-.t-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
-.t-ui-nav { font: var(--type-ui-nav); letter-spacing: var(--type-ui-nav-tracking); text-transform: var(--type-ui-nav-case); }
-.t-card { font: var(--type-card); letter-spacing: var(--type-card-tracking); text-transform: var(--type-card-case); }
-.t-stat { font: var(--type-stat); letter-spacing: var(--type-stat-tracking); text-transform: var(--type-stat-case); }
+.t-large { font: var(--type-large); letter-spacing: var(--type-large-tracking); }
+.t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.t-medium { font: var(--type-medium); letter-spacing: var(--type-medium-tracking); }
+.t-subheading { font: var(--type-subheading); letter-spacing: var(--type-subheading-tracking); }
+.t-cover-desc { font: var(--type-cover-desc); letter-spacing: var(--type-cover-desc-tracking); }
+.t-body { font: var(--type-body); letter-spacing: var(--type-body-tracking); }
+.t-item-title { font: var(--type-item-title); letter-spacing: var(--type-item-title-tracking); }
+.t-small { font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.t-code { font: var(--type-code); letter-spacing: var(--type-code-tracking); }
+.t-logo { font: var(--type-logo); letter-spacing: var(--type-logo-tracking); }
+.t-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); }
+.t-ui-nav { font: var(--type-ui-nav); letter-spacing: var(--type-ui-nav-tracking); }
 .font-sample--host-grotesk-latin-wght-normal { font-family: var(--p-font-text); font-style: normal; }
 .font-sample--host-grotesk-extra-wght-normal { font-family: var(--p-font-text); font-style: normal; }
 .font-sample--newsreader-latin-opsz-italic { font-family: var(--p-font-accent); font-style: italic; }

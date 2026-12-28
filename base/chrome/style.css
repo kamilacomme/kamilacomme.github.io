@@ -45,9 +45,8 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   min-inline-size: var(--media-tap);
   padding-inline: var(--inset-control);
   border-radius: var(--radius-case);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
 }
 .kc-nav-logo { display: inline-flex; align-items: center; justify-self: start; min-block-size: var(--media-tap); }
 .kc-nav-logo-text {
@@ -56,9 +55,8 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   gap: var(--gap-inner);
   font: var(--type-logo);
   letter-spacing: var(--type-logo-tracking);
-  text-transform: var(--type-logo-case);
 }
-.kc-nav-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); text-transform: var(--type-logo-mark-case); }
+.kc-nav-logo-mark { font: var(--type-logo-mark); letter-spacing: var(--type-logo-mark-tracking); }
 /* «Me recruter»: the plate is the inner span (32 below 630, 44 from 630); the link keeps the 44 to tap */
 .kc-nav-hire { display: inline-flex; align-items: center; min-block-size: var(--media-tap); }
 .kc-nav-hire > span {
@@ -71,10 +69,9 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   color: var(--text-default);
   font: var(--type-ui-nav);
   letter-spacing: var(--type-ui-nav-tracking);
-  text-transform: var(--type-ui-nav-case);
 }
 @media (min-width: bp(compact)) {
-  .kc-nav-grid { inline-size: var(--grid-width); margin-inline: var(--grid-margin); }
+  .kc-nav-grid { margin-inline: var(--grid-margin); }
   .kc-nav-start { display: flex; }
   .kc-nav-logo { justify-self: center; }
 }
@@ -130,9 +127,8 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   border-start-end-radius: var(--radius-case);
   background: var(--surface-dock);
   color: var(--text-on-dark);
-  font: var(--type-ui-nav);
-  letter-spacing: var(--type-ui-nav-tracking);
-  text-transform: var(--type-ui-nav-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   pointer-events: auto;
@@ -151,15 +147,14 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
   border-radius: var(--radius-case);
   background: var(--surface-page);
   color: var(--text-default);
-  font: var(--type-ui);
+  font: var(--type-small);
   pointer-events: auto;
 }
 .kc-sommaire[hidden] { display: none; }
 .kc-sommaire-title {
   margin: 0 0 var(--inset-sommaire-end);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   color: var(--text-muted);
 }
 .kc-sommaire-list { margin: 0; padding: 0; list-style: none; }
@@ -176,7 +171,7 @@ html[data-nav-hidden] .kc-nav { translate: var(--media-nav-shift); }
 .kc-sommaire-link:hover { background: var(--surface-panel); }
 .kc-sommaire-num { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .kc-sommaire-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kc-sommaire-link[aria-current] { font-weight: var(--type-subheading-weight); }   /* the current chapter in 600, as in the lab */
+.kc-sommaire-link[aria-current] { font-weight: var(--type-item-title-weight); }   /* the current chapter in 600, as in the lab */
 .kc-sommaire-link[aria-current] .kc-sommaire-num { color: var(--text-default); }
 @media (min-width: bp(compact)) {
   .kc-sommaire { align-self: flex-start; inline-size: var(--media-sommaire-width); }

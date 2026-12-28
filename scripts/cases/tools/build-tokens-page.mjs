@@ -64,37 +64,30 @@ const track = find(greenly, 'track');
 const site = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/site.json', import.meta.url), 'utf8'));   // texts of the navbar and the dock (step 4.3д)
 const footer = JSON.parse(fs.readFileSync(new URL('../../../content/cases-base/footer.json', import.meta.url), 'utf8'));
 const typeSamples = {
-  cover: `<p class="t-cover" lang="fr">${fr(hero.title)}<br><span class="t-cover-line2">${fr(hero.titleLine2)}</span></p>`,
+  large: `<p class="t-large" lang="fr">${fr(hero.title)}<br><span class="t-large-accent">${fr(hero.titleLine2)}</span></p><p class="t-large t-large--quote" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-large t-large--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
   display: `<p class="t-display" lang="fr">${fr(footer.lead.fr)}</p>`,
-  phrase: `<p class="t-phrase" lang="fr">${fr(site.next.title)}</p><p class="t-phrase t-phrase--quote" lang="fr">${withKeys(lead.text.fr, lead.keys.fr)}</p><p class="t-phrase t-phrase--quote" lang="en">${withKeys(quote.text, quote.keys)}</p>`,
-  chapter: `<p class="t-chapter" lang="fr">${fr(chapter2.title)}</p><p class="t-chapter t-chapter--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`,
+  medium: `<p class="t-medium" lang="fr">${fr(chapter2.title)}</p><p class="t-medium t-medium--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`,
   subheading: `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`,
-  'chapter-num': `<p class="t-chapter-num">02</p>`,
   'cover-desc': `<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`,
-  'item-title': `<p class="t-item-title" lang="fr">${fr(principle.title)}</p>`,
   body: `<p class="t-body" lang="fr">${fr(principle.text)}</p>`,
-  ui: `<p class="t-ui" lang="fr">${episodes.map((e) => fr(e.title)).join(' &nbsp;·&nbsp; ')}</p>`,
-  caption: `<p class="t-caption" lang="fr">${fr(rowCaption)}</p>`,
-  tag: `<p class="t-tag" lang="fr">${hero.tags.map((x) => fr(x)).join(' &nbsp; ')}</p>`,
-  label: `<p class="t-label" lang="fr">${hero.passport.map((r) => fr(r.label)).join(' &nbsp; ')}</p>`,
+  'item-title': `<p class="t-item-title" lang="fr">${fr(principle.title)}</p><p class="t-item-title" lang="fr">${bars.bars.map((b) => fr(b.value)).join(' &nbsp;·&nbsp; ')}</p>`,
+  small: `<p class="t-small" lang="fr">02 &nbsp;·&nbsp; ${episodes.map((e) => fr(e.title)).join(' &nbsp;·&nbsp; ')}</p><p class="t-small" lang="fr">${hero.tags.map((x) => fr(x)).join(' &nbsp; ')}</p><p class="t-small" lang="fr">${fr(rowCaption)}</p>`,
   code: `<pre class="t-code" lang="fr">${esc(code.code)}</pre>`,
   logo: `<p class="t-logo">Kamila Comme<sup class="t-logo-mark">®</sup></p>`,
   'logo-mark': `<p class="t-logo-mark">®</p>`,
-  'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr} &nbsp;·&nbsp; 03</p>`,
-  card: `<p class="t-card" lang="fr">${fr(hero.title)}</p>`,
-  stat: `<p class="t-stat" lang="fr">${bars.bars.map((b) => fr(b.value)).join(' &nbsp;·&nbsp; ')}</p>`,
+  'ui-nav': `<p class="t-ui-nav" lang="fr">${site.nav.hire.fr}</p>`,
 };
 const roleName = {
-  cover: 'Обложка', display: 'Фраза футера', phrase: 'Большая фраза', chapter: 'Глава', subheading: 'Подзаголовок', 'chapter-num': 'Номер главы',
-  'cover-desc': 'Описание обложки', 'item-title': 'Название пункта', body: 'Текст', ui: 'Интерфейс', caption: 'Подпись', label: 'Метка', tag: 'Тег', code: 'Код',
-  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка навбара и язычок дока', card: 'Название карточки «Continuer»', stat: 'Число у полосы',
+  large: 'Крупный текст', display: 'Фраза старого футера', medium: 'Средний текст', subheading: 'Подзаголовок', 'cover-desc': 'Описание обложки',
+  body: 'Текст', 'item-title': 'Название пункта', small: 'Служебный текст', code: 'Код',
+  logo: 'Лого в навбаре', 'logo-mark': 'Знак ® у лого', 'ui-nav': 'Кнопка старого навбара',
 };
 const typeRows = Object.entries(T.role.type).map(([k, t]) => {
   if (!typeSamples[k]) throw new Error(`no sample for type role ${k}`);
   const fam = resolve(t.family).split(',')[0];
   return `<article class="row">
   <header class="row-head"><h3 class="row-name">${roleName[k]} <code>${k}</code></h3>
-  <p class="row-spec">${esc(fam)} · размер ${byScreen(t.size)} · строка ${byScreen(t.leading)} · вес ${px(t.weight)}${t.style === 'italic' ? ' курсив' : ''}${t.case === 'uppercase' ? ' · капс' : ''} · трекинг ${esc(resolve(t.tracking))}</p>
+  <p class="row-spec">${esc(fam)} · размер ${byScreen(t.size)} · строка ${byScreen(t.leading)} · вес ${px(t.weight)}${t.style === 'italic' ? ' курсив' : ''} · трекинг ${esc(resolve(t.tracking))}</p>
   <p class="row-live">сейчас: <span data-live-type="${k}"></span></p></header>
   <div class="row-sample">${typeSamples[k]}</div>
 </article>`;
@@ -103,32 +96,34 @@ const typeRows = Object.entries(T.role.type).map(([k, t]) => {
 // Spacing: every gap between two real texts, the gap itself is the pink band.
 const gapDemo = {
   'gap-title': [`<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`, `<p class="t-body" lang="fr">${fr(lightText.text)}</p>`],
-  'gap-cover-title': [`<p class="t-cover" lang="fr">${fr(hero.title)}</p>`, `<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`],
-  'gap-list': [`<p class="t-chapter" lang="fr">${fr(chapter2.title)}</p>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
-  'gap-row': [`<p class="t-body" lang="fr"><span class="t-label">${fr(hero.passport[0].label)}</span> ${fr(hero.passport[0].value)}</p><hr class="demo-line">`, `<p class="t-body" lang="fr"><span class="t-label">${fr(hero.passport[1].label)}</span> ${fr(hero.passport[1].value)}</p>`],
-  'gap-block': [`<p class="t-body" lang="fr">${fr(chapterIntro.text)}</p>`, `<div class="demo-photo"><span class="t-caption">фото</span></div>`],
-  'gap-section': [`<div class="demo-photo"><span class="t-caption">фото</span></div>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
-  'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-chapter-num">02</p><p class="t-chapter t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
-  'nav-space': [`<div class="demo-photo"><span class="t-caption">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
+  'gap-cover-title': [`<p class="t-large" lang="fr">${fr(hero.title)}</p>`, `<p class="t-cover-desc" lang="fr">${fr(hero.description)}</p>`],
+  'gap-list': [`<p class="t-medium" lang="fr">${fr(chapter2.title)}</p>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
+  'gap-row': [`<p class="t-body" lang="fr"><span class="t-small">${fr(hero.passport[0].label)}</span> ${fr(hero.passport[0].value)}</p><hr class="demo-line">`, `<p class="t-body" lang="fr"><span class="t-small">${fr(hero.passport[1].label)}</span> ${fr(hero.passport[1].value)}</p>`],
+  'gap-block': [`<p class="t-body" lang="fr">${fr(chapterIntro.text)}</p>`, `<div class="demo-photo"><span class="t-small">фото</span></div>`],
+  'gap-section': [`<div class="demo-photo"><span class="t-small">фото</span></div>`, `<p class="t-subheading" lang="fr">${fr(lightSub.title)}</p>`],
+  'gap-chapter': [`<p class="t-body" lang="fr">${fr(nextSteps.text)}</p>`, `<p class="t-small">02</p><p class="t-medium t-after-num" lang="fr">${fr(chapter2.title)}</p>`],
+  'nav-space': [`<div class="demo-photo"><span class="t-small">верх страницы (место под навбар; дальше ещё гаттер)</span></div>`, `<p class="t-large" lang="fr">${fr(hero.title)}</p>`],
   'gap-tight': [`<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`, `<p class="t-body" lang="fr">${fr(track.stages[0].text)}</p>`],
-  'gap-track': [`<div class="demo-photo"><span class="t-caption">точка трека</span></div>`, `<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`],
-  'inset-panel': [`<div class="demo-photo"><span class="t-caption">край серой плашки или окна</span></div>`, `<p class="t-chapter t-chapter--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`],
-  'gap-inner': [`<p class="t-chapter-num">01</p>`, `<p class="t-body" lang="fr">${fr(episodes[0].title)}</p>`],
-  'gap-cover-tags': [`<p class="t-tag" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-cover" lang="fr">${fr(hero.title)}</p>`],
-  'gap-stack': [`<p class="t-body" lang="fr">${fr(episodes[0].problem)}</p>`, `<div class="demo-photo"><span class="t-caption">кадры «до / после»</span></div>`],
-  'inset-plate': [`<div class="demo-photo"><span class="t-caption">край фото</span></div>`, `<p class="t-label" lang="fr">${fr(anatomy.plate)}</p>`],
-  'inset-drawer-y': [`<div class="demo-photo"><span class="t-caption">верх окна «Prompt»</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
-  'nav-top': [`<div class="demo-photo"><span class="t-caption">верх окна</span></div>`, `<p class="t-logo">Kamila Comme</p>`],
-  'inset-pill-x': [`<div class="demo-photo"><span class="t-caption">край пилюли навбара (слева и справа)</span></div>`, `<p class="t-label">${site.nav.projects.fr}</p>`],
-  'inset-nav-x': [`<div class="demo-photo"><span class="t-caption">край окна (телефон)</span></div>`, `<p class="t-caption">пилюля навбара</p>`],
-  'gap-nav': [`<p class="t-label">${site.nav.projects.fr}</p>`, `<p class="t-logo">Kamila Comme</p>`],
-  'inset-control': [`<div class="demo-photo"><span class="t-caption">край ссылки «EN» или язычка дока</span></div>`, `<p class="t-label">${site.nav.lang.fr}</p>`],
-  'inset-action': [`<div class="demo-photo"><span class="t-caption">край розовой кнопки</span></div>`, `<p class="t-ui-nav">${site.nav.hire.fr}</p>`],
-  'inset-dock': [`<div class="demo-photo"><span class="t-caption">левый край окна</span></div>`, `<p class="t-ui-nav">03 ▴</p>`],
+  'gap-track': [`<div class="demo-photo"><span class="t-small">точка трека</span></div>`, `<p class="t-item-title" lang="fr">${fr(track.stages[0].title)}</p>`],
+  'inset-panel': [`<div class="demo-photo"><span class="t-small">край серой плашки или окна</span></div>`, `<p class="t-medium t-medium--figure" lang="fr">${fr(statGrid.items[0].value)}</p>`],
+  'gap-inner': [`<p class="t-small">01</p>`, `<p class="t-body" lang="fr">${fr(episodes[0].title)}</p>`],
+  'gap-cover-tags': [`<p class="t-small" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-large" lang="fr">${fr(hero.title)}</p>`],
+  'gap-stack': [`<p class="t-body" lang="fr">${fr(episodes[0].problem)}</p>`, `<div class="demo-photo"><span class="t-small">кадры «до / после»</span></div>`],
+  'inset-plate': [`<div class="demo-photo"><span class="t-small">край фото</span></div>`, `<p class="t-small" lang="fr">${fr(anatomy.plate)}</p>`],
+  'inset-drawer-y': [`<div class="demo-photo"><span class="t-small">верх окна «Prompt»</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
+  'nav-top': [`<div class="demo-photo"><span class="t-small">верх окна</span></div>`, `<p class="t-logo">Kamila Comme</p>`],
+  'inset-pill-x': [`<div class="demo-photo"><span class="t-small">край пилюли навбара (слева и справа)</span></div>`, `<p class="t-small">${site.nav.projects.fr}</p>`],
+  'inset-nav-x': [`<div class="demo-photo"><span class="t-small">край окна (телефон)</span></div>`, `<p class="t-small">пилюля навбара</p>`],
+  'gap-nav': [`<p class="t-small">${site.nav.projects.fr}</p>`, `<p class="t-logo">Kamila Comme</p>`],
+  'inset-control': [`<div class="demo-photo"><span class="t-small">край ссылки «EN» или язычка дока</span></div>`, `<p class="t-small">${site.nav.lang.fr}</p>`],
+  'inset-action': [`<div class="demo-photo"><span class="t-small">край розовой кнопки</span></div>`, `<p class="t-ui-nav">${site.nav.hire.fr}</p>`],
+  'inset-dock': [`<div class="demo-photo"><span class="t-small">левый край окна</span></div>`, `<p class="t-ui-nav">03 ▴</p>`],
   'gap-dock-tab': [`<p class="t-ui-nav">03</p>`, `<p class="t-ui-nav">▴</p>`],
-  'inset-sommaire': [`<div class="demo-photo"><span class="t-caption">край Sommaire</span></div>`, `<p class="t-label">${site.dock.title.fr}</p>`],
-  'inset-sommaire-end': [`<p class="t-label">${site.dock.title.fr}</p>`, `<p class="t-ui">01 &nbsp; ${fr(chapter2.title)}</p>`],
-  'gap-inner-x': [`<p class="t-tag" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-tag" lang="fr">${fr(hero.tags[1])}</p>`],
+  'inset-sommaire': [`<div class="demo-photo"><span class="t-small">край Sommaire</span></div>`, `<p class="t-small">${site.dock.title.fr}</p>`],
+  'inset-sommaire-end': [`<p class="t-small">${site.dock.title.fr}</p>`, `<p class="t-small">01 &nbsp; ${fr(chapter2.title)}</p>`],
+  'page-top': [`<div class="demo-photo"><span class="t-small">верх окна, здесь навбар</span></div>`, `<p class="t-large" lang="fr">${fr(hero.title)}</p>`],
+  'inset-tag-x': [`<div class="demo-photo"><span class="t-small">край тега</span></div>`, `<p class="t-small" lang="fr">${fr(hero.tags[0])}</p>`],
+  'gap-inner-x': [`<p class="t-small" lang="fr">${fr(hero.tags[0])}</p>`, `<p class="t-small" lang="fr">${fr(hero.tags[1])}</p>`],
 };
 const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
   if (!gapDemo[k]) throw new Error(`no demo for space role ${k}`);
@@ -138,17 +133,17 @@ const spaceRows = Object.entries(T.role.space).map(([k, t]) => {
   <div class="row-sample gap-demo">${gapDemo[k][0]}<div class="gap-band gap-band--${k}"></div>${gapDemo[k][1]}</div>
 </article>`;
 }).join('\n');
-const primSpace = Object.entries(T.primitive.space).map(([k, t]) => `<li class="scale-item"><span class="scale-bar scale-bar--${k}"></span><span class="t-caption">${px(t.value)}${t.usage ? ' · ' + esc(t.usage) : ''}</span></li>`).join('\n');
+const primSpace = Object.entries(T.primitive.space).map(([k, t]) => `<li class="scale-item"><span class="scale-bar scale-bar--${k}"></span><span class="t-small">${px(t.value)}${t.usage ? ' · ' + esc(t.usage) : ''}</span></li>`).join('\n');
 
 // Colours.
-const primColor = Object.entries(T.primitive.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--${k}"></span><span class="t-item-title">${k}</span><span class="t-caption">${esc(t.value)} · ${esc(t.usage)}</span>${t.pair ? `<span class="t-body pair pair--${k}" lang="fr">Trouve ta Jane</span>` : ''}</li>`).join('\n');
-const roleColor = Object.entries(T.role.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--role-${k}"></span><span class="t-item-title">${k}</span><span class="t-caption">→ ${esc(t.value.replace(/[{}]/g, '').replace('color.', ''))} ${esc(resolve(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
+const primColor = Object.entries(T.primitive.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--${k}"></span><span class="t-item-title">${k}</span><span class="t-small">${esc(t.value)} · ${esc(t.usage)}</span>${t.pair ? `<span class="t-body pair pair--${k}" lang="fr">Trouve ta Jane</span>` : ''}</li>`).join('\n');
+const roleColor = Object.entries(T.role.color).map(([k, t]) => `<li class="swatch"><span class="swatch-chip swatch-chip--role-${k}"></span><span class="t-item-title">${k}</span><span class="t-small">→ ${esc(t.value.replace(/[{}]/g, '').replace('color.', ''))} ${esc(resolve(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
 
 // Radius: one box per role; the case radius carries a real tag.
-const radiusRows = Object.entries(T.role.radius).map(([k, t]) => `    <li class="radius-item"><span class="radius-box radius-box--${k}">${k === 'pill' ? `<span class="t-tag tag" lang="fr">${fr(hero.tags[0])}</span>` : ''}</span><span class="t-caption"><code>radius-${k}</code> ${esc(px(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
+const radiusRows = Object.entries(T.role.radius).map(([k, t]) => `    <li class="radius-item"><span class="radius-box radius-box--${k}">${k === 'pill' ? `<span class="t-small tag" lang="fr">${fr(hero.tags[0])}</span>` : ''}</span><span class="t-small"><code>radius-${k}</code> ${esc(px(t.value))} · ${esc(t.usage)}</span></li>`).join('\n');
 
 // Photos, logos, palette (step 4.3в): one line per role, the value by screen and why.
-const mediaRows = Object.entries(T.role.media || {}).map(([k, t]) => `    <li class="t-caption"><code>media-${k}</code> ${esc(byScreen(t.value))} · ${esc(t.usage)}</li>`).join('\n');
+const mediaRows = Object.entries(T.role.media || {}).map(([k, t]) => `    <li class="t-small"><code>media-${k}</code> ${esc(byScreen(t.value))} · ${esc(t.usage)}</li>`).join('\n');
 
 // Breakpoints.
 const bps = Object.entries(T.breakpoints).filter(([k]) => k !== 'note');
@@ -158,7 +153,7 @@ const bpRows = bps.map(([k, b]) => b.value
 
 const fontRows = T.fontFiles.faces.map((f) => {
   const size = fs.statSync(path.join(repo, 'base', f.file)).size;
-  return `<li class="t-body"><span class="font-sample font-sample--${f.file.replace(/^fonts\/|\.woff2$/g, '')}" lang="fr">${f.family} ${f.style === 'italic' ? 'italique' : 'romain'} — ${f.unicodeRange ? '48 → 60+' : 'Trouve ta Jane, une marque et son sac'}</span> <span class="t-caption">${f.file.replace('fonts/', '')}, ${Math.round(size / 1024)} КБ</span></li>`;
+  return `<li class="t-body"><span class="font-sample font-sample--${f.file.replace(/^fonts\/|\.woff2$/g, '')}" lang="fr">${f.family} ${f.style === 'italic' ? 'italique' : 'romain'} — ${f.unicodeRange ? '48 → 60+' : 'Trouve ta Jane, une marque et son sac'}</span> <span class="t-small">${f.file.replace('fonts/', '')}, ${Math.round(size / 1024)} КБ</span></li>`;
 }).join('\n');
 
 const html = `<!doctype html>
@@ -178,21 +173,21 @@ const html = `<!doctype html>
 <div class="grid-overlay kc-grid" aria-hidden="true">${'<span></span>'.repeat(12)}</div>
 <main class="kc-grid">
 <header class="kc-lane-text page-head">
-  <p class="t-label">Шаг 4.2 · сводная страница токенов</p>
-  <h1 class="t-chapter">Токены базы кейсов</h1>
+  <p class="t-small">Шаг 4.2 · сводная страница токенов</p>
+  <h1 class="t-medium">Токены базы кейсов</h1>
   <p class="t-body">Все числа и цвета на этой странице взяты из <code>base/tokens.json</code> (собран из каталога 12-12), тексты — из JSON кейсов Jane и Greenly. Розовые полосы — отступы, серые колонки — сетка (кнопка ниже). Сузьте окно или откройте на телефоне: размеры меняются на брейкпоинтах.</p>
   <p class="t-body now">Окно: <strong data-live-width></strong> px · экран: <strong data-live-screen></strong> · колонок: <strong data-live="--grid-columns"></strong> · поле: <strong data-live-margin></strong> · гаттер: <strong data-live="--grid-gutter"></strong> · полоса текста: <strong data-live-lane></strong> px</p>
-  <p class="t-body"><button type="button" class="t-ui toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
+  <p class="t-body"><button type="button" class="t-small toggle" data-toggle-grid aria-pressed="false">Показать сетку</button></p>
 </header>
 
 <section class="kc-lane-text section" aria-labelledby="h-type">
-  <h2 class="t-chapter" id="h-type">1. Шкала текста</h2>
+  <h2 class="t-medium" id="h-type">1. Шкала текста</h2>
   <p class="t-body intro">${Object.keys(T.role.type).length} ролей. Одна роль = один размер и одна высота строки на данном экране. Host Grotesk — заголовки и текст, Newsreader Italic — вторая строка названия на обложке, моно — код.</p>
 ${typeRows}
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-space">
-  <h2 class="t-chapter" id="h-space">2. Отступы</h2>
+  <h2 class="t-medium" id="h-space">2. Отступы</h2>
   <p class="t-body intro">Смысловые отступы на настоящих текстах; розовая полоса — сам отступ. Текст здесь обрезан по высоте букв, как в лабе, поэтому полоса = расстояние на глаз.</p>
 ${spaceRows}
   <h3 class="t-subheading sub">Шаг 8: примитивы</h3>
@@ -202,7 +197,7 @@ ${primSpace}
 </section>
 
 <section class="kc-lane-media section" aria-labelledby="h-color">
-  <h2 class="t-chapter" id="h-color">3. Цвета</h2>
+  <h2 class="t-medium" id="h-color">3. Цвета</h2>
   <p class="t-body intro">Примитивы (палитра) и смысловые роли (что из палитры берёт блок). Блоки берут только роли.</p>
   <h3 class="t-subheading sub">Роли</h3>
   <ul class="swatches">
@@ -215,20 +210,20 @@ ${primColor}
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-line">
-  <h2 class="t-chapter" id="h-line">4. Линии</h2>
+  <h2 class="t-medium" id="h-line">4. Линии</h2>
   <p class="t-body intro">Одна толщина линии 1 px (<code>line-width</code>, решение Камилы 14-12): серая; выноска — слева; выбранная вкладка и прочитанная часть дока — чёрные.</p>
   <h3 class="t-subheading sub">Паспорт: <code>line-subtle</code></h3>
   <dl class="passport">
-${hero.passport.map((r) => `    <div class="passport-row"><dt class="t-label" lang="fr">${fr(r.label)}</dt><dd class="t-body" lang="fr">${fr(r.value)}</dd></div>`).join('\n')}
+${hero.passport.map((r) => `    <div class="passport-row"><dt class="t-small" lang="fr">${fr(r.label)}</dt><dd class="t-body" lang="fr">${fr(r.value)}</dd></div>`).join('\n')}
   </dl>
   <h3 class="t-subheading sub">Выноска: <code>line-callout</code></h3>
   <p class="t-body callout" lang="fr"><strong>${fr(nextSteps.label)} :</strong> ${fr(nextSteps.text)}</p>
   <h3 class="t-subheading sub">Вкладки: <code>line-active</code></h3>
-  <p class="tabs" lang="fr">${episodes.map((e, i) => `<span class="t-ui tab${i === 0 ? ' tab--active' : ''}">${fr(e.title)}</span>`).join('')}</p>
+  <p class="tabs" lang="fr">${episodes.map((e, i) => `<span class="t-small tab${i === 0 ? ' tab--active' : ''}">${fr(e.title)}</span>`).join('')}</p>
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-radius">
-  <h2 class="t-chapter" id="h-radius">5. Радиус</h2>
+  <h2 class="t-medium" id="h-radius">5. Радиус</h2>
   <ul class="radius-list">
 ${radiusRows}
   </ul>
@@ -239,7 +234,7 @@ ${mediaRows}
 </section>
 
 <section class="kc-lane-text section" aria-labelledby="h-grid">
-  <h2 class="t-chapter" id="h-grid">6. Сетка и брейкпоинты</h2>
+  <h2 class="t-medium" id="h-grid">6. Сетка и брейкпоинты</h2>
   <p class="t-body intro">${esc(T.breakpoints.note)}</p>
   <ul class="bps">
 ${bpRows}
@@ -262,7 +257,7 @@ for (const k of Object.keys(T.primitive.color)) css.push(`.swatch-chip--${k} { b
 for (const [k, t] of Object.entries(T.primitive.color)) if (t.pair) css.push(`.pair--${k} { background: var(--p-color-${k}); color: var(--p-color-${t.pair}); }`);
 for (const k of Object.keys(T.role.color)) css.push(`.swatch-chip--role-${k} { background: var(--${k}); }`);
 for (const k of Object.keys(T.role.radius)) css.push(`.radius-box--${k} { border-radius: var(--radius-${k}); }`);
-for (const k of Object.keys(T.role.type)) css.push(`.t-${k} { font: var(--type-${k}); letter-spacing: var(--type-${k}-tracking); text-transform: var(--type-${k}-case); }`);
+for (const k of Object.keys(T.role.type)) css.push(`.t-${k} { font: var(--type-${k}); letter-spacing: var(--type-${k}-tracking); }`);
 for (const f of T.fontFiles.faces) css.push(`.font-sample--${f.file.replace(/^fonts\/|\.woff2$/g, '')} { font-family: var(--p-font-${f.only ? 'accent' : 'text'}); font-style: ${f.style}; }`);
 const swatches = css.join('\n') + '\n';
 

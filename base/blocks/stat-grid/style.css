@@ -1,13 +1,12 @@
 /* Figures (step 4.5; lab a74be87, Greenly, measured 14-12 on 1440, 744, 390): the text lane; title (subheading) → paragraph
-   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate the gutter (16 below 500, 24 from 500; Kamila 15-12, 4.6б P4); an odd last
-   figure takes the whole row. A plate: surface-panel, radius-case, inset-panel inside; the value in the chapter role at its figure
-   weight 700 (28/34 from 630, 24/1.2 below), the label gap-title under it (body, text-default). */
+   gap-title (body text-muted) → figures gap-list. Figures: two per row from 500, one below; plate ↔ plate the gutter (Kamila 15-12, 4.6б P4); an odd last
+   figure takes the whole row. A plate: surface-panel, radius-case, inset-panel inside; the value in the role medium,
+   the label gap-title under it (body, text-default). */
 .kc-figures { grid-column: var(--grid-lane-text); }
 .kc-figures-title {
   margin: 0;
   font: var(--type-subheading);
   letter-spacing: var(--type-subheading-tracking);
-  text-transform: var(--type-subheading-case);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }
@@ -15,7 +14,6 @@
   margin: var(--gap-title) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
@@ -30,10 +28,8 @@
 .kc-figure { padding: var(--inset-panel); border-radius: var(--radius-case); background: var(--surface-panel); }
 .kc-figure-value {
   margin: 0;
-  font: var(--type-chapter);
-  font-weight: var(--type-chapter-figure-weight);
-  letter-spacing: var(--type-chapter-tracking);
-  text-transform: var(--type-chapter-case);
+  font: var(--type-medium);
+  letter-spacing: var(--type-medium-tracking);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }
@@ -41,7 +37,6 @@
   margin: var(--gap-title) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }

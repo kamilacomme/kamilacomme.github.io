@@ -95,9 +95,8 @@
   border-radius: var(--radius-round);
   background: var(--surface-plate);
   color: var(--text-default);
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   text-align: center;
   white-space: nowrap;
   pointer-events: none;

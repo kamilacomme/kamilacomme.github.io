@@ -1,16 +1,15 @@
 /* Cards «Continuer à explorer» (step 4.3е; lab a74be87 measured 14-12 on 1920…390; docs/catalog-vs-lab.md No 51–55).
-   On the grid: the title (role phrase, 56 / 48 / 32, line 1.2; 48 on a touch screen of 1080–1366) → cards gap-list (32; Kamila 15-12, 4.6б P9).
+   On the grid: the title (role large) → cards gap-list (32; Kamila 15-12, 4.6б P9).
    Cards (grid-card): three of 4 columns from 1080, two of 6 on 500–1079 (the third hidden), one per row below 500, rows gap-block.
    A card: the picture 4:3 (media-card, radius-media, surface-panel under it), the tags on it inset-plate from the corner
-   (role tag on a white pill, one line: the tags that do not fit are hidden from the end), the name (role card, 24 / 1.2)
+   (base/parts/tag, white, one line: the tags that do not fit are hidden from the end), the name (role medium)
    gap-title (16) lower, the description (body, text-muted) gap-tight (8) lower. Under the cards gap-block (48 / 64) to the footer (Kamila 22-12, No 135). */
 .kc-next { padding-bottom: var(--gap-block); }
 .kc-next-title {
   grid-column: var(--grid-lane-all);
   margin: 0;
-  font: var(--type-phrase);   /* a short title: one weight, 600, no change of style, as «Projets choisis» on the home page (Kamila 27-12, No 145) */
-  letter-spacing: var(--type-phrase-tracking);
-  text-transform: var(--type-phrase-case);
+  font: var(--type-large);   /* a short title: one weight, 600, no change of style, as «Projets choisis» on the home page (Kamila 27-12, No 145) */
+  letter-spacing: var(--type-large-tracking);
 }
 .kc-next-list {
   grid-column: var(--grid-lane-all);
@@ -42,29 +41,12 @@
   position: absolute;
   inset-block-start: var(--inset-plate);
   inset-inline: var(--inset-plate);
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: var(--gap-tight);
-  overflow: hidden;
-  max-block-size: calc(var(--type-tag-size) * var(--type-tag-leading) + var(--gap-inner) + var(--gap-inner));
-}
-.kc-next-tag {
-  padding: var(--gap-inner) calc(var(--gap-inner-x) + var(--gap-inner));
-  border-radius: var(--radius-pill);
-  background: var(--surface-plate);
-  color: var(--text-default);
-  font: var(--type-tag);
-  letter-spacing: var(--type-tag-tracking);
-  text-transform: var(--type-tag-case);
-  white-space: nowrap;
 }
 .kc-next-name {
   display: block;
   margin-top: var(--gap-title);
-  font: var(--type-card);
-  letter-spacing: var(--type-card-tracking);
-  text-transform: var(--type-card-case);
+  font: var(--type-medium);
+  letter-spacing: var(--type-medium-tracking);
   text-wrap: balance;
 }
 .kc-next-desc {
@@ -72,7 +54,6 @@
   margin-top: var(--gap-tight);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-muted);
   text-wrap: pretty;
 }

@@ -37,6 +37,7 @@ const CHECKS = [
   ['build-tokens-page --check', ['node', T + 'build-tokens-page.mjs', '--check'], 60, 'fast'],
   ['case-json-check', ['node', T + 'case-json-check.mjs'], 60, 'fast'],
   ['css-check', ['node', T + 'css-check.mjs'], 60, 'fast'],
+  ['scale-check', ['node', T + 'scale-check.mjs'], 60, 'fast'],   // No 151–153: the home page and the cases take one number for one role
   ['token-usage-check', ['node', T + 'token-usage-check.mjs'], 60, 'fast'],
   ['font-glyphs --check', ['node', T + 'font-glyphs.mjs', '--check'], 60, 'fast'],
   ['old-site-check', ['node', T + 'old-site-check.mjs'], 60, 'fast'],

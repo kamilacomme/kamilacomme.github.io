@@ -1,6 +1,7 @@
 // Navbar: the name, the sections, the other language, «Contact». A section stands in it only while its block is on the page.
 export const tag = 'header';
 export const id = 'nav';
+export const tone = 'petit';
 export const render = (d, { l, esc, pair, lang }) => {
   const other = lang === 'fr' ? 'en' : 'fr';
   const links = ['projets', 'apropos'].filter((b) => d.page.blocks.includes(b)).map((b) => `<a href="#${b}">${esc(l(d.page[b].menu))}</a>`).join('');

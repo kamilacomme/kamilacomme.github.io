@@ -107,6 +107,7 @@ function pageJs(usedBlocks, blocks) {
 const homeKit = {
   tokens, bp, legal: footerData.legal.map(({ id, title }) => ({ id, title })),
   parts: {
+    ...Object.fromEntries(partFiles(fs.readdirSync(path.join(BASE, 'parts')), 'home').map((p) => [p.name, { css: [p.css], js: [p.js].filter(Boolean), html: () => '' }])),
     legal: {
       css: [...partFiles(foot.parts, 'footer').map((p) => p.css), path.join(BASE, 'footer', 'style.css')],
       js: partFiles(foot.parts, 'footer').map((p) => p.js).filter(Boolean),

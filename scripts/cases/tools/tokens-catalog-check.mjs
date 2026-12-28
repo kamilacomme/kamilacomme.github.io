@@ -9,7 +9,7 @@ const removed=JSON.parse(fs.readFileSync('scripts/cases/tools/catalog-deviations
 const skipped=[];
 const P=t.primitive;
 const res=v=>{const m=/^\{([a-z-]+)\.([a-z0-9-]+)\}$/.exec(v);return m?P[m[1]][m[2]].value:v;};
-const at=(v,bp)=>typeof v==='string'?res(v):res(v[bp]??(bp==='desktop'&&v.compact?v.compact:v.base));
+const at=(v,bp)=>{const r=/^var\(--type-([a-z-]+)-(size|leading)\)$/.exec(typeof v==='string'?v:'');return r?at(t.role.type[r[1]][r[2]],bp):typeof v==='string'?res(v):res(v[bp]??(bp==='desktop'&&v.compact?v.compact:v.base));};
 // Values of the catalogue that Kamila changed (rule 13-12): «changed» of catalog-deviations.json, key = name of the comparison,
 // { catalogue, ours, note }. Accepted only with exactly these two values; an entry that no longer differs is an error (stale).
 const changed=JSON.parse(fs.readFileSync('scripts/cases/tools/catalog-deviations.json','utf8')).changed||{};const changedSeen=new Set();
@@ -24,9 +24,9 @@ for(const s of cat.spacing.tokens){
   else{if(gone(s.name,!!t.role.space[s.name]))continue;eq(s.value,at(t.role.space[s.name].value,'desktop'),s.name+' (≥1080)')}}
 for(const r of cat.radius.tokens){const k={radius:'case','radius-ticket':'ticket','radius-round':'round'}[r.name];if(gone(r.name,!!t.role.radius[k]))continue;eq(r.value,res(t.role.radius[k].value),r.name)}
 for(const b of cat.breakpoints.tokens){const k=b.name.slice(3);eq(b.value,t.breakpoints[k].value,b.name)}
-eq('960px',res(t.role.grid.width.value.desktop),'grid-content-d');eq('32px',res(t.role.grid.margin.value.phone),'grid-margin-t');eq('16px',res(t.role.grid.margin.value.base),'grid-margin-p');eq('24px',res(t.role.grid.gutter.value.phone),'grid-gutter');
+eq('960px',res('{grid.content}'),'grid-content-d');eq('32px',res(t.role.grid.margin.value.phone),'grid-margin-t');eq('16px',res(t.role.grid.margin.value.base),'grid-margin-p');eq('24px',res(t.role.grid.gutter.value.phone),'grid-gutter');
 for(const [fk,fv] of Object.entries(cat.type.families))eq(fv,P.font[fk].value,'family '+fk);
-const roleOf={'cover-d':['cover','desktop'],'cover-t':['cover','compact'],'cover-p':['cover','base'],'display-d':['display','desktop'],'display-t':['display','compact'],'display-p':['display','base'],'chapter':['chapter','compact'],'chapter-p':['chapter','base']};
+const roleOf={'cover-d':['large','desktop'],'cover-t':['large','compact'],'cover-p':['large','base'],'display-d':['display','desktop'],'display-t':['display','compact'],'display-p':['display','base'],'chapter':['medium','compact'],'chapter-p':['medium','base'],'chapter-num':['small','compact'],caption:['small','compact'],label:['small','compact'],tag:['small','compact'],ui:['small','compact']};   // the roles merged on 28-12 (No 151, 153)
 for(const g of cat.type.groups)for(const s of g.styles){const [r,bp]=roleOf[s.name]||[s.name,'compact'];const o=t.role.type[r];
   eq(s.fontSize,at(o.size,bp),s.name+' size');
   const lh=typeof s.lineHeight==='number'?String(s.lineHeight):s.lineHeight;eq(lh,at(o.leading,bp),s.name+' line-height');

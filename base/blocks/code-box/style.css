@@ -9,7 +9,6 @@
   background: var(--surface-panel);
   font: var(--type-code);
   letter-spacing: var(--type-code-tracking);
-  text-transform: var(--type-code-case);
   color: var(--text-default);
   white-space: pre-wrap;
   overflow-wrap: anywhere;

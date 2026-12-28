@@ -94,7 +94,7 @@ for (const f of baseFiles) {
 for (let pass = 0; pass < 4; pass++) for (const [n, d] of decl) for (const raw of Object.values(d)) for (const m of raw.matchAll(/var\((--[\w-]+)\)/g)) for (const w of usedIn.get(n) || []) usedIn.get(m[1])?.add(w);
 
 // ---------- 1. generated parts of DESIGN.md ----------
-const SHOW = ['base', 'w500', 'w630', 'w740', 'w1000', 'w1080', 'touch'];
+const SHOW = ['base', 'w500', 'w630', 'w740', 'w1000', 'w1080', 'w1800', 'touch'];
 const short = (v) => v.replace(/^calc\((.*)\)$/, 'calc($1)');
 const stepText = (name) => steps(name).map((s, i) => (i === 0 ? short(s.v) : `${short(s.v)} from ${s.label === '1080–1366 touch' ? '1080–1366 on touch' : s.label.slice(1)}`)).join(' · ');
 const primOf = (name) => { const m = /^var\((--p-[\w-]+)\)$/.exec(decl.get(name).base); return m ? m[1].slice(4) : ''; };
@@ -135,14 +135,14 @@ const gen = {};
   const sizeCell = (r, s) => valueAt(`--type-${r}-size`, s);
   const rows = roles.map((r) => {
     const p = (k) => (decl.has(`--type-${r}-${k}`) ? valueAt(`--type-${r}-${k}`, 'base') : '');
-    const sizes = ['base', 'w630', 'w1080', 'touch'].map((s) => sizeCell(r, s));
+    const sizes = ['base', 'w630', 'w1080', 'w1800', 'touch'].map((s) => sizeCell(r, s));
     const lead = steps(`--type-${r}-leading`).map((s) => s.v).join(' / ');
     const fam = /monospace/.test(p('family')) ? 'monospace' : p('family').split(',')[0].replace(/"/g, '');
-    const own = new Set(['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'].map((k) => `--type-${r}-${k}`));
+    const own = new Set(['family', 'size', 'leading', 'weight', 'style', 'tracking'].map((k) => `--type-${r}-${k}`));
     const extra = [...decl.keys()].filter((n) => n.startsWith(`--type-${r}-`) && !own.has(n) && !roles.some((o) => o !== r && o.startsWith(r + '-') && (n === `--type-${o}` || n.startsWith(`--type-${o}-`)))).map((n) => `${n.slice(`--type-${r}-`.length)} ${valueAt(n, 'base')}`);
-    return [`\`${r}\``, fam, ...sizes, lead, p('weight'), p('style'), p('tracking'), p('case'), extra.join('; ') || '—'];
+    return [`\`${r}\``, fam, ...sizes, lead, p('weight'), p('style'), p('tracking'), extra.join('; ') || '—'];
   });
-  gen.type = table(['role', 'typeface', '<630', '630–1079', '≥1080, mouse', '1080–1366, touch', 'line height', 'weight', 'style', 'tracking', 'case', 'more'], rows);
+  gen.type = table(['role', 'typeface', '<630', '630–1079', '1080–1799, mouse', '≥1800', '1080–1366, touch', 'line height', 'weight', 'style', 'tracking', 'more'], rows);
 }
 // scale of spaces (primitives) and every role in px
 {
@@ -151,7 +151,7 @@ const gen = {};
   gen.scale = table(['step', 'value', 'roles that take it'], sp.map((p) => [`\`space.${p.slice('--p-space-'.length)}\``, decl.get(p).base, pxRoles.filter((r) => Object.values(decl.get(r)).some((v) => v.includes(`var(${p})`))).map((r) => `\`${r.slice(2)}\``).join(', ') || '—']));
   const group = (prefixes) => ROLES.filter((r) => prefixes.some((x) => r.startsWith(x)));
   const rowsOf = (list) => list.map((r) => [`\`${r.slice(2)}\``, stepText(r), where(r)]);
-  gen.space = table(['role', 'value (from the narrow screen to the wide one)', 'where used'], rowsOf(group(['--gap-', '--inset-', '--nav-space', '--nav-top'])));
+  gen.space = table(['role', 'value (from the narrow screen to the wide one)', 'where used'], rowsOf(group(['--gap-', '--inset-', '--nav-space', '--nav-top', '--page-top'])));
   gen.grid = table(['role', 'value', 'where used'], rowsOf(group(['--grid-'])));
   gen.media = table(['role', 'value', 'where used'], rowsOf(group(['--media-'])));
   gen.lines = table(['role', 'value', 'where used'], rowsOf(group(['--line-width', '--line-indicator-width', '--radius-', '--focus-width', '--focus-offset'])));
@@ -167,7 +167,8 @@ const gen = {};
     compact: '<630: phone sizes and large phone spacing',
     'two-col': '≥740: tables and logos go into 2–3 columns, compare on 12 columns',
     ai: '≥1000: AI episode, text 4 columns on the left, photo on the right',
-    desktop: '≥1080: grid 960 in the centre',
+    desktop: '≥1080: margins 64, gutter 32, text 6 columns, photos 10; the content at most 1504 wide',
+    wide: '≥1800: every text one step larger (№ 151)',
     'touch-wide': '1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest»)',
     'anatomy-5': 'window height ≤688 (from 1080 wide): anatomy 7/5',
     'anatomy-4': 'window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6)',

@@ -8,13 +8,14 @@
 // Over the picture a mouse sees the round cursor «Scroll» while the page is not scrolled (data-cursor, data-cursor-top; the label from
 // «cursor» of site.json; base/motion/behavior.js, step 4.7в, as in the lab a74be87, scripts/case/hero.js).
 const UI = { fr: { tags: 'Disciplines', passport: 'Le projet en bref' }, en: { tags: 'Disciplines', passport: 'The project at a glance' } };
+export const parts = ['tag'];
 export function render(b, ctx) {
   const [slot] = ctx.slots(b);
   const ui = UI[ctx.lang];
-  const tags = b.tags.map((x) => `<li class="kc-cover-tag">${ctx.t(ctx.l(x), { last: false })}</li>`).join('');
+  const tags = b.tags.map((x) => `<li class="kc-tag">${ctx.t(ctx.l(x), { last: false })}</li>`).join('');
   const rows = b.passport.map((r) => `<div class="kc-passport-row"><dt class="kc-passport-label">${ctx.t(ctx.l(r.label), { last: false })}</dt><dd class="kc-passport-value">${ctx.t(ctx.l(r.value))}</dd></div>`).join('');
   return `<header class="kc-cover${ctx.cls}">
-<ul class="kc-cover-tags" aria-label="${ui.tags}">${tags}</ul>
+<ul class="kc-tags kc-cover-tags" aria-label="${ui.tags}">${tags}</ul>
 <h1 class="kc-cover-title">${ctx.t(ctx.l(b.title))} <br><span class="kc-cover-line2">${ctx.t(ctx.l(b.titleLine2), { last: false })}</span></h1>
 <p class="kc-cover-desc">${ctx.t(ctx.l(b.description))}</p>
 <div class="kc-cover-media" data-cursor="${ctx.l(ctx.site.cursor.scroll)}" data-cursor-top>${ctx.picture(slot, { desktop: 12, phone: 12, base: 12 }, { eager: true, outline: false })}${b.loop ? ctx.video(b.loop, 'kc-cover-loop') : ''}</div>

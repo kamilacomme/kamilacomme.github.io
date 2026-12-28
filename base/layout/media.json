@@ -16,8 +16,9 @@
   "equalRatio": 0.001,
   "equalRatioWhy": "A frame whose own proportion differs from the wanted one by less than 0.1 % is not cut (under 1 px on a 960 frame).",
   "wide": {
-    "columns": 10,
-    "why": "Lab (a74be87, measured 13-12): from 1080 a single wide photo (image-full) is 960 wide but only as high as a frame of 10 columns (796) in its own proportion: 594 instead of 717 for 2400 × 1792. The rest is cut at the focus. A frame with an explicit ratio in sources.json keeps it on every screen (light study, decision 8). docs/catalog-vs-lab.md No 21."
+    "width": 960,
+    "height": 796,
+    "why": "From 1080 a single wide photo (image-full) is 960 / 796 wider than its own proportion, cut at the focus: 2400 × 1792 becomes 2400 × 1486. The crop Kamila accepted in the lab (13-12, No 21); the grid of 28-12 made the lane wider (1088 on 1440, 1248 on 1920) and kept the crop, so the files stay the same (No 152). A frame with an explicit ratio in sources.json keeps it on every screen (light study, decision 8)."
   },
   "video": {
     "mp4": [

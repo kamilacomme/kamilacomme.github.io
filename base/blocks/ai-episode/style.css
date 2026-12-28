@@ -31,8 +31,8 @@
   cursor: pointer;
 }
 .kc-episode-tab[aria-selected="true"] { color: var(--text-default); border-block-end: var(--line-width) solid var(--line-active); }
-.kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
-.kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
+.kc-episode-num { font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.kc-episode-name { font: var(--type-small); letter-spacing: var(--type-small-tracking); }
 .kc-episode {
   grid-column: var(--grid-lane-all);
   display: flex;
@@ -45,9 +45,8 @@
 .kc-episode-note + .kc-episode-note { margin-top: var(--gap-list); }
 .kc-episode-label {
   margin: 0;
-  font: var(--type-label);
-  letter-spacing: var(--type-label-tracking);
-  text-transform: var(--type-label-case);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }
@@ -55,7 +54,6 @@
   margin: var(--gap-title) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }

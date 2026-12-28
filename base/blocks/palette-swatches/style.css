@@ -1,6 +1,6 @@
 /* Palette (catalogue 12-12, PaletteSwatches; lab a74be87, measured 13-12): from 500 four in a row (3 columns each), below
    two by two, gutter between; field media-swatch-height (128, the lab), radius-case; field → role gap-title, role in body
-   600 (label weight) text-default; role → «name · HEX» gap-tight, caption text-muted. */
+   600 (label weight) text-default; role → «name · HEX» gap-tight, small, text-muted. */
 .kc-swatches {
   grid-column: var(--grid-lane-media);
   display: grid;
@@ -17,7 +17,6 @@
   font: var(--type-body);
   font-weight: var(--type-body-label-weight);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }

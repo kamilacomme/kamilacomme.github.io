@@ -92,7 +92,7 @@ export async function buildHome(outDir, { tokens, bp, parts, legal }) {
 <div class="page" id="page">
 ${[...of('header'), `<main>\n${main.join('\n')}\n</main>`, ...of('footer')].join('\n')}
 </div>
-${shared.map((p) => p.html(lang, up)).join('\n')}
+${shared.map((p) => p.html(lang, up)).filter(Boolean).join('\n')}
 </body>
 </html>
 `;

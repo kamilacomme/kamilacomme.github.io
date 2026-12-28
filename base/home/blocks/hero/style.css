@@ -3,20 +3,20 @@
 .b-hero {
   display: grid;
   grid-template-rows: var(--home-hero-grid);
-  row-gap: var(--home-gap-head);
-  justify-items: var(--home-hero-line);
+  row-gap: var(--gap-list);
+  justify-items: center;
   height: var(--home-screen);
   overflow: hidden;
-  padding: var(--home-top) var(--home-margin) var(--home-hero-end);
-  text-align: var(--home-hero-line);
+  padding: var(--home-top) var(--grid-margin) var(--gap-list);
+  text-align: center;
   touch-action: pan-y;
 }
 .b-hero canvas { position: absolute; z-index: var(--home-layer-page); inset: 0; width: var(--media-fill); height: var(--media-fill); pointer-events: none; }
-.b-hero .titre { z-index: var(--home-layer-text); display: grid; gap: var(--home-gap-near); justify-items: inherit; }
+.b-hero .titre { z-index: var(--home-layer-text); display: grid; gap: var(--gap-title); justify-items: inherit; }
 .b-hero .role { overflow-y: clip; white-space: nowrap; }
 .b-hero .role span { display: block; }
 .b-hero .role .entre { animation: home-role var(--motion-home-swap) var(--motion-home-ease); }
 @keyframes home-role { from { transform: var(--motion-home-swap-from); } }
 .b-hero .goutte { position: relative; width: var(--media-fill); }
 .b-hero .intro { z-index: var(--home-layer-text); max-width: var(--home-hero-text); text-wrap: balance; }
-.b-hero .pause { right: calc(-1 * var(--home-gap-near)); bottom: calc(-1 * var(--home-gap-near)); color: var(--home-paper); }   /* the end of the drop row: the icon stands on the edge of the grid, the description below keeps the whole width */
+.b-hero .pause { right: var(--home-pause-out); bottom: var(--home-pause-out); color: var(--text-on-dark); }   /* the end of the drop row: the icon stands on the edge of the grid, the description below keeps the whole width */

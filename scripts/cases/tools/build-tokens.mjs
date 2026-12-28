@@ -88,7 +88,7 @@ export function buildCss(tokens) {
   for (const [k, t] of Object.entries(r.motion || {})) put(`motion-${k}`, t.value, `role.motion.${k}`);   // step 4.3д
   for (const [k, t] of Object.entries(r.focus || {})) put(`focus-${k}`, t.value, `role.focus.${k}`);     // step 4.3е: the focus ring
 
-  const typeProps = ['family', 'size', 'leading', 'weight', 'style', 'tracking', 'case'];
+  const typeProps = ['family', 'size', 'leading', 'weight', 'style', 'tracking'];
   for (const [k, t] of Object.entries(r.type)) {
     for (const p of typeProps) {
       if (t[p] === undefined) fail(`role.type.${k}: "${p}" missing`);

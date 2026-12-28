@@ -1,21 +1,20 @@
-/* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role phrase 56 / 48 / 32
+/* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role large
    (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 600, key words in the accent italic (Kamila 27-12, No 145).
    No trim of the line box (the distance above is measured from the line, like the quote).
    Lines: text-wrap pretty on every screen (Kamila 27-12, No 147). */
 .kc-lead {
   grid-column: var(--grid-lane-media);
   margin: 0;
-  font: var(--type-phrase);
-  letter-spacing: var(--type-phrase-tracking);
-  text-transform: var(--type-phrase-case);
+  font: var(--type-large);
+  letter-spacing: var(--type-large-tracking);
   color: var(--text-default);
   text-wrap: pretty;
 }
 .kc-lead-key {   /* the accent typeface, as the key words of a long phrase on the home page (No 145) */
-  font-family: var(--type-phrase-key-family);
-  font-weight: var(--type-phrase-key-weight);
-  font-style: var(--type-phrase-key-style);
-  font-variation-settings: var(--type-phrase-key-axes);
-  letter-spacing: var(--type-phrase-key-tracking);
+  font-family: var(--type-large-accent-family);
+  font-weight: var(--type-large-accent-weight);
+  font-style: var(--type-large-accent-style);
+  font-variation-settings: var(--type-large-accent-axes);
+  letter-spacing: var(--type-large-accent-tracking);
   line-height: 0;   /* the italic does not push the lines apart */
 }

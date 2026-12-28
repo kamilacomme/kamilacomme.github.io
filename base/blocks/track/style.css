@@ -3,7 +3,7 @@
    round) and the line after it (gap-tight between them and gap-tight before the end of the column), then the title gap-track lower.
    Below 740 the text lane, one column: the dot on the left of the title (centred on its capitals and standing out of them, as in
    the lab: it does not make the row taller), the line down from it to the next dot, the text gap-track to the right; stage ↔
-   stage gap-list (an empty row, the line goes through it). Title item-title 16/22 600 → text gap-tight, text body text-muted.
+   stage gap-list (an empty row, the line goes through it). Title item-title → text gap-tight, text body text-muted.
    A done stage: full dark dot and dark line (line-active); not done: an empty dot and a grey line (line-subtle). The last stage
    has no line. */
 .kc-track {
@@ -47,7 +47,6 @@
   margin: 0;
   font: var(--type-item-title);
   letter-spacing: var(--type-item-title-tracking);
-  text-transform: var(--type-item-title-case);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }
@@ -56,7 +55,6 @@
   margin: var(--gap-tight) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }

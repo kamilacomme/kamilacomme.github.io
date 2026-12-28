@@ -53,7 +53,6 @@
   margin: 0;
   font: var(--type-subheading);
   letter-spacing: var(--type-subheading-tracking);
-  text-transform: var(--type-subheading-case);
   color: var(--text-default);
   text-box: trim-both cap alphabetic;
 }
@@ -61,7 +60,6 @@
   margin: var(--gap-title) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-transform: var(--type-body-case);
   color: var(--text-muted);
   text-box: trim-both cap alphabetic;
 }

@@ -5,7 +5,7 @@ body {
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
 }
-/* The page starts nav-space + gutter below the top: 96 from 500, 88 below (decision 13-12, deviation 2). */
+/* The page starts page-top below the edge of the window: 96 from 500, 88 below. */
 .kc-case { padding-top: var(--page-top); }
 
 /* Focus ring (Kamila 14-12, docs/catalog-vs-lab.md No 50): one rule for every interactive element of the base (navbar, dock,

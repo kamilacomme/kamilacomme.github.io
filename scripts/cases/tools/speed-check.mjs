@@ -4,7 +4,7 @@
 // the median. Lab figures on this Mac, not data of real visitors.
 // Usage: node scripts/cases/tools/speed-check.mjs [out.json] [--case jane] [--targets new-fr:phone,new-fr:computer,...]
 //                                        [--origin http://localhost:8000] [--label text] [--timeout 600]
-//   --case     one case or several, comma separated (default jane)
+//   --case     one case or several, comma separated (default jane); «home» is the home page
 //   --targets  page:profile pairs; pages new-fr, new-en, lab-fr (the old pages left these addresses at step 4.9б); profiles phone, computer
 //              (default new-fr and new-en, phone and computer)
 //   --origin   the server (default :8000, where tests/runtime/pages-server.mjs should run); step 4.8 served the build before motion on :8001
@@ -20,6 +20,7 @@ import os from 'node:os';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import * as launcher from 'chrome-launcher';
+import { homeDir, pageDir } from '../paths.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : d; };
@@ -29,9 +30,10 @@ const TARGETS = opt('--targets', 'new-fr:phone,new-fr:computer,new-en:phone,new-
 const LABEL = opt('--label', '');
 const BLOCK = opt('--block', '') ? opt('--block', '').split(',') : [];
 const TOTAL = Number(opt('--timeout', 600)) * 1000;
+const address = (c, lang) => { const d = c === 'home' ? homeDir(lang) : pageDir(c, lang); return d ? `/${d}/` : '/'; };
 const ROUTES = {
-  'new-fr': (c) => `/cases/${c}/`,
-  'new-en': (c) => `/en/cases/${c}/`,
+  'new-fr': (c) => address(c, 'fr'),
+  'new-en': (c) => address(c, 'en'),
   'lab-fr': (c) => `/artifacts/responsive-lab/?device&case=${c}&lang=fr`,
 };
 const RUNS = 3, MAX_RUNS = 12, RUN_CUT = 90000;

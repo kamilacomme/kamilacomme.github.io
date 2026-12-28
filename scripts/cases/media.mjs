@@ -30,15 +30,13 @@ const px = (v) => parseFloat(prim(v));
 const G = tokens.role.grid;
 export const grid = {
   desktop: px(tokens.breakpoints.desktop.value), phone: px(tokens.breakpoints.phone.value),
-  width: px(G.width.value.desktop),
-  gutter: { base: px(G.gutter.value.base), phone: px(G.gutter.value.phone) },
+  page: 1504, side: px(tokens.primitive.grid['margin-wide'].value), media: 10,   // the page grid: its widest content, the margin before it, columns of the photo lane
+  gutter: { base: px(G.gutter.value.base), phone: px(G.gutter.value.phone), desktop: px(G.gutter.value.desktop) },
   margin: { base: px(G.margin.value.base), phone: px(G.margin.value.phone) },
   columns: px(G.columns.value),   // 12 on every screen (Kamila 27-12, No 144)
 };
-const col = (grid.width - (grid.columns - 1) * grid.gutter.phone) / grid.columns;
-const spanD = (n) => n * col + (n - 1) * grid.gutter.phone;
 // From 1080 a single wide frame is cut to the height of a frame of rules.wide.columns columns.
-export const WIDE = grid.width / spanD(rules.wide.columns);
+export const WIDE = 960 / 796;
 const [fx, fy] = tokens.role.media.focus.value.split(' ').map((s) => parseFloat(s) / 100);
 export const DEFAULT_FOCUS = { x: fx, y: fy };
 // The frame of the cover (step 4.3г): role media-cover, «w / h» below 500 (base) and from 500 (phone).
@@ -172,7 +170,7 @@ export function cut(w, h, r, focus) {
 export function sizesFor(spans) {
   const m = grid.margin, g = grid.gutter, N = grid.columns;
   const one = (s, mm, gg) => `calc((100vw - ${2 * mm + (N - 1) * gg}px) * ${s} / ${N} + ${(s - 1) * gg}px)`;
-  return `(min-width: ${grid.desktop}px) ${spanD(spans.desktop)}px, (min-width: ${grid.phone}px) ${one(spans.phone, m.phone, g.phone)}, ${one(spans.base, m.base, g.base)}`;
+  return `(min-width: ${grid.desktop}px) calc((min(100vw - ${2 * grid.side}px, ${grid.page}px) - ${(N - 1) * g.desktop}px) * ${+(spans.desktop * grid.media / N).toFixed(2)} / ${N} + ${Math.round((spans.desktop * grid.media / N - 1) * g.desktop)}px), (min-width: ${grid.phone}px) ${one(spans.phone, m.phone, g.phone)}, ${one(spans.base, m.base, g.base)}`;
 }
 
 // ---- cards «Continuer à explorer» (step 4.3е) ----

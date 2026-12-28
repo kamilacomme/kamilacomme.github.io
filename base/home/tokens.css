@@ -127,7 +127,8 @@
 }
 @media (min-width: 1080px) {
   :root {
-    --home-margin: max(var(--p-grid-margin-wide), (100vw - 1792px) / 2);
+    --home-margin: max(var(--p-grid-margin-wide), (100vw - 1504px) / 2);
+    --home-gutter: var(--p-space-4);
     --home-size-name: min(128px, 19vh);
     --home-size-large: var(--p-size-56);
   }

@@ -47,7 +47,7 @@
 }
 @media (min-width: bp(phone)) {
   .kc-figures-list { grid-template-columns: var(--grid-track) var(--grid-track); }
-  .kc-figure:last-child:nth-child(odd) { grid-column: var(--grid-lane-media); }
+  .kc-figure:last-child:nth-child(odd) { grid-column: var(--grid-lane-all); }
 }
 
 /* Motion (step 4.7, base/motion/style.css): the tiles pop up one after another, each motion-step-stats (120 ms) after the one before.  Only on a screen without «reduce motion»: a delay

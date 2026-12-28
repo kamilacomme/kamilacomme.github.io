@@ -11,7 +11,7 @@
   column-gap: var(--grid-gutter);
 }
 .kc-photo-row-frames {
-  grid-column: var(--grid-lane-media);
+  grid-column: var(--grid-lane-all);
   display: grid;
   grid-template-columns: var(--grid-track) var(--grid-track);
   grid-template-areas: "a b" "c c";
@@ -21,7 +21,7 @@
 .kc-photo-row-cell--a { grid-area: a; }
 .kc-photo-row-cell--b { grid-area: b; }
 .kc-photo-row-cell--c { grid-area: c; }
-.kc-photo-row-caption { grid-column: var(--grid-lane-media); }
+.kc-photo-row-caption { grid-column: var(--grid-lane-all); }
 @media (min-width: bp(phone)) {
   .kc-photo-row-frames {
     grid-template-columns: var(--grid-track) var(--grid-track) var(--grid-track) var(--grid-track);

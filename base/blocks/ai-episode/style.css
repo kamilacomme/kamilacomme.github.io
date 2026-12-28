@@ -11,7 +11,7 @@
   grid-template-columns: subgrid;
 }
 .kc-episode-tabs {
-  grid-column: var(--grid-lane-media);
+  grid-column: var(--grid-lane-all);
   display: grid;
   grid-template-columns: var(--grid-ai-tabs);
   gap: var(--grid-gutter);
@@ -34,7 +34,7 @@
 .kc-episode-num { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); text-transform: var(--type-caption-case); }
 .kc-episode-name { font: var(--type-ui); letter-spacing: var(--type-ui-tracking); text-transform: var(--type-ui-case); }
 .kc-episode {
-  grid-column: var(--grid-lane-media);
+  grid-column: var(--grid-lane-all);
   display: flex;
   flex-direction: column;
   gap: var(--gap-stack);

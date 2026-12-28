@@ -265,6 +265,7 @@
   --gap-tight: var(--p-space-1);
   --gap-track: var(--p-space-3);
   --inset-panel: var(--p-space-2);
+  --page-top: calc(var(--p-space-9) + var(--p-space-2));
   --grid-columns: var(--p-grid-columns-12);
   --grid-track: minmax(0, 1fr);
   --grid-gutter: var(--p-grid-gutter-phone);
@@ -280,14 +281,14 @@
   --grid-ai-tabs: repeat(2, minmax(0, 1fr));
   --grid-ai-copy: 1 / 5;
   --grid-ai-media: 5 / -1;
-  --grid-anatomy-text-6: 1 / 7;
-  --grid-anatomy-media-6: 7 / -1;
-  --grid-anatomy-text-5: 1 / 8;
-  --grid-anatomy-media-5: 8 / -1;
-  --grid-anatomy-text-4: 1 / 9;
-  --grid-anatomy-media-4: 9 / -1;
-  --grid-anatomy-text-3: 1 / 10;
-  --grid-anatomy-media-3: 10 / -1;
+  --grid-anatomy-text-6: 1 / 6;
+  --grid-anatomy-media-6: 6 / -1;
+  --grid-anatomy-text-5: 1 / 7;
+  --grid-anatomy-media-5: 7 / -1;
+  --grid-anatomy-text-4: 1 / 8;
+  --grid-anatomy-media-4: 8 / -1;
+  --grid-anatomy-text-3: 1 / 9;
+  --grid-anatomy-media-3: 9 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
   --grid-nav: 1 / -1;
@@ -296,6 +297,8 @@
   --grid-card: 1 / -1;
   --grid-lane-clips: 1 / -1;
   --grid-clip-cell: span 3;
+  --grid-lane-all: 1 / -1;
+  --grid-lane-cover: 1 / -1;
   --media-fill: 100%;
   --media-focus: 50% 35%;
   --media-logo-frame: 16 / 7;
@@ -571,11 +574,13 @@
     --inset-nav-x: calc(var(--p-grid-margin-tablet) - var(--p-space-1));
     --inset-dock: var(--p-grid-margin-tablet);
     --inset-panel: var(--p-space-3);
+    --page-top: calc(var(--p-space-9) + var(--p-space-3));
     --grid-gutter: var(--p-grid-gutter);
     --grid-margin: var(--p-grid-margin-tablet);
     --grid-margin-wide: var(--p-grid-margin-tablet);
     --grid-lane-text: 2 / 12;
     --grid-card: span 6;
+    --grid-lane-cover: 2 / 12;
     --media-cover: 16 / 9;
   }
 }
@@ -594,6 +599,7 @@
     --grid-lane-text: 3 / 11;
     --grid-nav-pill: minmax(0, 1fr) auto minmax(0, 1fr);
     --grid-lane-clips: 3 / 11;
+    --grid-lane-cover: 3 / 11;
     --media-nav-action: 44px;
     --media-dock-tab: 44px;
     --media-dock-tab-min: var(--p-space-8);
@@ -624,11 +630,15 @@
 /* desktop: ≥1080: сетка 960 по центру. */
 @media (min-width: 1080px) {
   :root {
-    --grid-margin: auto;
-    --grid-margin-wide: var(--p-grid-margin-wide);
-    --grid-width: var(--p-grid-content-d);
+    --grid-gutter: var(--p-space-4);
+    --grid-margin: max(var(--p-grid-margin-wide), (100vw - 1504px) / 2);
+    --grid-margin-wide: max(var(--p-grid-margin-wide), (100vw - 1504px) / 2);
+    --grid-lane-text: 4 / 10;
+    --grid-lane-media: 2 / 12;
+    --grid-passport: repeat(6, minmax(0, 1fr));
     --grid-nav: 3 / 11;
     --grid-card: span 4;
+    --grid-lane-cover: 4 / 12;
     --media-logo-vertical: 46%;
     --media-logo-horizontal: 86.4%;
     --media-logo-symbol: 15.8%;
@@ -640,7 +650,6 @@
 /* wide: ≥1800: большой монитор, текст на ступень крупнее. */
 @media (min-width: 1800px) {
   :root {
-    --grid-width: 1200px;
     --type-cover-size: var(--p-size-72);
     --type-display-size: var(--p-size-72);
     --type-phrase-size: var(--p-size-72);

@@ -4,7 +4,7 @@
 .kc-nav, .kc-dock, .b-hero .role, .b-hero .pause, .b-hero .intro { display: none; }
 body { overflow: hidden; }
 .kc-case { padding: 0; }
-.kc-case > .kc-grid { padding-right: 0; }   /* the photo goes to the edge of the picture */
+.kc-case > .kc-grid { margin-right: 0; }   /* the photo goes to the edge of the picture */
 .kc-case .kc-cover {
   grid-column: var(--grid-lane-all);
   grid-template-columns: none;

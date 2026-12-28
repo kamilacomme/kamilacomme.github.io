@@ -359,7 +359,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | role | value | where used |
 | --- | --- | --- |
 | `grid-columns` | 12 | home/blocks/projets, layout/grid |
-| `grid-track` | minmax(0, 1fr) | ai-episode, home/blocks/apropos, home/blocks/projets, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
+| `grid-track` | minmax(0, 1fr) | ai-episode, home/blocks/apropos, home/blocks/projets, image-pair, image-row-3, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, social, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-gutter` | 16px · 24px from 500 · 32px from 1080 | ai-episode, hero-reveal, home/blocks/apropos, home/blocks/projets, image-pair, image-row-3, layout/flow, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-margin` | 16px · 32px from 500 · max(64px, (100vw - 1504px) / 2) from 1080 | footer, home/blocks/hero, home/page, layout/grid, nav |
 | `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 · 4 / 10 from 1080 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
@@ -385,7 +385,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-card` | 1 / -1 · span 6 from 500 · span 4 from 1080 | next-cards |
 | `grid-lane-clips` | 1 / -1 · 3 / 11 from 630 | video |
 | `grid-clip-cell` | span 3 | video |
-| `grid-lane-all` | 1 / -1 | ai-episode, hero-reveal, home/blocks/apropos, home/blocks/projets, image-row-3, next-cards, stat-grid |
+| `grid-lane-all` | 1 / -1 | ai-episode, hero-reveal, home/blocks/apropos, home/blocks/projets, image-row-3, next-cards, social, stat-grid |
 | `grid-lane-cover` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 · 4 / 12 from 1080 | hero-reveal |
 | `grid-nav` | 1fr auto 1fr | nav |
 | `grid-nav-end` | 3 | nav |
@@ -454,7 +454,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-hidden` | 1px | chapter-title, home/page |
 | `media-hidden-clip` | inset(50%) | chapter-title, home/page |
 | `media-cursor` | 80px | motion |
-| `media-screen` | 100svh | footer, home/blocks/hero |
+| `media-screen` | 100svh | footer, home/blocks/hero, social |
 | `media-nav-item` | 40px | nav |
 | `media-nav-away` | translateY(-90px) | nav |
 | `media-nav-shadow` | 0 2px 12px rgba(17, 17, 17, 0.06) | nav |

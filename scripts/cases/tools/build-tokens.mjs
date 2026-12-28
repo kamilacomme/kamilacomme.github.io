@@ -112,9 +112,10 @@ export function buildCss(tokens) {
   for (const f of tokens.fontFallbacks?.faces || []) {
     if (!tokens.fontFiles.faces.some((o) => o.family === f.of)) fail(`fontFallbacks: ${f.family} is for "${f.of}", not an own font`);
     if (!/^\d+(\.\d+)?%$/.test(f.sizeAdjust)) fail(`fontFallbacks: ${f.family} bad sizeAdjust ${f.sizeAdjust}`);
+    for (const k of ['ascent', 'descent']) if (!/^\d+(\.\d+)?%$/.test(f[k])) fail(`fontFallbacks: ${f.family} bad ${k} ${f[k]}`);
     if (!/^(normal|italic)$/.test(f.style) || !/^\d{3} \d{3}$/.test(f.weight)) fail(`fontFallbacks: ${f.family} bad style or weight`);
     if (!f.local.length || f.local.some((n) => !/^[\w -]+$/.test(n))) fail(`fontFallbacks: ${f.family} bad local names`);
-    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, `  src: ${f.local.map((n) => `local("${n}")`).join(', ')};`, `  size-adjust: ${f.sizeAdjust};`, '}');
+    faces.push('@font-face {', `  font-family: "${f.family}";`, `  font-style: ${f.style};`, `  font-weight: ${f.weight};`, `  src: ${f.local.map((n) => `local("${n}")`).join(', ')};`, `  size-adjust: ${f.sizeAdjust};`, `  ascent-override: ${f.ascent};`, `  descent-override: ${f.descent};`, '  line-gap-override: 0%;', '}');
   }
 
   const lines = [

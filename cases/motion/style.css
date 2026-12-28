@@ -31,6 +31,9 @@
   font-weight: 100 549;
   src: local("Arial"), local("ArialMT");
   size-adjust: 103.65%;
+  ascent-override: 97.93%;
+  descent-override: 30.39%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Host Grotesk fallback";
@@ -38,6 +41,9 @@
   font-weight: 550 900;
   src: local("Arial Bold"), local("Arial-BoldMT");
   size-adjust: 96.16%;
+  ascent-override: 105.55%;
+  descent-override: 32.76%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Newsreader fallback";
@@ -45,6 +51,9 @@
   font-weight: 100 900;
   src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
   size-adjust: 103.91%;
+  ascent-override: 80.64%;
+  descent-override: 29.07%;
+  line-gap-override: 0%;
 }
 :root {
   /* Primitives: only this file and the tokens page use them. */

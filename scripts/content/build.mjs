@@ -406,15 +406,12 @@ for (const locale of requestedLocales) {
     await writeFile(path.join(caseFolder, 'index.html'), await buildFoundationPage(record, locale));
   }
 }
-const notFound = await buildPage(path.join(root, 'templates/404.html'), {}, 'fr', '404');
-await writeFile(path.join(output, '404.html'), notFound);
 if (checkOnly) {
   const outputs = requestedLocales.flatMap(locale => {
     const folder = locale === 'fr' ? '' : 'en/';
     return [`${folder}index.html`, `${folder}desktop-project-embedded.html`,
       ...caseRecords.map(record => `${folder}cases/${record.id}/index.html`)];
   });
-  outputs.push('404.html');
   for (const relative of outputs) {
     const [generated, committed] = await Promise.all([readFile(path.join(output, relative)), readFile(path.join(root, relative))]);
     if (!generated.equals(committed)) throw new Error(`Generated output is stale: ${relative}`);

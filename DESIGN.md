@@ -209,8 +209,8 @@ Rules:
 <!-- gen:colourRoles -->
 | role | colour | value | where used |
 | --- | --- | --- | --- |
-| `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, code-box, dock, hero-reveal, home/page, layout/page, lead, motion, nav, numbered-rows, palette-swatches, parts/compare, parts/drawer, parts/tag, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
-| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, dock, hero-reveal, home/blocks/projets, layout/media, legal, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
+| `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, code-box, dock, hero-reveal, home/page, layout/page, lead, lost, motion, nav, numbered-rows, palette-swatches, parts/compare, parts/drawer, parts/tag, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
+| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, dock, hero-reveal, home/blocks/projets, layout/media, legal, lost, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
 | `surface-page` | `white` | #ffffff | dock, home/page, layout/page, nav, parts/drawer |
 | `surface-panel` | `neutral-200` | #f6f4f6 | ai-episode, code-box, dock, hero-reveal, logo-showcase, next-cards, parts/compare, parts/drawer, parts/tag, prompt-anatomy, stat-bars, stat-grid, video |
 | `line-subtle` | `neutral-400` | #e6e0e6 | ai-episode, dock, hero-reveal, layout/media, motion, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
@@ -219,7 +219,7 @@ Rules:
 | `backdrop` | `ink-72` | rgba(8, 8, 10, 0.72) | parts/drawer |
 | `surface-plate` | `white` | #ffffff | motion, parts/tag, prompt-anatomy, video |
 | `surface-dock` | `neutral-900` | #222022 | dock |
-| `text-on-dark` | `white` | #ffffff | dock, footer, home/blocks/hero, home/page, nav, parts/compare |
+| `text-on-dark` | `white` | #ffffff | dock, footer, home/blocks/hero, home/page, lost, nav, parts/compare |
 | `line-progress` | `neutral-900` | #222022 | dock |
 | `focus-ring` | `neutral-900` | #222022 | layout/page, parts/compare |
 | `bar-base` | `blue-300` | #b0e5fd | stat-bars |
@@ -307,7 +307,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | --- | --- | --- |
 | `gap-title` | 16px | ai-episode, hero-reveal, home/blocks/hero, home/blocks/projets, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
 | `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
-| `gap-list` | 32px | ai-episode, home/blocks/hero, home/page, layout/flow, legal, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
+| `gap-list` | 32px | ai-episode, home/blocks/hero, home/page, layout/flow, legal, lost, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
 | `gap-block` | 48px · 64px from 630 | footer, hero-reveal, home/blocks/apropos, home/blocks/projets, layout/flow, next-cards, two-columns |
 | `gap-section` | 80px · 128px from 630 | home/page, layout/flow, video |
@@ -323,13 +323,13 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `gap-dock-tab` | 4px · 8px from 630 | dock |
 | `inset-sommaire` | 16px | dock |
 | `inset-sommaire-end` | 8px | dock |
-| `gap-tight` | 8px | ai-episode, chapter-title, footer, home/blocks/projets, layout/media, legal, motion, nav, next-cards, parts/drawer, parts/tag, stat-bars, track, two-columns |
+| `gap-tight` | 8px | ai-episode, chapter-title, footer, home/blocks/projets, layout/media, legal, lost, motion, nav, next-cards, parts/drawer, parts/tag, stat-bars, track, two-columns |
 | `gap-track` | 24px | track |
 | `inset-panel` | 16px · 24px from 500 | code-box, footer, home/blocks/apropos, nav, parts/drawer, stat-grid |
-| `page-top` | 88px · 96px from 500 | layout/page |
+| `page-top` | 88px · 96px from 500 | layout/page, lost |
 | `inset-tag-x` | calc(8px + 4px) | parts/tag |
 | `inset-nav` | 16px | nav |
-| `inset-nav-action` | 24px | nav |
+| `inset-nav-action` | 24px | lost, nav |
 | `inset-contact` | 0.28em 0.48em 0.36em | footer |
 <!-- /gen -->
 
@@ -363,7 +363,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-gutter` | 16px · 24px from 500 · 32px from 1080 | ai-episode, hero-reveal, home/blocks/apropos, home/blocks/projets, image-pair, image-row-3, layout/flow, layout/grid, logo-showcase, palette-swatches, principles-list, sequence, stat-bars, stat-grid, title-table, track, two-columns, video |
 | `grid-margin` | 16px · 32px from 500 · max(64px, (100vw - 1504px) / 2) from 1080 | footer, home/blocks/hero, home/page, layout/grid, nav |
 | `grid-lane-text` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 · 4 / 10 from 1080 | ai-episode, callout, chapter-intro, chapter-title, code-box, hero-reveal, layout/grid, logo-showcase, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, subheading, text, title-table, track, two-columns |
-| `grid-lane-media` | 1 / -1 · 2 / 12 from 1080 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, palette-swatches, prompt-anatomy, quote, sequence, track, two-columns, video |
+| `grid-lane-media` | 1 / -1 · 2 / 12 from 1080 | ai-episode, hero-reveal, image-full, image-pair, image-row-3, layout/grid, lead, logo-showcase, lost, palette-swatches, prompt-anatomy, quote, sequence, track, two-columns, video |
 | `grid-passport` | repeat(8, minmax(0, 1fr)) · repeat(6, minmax(0, 1fr)) from 1080 | hero-reveal |
 | `grid-passport-label` | 1 / 3 | hero-reveal |
 | `grid-passport-value` | 3 / -1 | hero-reveal |
@@ -404,7 +404,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `line-width` | 1px | ai-episode, callout, dock, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
 | `line-indicator-width` | 3px | dock |
 | `radius-media` | 0px | ai-episode, hero-reveal, layout/media, next-cards, parts/compare, prompt-anatomy, video |
-| `radius-pill` | 99px | nav, parts/compare, parts/tag, prompt-anatomy |
+| `radius-pill` | 99px | lost, nav, parts/compare, parts/tag, prompt-anatomy |
 | `radius-case` | 0px | code-box, dock, logo-showcase, palette-swatches, parts/drawer, stat-bars, stat-grid |
 | `radius-round` | 50% | home/page, motion, parts/compare, parts/drawer, track, video |
 | `radius-contact` | 99em | footer |
@@ -454,8 +454,8 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-hidden` | 1px | chapter-title, home/page |
 | `media-hidden-clip` | inset(50%) | chapter-title, home/page |
 | `media-cursor` | 80px | motion |
-| `media-screen` | 100svh | footer, home/blocks/hero, social |
-| `media-nav-item` | 40px | nav |
+| `media-screen` | 100svh | footer, home/blocks/hero, lost, social |
+| `media-nav-item` | 40px | lost, nav |
 | `media-nav-away` | translateY(-90px) | nav |
 | `media-nav-shadow` | 0 2px 12px rgba(17, 17, 17, 0.06) | nav |
 | `media-tap-around` | -12px -8px | footer |

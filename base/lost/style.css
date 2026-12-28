@@ -1,0 +1,14 @@
+/* Page 404 (No 157): one white screen, the phrase in the middle, under it the way home in the look of «Contact» of the navbar. */
+.kc-lost { display: grid; align-content: center; min-height: var(--media-screen); box-sizing: border-box; padding-bottom: var(--page-top); }
+.kc-lost-code { grid-column: var(--grid-lane-media); margin: 0 0 var(--gap-tight); color: var(--text-muted); font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.kc-lost-home { grid-column: var(--grid-lane-media); margin: var(--gap-list) 0 0; font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.kc-lost-home a {
+  display: inline-flex;
+  align-items: center;
+  height: var(--media-nav-item);
+  padding: 0 var(--inset-nav-action);
+  border-radius: var(--radius-pill);
+  background: var(--text-default);
+  color: var(--text-on-dark);
+  text-decoration: none;
+}

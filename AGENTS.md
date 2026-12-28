@@ -10,7 +10,7 @@ One shared base (tokens and blocks). A case page is content only: texts, picture
 - Generator `scripts/cases/`, checks `scripts/cases/tools/`. Built, never edited by hand: `cases/<id>/`, `en/cases/<id>/`, `media/<id>/`.
 - Commands: `npm run case:build`, `case:build:check`, `case:images`, `case:checks`.
 - After any edit of the look: `npm run case:changed` (builds, then names the blocks and pages that differ from the last commit on 1440, 834, 390).
-- The old generator (`npm run content:build`) builds only the home page, the 404 page and the closed page `_foundation`; it skips the cases marked `"builder": "scripts/cases"` in `content/cases.json`.
+- The old generator (`npm run content:build`) builds only the old home page and the closed page `_foundation`; it skips the cases marked `"builder": "scripts/cases"` in `content/cases.json`.
 
 ## Main rule of the transfer
 Where Kamila has accepted the lab, carry it over as it is in the lab, without fixes of your own. If you see a difference or a problem, show it to Kamila; do not change it yourself. Reference for the look: `artifacts/responsive-lab/` (branch `lab-archive`, a74be87). Open it with `npm run lab:serve` (port 8001), not from the server of the site: the lab patches the old pages, and since 4.9б the new ones stand at their address (No 132). Reference for the numbers: «каталог блоков и токены 12-12».

@@ -17,6 +17,7 @@ import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mj
 import { ROOT, CASES, LANGS, PAGE_DIRS, HOME_DIRS, pageDir } from './paths.mjs';
 import { buildHome } from './home.mjs';
 import { site, esc, partFiles, commonParts, commonCss, commonJs, commonHtml, commonFiles } from './common.mjs';   // navbar, footer, legal windows of every page
+import { buildLost, LOST_FILE } from './lost.mjs';
 import { headLines, searchFiles, socialFiles, SEARCH_FILES } from './head.mjs';
 import { dock } from '../../base/dock/render.mjs';   // the dock of a case (step 4.3д)
 
@@ -281,6 +282,7 @@ export async function build(outDir, ids = CASES) {
   commonFiles(outDir);
   searchFiles(outDir);
   socialFiles(outDir);
+  buildLost(outDir, { bp, pageColor });
   for (const id of ids) {
     const c = JSON.parse(read(path.join(ROOT, 'content', 'cases', `${id}.json`)));
     report[id] = {};
@@ -314,7 +316,7 @@ function diff(a, b, inB = list(b)) {
 }
 
 // every built file in the root of the repository: the folders of the pages, the whole of media/ and the fonts the pages read
-const built = () => [...[...PAGE_DIRS, ...HOME_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...SEARCH_FILES.filter((f) => fs.existsSync(path.join(ROOT, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
+const built = () => [...[...PAGE_DIRS, ...HOME_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...[LOST_FILE, ...SEARCH_FILES].filter((f) => fs.existsSync(path.join(ROOT, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);

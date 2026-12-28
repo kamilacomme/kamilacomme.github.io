@@ -1,6 +1,6 @@
 // Navbar and dock of the case pages (step 4.3д; the navbar of every page since No 154): the light plate from the start, hide / show on scroll, dock after the first screen, number of the chapter,
 // Sommaire from 01, Esc / click outside / scroll close it, keyboard focus, jump from the Sommaire, «Contact» to the footer, the links to the home page,
-// language link with the chapter, the plate inside the window with 40 to tap, no transition with «reduce motion». Needs tests/runtime/server.mjs on :8000.
+// language link with the chapter and the place inside it, the plate inside the window with 40 to tap, no transition with «reduce motion». Needs tests/runtime/server.mjs on :8000.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch({ channel: 'chrome' });
@@ -64,6 +64,11 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   // language link keeps the chapter
   const href = await p.evaluate(() => { const a = document.querySelector('[data-lang]'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); return a.getAttribute('href'); });
   ok(/#chapter-/.test(href) && (lang === 'fr' ? /en\/cases\/jane\/#/.test(href) : /8000\/cases\/jane\/#/.test(href)), `${W}: language link to pair page with chapter: ${href}`);
+  // the other language opens at the same place of the same chapter (No 154)
+  const place = () => p.evaluate(() => { const c = [...document.querySelector('main').children].find((x) => { const r = x.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; }), r = c.getBoundingClientRect(); return [c.id, (innerHeight / 2 - r.top) / r.height]; });
+  const from = await place(); await p.evaluate(() => { const a = document.querySelector('[data-lang]'); a.hash = ''; a.click(); }); await p.waitForURL(/#chapter-/); await p.waitForTimeout(700); const there = await place();
+  ok(from[0] === there[0] && Math.abs(from[1] - there[1]) < .05, `${W}: the other language opens at another place: ${from} → ${there}`);
+  await p.goBack(); await p.waitForTimeout(500);
   // pill inside the window, nothing overflows
   const over = await p.evaluate(() => { const r = document.querySelector('.kc-nav').getBoundingClientRect(); const kids = [...document.querySelectorAll('.kc-nav a')].filter((a) => a.offsetParent).map((a) => a.getBoundingClientRect()); return r.left >= 0 && r.right <= innerWidth && kids.every((k) => k.left >= r.left - 0.5 && k.right <= r.right + 0.5 && k.height >= 40) && kids.every((k, i) => i === 0 || k.left >= kids[i - 1].right - 0.5); });
   ok(over, `${W}: the plate in the window, links inside, no overlap, tap 40`);

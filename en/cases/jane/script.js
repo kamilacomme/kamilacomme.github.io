@@ -196,6 +196,34 @@ kcPage.block('.kc-footer', (root, T) => {
   const poser = () => { if (!prise) return; Matter.Composite.remove(chute.monde.world, prise.lien); calme = 0; prise.c.e.style.zIndex = ''; prise = null; };
   ['pointerup', 'pointercancel'].forEach(n => tas.addEventListener(n, poser)); tas.addEventListener('click', v => { if (bouge > 6) { v.preventDefault(); v.stopPropagation(); } });
 });
+/* base/analytics/behavior.js */
+/* Google Analytics of every page, the home page and the cases, FR and EN (Kamila 22-12, No 139; the home page 29-12): one place, set as on the old home page
+   (scripts/analytics/consent-defaults.js and init.js): the same ID, consent «granted» from the start, no cookie banner on the page.
+   It never delays the first screen: gtag.js is asked only after the first picture of the page is painted (window.kcFirstScreen, base/load/),
+   the page is loaded and the browser is idle.
+   Only on the real site: a local server, a check or a preview sends nothing, so the figures stay those of visitors. */
+(function () {
+  'use strict';
+  var ID = 'G-NEB5X3SCNX', SITE = 'kamilacomme.github.io';
+  if (location.hostname !== SITE) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted' });
+  gtag('js', new Date());
+  gtag('config', ID);
+  var loaded = new Promise(function (done) {
+    if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
+  });
+  Promise.all([window.kcFirstScreen, loaded]).then(function () {
+    (window.requestIdleCallback || setTimeout)(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(s);
+    });
+  });
+})();
 /* base/dock/behavior.js */
 /* Dock of a case (step 4.3д, as in the lab a74be87). Every distance is a token (step 4.7г, No 127): motion-dock-show 45 %, motion-dock-end 80,
    motion-chapter-line 200, motion-scroll-away 40.
@@ -486,34 +514,6 @@ kcPage.block('.kc-footer', (root, T) => {
   reduce.addEventListener('change', function () { if (reduce.matches) { showAll(); holdTracks(false); } else { startFollow(); paintTracks(); holdTracks(true); request(); } });
   request();
   }
-})();
-/* base/analytics/behavior.js */
-/* Google Analytics of every case page (Kamila 22-12, No 139): one place for the three cases, FR and EN, set as on the home page
-   (scripts/analytics/consent-defaults.js and init.js): the same ID, consent «granted» from the start, no cookie banner on the page.
-   It never delays the first screen: gtag.js is asked only after the picture of the cover is painted (window.kcFirstScreen, base/load/),
-   the page is loaded and the browser is idle.
-   Only on the real site: a local server, a check or a preview sends nothing, so the figures stay those of visitors. */
-(function () {
-  'use strict';
-  var ID = 'G-NEB5X3SCNX', SITE = 'kamilacomme.github.io';
-  if (location.hostname !== SITE) return;
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
-  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted' });
-  gtag('js', new Date());
-  gtag('config', ID);
-  var loaded = new Promise(function (done) {
-    if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
-  });
-  Promise.all([window.kcFirstScreen, loaded]).then(function () {
-    (window.requestIdleCallback || setTimeout)(function () {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-      document.head.appendChild(s);
-    });
-  });
 })();
 /* base/parts/compare/behavior.js */
 /* Curtain «before / after» (part compare, step 4.5; was in ai-episode since 4.3г): the range over the frame moves the curtain

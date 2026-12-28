@@ -1,5 +1,5 @@
 // What every page has, the home page and the cases (Kamila 28-12, docs/catalog-vs-lab.md No 154): the navbar, the footer, the windows of the
-// legal texts. One folder each (base/nav/, base/footer/, base/legal/), one record of texts each (content/cases-base/site.json, footer.json).
+// legal texts, Google Analytics (No 139). One folder each (base/nav/, base/footer/, base/legal/, base/analytics/), one record of texts each (content/cases-base/site.json, footer.json).
 import fs from 'node:fs';
 import path from 'node:path';
 import { typeset } from './typography.mjs';
@@ -25,7 +25,7 @@ export function partFiles(names, who) {
 }
 export const commonParts = [...new Set([...foot.parts, ...legal.parts])];
 export const commonCss = ['nav', 'footer', 'legal'].map((n) => path.join(BASE, n, 'style.css'));
-export const commonJs = ['load', 'tools', 'nav', 'footer'].map((n) => path.join(BASE, n, 'behavior.js'));   // «load» and «tools» first: the others use them
+export const commonJs = ['load', 'tools', 'nav', 'footer', 'analytics'].map((n) => path.join(BASE, n, 'behavior.js'));   // «load» and «tools» first: the others use them
 
 for (const x of data.contacts) if (!fs.readFileSync(path.join(BASE, 'parts', 'tone', 'style.css'), 'utf8').includes(`.kc-tone-${x.color} `)) throw new Error(`footer.json: color «${x.color}» is not a pair of base/parts/tone/`);
 

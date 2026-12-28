@@ -2,14 +2,14 @@
 // search engines in the root of the site: sitemap.xml and robots.txt. The texts come from the data of the page, nothing is written here.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, CASES, LANGS, homeDir, pageDir } from './paths.mjs';
+import { ROOT, CASES, LANGS, homeDir, pageDir, hrefOf } from './paths.mjs';
 
 export const SITE = 'https://kamilacomme.github.io';
 const ICON = '/assets/favicon.png';   // the icon of the whole site
 const LOCALE = { fr: 'fr_FR', en: 'en_US' };
 const name = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'cases-base', 'site.json'), 'utf8')).name;
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-export const addressOf = (dir) => `${SITE}/${dir ? `${dir.split(path.sep).join('/')}/` : ''}`;
+export const addressOf = (dir) => `${SITE}/${hrefOf(dir)}`;
 
 // what every page has, the page 404 too. theme: the colour of the browser bar; index: false = not for search
 export const titleLines = ({ title, theme, index = true }) => [

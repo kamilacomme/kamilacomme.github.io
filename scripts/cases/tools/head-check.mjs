@@ -10,14 +10,14 @@ import { ROOT } from '../paths.mjs';
 const require = createRequire(import.meta.url), { parse } = require('parse5'), sharp = require('sharp');
 
 const SITE = 'https://kamilacomme.github.io/';
-const HOME = { fr: 'home/', en: 'en/home/' }, HOME_ROBOTS = 'noindex';
+const HOME = { fr: '', en: 'en/' };
 const errors = [], err = (m) => errors.push(m);
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const all = (n) => [n, ...(n.childNodes || []).flatMap(all)];
 const at = (n) => Object.fromEntries((n.attrs || []).map((a) => [a.name, a.value]));
 const text = (n) => all(n).filter((x) => x.nodeName === '#text').map((x) => x.value).join('').replace(/\s+/g, ' ').trim();
 const plain = (s) => s.replace(/\s+/g, ' ').replace(/\u2011/g, '-').replace(/'/g, '’').trim();
-const pages = [{ fr: HOME.fr, en: HOME.en, robots: HOME_ROBOTS, theme: '#4b0f1d' }, ...['jane', 'greenly', 'motion'].map((id) => ({ fr: `cases/${id}/`, en: `en/cases/${id}/`, robots: 'index, follow', theme: '#ffffff', cover: true }))];
+const pages = [{ fr: HOME.fr, en: HOME.en, robots: 'index, follow', theme: '#4b0f1d' }, ...['jane', 'greenly', 'motion'].map((id) => ({ fr: `cases/${id}/`, en: `en/cases/${id}/`, robots: 'index, follow', theme: '#ffffff', cover: true }))];
 let checked = 0;
 for (const p of pages) for (const lang of ['fr', 'en']) {
   const rel = `${p[lang]}index.html`, nodes = all(parse(read(rel))), have = nodes.map((n) => ({ tag: n.tagName, ...at(n) }));

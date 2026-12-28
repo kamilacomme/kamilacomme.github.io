@@ -19,7 +19,7 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   const plate = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('.kc-nav')); return [c.backgroundColor, c.color].join(' '); });
   ok(plate === 'rgb(255, 255, 255) rgb(34, 32, 34)', `${W}: a white page: the navbar is light from the start (${plate})`);
   const to = await p.evaluate(() => [...document.querySelectorAll('.kc-nav a:not([data-lang])')].map((a) => a.href.replace(location.origin, '')));
-  const home = lang === 'en' ? '/en/home/' : '/home/';
+  const home = lang === 'en' ? '/en/' : '/';
   ok(to.join() === [home, home + '#projets', home + '#apropos', url.replace('http://localhost:8000', '') + '#contact'].join(), `${W}: links of the navbar: ${to}`);
   ok(!s.hid && s.navVis === 'visible' && !s.dock, `${W}: top: nav shown, dock hidden ${JSON.stringify(s)}`);
   await p.mouse.wheel(0, 1500); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0 && document.querySelector('.kc-dock').hasAttribute('data-visible')); s = await st();

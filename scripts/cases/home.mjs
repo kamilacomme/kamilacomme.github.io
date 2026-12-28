@@ -1,13 +1,13 @@
 // The new home page (28-12, docs/catalog-vs-lab.md No 148, 149), built by the same generator as the cases: node scripts/cases/build.mjs home.
 // Blocks: base/home/blocks/<name>/ (render.mjs, style.css, behavior.js when it moves). Their order: «blocks» of content/home/page.json, one list.
 // Texts, projects, stages, contacts: content/home/*.json, FR and EN side by side. Videos and pictures: content/media/home/ → media/home/.
-// The page is ready HTML with every text; the script only brings it to life. A temporary address, closed to search engines.
+// The page is ready HTML with every text; the script only brings it to life. Address: / and /en/ (No 160).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { esc } from './typography.mjs';
-import { ROOT, CASES, LANGS, homeDir, pageDir } from './paths.mjs';
+import { ROOT, CASES, LANGS, homeDir, pageDir, hrefOf, upFrom } from './paths.mjs';
 import { headLines } from './head.mjs';
 import { site, partFiles, commonParts, commonCss, commonJs, commonHtml, commonFiles } from './common.mjs';
 
@@ -71,13 +71,13 @@ export async function buildHome(outDir, { tokens, bp }) {
       pause: ({ circle = false } = {}) => `<button class="pause" type="button" aria-label="${esc(l(data.page.pause))}" hidden>${circle ? '<i></i>' : ''}${PAUSE}</button>`,
     };
     const html = (b) => `<section id="${b.id}" class="b-${b.name}${b.tone ? ` ${b.tone}` : ''}">\n${b.render(data, ctx)}\n</section>`;
-    const every = commonHtml({ lang, up, pair: `${up}${homeDir(lang === 'fr' ? 'en' : 'fr').split(path.sep).join('/')}/`, onHome: true });
+    const every = commonHtml({ lang, up, pair: `${up}${hrefOf(homeDir(lang === 'fr' ? 'en' : 'fr'))}`, onHome: true });
     return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${headLines({ id: 'home', lang, dirOf: homeDir, title: l(data.page.meta.title), description: l(data.page.meta.description), theme: tokens.primitive.color.bordeaux.value, index: false })}
+${headLines({ id: 'home', lang, dirOf: homeDir, title: l(data.page.meta.title), description: l(data.page.meta.description), theme: tokens.primitive.color.bordeaux.value })}
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
@@ -97,8 +97,7 @@ ${every.windows}
 
   fs.rmSync(mediaOut, { recursive: true, force: true });
   for (const lang of LANGS) {
-    const dir = path.join(outDir, homeDir(lang)), up = '../'.repeat(homeDir(lang).split(path.sep).length);
-    fs.rmSync(dir, { recursive: true, force: true });
+    const dir = path.join(outDir, homeDir(lang)), up = upFrom(homeDir(lang));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page(lang, up));
     fs.writeFileSync(path.join(dir, 'style.css'), css(up));

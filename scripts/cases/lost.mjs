@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { typeset } from './typography.mjs';
-import { ROOT, homeDir } from './paths.mjs';
+import { ROOT, homeDir, hrefOf } from './paths.mjs';
 import { partFiles, commonParts, commonCss, commonJs, commonHtml, esc } from './common.mjs';
 import { titleLines } from './head.mjs';
 import { lost, blocks } from '../../base/lost/render.mjs';
@@ -13,7 +13,7 @@ const BASE = path.join(ROOT, 'base');
 export const LOST_FILE = '404.html';
 export function buildLost(outDir, { bp, pageColor }) {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'cases-base', 'lost.json'), 'utf8'));
-  const address = (lang) => { const d = homeDir(lang); return d ? `/${d.split(path.sep).join('/')}/` : '/'; };
+  const address = (lang) => `/${hrefOf(homeDir(lang))}`;
   const body = (lang) => {
     const l = (o) => o[lang], every = commonHtml({ lang, up: '/', pair: address(lang === 'fr' ? 'en' : 'fr'), plate: true });
     return `${every.nav}\n${lost(data, { l, t: typeset, esc, home: address(lang) })}\n${every.footer}\n${every.windows}`;

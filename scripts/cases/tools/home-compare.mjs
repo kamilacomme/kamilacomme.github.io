@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, homeDir } from '../paths.mjs';
+import { ROOT, homeDir, hrefOf } from '../paths.mjs';
 import { pagesHandler } from '../../../tests/runtime/pages-server.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright'), sharp = require('sharp');
@@ -48,7 +48,7 @@ let bad = 0, shots = 0;
 const jobs = opt('--modes', 'calm,motion').split(',').flatMap((mode) => opt('--widths', '1440x900,834x1194,390x844').split(',').flatMap((size) => opt('--langs', 'fr,en').split(',').map((lang) => [mode, size, lang])));
 async function one([mode, size, lang]) {
   const [w, h] = size.split('x').map(Number), calm = mode === 'calm', name = `${mode} ${lang} ${size}`;
-  const [a, b] = await Promise.all([open(`${mock}/`, w, h, calm, lang === 'en'), open(`${site}/${homeDir(lang).split(path.sep).join('/')}/`, w, h, calm, false)]);
+  const [a, b] = await Promise.all([open(`${mock}/`, w, h, calm, lang === 'en'), open(`${site}/${hrefOf(homeDir(lang))}`, w, h, calm, false)]);
   const size2 = await Promise.all([a, b].map((x) => x.p.evaluate(() => [document.documentElement.scrollHeight, document.documentElement.scrollWidth])));
   const line = []; if (String(size2[0]) !== String(size2[1])) { bad++; line.push(`page ${size2[0]} / ${size2[1]}`); }
   const last = size2[0][0] - h, step = Math.round(h * .8), at = []; for (let y = 0; y < last; y += step) at.push(y); at.push(last);

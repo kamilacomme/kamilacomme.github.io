@@ -8,9 +8,9 @@
 // Usage: node scripts/cases/tools/old-site-check.mjs        exit 1 when a dependency is found
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, PAGE_DIRS, HOME_DIRS } from '../paths.mjs';
+import { ROOT, PAGE_DIRS, HOME_FILES } from '../paths.mjs';
 
-const NEW = [...PAGE_DIRS, ...HOME_DIRS, 'media', path.join('base', 'fonts')].map((d) => path.join(ROOT, d) + path.sep);   // what the new pages may name
+const NEW = [...PAGE_DIRS, 'media', path.join('base', 'fonts')].map((d) => path.join(ROOT, d) + path.sep), HOME = new Set(HOME_FILES.map((f) => path.join(ROOT, f)));   // what the new pages may name
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 // files of the root of the site the new pages share with the home page on purpose (step 4.9б): they must exist
 const SHARED = new Set(['/assets/favicon.png']);
@@ -18,7 +18,7 @@ let bad = 0, files = 0, refs = 0;
 const pages = new Set();
 const err = (m) => { bad++; console.log('  ✗ ' + m); };
 
-for (const f of [...PAGE_DIRS, ...HOME_DIRS].flatMap((d) => walk(path.join(ROOT, d))).filter((x) => /\.(html|css|js)$/.test(x))) {
+for (const f of [...PAGE_DIRS.flatMap((d) => walk(path.join(ROOT, d))), ...HOME].filter((x) => /\.(html|css|js)$/.test(x))) {
   files++;
   const t = fs.readFileSync(f, 'utf8');
   const found = [];
@@ -36,7 +36,7 @@ for (const f of [...PAGE_DIRS, ...HOME_DIRS].flatMap((d) => walk(path.join(ROOT,
     if (SHARED.has(clean)) { if (!fs.existsSync(path.join(ROOT, clean))) err(`${path.relative(ROOT, f)}: «${u}» is missing`); continue; }
     const abs = clean.startsWith('/') ? path.join(ROOT, clean) : path.resolve(path.dirname(f), clean);
     const rel = path.relative(ROOT, abs);
-    if (!NEW.some((d) => abs.startsWith(d))) err(`${path.relative(ROOT, f)}: «${u}» → ${rel} is not a file of the new pages${/^(assets|content|styles|scripts|_ds)\//.test(rel) ? ' (a file of the old site)' : ''}`);
+    if (!HOME.has(abs) && !NEW.some((d) => abs.startsWith(d))) err(`${path.relative(ROOT, f)}: «${u}» → ${rel} is not a file of the new pages${/^(assets|content|styles|scripts|_ds)\//.test(rel) ? ' (a file of the old site)' : ''}`);
     else if (!fs.existsSync(abs)) err(`${path.relative(ROOT, f)}: «${u}» → ${rel} is missing`);
   }
 }

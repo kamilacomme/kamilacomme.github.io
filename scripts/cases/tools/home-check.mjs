@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The new home page by itself, without the mock (28-12, docs/catalog-vs-lab.md No 149).
 //   node scripts/cases/tools/home-check.mjs [--only static,sideways,keys,motion,calm]
-// static: without scripts every text, project, stage and contact is on the page, FR and EN; noindex; the anchors, the language switch, the links lead somewhere.
+// static: without scripts every text, project, stage and contact is on the page, FR and EN; the anchors, the language switch, the links lead somewhere.
 // sideways: nothing goes beyond the window at 1920, 1440, 834, 390, 320 and a phone on its side (844×390).
 // keys: Tab reaches every link and button, the contacts included; the legal windows open and close from the keyboard and give the focus back.
 // motion: the drop is drawn and moves, the profession changes, the videos of the projects play, the rows open, the folders gather, the plates fall, the pause stops it all.
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, LANGS, homeDir } from '../paths.mjs';
+import { ROOT, LANGS, homeDir, hrefOf } from '../paths.mjs';
 import { pagesHandler } from '../../../tests/runtime/pages-server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -21,7 +21,7 @@ const ok = (cond, what) => { if (!cond) { errors.push(what); console.log(`  ✗ 
 setTimeout(() => { console.error('home-check: over the deadline of 170 s'); process.exit(2); }, 170000).unref();
 const tick = setInterval(() => say(`${Math.round((Date.now() - t0) / 1000)} s, errors ${errors.length}`), 30000);
 const server = http.createServer(pagesHandler(ROOT)); await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const origin = `http://127.0.0.1:${server.address().port}`, url = (lang) => `${origin}/${homeDir(lang).split(path.sep).join('/')}/`;
+const origin = `http://127.0.0.1:${server.address().port}`, url = (lang) => `${origin}/${hrefOf(homeDir(lang))}`;
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', ...p), 'utf8'));
 const data = { ...Object.fromEntries(['page', 'projets', 'apropos'].map((n) => [n, json('home', `${n}.json`)])), nav: json('cases-base', 'site.json').nav, contacts: json('cases-base', 'footer.json') };
@@ -52,7 +52,7 @@ const parts = {
       ok(all.length > 30 && !lost.length, `${lang}: without scripts not on the page: ${lost.slice(0, 3).join(' | ')} (${lost.length} of ${all.length})`);
       const q = (s) => p.locator(s);
       ok(await q('html').getAttribute('lang') === lang, `${lang}: lang of the page`);
-      ok(await q('meta[name=robots]').getAttribute('content') === 'noindex', `${lang}: noindex`);
+      ok(await q('meta[name=robots]').getAttribute('content') === 'index, follow', `${lang}: open to search engines`);
       for (const id of ['projets', 'apropos', 'contact']) ok(await q(`#${id}`).count() === 1, `${lang}: anchor #${id}`);
       ok(await q('.b-projets .card').count() === data.projets.projects.length, `${lang}: number of projects`);
       ok(await q('.kc-contact').count() === data.contacts.contacts.length, `${lang}: number of contacts`);

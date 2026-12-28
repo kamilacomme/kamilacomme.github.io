@@ -20,7 +20,7 @@ import os from 'node:os';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import * as launcher from 'chrome-launcher';
-import { homeDir, pageDir } from '../paths.mjs';
+import { homeDir, pageDir, hrefOf } from '../paths.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : d; };
@@ -30,7 +30,7 @@ const TARGETS = opt('--targets', 'new-fr:phone,new-fr:computer,new-en:phone,new-
 const LABEL = opt('--label', '');
 const BLOCK = opt('--block', '') ? opt('--block', '').split(',') : [];
 const TOTAL = Number(opt('--timeout', 600)) * 1000;
-const address = (c, lang) => { const d = c === 'home' ? homeDir(lang) : pageDir(c, lang); return d ? `/${d}/` : '/'; };
+const address = (c, lang) => `/${hrefOf(c === 'home' ? homeDir(lang) : pageDir(c, lang))}`;
 const ROUTES = {
   'new-fr': (c) => address(c, 'fr'),
   'new-en': (c) => address(c, 'en'),

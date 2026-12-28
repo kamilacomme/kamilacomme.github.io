@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { typeset } from './typography.mjs';
-import { ROOT, homeDir } from './paths.mjs';
+import { ROOT, homeDir, hrefOf } from './paths.mjs';
 import * as navbar from '../../base/nav/render.mjs';
 import * as foot from '../../base/footer/render.mjs';
 import * as legal from '../../base/legal/render.mjs';
@@ -36,7 +36,7 @@ export function commonHtml({ lang, up, pair, onHome = false, plate = false }) {
     if (typeof v !== 'string') throw new Error(`text without ${lang}: ${JSON.stringify(o)}`);
     return v;
   };
-  const ctx = { l, esc, t: typeset, lang, up, pair, sections, plate, home: onHome ? '' : `${up}${homeDir(lang).split(path.sep).join('/')}/` };
+  const ctx = { l, esc, t: typeset, lang, up, pair, sections, plate, home: onHome ? '' : `${up}${hrefOf(homeDir(lang))}` || './' };
   return { nav: navbar.nav(site, ctx), footer: foot.footer(data, ctx), windows: legal.windows(data, ctx) };
 }
 export function commonFiles(outDir) {

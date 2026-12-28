@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {ROOT, PAGE_DIRS, HOME_DIRS} from '../paths.mjs';
+import {ROOT, PAGE_DIRS, HOME_FILES} from '../paths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = ROOT;
@@ -79,7 +79,7 @@ if (blockFiles.length) {
   }
 }
 
-for (const f of ['base', path.join('docs', 'showcase'), ...PAGE_DIRS, ...HOME_DIRS].flatMap((d) => walk(path.join(repo, d)))) {
+for (const f of ['base', path.join('docs', 'showcase'), ...PAGE_DIRS].flatMap((d) => walk(path.join(repo, d))).concat(HOME_FILES.map((f) => path.join(repo, f)))) {
   if (f === tokensCssPath || f === homeCssPath) continue;
   for (const r of refs(strip(fs.readFileSync(f, 'utf8')))) if (!defs.has(r)) errors.push(`${path.relative(repo, f)}: refers to ${r}, which tokens.css does not define`);
 }

@@ -10,6 +10,10 @@ export const CASES = ['jane', 'greenly', 'motion'];   // cases built (4.3: Jane;
 export const LANGS = ['fr', 'en'];
 export const pageDir = (id, lang) => (lang === 'fr' ? path.join('cases', id) : path.join(lang, 'cases', id));
 export const PAGE_DIRS = LANGS.flatMap((lang) => CASES.map((id) => pageDir(id, lang)));
-// The new home page (28-12, No 149): a temporary address until Kamila accepts it; the page of the site (index.html, en/index.html) is not touched.
-export const homeDir = (lang) => (lang === 'fr' ? 'home' : path.join(lang, 'home'));
-export const HOME_DIRS = LANGS.map(homeDir);
+// The home page: / and /en/ (29-12, docs/catalog-vs-lab.md No 160). Its folder is the root of the site, with everything else in it: so the
+// built home page is a list of files, never a folder to empty or to walk through.
+export const homeDir = (lang) => (lang === 'fr' ? '' : lang);
+export const HOME_FILES = LANGS.flatMap((lang) => ['index.html', 'style.css', 'script.js'].map((f) => path.join(homeDir(lang), f)));
+// a folder as the end of an address («en/cases/jane/», '' for the root) and the way from it back to the root («../../../»)
+export const hrefOf = (dir) => (dir ? `${dir.split(path.sep).join('/')}/` : '');
+export const upFrom = (dir) => (dir ? '../'.repeat(dir.split(path.sep).length) : '');

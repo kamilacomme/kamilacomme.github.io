@@ -398,7 +398,7 @@ for (const locale of requestedLocales) {
   const page = await buildPage(path.join(root, 'templates/page.html'), { tabletCards, mobileCards }, locale, 'page');
   const desktop = await buildPage(path.join(root, 'templates/desktop-project-embedded.html'), { desktopCards }, locale, 'desktop-embed');
   validateGeneratedHTML({ pageHTML: page, desktopHTML: desktop, locale, canonicalOrder, css: layeredTicketCSS });
-  await writeFile(path.join(folder, 'index.html'), page);
+  if (!siteOutput) await writeFile(path.join(folder, 'index.html'), page);   // the home page of the site is built by scripts/cases/ (29-12, docs/catalog-vs-lab.md No 160)
   await writeFile(path.join(folder, 'desktop-project-embedded.html'), desktop);
   for (const record of caseRecords) {
     const caseFolder = path.join(folder, 'cases', record.id);
@@ -409,7 +409,7 @@ for (const locale of requestedLocales) {
 if (checkOnly) {
   const outputs = requestedLocales.flatMap(locale => {
     const folder = locale === 'fr' ? '' : 'en/';
-    return [`${folder}index.html`, `${folder}desktop-project-embedded.html`,
+    return [`${folder}desktop-project-embedded.html`,
       ...caseRecords.map(record => `${folder}cases/${record.id}/index.html`)];
   });
   for (const relative of outputs) {

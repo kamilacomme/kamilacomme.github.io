@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, CASES, LANGS, homeDir, pageDir } from './paths.mjs';
+import { ROOT, CASES, LANGS, homeDir, pageDir, hrefOf } from './paths.mjs';
 import { SOCIAL, socialName } from './head.mjs';
 import { pagesHandler } from '../../tests/runtime/pages-server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -21,7 +21,7 @@ fs.mkdirSync(out, { recursive: true });
 for (const j of jobs) {
   // half the size at a double density: the letters are large enough for the small preview of a messenger; the calm page: the drop always stands the same
   const p = await browser.newPage({ viewport: { width: SOCIAL.width / 2, height: SOCIAL.height / 2 }, deviceScaleFactor: 2, reducedMotion: 'reduce' }); p.setDefaultTimeout(15000);
-  await p.goto(`http://127.0.0.1:${server.address().port}/${j.dir ? `${j.dir.split(path.sep).join('/')}/` : ''}`, { waitUntil: 'load' });
+  await p.goto(`http://127.0.0.1:${server.address().port}/${hrefOf(j.dir)}`, { waitUntil: 'load' });
   await p.addStyleTag({ path: path.join(ROOT, 'base', 'social', 'style.css') });
   await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.querySelectorAll('.kc-cover img')].map((i) => i.decode().catch(() => {}))); dispatchEvent(new Event('resize')); });
   await p.waitForTimeout(j.id === 'home' ? 3500 : 400);

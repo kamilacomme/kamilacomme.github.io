@@ -26,7 +26,7 @@
   font-family: "Host Grotesk fallback";
   font-style: normal;
   font-weight: 100 549;
-  src: local("Arial"), local("ArialMT");
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 103.65%;
   ascent-override: 97.93%;
   descent-override: 30.39%;
@@ -36,7 +36,7 @@
   font-family: "Host Grotesk fallback";
   font-style: normal;
   font-weight: 550 900;
-  src: local("Arial Bold"), local("Arial-BoldMT");
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
   size-adjust: 96.16%;
   ascent-override: 105.55%;
   descent-override: 32.76%;
@@ -46,7 +46,7 @@
   font-family: "Newsreader fallback";
   font-style: italic;
   font-weight: 100 900;
-  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("LiberationSerif-Italic");
   size-adjust: 103.91%;
   ascent-override: 80.64%;
   descent-override: 29.07%;

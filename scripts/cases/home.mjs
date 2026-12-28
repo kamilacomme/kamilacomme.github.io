@@ -8,12 +8,12 @@ import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { esc } from './typography.mjs';
 import { ROOT, CASES, LANGS, homeDir, pageDir } from './paths.mjs';
+import { headLines } from './head.mjs';
 import { site, partFiles, commonParts, commonCss, commonJs, commonHtml, commonFiles } from './common.mjs';
 
 const HOME = path.join(ROOT, 'base', 'home');
 const DATA = path.join(ROOT, 'content', 'home');
 const MEDIA = path.join(ROOT, 'content', 'media', 'home');
-const ICON = '/assets/favicon.png';   // shared with the cases and the old home page
 const read = (p) => fs.readFileSync(p, 'utf8');
 const json = (p) => JSON.parse(read(p));
 
@@ -77,12 +77,7 @@ export async function buildHome(outDir, { tokens, bp }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(l(data.page.meta.title))}</title>
-<meta name="description" content="${esc(l(data.page.meta.description))}">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="${tokens.primitive.color.bordeaux.value}">
-<link rel="icon" type="image/png" href="${ICON}">
-<link rel="apple-touch-icon" href="${ICON}">
+${headLines({ lang, dirOf: homeDir, title: l(data.page.meta.title), description: l(data.page.meta.description), theme: tokens.primitive.color.bordeaux.value, index: false })}
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>

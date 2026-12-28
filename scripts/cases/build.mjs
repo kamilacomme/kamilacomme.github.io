@@ -17,6 +17,7 @@ import { slotsOf, sizesFor, grid, VIDEO_TYPES, cardsOf, rules } from './media.mj
 import { ROOT, CASES, LANGS, PAGE_DIRS, HOME_DIRS, pageDir } from './paths.mjs';
 import { buildHome } from './home.mjs';
 import { site, esc, partFiles, commonParts, commonCss, commonJs, commonHtml, commonFiles } from './common.mjs';   // navbar, footer, legal windows of every page
+import { headLines, searchFiles, SEARCH_FILES } from './head.mjs';
 import { dock } from '../../base/dock/render.mjs';   // the dock of a case (step 4.3д)
 
 const BASE = path.join(ROOT, 'base');
@@ -183,26 +184,8 @@ function mediaOf(c, depth, usedFiles) {
   };
 }
 
-// ---- lines of <head> for search engines and the browser tab (step 4.9б, decision of Kamila 21-12) ----
-// One place for every case, the values of the old pages: robots, og:locale, canonical, hreflang fr and en (plus x-default on the
-// French page), theme-color, icon. Addresses here are full (or from the root for the icon): they name the page on the site.
-const SITE = 'https://kamilacomme.github.io';
-const ICON = '/assets/favicon.png';   // shared with the home page: never deleted with the old cases (step 4.9в)
-const LOCALE = { fr: 'fr_FR', en: 'en_US' };
-export const address = (id, lang) => `${SITE}${lang === 'fr' ? '' : `/${lang}`}/cases/${id}/`;
-function headLines(id, lang) {
-  const page = /^\{color\.([\w-]+)\}$/.exec(tokens.role.color['surface-page'].value)[1];   // the browser bar takes the colour of the page
-  return [
-    '<meta name="robots" content="index, follow">',
-    `<meta property="og:locale" content="${LOCALE[lang]}">`,
-    `<link rel="canonical" href="${address(id, lang)}">`,
-    ...LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${address(id, x)}">`),
-    `<link rel="alternate" hreflang="x-default" href="${address(id, 'fr')}">`,
-    `<meta name="theme-color" content="${tokens.primitive.color[page].value}">`,
-    `<link rel="icon" type="image/png" href="${ICON}">`,
-    `<link rel="apple-touch-icon" href="${ICON}">`,
-  ].join('\n');
-}
+// the browser bar takes the colour of the page
+const pageColor = tokens.primitive.color[/^\{color\.([\w-]+)\}$/.exec(tokens.role.color['surface-page'].value)[1]].value;
 
 // ---- one page ----
 function renderPage(c, lang, blocks, report, depth, usedFiles) {
@@ -260,14 +243,13 @@ function renderPage(c, lang, blocks, report, depth, usedFiles) {
   report[lang] = { skipped };
   const pair = lang === 'fr' ? `${'../'.repeat(depth)}en/cases/${c.id}/` : `${'../'.repeat(depth)}cases/${c.id}/`;   // the same page in the other language
   const every = commonHtml({ lang, up: '../'.repeat(depth), pair, plate: true });   // a case is a white page: the navbar stands on its plate
-  const title = l(c.meta.pageTitle);
+  const head = headLines({ lang, dirOf: (x) => pageDir(c.id, x), title: l(c.meta.pageTitle), description: l(c.chapters[0].blocks.find((b) => b.type === 'hero-reveal').description), theme: pageColor });   // the description: the words of the cover
   const page = `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t(title)}</title>
-${headLines(c.id, lang)}
+${head}
 <link rel="stylesheet" href="style.css">${pageJs(used, blocks) ? '\n<script src="script.js" defer></script>' : ''}
 </head>
 <body>
@@ -297,6 +279,7 @@ export async function build(outDir, ids = CASES) {
     fs.copyFileSync(from, to);
   }
   commonFiles(outDir);
+  searchFiles(outDir);
   for (const id of ids) {
     const c = JSON.parse(read(path.join(ROOT, 'content', 'cases', `${id}.json`)));
     report[id] = {};
@@ -330,7 +313,7 @@ function diff(a, b, inB = list(b)) {
 }
 
 // every built file in the root of the repository: the folders of the pages, the whole of media/ and the fonts the pages read
-const built = () => [...[...PAGE_DIRS, ...HOME_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
+const built = () => [...[...PAGE_DIRS, ...HOME_DIRS, 'media'].flatMap((d) => list(path.join(ROOT, d)).map((f) => path.join(d, f))), ...SEARCH_FILES.filter((f) => fs.existsSync(path.join(ROOT, f))), ...tokens.fontFiles.faces.map((f) => path.join('base', f.file))].sort();
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);

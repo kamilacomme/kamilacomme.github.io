@@ -593,7 +593,6 @@ body {
   margin: 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-wrap: pretty;   /* no single word on the last line; headings of blocks are balanced */
 }
 /* The page starts page-top below the edge of the window: 96 from 500, 88 below. */
 .kc-case { padding-top: var(--page-top); }
@@ -716,7 +715,7 @@ body {
 /* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role large
    (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 600, key words in the accent italic (Kamila 27-12, No 145).
    No trim of the line box (the distance above is measured from the line, like the quote).
-   Lines: the rule of the page, text-wrap pretty (base/layout/page.css). */
+   Lines: the rule of the page, text-wrap pretty (base/layout/text.css). */
 .kc-lead {
   grid-column: var(--grid-lane-media);
   margin: 0;
@@ -748,6 +747,11 @@ body {
   color: var(--text-on-dark);
   text-decoration: none;
 }
+
+/* base/layout/text.css */
+/* Lines of every page, the home page and the page 404 included (Kamila 29-12, docs/catalog-vs-lab.md No 166): no single word on the last line.
+   Written once; the titles of the blocks are balanced in their own files. */
+body { text-wrap: pretty; }
 
 /* base/nav/style.css */
 /* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way

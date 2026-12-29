@@ -6,12 +6,12 @@
       640,
       1024,
       1600,
-      2400
+      2496
     ],
-    "keepSourceOver": 1.1,
+    "nearSource": 1.1,
     "quality": 80,
     "effort": 6,
-    "why": "Same rule as the files of the site now (docs/case-format.md, case:images): WebP 80, widths 640, 1024, 1600, 2400 not wider than the source, plus the source width when it is over 10 % wider than the largest step it reached. The browser picks the width by sizes (the width of the frame on the screen) and the density of the screen."
+    "why": "WebP 80, widths 640, 1024, 1600, 2496: the widest photo of a page is 1248 on a monitor, twice that for a dense screen (Kamila 29-12, docs/catalog-vs-lab.md No 169; was 2400). A source is never made larger: when it is smaller than 2496, the last file is the source at its full width, and it takes the place of a step it exceeds by nearSource (10 %) or less, so two almost equal files are never made. The browser picks the width by sizes (the width of the frame on the screen) and the density of the screen."
   },
   "equalRatio": 0.001,
   "equalRatioWhy": "A frame whose own proportion differs from the wanted one by less than 0.1 % is not cut (under 1 px on a 960 frame).",

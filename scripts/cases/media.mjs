@@ -151,13 +151,11 @@ export function clipsOf(c, blocks) {
   return out;
 }
 
-// Widths of the files of one variant (same rule as the site now: media.json «files»).
+// Widths of the files of one variant (media.json «files»): the steps, and the source at its full width when it is smaller than the largest.
 export function widthsFor(w) {
   const W = rules.files.widths;
-  if (w < W[0]) return [w];
-  const steps = W.filter((x) => x <= w);
-  if (w > steps.at(-1) * rules.files.keepSourceOver && w < W.at(-1)) steps.push(w);
-  return steps;
+  if (w >= W.at(-1)) return W;
+  return [...W.filter((x) => x * rules.files.nearSource < w), w];
 }
 
 // The cut of a frame w × h to the ratio r at the focus, like CSS object-fit: cover with object-position.

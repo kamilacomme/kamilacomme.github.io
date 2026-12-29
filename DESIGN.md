@@ -551,7 +551,7 @@ Rules:
 One shared part of every page, the home page and the cases (Kamila 28-12, № 154): `base/footer/`, texts and contacts in `content/cases-base/footer.json`; a new look or a new text changes only there.
 
 - A bordeaux screen (`surface-deep`) as high as the window (`media-screen`), on the margins of the page (`grid-margin`). The phrase is in the role `large`, its second line in the accent italic, colour `text-bright`.
-- The contacts are plates in the role `contact`: one record of the data = one plate. They fall and can be thrown (`matter.js`, copied by the build to `media/footer/`, loaded near the footer only). With «reduce motion» and without the script they stand in rows at the bottom.
+- The contacts are plates in the role `contact`: one record of the data = one plate. They fall, the mail lies flat and the others stand at slight angles, never upside down (one rule for every screen, № 171), and with a mouse they can be thrown (`matter.js`, copied by the build to `media/footer/`, loaded near the footer only). With «reduce motion» and without the script they stand in rows at the bottom.
 - The last line, `small` in `text-on-dark`: the legal texts and «Haut de page». A legal link opens its text in the side window: `base/legal/` with the part `base/parts/drawer/`.
 - `#contact` is the footer: «Contact» of the navbar and the old addresses lead there. The dock is already gone when the footer comes: it leaves with the «Continuer» cards (`motion-dock-end`).
 

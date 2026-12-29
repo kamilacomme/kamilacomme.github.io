@@ -4,7 +4,7 @@ kcPage.block('.kc-nav', (root, T) => {
   const page = document.querySelector('main'), lang = root.querySelector('[data-lang]'), PLACE = 'kc-place';
   const here = [...root.querySelectorAll('a[href^="#"]')], bloc = (a) => document.getElementById(a.hash.slice(1));
   const middle = (s) => { const r = s?.getBoundingClientRect(); return !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2; };
-  const plate = T.px('--motion-nav-plate'), step = T.px('--motion-scroll-step'), start = T.px('--motion-nav-hide'), end = T.px('--motion-nav-end'), white = 'plate' in root.dataset;
+  const plate = T.px('--motion-nav-plate'), step = T.px('--motion-scroll-step');
   // the way back from the language link: once, and only for the section the address names
   try {
     const p = JSON.parse(sessionStorage.getItem(PLACE)); sessionStorage.removeItem(PLACE);
@@ -17,8 +17,8 @@ kcPage.block('.kc-nav', (root, T) => {
   });
   let before = scrollY;
   const f = () => {
-    const y = scrollY, over = y > end && page.getBoundingClientRect().bottom < innerHeight / 2;
-    root.classList.toggle('kc-nav--plate', white || y > plate); if (over || Math.abs(y - before) > step) { root.classList.toggle('kc-nav--away', over || y > before && y > start); before = y; }
+    const y = scrollY, top = y <= plate;
+    if (top || Math.abs(y - before) > step) { const down = !top && y > before; root.classList.toggle('kc-nav--away', down); if (!down) root.classList.toggle('kc-nav--plate', !top); before = y; }
     here.forEach((a) => root.querySelector('nav').contains(a) && (middle(bloc(a)) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   addEventListener('scroll', f, { passive: true }); f();

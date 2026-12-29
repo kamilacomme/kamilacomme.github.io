@@ -74,7 +74,7 @@
   inset-block-start: var(--inset-plate);
   inset-inline-start: var(--inset-plate);
   margin: 0;
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) var(--inset-tag-x);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
   color: var(--text-default);

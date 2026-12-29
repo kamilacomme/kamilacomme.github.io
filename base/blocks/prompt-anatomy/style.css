@@ -58,7 +58,7 @@
   position: absolute;
   inset-block-start: var(--inset-plate);
   inset-inline-start: var(--inset-plate);
-  padding: var(--gap-inner) var(--gap-inner-x);
+  padding: var(--gap-inner) var(--inset-tag-x);
   border-radius: var(--radius-pill);
   background: var(--surface-plate);
   color: var(--text-default);
@@ -75,15 +75,7 @@
   .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-6); margin-top: 0; }
   .kc-anatomy-copy .kc-action { margin-top: auto; }
 }
-@media (min-width: bp(desktop)) and (max-height: bp(anatomy-5)) {
-  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-5); }
-  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-5); }
-}
-@media (min-width: bp(desktop)) and (max-height: bp(anatomy-4)) {
-  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-4); }
-  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-4); }
-}
-@media (min-width: bp(desktop)) and (max-height: bp(anatomy-3)) {
-  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-3); }
-  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-3); }
+@media (min-width: bp(desktop)) and (max-height: bp(anatomy-short)) {
+  .kc-anatomy-copy { grid-column: var(--grid-anatomy-text-short); }
+  .kc-anatomy-photo { grid-column: var(--grid-anatomy-media-short); }
 }

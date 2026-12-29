@@ -5,7 +5,7 @@
 export const nav = (site, { l, esc, lang, pair, home, sections, plate }) => {
   const n = site.nav, other = lang === 'fr' ? 'en' : 'fr';
   const links = Object.keys(n.sections).filter((id) => sections.includes(id)).map((id) => `<a href="${home}#${id}">${esc(l(n.sections[id]))}</a>`).join('');
-  return `<header class="kc-nav${plate ? ' kc-nav--plate' : ''}"${plate ? ' data-plate' : ''}>
+  return `<header class="kc-nav${plate ? '' : ' kc-nav--dark'}">
 <a class="kc-nav-name" href="${home || '#top'}">${esc(site.name)}</a>
 <nav class="kc-nav-sections" aria-label="${esc(l(n.label))}">${links}</nav>
 <div class="kc-nav-end"><a href="${pair}" lang="${other}" hreflang="${other}" aria-label="${esc(l(n.lang))}, ${esc(l(n.langName))}" data-lang>${esc(l(n.lang))}</a><a class="kc-nav-contact" href="#contact">${esc(l(n.contact))}</a></div>

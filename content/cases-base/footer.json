@@ -217,8 +217,8 @@
           },
           "text": [
             {
-              "fr": "Les données sont conservées 14 mois maximum, conformément aux recommandations de la CNIL.",
-              "en": "Data is retained for a maximum of 14 months, in line with CNIL recommendations."
+              "fr": "Les données sont conservées 14 mois maximum.",
+              "en": "Data is retained for a maximum of 14 months."
             }
           ]
         },

@@ -1,33 +1,33 @@
 /* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
-   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» 8 from the top, bottom and end of the plate. */
+   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than «Contact» on its three sides and 24 wider than the name, which has no field of its own (12 on a phone). */
 .kc-nav, .kc-nav * { box-sizing: border-box; }
 .kc-nav {
   position: fixed;
   z-index: var(--media-layer);
-  top: calc(var(--inset-panel) - var(--gap-tight));
-  left: calc(var(--grid-margin) - var(--gap-tight));
-  right: calc(var(--grid-margin) - var(--gap-tight));
+  top: calc(var(--inset-panel) - var(--inset-tag-x));
+  left: calc(var(--grid-margin) - var(--inset-nav-name));
+  right: calc(var(--grid-margin) - var(--inset-tag-x));
   display: grid;
   grid-template-columns: var(--grid-nav);
   align-items: center;
-  padding: var(--gap-tight);
+  padding: var(--inset-tag-x) var(--inset-tag-x) var(--inset-tag-x) var(--inset-nav-name);
   border-radius: var(--radius-pill);
-  color: var(--text-on-dark);
+  color: var(--text-default);
   font: var(--type-small);
   letter-spacing: var(--type-small-tracking);
   white-space: nowrap;
   transition: transform var(--motion-quick) var(--motion-ease-soft), background-color var(--motion-quick), color var(--motion-quick), box-shadow var(--motion-quick);
 }
-.kc-nav--plate { background: var(--surface-page); color: var(--text-default); box-shadow: var(--media-nav-shadow); }
-.kc-nav--away:not(:focus-within) { transform: var(--media-nav-away); }
+.kc-nav--dark { color: var(--text-on-dark); }
+.kc-nav--plate { background: var(--surface-page); color: var(--text-default); box-shadow: var(--media-nav-shadow); transition: transform var(--motion-quick) var(--motion-ease-soft); }   /* the plate is put on out of sight, at once */
+.kc-nav--away:not(:has(:focus-visible)) { transform: var(--media-nav-away); }
 .kc-nav a { display: flex; align-items: center; height: var(--media-nav-item); padding: 0 var(--inset-nav); border-radius: var(--radius-pill); color: inherit; text-decoration: none; }
 .kc-nav a:focus-visible { outline-color: currentColor; }
 .kc-nav-sections { display: none; }
 .kc-nav-end { display: flex; grid-column: var(--grid-nav-end); justify-self: end; gap: var(--gap-tight); }
-.kc-nav .kc-nav-name { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); transition: translate var(--motion-quick) var(--motion-ease-soft); }
-.kc-nav--plate .kc-nav-name { translate: var(--inset-nav); }   /* it leaves the round edge of the plate */
-.kc-nav .kc-nav-contact { padding: 0 var(--inset-nav-action); background: var(--surface-page); color: var(--surface-deep); transition: background-color var(--motion-quick), color var(--motion-quick); }
-.kc-nav--plate .kc-nav-contact { background: var(--text-default); color: var(--text-on-dark); }
+.kc-nav .kc-nav-name { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); }
+.kc-nav .kc-nav-contact { padding: 0 var(--inset-nav-action); background: var(--text-default); color: var(--text-on-dark); transition: background-color var(--motion-quick), color var(--motion-quick); }
+.kc-nav--dark:not(.kc-nav--plate) .kc-nav-contact { background: var(--surface-page); color: var(--surface-deep); }
 @media (min-width: bp(two-col)) {
   .kc-nav-sections { display: flex; }
 }

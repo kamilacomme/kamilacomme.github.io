@@ -3,7 +3,7 @@
    tokens and it stands right by itself; there are no coordinates for a phone or a tablet. Without WebGL the texts stay. */
 kcPage.block('.b-hero', (root, T) => {
   // WHERE THE DROPS ARE: [sideways, up and down, size] from the middle, in shares of the place; the first is the large one
-  const PLACES = [[0, -.02, .41], [-.38, 0, .165], [.38, -.04, .165], [-.52, -.13, .065], [.52, -.13, .065], [-.13, -.4, .08]], ZOOM = 2;      // ZOOM: how large the film is seen through a drop
+  const PLACES = [[0, -.02, .41], [-.38, 0, .165], [.38, -.04, .165], [-.52, -.13, .065], [.52, -.13, .065], [-.13, -.36, .08]], ZOOM = 2;      // ZOOM: how large the film is seen through a drop
   // GAMES WITH THE CURSOR, mouse only: STICK how far a drop stretches (in radii, then it tears off), CUT how sharp a stroke knocks off a spray (screens per second)
   const STICK = 2.3, CUT = 1.5, split = .7;                       // split: the second at which the large drop parts into six
   const cv = root.querySelector('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }), still = new Image(), role = root.querySelector('.role span'), roles = JSON.parse(cv.dataset.roles);
@@ -40,7 +40,7 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
   const zone = root.querySelector('.goutte'); let D, W, H, home, cy, vue, tier = 0;
   const size = () => {
     D = Math.min([T.fine ? 1.5 : 1.25, 1, .7][tier], devicePixelRatio || 1); W = root.clientWidth; H = root.clientHeight; cv.width = W * D; cv.height = H * D; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u('R'), cv.width, cv.height);
-    const d = Math.min(Math.max(zone.offsetHeight, H * .2), W * .9), w = Math.min(W * .8, d * 1.46); cy = zone.offsetTop + zone.offsetHeight / 2; home = PLACES.map(([x, y, r]) => [W / 2 + x * w, cy + y * d, r * d]); vue = [W / 2, cy, d * ZOOM];
+    const d = Math.min(Math.max(zone.offsetHeight * T.px('--home-drop-size'), H * .2), W * .9), w = Math.min(W * .8, d * 1.46); cy = zone.offsetTop + zone.offsetHeight / 2; home = PLACES.map(([x, y, r]) => [W / 2 + x * w, cy + y * d, r * d]); vue = [W / 2, cy, d * ZOOM];
   }; size(); addEventListener('resize', size);
   let tick = 0;
   const drops = home.map(() => ({ x: W / 2, y: cy, vx: 0, vy: 0, r: 0, sx: 0, sy: 0, wob: 0 })), tail = { x: 0, y: 0, vx: 0, vy: 0, r: 0 }, spray = [0, 0, 0, 0].map(() => ({ x: -999, y: -999, vx: 0, vy: 0, r: 0, t: 9, to: 0 }));

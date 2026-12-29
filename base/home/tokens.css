@@ -33,6 +33,7 @@
   --motion-home-film-wait: 250ms;
   --motion-home-relay: 300ms;
   --motion-home-calm: 60ms;
+  --home-drop-size: 1.12;
 }
 @media (min-width: 740px) {
   :root {

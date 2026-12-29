@@ -20,7 +20,7 @@
       "id": "claude",
       "name": "Workflow Claude",
       "case": "greenly",
-      "text": { "fr": "Pour Greenly : une présentation en 1 h 30 environ, au lieu de 6 heures.", "en": "For Greenly: a presentation in about an hour and a half, down from six." },
+      "text": { "fr": "Pour Greenly : une présentation en 1\u00a0h\u00a030 environ, au lieu de 6 heures.", "en": "For Greenly: a presentation in about an hour and a half, down from six." },
       "tags": [
         { "fr": "Automatisation IA", "en": "AI automation" },
         { "fr": "Design system", "en": "Design system" },

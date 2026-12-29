@@ -4,7 +4,7 @@
 // held back without a further scroll. Exit 0 when clean, 1 with the list, 2 when the deadline passed.
 //   node scripts/cases/tools/motion-latency-check.mjs [--timeout 300] [--before <commit>]
 // Greenly and Jane (FR), Chrome and WebKit (Playwright), wheel scroll in steps of 80 px, a stop of 1.6 s every 640 px (under
-// 75 % of the window, so an element that crossed the line is still on the screen at the next stop); 4 pages at a time.
+// 75 % of the window, so an element that crossed the line is still on the screen at the next stop); all 8 pages side by side (they mostly wait).
 // Two loads: «normal» at 1440×900 and «css-late» at 1280×720 (style.css answered 1 s late: the first visit of Safari, when the deferred
 // script.js ran before the stylesheet; the bug of No 119). The page is sampled by a timer every 50 ms, not by frames.
 // --before <commit>: the pages get the script.js of that commit (to show the check red on the bug), the rest as now.
@@ -69,10 +69,12 @@ const RECORD = () => {
 const errors = [];
 const table = [];
 const order = (r) => runs.findIndex((x) => `${x.browser} ${x.id} ${x.w}×${x.h} ${x.load}` === r.slice(0, 36).trim());
-const browsers = {};
+// every page in a browser of its own: in one Chrome the wheel does not reach a page behind another one, and the run stood still (29-12)
+const LAUNCH = { chrome: () => chromium.launch({ channel: 'chrome' }), webkit: () => webkit.launch() };
 async function one(run) {
   const { browser, id, w, h, load } = run;
-  const ctx = await browsers[browser].newContext({ viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
+  const own = await LAUNCH[browser]();
+  const ctx = await own.newContext({ viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
   const page = await ctx.newPage();
   page.setDefaultTimeout(STEP);
   await page.addInitScript(RECORD);
@@ -95,16 +97,12 @@ async function one(run) {
     table.push(`${label.padEnd(36)} held ${String(items.length).padStart(2)}, crossed ${String(items.filter((s) => s.cross !== null).length).padStart(2)}, longest ${String(max).padStart(4)} ms, late ${late.length}, ${Math.round((Date.now() - t) / 1000)} s`);
     for (const s of late) errors.push(`${label}: ${s.kind} «${s.name}» crossed the line at ${Math.round(s.cross)} ms, ${s.seen === null ? `never seen (let go: ${s.free === null ? 'never' : Math.round(s.free) + ' ms'})` : `seen ${Math.round(s.seen - s.cross)} ms later`}`);
   } catch (e) { errors.push(`${label}: ${e.message}`); }
-  await ctx.close();
+  await own.close();
   done++;
 }
 try {
-  browsers.chrome = await chromium.launch({ channel: 'chrome' });
-  browsers.webkit = await webkit.launch();
-  const queue = runs.slice();
-  await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await one(queue.shift()); }));
+  await Promise.all(runs.map(one));
 } finally {
-  for (const b of Object.values(browsers)) await b.close();
   clearInterval(tick); clearTimeout(killer);
 }
 console.log(`motion-latency${BEFORE ? ` (script.js of ${BEFORE})` : ''}: limit ${LIMIT} ms from the line to seen`);

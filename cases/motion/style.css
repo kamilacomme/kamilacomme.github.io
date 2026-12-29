@@ -593,7 +593,6 @@ body {
   margin: 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-wrap: pretty;   /* no single word on the last line; headings of blocks are balanced */
 }
 /* The page starts page-top below the edge of the window: 96 from 500, 88 below. */
 .kc-case { padding-top: var(--page-top); }
@@ -1182,6 +1181,11 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
 @media (prefers-reduced-motion: reduce) {
   .kc-dock, .kc-dock-arrow { transition: none; }
 }
+
+/* base/layout/text.css */
+/* Lines of every page, the home page and the page 404 included (Kamila 29-12, docs/catalog-vs-lab.md No 166): no single word on the last line.
+   Written once; the titles of the blocks are balanced in their own files. */
+body { text-wrap: pretty; }
 
 /* base/nav/style.css */
 /* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way

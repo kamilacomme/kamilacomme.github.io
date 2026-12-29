@@ -4,7 +4,6 @@ body {
   margin: 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-wrap: pretty;   /* no single word on the last line; headings of blocks are balanced */
 }
 /* The page starts page-top below the edge of the window: 96 from 500, 88 below. */
 .kc-case { padding-top: var(--page-top); }

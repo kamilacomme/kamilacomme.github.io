@@ -1,6 +1,6 @@
 /* Quote (catalogue 12-12): the whole media lane on every screen; source = label 12 caps, text-muted;
    source → phrase gap-title; role large, key words in the accent italic (Kamila 27-12, No 145).
-   Lines: the rule of the page, text-wrap pretty (base/layout/page.css). */
+   Lines: the rule of the page, text-wrap pretty (base/layout/text.css). */
 .kc-quote { grid-column: var(--grid-lane-media); margin: 0; }
 .kc-quote-source {
   font: var(--type-small);

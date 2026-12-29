@@ -812,6 +812,11 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .kc-tone-mint { background: var(--tone-mint); color: var(--tone-mint-ink); }
 .kc-tone-pink { background: var(--tone-pink); color: var(--tone-pink-ink); }
 
+/* base/layout/text.css */
+/* Lines of every page, the home page and the page 404 included (Kamila 29-12, docs/catalog-vs-lab.md No 166): no single word on the last line.
+   Written once; the titles of the blocks are balanced in their own files. */
+body { text-wrap: pretty; }
+
 /* base/nav/style.css */
 /* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way
    down and comes back on the way up, on the white plate (kc-nav--plate), from the footer too. kc-nav--dark: the first screen is dark, so the letters are light.

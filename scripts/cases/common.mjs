@@ -24,7 +24,7 @@ export function partFiles(names, who) {
   });
 }
 export const commonParts = [...new Set([...foot.parts, ...legal.parts])];
-export const commonCss = ['nav', 'footer', 'legal'].map((n) => path.join(BASE, n, 'style.css'));
+export const commonCss = [path.join(BASE, 'layout', 'text.css'), ...['nav', 'footer', 'legal'].map((n) => path.join(BASE, n, 'style.css'))];
 export const commonJs = ['load', 'tools', 'nav', 'footer', 'analytics'].map((n) => path.join(BASE, n, 'behavior.js'));   // «load» and «tools» first: the others use them
 
 for (const x of data.contacts) if (!fs.readFileSync(path.join(BASE, 'parts', 'tone', 'style.css'), 'utf8').includes(`.kc-tone-${x.color} `)) throw new Error(`footer.json: color «${x.color}» is not a pair of base/parts/tone/`);

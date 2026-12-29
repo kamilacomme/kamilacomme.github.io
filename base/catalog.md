@@ -32,7 +32,7 @@ The data holds plain spaces only (`case-json-check.mjs` rejects U+00A0, U+202F, 
 
 Holes are not broken by the page: `scripts/cases/tools/ragged-check.mjs` lists them on 7 widths, `scripts/cases/tools/glue-sets.mjs --sets now` on 390 / 744 / 1440 (with the old 66 % test of the lab kept as a second number); a hole is fixed by the text (site-content-rules); a last line of one word is accepted (No 112).
 
-Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen. All the other text of a page, the large phrases and the cover title included: `text-wrap: pretty`, written once on `body` (`base/layout/page.css`, Kamila 29-12, No 166), so no single word stays on the last line. A dash never ends a line: the space before it does not break (`scripts/cases/typography.mjs`). Words are not glued (No 111 stays).
+Line balancing (`text-wrap: balance`), as in the lab (deviation 10): titles of chapters and of list items on every screen. All the other text of a page, the large phrases and the cover title included: `text-wrap: pretty`, written once on `body` (`base/layout/text.css`, one file for every page, Kamila 29-12, No 166), so no single word stays on the last line. A dash never ends a line: the space before it does not break (`scripts/cases/typography.mjs`). Words are not glued (No 111 stays).
 
 ## Sizes by screen (Kamila 13-12, answers to 4.3b)
 Sizes depend on the width of the window, with one exception for large text on a touch screen of 1080–1366 (the horizontal iPad is a tablet):
@@ -69,7 +69,7 @@ first: the file of the site is the cropped frame) and its `frame`, with only the
 a row or a series the proportion of all of them side by side), `ratioMobile` (a single frame on a phone), `focus` /
 `focusMobile` (the point kept where a frame is cut; default 50 % 35 %, role `media-focus`). Which file, in which proportion,
 on which screen is one rule per block, in `scripts/cases/media.mjs`; the build cuts the files (`scripts/cases/images.mjs` →
-`content/media/<id>/`, WebP 80, widths 640–2400) and writes `<picture>` with the width and height of every file, so the
+`content/media/<id>/`, WebP 80, widths 640–2496, the last one the full width of a smaller source) and writes `<picture>` with the width and height of every file, so the
 page does not jump while it loads. Every image loads lazily (`loading="lazy"`).
 Frame ↔ frame inside one block = the gutter: 16 below 500, 24 from 500, 32 from 1080 (pair, row, series, logos, palette; No 23).
 Photo block ↔ photo block = the gutter too: two photo blocks in a row read as one grid (Kamila 15-12, step 4.6б P6; was `gap-photo` 24 on every screen, No 95).

@@ -1,0 +1,3 @@
+/* Lines of every page, the home page and the page 404 included (Kamila 29-12, docs/catalog-vs-lab.md No 166): no single word on the last line.
+   Written once; the titles of the blocks are balanced in their own files. */
+body { text-wrap: pretty; }

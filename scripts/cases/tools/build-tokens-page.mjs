@@ -109,6 +109,7 @@ const gapDemo = {
   'inset-drawer-y': [`<div class="demo-photo"><span class="t-small">верх окна «Prompt»</span></div>`, `<p class="t-subheading" lang="fr">${fr(anatomy.prompt.title)} · Prompt</p>`],
   'inset-control': [`<div class="demo-photo"><span class="t-small">край язычка дока</span></div>`, `<p class="t-small">03 ▴</p>`],
   'inset-nav': [`<div class="demo-photo"><span class="t-small">край ссылки навбара</span></div>`, `<p class="t-small">${site.nav.lang.fr}</p>`],
+  'inset-nav-name': [`<div class="demo-photo"><span class="t-small">край белой плашки навбара</span></div>`, `<p class="t-small">${esc(site.name)}</p>`],
   'inset-nav-action': [`<div class="demo-photo"><span class="t-small">край кнопки «Contact»</span></div>`, `<p class="t-small">${site.nav.contact.fr}</p>`],
   'inset-contact': [`<div class="demo-photo"><span class="t-small">поля плашки контакта, в долях её текста</span></div>`, `<p class="t-contact">${esc(footer.contacts[0].text)}</p>`],
   'inset-dock': [`<div class="demo-photo"><span class="t-small">левый край окна</span></div>`, `<p class="t-small">03 ▴</p>`],

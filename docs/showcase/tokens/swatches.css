@@ -23,6 +23,7 @@
 .gap-band--page-top { height: var(--page-top); }
 .gap-band--inset-tag-x { height: var(--inset-tag-x); }
 .gap-band--inset-nav { height: var(--inset-nav); }
+.gap-band--inset-nav-name { height: var(--inset-nav-name); }
 .gap-band--inset-nav-action { height: var(--inset-nav-action); }
 .gap-band--inset-contact { height: var(--inset-contact); }
 .scale-bar--1 { width: var(--p-space-1); }

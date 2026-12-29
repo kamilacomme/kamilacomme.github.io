@@ -292,8 +292,8 @@
   --grid-ai-tabs: repeat(2, minmax(0, 1fr));
   --grid-ai-copy: 1 / 5;
   --grid-ai-media: 5 / -1;
-  --grid-anatomy-text-6: 1 / 6;
-  --grid-anatomy-media-6: 6 / -1;
+  --grid-anatomy-text: 1 / 6;
+  --grid-anatomy-media: 6 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
   --grid-sommaire: 32px minmax(0, 1fr);
@@ -716,7 +716,7 @@ body {
 /* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role large
    (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 600, key words in the accent italic (Kamila 27-12, No 145).
    No trim of the line box (the distance above is measured from the line, like the quote).
-   Lines: text-wrap pretty on every screen (Kamila 27-12, No 147). */
+   Lines: the rule of the page, text-wrap pretty (base/layout/page.css). */
 .kc-lead {
   grid-column: var(--grid-lane-media);
   margin: 0;
@@ -750,8 +750,10 @@ body {
 }
 
 /* base/nav/style.css */
-/* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
-   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than «Contact» on its three sides and 24 wider than the name, which has no field of its own (12 on a phone). */
+/* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way
+   down and comes back on the way up, on the white plate (kc-nav--plate), from the footer too. kc-nav--dark: the first screen is dark, so the letters are light.
+   It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than
+   «Contact» on its three sides (inset-tag-x) and 24 wider than the name, which has no field of its own (inset-nav-name; 12 on a phone). */
 .kc-nav, .kc-nav * { box-sizing: border-box; }
 .kc-nav {
   position: fixed;

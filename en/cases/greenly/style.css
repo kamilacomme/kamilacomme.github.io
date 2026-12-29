@@ -292,8 +292,8 @@
   --grid-ai-tabs: repeat(2, minmax(0, 1fr));
   --grid-ai-copy: 1 / 5;
   --grid-ai-media: 5 / -1;
-  --grid-anatomy-text-6: 1 / 6;
-  --grid-anatomy-media-6: 6 / -1;
+  --grid-anatomy-text: 1 / 6;
+  --grid-anatomy-media: 6 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
   --grid-sommaire: 32px minmax(0, 1fr);
@@ -636,7 +636,7 @@ picture > source { display: none; }
 /* base/parts/compare/style.css */
 /* Curtain «before / after» (a part of the base, step 4.5; was inside ai-episode since step 4.3г; lab a74be87).
    One frame: «Après» over «Avant» from the curtain on; an invisible range over the frame moves it (behavior.js); a line and a
-   round handle (tap size) on the edge; the plates «Avant» / «Après» in the role small, 8 from the corners.
+   round handle (tap size) on the edge; the plates «Avant» / «Après» are the tag of the site (base/parts/tag): here only their place and their colour.
    The blocks that show it name it in `parts`: ai-episode (below 500 only; from 500 the frames stand side by side, its own CSS)
    and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here.
    Tone (15-12, step 4.6, Kamila 14-12, No 69, 79): the build marks every picture kc-tone-light or kc-tone-dark by its brightness
@@ -710,12 +710,7 @@ picture > source { display: none; }
   inset-block-start: var(--inset-plate);
   inset-inline-start: var(--inset-plate);
   margin: 0;
-  padding: var(--gap-inner) var(--inset-tag-x);
-  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
-  color: var(--text-default);
-  font: var(--type-small);
-  letter-spacing: var(--type-small-tracking);
 }
 .kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-plate); }
 .kc-compare-layer.kc-tone-light .kc-compare-tag {
@@ -822,7 +817,8 @@ picture > source { display: none; }
 }
 
 /* base/parts/tag/style.css */
-/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page.
+/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page,
+   the plates «Avant / Après» and the plate of the anatomy (Kamila 29-12, No 164: they add only their place and their colour).
    A pill: small text, gap-inner above and below, inset-tag-x at the sides; grey on the page, white on a photo.
    Tags stand in one line: one that does not fit is not seen (it wraps to a second line, which the row cuts off). */
 .kc-tags {
@@ -1046,7 +1042,7 @@ picture > source { display: none; }
 /* Lead (step 4.5; lab a74be87, Greenly, measured 14-12): the whole media lane on every screen; role large
    (48 on 630–1079 and on a touch screen of 1080–1366: Kamila 13-12, deviations 16 and 18), 600, key words in the accent italic (Kamila 27-12, No 145).
    No trim of the line box (the distance above is measured from the line, like the quote).
-   Lines: text-wrap pretty on every screen (Kamila 27-12, No 147). */
+   Lines: the rule of the page, text-wrap pretty (base/layout/page.css). */
 .kc-lead {
   grid-column: var(--grid-lane-media);
   margin: 0;
@@ -1701,8 +1697,10 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
 }
 
 /* base/nav/style.css */
-/* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
-   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than «Contact» on its three sides and 24 wider than the name, which has no field of its own (12 on a phone). */
+/* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way
+   down and comes back on the way up, on the white plate (kc-nav--plate), from the footer too. kc-nav--dark: the first screen is dark, so the letters are light.
+   It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than
+   «Contact» on its three sides (inset-tag-x) and 24 wider than the name, which has no field of its own (inset-nav-name; 12 on a phone). */
 .kc-nav, .kc-nav * { box-sizing: border-box; }
 .kc-nav {
   position: fixed;

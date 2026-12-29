@@ -27,7 +27,7 @@
   <p class="t-body intro">9 ролей. Одна роль = один размер и одна высота строки на данном экране. Host Grotesk — заголовки и текст, Newsreader Italic — вторая строка названия на обложке, моно — код.</p>
 <article class="row">
   <header class="row-head"><h3 class="row-name">Крупный текст <code>large</code></h3>
-  <p class="row-spec">&quot;Host Grotesk&quot; · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.2 · вес 600 · трекинг -0.01em</p>
+  <p class="row-spec">&quot;Host Grotesk&quot; · размер ≥1080: 56 · 1080–1366 касание: 48 · ≥630: 48 · ниже: 32 · строка 1.1 · вес 600 · трекинг -0.01em</p>
   <p class="row-live">сейчас: <span data-live-type="large"></span></p></header>
   <div class="row-sample"><p class="t-large" lang="fr">Trouve ta Jane<br><span class="t-large-accent">une marque et son sac</span></p><p class="t-large t-large--quote" lang="fr">J’ai transformé des années de Google Slides hétérogènes en un <strong>workflow Claude documenté</strong> : règles de marque, blocs de mise en page réutilisables, relecture humaine, limites claires.</p><p class="t-large t-large--quote" lang="en">Do not stretch, flatten, elongate, twist, melt or <strong>redesign the handbag.</strong></p></div>
 </article>
@@ -128,7 +128,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <div class="row-sample gap-demo"><p class="t-small">01</p><div class="gap-band gap-band--gap-inner"></div><p class="t-body" lang="fr">Sac et anses</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>gap-inner-x</code></h3><p class="row-spec">8 px · Внутри мелкого элемента по бокам: плашки на всех экранах; пилюля навбара на &lt;500 (от 500 внутри пилюли gap-inner со всех сторон, как в лабе). Роли нет в каталоге 12-12: 13-12. Причина: 8 px по бокам стоит в лабе. Решение Камилы 13-12 (4.3а, вопрос 5, вариант А).</p>
+  <header class="row-head"><h3 class="row-name"><code>gap-inner-x</code></h3><p class="row-spec">8 px · Поле внутри мелкого элемента по бокам: круглый курсор «VOIR». Плашки «Avant / Après» и анатомии с 29-12 берут поля тега, inset-tag-x (№ 164). Роли нет в каталоге 12-12: 13-12, решение Камилы (4.3а, вопрос 5, вариант А).</p>
   <p class="row-live">сейчас: <span data-live="--gap-inner-x"></span></p></header>
   <div class="row-sample gap-demo"><p class="t-small" lang="fr">IA générative</p><div class="gap-band gap-band--gap-inner-x"></div><p class="t-small" lang="fr">Direction artistique</p></div>
 </article>
@@ -198,14 +198,19 @@ Texte source : repris tel quel, sans reformulation</pre></div>
   <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-small">верх окна, здесь навбар</span></div><div class="gap-band gap-band--page-top"></div><p class="t-large" lang="fr">Trouve ta Jane</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>inset-tag-x</code></h3><p class="row-spec">calc({space.1} + {space.half}) px · Тег по бокам, 12 (сверху и снизу gap-inner, 4). Один вид тега на весь сайт: обложка, карточки «Continuer», карточки главной (№ 151).</p>
+  <header class="row-head"><h3 class="row-name"><code>inset-tag-x</code></h3><p class="row-spec">calc({space.1} + {space.half}) px · Тег по бокам, 12 (сверху и снизу gap-inner, 4). Один вид тега на весь сайт: обложка, карточки «Continuer», карточки главной, плашки «Avant / Après» и анатомии (№ 151, 164). Столько же плашка навбара шире «Contact» с трёх сторон (№ 161).</p>
   <p class="row-live">сейчас: <span data-live="--inset-tag-x"></span></p></header>
   <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-small">край тега</span></div><div class="gap-band gap-band--inset-tag-x"></div><p class="t-small" lang="fr">IA générative</p></div>
 </article>
 <article class="row">
-  <header class="row-head"><h3 class="row-name"><code>inset-nav</code></h3><p class="row-spec">16 px · Поля ссылки навбара по бокам; на столько же имя отходит от края плашки. Решение Камилы 28-12: навбар и футер одни для главной и кейсов, docs/catalog-vs-lab.md № 154.</p>
+  <header class="row-head"><h3 class="row-name"><code>inset-nav</code></h3><p class="row-spec">16 px · Поля ссылки навбара по бокам. Решение Камилы 28-12: навбар и футер одни для главной и кейсов, docs/catalog-vs-lab.md № 154.</p>
   <p class="row-live">сейчас: <span data-live="--inset-nav"></span></p></header>
   <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-small">край ссылки навбара</span></div><div class="gap-band gap-band--inset-nav"></div><p class="t-small">EN</p></div>
+</article>
+<article class="row">
+  <header class="row-head"><h3 class="row-name"><code>inset-nav-name</code></h3><p class="row-spec">≥500: 24 · ниже: calc({space.1} + {space.half}) px · Белая плашка навбара слева от имени: 24, на телефоне 12 (поле страницы там 16). Имя стоит на краю сетки, шире сама плашка. Решение Камилы 29-12, docs/catalog-vs-lab.md № 161.</p>
+  <p class="row-live">сейчас: <span data-live="--inset-nav-name"></span></p></header>
+  <div class="row-sample gap-demo"><div class="demo-photo"><span class="t-small">край белой плашки навбара</span></div><div class="gap-band gap-band--inset-nav-name"></div><p class="t-small">Kamila Comme</p></div>
 </article>
 <article class="row">
   <header class="row-head"><h3 class="row-name"><code>inset-nav-action</code></h3><p class="row-spec">24 px · Поля кнопки «Contact» по бокам. Решение Камилы 28-12: навбар и футер одни для главной и кейсов, docs/catalog-vs-lab.md № 154.</p>
@@ -410,9 +415,7 @@ Texte source : repris tel quel, sans reformulation</pre></div>
 <li class="bp" data-bp="1080" data-bp-name="desktop"><span class="t-item-title">1080 <code>desktop</code></span> <span class="t-body">≥1080: поля 64, гаттер 32, текст 6 колонок, фото 10; содержимое не шире 1504.</span></li>
 <li class="bp" data-bp="1800" data-bp-name="wide"><span class="t-item-title">1800 <code>wide</code></span> <span class="t-body">≥1800: большой монитор, текст на ступень крупнее.</span></li>
 <li class="bp" data-bp-name="touch-wide"><span class="t-item-title">1080–1366, касание <code>touch-wide</code></span> <span class="t-body">1080–1366 с касанием (pointer: coarse; горизонтальный iPad 1180, 1194, 1366): крупный текст планшета 48 (обложка, «самый крупный»). Раскладка не меняется: она зависит только от ширины. С мышью на тех же ширинах 56. Решение Камилы 13-12 (docs/catalog-vs-lab.md № 16): одна роль — один размер, горизонтальный iPad — планшет, 56 для планшета велико; в лабе профиль планшета до 1366 выбирается по касанию.</span></li>
-<li class="bp" data-bp="688" data-bp-name="anatomy-5"><span class="t-item-title">688 <code>anatomy-5</code></span> <span class="t-body">Высота окна ≤688 (от 1080 в ширину): анатомия 7/5. Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов. Фото 6 колонок = 468 × 585, 585 / 0,85 = 688,2.</span></li>
-<li class="bp" data-bp="567" data-bp-name="anatomy-4"><span class="t-item-title">567 <code>anatomy-4</code></span> <span class="t-body">Высота окна ≤567: анатомия 8/4 (фото 386 × 482,5; 482,5 / 0,85 = 567,6). Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов.</span></li>
-<li class="bp" data-bp="447" data-bp-name="anatomy-3"><span class="t-item-title">447 <code>anatomy-3</code></span> <span class="t-body">Высота окна ≤447: анатомия 9/3 (фото 304 × 380; 380 / 0,85 = 447,1; меньше трёх колонок в лабе не бывает). Правило каталога (решение Камилы 14-12, вариант а): колонки анатомии от 1080 меняются по высоте окна, как в лабе (фото 4:5 не выше 85 % окна); статический CSS, без скриптов.</span></li>
+<li class="bp" data-bp="776" data-bp-name="anatomy-short"><span class="t-item-title">776 <code>anatomy-short</code></span> <span class="t-body">Высота окна ≤776 (от 1080 в ширину): фото анатомии 4 колонки из 10, выше — 5. Одно правило вместо трёх. Счёт на окне 1440: фото 5 колонок = 528 × 660, оно не выше 85 % окна, 660 / 0,85 = 776. Решение Камилы 29-12, docs/catalog-vs-lab.md № 163.</span></li>
   </ul>
   <h3 class="t-subheading sub">Шрифты: свои файлы, без Google</h3>
   <ul class="fonts">

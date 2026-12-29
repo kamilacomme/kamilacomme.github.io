@@ -11,8 +11,8 @@ export function compare(before, after, ui, ctx, spans) {
   const pic = (s) => ctx.picture(s, spans, { outline: false });    // no outline in the curtain (as in the lab, No 78)
   return `<div class="kc-compare kc-tone-${ctx.tone(before, after)}">
 <div class="kc-compare-stage">
-<figure class="kc-compare-layer kc-compare-before kc-tone-${ctx.tone(before)}">${pic(before)}<p class="kc-compare-tag">${ui.before}</p></figure>
-<figure class="kc-compare-layer kc-compare-after kc-tone-${ctx.tone(after)}">${pic(after)}<p class="kc-compare-tag">${ui.after}</p></figure>
+<figure class="kc-compare-layer kc-compare-before kc-tone-${ctx.tone(before)}">${pic(before)}<p class="kc-tag kc-compare-tag">${ui.before}</p></figure>
+<figure class="kc-compare-layer kc-compare-after kc-tone-${ctx.tone(after)}">${pic(after)}<p class="kc-tag kc-compare-tag">${ui.after}</p></figure>
 <span class="kc-compare-line" aria-hidden="true"><span class="kc-compare-handle">${HANDLE}</span></span>
 </div>
 <input class="kc-compare-range" type="range" min="0" max="100" value="50" aria-label="${ui.curtain}">

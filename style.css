@@ -292,8 +292,8 @@
   --grid-ai-tabs: repeat(2, minmax(0, 1fr));
   --grid-ai-copy: 1 / 5;
   --grid-ai-media: 5 / -1;
-  --grid-anatomy-text-6: 1 / 6;
-  --grid-anatomy-media-6: 6 / -1;
+  --grid-anatomy-text: 1 / 6;
+  --grid-anatomy-media: 6 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
   --grid-sommaire: 32px minmax(0, 1fr);
@@ -781,7 +781,8 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 }
 
 /* base/parts/tag/style.css */
-/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page.
+/* Tag: one look on the whole site (Kamila 28-12, No 151): the cover, the cards «Continuer», the cards of the home page,
+   the plates «Avant / Après» and the plate of the anatomy (Kamila 29-12, No 164: they add only their place and their colour).
    A pill: small text, gap-inner above and below, inset-tag-x at the sides; grey on the page, white on a photo.
    Tags stand in one line: one that does not fit is not seen (it wraps to a second line, which the row cuts off). */
 .kc-tags {
@@ -812,8 +813,10 @@ main > * { position: relative; z-index: var(--home-layer-page); }
 .kc-tone-pink { background: var(--tone-pink); color: var(--tone-pink-ink); }
 
 /* base/nav/style.css */
-/* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
-   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than «Contact» on its three sides and 24 wider than the name, which has no field of its own (12 on a phone). */
+/* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way
+   down and comes back on the way up, on the white plate (kc-nav--plate), from the footer too. kc-nav--dark: the first screen is dark, so the letters are light.
+   It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than
+   «Contact» on its three sides (inset-tag-x) and 24 wider than the name, which has no field of its own (inset-nav-name; 12 on a phone). */
 .kc-nav, .kc-nav * { box-sizing: border-box; }
 .kc-nav {
   position: fixed;

@@ -289,8 +289,8 @@
   --grid-ai-tabs: repeat(2, minmax(0, 1fr));
   --grid-ai-copy: 1 / 5;
   --grid-ai-media: 5 / -1;
-  --grid-anatomy-text-6: 1 / 6;
-  --grid-anatomy-media-6: 6 / -1;
+  --grid-anatomy-text: 1 / 6;
+  --grid-anatomy-media: 6 / -1;
   --grid-refs: repeat(3, minmax(0, 1fr));
   --grid-stack: "stack";
   --grid-sommaire: 32px minmax(0, 1fr);

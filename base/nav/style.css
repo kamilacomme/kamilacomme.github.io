@@ -1,5 +1,7 @@
-/* Navbar of every page (Kamila 28-12, No 154). On a dark first screen the plate appears once the page is scrolled; on a white page it is there
-   from the start (kc-nav--plate). It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than «Contact» on its three sides and 24 wider than the name, which has no field of its own (12 on a phone). */
+/* Navbar of every page, one rule for all of them (Kamila 28-12, No 154; 29-12, No 161). At the top of the page it has no plate; it goes away on the way
+   down and comes back on the way up, on the white plate (kc-nav--plate), from the footer too. kc-nav--dark: the first screen is dark, so the letters are light.
+   It stands on the grid: the name on its left edge, «Contact» on its right one, with the plate and without it: nothing moves. The plate is 12 wider than
+   «Contact» on its three sides (inset-tag-x) and 24 wider than the name, which has no field of its own (inset-nav-name; 12 on a phone). */
 .kc-nav, .kc-nav * { box-sizing: border-box; }
 .kc-nav {
   position: fixed;

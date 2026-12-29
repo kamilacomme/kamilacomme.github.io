@@ -2,7 +2,7 @@
 // Thresholds and sizes of the navbar and the dock (step 4.7в, numbers of the navbar and the dock to tokens, No 127): a picture of how
 // they behave, to compare before and after a change that must not change the look. Jane, Greenly, Motion, FR and EN, 393 × 852,
 // 768 × 1024, 1440 × 900, on the local server :8000. For each page it records, on both sides of every threshold:
-//   navbar: a scroll down of 5 and of 7 px (hides from more than 6), up of 5 and of 7 px (comes back from more than 6), the top (shown at 120 or less);
+//   navbar: a scroll down of 5 and of 7 px (hides from more than 6), up of 5 and of 7 px (comes back from more than 6), the top (No 161: always there within 8 of it);
 //   dock: shown past 45 % of the window (just under and just over), hidden once the cards «Continuer» are 80 px into the window (78 and 82);
 //   the chapter number of the tab: a chapter is current once its top is at 200 px or above (202 and 198);
 //   the Sommaire closes after a scroll of more than 40 px (38 and 42);
@@ -37,8 +37,8 @@ for (const c of cases) for (const lang of langs) for (const [w, h] of sizes) {
   await to(500); await to(507); r.navDown7 = await hidden();
   await to(502); r.navUp5 = await hidden();
   await to(500); r.navUp7 = await hidden();
-  await to(600); await to(700); await to(121); r.navAt121 = await hidden();
-  await to(700); await to(800); await to(120); r.navAt120 = await hidden();
+  await to(0); await to(8); r.navAt8 = await hidden();
+  await to(0); await to(9); r.navAt9 = await hidden();
   // dock: 45 % of the window
   const vh = await p.evaluate(() => innerHeight);
   await to(Math.floor(vh * 0.45) - 1); r.dockUnder45 = await dockOn();

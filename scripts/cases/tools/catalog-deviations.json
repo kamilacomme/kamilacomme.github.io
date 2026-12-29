@@ -31,9 +31,7 @@
     "ink-72": "primitive colour rgba(8, 8, 10, 0.72): the darkened page under the window «Prompt». 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "backdrop": "role colour {color.ink-72}: under the window «Prompt». 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "surface-plate": "role colour {color.white}: plates on photos, handle of the curtain. 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
-    "bp-anatomy-5": "breakpoint by the height of the window, 688px: anatomy 7/5 from 1080. Rule of the catalogue, decision of Kamila 14-12 (variant a): the columns of the anatomy change by the height of the window, as in the lab (the photo 4:5 within 85 % of the window); static CSS. docs/catalog-vs-lab.md, section 4.3г.",
-    "bp-anatomy-4": "breakpoint by the height of the window, 567px: anatomy 8/4 from 1080. Rule of the catalogue, decision of Kamila 14-12 (variant a): the columns of the anatomy change by the height of the window, as in the lab (the photo 4:5 within 85 % of the window); static CSS. docs/catalog-vs-lab.md, section 4.3г.",
-    "bp-anatomy-3": "breakpoint by the height of the window, 447px: anatomy 9/3 from 1080. Rule of the catalogue, decision of Kamila 14-12 (variant a): the columns of the anatomy change by the height of the window, as in the lab (the photo 4:5 within 85 % of the window); static CSS. docs/catalog-vs-lab.md, section 4.3г.",
+    "bp-anatomy-short": "breakpoint by the height of the window, 776px: the photo of the anatomy takes 4 columns of 10 instead of 5 (it stays within 85 % of the window). One rule instead of three. 29-12, decision of Kamila (task 4, point 1). docs/catalog-vs-lab.md No 163.",
     "media-drawer-width": "role media \"560px\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "media-tap": "role media \"44px\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
     "media-tap-mark": "role media \"{space.4}\". 14-12, step 4.3г: as in the lab (a74be87, measured 14-12 on 1920…390); the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 34.",
@@ -125,6 +123,7 @@
     "bp-wide": "breakpoint 1800. 28-12, same decision: a large monitor gets every text one step larger. No 151.",
     "inset-contact": "role, \"0.28em 0.48em 0.36em\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "inset-nav": "role, \"{space.2}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "inset-nav-name": "role, 8 + 4 = 12 px below 500, 24 from 500: the plate of the navbar is this much wider than the name, which stands on the edge of the grid. 29-12, decision of Kamila (task 4, point 1). docs/catalog-vs-lab.md No 161.",
     "inset-nav-action": "role, \"{space.3}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "media-layer-top": "role, \"5\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "media-nav-away": "role, \"translateY(-90px)\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
@@ -147,21 +146,6 @@
     "tone-sky-ink": "role, \"{color.sky-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154."
   },
   "changed": {
-    "cover-d line-height": {
-      "catalogue": "1.1",
-      "ours": "1.2",
-      "note": "27-12, decision of Kamila: the second line of the cover stood too close to the first; the same line height as the role phrase. The primitive leading tight 1.1 is removed, no role takes it. docs/catalog-vs-lab.md No 147."
-    },
-    "cover-t line-height": {
-      "catalogue": "1.1",
-      "ours": "1.2",
-      "note": "the same decision as cover-d line-height. docs/catalog-vs-lab.md No 147."
-    },
-    "cover-p line-height": {
-      "catalogue": "1.1",
-      "ours": "1.2",
-      "note": "the same decision as cover-d line-height. docs/catalog-vs-lab.md No 147."
-    },
     "gap-cover-title (≥1080)": {
       "catalogue": "32px",
       "ours": "24px",

@@ -5,7 +5,7 @@
 // One order on every screen (Kamila 14-12, docs/catalog-vs-lab.md No 37): the text first, then the frames — in the markup
 // and on the screen. From 1000 the text in columns 1–4 and the frames in 5–12; below 1000 the text above the frames.
 import { compare } from '../../parts/compare/render.mjs';
-export const parts = ['drawer', 'compare'];
+export const parts = ['drawer', 'tag', 'compare'];
 export const group = true;              // consecutive episodes render once, together (scripts/cases/build.mjs)
 const UI = {
   fr: { tabs: 'Épisodes', problem: 'Problème', method: 'Méthode', prompt: 'Prompt', close: 'Fermer', before: 'Avant', after: 'Après', curtain: 'Avant / après' },

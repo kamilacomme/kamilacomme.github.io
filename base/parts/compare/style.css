@@ -1,6 +1,6 @@
 /* Curtain «before / after» (a part of the base, step 4.5; was inside ai-episode since step 4.3г; lab a74be87).
    One frame: «Après» over «Avant» from the curtain on; an invisible range over the frame moves it (behavior.js); a line and a
-   round handle (tap size) on the edge; the plates «Avant» / «Après» in the role small, 8 from the corners.
+   round handle (tap size) on the edge; the plates «Avant» / «Après» are the tag of the site (base/parts/tag): here only their place and their colour.
    The blocks that show it name it in `parts`: ai-episode (below 500 only; from 500 the frames stand side by side, its own CSS)
    and image-pair, variant slider (on every screen). The look of the line, the handle and the plates is one rule here.
    Tone (15-12, step 4.6, Kamila 14-12, No 69, 79): the build marks every picture kc-tone-light or kc-tone-dark by its brightness
@@ -74,12 +74,7 @@
   inset-block-start: var(--inset-plate);
   inset-inline-start: var(--inset-plate);
   margin: 0;
-  padding: var(--gap-inner) var(--inset-tag-x);
-  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--plate-on-dark-soft) var(--media-plate-soft), var(--plate-on-dark));
-  color: var(--text-default);
-  font: var(--type-small);
-  letter-spacing: var(--type-small-tracking);
 }
 .kc-compare-after .kc-compare-tag { inset-inline: auto var(--inset-plate); }
 .kc-compare-layer.kc-tone-light .kc-compare-tag {

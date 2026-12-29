@@ -171,9 +171,7 @@ const gen = {};
     desktop: '≥1080: margins 64, gutter 32, text 6 columns, photos 10; the content at most 1504 wide',
     wide: '≥1800: every text one step larger (№ 151)',
     'touch-wide': '1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest»)',
-    'anatomy-5': 'window height ≤688 (from 1080 wide): anatomy 7/5',
-    'anatomy-4': 'window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6)',
-    'anatomy-3': 'window height ≤447: anatomy 9/3 (photo 304 × 380; 380 / 0.85 = 447.1; the lab never has fewer than three columns)',
+    'anatomy-short': 'window height ≤776 (from 1080 wide): the photo of the anatomy in 4 columns instead of 5 (528 × 660 on 1440; 660 / 0.85 = 776)',
   };
   gen.breakpoints = table(['name', 'where', 'what changes'], Object.entries(b).filter(([k]) => k !== 'note').map(([k, v]) => {
     if (!WHAT[k]) err('DESIGN.md', `breakpoint ${k}: no English line in WHAT of docs-check.mjs`);

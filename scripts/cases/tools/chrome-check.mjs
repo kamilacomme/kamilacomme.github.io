@@ -1,4 +1,4 @@
-// Navbar and dock of the case pages (step 4.3д; the navbar of every page since No 154): the light plate from the start, hide / show on scroll, dock after the first screen, number of the chapter,
+// Navbar and dock of the case pages (step 4.3д; the navbar of every page since No 154): one rule of the navbar for every page (No 161: no plate at the top, away on the way down, back on its white plate on the way up and from the footer, the name and «Contact» never move), hide / show on scroll, dock after the first screen, number of the chapter,
 // Sommaire from 01, Esc / click outside / scroll close it, keyboard focus, jump from the Sommaire, «Contact» to the footer, the links to the home page,
 // language link with the chapter and the place inside it, the plate inside the window with 40 to tap, no transition with «reduce motion». Needs tests/runtime/server.mjs on :8000.
 import { createRequire } from 'node:module';
@@ -9,6 +9,27 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); 
 // An explicit wait for a state of the page instead of a fixed pause after a scroll (step 4.8b, decision of Kamila 20-12): under load
 // the scroll event can reach the page later than the pause. Waits at most `ms`; past it the check goes on and its own assertion reports.
 const until = (p, fn, arg, ms = 2000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 'raf' }).then(() => true, () => false);
+// the navbar as it is seen: its plate, the colour of its letters, the edges of the name and of «Contact»
+const LOOK = () => { const n = document.querySelector('.kc-nav'), c = getComputedStyle(n), x = (s) => n.querySelector(s).getBoundingClientRect(); return { bg: c.backgroundColor, ink: c.color, shadow: c.boxShadow !== 'none', left: x('.kc-nav-name').left, right: x('.kc-nav-contact').right, plate: [n.getBoundingClientRect().left, n.getBoundingClientRect().right] }; };
+const NONE = 'rgba(0, 0, 0, 0)', WHITE = 'rgb(255, 255, 255)', INK = 'rgb(34, 32, 34)';
+const still = (p) => p.evaluate(() => Promise.all(document.querySelector('.kc-nav').getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {}))));
+const shown = () => { const r = document.querySelector('.kc-nav').getBoundingClientRect(); return r.top > 0; };
+async function navRule(p, who, ink) {
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await until(p, () => scrollY === 0); await until(p, shown); await still(p);
+  const top = await p.evaluate(LOOK), m = await p.evaluate(() => { const v = getComputedStyle(document.documentElement).getPropertyValue('--grid-margin'); const d = document.createElement('div'); d.style.width = v; document.body.append(d); const w = d.offsetWidth; d.remove(); return w; });
+  ok(top.bg === NONE && !top.shadow && top.ink === ink, `${who}: top: the navbar has no plate and no shadow, letters ${ink} (${JSON.stringify(top)})`);
+  if (p.viewportSize().width < 1632) ok(Math.abs(top.left - m) < 1 && Math.abs(p.viewportSize().width - top.right - m) < 1, `${who}: the name and «Contact» stand on the edges of the grid (${top.left}, ${top.right}, margin ${m})`);
+  for (const [from, way] of [[2000, 'the page'], [1e7, 'the footer']]) {
+    await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), from);
+    ok(await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0), `${who}: down to ${way}: the navbar goes away`);
+    await p.evaluate(() => scrollBy({ top: -120, behavior: 'instant' }));
+    ok(await until(p, shown), `${who}: up from ${way}: the navbar comes back`); await still(p);
+    const up = await p.evaluate(LOOK), side = p.viewportSize().width < 500 ? 12 : 24;
+    ok(up.bg === WHITE && up.shadow && up.ink === INK, `${who}: up from ${way}: a white plate with a shadow (${JSON.stringify(up)})`);
+    ok(Math.abs(up.left - top.left) < .5 && Math.abs(up.right - top.right) < .5, `${who}: the name and «Contact» moved with the plate: ${top.left}…${top.right} → ${up.left}…${up.right}`);
+    ok(Math.abs(up.left - up.plate[0] - side) < .5 && Math.abs(up.plate[1] - up.right - 12) < .5, `${who}: the plate is ${side} wider than the name and 12 wider than «Contact» (${JSON.stringify(up)})`);
+  }
+}
 for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr'], [1180, 820, 'fr']]) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: W === 1180 });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
@@ -16,8 +37,6 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   await p.goto(url, { waitUntil: 'networkidle' });
   const st = () => p.evaluate(() => ({ hid: document.querySelector('.kc-nav').getBoundingClientRect().bottom <= 0, navVis: getComputedStyle(document.querySelector('.kc-nav')).visibility, dock: document.querySelector('.kc-dock').hasAttribute('data-visible'), num: document.querySelector('.kc-dock-num').textContent, open: !document.querySelector('.kc-sommaire').hidden, exp: document.querySelector('.kc-dock-tab').getAttribute('aria-expanded'), active: document.activeElement.className, y: scrollY, prog: getComputedStyle(document.querySelector('.kc-dock-read')).transform }));
   let s = await st();
-  const plate = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('.kc-nav')); return [c.backgroundColor, c.color].join(' '); });
-  ok(plate === 'rgb(255, 255, 255) rgb(34, 32, 34)', `${W}: a white page: the navbar is light from the start (${plate})`);
   const to = await p.evaluate(() => [...document.querySelectorAll('.kc-nav a:not([data-lang])')].map((a) => a.href.replace(location.origin, '')));
   const home = lang === 'en' ? '/en/' : '/';
   ok(to.join() === [home, home + '#projets', home + '#apropos', url.replace('http://localhost:8000', '') + '#contact'].join(), `${W}: links of the navbar: ${to}`);
@@ -93,6 +112,12 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   ok(seen, `${W}: «Contact» does not lead to the contacts of the footer`);
   ok(!errs.length, `${W}: page errors ${errs.join('|')}`);
   await ctx.close();
+}
+// the rule of the navbar: every page, computer and phone
+for (const [page, ink] of [['', WHITE], ['cases/jane/', INK], ['cases/greenly/', INK], ['cases/motion/', INK]]) for (const [W, H] of [[1440, 900], [390, 844]]) {
+  const ctx = await b.newContext({ viewport: { width: W, height: H } }), p = await ctx.newPage();
+  await p.goto(`http://localhost:8000/${page}`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+  await navRule(p, `${page || 'home'} ${W}`, ink); await ctx.close();
 }
 // reduced motion: no transition
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();

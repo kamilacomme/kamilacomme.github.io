@@ -38,7 +38,7 @@ typography:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.1
     letterSpacing: "-0.01em"
   medium:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
@@ -135,7 +135,7 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 155 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 271 role variables (9 text roles with their sub-properties, 29 distances and paddings including the gutter and the grid margin, 31 of the grid, 41 of media and sizes, 63 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 266 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 41 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -217,7 +217,7 @@ Rules:
 | `line-callout` | `neutral-800` | #5c575c | callout |
 | `line-active` | `neutral-900` | #222022 | ai-episode, motion, track |
 | `backdrop` | `ink-72` | rgba(8, 8, 10, 0.72) | parts/drawer |
-| `surface-plate` | `white` | #ffffff | motion, parts/tag, prompt-anatomy, video |
+| `surface-plate` | `white` | #ffffff | motion, parts/tag, video |
 | `surface-dock` | `neutral-900` | #222022 | dock |
 | `text-on-dark` | `white` | #ffffff | dock, footer, home/blocks/hero, home/page, lost, nav, parts/compare |
 | `line-progress` | `neutral-900` | #222022 | dock |
@@ -260,7 +260,7 @@ Rules:
 <!-- gen:type -->
 | role | typeface | <630 | 630–1079 | 1080–1799, mouse | ≥1800 | 1080–1366, touch | line height | weight | style | tracking | more |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `large` | Host Grotesk | 32px | 48px | 56px | 72px | 48px | 1.2 | 600 | normal | -0.01em | accent-family Newsreader, "Newsreader fallback", Georgia, serif; accent-weight 400; accent-style italic; accent-tracking -0.01em; accent-axes "opsz" 18; optical -0.055em |
+| `large` | Host Grotesk | 32px | 48px | 56px | 72px | 48px | 1.1 | 600 | normal | -0.01em | accent-family Newsreader, "Newsreader fallback", Georgia, serif; accent-weight 400; accent-style italic; accent-tracking -0.01em; accent-axes "opsz" 18; optical -0.055em |
 | `medium` | Host Grotesk | 24px | 28px | 28px | 32px | 28px | 1.2 | 600 | normal | -0.01em | — |
 | `subheading` | Host Grotesk | 20px | 20px | 20px | 24px | 20px | 1.2 | 600 | normal | -0.01em | — |
 | `cover-desc` | Host Grotesk | 16px | 20px | 20px | 24px | 20px | 1.5 | 400 | normal | -0.01em | — |
@@ -278,9 +278,9 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 <!-- gen:scale -->
 | step | value | roles that take it |
 | --- | --- | --- |
-| `space.1` | 8px | `gap-inner-x`, `inset-plate`, `inset-control`, `gap-dock-tab`, `inset-sommaire-end`, `gap-tight`, `inset-tag-x` |
+| `space.1` | 8px | `gap-inner-x`, `inset-plate`, `inset-control`, `gap-dock-tab`, `inset-sommaire-end`, `gap-tight`, `inset-tag-x`, `inset-nav-name`, `motion-nav-plate` |
 | `space.2` | 16px | `gap-title`, `gap-cover-title`, `gap-row`, `inset-plate`, `inset-drawer-y`, `inset-control`, `inset-sommaire`, `inset-panel`, `inset-nav`, `media-dock-arrow`, `media-track-dot`, `motion-shift` |
-| `space.3` | 24px | `gap-cover-title`, `gap-cover-tags`, `gap-track`, `inset-panel`, `inset-nav-action`, `motion-nav-plate` |
+| `space.3` | 24px | `gap-cover-title`, `gap-cover-tags`, `gap-track`, `inset-panel`, `inset-nav-name`, `inset-nav-action` |
 | `space.4` | 32px | `gap-list`, `gap-stack`, `media-tap-mark`, `media-dock-tab`, `motion-pop-shift` |
 | `space.5` | 40px | `media-nav-item`, `motion-scroll-away` |
 | `space.6` | 48px | `gap-block`, `media-dock-tab-min`, `media-bar` |
@@ -291,8 +291,8 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 | `space.16` | 128px | `gap-section`, `gap-chapter`, `media-swatch-height` |
 | `space.20` | 160px | `media-sommaire-max`, `media-window-reserve` |
 | `space.24` | 192px | `gap-chapter` |
-| `space.25` | 200px | `motion-chapter-line`, `motion-nav-end` |
-| `space.half` | 4px | `gap-inner`, `gap-dock-tab`, `inset-tag-x` |
+| `space.25` | 200px | `motion-chapter-line` |
+| `space.half` | 4px | `gap-inner`, `gap-dock-tab`, `inset-tag-x`, `inset-nav-name` |
 <!-- /gen -->
 
 Three groups (check `spacing-groups`: the smallest outer distance is not smaller than the largest inner one):
@@ -305,15 +305,15 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 <!-- gen:space -->
 | role | value (from the narrow screen to the wide one) | where used |
 | --- | --- | --- |
-| `gap-title` | 16px | ai-episode, hero-reveal, home/blocks/hero, home/blocks/projets, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, two-columns, video |
+| `gap-title` | 16px | ai-episode, hero-reveal, home/blocks/hero, home/blocks/projets, layout/flow, next-cards, numbered-rows, palette-swatches, parts/drawer, principles-list, prompt-anatomy, quote, stat-grid, title-table, track, two-columns, video |
 | `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
 | `gap-list` | 32px | ai-episode, home/blocks/hero, home/page, layout/flow, legal, lost, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
 | `gap-block` | 48px · 64px from 630 | footer, hero-reveal, home/blocks/apropos, home/blocks/projets, layout/flow, next-cards, two-columns |
 | `gap-section` | 80px · 128px from 630 | home/page, layout/flow, video |
 | `gap-chapter` | 128px · 192px from 630 | layout/flow |
-| `gap-inner` | 4px | ai-episode, motion, parts/compare, parts/tag, prompt-anatomy |
-| `gap-inner-x` | 8px | motion, parts/compare, prompt-anatomy |
+| `gap-inner` | 4px | ai-episode, motion, parts/tag |
+| `gap-inner-x` | 8px | motion |
 | `gap-cover-tags` | 24px | hero-reveal |
 | `gap-stack` | 32px | ai-episode, prompt-anatomy, video |
 | `inset-plate` | 8px · 16px from 500 | home/blocks/projets, next-cards, parts/compare, prompt-anatomy |
@@ -327,8 +327,9 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `gap-track` | 24px | track |
 | `inset-panel` | 16px · 24px from 500 | code-box, footer, home/blocks/apropos, nav, parts/drawer, stat-grid |
 | `page-top` | 88px · 96px from 500 | layout/page, lost |
-| `inset-tag-x` | calc(8px + 4px) | parts/tag |
+| `inset-tag-x` | calc(8px + 4px) | nav, parts/tag |
 | `inset-nav` | 16px | nav |
+| `inset-nav-name` | calc(8px + 4px) · 24px from 500 | nav |
 | `inset-nav-action` | 24px | lost, nav |
 | `inset-contact` | 0.28em 0.48em 0.36em | footer |
 <!-- /gen -->
@@ -338,7 +339,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 - Always 12 columns (`grid-columns`), gutter `grid-gutter` 16 / 24 / 32 (24 from 500, 32 from 1080), margins `grid-margin` 16 / 32 / 64 (32 from 500, 64 from 1080). Each of these numbers is written once, in the group `grid` of the primitives (`gutter-phone`, `gutter`, `gutter-wide`, `margin-phone`, `margin-tablet`, `margin-wide`, `content`; № 144, 152).
 - One grid for the home page and the cases (№ 152). The content is at most 1504 wide (`grid.content`: 12 × 96 + 11 × 32); on a wider window only the margins grow.
 - Two lanes: the media lane `grid-lane-media` is the whole grid, from 1080 columns 2–11 (1088 wide on 1440, 1248 on 1920); the text lane `grid-lane-text` is the whole grid below 500, 10 columns at 500–629, 8 columns at 630–1079, 6 from 1080 (640 on 1440, 736 on 1920). The title of a cover starts with the text and may run to the edge of the photo (`grid-lane-cover`).
-- The layout depends only on the window width (a landscape iPad at 1180 and 1366 gets the computer layout by itself). One place depends on the window height: the columns of the prompt anatomy (breakpoints `anatomy-5`, `anatomy-4`, `anatomy-3`).
+- The layout depends only on the window width (a landscape iPad at 1180 and 1366 gets the computer layout by itself). One place depends on the window height: the columns of the prompt anatomy (breakpoint `anatomy-short`).
 
 <!-- gen:breakpoints -->
 | name | where | what changes |
@@ -350,9 +351,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `desktop` | width ≥ 1080px | ≥1080: margins 64, gutter 32, text 6 columns, photos 10; the content at most 1504 wide |
 | `wide` | width ≥ 1800px | ≥1800: every text one step larger (№ 151) |
 | `touch-wide` | width 1080px–1366px, touch (pointer: coarse) | 1080–1366 on touch (pointer: coarse; landscape iPad 1180, 1194, 1366): large tablet text 48 (cover, «the largest») |
-| `anatomy-5` | window height ≤ 688px | window height ≤688 (from 1080 wide): anatomy 7/5 |
-| `anatomy-4` | window height ≤ 567px | window height ≤567: anatomy 8/4 (photo 386 × 482.5; 482.5 / 0.85 = 567.6) |
-| `anatomy-3` | window height ≤ 447px | window height ≤447: anatomy 9/3 (photo 304 × 380; 380 / 0.85 = 447.1; the lab never has fewer than three columns) |
+| `anatomy-short` | window height ≤ 776px | window height ≤776 (from 1080 wide): the photo of the anatomy in 4 columns instead of 5 (528 × 660 on 1440; 660 / 0.85 = 776) |
 <!-- /gen -->
 
 <!-- gen:grid -->
@@ -371,14 +370,8 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-ai-tabs` | repeat(2, minmax(0, 1fr)) · repeat(4, minmax(0, 1fr)) from 1000 | ai-episode |
 | `grid-ai-copy` | 1 / 5 | ai-episode |
 | `grid-ai-media` | 5 / -1 | ai-episode |
-| `grid-anatomy-text-6` | 1 / 6 | prompt-anatomy |
-| `grid-anatomy-media-6` | 6 / -1 | prompt-anatomy |
-| `grid-anatomy-text-5` | 1 / 7 | prompt-anatomy |
-| `grid-anatomy-media-5` | 7 / -1 | prompt-anatomy |
-| `grid-anatomy-text-4` | 1 / 8 | prompt-anatomy |
-| `grid-anatomy-media-4` | 8 / -1 | prompt-anatomy |
-| `grid-anatomy-text-3` | 1 / 9 | prompt-anatomy |
-| `grid-anatomy-media-3` | 9 / -1 | prompt-anatomy |
+| `grid-anatomy-text` | 1 / 6 | prompt-anatomy |
+| `grid-anatomy-media` | 6 / -1 | prompt-anatomy |
 | `grid-refs` | repeat(3, minmax(0, 1fr)) | ai-episode |
 | `grid-stack` | "stack" | home/page, parts/compare, video |
 | `grid-sommaire` | 32px minmax(0, 1fr) | dock |
@@ -389,6 +382,8 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `grid-lane-cover` | 1 / -1 · 2 / 12 from 500 · 3 / 11 from 630 · 4 / 12 from 1080 | hero-reveal |
 | `grid-nav` | 1fr auto 1fr | nav |
 | `grid-nav-end` | 3 | nav |
+| `grid-anatomy-text-short` | 1 / 7 | prompt-anatomy |
+| `grid-anatomy-media-short` | 7 / -1 | prompt-anatomy |
 <!-- /gen -->
 
 ## Lines, corners, focus
@@ -404,7 +399,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `line-width` | 1px | ai-episode, callout, dock, hero-reveal, layout/media, parts/compare, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
 | `line-indicator-width` | 3px | dock |
 | `radius-media` | 0px | ai-episode, hero-reveal, layout/media, next-cards, parts/compare, prompt-anatomy, video |
-| `radius-pill` | 99px | lost, nav, parts/compare, parts/tag, prompt-anatomy |
+| `radius-pill` | 99px | lost, nav, parts/tag |
 | `radius-case` | 0px | code-box, dock, logo-showcase, palette-swatches, parts/drawer, stat-bars, stat-grid |
 | `radius-round` | 50% | home/page, motion, parts/compare, parts/drawer, track, video |
 | `radius-contact` | 99em | footer |
@@ -482,7 +477,7 @@ Rules:
   - mouse hover: a photo with `accent` `zoom` grows to `motion-zoom-scale` 1.05 over `motion-zoom` 300; the picture of a «Continuer» card to `motion-hover-scale` 1.03 over `motion-hover` 400; the play circle turns grey over `motion-state` 240;
   - state change over `motion-state` 240: an AI episode appears after a tab is chosen.
 - **Cursor** (mouse and trackpad only): a white circle `media-cursor` 80 with a caption in the role `small`, 12 below and to the right of the arrow (`gap-tight` 8 + `gap-inner` 4), appears over `motion-cursor` 120. Over the cover «SCROLL», while the page is scrolled no more than `motion-scroll-away` 40; a click scrolls by the window height minus `media-window-reserve` 160. Over a «Continuer» card «VOIR» / «VIEW». The cursor is only a picture: the screen reader does not read it, clicks pass through it (№ 123, 126).
-- **Navbar and dock** (every threshold a token since step 4.7г, № 127): the navbar is one for every page (№ 154): it hides when the page goes down more than `motion-scroll-step` 6 and returns on the way up, over `motion-quick` 300; above `motion-nav-hide` 120 it is always there; over the footer it goes (from `motion-nav-end` 200). On the home page its light plate comes after `motion-nav-plate` 24; on a case, a white page, it is there from the start. The dock appears after `motion-dock-show` 45 % of the window height and leaves when the «Continuer» cards have risen into the window by `motion-dock-end` 80. A chapter is current when its top is above `motion-chapter-line` 200 from the top of the window (number on the tab, Sommaire item). The Sommaire closes after a scroll of more than `motion-scroll-away` 40 and is no taller than the window minus `media-window-reserve` 160 (`media-sommaire-max`).
+- **Navbar and dock** (every threshold a token since step 4.7г, № 127): the navbar is one for every page (№ 154): one rule, no page and no footer has its own (№ 161): within `motion-nav-plate` 8 of the top it stands without a plate; it hides when the page goes down more than `motion-scroll-step` 6 and returns on the way up on its white plate, over `motion-quick` 300, from the footer too. Nothing in it moves sideways: the plate is wider than the grid, by 12 round «Contact» (`inset-tag-x`) and by `inset-nav-name` 24 (12 below 500) before the name. The dock appears after `motion-dock-show` 45 % of the window height and leaves when the «Continuer» cards have risen into the window by `motion-dock-end` 80. A chapter is current when its top is above `motion-chapter-line` 200 from the top of the window (number on the tab, Sommaire item). The Sommaire closes after a scroll of more than `motion-scroll-away` 40 and is no taller than the window minus `media-window-reserve` 160 (`media-sommaire-max`).
 - Curves and steps are kept as in the lab (6 curves, 9 «in turn» steps); reducing them is a separate step after 4.9 (№ 118, plan section 5).
 
 <!-- gen:motion -->
@@ -546,9 +541,7 @@ Rules:
 | `motion-chapter-line` | 200px | dock |
 | `motion-dock-show` | 45% | dock |
 | `motion-dock-end` | 80px | dock |
-| `motion-nav-plate` | 24px | nav |
-| `motion-nav-hide` | 120px | nav |
-| `motion-nav-end` | 200px | nav |
+| `motion-nav-plate` | 8px | nav |
 | `motion-quick` | 300ms · «reduce motion»: 0s | nav |
 | `motion-ease-soft` | cubic-bezier(0.16, 1, 0.3, 1) | home/blocks/hero, home/blocks/projets, nav |
 <!-- /gen -->

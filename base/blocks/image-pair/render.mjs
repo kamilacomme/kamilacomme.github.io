@@ -5,7 +5,7 @@
 // lisibles») stands under the frame (docs/catalog-vs-lab.md No 69).
 import { compare, UI } from '../../parts/compare/render.mjs';
 import { photo } from '../../motion/accent.mjs';
-export const parts = ['compare'];
+export const parts = ['tag', 'compare'];
 export function render(b, ctx) {
   if (b.variant === 'slider') {
     const [before, after] = ctx.slots(b);

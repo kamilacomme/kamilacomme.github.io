@@ -20,9 +20,9 @@ export const titleLines = ({ title, theme, index = true }) => [
   `<link rel="apple-touch-icon" href="${ICON}">`,
 ].join('\n');
 
-// the picture for social networks (scripts/cases/social.mjs): the home page has one for both languages, a case one for each
+// the picture for social networks (scripts/cases/social.mjs): the home page has one for each language (there is text on it), a case one for both
 export const SOCIAL = { width: 1200, height: 630 };
-export const socialName = (id, lang) => (id === 'home' ? 'home.jpg' : `${id}-${lang}.jpg`);
+export const socialName = (id, lang) => (id === 'home' ? `home-${lang}.jpg` : `${id}.jpg`);
 const SOCIAL_FROM = path.join(ROOT, 'content', 'media', 'social');
 export function socialFiles(outDir) {
   const to = path.join(outDir, 'media', 'social');

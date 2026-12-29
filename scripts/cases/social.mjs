@@ -1,32 +1,49 @@
 #!/usr/bin/env node
-// Pictures of the pages for social networks, 1200 × 630 (28-12, docs/catalog-vs-lab.md No 156): the built page, photographed in Chrome with
-// base/social/style.css on top. Run by hand after a change of a cover, a title or the first screen (as case:images), then build the pages.
+// Pictures of the pages for social networks, 1200 × 630 (Kamila 29-12, docs/catalog-vs-lab.md No 168). Run by hand after a change of a cover
+// or of the first screen (as case:images), then build the pages.
 //   npm run case:social [-- home jane …]      writes content/media/social/<name>.jpg; the build copies them to media/social/
-// The home page has one picture for both languages: there is only the name on it. A case has one for each language.
+// The home page: its whole first screen as a laptop shows it (a window of 1440 × 756, then made smaller), without the button of the pause,
+// one for each language. Only here the drop says «brand et web designer» (meta.social of content/home/page.json): the site keeps its professions.
+// A case: the photo of its cover over the whole picture, no text, one for both languages.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, CASES, LANGS, homeDir, pageDir, hrefOf } from './paths.mjs';
+import sharp from 'sharp';
+import { ROOT, CASES, LANGS, homeDir, hrefOf } from './paths.mjs';
 import { SOCIAL, socialName } from './head.mjs';
+import { COVER, DEFAULT_FOCUS, cut, frameOf } from './media.mjs';
 import { pagesHandler } from '../../tests/runtime/pages-server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 setTimeout(() => { console.error('social: over the deadline of 90 s'); process.exit(2); }, 90000).unref();
-const only = process.argv.slice(2), out = path.join(ROOT, 'content', 'media', 'social'), t0 = Date.now();
-const jobs = [{ id: 'home', lang: 'fr', dir: homeDir('fr') }, ...CASES.flatMap((id) => LANGS.map((lang) => ({ id, lang, dir: pageDir(id, lang) })))].filter((j) => !only.length || only.includes(j.id));
-const server = http.createServer(pagesHandler(ROOT)); await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const browser = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const only = process.argv.slice(2), want = (id) => !only.length || only.includes(id), out = path.join(ROOT, 'content', 'media', 'social');
+const read = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', ...p), 'utf8'));
+const save = async (img, name) => {
+  const info = await img.resize(SOCIAL.width, SOCIAL.height).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(out, name));
+  console.log(`social: content/media/social/${name} ${Math.round(info.size / 1024)} KB`);
+};
 fs.mkdirSync(out, { recursive: true });
-for (const j of jobs) {
-  // half the size at a double density: the letters are large enough for the small preview of a messenger; the calm page: the drop always stands the same
-  const p = await browser.newPage({ viewport: { width: SOCIAL.width / 2, height: SOCIAL.height / 2 }, deviceScaleFactor: 2, reducedMotion: 'reduce' }); p.setDefaultTimeout(15000);
-  await p.goto(`http://127.0.0.1:${server.address().port}/${hrefOf(j.dir)}`, { waitUntil: 'load' });
-  await p.addStyleTag({ path: path.join(ROOT, 'base', 'social', 'style.css') });
-  await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.querySelectorAll('.kc-cover img')].map((i) => i.decode().catch(() => {}))); dispatchEvent(new Event('resize')); });
-  await p.waitForTimeout(j.id === 'home' ? 3500 : 400);
-  const f = path.join(out, socialName(j.id, j.lang));
-  await p.screenshot({ path: f, type: 'jpeg', quality: 86 }); await p.close();
-  console.log(`social: ${path.relative(ROOT, f)} ${Math.round(fs.statSync(f).size / 1024)} KB, ${Math.round((Date.now() - t0) / 1000)} s`);
+
+for (const id of CASES.filter(want)) {
+  const c = read('cases', `${id}.json`), sources = read('cases', `${id}.sources.json`), { images } = read('media', id, 'images.json');
+  const name = c.chapters.flatMap((ch) => ch.blocks).find((b) => b.type === 'hero-reveal').image.art.horizontal;
+  const key = [`${name}-c${Math.round(COVER.phone * 1000)}`, name].find((k) => images[k]);   // the frame of the cover, as the page shows it
+  const file = path.join(ROOT, 'content', 'media', id, `${key}-${images[key].widths.at(-1)}.webp`), { width, height } = await sharp(file).metadata();
+  await save(sharp(file).extract(cut(width, height, SOCIAL.width / SOCIAL.height, frameOf(sources, name).focus || DEFAULT_FOCUS)), socialName(id));
 }
-await browser.close(); server.close();
+
+if (want('home')) {
+  const role = read('home', 'page.json').meta.social, W = 1440;
+  const server = http.createServer(pagesHandler(ROOT)); await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const browser = await chromium.launch({ channel: 'chrome' });
+  for (const lang of LANGS) {
+    // the calm page: the drop always stands the same
+    const p = await browser.newPage({ viewport: { width: W, height: W * SOCIAL.height / SOCIAL.width }, deviceScaleFactor: 2, reducedMotion: 'reduce' }); p.setDefaultTimeout(15000);
+    await p.goto(`http://127.0.0.1:${server.address().port}/${hrefOf(homeDir(lang))}`, { waitUntil: 'load' });
+    await p.evaluate(async () => { await document.fonts.ready; }); await p.waitForTimeout(3500);
+    await p.evaluate((t) => { document.querySelector('.b-hero .role span').textContent = t; document.querySelector('.b-hero .pause').style.visibility = 'hidden'; }, role[lang]);
+    await save(sharp(await p.screenshot({ type: 'png' })), socialName('home', lang)); await p.close();
+  }
+  await browser.close(); server.close();
+}

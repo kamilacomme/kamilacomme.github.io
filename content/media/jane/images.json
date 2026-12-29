@@ -919,12 +919,13 @@
       "height": 1280
     },
     "card-greenly": {
-      "width": 1640,
-      "height": 1230,
+      "width": 3280,
+      "height": 2460,
       "widths": [
         640,
         1024,
-        1640
+        1600,
+        2496
       ]
     },
     "card-motion": {

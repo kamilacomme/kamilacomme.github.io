@@ -30,7 +30,8 @@ for (const id of CASES.filter(want)) {
   const name = c.chapters.flatMap((ch) => ch.blocks).find((b) => b.type === 'hero-reveal').image.art.horizontal;
   const key = [`${name}-c${Math.round(COVER.phone * 1000)}`, name].find((k) => images[k]);   // the frame of the cover, as the page shows it
   const file = path.join(ROOT, 'content', 'media', id, `${key}-${images[key].widths.at(-1)}.webp`), { width, height } = await sharp(file).metadata();
-  await save(sharp(file).extract(cut(width, height, SOCIAL.width / SOCIAL.height, frameOf(sources, name).focus || DEFAULT_FOCUS)), socialName(id));
+  // cut from the bottom only: the same rule for every cover, so nothing written along the lower edge is left cut in half
+  await save(sharp(file).extract(cut(width, height, SOCIAL.width / SOCIAL.height, { ...(frameOf(sources, name).focus || DEFAULT_FOCUS), y: 0 })), socialName(id));
 }
 
 if (want('home')) {

@@ -8,11 +8,6 @@ import { fileURLToPath } from 'node:url';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readIndex = async () => JSON.parse(await readFile(path.join(root, 'content/cases.json'), 'utf8')).cases;
 
-/** The pages this builder writes besides the homepage: only the foundation route. The cases themselves carry `builder: "scripts/cases"`. */
-export async function loadCases() {
-  return (await readIndex()).filter(record => record.builder !== 'scripts/cases');
-}
-
 /** The tags of a homepage card that opens a case of the site (`caseId`): `caseNext` in content/cases.json, so they are written once. */
 export async function loadCaseCardTags() {
   return new Map((await readIndex()).filter(record => record.caseNext).map(({ id, caseNext }) => [id, { fr: caseNext.locales.fr.tags, en: (caseNext.locales.en ?? caseNext.locales.fr).tags }]));
@@ -34,12 +29,10 @@ export async function forbiddenWordErrors() {
   return errors;
 }
 
-/** content:check: the words of the texts, and the foundation route stays closed to search engines. */
+/** content:check: the words of the texts, and every case belongs to scripts/cases/ (the closed page `_foundation` is gone, 29-12). */
 export async function checkCases() {
   const errors = await forbiddenWordErrors();
-  const records = await loadCases();
-  for (const record of records) {
-    if (record.preview !== true || !/\bnoindex\b/.test(record.robots ?? '')) errors.push(`cases.json ${record.id}: a record without "builder": "scripts/cases" must be a noindex preview route`);
-  }
-  return { errors, preview: records.length };
+  const records = await readIndex();
+  for (const record of records) if (record.builder !== 'scripts/cases') errors.push(`cases.json ${record.id}: "builder" must be "scripts/cases"`);
+  return { errors, cases: records.length };
 }

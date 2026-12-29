@@ -4,7 +4,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateGeneratedHTML } from './validate-generated-html.mjs';
-import { loadCaseCardTags, loadCases } from './case-data.mjs';
+import { loadCaseCardTags } from './case-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -244,8 +244,7 @@ function addLocaleMetadata(html, locale) {
   return translateMarkup(html);
 }
 
-// One Footer source for every page. The homepage keeps its x-dc ref bindings; pages
-// without that runtime receive plain data hooks consumed by scripts/footer/site-footer.js.
+// The footer of the old home page, with its x-dc ref bindings.
 const footerDialogsMarker = '\n<!-- kc:footer-dialogs -->\n';
 const footerHooks = {
   page: {
@@ -253,12 +252,6 @@ const footerHooks = {
     clothRefAttr: 'ref="{{ clothRef }}"',
     creditRefAttr: 'ref="{{ creditRef }}"',
     legalRefAttr: 'ref="{{ legalRef }}"',
-  },
-  case: {
-    footerRefAttr: 'data-kc-footer-root',
-    clothRefAttr: 'data-kc-footer-cloth',
-    creditRefAttr: 'data-kc-footer-group',
-    legalRefAttr: 'data-kc-legal-sheet',
   },
 };
 
@@ -282,23 +275,22 @@ async function insertSharedFooter(html, templatePath, layoutKind) {
 
 async function buildPage(templatePath, cardSlots, locale, layoutKind) {
   let html = await readFile(templatePath, 'utf8');
-  if (layoutKind === 'page' || layoutKind === '404') {
+  if (layoutKind === 'page') {
     const partial = await readFile(path.join(root, 'templates/partials/navbar.html'), 'utf8');
     const navLabel = locale === 'fr' ? 'Navigation principale' : 'Main navigation';
     const navHireLabel = locale === 'fr'
       ? 'Me recruter — m’écrire à comme.kamila@gmail.com'
       : 'Hire me — email comme.kamila@gmail.com';
     const navbar = partial
-      .replaceAll('{{navVariantClass}}', layoutKind === '404' ? 'kc-static-nav' : '')
-      .replaceAll('{{navRefAttr}}', layoutKind === 'page' ? 'ref="{{navRef}}"' : '')
-      .replaceAll('{{pillRefAttr}}', layoutKind === 'page' ? 'ref="{{pillRef}}"' : '')
+      .replaceAll('{{navVariantClass}}', '')
+      .replaceAll('{{navRefAttr}}', 'ref="{{navRef}}"')
+      .replaceAll('{{pillRefAttr}}', 'ref="{{pillRef}}"')
       .replaceAll('{{navLabel}}', escapeAttribute(navLabel))
       .replaceAll('{{navHireLabel}}', escapeAttribute(navHireLabel));
     if (!html.includes('{{navbar}}')) throw new Error(`Missing shared navbar slot in ${templatePath}`);
     html = html.replace('{{navbar}}', navbar);
   }
   if (layoutKind === 'page') html = await insertSharedFooter(html, templatePath, layoutKind);
-  if (layoutKind === '404') return `${html.trimEnd()}\n`;
   if (layoutKind === 'page') {
     const languageSwitch = (await readFile(path.join(root, 'templates/partials/language-switch.html'), 'utf8')).trimEnd();
     if (!html.includes('{{languageSwitch}}')) throw new Error(`Missing language switch slot in ${templatePath}`);
@@ -335,60 +327,6 @@ async function buildPage(templatePath, cardSlots, locale, layoutKind) {
   return `${html.trimEnd()}\n`;
 }
 
-// The technical foundation page (content/cases.json, `_foundation`): shared Navbar, Footer and language link around an empty grid.
-// The case pages themselves are built by scripts/cases/build.mjs (step 4.9в, 22-12: the old case builder is gone; it is in the git history).
-// The page never loads the homepage controller; see scripts/static-page/static-page.js.
-const caseRecords = await loadCases();
-const caseRoute = (id, locale) => `${locale === 'fr' ? '' : '/en'}/cases/${id}/`;
-
-async function buildFoundationPage(record, locale) {
-  const text = record.locales[locale];
-  if (!text?.title || !text?.pageTitle) throw new Error(`Case ${record.id} is missing ${locale} text`);
-  let html = await readFile(path.join(root, 'templates/case.html'), 'utf8');
-  const homeRoute = locale === 'fr' ? '/' : '/en/';
-  const navbarPartial = await readFile(path.join(root, 'templates/partials/navbar.html'), 'utf8');
-  const hireLabel = locale === 'fr'
-    ? 'Me recruter — m’écrire à comme.kamila@gmail.com'
-    : 'Hire me — email comme.kamila@gmail.com';
-  const navbar = navbarPartial
-    .replaceAll('{{navVariantClass}}', 'kc-static-nav')
-    .replaceAll('{{navRefAttr}}', '')
-    .replaceAll('{{pillRefAttr}}', '')
-    .replaceAll('{{navLabel}}', escapeAttribute(locale === 'fr' ? 'Navigation principale' : 'Main navigation'))
-    .replaceAll('{{navHireLabel}}', escapeAttribute(hireLabel))
-    // Section links return to the homepage; Contact stays on this page's own Footer.
-    // The logo is a link to the homepage on every case page (looks as before; visible focus and a name: styles/case.css).
-    .replace(/^(\s*)(<span style="display: inline-flex; align-items: flex-start;[^\n]*?<\/span><\/span>)/m, (_, space, logo) =>
-      `${space}<a class="kc-case-logo-link" tabindex="0" href="${homeRoute}" aria-label="${escapeAttribute(locale === 'fr' ? 'Kamila Comme — retour à l’accueil' : 'Kamila Comme — back to the homepage')}">${logo}</a>`)
-    .replace('href="#projets"', `href="${homeRoute}#projets"`)
-    .replace('href="#apropos"', `href="${homeRoute}#apropos"`);
-  if (!html.includes('{{navbar}}')) throw new Error('Missing shared navbar slot in templates/case.html');
-  html = html.replace('{{navbar}}', () => navbar);
-  html = await insertSharedFooter(html, 'templates/case.html', 'case');
-  const languageSwitch = (await readFile(path.join(root, 'templates/partials/language-switch.html'), 'utf8')).trimEnd();
-  html = html.replace('{{languageSwitch}}', () => languageSwitch);
-  const other = locale === 'fr' ? 'en' : 'fr';
-  const fields = {
-    pageLocale: locale,
-    pageTitle: text.pageTitle,
-    robots: record.robots,
-    languageSwitchHref: caseRoute(record.id, other),
-    // The switch shows the language it goes to (Kamila, 2026-12-04): "EN" on a French page, "FR" on an English one; its name and `lang` are in that language.
-    languageSwitchLabel: locale === 'fr' ? 'EN — Switch to English' : 'FR — Passer en français',
-    languageSwitchLocale: other,
-    languageSwitchText: other.toUpperCase(),
-  };
-  for (const [key, value] of Object.entries(fields)) html = html.replaceAll(`{{${key}}}`, escapeAttribute(value));
-  // The page shows the column tracks of the grid.
-  const content = `<header class="kc-case-header">\n<h1 class="kc-case-title">${escapeText(text.title)}</h1>\n</header>\n`
-    + `<div class="kc-case-grid kc-case-grid--preview" data-kc-case-grid>${'<span aria-hidden="true"></span>'.repeat(12)}</div>`;
-  html = html.replace('{{caseContent}}', () => content);
-  if (/\{\{[^}]+\}\}/.test(html)) throw new Error(`Unfilled template token in case ${record.id}/${locale}`);
-  // Shared copy (Navbar, Footer, dialogs) uses the same localization path as the homepage.
-  html = locale === 'en' ? translateMarkup(html) : normalizeFrenchMarkup(html);
-  return `${html.trimEnd()}\n`;
-}
-
 for (const locale of requestedLocales) {
   const folder = path.join(output, locale === 'fr' ? '' : 'en');
   await mkdir(folder, { recursive: true });
@@ -400,17 +338,11 @@ for (const locale of requestedLocales) {
   validateGeneratedHTML({ pageHTML: page, desktopHTML: desktop, locale, canonicalOrder, css: layeredTicketCSS });
   if (!siteOutput) await writeFile(path.join(folder, 'index.html'), page);   // the home page of the site is built by scripts/cases/ (29-12, docs/catalog-vs-lab.md No 160)
   await writeFile(path.join(folder, 'desktop-project-embedded.html'), desktop);
-  for (const record of caseRecords) {
-    const caseFolder = path.join(folder, 'cases', record.id);
-    await mkdir(caseFolder, { recursive: true });
-    await writeFile(path.join(caseFolder, 'index.html'), await buildFoundationPage(record, locale));
-  }
 }
 if (checkOnly) {
   const outputs = requestedLocales.flatMap(locale => {
     const folder = locale === 'fr' ? '' : 'en/';
-    return [`${folder}desktop-project-embedded.html`,
-      ...caseRecords.map(record => `${folder}cases/${record.id}/index.html`)];
+    return [`${folder}desktop-project-embedded.html`];
   });
   for (const relative of outputs) {
     const [generated, committed] = await Promise.all([readFile(path.join(output, relative)), readFile(path.join(root, relative))]);

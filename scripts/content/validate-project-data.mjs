@@ -100,4 +100,4 @@ for (const project of homeProjects) {
 const cases = await checkCases();
 if (cases.errors.length) throw new Error(`Case content is invalid:\n- ${cases.errors.join('\n- ')}`);
 
-console.log(`Content valid: ${data.projects.length} projects, ${about.cards.length} About cards, ${layouts.length} layouts, ${locales.length} locales; canonical order and all ${baseline.assetFiles.length} asset hashes verified; foundation route: ${cases.preview}.`);
+console.log(`Content valid: ${data.projects.length} projects, ${about.cards.length} About cards, ${layouts.length} layouts, ${locales.length} locales; canonical order and all ${baseline.assetFiles.length} asset hashes verified; cases: ${cases.cases}.`);

@@ -43,7 +43,7 @@ GitHub Pages публикует сам, обычно за несколько м�
 
 ```sh
 S=https://kamilacomme.github.io
-for u in / /en/ /cases/jane/ /cases/greenly/ /cases/motion/ /en/cases/jane/ /en/cases/greenly/ /en/cases/motion/ /robots.txt /sitemap.xml /media/social/home.jpg; do echo "$(curl -s -o /dev/null -w '%{http_code}' $S$u) $u"; done   # везде 200
+for u in / /en/ /cases/jane/ /cases/greenly/ /cases/motion/ /en/cases/jane/ /en/cases/greenly/ /en/cases/motion/ /robots.txt /sitemap.xml /media/social/home-fr.jpg; do echo "$(curl -s -o /dev/null -w '%{http_code}' $S$u) $u"; done   # везде 200
 curl -s -o /dev/null -w '%{http_code}\n' $S/net-takoy-stranitsy       # 404
 curl -s $S/ | grep -c 'content="index, follow"'                       # 1
 curl -s $S/ | diff - index.html && echo "главная та же, что в ветке"

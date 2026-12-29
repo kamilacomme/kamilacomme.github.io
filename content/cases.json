@@ -2,22 +2,6 @@
   "schemaVersion": 1,
   "cases": [
     {
-      "id": "_foundation",
-      "purpose": "Technical foundation route for the shared case-study template. Not linked from navigation; excluded from indexing.",
-      "robots": "noindex, nofollow",
-      "preview": true,
-      "locales": {
-        "fr": {
-          "pageTitle": "Gabarit d’étude de cas — Kamila Comme",
-          "title": "Titre de l’étude de cas"
-        },
-        "en": {
-          "pageTitle": "Case study template — Kamila Comme",
-          "title": "Case study title"
-        }
-      }
-    },
-    {
       "id": "jane",
       "purpose": "Case study “Trouve ta Jane”. Draft: content is filled in the content chat; noindex until Kamila decides to publish.",
       "file": "cases/jane.json",

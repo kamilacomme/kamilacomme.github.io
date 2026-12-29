@@ -52,7 +52,7 @@
 }
 .kc-stage-text {
   grid-area: text;
-  margin: var(--gap-tight) 0 0;
+  margin: var(--gap-title) 0 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   color: var(--text-muted);

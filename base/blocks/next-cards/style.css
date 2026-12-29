@@ -55,7 +55,6 @@
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   color: var(--text-muted);
-  text-wrap: pretty;
 }
 @media (min-width: bp(desktop)) {
   .kc-next-extra { display: block; }

@@ -593,6 +593,7 @@ body {
   margin: 0;
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
+  text-wrap: pretty;   /* no single word on the last line; headings of blocks are balanced */
 }
 /* The page starts page-top below the edge of the window: 96 from 500, 88 below. */
 .kc-case { padding-top: var(--page-top); }
@@ -830,7 +831,6 @@ picture > source { display: none; }
   font: var(--type-large);
   letter-spacing: var(--type-large-tracking);
   color: var(--text-default);
-  text-wrap: pretty;
 }
 .kc-cover-line2 {   /* the second line in the accent typeface (No 144), inline after a <br>: it stands on the baseline of the title (No 147) */
   font-family: var(--type-large-accent-family);
@@ -944,7 +944,6 @@ picture > source { display: none; }
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
   color: var(--text-muted);
-  text-wrap: pretty;
 }
 @media (min-width: 1080px) {
   .kc-next-extra { display: block; }
@@ -1268,7 +1267,6 @@ html { scroll-padding-block-end: calc(var(--media-dock-tab) + var(--inset-sommai
   color: var(--text-muted);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 :is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }

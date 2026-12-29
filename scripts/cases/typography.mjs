@@ -36,7 +36,7 @@ export function typeset(text, { keys = [], raw = false, keyClass = '' } = {}) {
   });
   // the apostrophe ’ inside a word (l’autre, d’un, j’ai: no break there); the straight ' stays in prompts and code
   if (!raw) v = v.replace(/(\p{L})'(?=\p{L})/gu, '$1’');
-  v = v.replace(/ ([:;?!»])/g, `${NB}$1`).replace(/« /g, `«${NB}`);
+  v = v.replace(/ ([:;?!»–—])/g, `${NB}$1`).replace(/« /g, `«${NB}`);
   const cls = keyClass ? ` class="${keyClass}"` : '';
   return esc(v).replaceAll(K0, `<strong${cls}>`).replaceAll(K1, '</strong>');
 }

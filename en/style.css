@@ -896,7 +896,6 @@ main > * { position: relative; z-index: var(--home-layer-page); }
   color: var(--text-muted);
   font: var(--type-body);
   letter-spacing: var(--type-body-tracking);
-  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 :is(.kc-legal-title, .kc-legal-text) + .kc-legal-text { margin-top: var(--gap-tight); }

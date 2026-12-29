@@ -25,7 +25,6 @@
   font: var(--type-large);
   letter-spacing: var(--type-large-tracking);
   color: var(--text-default);
-  text-wrap: pretty;
 }
 .kc-cover-line2 {   /* the second line in the accent typeface (No 144), inline after a <br>: it stands on the baseline of the title (No 147) */
   font-family: var(--type-large-accent-family);

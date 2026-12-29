@@ -135,7 +135,7 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 266 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 41 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 267 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 42 of media and sizes, 61 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -290,7 +290,7 @@ Every distance is a step of one scale. One relation = one role: after step 4.6б
 | `space.12` | 96px | `page-top` |
 | `space.16` | 128px | `gap-section`, `gap-chapter`, `media-swatch-height` |
 | `space.20` | 160px | `media-sommaire-max`, `media-window-reserve` |
-| `space.24` | 192px | `gap-chapter` |
+| `space.24` | 192px | `gap-chapter`, `media-lost` |
 | `space.25` | 200px | `motion-chapter-line` |
 | `space.half` | 4px | `gap-inner`, `gap-dock-tab`, `inset-tag-x`, `inset-nav-name` |
 <!-- /gen -->
@@ -309,7 +309,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `gap-cover-title` | 16px · 24px from 630 | hero-reveal |
 | `gap-list` | 32px | ai-episode, home/blocks/hero, home/page, layout/flow, legal, lost, next-cards, numbered-rows, principles-list, prompt-anatomy, stat-bars, stat-grid, title-table, track, two-columns |
 | `gap-row` | 16px | callout, hero-reveal, principles-list, prompt-anatomy, title-table |
-| `gap-block` | 48px · 64px from 630 | footer, hero-reveal, home/blocks/apropos, home/blocks/projets, layout/flow, next-cards, two-columns |
+| `gap-block` | 48px · 64px from 630 | footer, hero-reveal, home/blocks/apropos, home/blocks/projets, layout/flow, lost, next-cards, two-columns |
 | `gap-section` | 80px · 128px from 630 | home/page, layout/flow, video |
 | `gap-chapter` | 128px · 192px from 630 | layout/flow |
 | `gap-inner` | 4px | ai-episode, motion, parts/tag |
@@ -326,7 +326,7 @@ Three groups (check `spacing-groups`: the smallest outer distance is not smaller
 | `gap-tight` | 8px | ai-episode, chapter-title, footer, home/blocks/projets, layout/media, legal, lost, motion, nav, next-cards, parts/drawer, parts/tag, stat-bars, track, two-columns |
 | `gap-track` | 24px | track |
 | `inset-panel` | 16px · 24px from 500 | code-box, footer, home/blocks/apropos, nav, parts/drawer, stat-grid |
-| `page-top` | 88px · 96px from 500 | layout/page, lost |
+| `page-top` | 88px · 96px from 500 | layout/page |
 | `inset-tag-x` | calc(8px + 4px) | nav, parts/tag |
 | `inset-nav` | 16px | nav |
 | `inset-nav-name` | calc(8px + 4px) · 24px from 500 | nav |
@@ -455,6 +455,7 @@ Frame proportions, logo sizes, bar height, sizes of the navbar and the dock, the
 | `media-nav-shadow` | 0 2px 12px rgba(17, 17, 17, 0.06) | nav |
 | `media-tap-around` | -12px -8px | footer |
 | `media-layer-top` | 5 | footer, home/page |
+| `media-lost` | 192px | lost |
 <!-- /gen -->
 
 ## Motion

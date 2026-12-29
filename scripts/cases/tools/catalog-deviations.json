@@ -126,6 +126,7 @@
     "inset-nav-name": "role, 8 + 4 = 12 px below 500, 24 from 500: the plate of the navbar is this much wider than the name, which stands on the edge of the grid. 29-12, decision of Kamila (task 4, point 1). docs/catalog-vs-lab.md No 161.",
     "inset-nav-action": "role, \"{space.3}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "media-layer-top": "role, \"5\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "media-lost": "role, \"{space.24}\": the width of the drawing on the page 404, one on every screen. 29-12, decision of Kamila (task 6). docs/catalog-vs-lab.md No 176.",
     "media-nav-away": "role, \"translateY(-90px)\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "media-nav-item": "role, \"{space.5}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "media-nav-shadow": "role, \"0 2px 12px rgba(17, 17, 17, 0.06)\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",

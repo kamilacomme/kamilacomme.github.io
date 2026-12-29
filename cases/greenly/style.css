@@ -347,6 +347,7 @@
   --media-nav-shadow: 0 2px 12px rgba(17, 17, 17, 0.06);
   --media-tap-around: -12px -8px;
   --media-layer-top: 5;
+  --media-lost: var(--p-space-24);
   --motion-state: var(--p-motion-state);
   --motion-ease: var(--p-motion-state-ease);
   --motion-hover: var(--p-motion-hover);

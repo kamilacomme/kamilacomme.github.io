@@ -1,8 +1,22 @@
-/* Page 404 (No 157): one white screen, the phrase in the middle, under it the way home in the look of «Contact» of the navbar. */
-.kc-lost { display: grid; align-content: center; min-height: var(--media-screen); box-sizing: border-box; padding-bottom: var(--page-top); }
-.kc-lost-code { grid-column: var(--grid-lane-media); margin: 0 0 var(--gap-tight); color: var(--text-muted); font: var(--type-small); letter-spacing: var(--type-small-tracking); }
-.kc-lost-home { grid-column: var(--grid-lane-media); margin: var(--gap-list) 0 0; font: var(--type-small); letter-spacing: var(--type-small-tracking); }
-.kc-lost-home a {
+/* Page 404 (No 157; Kamila 29-12): one white screen on one axis: the small label, the phrase, the button, and the drawing under all of them. The group stands in the
+   middle of the screen. One rule for every device. */
+.kc-lost {
+  align-content: center;
+  justify-items: center;
+  row-gap: var(--gap-block);
+  box-sizing: border-box;
+  min-height: var(--media-screen);
+  padding-bottom: var(--gap-list);
+  text-align: center;
+}
+.kc-lost > * { grid-column: var(--grid-lane-media); }
+.kc-lost-text { display: flex; flex-direction: column; align-items: center; }
+.kc-lost-text > * { margin: 0; }
+.kc-lost-code { color: var(--text-muted); font: var(--type-small); letter-spacing: var(--type-small-tracking); }
+.kc-lost-code + .kc-lead { margin-top: var(--gap-tight); text-wrap: balance; }
+.kc-lead + .kc-lost-home { margin-top: var(--gap-list); }
+.kc-lost-drawing { width: var(--media-lost); }
+.kc-lost-home {
   display: inline-flex;
   align-items: center;
   height: var(--media-nav-item);
@@ -10,5 +24,7 @@
   border-radius: var(--radius-pill);
   background: var(--text-default);
   color: var(--text-on-dark);
+  font: var(--type-small);
+  letter-spacing: var(--type-small-tracking);
   text-decoration: none;
 }

@@ -82,12 +82,12 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   await p.keyboard.press('Tab');
   await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0); s = await st();
   ok(!s.hid, `${W}: focus in nav shows it`);
-  // language link keeps the chapter
+  // language link: the address of the pair page alone, the place travels apart (No 154)
   const href = await p.evaluate(() => { const a = document.querySelector('[data-lang]'); a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); return a.getAttribute('href'); });
-  ok(/#chapter-/.test(href) && (lang === 'fr' ? /en\/cases\/jane\/#/.test(href) : /8000\/cases\/jane\/#/.test(href)), `${W}: language link to pair page with chapter: ${href}`);
+  ok(!href.includes('#') && (lang === 'fr' ? /en\/cases\/jane\/$/ : /8000\/cases\/jane\/$/).test(new URL(href, p.url()).href), `${W}: language link to pair page: ${href}`);
   // the other language opens at the same place of the same chapter (No 154)
   const place = () => p.evaluate(() => { const c = [...document.querySelector('main').children].find((x) => { const r = x.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; }), r = c.getBoundingClientRect(); return [c.id, (innerHeight / 2 - r.top) / r.height]; });
-  const from = await place(); await p.evaluate(() => { const a = document.querySelector('[data-lang]'); a.hash = ''; a.click(); }); await p.waitForURL(/#chapter-/); await p.waitForTimeout(700); const there = await place();
+  const from = await place(); await p.evaluate(() => { document.querySelector('[data-lang]').click(); }); await p.waitForURL((u) => u.pathname.startsWith('/en/') === (lang === 'fr')); await p.waitForTimeout(700); const there = await place();
   ok(from[0] === there[0] && Math.abs(from[1] - there[1]) < .05, `${W}: the other language opens at another place: ${from} → ${there}`);
   await p.goBack(); await p.waitForTimeout(500);
   // pill inside the window, nothing overflows

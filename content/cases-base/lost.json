@@ -1,9 +1,37 @@
 {
   "_note": "The page 404 (base/lost/), one file for the whole site: GitHub Pages shows it for every address that does not exist, the English copy under /en/. phrase: one record = one line, accent: its words in italic.",
-  "title": { "fr": "Page introuvable — Kamila Comme", "en": "Page not found — Kamila Comme" },
+  "title": {
+    "fr": "Page introuvable — Kamila Comme",
+    "en": "Page not found — Kamila Comme"
+  },
   "phrase": [
-    { "text": { "fr": "Cette page", "en": "This page" }, "accent": { "fr": "a disparu.", "en": "has disappeared." } },
-    { "text": { "fr": "Mais le portfolio", "en": "But the portfolio" }, "accent": { "fr": "est toujours là.", "en": "is still here." } }
+    {
+      "text": {
+        "fr": "Cette page a dit",
+        "en": "This page has had"
+      },
+      "accent": {
+        "fr": "son dernier mot.",
+        "en": "its last word."
+      }
+    },
+    {
+      "text": {
+        "fr": "Le portfolio,",
+        "en": "The portfolio"
+      },
+      "accent": {
+        "fr": "non.",
+        "en": "hasn’t."
+      }
+    }
   ],
-  "home": { "fr": "Retour à l’accueil", "en": "Back to home" }
+  "code": {
+    "fr": "Erreur 404",
+    "en": "Error 404"
+  },
+  "home": {
+    "fr": "Retour à l’accueil",
+    "en": "Back to home"
+  }
 }

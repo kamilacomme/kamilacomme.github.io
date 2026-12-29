@@ -77,7 +77,9 @@ for (const [W, H, lang] of [[1440, 900, 'fr'], [744, 1133, 'en'], [390, 844, 'fr
   // the open Sommaire closes on a scroll of more than 40
   await p.click('.kc-dock-tab'); await p.waitForTimeout(200); await p.mouse.wheel(0, 120); await until(p, () => document.querySelector('.kc-sommaire').hidden); s = await st();
   ok(!s.open, `${W}: scroll closes Sommaire`);
-  // nav: focus shows it
+  // nav: focus from the keyboard shows it (No 161: only that one). A real Tab first: the browser then counts the next focus as one from the keyboard,
+  // not as one after the click on the dock above
+  await p.keyboard.press('Tab');
   await p.evaluate(() => [...document.querySelectorAll('.kc-nav a')].find((a) => a.offsetParent).focus()); await until(p, () => document.querySelector('.kc-nav').getBoundingClientRect().bottom > 0); s = await st();
   ok(!s.hid, `${W}: focus in nav shows it`);
   // language link keeps the chapter

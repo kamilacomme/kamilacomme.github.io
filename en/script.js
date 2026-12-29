@@ -139,13 +139,14 @@ kcPage.block('.kc-footer', (root, T) => {
   const tas = root.querySelector('.kc-contacts'), tags = [...tas.querySelectorAll('.kc-contact')], vitesse = 1.35;
   root.querySelector('.kc-footer-top').addEventListener('click', e => { e.preventDefault(); T.aller(0); });
   if (T.calm) return;
-  // THROWS, found by trying many: the mail lands first and flat, the others stand at angles. [who, place from left 0 to right 1, height, tilt, spin].
-  // The first one is taken where the mail lies flat and the pile does not reach the heading
-  const jets = [
-    [['mail', 0, 9, .001, 0], ['in', .95, 13.26, -.51, .042], ['tel', .88, 16.43, -.95, .021], ['cv', .87, 20.66, -.72, .037]],
-    [['mail', 0, 9, .041, 0], ['in', .71, 14.09, .07, -.031], ['cv', .84, 17.66, -1.09, -.01], ['tel', .37, 20.36, -.4, .002]],
-    [['mail', 0, 9, .001, 0], ['cv', .14, 14.25, -.66, .023], ['in', .1, 17.31, -1.18, .024], ['tel', .46, 19.56, .43, -.009]],
-    [['mail', 0, 9, -.008, 0], ['tel', .95, 14.02, -.13, -.009], ['cv', .13, 18.1, .71, -.029], ['in', .09, 19.5, -.43, -.008]],
+  // THROWS, found by trying many: the mail lands first and flat, the others stand at slight angles, a little in disorder but easy to read.
+  // [who, place from left 0 to right 1, height, tilt, spin]. The first one is taken where the mail lies flat, nobody stands steeper than STEEP,
+  // at least two are tilted more than FLAT and the pile does not reach the heading
+  const FLAT = .09, STEEP = .72, jets = [
+    [['mail', 0, 9, .001, 0], ['tel', .997, 13.502, -.164, .025], ['cv', .023, 17.562, -.068, .018], ['in', .782, 21.271, .505, .02]],
+    [['mail', .5, 9, .001, 0], ['in', .881, 13.738, .475, .009], ['cv', .562, 16.443, .765, -.027], ['tel', .487, 21.249, .437, -.012]],
+    [['mail', 0, 9, .001, 0], ['cv', .342, 13.391, -.35, -.017], ['tel', .809, 17.088, -.371, .007], ['in', .599, 21.461, .453, -.028]],
+    [['mail', 0, 9, .001, 0], ['tel', .499, 12.631, -.18, -.032], ['cv', .529, 17.063, -.065, .014], ['in', .521, 19.793, -.5, .032]],
   ];
   let chute = null, joue = false, vif = false, calme = 0, reste = 0, prise = null;
   root.classList.add('kc-footer--waits'); tas.addEventListener('focusin', () => { if (!joue) T.aller(1e7); });      // reached with Tab: the footer opens, the plates fall
@@ -159,7 +160,7 @@ kcPage.block('.kc-footer', (root, T) => {
     Composite.add(monde.world, [Bodies.rectangle(W / 2, 200, W * 3, 400, mur), Bodies.rectangle(-200, -3000, 400, 9000, mur), Bodies.rectangle(W + 200, -3000, 400, 9000, mur)]);
     const corps = jet.map(([id, u, haut, angle, v]) => { const c = box[id], w = c.w / c.k, h = c.h / c.k, b = Bodies.rectangle(w / 2 + Math.max(0, W - w) * u, -haut * 100, w, h, { restitution: .3, friction: .55, frictionStatic: 1.2, frictionAir: .006, density: .001, chamfer: { radius: h / 2 - 1 } }); Body.setAngle(b, angle); Body.setAngularVelocity(b, v); Composite.add(monde.world, b); return { ...c, id, b }; });
     for (let n = 0, q = 0; n < 420 && q < 14; n++) { film.push(corps.map(({ b }) => [b.position.x, b.position.y, b.angle])); Engine.update(monde, 16); q = corps.every(({ b }) => b.speed < .35 && b.angularSpeed < .004) ? q + 1 : 0; }
-    const mail = corps[0].b; return { monde, corps, film, bon: Math.abs(mail.angle) < .03 && mail.position.y > -100, haut: -Math.min(...corps.map(c => c.b.bounds.min.y)) };
+    const mail = corps[0].b, pente = corps.slice(1).map(c => Math.abs(c.b.angle)); return { monde, corps, film, bon: Math.abs(mail.angle) < .03 && mail.position.y > -100 && pente.every(a => a < STEEP) && pente.filter(a => a > FLAT).length >= Math.min(2, pente.length), haut: -Math.min(...corps.map(c => c.b.bounds.min.y)) };
   };
   const calculer = () => {
     const m = parseFloat(getComputedStyle(tas).paddingLeft), k = parseFloat(getComputedStyle(tags[0]).fontSize) / 100, W = (tas.clientWidth - 2 * m) / k, h = tas.clientHeight, box = Object.fromEntries(tags.map(e => [e.dataset.id, { e, w: e.offsetWidth, h: e.offsetHeight, k }]));
@@ -286,10 +287,12 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
   }; size(); addEventListener('resize', size);
   let tick = 0;
   const drops = home.map(() => ({ x: W / 2, y: cy, vx: 0, vy: 0, r: 0, sx: 0, sy: 0, wob: 0 })), tail = { x: 0, y: 0, vx: 0, vy: 0, r: 0 }, spray = [0, 0, 0, 0].map(() => ({ x: -999, y: -999, vx: 0, vy: 0, r: 0, t: 9, to: 0 }));
-  let gele = false, seen = true, last = 0, start = 0, mx = -1e4, my = -1e4, pmx = mx, pmy = my, held = -1, press = 0, win = null, cool = 0, slow = 0;
-  const mv = e => { const o = root.getBoundingClientRect(); mx = e.clientX - o.left; my = e.clientY - o.top; }, out = () => { mx = my = -1e4; press = 0; }, dn = e => { if (e.button || e.target.closest('p,button')) return; mv(e); press = 1; }, burst = () => { if (!press) return; press = 0; drops.forEach((q, i) => { const a = i * 1.05 + .4; q.vx += Math.cos(a) * H * 1.6; q.vy += Math.sin(a) * H * 1.3; q.wob = .3; }); splash(drops[0], 0, -1, 4); };
+  let gele = false, seen = true, last = 0, start = 0, mx = -1e4, my = -1e4, pmx = mx, pmy = my, held = -1, press = 0, texte = false, win = null, cool = 0, slow = 0;
+  // the hand: a drop under the cursor can be taken, also where it lies under a text; a text next to it can still be selected
+  const prend = () => held >= 0 && (!texte || Math.hypot(mx - drops[held].x, my - drops[held].y) < drops[held].r * 1.1);
+  const mv = e => { const o = root.getBoundingClientRect(); mx = e.clientX - o.left; my = e.clientY - o.top; texte = !!e.target.closest('p'); }, out = () => { mx = my = -1e4; press = 0; }, dn = e => { if (e.button || e.target.closest('button')) return; mv(e); if (texte && !prend()) return; press = 1; }, burst = () => { if (!press) return; press = 0; drops.forEach((q, i) => { const a = i * 1.05 + .4; q.vx += Math.cos(a) * H * 1.6; q.vy += Math.sin(a) * H * 1.3; q.wob = .3; }); splash(drops[0], 0, -1, 4); };
   const splash = (from, dx, dy, n) => { for (let i = 0; i < n; i++) { const b = spray.reduce((a, c) => c.t > a.t ? c : a), k = (i - (n - 1) / 2) * .7, v = H * (.75 + .3 * Math.random()); Object.assign(b, { x: from.x + dx * from.r * .8, y: from.y + dy * from.r * .8, vx: (dx - dy * k) * v, vy: (dy + dx * k) * v, r: Math.max(H * .016, from.r * (.16 + .1 * Math.random())), t: 0, to: drops.indexOf(from) }); } };
-  if (T.fine && !T.calm) { root.addEventListener('pointermove', mv); root.addEventListener('pointerleave', out); root.addEventListener('pointerdown', dn); addEventListener('pointerup', burst); }
+  if (T.fine && !T.calm) { root.addEventListener('pointermove', mv); root.addEventListener('pointerleave', out); root.addEventListener('pointerdown', dn); root.addEventListener('mousedown', e => { if (!press) return; e.preventDefault(); getSelection().removeAllRanges(); }); addEventListener('pointerup', burst); }
   const spring = (q, x, y, k, c, dt) => { q.vx += ((x - q.x) * k - q.vx * c) * dt; q.vy += ((y - q.y) * k - q.vy * c) * dt; q.x += q.vx * dt; q.y += q.vy * dt; };
   const image = T.frames(film, up);
 
@@ -304,14 +307,14 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
     const gather = press > .16;                                                                                   // the button is held: all the drops into one
     if (held >= 0) { const q = drops[held]; if (mx < -9e3 || Math.hypot(mx - q.x, my - q.y) > q.r * STICK) { q.wob = .3; held = -1; } }        // torn off and shivering
     if (held < 0 && open && mx > -9e3 && !gather) { let best = 1.02; drops.forEach((q, i) => { const d = Math.hypot(mx - q.x, my - q.y) / q.r; if (d < best) { best = d; held = i; q.wob = Math.max(q.wob, .1); } }); }
-    if (T.fine && open) { root.style.cursor = held >= 0 ? 'pointer' : ''; if (held >= 0 && speed > CUT && cool < 0 && !gather) { cool = .45; splash(drops[held], dirx, diry, 2); drops[held].wob = .34; drops[held].vx += dirx * H * .5; drops[held].vy += diry * H * .5; } }
+    if (T.fine && open) { root.style.cursor = press ? 'grabbing' : prend() ? 'grab' : ''; if (held >= 0 && speed > CUT && cool < 0 && !gather) { cool = .45; splash(drops[held], dirx, diry, 2); drops[held].wob = .34; drops[held].vx += dirx * H * .5; drops[held].vy += diry * H * .5; } }
 
     drops.forEach((q, i) => {
       const [hx, hy, hr] = home[i], go = T.clamp((t - split - i * .07) / .3), d = vue[2] / ZOOM; let x = W / 2 + (hx - W / 2) * go, y = cy + (hy - cy) * go, k = 10, c = 4.2, r = hr;
       // every few seconds neighbouring drops visit each other and stick together
       const o = home[(i + 1) % 6], v = i ? Math.max(0, Math.sin(t * .42 + i * 2.1)) ** 6 * .55 * go : 0; x += (o[0] - hx) * v + d * (i ? .1 : .02) * go * Math.sin(t * .5 + i * 1.7); y += (o[1] - hy) * v + d * .08 * go * Math.sin(t * .63 + i * 2.3);      // the large one keeps to the middle
       let tx = q.vx / H * .35, ty = q.vy / H * .35;                                                                // stretches as it moves
-      if (gather) { const a = i * 1.05 + t * 1.6; x = Math.max(H * .26, Math.min(W - H * .26, mx)) + Math.cos(a) * H * .06; y = Math.max(H * .3, Math.min(H * .7, my)) + Math.sin(a) * H * .06; k = 26; c = 7; }
+      if (gather) { const a = i * 1.05 + t * 1.6; x = Math.max(H * .2, Math.min(W - H * .2, mx)) + Math.cos(a) * H * .06; y = Math.max(H * .2, Math.min(H * .8, my)) + Math.sin(a) * H * .06; k = 26; c = 7; }
       else if (held === i) { const dx = mx - q.x, dy = my - q.y; x += (mx - x) * .5; y += (my - y) * .5; k = 16; c = 6; tx = dx / q.r * .42; ty = dy / q.r * .42; r *= 1.12; }
       else if (held >= 0) { const dx = mx - q.x, dy = my - q.y, d = Math.hypot(dx, dy), p = Math.exp(-(d * d) / (H * H * .06)) * .3; x += dx * p; y += dy * p; }      // the neighbours feel the cursor too
       if (T.calm) { q.x = x; q.y = y; } else spring(q, x, y, k, c, dt);

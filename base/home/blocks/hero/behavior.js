@@ -44,10 +44,12 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
   }; size(); addEventListener('resize', size);
   let tick = 0;
   const drops = home.map(() => ({ x: W / 2, y: cy, vx: 0, vy: 0, r: 0, sx: 0, sy: 0, wob: 0 })), tail = { x: 0, y: 0, vx: 0, vy: 0, r: 0 }, spray = [0, 0, 0, 0].map(() => ({ x: -999, y: -999, vx: 0, vy: 0, r: 0, t: 9, to: 0 }));
-  let gele = false, seen = true, last = 0, start = 0, mx = -1e4, my = -1e4, pmx = mx, pmy = my, held = -1, press = 0, win = null, cool = 0, slow = 0;
-  const mv = e => { const o = root.getBoundingClientRect(); mx = e.clientX - o.left; my = e.clientY - o.top; }, out = () => { mx = my = -1e4; press = 0; }, dn = e => { if (e.button || e.target.closest('p,button')) return; mv(e); press = 1; }, burst = () => { if (!press) return; press = 0; drops.forEach((q, i) => { const a = i * 1.05 + .4; q.vx += Math.cos(a) * H * 1.6; q.vy += Math.sin(a) * H * 1.3; q.wob = .3; }); splash(drops[0], 0, -1, 4); };
+  let gele = false, seen = true, last = 0, start = 0, mx = -1e4, my = -1e4, pmx = mx, pmy = my, held = -1, press = 0, texte = false, win = null, cool = 0, slow = 0;
+  // the hand: a drop under the cursor can be taken, also where it lies under a text; a text next to it can still be selected
+  const prend = () => held >= 0 && (!texte || Math.hypot(mx - drops[held].x, my - drops[held].y) < drops[held].r * 1.1);
+  const mv = e => { const o = root.getBoundingClientRect(); mx = e.clientX - o.left; my = e.clientY - o.top; texte = !!e.target.closest('p'); }, out = () => { mx = my = -1e4; press = 0; }, dn = e => { if (e.button || e.target.closest('button')) return; mv(e); if (texte && !prend()) return; press = 1; }, burst = () => { if (!press) return; press = 0; drops.forEach((q, i) => { const a = i * 1.05 + .4; q.vx += Math.cos(a) * H * 1.6; q.vy += Math.sin(a) * H * 1.3; q.wob = .3; }); splash(drops[0], 0, -1, 4); };
   const splash = (from, dx, dy, n) => { for (let i = 0; i < n; i++) { const b = spray.reduce((a, c) => c.t > a.t ? c : a), k = (i - (n - 1) / 2) * .7, v = H * (.75 + .3 * Math.random()); Object.assign(b, { x: from.x + dx * from.r * .8, y: from.y + dy * from.r * .8, vx: (dx - dy * k) * v, vy: (dy + dx * k) * v, r: Math.max(H * .016, from.r * (.16 + .1 * Math.random())), t: 0, to: drops.indexOf(from) }); } };
-  if (T.fine && !T.calm) { root.addEventListener('pointermove', mv); root.addEventListener('pointerleave', out); root.addEventListener('pointerdown', dn); addEventListener('pointerup', burst); }
+  if (T.fine && !T.calm) { root.addEventListener('pointermove', mv); root.addEventListener('pointerleave', out); root.addEventListener('pointerdown', dn); root.addEventListener('mousedown', e => { if (!press) return; e.preventDefault(); getSelection().removeAllRanges(); }); addEventListener('pointerup', burst); }
   const spring = (q, x, y, k, c, dt) => { q.vx += ((x - q.x) * k - q.vx * c) * dt; q.vy += ((y - q.y) * k - q.vy * c) * dt; q.x += q.vx * dt; q.y += q.vy * dt; };
   const image = T.frames(film, up);
 
@@ -62,14 +64,14 @@ vec3 M=vec3(n,z);float sp=pow(max(dot(M,normalize(vec3(-.5,-.7,.62))),0.),110.)+
     const gather = press > .16;                                                                                   // the button is held: all the drops into one
     if (held >= 0) { const q = drops[held]; if (mx < -9e3 || Math.hypot(mx - q.x, my - q.y) > q.r * STICK) { q.wob = .3; held = -1; } }        // torn off and shivering
     if (held < 0 && open && mx > -9e3 && !gather) { let best = 1.02; drops.forEach((q, i) => { const d = Math.hypot(mx - q.x, my - q.y) / q.r; if (d < best) { best = d; held = i; q.wob = Math.max(q.wob, .1); } }); }
-    if (T.fine && open) { root.style.cursor = held >= 0 ? 'pointer' : ''; if (held >= 0 && speed > CUT && cool < 0 && !gather) { cool = .45; splash(drops[held], dirx, diry, 2); drops[held].wob = .34; drops[held].vx += dirx * H * .5; drops[held].vy += diry * H * .5; } }
+    if (T.fine && open) { root.style.cursor = press ? 'grabbing' : prend() ? 'grab' : ''; if (held >= 0 && speed > CUT && cool < 0 && !gather) { cool = .45; splash(drops[held], dirx, diry, 2); drops[held].wob = .34; drops[held].vx += dirx * H * .5; drops[held].vy += diry * H * .5; } }
 
     drops.forEach((q, i) => {
       const [hx, hy, hr] = home[i], go = T.clamp((t - split - i * .07) / .3), d = vue[2] / ZOOM; let x = W / 2 + (hx - W / 2) * go, y = cy + (hy - cy) * go, k = 10, c = 4.2, r = hr;
       // every few seconds neighbouring drops visit each other and stick together
       const o = home[(i + 1) % 6], v = i ? Math.max(0, Math.sin(t * .42 + i * 2.1)) ** 6 * .55 * go : 0; x += (o[0] - hx) * v + d * (i ? .1 : .02) * go * Math.sin(t * .5 + i * 1.7); y += (o[1] - hy) * v + d * .08 * go * Math.sin(t * .63 + i * 2.3);      // the large one keeps to the middle
       let tx = q.vx / H * .35, ty = q.vy / H * .35;                                                                // stretches as it moves
-      if (gather) { const a = i * 1.05 + t * 1.6; x = Math.max(H * .26, Math.min(W - H * .26, mx)) + Math.cos(a) * H * .06; y = Math.max(H * .3, Math.min(H * .7, my)) + Math.sin(a) * H * .06; k = 26; c = 7; }
+      if (gather) { const a = i * 1.05 + t * 1.6; x = Math.max(H * .2, Math.min(W - H * .2, mx)) + Math.cos(a) * H * .06; y = Math.max(H * .2, Math.min(H * .8, my)) + Math.sin(a) * H * .06; k = 26; c = 7; }
       else if (held === i) { const dx = mx - q.x, dy = my - q.y; x += (mx - x) * .5; y += (my - y) * .5; k = 16; c = 6; tx = dx / q.r * .42; ty = dy / q.r * .42; r *= 1.12; }
       else if (held >= 0) { const dx = mx - q.x, dy = my - q.y, d = Math.hypot(dx, dy), p = Math.exp(-(d * d) / (H * H * .06)) * .3; x += dx * p; y += dy * p; }      // the neighbours feel the cursor too
       if (T.calm) { q.x = x; q.y = y; } else spring(q, x, y, k, c, dt);

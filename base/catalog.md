@@ -172,6 +172,7 @@ The build writes them on every case page; the data has no field for them. One fo
 | cards «Continuer à explorer» | `base/blocks/next-cards/` | from `next` of the case and `content/cases-base/projects.json`; section below |
 | curtain «before / after» | `base/parts/compare/` | shared by the AI episode of Jane and `image-pair` `slider` |
 | side window | `base/parts/drawer/` | shared by the anatomy of a prompt, the AI episodes («Prompt») and the footer (legal texts) |
+| word of a button | `base/parts/roll/` | `roll(text, esc)`: the word that changes under the mouse; shared by «Contact» of the navbar and the button of the page 404; docs/catalog-vs-lab.md No 177 |
 | motion and the round cursor | `base/motion/` | section «Motion of the base» below; the labels of the cursor in `content/cases-base/site.json` (`cursor`) |
 | first screen first | `base/load/` | the first screen loads first, the rest near the window (`media-defer-ahead`, No 61) |
 | Google Analytics | `base/analytics/` | the counter of the home page (same ID, consent granted, no banner), only on kamilacomme.github.io, asked after the cover is painted and the page is loaded (docs/catalog-vs-lab.md No 139) |

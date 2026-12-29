@@ -23,7 +23,7 @@ export function partFiles(names, who) {
     return { name: n, css: pc, js: fs.existsSync(pj) ? pj : null };
   });
 }
-export const commonParts = [...new Set([...foot.parts, ...legal.parts])];
+export const commonParts = [...new Set([...navbar.parts, ...foot.parts, ...legal.parts])];
 export const commonCss = [path.join(BASE, 'layout', 'text.css'), ...['nav', 'footer', 'legal'].map((n) => path.join(BASE, n, 'style.css'))];
 export const commonJs = ['load', 'tools', 'nav', 'footer', 'analytics'].map((n) => path.join(BASE, n, 'behavior.js'));   // «load» and «tools» first: the others use them
 

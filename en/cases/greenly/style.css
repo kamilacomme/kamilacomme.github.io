@@ -245,6 +245,7 @@
   --tone-mint-ink: var(--p-color-mint-ink);
   --tone-pink: var(--p-color-pink-500);
   --tone-pink-ink: var(--p-color-bordeaux);
+  --text-on-dark-muted: var(--p-color-neutral-600);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-media: var(--p-radius-none);
@@ -409,6 +410,8 @@
   --motion-nav-plate: var(--p-space-1);
   --motion-quick: var(--p-motion-quick);
   --motion-ease-soft: var(--p-motion-ease-soft);
+  --motion-roll: var(--p-motion-sequence);
+  --motion-roll-to: translateY(-100%);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-large-family: var(--p-font-display);
@@ -814,6 +817,16 @@ picture > source { display: none; }
 }
 @media (min-width: 500px) {
   .kc-drawer { inline-size: var(--media-drawer-width); inset-inline: auto 0; }
+}
+
+/* base/parts/roll/style.css */
+/* The word of a button changes under the mouse (Kamila 29-12): it goes up by its own line and the same word comes from below. The second word is the
+   shadow of the first one, so the text stands in the page once. */
+.kc-roll { overflow: hidden; }
+.kc-roll > span { display: block; text-shadow: 0 calc(var(--type-small-size) * var(--type-small-leading)) currentColor; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kc-roll > span { transition: transform var(--motion-roll) var(--motion-ease-in-out); }
+  a:is(:hover, :focus-visible) > .kc-roll > span { transform: var(--motion-roll-to); }
 }
 
 /* base/parts/tag/style.css */
@@ -1734,6 +1747,11 @@ body { text-wrap: pretty; }
 .kc-nav .kc-nav-name { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); }
 .kc-nav .kc-nav-contact { padding: 0 var(--inset-nav-action); background: var(--text-default); color: var(--text-on-dark); transition: background-color var(--motion-quick), color var(--motion-quick); }
 .kc-nav--dark:not(.kc-nav--plate) .kc-nav-contact { background: var(--surface-page); color: var(--surface-deep); }
+/* Under the mouse a link turns grey (Kamila 29-12); «Contact» has its own answer, base/parts/roll/ */
+@media (hover: hover) and (pointer: fine) {
+  .kc-nav a:not(.kc-nav-contact):hover { color: var(--text-muted); transition: color var(--motion-state) var(--motion-ease); }
+  .kc-nav--dark:not(.kc-nav--plate) a:not(.kc-nav-contact):hover { color: var(--text-on-dark-muted); }
+}
 @media (min-width: 740px) {
   .kc-nav-sections { display: flex; }
 }
@@ -1772,6 +1790,9 @@ body { text-wrap: pretty; }
 .kc-footer-end > * { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer; }
 .kc-footer-end > ::after { content: ""; position: absolute; inset: var(--media-tap-around); }   /* easy to press, the look stays */
 .kc-footer-end .kc-footer-top { display: none; margin-left: auto; }   /* phone: the last line has room for the legal texts only */
+@media (hover: hover) and (pointer: fine) {   /* as in the navbar */
+  .kc-footer-end > :hover { color: var(--text-on-dark-muted); transition: color var(--motion-state) var(--motion-ease); }
+}
 @media (min-width: 740px) {
   .kc-footer-end .kc-footer-top { display: block; }
 }

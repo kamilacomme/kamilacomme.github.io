@@ -33,6 +33,7 @@ colors:
   tone-mint-ink: "#0c4a37"
   tone-pink: "#fdb4f5"
   tone-pink-ink: "#4b0f1d"
+  text-on-dark-muted: "#bdb7bd"
 typography:
   large:
     fontFamily: "Host Grotesk, Host Grotesk fallback, system-ui, sans-serif"
@@ -135,7 +136,7 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 267 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 42 of media and sizes, 61 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 270 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 42 of media and sizes, 63 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -162,7 +163,7 @@ Rules:
 | `neutral-300` | #f2eef2 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
 | `neutral-400` | #e6e0e6 | 12-12 catalogue | `line-subtle`, `plate-on-dark-soft` |
 | `neutral-500` | #d6d1d6 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `neutral-600` | #bdb7bd | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-600` | #bdb7bd | full brand palette | `text-on-dark-muted` |
 | `neutral-700` | #9e9a9e | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
 | `neutral-800` | #5c575c | 12-12 catalogue | `text-muted`, `line-callout`, `plate-on-light-soft` |
 | `neutral-900` | #222022 | 12-12 catalogue | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
@@ -210,7 +211,7 @@ Rules:
 | role | colour | value | where used |
 | --- | --- | --- | --- |
 | `text-default` | `neutral-900` | #222022 | ai-episode, callout, chapter-title, code-box, dock, hero-reveal, home/page, layout/page, lead, lost, motion, nav, numbered-rows, palette-swatches, parts/compare, parts/drawer, parts/tag, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, subheading, title-table, track, two-columns, video |
-| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, dock, hero-reveal, home/blocks/projets, layout/media, legal, lost, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
+| `text-muted` | `neutral-800` | #5c575c | ai-episode, chapter-intro, chapter-title, dock, hero-reveal, home/blocks/projets, layout/media, legal, lost, nav, next-cards, numbered-rows, principles-list, prompt-anatomy, quote, stat-bars, stat-grid, text, title-table, track, two-columns, video |
 | `surface-page` | `white` | #ffffff | dock, home/page, layout/page, nav, parts/drawer |
 | `surface-panel` | `neutral-200` | #f6f4f6 | ai-episode, code-box, dock, hero-reveal, logo-showcase, next-cards, parts/compare, parts/drawer, parts/tag, prompt-anatomy, stat-bars, stat-grid, video |
 | `line-subtle` | `neutral-400` | #e6e0e6 | ai-episode, dock, hero-reveal, layout/media, motion, parts/drawer, principles-list, prompt-anatomy, title-table, track, two-columns |
@@ -240,6 +241,7 @@ Rules:
 | `tone-mint-ink` | `mint-ink` | #0c4a37 | parts/tone |
 | `tone-pink` | `pink-500` | #fdb4f5 | parts/tone |
 | `tone-pink-ink` | `bordeaux` | #4b0f1d | parts/tone |
+| `text-on-dark-muted` | `neutral-600` | #bdb7bd | footer, nav |
 <!-- /gen -->
 
 ## Text
@@ -476,6 +478,7 @@ Rules:
   - stages (`track`): light up in turn with the scroll, starting at `motion-track-start` 80 % over a path of `motion-track-span` 30 % of the window; a stage not yet reached is paler (`motion-track-dim` 0.82); in both directions (№ 124);
   - nudge of the first slider: once, when it is on screen; a touch, a click or a key stops it (`motion-nudge` 1900);
   - mouse hover: a photo with `accent` `zoom` grows to `motion-zoom-scale` 1.05 over `motion-zoom` 300; the picture of a «Continuer» card to `motion-hover-scale` 1.03 over `motion-hover` 400; the play circle turns grey over `motion-state` 240;
+  - buttons and links under the mouse (Kamila 29-12, № 177): the word of a button («Contact», «Retour à l’accueil») goes up by its own line and the same word comes from below over `motion-roll` 500, with the keyboard focus too (`base/parts/roll/`; the second word is a shadow, the text stands in the page once); a link of the navbar and of the last line of the footer turns grey over `motion-state` 240, only the one under the mouse and by colour, not by opacity: `text-muted` on white, `text-on-dark-muted` on dark. Without a mouse the word and the colour stay; with «reduce motion» the word stays;
   - state change over `motion-state` 240: an AI episode appears after a tab is chosen.
 - **Cursor** (mouse and trackpad only): a white circle `media-cursor` 80 with a caption in the role `small`, 12 below and to the right of the arrow (`gap-tight` 8 + `gap-inner` 4), appears over `motion-cursor` 120. Over the cover «SCROLL», while the page is scrolled no more than `motion-scroll-away` 40; a click scrolls by the window height minus `media-window-reserve` 160. Over a «Continuer» card «VOIR» / «VIEW». The cursor is only a picture: the screen reader does not read it, clicks pass through it (№ 123, 126).
 - **Navbar and dock** (every threshold a token since step 4.7г, № 127): the navbar is one for every page (№ 154): one rule, no page and no footer has its own (№ 161): within `motion-nav-plate` 8 of the top it stands without a plate; it hides when the page goes down more than `motion-scroll-step` 6 and returns on the way up on its white plate, over `motion-quick` 300, from the footer too. Nothing in it moves sideways: the plate is wider than the grid, by 12 round «Contact» (`inset-tag-x`) and by `inset-nav-name` 24 (12 below 500) before the name. The dock appears after `motion-dock-show` 45 % of the window height and leaves when the «Continuer» cards have risen into the window by `motion-dock-end` 80. A chapter is current when its top is above `motion-chapter-line` 200 from the top of the window (number on the tab, Sommaire item). The Sommaire closes after a scroll of more than `motion-scroll-away` 40 and is no taller than the window minus `media-window-reserve` 160 (`media-sommaire-max`).
@@ -484,8 +487,8 @@ Rules:
 <!-- gen:motion -->
 | role | value | where used |
 | --- | --- | --- |
-| `motion-state` | 240ms | ai-episode, dock, video |
-| `motion-ease` | cubic-bezier(0.2, 0, 0, 1) | ai-episode, dock, next-cards, video |
+| `motion-state` | 240ms | ai-episode, dock, footer, nav, video |
+| `motion-ease` | cubic-bezier(0.2, 0, 0, 1) | ai-episode, dock, footer, nav, next-cards, video |
 | `motion-hover` | 400ms | next-cards |
 | `motion-hover-scale` | 1.03 | next-cards |
 | `motion-zoom` | 300ms | motion |
@@ -494,7 +497,7 @@ Rules:
 | `motion-mask` | 1000ms | motion |
 | `motion-mask-from` | inset(0 100% 0 0) | motion |
 | `motion-mask-to` | inset(0) | motion |
-| `motion-ease-in-out` | cubic-bezier(0.65, 0, 0.35, 1) | motion |
+| `motion-ease-in-out` | cubic-bezier(0.65, 0, 0.35, 1) | motion, parts/roll |
 | `motion-settle` | 1600ms | motion |
 | `motion-settle-scale` | 1.15 | motion |
 | `motion-ease-out` | cubic-bezier(0.165, 0.84, 0.44, 1) | motion |
@@ -545,6 +548,8 @@ Rules:
 | `motion-nav-plate` | 8px | nav |
 | `motion-quick` | 300ms · «reduce motion»: 0s | nav |
 | `motion-ease-soft` | cubic-bezier(0.16, 1, 0.3, 1) | home/blocks/hero, home/blocks/projets, nav |
+| `motion-roll` | 500ms | parts/roll |
+| `motion-roll-to` | translateY(-100%) | parts/roll |
 <!-- /gen -->
 
 ## Footer

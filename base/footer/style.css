@@ -31,6 +31,9 @@
 .kc-footer-end > * { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer; }
 .kc-footer-end > ::after { content: ""; position: absolute; inset: var(--media-tap-around); }   /* easy to press, the look stays */
 .kc-footer-end .kc-footer-top { display: none; margin-left: auto; }   /* phone: the last line has room for the legal texts only */
+@media (hover: hover) and (pointer: fine) {   /* as in the navbar */
+  .kc-footer-end > :hover { color: var(--text-on-dark-muted); transition: color var(--motion-state) var(--motion-ease); }
+}
 @media (min-width: bp(two-col)) {
   .kc-footer-end .kc-footer-top { display: block; }
 }

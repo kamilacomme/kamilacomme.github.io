@@ -242,6 +242,7 @@
   --tone-mint-ink: var(--p-color-mint-ink);
   --tone-pink: var(--p-color-pink-500);
   --tone-pink-ink: var(--p-color-bordeaux);
+  --text-on-dark-muted: var(--p-color-neutral-600);
   --line-width: var(--p-line-thin);
   --line-indicator-width: var(--p-line-indicator);
   --radius-media: var(--p-radius-none);
@@ -406,6 +407,8 @@
   --motion-nav-plate: var(--p-space-1);
   --motion-quick: var(--p-motion-quick);
   --motion-ease-soft: var(--p-motion-ease-soft);
+  --motion-roll: var(--p-motion-sequence);
+  --motion-roll-to: translateY(-100%);
   --focus-width: var(--p-focus-width);
   --focus-offset: var(--p-focus-offset);
   --type-large-family: var(--p-font-display);

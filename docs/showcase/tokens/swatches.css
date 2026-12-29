@@ -127,6 +127,7 @@
 .swatch-chip--role-tone-mint-ink { background: var(--tone-mint-ink); }
 .swatch-chip--role-tone-pink { background: var(--tone-pink); }
 .swatch-chip--role-tone-pink-ink { background: var(--tone-pink-ink); }
+.swatch-chip--role-text-on-dark-muted { background: var(--text-on-dark-muted); }
 .radius-box--media { border-radius: var(--radius-media); }
 .radius-box--pill { border-radius: var(--radius-pill); }
 .radius-box--case { border-radius: var(--radius-case); }

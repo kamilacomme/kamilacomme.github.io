@@ -1228,7 +1228,8 @@ body { text-wrap: pretty; }
 .kc-nav--plate { background: var(--surface-page); color: var(--text-default); box-shadow: var(--media-nav-shadow); transition: transform var(--motion-quick) var(--motion-ease-soft); }   /* the plate is put on out of sight, at once */
 .kc-nav--away:not(:has(:focus-visible)) { transform: var(--media-nav-away); }
 .kc-nav a { display: flex; align-items: center; height: var(--media-nav-item); padding: 0 var(--inset-nav); border-radius: var(--radius-pill); color: inherit; text-decoration: none; }
-.kc-nav a:focus-visible { outline-color: currentColor; }
+.kc-nav a:focus-visible { outline-color: var(--text-default); }   /* the colour of the links, also round «Contact» (Kamila 30-12) */
+.kc-nav--dark:not(.kc-nav--plate) a:focus-visible { outline-color: var(--text-on-dark); }
 .kc-nav-sections { display: none; }
 .kc-nav-end { display: flex; grid-column: var(--grid-nav-end); justify-self: end; gap: var(--gap-tight); }
 .kc-nav .kc-nav-name { justify-self: start; padding: 0; font-weight: var(--type-item-title-weight); }

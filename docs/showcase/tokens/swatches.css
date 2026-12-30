@@ -63,38 +63,32 @@
 .swatch-chip--pink-800 { background: var(--p-color-pink-800); }
 .swatch-chip--pink-900 { background: var(--p-color-pink-900); }
 .swatch-chip--ink-72 { background: var(--p-color-ink-72); }
-.swatch-chip--blue-100 { background: var(--p-color-blue-100); }
-.swatch-chip--blue-200 { background: var(--p-color-blue-200); }
-.swatch-chip--blue-300 { background: var(--p-color-blue-300); }
-.swatch-chip--blue-400 { background: var(--p-color-blue-400); }
-.swatch-chip--blue-500 { background: var(--p-color-blue-500); }
-.swatch-chip--blue-600 { background: var(--p-color-blue-600); }
-.swatch-chip--blue-700 { background: var(--p-color-blue-700); }
-.swatch-chip--blue-800 { background: var(--p-color-blue-800); }
-.swatch-chip--blue-900 { background: var(--p-color-blue-900); }
-.swatch-chip--lemon-100 { background: var(--p-color-lemon-100); }
-.swatch-chip--lemon-200 { background: var(--p-color-lemon-200); }
-.swatch-chip--lemon-300 { background: var(--p-color-lemon-300); }
-.swatch-chip--lemon-400 { background: var(--p-color-lemon-400); }
-.swatch-chip--lemon-500 { background: var(--p-color-lemon-500); }
-.swatch-chip--lemon-600 { background: var(--p-color-lemon-600); }
-.swatch-chip--lemon-700 { background: var(--p-color-lemon-700); }
-.swatch-chip--lemon-800 { background: var(--p-color-lemon-800); }
-.swatch-chip--lemon-900 { background: var(--p-color-lemon-900); }
+.swatch-chip--bordeaux-light { background: var(--p-color-bordeaux-light); }
 .swatch-chip--bordeaux { background: var(--p-color-bordeaux); }
+.swatch-chip--bordeaux-dark { background: var(--p-color-bordeaux-dark); }
+.swatch-chip--peach-light { background: var(--p-color-peach-light); }
 .swatch-chip--peach { background: var(--p-color-peach); }
 .swatch-chip--peach-ink { background: var(--p-color-peach-ink); }
+.swatch-chip--sky-light { background: var(--p-color-sky-light); }
 .swatch-chip--sky { background: var(--p-color-sky); }
 .swatch-chip--sky-ink { background: var(--p-color-sky-ink); }
+.swatch-chip--coral-light { background: var(--p-color-coral-light); }
 .swatch-chip--coral { background: var(--p-color-coral); }
 .swatch-chip--coral-ink { background: var(--p-color-coral-ink); }
+.swatch-chip--mint-light { background: var(--p-color-mint-light); }
 .swatch-chip--mint { background: var(--p-color-mint); }
 .swatch-chip--mint-ink { background: var(--p-color-mint-ink); }
 .pair--pink-500 { background: var(--p-color-pink-500); color: var(--p-color-bordeaux); }
+.pair--bordeaux-light { background: var(--p-color-bordeaux-light); color: var(--p-color-pink-500); }
 .pair--bordeaux { background: var(--p-color-bordeaux); color: var(--p-color-pink-500); }
+.pair--bordeaux-dark { background: var(--p-color-bordeaux-dark); color: var(--p-color-pink-500); }
+.pair--peach-light { background: var(--p-color-peach-light); color: var(--p-color-peach-ink); }
 .pair--peach { background: var(--p-color-peach); color: var(--p-color-peach-ink); }
+.pair--sky-light { background: var(--p-color-sky-light); color: var(--p-color-sky-ink); }
 .pair--sky { background: var(--p-color-sky); color: var(--p-color-sky-ink); }
+.pair--coral-light { background: var(--p-color-coral-light); color: var(--p-color-coral-ink); }
 .pair--coral { background: var(--p-color-coral); color: var(--p-color-coral-ink); }
+.pair--mint-light { background: var(--p-color-mint-light); color: var(--p-color-mint-ink); }
 .pair--mint { background: var(--p-color-mint); color: var(--p-color-mint-ink); }
 .swatch-chip--role-text-default { background: var(--text-default); }
 .swatch-chip--role-text-muted { background: var(--text-muted); }

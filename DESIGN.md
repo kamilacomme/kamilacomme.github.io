@@ -15,7 +15,7 @@ colors:
   text-on-dark: "#ffffff"
   line-progress: "#222022"
   focus-ring: "#222022"
-  bar-base: "#b0e5fd"
+  bar-base: "#a9dffb"
   bar-accent: "#f589ea"
   plate-on-dark: "#ffffff"
   plate-on-light: "#222022"
@@ -131,12 +131,13 @@ The tone is calm, precise, a little playful: Host Grotesk for headings and text,
 - **One source of numbers.** `base/tokens.json` → the script `scripts/cases/tools/build-tokens.mjs` → `base/tokens.css`. `tokens.css` is never edited by hand.
 - **Two layers.** Primitives (`--p-…`: palette, size scale, spacing scale, motion numbers) are taken only by roles. Blocks, navbar, dock and motion take only roles (`--text-default`, `--gap-block`, `--motion-mask` …). The look changes in one place, and every case changes with it.
 - **One set of rules, no crutches** (Kamila 21-12). A new number is first looked for among the accepted rules: the same value with the same meaning is the same role or the same step of the scale. A separate token «for one thing» only when no shared rule exists.
-- **Palette and roles** (Kamila 21-12). The palette is the full palette of the brand, even the unused colours: four families of 9 steps (`neutral`, `pink`, `blue`, `lemon`, 100–900), `white`, `black` (the same value as `neutral-900`) and `bg-light`, exactly as in `_ds/…/tokens/colors.css` (№ 129), plus `ink-72`, the dimming under the «Prompt» window, and since 27-12 (№ 144) the pairs «background / text» of the home page: `peach`, `sky`, `coral`, `mint` with their `-ink`, `pink-500` with `bordeaux` and back. The field `pair` of a colour in `tokens.json` names the colour of the text on it; the build checks that it exists. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
+- **Palette and roles** (Kamila 21-12, 30-12, № 178). Two families have the full scale of 9 steps, 100–900: `neutral` and `pink` (`pink-500` is the pink of the brand); with `white`, `black` (the same value as `neutral-900`) and `bg-light` they are exactly as in `_ds/…/tokens/colors.css` (№ 129). Five colours have three values each: `bordeaux` with `-light` and `-dark` for gradients; `peach`, `sky`, `coral`, `mint` with `-light` for a background and `-ink` for the text. `ink-72` is the dimming under the «Prompt» window. The old `blue` and `lemon` are taken out; they stay in `_ds/` as history. A step without a role is normal: it waits. The field `pair` of a colour in `tokens.json` names the colour of the text on it; the build checks that it exists. The values are never rounded. A page takes only colours that have a role. New content that needs a colour first gets a role.
+- **Rules of colour** (Kamila 30-12, № 178). Large backgrounds: white and bordeaux; a light step only through a role of its own. `peach`, `sky`, `coral`, `mint` are for small things: folders, plates, charts. Coloured text stands only on the colour of its pair. A gradient stays inside one family.
 - **Recording differences** (Kamila 13-12). Any value that differs between screens or from the 12-12 catalogue is recorded with the date, the reason and the decision in `docs/catalog-vs-lab.md` and in the `usage` of the token in `tokens.json`; a token that is not in the catalogue is also listed under `added` in `scripts/cases/tools/catalog-deviations.json`.
 - **Checks.** `tokens-catalog-check` (values of the 12-12 catalogue: 153 of 153 equal), `token-usage-check` (every role is used; unused palette colours are listed, this is not an error), `css-check` (no numbers or colours outside the tokens in the CSS of the base, no `!important`), `motion-check` (durations and curves only from tokens), `what-changed` (`npm run case:changed`: builds, compares every block of the 6 pages with the last commit on 1440, 834 and 390 and names only the blocks and pages that changed), `docs-check` (this document and the catalogue match the code; part of `scripts/cases/tools/run-checks.mjs`).
 
 <!-- gen:counts -->
-The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 156 primitives (49 colours, 15 steps of the spacing scale, 51 of motion) and 270 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 42 of media and sizes, 63 of motion).
+The tables below are written by the script `node scripts/cases/tools/docs-check.mjs --write` from `base/tokens.css`; do not edit them by hand. Now 144 primitives (37 colours, 15 steps of the spacing scale, 51 of motion) and 270 role variables (9 text roles with their sub-properties, 30 distances and paddings including the gutter and the grid margin, 27 of the grid, 42 of media and sizes, 63 of motion).
 <!-- /gen -->
 
 ## Colours
@@ -156,52 +157,40 @@ Rules:
 | colour | value | source | roles that take it |
 | --- | --- | --- | --- |
 | `white` | #ffffff | 12-12 catalogue | `surface-page`, `surface-plate`, `text-on-dark`, `plate-on-dark` |
-| `black` | #222022 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `bg-light` | #fffafe | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `neutral-100` | #fdfcfd | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `black` | #222022 | full brand palette | no role (stays in the palette) |
+| `bg-light` | #fffafe | full brand palette | no role (stays in the palette) |
+| `neutral-100` | #fdfcfd | full brand palette | no role (stays in the palette) |
 | `neutral-200` | #f6f4f6 | 12-12 catalogue | `surface-panel` |
-| `neutral-300` | #f2eef2 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-300` | #f2eef2 | 12-12 catalogue | no role (stays in the palette) |
 | `neutral-400` | #e6e0e6 | 12-12 catalogue | `line-subtle`, `plate-on-dark-soft` |
-| `neutral-500` | #d6d1d6 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `neutral-500` | #d6d1d6 | full brand palette | no role (stays in the palette) |
 | `neutral-600` | #bdb7bd | full brand palette | `text-on-dark-muted` |
-| `neutral-700` | #9e9a9e | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
+| `neutral-700` | #9e9a9e | 12-12 catalogue | no role (stays in the palette) |
 | `neutral-800` | #5c575c | 12-12 catalogue | `text-muted`, `line-callout`, `plate-on-light-soft` |
 | `neutral-900` | #222022 | 12-12 catalogue | `text-default`, `line-active`, `surface-dock`, `line-progress`, `focus-ring`, `plate-on-light` |
-| `pink-100` | #fff5fe | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `pink-200` | #ffebfd | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
-| `pink-300` | #ffdcfb | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `pink-400` | #fecdf9 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-100` | #fff5fe | full brand palette | no role (stays in the palette) |
+| `pink-200` | #ffebfd | 12-12 catalogue | no role (stays in the palette) |
+| `pink-300` | #ffdcfb | full brand palette | no role (stays in the palette) |
+| `pink-400` | #fecdf9 | full brand palette | no role (stays in the palette) |
 | `pink-500` | #fdb4f5 | 12-12 catalogue | `text-bright`, `tone-pink` |
 | `pink-600` | #f589ea | full brand palette | `bar-accent` |
-| `pink-700` | #e44ed5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `pink-800` | #821c78 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
-| `pink-900` | #330f2f | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `pink-700` | #e44ed5 | full brand palette | no role (stays in the palette) |
+| `pink-800` | #821c78 | 12-12 catalogue | no role (stays in the palette) |
+| `pink-900` | #330f2f | full brand palette | no role (stays in the palette) |
 | `ink-72` | rgba(8, 8, 10, 0.72) | added by the base | `backdrop` |
-| `blue-100` | #f5fcff | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-200` | #e1f5ff | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
-| `blue-300` | #b0e5fd | full brand palette | `bar-base` |
-| `blue-400` | #80d4f9 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-500` | #3abaf3 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-600` | #1992c8 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-700` | #1c6d92 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-800` | #184559 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `blue-900` | #112731 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-100` | #fcfff5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-200` | #f8fee7 | 12-12 catalogue | no role (stays in the palette, Kamila 21-12) |
-| `lemon-300` | #f1fbd0 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-400` | #e1f3a5 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-500` | #cae56c | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-600` | #b1c832 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-700` | #687e15 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-800` | #4e5926 | full brand palette | no role (stays in the palette, Kamila 21-12) |
-| `lemon-900` | #272b17 | full brand palette | no role (stays in the palette, Kamila 21-12) |
+| `bordeaux-light` | #6b2331 | added by the base | no role (stays in the palette) |
 | `bordeaux` | #4b0f1d | added by the base | `surface-deep`, `tone-pink-ink` |
+| `bordeaux-dark` | #300710 | added by the base | no role (stays in the palette) |
+| `peach-light` | #fff0df | added by the base | no role (stays in the palette) |
 | `peach` | #ffd2a6 | added by the base | `tone-peach` |
 | `peach-ink` | #4a1f06 | added by the base | `tone-peach-ink` |
-| `sky` | #a9dffb | added by the base | `tone-sky` |
+| `sky-light` | #e0f8ff | added by the base | no role (stays in the palette) |
+| `sky` | #a9dffb | added by the base | `bar-base`, `tone-sky` |
 | `sky-ink` | #17324d | added by the base | `tone-sky-ink` |
+| `coral-light` | #ffede7 | added by the base | no role (stays in the palette) |
 | `coral` | #ff6a4d | added by the base | `tone-coral` |
 | `coral-ink` | #2b0a10 | added by the base | `tone-coral-ink` |
+| `mint-light` | #e5faec | added by the base | no role (stays in the palette) |
 | `mint` | #c9f7d9 | added by the base | `tone-mint` |
 | `mint-ink` | #0c4a37 | added by the base | `tone-mint-ink` |
 <!-- /gen -->
@@ -223,7 +212,7 @@ Rules:
 | `text-on-dark` | `white` | #ffffff | dock, footer, home/blocks/hero, home/page, lost, nav, parts/compare |
 | `line-progress` | `neutral-900` | #222022 | dock |
 | `focus-ring` | `neutral-900` | #222022 | layout/page, parts/compare |
-| `bar-base` | `blue-300` | #b0e5fd | stat-bars |
+| `bar-base` | `sky` | #a9dffb | stat-bars |
 | `bar-accent` | `pink-600` | #f589ea | stat-bars |
 | `plate-on-dark` | `white` | #ffffff | parts/compare |
 | `plate-on-light` | `neutral-900` | #222022 | parts/compare |

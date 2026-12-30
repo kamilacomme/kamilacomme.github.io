@@ -10,7 +10,9 @@
     "gap-group": "role 48 px (chapter intro → table of pairs). 15-12, decision of Kamila on step 4.6б (P8): gap-block, as after any intro (48 below 630, 64 from 630); +16 from 630. docs/catalog-vs-lab.md No 97.",
     "action": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "nav-pill-light": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
-    "type-display": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154."
+    "type-display": "the old navbar or footer. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "blue-200": "primitive color; the families blue and lemon are taken out of the palette. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "lemon-200": "primitive color; the families blue and lemon are taken out of the palette. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178."
   },
   "added": {
     "gap-inner": "role, {space.half} 4 px. 13-12, decision of Kamila (4.3a, question 5, variant A): inside small elements (plates, AI tab number → title, navbar pill).",
@@ -64,8 +66,7 @@
     "media-bar": "role media \"{space.6}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): height of a bar of stat-bars 48; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67.",
     "pink-300": "primitive color \"#ffdcfb\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): light pink of the result bar; the catalogue 12-12 has no such colour. 21-12, step 4.7в: no longer used (the bar has two colours, No 122), kept as a colour of the palette (Kamila 21-12: unused palette colours are not deleted). docs/catalog-vs-lab.md No 67, 122.",
     "pink-600": "primitive color \"#f589ea\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): pink of the result bar (stat-bars), its part up to the lower figure; the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
-    "blue-300": "primitive color \"#b0e5fd\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): light blue of the reference bar (stat-bars); the catalogue 12-12 has no such colour. docs/catalog-vs-lab.md No 67.",
-    "bar-base": "role color \"{color.blue-300}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the reference bar (every bar but the last) = blue-300; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67.",
+    "bar-base": "role color \"{color.sky}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the reference bar (every bar but the last) = blue-300; the catalogue 12-12 has no token for it. docs/catalog-vs-lab.md No 67. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178: sky in place of blue-300.",
     "bar-accent": "role color \"{color.pink-600}\". 14-12, step 4.5 (Greenly on the new base): as in the lab (a74be87, case Greenly): the last bar (the result) up to its lower figure = pink-600. docs/catalog-vs-lab.md No 67.",
     "plate-on-dark": "role, {color.white}. 15-12, step 4.6, decision of Kamila 14-12 on No 69: plate and handle of the curtain on a dark picture (tone measured by images.mjs). docs/catalog-vs-lab.md No 79.",
     "plate-on-light": "role, {color.neutral-900}. 15-12, step 4.6, same decision: plate and handle of the curtain on a light picture, as in the lab. docs/catalog-vs-lab.md No 79.",
@@ -91,21 +92,6 @@
     "pink-400": "primitive color \"#fecdf9\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
     "pink-700": "primitive color \"#e44ed5\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
     "pink-900": "primitive color \"#330f2f\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-100": "primitive color \"#f5fcff\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-400": "primitive color \"#80d4f9\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-500": "primitive color \"#3abaf3\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-600": "primitive color \"#1992c8\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-700": "primitive color \"#1c6d92\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-800": "primitive color \"#184559\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "blue-900": "primitive color \"#112731\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-100": "primitive color \"#fcfff5\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-300": "primitive color \"#f1fbd0\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-400": "primitive color \"#e1f3a5\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-500": "primitive color \"#cae56c\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-600": "primitive color \"#b1c832\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-700": "primitive color \"#687e15\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-800": "primitive color \"#4e5926\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
-    "lemon-900": "primitive color \"#272b17\", no role. 21-12, tail of step 4.9а, decision of Kamila 21-12: the full palette of the brand (_ds, tokens/colors.css) stands in the tokens; the catalogue 12-12 has only 12 of its colours. docs/catalog-vs-lab.md No 129.",
     "bordeaux": "primitive color \"#4b0f1d\", no role yet; pair «background / text» with pink-500. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
     "peach": "primitive color \"#ffd2a6\", no role yet; pair «background / text» with peach-ink. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
     "peach-ink": "primitive color \"#4a1f06\", no role yet; pair «background / text» with —. 27-12, decision of Kamila 27-12 (one system for the home page and the cases). docs/catalog-vs-lab.md No 144.",
@@ -145,7 +131,13 @@
     "tone-pink": "role, \"{color.pink-500}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "tone-pink-ink": "role, \"{color.bordeaux}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
     "tone-sky": "role, \"{color.sky}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
-    "tone-sky-ink": "role, \"{color.sky-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154."
+    "tone-sky-ink": "role, \"{color.sky-ink}\": carried over from the section home. 28-12, decision of Kamila (task 3, points 6–8): the navbar and the footer of the home page stand on every page. docs/catalog-vs-lab.md No 154.",
+    "bordeaux-light": "primitive color \"#6b2331\", no role yet; text on it pink-500. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "bordeaux-dark": "primitive color \"#300710\", no role yet; text on it pink-500. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "peach-light": "primitive color \"#fff0df\", no role yet; text on it peach-ink. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "sky-light": "primitive color \"#e0f8ff\", no role yet; text on it sky-ink. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "coral-light": "primitive color \"#ffede7\", no role yet; text on it coral-ink. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178.",
+    "mint-light": "primitive color \"#e5faec\", no role yet; text on it mint-ink. 30-12, decision of Kamila (task 8). docs/catalog-vs-lab.md No 178."
   },
   "changed": {
     "gap-cover-title (≥1080)": {

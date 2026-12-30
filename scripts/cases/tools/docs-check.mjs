@@ -104,7 +104,7 @@ const where = (n) => [...(usedIn.get(n) || [])].map((w) => w.replace(/^blocks\//
 const catAdded = JSON.parse(rd('scripts/cases/tools/catalog-deviations.json')).added || {};
 const table = (head, rows) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.map(md).join(' | ')} |`)].join('\n');
 
-// the full palette of the brand (decision of Kamila 21-12, No 129): every colour of its source stands in the tokens with the same value
+// the palette (Kamila 30-12, No 178): neutral, pink, white, black and bg-light stand in the tokens with the values of the old palette (_ds); blue and lemon must not come back
 const BRAND = {};
 for (const d of fs.readdirSync(path.join(REPO, '_ds'))) {
   const f = path.join('_ds', d, 'tokens', 'colors.css');

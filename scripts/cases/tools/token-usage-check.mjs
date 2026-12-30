@@ -7,8 +7,8 @@
 //   "waiting for a block" (Kamila, 13-12: the same for roles and for the primitives 96 and 4 that the lab uses);
 //   from the first block on, every token not taken is an error;
 //   3. always binding: no CSS of the base, the tokens page or the built pages refers to a token that tokens.css does not define (a removed token left behind).
-//   Exception (Kamila 21-12, step 4.7в): a colour of the palette (primitive --p-color-*) may stay unused: the palette is part of the
-//   design system and is not deleted with a block. It is listed, not an error. Roles and every other primitive: as above.
+//   Exception (Kamila 21-12, step 4.7в; the palette since 30-12: No 178, DESIGN.md): a colour of the palette (primitive --p-color-*)
+//   may stay without a role: this is normal, it is not deleted with a block. It is listed, not an error. Roles and every other primitive: as above.
 // The tokens page (docs/showcase) does not count as a use: it shows every token by construction.
 // Exit code 0 when clean, 1 with the names.
 import fs from 'node:fs';

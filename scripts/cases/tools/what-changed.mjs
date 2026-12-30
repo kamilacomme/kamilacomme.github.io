@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Not seen by this check: the fill colour of the bars of stat-bars (drawn by the browser inside <progress>); compare it by a picture.
 // What did an edit change: every block of the 6 case pages before and after, on 1440, 834 and 390 (Kamila 27-12, No 144).
 //   npm run case:changed                       tokens.css and the pages are built, then compared with the last commit
 //   npm run case:changed -- --from <commit>    compared with another commit
